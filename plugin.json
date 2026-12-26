@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "empathy-map",
+  "version": "0.1.0",
+  "description": "Customer research from real public quotes. Builds an empathy map of who a business sells to: what they already pay for, love, hate and want and why it matters, what stops them and how that feels, the from-to transformation they want, the market gap, and a USP, topic and offer. Saves it as Markdown in your project with a small local website to browse every quote and its source, then writes or checks marketing copy against it.",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/merchantprotocol/praxeic-empathy-map",
+  "keywords": [
+    "empathy map",
+    "customer research",
+    "marketing",
+    "voice of customer",
+    "ICP",
+    "USP",
+    "copywriting"
+  ],
+  "author": {
+    "name": "Praxeic",
+    "url": "https://free-ai-employee.praxeic.com/?utm_source=claude_plugin"
+  },
+  "homepage": "https://free-ai-employee.praxeic.com/?utm_source=claude_plugin"
+}
