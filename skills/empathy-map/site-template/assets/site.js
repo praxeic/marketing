@@ -35,6 +35,8 @@
       return /^https?:\/\//i.test(url) ? url : '';
     }
 
+    static plural(n, word) { return `${n} ${word}${n === 1 ? '' : 's'}`; }
+
     static hostOf(url) {
       const m = /^https?:\/\/([^/?#]+)/i.exec(url || '');
       return m ? m[1].replace(/^www\./, '') : '';
@@ -127,7 +129,8 @@
     /** Short list of cited quotes, each linking to its card on the step page. */
     render(ids) {
       const items = (ids || []).map((id) => {
-        const q = this.byId[id];
+        const key = String(id).trim().split(/\s+/).pop();
+        const q = this.byId[key];
         if (!q) return `<li class="missing">${Html.esc(id)}: quote not found in this map</li>`;
         const page = PAGES.find((p) => p.id === q.step);
         return `<li><a class="ref" href="${page ? page.file : ''}#${Html.esc(q.id)}">${Html.esc(q.step)} ${Html.esc(q.id)}</a> <q>${Html.esc(q.text)}</q></li>`;
@@ -137,12 +140,12 @@
   }
 
   class EmotionRenderer {
-    constructor(store) { this.evidence = new Evidence(store); }
+    constructor(store, text) { this.evidence = new Evidence(store); this.text = text; }
 
     rows(entries, keyField, keyLabel, valueField, valueLabel) {
       return entries.map((e) => `<div class="emotion">
-  <div class="emotion-key"><div class="label">${keyLabel}</div><strong>${Html.esc(e[keyField])}</strong></div>
-  <div class="emotion-value"><div class="label">${valueLabel}${e.inference ? ' <span class="inference">inference</span>' : ''}</div><p>${Html.esc(e[valueField])}</p>${this.evidence.render(e.quotes)}</div>
+  <div class="emotion-key"><div class="label">${keyLabel}</div><strong>${this.text.inline(e[keyField])}</strong></div>
+  <div class="emotion-value"><div class="label">${valueLabel}${e.inference ? ' <span class="inference">inference</span>' : ''}</div><p>${this.text.inline(e[valueField])}</p>${this.evidence.render(e.quotes)}</div>
 </div>`).join('');
     }
 
@@ -158,10 +161,10 @@
 
     transformation(t, withQuotes) {
       if (!t || !t.from || !t.to) return '';
-      const side = (cls, label, x) => `<div class="tx-side ${cls}"><div class="label">${label}</div><p class="tx-situation">${Html.esc(x.situation)}</p>${x.feeling ? `<p class="tx-feeling">Feels: ${Html.esc(x.feeling)}</p>` : ''}${withQuotes ? this.evidence.render(x.quotes) : ''}</div>`;
+      const side = (cls, label, x) => `<div class="tx-side ${cls}"><div class="label">${label}</div><p class="tx-situation">${this.text.inline(x.situation)}</p>${x.feeling ? `<p class="tx-feeling">Feels: ${this.text.inline(x.feeling)}</p>` : ''}${withQuotes ? this.evidence.render(x.quotes) : ''}</div>`;
       return `<section class="transformation" id="transformation"><div class="label">The transformation</div>
   <div class="tx-grid">${side('tx-from', 'From', t.from)}<div class="tx-arrow" aria-hidden="true">→</div>${side('tx-to', 'To', t.to)}</div>
-  ${t.statement ? `<p class="tx-statement">${Html.esc(t.statement)}</p>` : ''}
+  ${t.statement ? `<p class="tx-statement">${this.text.inline(t.statement)}</p>` : ''}
   ${withQuotes ? '' : '<p class="muted"><a href="05b-transformation.html">See the quotes behind it</a></p>'}
 </section>`;
     }
@@ -214,7 +217,7 @@
       this.store = store;
       this.text = new TextRenderer(store);
       this.cards = new QuoteCard(this.text);
-      this.emotion = new EmotionRenderer(store);
+      this.emotion = new EmotionRenderer(store, this.text);
     }
 
     render(id) {
@@ -223,19 +226,26 @@
       return this.step(id);
     }
 
+    /** Counts distinct quotes cited by a transformation (it reuses quotes from earlier steps). */
+    citedIn(tx) {
+      if (!tx) return 0;
+      const ids = [].concat((tx.from || {}).quotes || [], (tx.to || {}).quotes || [], tx.quotes || []);
+      return new Set(ids.map((id) => String(id).trim().split(/\s+/).pop())).size;
+    }
+
     overview() {
       const o = this.store.overviewData, t = this.text;
       const total = this.store.allQuotes();
       const rows = PAGES.filter((p) => p.num).map((p) => {
-        const n = this.store.quotesFor(p.id).length;
-        return `<tr><td class="num">${p.num}</td><td><a href="${p.file}">${Html.esc(p.title)}</a></td><td>${Html.esc(p.question)}</td><td class="count">${n ? n + ' quotes' : 'synthesis'}</td></tr>`;
+        const n = p.id === '05b' ? this.citedIn(this.store.get('05b').transformation) : this.store.quotesFor(p.id).length;
+        return `<tr><td class="num">${p.num}</td><td><a href="${p.file}">${Html.esc(p.title)}</a></td><td>${Html.esc(p.question)}</td><td class="count">${n ? Html.plural(n, 'quote') : (['00', '07', '08', '09'].includes(p.id) ? 'synthesis' : '0 quotes')}</td></tr>`;
       }).join('');
       const chain = (o.chain || []).map((c) => `<li><span class="num">${Html.esc(c.step)}</span> ${t.inline(c.text)}</li>`).join('');
       const statement = (label, value) => value ? `<div class="statement"><div class="label">${label}</div><p>${t.inline(value)}</p></div>` : '';
       return `<section class="hero">
   <h1>${Html.esc(o.audience || 'Empathy map')}</h1>
   ${o.intro ? `<p class="lead">${t.inline(o.intro)}</p>` : ''}
-  <div class="stats"><span><b>${total.length}</b> verbatim quotes</span><span><b>${this.store.speakers(total)}</b> speakers</span><span><b>${new Set(total.map((q) => Html.hostOf(q.url))).size}</b> source sites</span></div>
+  <div class="stats"><span>${Html.plural(total.length, 'verbatim quote').replace(/^(\d+)/, '<b>$1</b>')}</span><span>${Html.plural(this.store.speakers(total), 'speaker').replace(/^(\d+)/, '<b>$1</b>')}</span><span><b>${new Set(total.map((q) => Html.hostOf(q.url))).size}</b> source sites</span></div>
 </section>
 ${this.emotion.transformation(this.store.get('05b').transformation, false)}
 ${o.usp ? `<section class="usp"><div class="label">USP</div><p>${t.inline(o.usp)}</p></section>` : ''}
@@ -253,11 +263,11 @@ ${o.gaps && o.gaps.length ? `<section class="card honesty"><h2>Gaps and honesty 
       const quotes = this.store.quotesFor(page.id);
       const themes = (s.themes || []).filter((th) => (th.quotes || []).length);
       const ranking = themes.length ? `<section class="card"><h2>Theme ranking</h2><table class="toc"><thead><tr><th>#</th><th>Theme</th><th>Excerpts</th><th>Speakers</th></tr></thead><tbody>${themes.map((th, i) => `<tr><td class="num">${i + 1}</td><td><a href="#theme-${i + 1}">${Html.esc(th.title)}</a></td><td class="count">${th.quotes.length}</td><td class="count">${this.store.speakers(th.quotes)}</td></tr>`).join('')}</tbody></table></section>` : '';
-      const themeHtml = themes.map((th, i) => `<section class="theme" id="theme-${i + 1}"><h2>${i + 1}. ${Html.esc(th.title)} <span class="muted">${th.quotes.length} excerpts</span></h2>${th.note ? `<p class="muted">${t.inline(th.note)}</p>` : ''}${th.quotes.map((q) => this.cards.render(Object.assign({ step: page.id, theme: th.title }, q), false)).join('')}</section>`).join('');
+      const themeHtml = themes.map((th, i) => `<section class="theme" id="theme-${i + 1}"><h2>${i + 1}. ${Html.esc(th.title)} <span class="muted">${Html.plural(th.quotes.length, 'excerpt')}</span></h2>${th.note ? `<p class="muted">${t.inline(th.note)}</p>` : ''}${th.quotes.map((q) => this.cards.render(Object.assign({ step: page.id, theme: th.title }, q), false)).join('')}</section>`).join('');
       const sections = (s.sections || []).map((sec) => `<section class="card"><h2>${Html.esc(sec.heading)}</h2>${t.paragraphs(sec.text)}</section>`).join('');
       const table = s.table && s.table.rows ? `<section class="card"><table class="toc"><thead><tr>${(s.table.columns || []).map((c) => `<th>${Html.esc(c)}</th>`).join('')}</tr></thead><tbody>${s.table.rows.map((r) => `<tr>${r.map((c) => `<td>${t.inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></section>` : '';
       const empty = !s.essence && !quotes.length && !sections && !s.transformation ? '<section class="card"><p class="muted">This step hasn\'t been written yet.</p></section>' : '';
-      return `<section class="hero"><div class="kicker">Step ${page.num}${s.status ? ' · ' + Html.esc(s.status) : ''}</div><h1>${Html.esc(page.title)}</h1><p class="lead">${Html.esc(page.question)}</p>${quotes.length ? `<div class="stats"><span><b>${quotes.length}</b> quotes</span><span><b>${this.store.speakers(quotes)}</b> speakers</span></div>` : ''}</section>
+      return `<section class="hero"><div class="kicker">Step ${page.num}${s.status ? ' · ' + Html.esc(s.status) : ''}</div><h1>${Html.esc(page.title)}</h1><p class="lead">${Html.esc(page.question)}</p>${quotes.length ? `<div class="stats"><span>${Html.plural(quotes.length, 'quote').replace(/^(\d+)/, '<b>$1</b>')}</span><span>${Html.plural(this.store.speakers(quotes), 'speaker').replace(/^(\d+)/, '<b>$1</b>')}</span></div>` : ''}</section>
 ${s.essence ? `<section class="card"><h2>The essence</h2>${t.paragraphs(s.essence)}${s.topThree && s.topThree.length ? '<h3>Top three</h3>' + t.list(s.topThree, true) : ''}</section>` : ''}
 ${s.summary && s.summary.length ? `<section class="card"><h2>Summary</h2>${t.list(s.summary, true)}</section>` : ''}
 ${this.emotion.transformation(s.transformation, true)}${this.emotion.pains(s.pains)}${this.emotion.meanings(s.meanings)}
@@ -272,7 +282,7 @@ ${empty}${sections}${table}${ranking}${themeHtml}`;
 <section class="filters" role="search">
   <input id="q" type="search" placeholder="Search quotes, sources, themes…" aria-label="Search quotes">
   <select id="step" aria-label="Filter by step"><option value="">All steps</option>${options}</select>
-  <span id="count" class="muted">${all.length} quotes</span>
+  <span id="count" class="muted">${Html.plural(all.length, 'quote')}</span>
 </section>
 <section id="quote-list">${all.map((q) => this.cards.render(q, true)).join('')}</section>`;
     }

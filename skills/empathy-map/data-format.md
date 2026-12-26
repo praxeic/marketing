@@ -80,7 +80,7 @@ EmpathyMap.step({
 
 ### The emotional layer
 
-In `data/04.js` add `meanings`, one per want theme, and in `data/05.js` add `pains`, one per obstacle theme. `desire` and `obstacle` must equal the theme `title` exactly. `quotes` lists quote IDs that already appear in the map. Set `inference` to `true` only when no quote states the feeling.
+In `data/04.js` add `meanings`, one per want theme, and in `data/05.js` add `pains`, one per obstacle theme. `desire` and `obstacle` must equal the theme `title` exactly. `quotes` lists bare quote IDs like `"W03"`, without the step number, that already appear in the map. Set `inference` to `true` only when no quote states the feeling.
 
 ```js
   "meanings": [

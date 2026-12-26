@@ -4,7 +4,7 @@
 
 Empathy Map is a plugin for Claude and for ChatGPT / Codex. Tell it who you sell to and what you offer. It researches what those customers already say in public (forums, Reddit, reviews, Hacker News) about the products and services they pay for in your category, collects their words verbatim with a link to every source, and walks one proven method in order:
 
-**ICP → category spend → loves → hates → wants → obstacle → market gap → USP, topic and offer → content topics**
+**ICP → category spend → loves → hates → wants and why they matter → obstacle and how it feels → transformation → market gap → USP, topic and offer → content topics**
 
 You get the whole map as Markdown files in your project, plus a small website you open straight from your computer to browse each step and search every quote. Later, ask it to write an ad, a headline or an email, or to check a page of copy against what your customer really says. It cites the quotes behind every point.
 
@@ -63,8 +63,9 @@ empathy-map/independent-coffee-shop-owners/
   01-category-spend.md     what they already pay for, and how much
   02-loves.md              what they love about it, in their words
   03-hates.md              what they hate about it
-  04-wants.md              what they actually want
-  05-obstacle.md           what stops them
+  04-wants.md              what they actually want, and why it matters to them
+  05-obstacle.md           what stops them, and how that feels
+  05b-transformation.md    from where they are to where they want to be, in their words
   07-market-gap.md         what's missing
   08-USP.md                the USP, topic statement, offer and five-second test
   09-content-topics.md     FAQs, gateway topics, hottest pains

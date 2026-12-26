@@ -1,7 +1,7 @@
 {
   "name": "empathy-map",
   "version": "0.1.0",
-  "description": "Customer research from real public quotes. Builds an empathy map of who a business sells to: what they already pay for, love, hate and want, what stops them, the market gap, and a USP, topic and offer. Saves it as Markdown in your project with a small local website to browse every quote and its source, then writes or checks marketing copy against it.",
+  "description": "Customer research from real public quotes. Builds an empathy map of who a business sells to: what they already pay for, love, hate and want and why it matters, what stops them and how that feels, the from-to transformation they want, the market gap, and a USP, topic and offer. Saves it as Markdown in your project with a small local website to browse every quote and its source, then writes or checks marketing copy against it.",
   "license": "Apache-2.0",
   "repository": "https://github.com/merchantprotocol/praxeic-empathy-map",
   "keywords": [
@@ -22,7 +22,7 @@
   "interface": {
     "displayName": "Empathy Map",
     "shortDescription": "Customer research from quotes",
-    "longDescription": "Empathy Map researches what your customers already say in public about the products and services they pay for in your category, and turns it into a map you can act on. It follows one method in order: ICP, category spend, loves, hates, wants, obstacle, market gap, then a USP, topic and offer, plus content topics. Every quote is copied word for word from a public page and keeps its source link, platform and date. The map is saved as Markdown files in your project, with a small website that opens straight from disk so you can browse each step and search every quote. Later, ask it to write an ad, headline or email, or to check a page of copy against what your customer actually says, and it cites the quotes behind every point. It uses only your AI's own web search; it has no account, no server and collects no data.",
+    "longDescription": "Empathy Map researches what your customers already say in public about the products and services they pay for in your category, and turns it into a map you can act on. It follows one method in order: ICP, category spend, loves, hates, wants and why they matter, obstacle and how it feels, the from-to transformation, market gap, then a USP, topic and offer, plus content topics. Every quote is copied word for word from a public page and keeps its source link, platform and date. The map is saved as Markdown files in your project, with a small website that opens straight from disk so you can browse each step and search every quote. Later, ask it to write an ad, headline or email, or to check a page of copy against what your customer actually says, and it cites the quotes behind every point. It uses only your AI's own web search; it has no account, no server and collects no data.",
     "developerName": "Praxeic",
     "category": "Productivity",
     "capabilities": [
