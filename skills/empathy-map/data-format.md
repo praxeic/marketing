@@ -9,8 +9,9 @@ The website in `site/` reads its content from plain JavaScript files in `site/da
 | `data/01.js` | Category spend |
 | `data/02.js` | Loves |
 | `data/03.js` | Hates |
-| `data/04.js` | Wants |
-| `data/05.js` | Obstacle |
+| `data/04.js` | Wants and meaning |
+| `data/05.js` | Obstacle and emotional pain |
+| `data/05b.js` | Transformation |
 | `data/07.js` | Market gap |
 | `data/08.js` | USP, topic and offer |
 | `data/09.js` | Content topics |
@@ -76,6 +77,42 @@ EmpathyMap.step({
   }
 });
 ```
+
+### The emotional layer
+
+In `data/04.js` add `meanings`, one per want theme, and in `data/05.js` add `pains`, one per obstacle theme. `desire` and `obstacle` must equal the theme `title` exactly. `quotes` lists quote IDs that already appear in the map. Set `inference` to `true` only when no quote states the feeling.
+
+```js
+  "meanings": [
+    { "desire": "A business that runs without me", "meaning": "Family time and freedom: they want to be present at home without the shop falling apart.", "quotes": ["W03", "W07"], "inference": false }
+  ],
+```
+
+```js
+  "pains": [
+    { "obstacle": "Everything runs through the owner", "pain": "Exhaustion and loneliness: nobody else can catch what breaks.", "quotes": ["O02", "O12"], "inference": false }
+  ],
+```
+
+### data/05b.js (transformation)
+
+```js
+EmpathyMap.step({
+  "id": "05b",
+  "essence": "One or two sentences.",
+  "transformation": {
+    "from": { "situation": "Everything runs through me", "feeling": "Exhausted and alone", "quotes": ["O02", "O35"] },
+    "to": { "situation": "I can take a Tuesday off and nothing breaks", "feeling": "Free, and proud of a business that works", "quotes": ["W03"] },
+    "statement": "From \"everything runs through me\" to \"if I can take a Tuesday off and nothing breaks, that is success.\""
+  },
+  "sections": [],
+  "themes": []
+});
+```
+
+Put any quotes that are new in this step (IDs T01, T02 ...) in `themes`, like a research step. The overview shows the transformation at the top, so you don't repeat it in `map.js`.
+
+### Notes
 
 - Research steps (01 to 05) fill `themes` with every quote. `sections` holds "How to read this" and anything else worth saying.
 - ICP (00) and the synthesis steps (07, 08, 09) leave `themes` empty and use `sections`. Step 08 can put its claims table in `table`; step 09 puts its topic list in `table`. `table` is optional everywhere.
