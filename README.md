@@ -78,6 +78,7 @@ There's no step 06. That's part of the method.
 
 - It researches the **category**, never your own product, so your product can't steer the evidence.
 - Quotes are **verbatim**, copied from pages it actually opened, each with the source link, platform and date.
+- When a site blocks plain fetching (Reddit, Trustpilot, G2, Capterra and others), it opens the public page with whatever browser tool your AI has (Claude in Chrome, computer use, the ChatGPT agent browser or a browser MCP server) and copies quotes from the rendered page. It never solves a CAPTCHA or works around a bot check, asks you before going past a login wall, never posts, votes or messages, and keeps a slow pace. With no browser tool, it lists the skipped sites in the map's honesty notes and carries on.
 - Vendors, founders promoting their own product, agencies and shills are left out.
 - Counts are excerpts, not a survey.
 - Every map ends with an honest list of what it couldn't check, including a re-check of quote links.
