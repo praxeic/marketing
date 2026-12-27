@@ -66,7 +66,7 @@ EmpathyMap.step({
           "platform": "Reddit r/smallbusiness",
           "author": "u/handle",
           "date": "YYYY-MM-DD",
-          "context": "thread: the thread or review title"
+          "context": "thread: the thread or review title; via browser, accessed YYYY-MM-DD (only when the page was read in a browser)"
         }
       ]
     }

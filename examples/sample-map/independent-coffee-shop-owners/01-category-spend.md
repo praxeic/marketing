@@ -11,7 +11,7 @@ The biggest money line in a small coffee shop is the owner's own unpaid time: th
 **Top three**
 1. **The owner's own pay and unpaid hours** (3 excerpts). “So, we needed to make $4k a month to keep our doors open ( a bit much and I’ll get into that later). I needed to get $3k to pay my bills at home. So in order for me to work this job and keep the doors open, I needed at least $7k a month net. That meant 9.5k gross per month or $315 per day.” (01 S09)
 2. **Card processing, POS and hardware** (3 excerpts). “I’m paying less monthly in processing now, than I did 13 years ago when I opened! In that time, we have grown our business 600%. There’s no financing of equipment, no per swipe charge, no monthly fee.” (01 S01)
-3. **Product, rent and stop-gap loans** (3 excerpts). “I borrowed $9k in hopes of getting us through the winter and into the summer.” (01 S10)
+3. **Product, rent and stop-gap loans** (4 excerpts). “I borrowed $9k in hopes of getting us through the winter and into the summer.” (01 S10)
 
 ## Summary
 
@@ -23,7 +23,7 @@ The biggest money line in a small coffee shop is the owner's own unpaid time: th
 6. When the season turns, the stop-gap is a loan (01 S10).
 7. Payroll and tax mistakes cost twice: late fees plus paying the old accountant to fix it (01 S04).
 8. The rule of thumb owners quote leaves 15 percent to take home (01 S06).
-9. Evidence limits: 11 excerpts from 9 speakers, from Apple App Store reviews, Hacker News, two owner essays and one owner interview. No excerpt states a monthly price for a bookkeeper; the accountant shows up only at tax time.
+9. Evidence limits: 13 excerpts from 11 speakers, from Apple App Store reviews, Hacker News, two owner essays, one owner interview, one Reddit post and one Trustpilot review (the last two read through a browser). The only bookkeeping price is one Reddit poster weighing a ~$750 a month freelance finance partner (01 S12); the accountant otherwise shows up only at tax time.
 
 ## How to read this
 
@@ -35,54 +35,12 @@ The biggest money line in a small coffee shop is the owner's own unpaid time: th
 
 | # | Theme | Excerpts | Speakers |
 |---|---|---|---|
-| 1 | The owner's own pay and unpaid hours | 3 | 3 |
-| 2 | Card processing, POS and hardware | 3 | 3 |
-| 3 | Product, rent and stop-gap loans | 3 | 3 |
-| 4 | Payroll, taxes and the accountant | 2 | 2 |
+| 1 | Product, rent and stop-gap loans | 4 | 4 |
+| 2 | The owner's own pay and unpaid hours | 3 | 3 |
+| 3 | Card processing, POS and hardware | 3 | 3 |
+| 4 | Payroll, taxes and the accountant | 3 | 3 |
 
-## 1. The owner's own pay and unpaid hours — 3 excerpts / 3 speakers
-
-_Ranked first because it is the largest money line in these quotes: a full-time wage the owner doesn't take._
-
-**S09** · Owner essay, Green Joe Coffee School blog · Vincent LaVolpa (former owner, Helix Coffee & Yoga, Albuquerque NM) · 2019-08-19 · essay: Why I closed my Coffee Shop
-
-> So, we needed to make $4k a month to keep our doors open ( a bit much and I’ll get into that later). I needed to get $3k to pay my bills at home. So in order for me to work this job and keep the doors open, I needed at least $7k a month net. That meant 9.5k gross per month or $315 per day.
-
-[Source](https://greenjoecoffeeschool.com/news/why-i-closed-my-coffee-shop/)
-
-**S11** · Owner essay, Slate · Michael Idov (former cafe owner, New York) · 2005-12-29 · essay: My coffeehouse nightmare
-
-> My wife Lily and I could work there, full-time, save on the payroll, and gerrymander the rest of the budget to allow for lower sales.
-
-[Source](https://slate.com/human-interest/2005/12/my-coffeehouse-nightmare.html)
-
-**S05** · Owner interview, Yahoo News · Powers (owner, Made Coffee, Avon SD) · 2025-10-27 · interview quoted in news article
-
-> "You'll wear every hat — owner, janitor, bookkeeper, marketer, barista,"
-
-[Source](https://www.yahoo.com/news/articles/made-coffee-brings-faith-purpose-235200861.html)
-
-## 2. Card processing, POS and hardware — 3 excerpts / 3 speakers
-
-**S01** · Apple App Store review, Square Point of Sale (POS) app · Wild Billy's Circus · 2019-02-02 · review: Easiest and cheapest! (5 stars)
-
-> I’m paying less monthly in processing now, than I did 13 years ago when I opened! In that time, we have grown our business 600%. There’s no financing of equipment, no per swipe charge, no monthly fee.
-
-[Source](https://itunes.apple.com/us/rss/customerreviews/page=5/id=335393788/sortBy=mostHelpful/json)
-
-**S02** · Hacker News · sown · 2012-08-08 · thread: Starbucks Chooses Square for Payments
-
-> one of the more annoying parts is dealing with the credit card machine and merchant vendors. The rates were always high, the machines were kind of confusing to use and were expensive.
-
-[Source](https://news.ycombinator.com/item?id=4353911)
-
-**S03** · Apple App Store review, Square Point of Sale (POS) app · nickname number1 · 2023-05-20 · review: Deactivated (1 stars)
-
-> I already spent a large amount of our funds on the square equipment.
-
-[Source](https://itunes.apple.com/us/rss/customerreviews/page=1/id=335393788/sortBy=mostHelpful/json)
-
-## 3. Product, rent and stop-gap loans — 3 excerpts / 3 speakers
+## 1. Product, rent and stop-gap loans — 4 excerpts / 4 speakers
 
 **S07** · Hacker News · jMyles · 2017-05-01 · thread: Cafe owners are pulling the plug on WiFi
 
@@ -106,7 +64,55 @@ _Ranked first because it is the largest money line in these quotes: a full-time 
 
 [Source](https://greenjoecoffeeschool.com/news/why-i-closed-my-coffee-shop/)
 
-## 4. Payroll, taxes and the accountant — 2 excerpts / 2 speakers
+**S13** · Trustpilot review, Square US · Bombshell Girl · 2023-03-15 · review: A loyal mega-fan of Square for 7 years! (coffee shop owner, 7 years on Square); via browser, accessed 2026-12-27
+
+> I also took out a loan to help get me through 9 months of construction outside my back door which hurt my sales. Helped keep my doors open!
+
+[Source](https://www.trustpilot.com/reviews/6412863f74a15da3fb07e050)
+
+## 2. The owner's own pay and unpaid hours — 3 excerpts / 3 speakers
+
+_Ranked first because it is the largest money line in these quotes: a full-time wage the owner doesn't take._
+
+**S09** · Owner essay, Green Joe Coffee School blog · Vincent LaVolpa (former owner, Helix Coffee & Yoga, Albuquerque NM) · 2019-08-19 · essay: Why I closed my Coffee Shop
+
+> So, we needed to make $4k a month to keep our doors open ( a bit much and I’ll get into that later). I needed to get $3k to pay my bills at home. So in order for me to work this job and keep the doors open, I needed at least $7k a month net. That meant 9.5k gross per month or $315 per day.
+
+[Source](https://greenjoecoffeeschool.com/news/why-i-closed-my-coffee-shop/)
+
+**S11** · Owner essay, Slate · Michael Idov (former cafe owner, New York) · 2005-12-29 · essay: My coffeehouse nightmare
+
+> My wife Lily and I could work there, full-time, save on the payroll, and gerrymander the rest of the budget to allow for lower sales.
+
+[Source](https://slate.com/human-interest/2005/12/my-coffeehouse-nightmare.html)
+
+**S05** · Owner interview, Yahoo News · Powers (owner, Made Coffee, Avon SD) · 2025-10-27 · interview quoted in news article
+
+> "You'll wear every hat — owner, janitor, bookkeeper, marketer, barista,"
+
+[Source](https://www.yahoo.com/news/articles/made-coffee-brings-faith-purpose-235200861.html)
+
+## 3. Card processing, POS and hardware — 3 excerpts / 3 speakers
+
+**S01** · Apple App Store review, Square Point of Sale (POS) app · Wild Billy's Circus · 2019-02-02 · review: Easiest and cheapest! (5 stars)
+
+> I’m paying less monthly in processing now, than I did 13 years ago when I opened! In that time, we have grown our business 600%. There’s no financing of equipment, no per swipe charge, no monthly fee.
+
+[Source](https://itunes.apple.com/us/rss/customerreviews/page=5/id=335393788/sortBy=mostHelpful/json)
+
+**S02** · Hacker News · sown · 2012-08-08 · thread: Starbucks Chooses Square for Payments
+
+> one of the more annoying parts is dealing with the credit card machine and merchant vendors. The rates were always high, the machines were kind of confusing to use and were expensive.
+
+[Source](https://news.ycombinator.com/item?id=4353911)
+
+**S03** · Apple App Store review, Square Point of Sale (POS) app · nickname number1 · 2023-05-20 · review: Deactivated (1 stars)
+
+> I already spent a large amount of our funds on the square equipment.
+
+[Source](https://itunes.apple.com/us/rss/customerreviews/page=1/id=335393788/sortBy=mostHelpful/json)
+
+## 4. Payroll, taxes and the accountant — 3 excerpts / 3 speakers
 
 _Thin: only two excerpts. The accountant appears as someone you pay to clean up, not someone who helps through the year._
 
@@ -121,5 +127,12 @@ _Thin: only two excerpts. The accountant appears as someone you pay to clean up,
 > Rent should take up no more than 25 percent of your revenue, another 25 percent should go toward payroll, and 35 percent should go toward the product. The remaining 15 percent is what you take home.
 
 [Source](https://slate.com/human-interest/2005/12/my-coffeehouse-nightmare.html)
+
+
+**S12** · Reddit r/smallbusiness · u/Illustrious_Big_3211 · 2026-02-15 · thread: Cafe owners: bookkeeping vs “finance partner", what’s actually worth it? (asking cafe owners with 1–3 locations; the poster’s own shop isn’t described); via browser, accessed 2026-12-27
+
+> I have an opportunity to hire someone (freelance) and I’m trying to decide if most cafes benefit more from basic bookkeeping coverage, or from someone who acts like a finance partner (helps translate numbers into actions-pricing, waste, menu mix, labor efficiency, etc.), with his cost per month ~$750.
+
+[Source](https://www.reddit.com/r/smallbusiness/comments/1r5i1r7/cafe_owners_bookkeeping_vs_finance_partner_whats/)
 
 <sub>[← 00 ICP](00-ICP.md) · [Index](README.md) · [02 Loves →](02-loves.md)</sub>

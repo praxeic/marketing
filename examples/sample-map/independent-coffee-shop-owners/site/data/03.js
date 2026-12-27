@@ -3,7 +3,7 @@ EmpathyMap.step({
  "status": "",
  "essence": "They hate it when the tools they depend on change or fail during service, and when their own money is held with no human to talk to. Payroll taxes done wrong is the sharpest hate in the money category.",
  "topThree": [
-  "Updates that break what I rely on (4 excerpts). “They just updated it and now the chart no longer has the dollar amounts in $100s along the y axis.  It just labels the biggest hour of the day and you are supposed to infer or intuit what the smaller lines are.” (03 H05)",
+  "Updates that break what I rely on (5 excerpts). “They just updated it and now the chart no longer has the dollar amounts in $100s along the y axis.  It just labels the biggest hour of the day and you are supposed to infer or intuit what the smaller lines are.” (03 H05)",
   "Tools not built for a coffee line (4 excerpts). “I run a cafe a when you have a line of people you don't have time to plug in all the necessary info ie: address , or email you have to keep the line moving.” (03 H08)",
   "Our money held and no human to call (3 excerpts). “My account was flagged and I’m confused why. I just will be selling coffee. I haven’t even sold anything at all though because we don't open until June 1st. I can’t even get ahold of a real person to try and get this fixed. Its been days and I got nothing.” (03 H01)"
  ],
@@ -13,7 +13,7 @@ EmpathyMap.step({
   "Having money held is the deepest hate: an account flagged before opening, with no real person to call (03 H01, 03 H02).",
   "Escalation goes nowhere (03 H04).",
   "A payroll service that was supposed to pay all taxes didn't, and the owner paid late fees and the old accountant (03 H03).",
-  "Evidence limits: 12 excerpts from 10 speakers, 11 from Apple App Store reviews and 1 from Hacker News. Reviews of bookkeeping services by coffee shop owners were not found on sources I could open."
+  "Evidence limits: 14 excerpts from 12 speakers: 11 from Apple App Store reviews, 2 from Trustpilot (read through a browser) and 1 from Hacker News. One Trustpilot owner hates the two accountants who ran payroll before (03 H13); reviews of bookkeeping services by coffee shop owners were not found."
  ],
  "sections": [
   {
@@ -61,6 +61,15 @@ EmpathyMap.step({
      "author": "Scottie45030",
      "date": "2022-11-06",
      "context": "review: Good overall! (4 stars)"
+    },
+    {
+     "id": "H14",
+     "text": "The limiting and crippling factor with that POS system was that it was iPad based. Whenever Apple would release an update, our staff was prompted to update the iPad, even though the POS system wasn’t ready to operate on the updated version.",
+     "url": "https://www.trustpilot.com/reviews/6441720c746ca7dfea0d649b",
+     "platform": "Trustpilot review, Toast",
+     "author": "Brian",
+     "date": "2023-04-20",
+     "context": "review: Toast has been fantastic and has given us tools to compete with corporate brands. (coffee shop owner on the iPad POS they used before Toast; review marked Verified, may be invited); via browser, accessed 2026-12-27"
     }
    ]
   },
@@ -141,7 +150,7 @@ EmpathyMap.step({
   },
   {
    "title": "Payroll and taxes done wrong",
-   "note": "One excerpt, but it is the hate closest to the category being researched. See also (01 S04).",
+   "note": "Two excerpts, but it is the hate closest to the category being researched. See also (01 S04).",
    "quotes": [
     {
      "id": "H03",
@@ -151,6 +160,15 @@ EmpathyMap.step({
      "author": "claydog312",
      "date": "2022-03-08",
      "context": "review: Long time user now considering other options (2 stars)"
+    },
+    {
+     "id": "H13",
+     "text": "This is such a relief to me after having gone with two different accountants before using Square. Both of the accountants were very expensive and did not do nearly as good a job, not as reliable, nor as easy as Square.",
+     "url": "https://www.trustpilot.com/reviews/6412863f74a15da3fb07e050",
+     "platform": "Trustpilot review, Square US",
+     "author": "Bombshell Girl",
+     "date": "2023-03-15",
+     "context": "review: A loyal mega-fan of Square for 7 years! (coffee shop owner on why they moved payroll off two accountants); via browser, accessed 2026-12-27"
     }
    ]
   }

@@ -3,9 +3,9 @@ EmpathyMap.step({
  "status": "",
  "essence": "They love tools that just work during a rush and let them check the numbers from anywhere. The strongest love quote is about freedom: reviewing daily numbers from a hockey rink.",
  "topThree": [
-  "It just works for a small shop (3 excerpts). “It’s a perfect fit for my coffee shop team, and I can’t imagine a team it wouldn’t be perfect for!” (02 L10)",
+  "It just works for a small shop (4 excerpts). “It’s a perfect fit for my coffee shop team, and I can’t imagine a team it wouldn’t be perfect for!” (02 L10)",
   "My numbers and payroll, from anywhere (2 excerpts). “I can access time cards, review punches, and generate a payroll report all for free, anywhere in the world. I was reviewing daily numbers just now while at a hockey rink waiting for a game to start, when I started this review!” (02 L01)",
-  "Low fees that let us grow (2 excerpts). “Square has changed my entire business model.” (02 L02)"
+  "Low fees that let us grow (3 excerpts). “Square has changed my entire business model.” (02 L02)"
  ],
  "summary": [
   "Seeing time cards, payroll reports and daily numbers from anywhere is the most vivid love (02 L01).",
@@ -14,7 +14,7 @@ EmpathyMap.step({
   "Scheduling apps take a weekly chore off the owner (02 L03, 02 L04).",
   "A card reader that also keeps the receipts is loved for doing two jobs (02 L05).",
   "One owner's love is for the business itself: good coffee and patience get you to positive cash flow (02 L07).",
-  "Evidence limits: 10 excerpts from 9 speakers, 9 of them Apple App Store reviews of POS, payroll and scheduling apps, plus one Hacker News comment. Nobody in this sample praises a bookkeeper or accountant."
+  "Evidence limits: 12 excerpts from 11 speakers: 9 Apple App Store reviews of POS, payroll and scheduling apps, 2 Trustpilot reviews of Square (read through a browser) and one Hacker News comment. Nobody in this sample praises a bookkeeper or accountant."
  ],
  "sections": [
   {
@@ -53,30 +53,15 @@ EmpathyMap.step({
      "author": "jsw-kew",
      "date": "2021-09-30",
      "context": "review: An app built for team success! (5 stars)"
-    }
-   ]
-  },
-  {
-   "title": "My numbers and payroll, from anywhere",
-   "note": "",
-   "quotes": [
-    {
-     "id": "L01",
-     "text": "I can access time cards, review punches, and generate a payroll report all for free, anywhere in the world. I was reviewing daily numbers just now while at a hockey rink waiting for a game to start, when I started this review!",
-     "url": "https://itunes.apple.com/us/rss/customerreviews/page=5/id=335393788/sortBy=mostHelpful/json",
-     "platform": "Apple App Store review, Square Point of Sale (POS) app",
-     "author": "Wild Billy's Circus",
-     "date": "2019-02-02",
-     "context": "review: Easiest and cheapest! (5 stars)"
     },
     {
-     "id": "L05",
-     "text": "It is perfect for my coffee business. No one carries cash any more so I can whip out my GoPay and not have to worry about that person having cash. Also it keeps track of all my receipts.",
-     "url": "https://itunes.apple.com/us/rss/customerreviews/page=9/id=324389392/sortBy=mostHelpful/json",
-     "platform": "Apple App Store review, QuickBooks GoPayment POS app",
-     "author": "Pschertz",
-     "date": "2013-07-14",
-     "context": "review: Great App (4 stars)"
+     "id": "L12",
+     "text": "The fees may be a little higher than other credit card processing companies, but you are paying for dependable service, which is the fast paced restaurant industry is more than worth it.",
+     "url": "https://www.trustpilot.com/reviews/61029f01f9f487044c4bc8d1",
+     "platform": "Trustpilot review, Square US",
+     "author": "Kendra DeSandre",
+     "date": "2021-07-29",
+     "context": "review: Dependable service (grew from a coffee stand into a cafe; unprompted review); via browser, accessed 2026-12-27"
     }
    ]
   },
@@ -101,6 +86,39 @@ EmpathyMap.step({
      "author": "RiclisJ",
      "date": "2013-04-24",
      "context": "review: Beans (5 stars)"
+    },
+    {
+     "id": "L11",
+     "text": "I believe Square charges a fair rate for the time-saving services it offers to small business owners, like me, who have little time and can't afford hire staff to help resolve even small issues.",
+     "url": "https://www.trustpilot.com/reviews/5e7e450f3c93ae031454b586",
+     "platform": "Trustpilot review, Square US",
+     "author": "P Conti",
+     "date": "2020-03-27",
+     "context": "review: Small-Business Friendly Platform (owns a small coffee shop; unprompted review); via browser, accessed 2026-12-27"
+    }
+   ]
+  },
+  {
+   "title": "My numbers and payroll, from anywhere",
+   "note": "",
+   "quotes": [
+    {
+     "id": "L01",
+     "text": "I can access time cards, review punches, and generate a payroll report all for free, anywhere in the world. I was reviewing daily numbers just now while at a hockey rink waiting for a game to start, when I started this review!",
+     "url": "https://itunes.apple.com/us/rss/customerreviews/page=5/id=335393788/sortBy=mostHelpful/json",
+     "platform": "Apple App Store review, Square Point of Sale (POS) app",
+     "author": "Wild Billy's Circus",
+     "date": "2019-02-02",
+     "context": "review: Easiest and cheapest! (5 stars)"
+    },
+    {
+     "id": "L05",
+     "text": "It is perfect for my coffee business. No one carries cash any more so I can whip out my GoPay and not have to worry about that person having cash. Also it keeps track of all my receipts.",
+     "url": "https://itunes.apple.com/us/rss/customerreviews/page=9/id=324389392/sortBy=mostHelpful/json",
+     "platform": "Apple App Store review, QuickBooks GoPayment POS app",
+     "author": "Pschertz",
+     "date": "2013-07-14",
+     "context": "review: Great App (4 stars)"
     }
    ]
   },

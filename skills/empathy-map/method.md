@@ -152,5 +152,5 @@ From the evidence: the questions they ask over and over (FAQs), gateway topics t
 ## Read it in order (table: #, step, what it answers, evidence count)
 There's no 06, same as the method.
 ## Method (the rules you followed)
-## Gaps and honesty notes (sources used and not used, URL re-check result, geography, skews)
+## Gaps and honesty notes (sources used and not used, sites reached only through the browser, sites skipped because they blocked plain fetching or needed a login (and what happened), URL re-check result, geography, skews)
 ```

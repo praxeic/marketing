@@ -4,7 +4,7 @@ EmpathyMap.step({
  "essence": "They want a shop they're proud of that doesn't eat their family time. Underneath that is a practical want: to see the money in real time and keep enough of a cushion to staff properly.",
  "topThree": [
   "A place I'm proud of (5 excerpts). “I am proud of what I built. I bought an empty commercial building, took a chance on myself, and created a place where thousands of conversations happened over cups of coffee. For a little while, this little corner of Main Street became a gathering place. That’s something I’ll always be grateful for.” (04 W10)",
-  "My time and family back (3 excerpts). “Wife works in the evening. Husband in the morning. When is family time?” (04 W06)",
+  "My time and family back (4 excerpts). “Wife works in the evening. Husband in the morning. When is family time?” (04 W06)",
   "See the money in real time (3 excerpts). “I like being friendly, but I’m not logging into a business app to stare at the giant HELLO, I trying to use it to make real-time decisions.” (04 W02)"
  ],
  "summary": [
@@ -14,7 +14,7 @@ EmpathyMap.step({
   "They want a cushion: reserves that cover staff and rent (04 W09), and enough money to hire early (04 W08).",
   "They want tools that fit a small cafe: calendar sync, simple customer credits (04 W04, 04 W14).",
   "Realized: one owner already had cash reserves to pay staff and rent for a month when they closed their doors in March 2020 (04 W09).",
-  "Evidence limits: 15 excerpts from 10 speakers. Five come from owners who were closing, quoted in local news, so pride and loss are over-represented."
+  "Evidence limits: 16 excerpts from 11 speakers, one of them a Reddit post read through a browser. Five come from owners who were closing, quoted in local news, so pride and loss are over-represented."
  ],
  "sections": [
   {
@@ -104,6 +104,15 @@ EmpathyMap.step({
      "author": "Vincent LaVolpa (former owner, Helix Coffee & Yoga, Albuquerque NM)",
      "date": "2019-08-19",
      "context": "essay: Why I closed my Coffee Shop"
+    },
+    {
+     "id": "W16",
+     "text": "I currently only work 10-20 hrs per week. The staff covers each others vacation. All the inventory is onsite and everything is delivered to the store. A shift leader uses an iPad to do all ordering. The only thing I truly do is make sure the schedule is done, deal with emergencies when they happen, and pay bills.",
+     "url": "https://www.reddit.com/r/smallbusiness/comments/1xqhiab/coffee_shop_sell_or_keep/",
+     "platform": "Reddit r/smallbusiness",
+     "author": "u/DifferentFootball115",
+     "date": "2026-11-07",
+     "context": "thread: Coffee Shop Sell or Keep (US east coast beach-town owner whose shop now runs on systems and shift leaders); via browser, accessed 2026-12-27"
     }
    ]
   },
