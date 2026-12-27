@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1 — 2026-12-27
+
+- Listing copy now leads with what you get: every plugin and marketplace description, and the README headline, open with "Know exactly what to say to get your customers to want to buy your stuff." The Codex short description (30-character limit) reads "Know exactly what to say". No skill, method or sample changes.
+
 ## 0.2.0 — 2026-12-26
 
 - Browser fallback for blocked sites. The research step fetches normally first; when a site answers 403 or 429, shows a bot check, or sends only a JavaScript shell (as Reddit, Trustpilot, G2 and Capterra did in the first sample run), it opens the public page with the host AI's browser tool and copies quotes verbatim from the rendered page, recording the URL and "via browser, accessed <date>". Same quote-confirmation rules as every other source.

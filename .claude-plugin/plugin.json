@@ -1,7 +1,7 @@
 {
   "name": "empathy-map",
-  "version": "0.2.0",
-  "description": "Customer research from real public quotes. Builds an empathy map of who a business sells to: what they already pay for, love, hate and want and why it matters, what stops them and how that feels, the from-to transformation they want, the market gap, and a USP, topic and offer. Saves it as Markdown in your project with a small local website to browse every quote and its source, then writes or checks marketing copy against it.",
+  "version": "0.2.1",
+  "description": "Know exactly what to say to get your customers to want to buy your stuff. It collects what your customers already say on public pages, word for word with a link to every source, and turns it into an empathy map you can browse as a small local website. Then it writes or checks your copy and cites the quotes behind every point.",
   "license": "Apache-2.0",
   "repository": "https://github.com/merchantprotocol/praxeic-empathy-map",
   "keywords": [
