@@ -5,15 +5,15 @@
     "url": "https://free-ai-employee.praxeic.com/?utm_source=claude_plugin"
   },
   "metadata": {
-    "description": "Empathy Map by Praxeic: customer research from real public quotes, with a local website to browse it.",
-    "version": "0.2.0"
+    "description": "Know exactly what to say to get your customers to want to buy your stuff. Empathy Map by Praxeic turns your customers' own public words into an empathy map and copy that cites them.",
+    "version": "0.2.1"
   },
   "plugins": [
     {
       "name": "empathy-map",
       "source": "./",
-      "description": "Build an empathy map of your customers from verbatim public quotes, then write or check copy against it.",
-      "version": "0.2.0",
+      "description": "Know exactly what to say to get your customers to want to buy your stuff. It builds an empathy map from your customers' own words on public pages, then writes or checks copy against it.",
+      "version": "0.2.1",
       "category": "marketing",
       "keywords": [
         "empathy map",

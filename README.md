@@ -1,6 +1,6 @@
 # Empathy Map
 
-**Know what your customers actually say, in their own words.**
+**Know exactly what to say to get your customers to want to buy your stuff.**
 
 Empathy Map is a plugin for Claude and for ChatGPT / Codex. Tell it who you sell to and what you offer. It researches what those customers already say in public (forums, Reddit, reviews, Hacker News) about the products and services they pay for in your category, collects their words verbatim with a link to every source, and walks one proven method in order:
 
