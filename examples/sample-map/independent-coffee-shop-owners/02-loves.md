@@ -124,4 +124,3 @@ _About the business, not a tool. Kept because it shows what owners believe gets 
 [Source](https://news.ycombinator.com/item?id=14238586)
 
 <sub>[← 01 Category spend](01-category-spend.md) · [Index](README.md) · [03 Hates →](03-hates.md)</sub>
-

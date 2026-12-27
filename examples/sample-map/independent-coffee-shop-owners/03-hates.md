@@ -117,7 +117,7 @@ They hate it when the tools they depend on change or fail during service, and wh
 
 ## 4. Payroll and taxes done wrong — 2 excerpts / 2 speakers
 
-_One excerpt, but it is the hate closest to the category being researched. See also (01 S04)._
+_Two excerpts, but it is the hate closest to the category being researched. See also (01 S04)._
 
 **H03** · Apple App Store review, Square Point of Sale (POS) app · claydog312 · 2022-03-08 · review: Long time user now considering other options (2 stars)
 
@@ -125,7 +125,6 @@ _One excerpt, but it is the hate closest to the category being researched. See a
 
 [Source](https://itunes.apple.com/us/rss/customerreviews/page=5/id=335393788/sortBy=mostHelpful/json)
 
-<sub>[← 02 Loves](02-loves.md) · [Index](README.md) · [04 Wants →](04-wants.md)</sub>
 
 **H13** · Trustpilot review, Square US · Bombshell Girl · 2023-03-15 · review: A loyal mega-fan of Square for 7 years! (coffee shop owner on why they moved payroll off two accountants); via browser, accessed 2026-12-27
 
@@ -133,3 +132,4 @@ _One excerpt, but it is the hate closest to the category being researched. See a
 
 [Source](https://www.trustpilot.com/reviews/6412863f74a15da3fb07e050)
 
+<sub>[← 02 Loves](02-loves.md) · [Index](README.md) · [04 Wants →](04-wants.md)</sub>

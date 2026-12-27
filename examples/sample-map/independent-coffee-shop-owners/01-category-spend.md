@@ -128,7 +128,6 @@ _Thin: only two excerpts. The accountant appears as someone you pay to clean up,
 
 [Source](https://slate.com/human-interest/2005/12/my-coffeehouse-nightmare.html)
 
-<sub>[← 00 ICP](00-ICP.md) · [Index](README.md) · [02 Loves →](02-loves.md)</sub>
 
 **S12** · Reddit r/smallbusiness · u/Illustrious_Big_3211 · 2026-02-15 · thread: Cafe owners: bookkeeping vs “finance partner", what’s actually worth it? (asking cafe owners with 1–3 locations; the poster’s own shop isn’t described); via browser, accessed 2026-12-27
 
@@ -136,3 +135,4 @@ _Thin: only two excerpts. The accountant appears as someone you pay to clean up,
 
 [Source](https://www.reddit.com/r/smallbusiness/comments/1r5i1r7/cafe_owners_bookkeeping_vs_finance_partner_whats/)
 
+<sub>[← 00 ICP](00-ICP.md) · [Index](README.md) · [02 Loves →](02-loves.md)</sub>

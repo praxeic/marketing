@@ -150,7 +150,7 @@ EmpathyMap.step({
   },
   {
    "title": "Payroll and taxes done wrong",
-   "note": "One excerpt, but it is the hate closest to the category being researched. See also (01 S04).",
+   "note": "Two excerpts, but it is the hate closest to the category being researched. See also (01 S04).",
    "quotes": [
     {
      "id": "H03",
