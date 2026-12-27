@@ -26,6 +26,6 @@ Chains and franchisees with a corporate finance team, baristas and shift manager
 
 ## Where they talk online
 
-Reddit (r/coffeeshopowners, r/smallbusiness, r/barista, r/Bookkeeping), app store and review-site reviews of POS and payroll tools, Hacker News, owner blogs, and their own Facebook or Instagram announcements that local news quotes. Reddit could not be read for this run (see README gaps).
+Reddit (r/coffeeshopowners, r/smallbusiness, r/barista, r/Bookkeeping), app store and review-site reviews of POS and payroll tools, Hacker News, owner blogs, and their own Facebook or Instagram announcements that local news quotes. Reddit blocks plain fetching; it was read through a browser on 2026-12-27 (see README gaps).
 
 <sub>[Index](README.md) · [01 Category spend →](01-category-spend.md)</sub>

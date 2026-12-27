@@ -31,7 +31,7 @@ EmpathyMap.step({
   },
   {
    "heading": "Where they talk online",
-   "text": "Reddit (r/coffeeshopowners, r/smallbusiness, r/barista, r/Bookkeeping), app store and review-site reviews of POS and payroll tools, Hacker News, owner blogs, and their own Facebook or Instagram announcements that local news quotes. Reddit could not be read for this run (see README gaps)."
+   "text": "Reddit (r/coffeeshopowners, r/smallbusiness, r/barista, r/Bookkeeping), app store and review-site reviews of POS and payroll tools, Hacker News, owner blogs, and their own Facebook or Instagram announcements that local news quotes. Reddit blocks plain fetching; it was read through a browser on 2026-12-27 (see README gaps)."
   }
  ],
  "themes": []

@@ -9,7 +9,7 @@ Category research: what independent coffee shop owners already pay for, or do th
 They hate it when the tools they depend on change or fail during service, and when their own money is held with no human to talk to. Payroll taxes done wrong is the sharpest hate in the money category.
 
 **Top three**
-1. **Updates that break what I rely on** (4 excerpts). “They just updated it and now the chart no longer has the dollar amounts in $100s along the y axis.  It just labels the biggest hour of the day and you are supposed to infer or intuit what the smaller lines are.” (03 H05)
+1. **Updates that break what I rely on** (5 excerpts). “They just updated it and now the chart no longer has the dollar amounts in $100s along the y axis.  It just labels the biggest hour of the day and you are supposed to infer or intuit what the smaller lines are.” (03 H05)
 2. **Tools not built for a coffee line** (4 excerpts). “I run a cafe a when you have a line of people you don't have time to plug in all the necessary info ie: address , or email you have to keep the line moving.” (03 H08)
 3. **Our money held and no human to call** (3 excerpts). “My account was flagged and I’m confused why. I just will be selling coffee. I haven’t even sold anything at all though because we don't open until June 1st. I can’t even get ahold of a real person to try and get this fixed. Its been days and I got nothing.” (03 H01)
 
@@ -20,7 +20,7 @@ They hate it when the tools they depend on change or fail during service, and wh
 3. Having money held is the deepest hate: an account flagged before opening, with no real person to call (03 H01, 03 H02).
 4. Escalation goes nowhere (03 H04).
 5. A payroll service that was supposed to pay all taxes didn't, and the owner paid late fees and the old accountant (03 H03).
-6. Evidence limits: 12 excerpts from 10 speakers, 11 from Apple App Store reviews and 1 from Hacker News. Reviews of bookkeeping services by coffee shop owners were not found on sources I could open.
+6. Evidence limits: 14 excerpts from 12 speakers: 11 from Apple App Store reviews, 2 from Trustpilot (read through a browser) and 1 from Hacker News. One Trustpilot owner hates the two accountants who ran payroll before (03 H13); reviews of bookkeeping services by coffee shop owners were not found.
 
 ## How to read this
 
@@ -32,12 +32,12 @@ They hate it when the tools they depend on change or fail during service, and wh
 
 | # | Theme | Excerpts | Speakers |
 |---|---|---|---|
-| 1 | Updates that break what I rely on | 4 | 4 |
+| 1 | Updates that break what I rely on | 5 | 5 |
 | 2 | Tools not built for a coffee line | 4 | 4 |
 | 3 | Our money held and no human to call | 3 | 2 |
-| 4 | Payroll and taxes done wrong | 1 | 1 |
+| 4 | Payroll and taxes done wrong | 2 | 2 |
 
-## 1. Updates that break what I rely on — 4 excerpts / 4 speakers
+## 1. Updates that break what I rely on — 5 excerpts / 5 speakers
 
 **H05** · Apple App Store review, Square Dashboard app · Jimmybobob79 · 2022-12-11 · review: They just made a great app WAY less useful PLEASE REVERT! (1 stars)
 
@@ -62,6 +62,12 @@ They hate it when the tools they depend on change or fail during service, and wh
 > The new update with the comments for a post intermixed with other posts is a pain.
 
 [Source](https://itunes.apple.com/us/rss/customerreviews/page=1/id=731444612/sortBy=mostHelpful/json)
+
+**H14** · Trustpilot review, Toast · Brian · 2023-04-20 · review: Toast has been fantastic and has given us tools to compete with corporate brands. (coffee shop owner on the iPad POS they used before Toast; review marked Verified, may be invited); via browser, accessed 2026-12-27
+
+> The limiting and crippling factor with that POS system was that it was iPad based. Whenever Apple would release an update, our staff was prompted to update the iPad, even though the POS system wasn’t ready to operate on the updated version.
+
+[Source](https://www.trustpilot.com/reviews/6441720c746ca7dfea0d649b)
 
 ## 2. Tools not built for a coffee line — 4 excerpts / 4 speakers
 
@@ -109,7 +115,7 @@ They hate it when the tools they depend on change or fail during service, and wh
 
 [Source](https://itunes.apple.com/us/rss/customerreviews/page=5/id=335393788/sortBy=mostHelpful/json)
 
-## 4. Payroll and taxes done wrong — 1 excerpts / 1 speakers
+## 4. Payroll and taxes done wrong — 2 excerpts / 2 speakers
 
 _One excerpt, but it is the hate closest to the category being researched. See also (01 S04)._
 
@@ -120,3 +126,10 @@ _One excerpt, but it is the hate closest to the category being researched. See a
 [Source](https://itunes.apple.com/us/rss/customerreviews/page=5/id=335393788/sortBy=mostHelpful/json)
 
 <sub>[← 02 Loves](02-loves.md) · [Index](README.md) · [04 Wants →](04-wants.md)</sub>
+
+**H13** · Trustpilot review, Square US · Bombshell Girl · 2023-03-15 · review: A loyal mega-fan of Square for 7 years! (coffee shop owner on why they moved payroll off two accountants); via browser, accessed 2026-12-27
+
+> This is such a relief to me after having gone with two different accountants before using Square. Both of the accountants were very expensive and did not do nearly as good a job, not as reliable, nor as easy as Square.
+
+[Source](https://www.trustpilot.com/reviews/6412863f74a15da3fb07e050)
+

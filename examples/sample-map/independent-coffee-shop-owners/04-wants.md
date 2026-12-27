@@ -10,7 +10,7 @@ They want a shop they're proud of that doesn't eat their family time. Underneath
 
 **Top three**
 1. **A place I'm proud of** (5 excerpts). “I am proud of what I built. I bought an empty commercial building, took a chance on myself, and created a place where thousands of conversations happened over cups of coffee. For a little while, this little corner of Main Street became a gathering place. That’s something I’ll always be grateful for.” (04 W10)
-2. **My time and family back** (3 excerpts). “Wife works in the evening. Husband in the morning. When is family time?” (04 W06)
+2. **My time and family back** (4 excerpts). “Wife works in the evening. Husband in the morning. When is family time?” (04 W06)
 3. **See the money in real time** (3 excerpts). “I like being friendly, but I’m not logging into a business app to stare at the giant HELLO, I trying to use it to make real-time decisions.” (04 W02)
 
 ## Summary
@@ -21,7 +21,7 @@ They want a shop they're proud of that doesn't eat their family time. Underneath
 4. They want a cushion: reserves that cover staff and rent (04 W09), and enough money to hire early (04 W08).
 5. They want tools that fit a small cafe: calendar sync, simple customer credits (04 W04, 04 W14).
 6. Realized: one owner already had cash reserves to pay staff and rent for a month when they closed their doors in March 2020 (04 W09).
-7. Evidence limits: 15 excerpts from 10 speakers. Five come from owners who were closing, quoted in local news, so pride and loss are over-represented.
+7. Evidence limits: 16 excerpts from 11 speakers, one of them a Reddit post read through a browser. Five come from owners who were closing, quoted in local news, so pride and loss are over-represented.
 
 ## How to read this
 
@@ -34,7 +34,7 @@ They want a shop they're proud of that doesn't eat their family time. Underneath
 | # | Theme | Excerpts | Speakers |
 |---|---|---|---|
 | 1 | A place I'm proud of | 5 | 5 |
-| 2 | My time and family back | 3 | 2 |
+| 2 | My time and family back | 4 | 3 |
 | 3 | See the money in real time | 3 | 2 |
 | 4 | A cushion and enough staff | 2 | 2 |
 | 5 | Tools that fit how a small cafe works | 2 | 2 |
@@ -71,7 +71,7 @@ They want a shop they're proud of that doesn't eat their family time. Underneath
 
 [Source](https://www.yahoo.com/news/articles/made-coffee-brings-faith-purpose-235200861.html)
 
-## 2. My time and family back — 3 excerpts / 2 speakers
+## 2. My time and family back — 4 excerpts / 3 speakers
 
 **W05** · Owner interview, Yahoo News · Powers (owner, Made Coffee, Avon SD) · 2025-10-27 · interview quoted in news article
 
@@ -90,6 +90,12 @@ They want a shop they're proud of that doesn't eat their family time. Underneath
 > We had to set boundaries almost immediately. No phones at dinner. Don’t talk about work after we put our daughter down to sleep.
 
 [Source](https://greenjoecoffeeschool.com/news/why-i-closed-my-coffee-shop/)
+
+**W16** · Reddit r/smallbusiness · u/DifferentFootball115 · 2026-11-07 · thread: Coffee Shop Sell or Keep (US east coast beach-town owner whose shop now runs on systems and shift leaders); via browser, accessed 2026-12-27
+
+> I currently only work 10-20 hrs per week. The staff covers each others vacation. All the inventory is onsite and everything is delivered to the store. A shift leader uses an iPad to do all ordering. The only thing I truly do is make sure the schedule is done, deal with emergencies when they happen, and pay bills.
+
+[Source](https://www.reddit.com/r/smallbusiness/comments/1xqhiab/coffee_shop_sell_or_keep/)
 
 ## 3. See the money in real time — 3 excerpts / 2 speakers
 

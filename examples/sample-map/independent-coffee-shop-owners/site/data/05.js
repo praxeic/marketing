@@ -3,9 +3,9 @@ EmpathyMap.step({
  "status": "",
  "essence": "The single biggest obstacle is margins too thin to build a cushion, so the owner becomes the cushion: unpaid hours, savings, loans. It feels like loathing a dream that has taken your life.",
  "topThree": [
-  "Margins too thin to build a cushion (6 excerpts). “We have barely kept our head above water these past two years, and there is no pathway to profitability in this current climate of rising costs and economic uncertainty,” (05 O07)",
-  "The owner is the safety net, every hour (5 excerpts). “It’s a special type of purgatory to come to loathe your dream because it has taken your life.” (05 O02)",
-  "The business strains the marriage (3 excerpts). “Originally, it was thought to be something we can do together that was fun, but rather became something that spread us apart and nearly broke the marriage.” (05 O14)"
+  "Margins too thin to build a cushion (7 excerpts). “We have barely kept our head above water these past two years, and there is no pathway to profitability in this current climate of rising costs and economic uncertainty,” (05 O07)",
+  "The owner is the safety net, every hour (6 excerpts). “It’s a special type of purgatory to come to loathe your dream because it has taken your life.” (05 O02)",
+  "The business strains the marriage (4 excerpts). “Originally, it was thought to be something we can do together that was fun, but rather became something that spread us apart and nearly broke the marriage.” (05 O14)"
  ],
  "summary": [
   "Thin margins leave no room for a slow month: savings go, then a loan (05 O06); \"barely kept our head above water\" (05 O07).",
@@ -15,7 +15,7 @@ EmpathyMap.step({
   "Work that was fun becomes work you have to do (05 O05), and it strains marriages (05 O14, 05 O15).",
   "They see the numbers too late: \"we just thought we are continuing to sink\" after 10 months (05 O17, 05 O18, 05 O19).",
   "Cash stuck or short at the wrong moment: funds held before opening (05 O12), praying to cover payroll (05 O13).",
-  "Evidence limits: 19 excerpts from 10 speakers. Green Joe's essay supplies 6, and closing announcements supply most of the rest, so this step is heavy on shops that failed."
+  "Evidence limits: 22 excerpts from 12 speakers, 3 of them Reddit comments read through a browser (2 from a former owner in London, so not US). Green Joe's essay supplies 6, and closing announcements supply most of the rest, so this step is heavy on shops that failed."
  ],
  "sections": [
   {
@@ -81,6 +81,15 @@ EmpathyMap.step({
      "author": "Savvymouse300",
      "date": "2022-07-15",
      "context": "review: UPDATE = SALES KILLER (1 stars)"
+    },
+    {
+     "id": "O21",
+     "text": "Some months I’d be swarmed, others I’d be struggling to pay myself.",
+     "url": "https://www.reddit.com/r/smallbusiness/comments/1ynvvlj/comment/19ugacpwte55w/",
+     "platform": "Reddit r/smallbusiness",
+     "author": "u/EmergencyMoney7",
+     "date": "2026-12-21",
+     "context": "thread: Coffee shop owners – is opening a small independent coffee shop worth it? (former coffee shop owner in London, UK, not US); via browser, accessed 2026-12-27"
     }
    ]
   },
@@ -132,6 +141,15 @@ EmpathyMap.step({
      "author": "Michael Idov (former cafe owner, New York)",
      "date": "2005-12-29",
      "context": "essay: My coffeehouse nightmare"
+    },
+    {
+     "id": "O20",
+     "text": "4.30 is too early, more for you than anyone else. Trains don’t run that early, even tube lines, so I’d say open at 6.30. Trust me those early mornings even 6, will kill you.",
+     "url": "https://www.reddit.com/r/smallbusiness/comments/1ynvvlj/comment/19ugacpwte55w/",
+     "platform": "Reddit r/smallbusiness",
+     "author": "u/EmergencyMoney7",
+     "date": "2026-12-21",
+     "context": "thread: Coffee shop owners – is opening a small independent coffee shop worth it? (former coffee shop owner in London, UK, not US); via browser, accessed 2026-12-27"
     }
    ]
   },
@@ -165,6 +183,15 @@ EmpathyMap.step({
      "author": "Val Olson (owner, Charlie's Place, Fargo ND)",
      "date": "2026-01-22",
      "context": "interview quoted in news article"
+    },
+    {
+     "id": "O22",
+     "text": "Also working with a close relative can be hard. My wife and I have strict boundaries. If I'm in her shops I am just there to assist, she makes all final decisions",
+     "url": "https://www.reddit.com/r/smallbusiness/comments/1ynvvlj/comment/19ubvjnj9k5nk/",
+     "platform": "Reddit r/smallbusiness",
+     "author": "u/donnycruz76",
+     "date": "2026-12-18",
+     "context": "thread: Coffee shop owners – is opening a small independent coffee shop worth it? (runs high-volume coffee kiosks with their wife); via browser, accessed 2026-12-27"
     }
    ]
   },

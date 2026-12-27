@@ -9,9 +9,9 @@ Category research: what independent coffee shop owners already pay for, or do th
 The single biggest obstacle is margins too thin to build a cushion, so the owner becomes the cushion: unpaid hours, savings, loans. It feels like loathing a dream that has taken your life.
 
 **Top three**
-1. **Margins too thin to build a cushion** (6 excerpts). “We have barely kept our head above water these past two years, and there is no pathway to profitability in this current climate of rising costs and economic uncertainty,” (05 O07)
-2. **The owner is the safety net, every hour** (5 excerpts). “It’s a special type of purgatory to come to loathe your dream because it has taken your life.” (05 O02)
-3. **The business strains the marriage** (3 excerpts). “Originally, it was thought to be something we can do together that was fun, but rather became something that spread us apart and nearly broke the marriage.” (05 O14)
+1. **Margins too thin to build a cushion** (7 excerpts). “We have barely kept our head above water these past two years, and there is no pathway to profitability in this current climate of rising costs and economic uncertainty,” (05 O07)
+2. **The owner is the safety net, every hour** (6 excerpts). “It’s a special type of purgatory to come to loathe your dream because it has taken your life.” (05 O02)
+3. **The business strains the marriage** (4 excerpts). “Originally, it was thought to be something we can do together that was fun, but rather became something that spread us apart and nearly broke the marriage.” (05 O14)
 
 ## Summary
 
@@ -22,7 +22,7 @@ The single biggest obstacle is margins too thin to build a cushion, so the owner
 5. Work that was fun becomes work you have to do (05 O05), and it strains marriages (05 O14, 05 O15).
 6. They see the numbers too late: "we just thought we are continuing to sink" after 10 months (05 O17, 05 O18, 05 O19).
 7. Cash stuck or short at the wrong moment: funds held before opening (05 O12), praying to cover payroll (05 O13).
-8. Evidence limits: 19 excerpts from 10 speakers. Green Joe's essay supplies 6, and closing announcements supply most of the rest, so this step is heavy on shops that failed.
+8. Evidence limits: 22 excerpts from 12 speakers, 3 of them Reddit comments read through a browser (2 from a former owner in London, so not US). Green Joe's essay supplies 6, and closing announcements supply most of the rest, so this step is heavy on shops that failed.
 
 ## How to read this
 
@@ -34,13 +34,13 @@ The single biggest obstacle is margins too thin to build a cushion, so the owner
 
 | # | Theme | Excerpts | Speakers |
 |---|---|---|---|
-| 1 | Margins too thin to build a cushion | 6 | 6 |
-| 2 | The owner is the safety net, every hour | 5 | 3 |
-| 3 | The business strains the marriage | 3 | 3 |
+| 1 | Margins too thin to build a cushion | 7 | 7 |
+| 2 | The owner is the safety net, every hour | 6 | 4 |
+| 3 | The business strains the marriage | 4 | 4 |
 | 4 | They see the numbers too late | 3 | 2 |
 | 5 | Cash stuck or short when it's needed | 2 | 2 |
 
-## 1. Margins too thin to build a cushion — 6 excerpts / 6 speakers
+## 1. Margins too thin to build a cushion — 7 excerpts / 7 speakers
 
 **O06** · Owner essay, Green Joe Coffee School blog · Vincent LaVolpa (former owner, Helix Coffee & Yoga, Albuquerque NM) · 2019-08-19 · essay: Why I closed my Coffee Shop
 
@@ -78,7 +78,13 @@ The single biggest obstacle is margins too thin to build a cushion, so the owner
 
 [Source](https://itunes.apple.com/us/rss/customerreviews/page=1/id=428620381/sortBy=mostHelpful/json)
 
-## 2. The owner is the safety net, every hour — 5 excerpts / 3 speakers
+**O21** · Reddit r/smallbusiness · u/EmergencyMoney7 · 2026-12-21 · thread: Coffee shop owners – is opening a small independent coffee shop worth it? (former coffee shop owner in London, UK, not US); via browser, accessed 2026-12-27
+
+> Some months I’d be swarmed, others I’d be struggling to pay myself.
+
+[Source](https://www.reddit.com/r/smallbusiness/comments/1ynvvlj/comment/19ugacpwte55w/)
+
+## 2. The owner is the safety net, every hour — 6 excerpts / 4 speakers
 
 **O01** · Owner Facebook post quoted by KROC (Rochester MN) · Jessica Pedelty (owner, Peddle Tea and Coffee, Chatfield MN) · 2026-08-04 · closing announcement quoted in news article
 
@@ -110,7 +116,13 @@ The single biggest obstacle is margins too thin to build a cushion, so the owner
 
 [Source](https://slate.com/human-interest/2005/12/my-coffeehouse-nightmare.html)
 
-## 3. The business strains the marriage — 3 excerpts / 3 speakers
+**O20** · Reddit r/smallbusiness · u/EmergencyMoney7 · 2026-12-21 · thread: Coffee shop owners – is opening a small independent coffee shop worth it? (former coffee shop owner in London, UK, not US); via browser, accessed 2026-12-27
+
+> 4.30 is too early, more for you than anyone else. Trains don’t run that early, even tube lines, so I’d say open at 6.30. Trust me those early mornings even 6, will kill you.
+
+[Source](https://www.reddit.com/r/smallbusiness/comments/1ynvvlj/comment/19ugacpwte55w/)
+
+## 3. The business strains the marriage — 4 excerpts / 4 speakers
 
 **O14** · Owner essay, Green Joe Coffee School blog · Vincent LaVolpa (former owner, Helix Coffee & Yoga, Albuquerque NM) · 2019-08-19 · essay: Why I closed my Coffee Shop
 
@@ -129,6 +141,12 @@ The single biggest obstacle is margins too thin to build a cushion, so the owner
 > "I didn't do any of this fast," she says. "I went through everything and had some long talks with my husband. It was nothing that I took lightly.
 
 [Source](https://www.inforum.com/business/owner-of-charlies-place-says-coffee-shop-will-likely-return-in-a-more-sustainable-format-someday)
+
+**O22** · Reddit r/smallbusiness · u/donnycruz76 · 2026-12-18 · thread: Coffee shop owners – is opening a small independent coffee shop worth it? (runs high-volume coffee kiosks with their wife); via browser, accessed 2026-12-27
+
+> Also working with a close relative can be hard. My wife and I have strict boundaries. If I'm in her shops I am just there to assist, she makes all final decisions
+
+[Source](https://www.reddit.com/r/smallbusiness/comments/1ynvvlj/comment/19ubvjnj9k5nk/)
 
 ## 4. They see the numbers too late — 3 excerpts / 2 speakers
 
