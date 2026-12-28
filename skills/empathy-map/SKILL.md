@@ -15,9 +15,10 @@ If the user only typed the command or asked what this does, show this menu and w
 
 1. **Build a new map.** Tell me who you sell to and what you offer. I research what those customers say in public, in their own words, and build the map.
 2. **Use a map you already have.** Write an ad, a headline or an email, or check a page of copy against what your customer actually says.
-3. **Rebuild the website** for a map that's already saved.
+3. **Build your marketing kit (`/marketing`).** Turn a saved map—or a short interview when you don't have a map yet—into ten marketing pages and a standalone sales landing page in the same local website.
+4. **Rebuild the website** for a map that's already saved.
 
-For 2, use the `empathy-map-ask` skill. For 3, skip to step 11 below.
+For 2, use the `empathy-map-ask` skill. For 3, use the `marketing` skill. For 4, skip to step 11 below.
 
 ## What you need from the user
 
@@ -108,10 +109,12 @@ empathy-map/<audience-slug>/
 7. **Re-check a sample.** Re-open at least 10 quote URLs (or all of them if there are fewer) and confirm the quote text is on the page. Re-open browser-sourced quotes in the browser. Include at least one quote from each site you reached through the browser. Record the result in the README honesty section: how many you checked and how many matched. Fix or remove any quote that didn't match, then update that step file, its theme counts and every citation of a removed quote ID.
 8. **Write `README.md`**: the essence, the top three, the transformation (FROM → TO), the chain in one screen, the topic, the offer, the five-second test, a "read it in order" table with quote counts, the method, and the gaps and honesty notes.
 9. **Build the website** (step 11 below).
-10. **Tell the user** where the files are, how many quotes you collected from how many places, what the URL re-check found, which sites you skipped or reached only through the browser, and the one-sentence USP. Offer to write an ad or check a page against the map next.
+10. **Tell the user** where the files are, how many quotes you collected from how many places, what the URL re-check found, which sites you skipped or reached only through the browser, and the one-sentence USP. Offer to write an ad, check a page against the map, or build the full marketing kit with `/marketing` next.
 11. **Build or rebuild the website.**
-    - Copy the `site-template/` folder from this skill's folder into `empathy-map/<audience-slug>/site/` with one shell command, for example `cp -R "<skill folder>/site-template/." "empathy-map/<audience-slug>/site/"`. Don't read or retype the template files one by one.
-    - Overwrite the files in `site/data/` with the real map, following `data-format.md` exactly: one file for the overview and one per step. Every quote in the Markdown files must appear in the data files with the same ID, text and source. In `quotes` lists use bare IDs like `W03`, without the step number.
+    - Copy the `site-template/` folder from this skill's folder into `empathy-map/<audience-slug>/site/` without overwriting existing marketing shells or marketing data:
+      - For a brand new map: `cp -R "<skill folder>/site-template/." "empathy-map/<audience-slug>/site/"`.
+      - For a rebuild of an existing map: refresh `assets/site.js` and `assets/site.css` from `<skill folder>/site-template/assets/`, copy only **missing** `.html` shells from `<skill folder>/site-template/` (for example `cp -n "<skill folder>/site-template/"*.html "empathy-map/<audience-slug>/site/"`) so existing `marketing-*.html` shells are never overwritten, and **never touch** `data/mk-*.js`, `data/marketing.js`, or `landing.html`.
+    - Overwrite only the map files in `site/data/` (`data/map.js`, `data/00.js` through `data/09.js`) with the real map, following `data-format.md` exactly: one file for the overview and one per step. Every quote in the Markdown files must appear in the data files with the same ID, text and source. In `quotes` lists use bare IDs like `W03`, without the step number.
     - The data files are JavaScript, and one unescaped quote mark breaks a whole step. Generate them with a short script that uses `JSON.stringify` (node or python's `json.dumps`) rather than typing the escapes by hand. Then check every file parses: if node is available run `node --check` on each file in `site/data/`; otherwise re-read each one and confirm it is a single valid call with valid JSON inside. Open `site/index.html` and confirm the quote total matches the Markdown files.
     - Don't edit the HTML, CSS or JavaScript you copied. Don't add scripts, fonts or images from the web: the site must work offline, straight from disk.
     - Tell the user to open `empathy-map/<audience-slug>/site/index.html` in any browser. It needs no server and no sign-in.
