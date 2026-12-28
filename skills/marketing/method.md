@@ -287,13 +287,24 @@ Apply these principles generically to whatever business and industry the user ru
 
 ### 11. A week of posts (`data/mc-posts.js`, `copy-posts.html`)
 
-- **Question:** `What seven posts speak to them across the stages?`
-- **`statement.text`:** ONE sentence describing the 7-day publishing arc across the buyer's awareness stages.
-- **Required block:** `cards` block with **exactly 7 items**:
-  - `title`: `"Day 1"` through `"Day 7"` (exact)
-  - `tag`: one of the 5 awareness stages (`STAGES`), spread across the stages rather than repeating one stage seven times
-  - `body`: ready-to-publish plain-text post tailored to this industry and written in the audience's language (no invented stats or unquoted claims)
-  - `quoteRefs`: non-empty in map mode (at least one valid `<pageId> Qnn` ref per post); `[]` with `flag` in interview mode.
+- **Question:** `What seven posts, one per format, speak to them?`
+- **`statement.text`:** ONE sentence naming the prevailing-knowledge myths the week takes on and who it speaks to.
+- **The seven posts:** one post in each of the six formats below, plus a second 7-Question post on a **different** prevailing-knowledge myth. Fill every slot from the empathy map (buyer or prospect quotes for pain and objections, same voice rules as every page) and from what the user stated. The owner's own credentials, numbers, clients, struggles, stories and milestones appear only as `[Confirm before publishing: ...]` unless the user stated them.
+- **Formats** (`EmpathySiteKit.POST_FORMATS`; each post lists its `parts` in exactly this order):
+  1. **7-Question post** (`seven-question`). Answer the outline first (stored as `outline`, shown on the page as the Outline): what the audience wants; the prevailing knowledge that is wrong; why it is wrong; how people will object (a two-line exchange: their objection in their words, then a line starting `Yea but`); the proper solution; the benefits and desires; the call to action. Then the post: `hook` (styled bold, the promise or contrarian claim) → `credibility` (`I spent [N years] doing [X]...` only if the user gave it) → `problem` (`Everybody wants [Q1].` / `The problem is [Q2/Q3].`) → `fix` (2–4 words in CAPS on its own line) → `benefits` (`Once you start doing this you'll...` then 2–4 benefit lines, each followed by a one-line elaboration) → `perfect-for` (`This is perfect for people who [identity/pain].`) → `spacer` (lines of just `.`) → `switch` (`Here's how you make the switch` then `#1`, `#2`, `#3`, each a short heading and 2–4 lines) → `close` (casual close + the call to action).
+  2. **I had it backwards** (`backwards`): `hook` (styled bold contrarian headline: `[Common thing] is a waste of time, but if you're set on it, do this..`) → `authority` (years, notable results; user-supplied only) → `struggle` (the owner's own struggle; user-supplied or a marker) → `turning-point` (a short punchy line) → `reveal` (styled bold) → `prevailing` (what "they" tell you, with a blunt warning that includes RUN) → `instead` (what to do instead, a short list or 3 lines) → `cta` (generous: help in the comments or send a resource).
+  3. **Problem / Solution / Story** (`problem-solution-story`): `lesson` (the lesson as a title plus a one-line plain definition) → `rollback` (exactly `Let's roll back the clock..`) → `moment` (one specific early mistake, ending on a punchline someone else said; the owner's story, so a marker unless stated) → `realization` (1–2 lines) → `from-then` (`From that point on I...` what the business does differently now, tied to the offer).
+  4. **Here's exactly how I do it** (`tactical`): `hook` (`Here's how to [result]..`) → `why-fail` (why most people fail, explained by how the system or platform works) → `wants` (paired lists `Here's what [X] wants:` / `Here's what they DO NOT want:`) → `process` (a numbered process of 4–6 steps with `I'll break this down in a minute` and a breakdown of the key step) → `signoff` (sign-off plus a `P.S.` with an engagement twist).
+  5. **If you had to...** (`question-hook`): `hook` (a stakes question as the first line, `If you...?`) → `questions` (2–3 follow-up questions naming the bad options buyers actually try, from the research) → `principle` (short one-line sentences) → `ask` (styled bold: ask readers to answer in the comments).
+  6. **Life-update proof** (`life-update`): `headline` (plain news about the owner's milestone; user-supplied, otherwise a fill-in marker) → `story` (3–6 short lines showing the result of the method without selling; marker unless stated) → `close` (a reflective close, no CTA or a soft one).
+- **Voice checklist (every post; the validator checks the mechanical ones):**
+  - One sentence per line with a blank line between lines; no paragraph longer than 2 sentences. Keep most lines short.
+  - Spoken punctuation (`..`, `…`) and at most 2 fillers (`Haha`, `Yea`, `Ok`, `lol`) per post. One talk-out-loud aside. A casual sign-off (`Hope this helps.`, `Good luck!`, `Do you agree?`).
+  - Unicode math sans-serif bold or italic only on the hook line and at most one key reveal line; CAPS for single emphasis words or the short fix.
+  - Concrete specifics from the research or the user, never invented. Admit a struggle before advising, and blame the prevailing knowledge or "the experts", never the reader.
+  - Never: em-dashes (`—`) or an en-dash used as a dash; AI tells (delve, game-changer, unlock, unleash, elevate, landscape, "in today's fast-paced", "it's not just X, it's Y", "let's dive in", "here's the thing:", tapestry, "navigate the complexities", seamless, robust, leverage, "I hope this finds you"); a tidy recap or "In summary" / "In conclusion" ending; more than 1 emoji; more than 3 hashtags, and hashtags only on the last line.
+  - Cite the quotes that fed each pain or objection line in the post's `quoteRefs` and in the page `notes`, never inside the post text.
+- **Required structure:** top-level `"posts"` array of exactly 7 objects `{ "format": "<format id>", "title": "Post N: <short name>", "outline": [7 answers] (7-Question posts only), "parts": [{ "part": "<part id>", "text": "..." }], "quoteRefs": ["bj-05 Q01"], "flag": "inference" }`. `quoteRefs` is non-empty in map mode; in interview mode use `[]` with a flag. `blocks` holds a short how-to-use note.
 
 ### 12. Welcome emails (`data/mc-emails.js`, `copy-emails.html`)
 
@@ -376,7 +387,11 @@ Trace every slot, block, and field to its evidence in map mode (`quoteRefs`) or 
 | | `results`, `valueStack` prices, `guarantee`, `urgency`, `letter.from` / `signoff` | the user's own words only | Q7, Q8, Q10 when stated | `[Confirm before publishing: ...]` otherwise |
 | | `cta` (3-step plan + button), `form`, `connectNote` | `mc-cta`, `of-01` (`How it works`), `of-02` CTAs, `marketing.js` contact | Q10 (`contact`), Q8 (`offer`), Q9 (`mechanism`) | `from your answers` |
 | **`mc-page-review`** | table rows | the user's existing page (URL) + `mc-landing` | the existing page URL, if given | `inference` |
-| **`mc-posts`** | `Day 1`..`Day 7` | `bj-02`..`bj-14`, `ca-02` (social by stage), `ca-03` (hooks), `mc-journey` | Q2–Q9 spread across all 5 stages | `inference` / `from your answers` |
+| **`mc-posts`** | `outline`, myths (`prevailing`, `problem`), objections (`Yea but`) | `bj-09`, `bj-11`, `bj-12`, `ca-01`, `ca-03`, `ca-04` | Q4 (`problem`), Q6 (`belief`) | `inference` |
+| | pain, `questions`, `perfect-for` | `bj-05`..`bj-08`, `bj-01` | Q2 (`audience`), Q5 (`pain`) | `from your answers` / `inference` |
+| | `fix`, `switch`, `process`, `benefits` | `bj-13`, `bj-14`, `of-01`, `of-02` | Q3 (`desire`), Q8 (`offer`), Q9 (`mechanism`) | `from your answers` / `inference` |
+| | `credibility`, `authority`, `struggle`, `moment`, `headline`, `story` | the user's own words only | Q7 (`authority`) when stated | `[Confirm before publishing: ...]` otherwise |
+| | `close`, `cta`, `ask` | `mc-cta`, `of-02` CTAs | Q10 (`contact`) | `inference` |
 | **`mc-emails`** | `Email 1`..`Email N` (`Problem Aware` → `Offer Aware`) | `bj-05`..`bj-14`, `of-01`..`of-03`, `mc-cta`, `mc-journey` | Q3–Q10 moving `Problem Aware` → `Offer Aware` | `inference` / `from your answers` |
 
 ---

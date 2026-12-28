@@ -8,7 +8,9 @@
 - The site shows the framework outline: the Sales landing page has a Page outline card with each section's fill-in prompt, and the sidebar lists the same sections under it.
 - `landing.html` data (`data/mc-landing.js` `landing`) has a new shape for the framework sections; `data-format.md`, `method.md`, the `/marketing` skill, `OFFER.md` / `MARKETING-COPY.md` mirrors and the fallback skeleton are updated to match.
 - `scripts/validate.mjs` checks the section order, the placeholders, the repeated call to action, confirm markers on owner-only facts, no manufactured urgency, the page review table, the sidebar outline, and that none of the framework's private worked examples ship anywhere in the repo.
-- The coffee-shop sample uses the new structure; every unstated item is marked Confirm before publishing and `landing.html` was rebuilt.
+- A week of posts now uses six post formats instead of seven "Day 1" to "Day 7" cards tagged by awareness stage: the 7-Question post (with its outline on the page), I had it backwards, Problem / Solution / Story, Here's exactly how I do it, If you had to..., and Life-update proof. `/marketing` writes one post per format plus a second 7-Question post on a different myth. Each post is stored in a new `posts` array in `data/mc-posts.js` with its parts in the format's order, and the site shows each post as ready-to-publish text. The owner's own credentials, numbers and stories are marked Confirm before publishing unless stated.
+- Posts follow a voice checklist that `scripts/validate.mjs` enforces: no em-dashes, no AI-tell wording, at most 1 emoji and 3 hashtags at the end, no paragraph over 2 sentences, Unicode bold only on the hook and one other line, and each format's part order and required lines. The old Day/stage post check is gone.
+- The coffee-shop sample uses the new landing and post structures; every unstated item is marked Confirm before publishing, `landing.html` was rebuilt, and `MARKETING-COPY.md` was regenerated.
 
 ## 0.3.4 — 2026-12-28
 

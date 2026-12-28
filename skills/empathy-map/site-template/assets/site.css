@@ -52,6 +52,11 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 .nav-sub a { display: block; padding: 3px 8px; font-size: 12px; line-height: 1.35; color: var(--muted); }
 .nav-sub a:hover { color: var(--ink); }
 .ppd-list { margin: 12px 0 0; padding-left: 22px; }
+.post-card .post-text { margin-top: 10px; }
+.post-card .post-text p { margin: 0 0 10px; white-space: pre-wrap; }
+.post-outline { margin-top: 10px; font-size: 14px; }
+.post-outline summary { cursor: pointer; font-weight: 700; }
+.post-outline li { margin: 4px 0; }
 .ppd-list li { margin: 0 0 10px; scroll-margin-top: 16px; }
 .ppd-list h3 { font-size: 15px; }
 .ppd-list p { margin: 2px 0 0; color: var(--ink-2); font-size: 14px; }

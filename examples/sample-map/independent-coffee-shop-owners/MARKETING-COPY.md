@@ -585,87 +585,262 @@ Page reviewed: none given.
 
 ## A week of posts
 
-_What seven posts speak to them across the stages?_
+_What seven posts, one per format, speak to them?_
 
-**Main statement:** A week of posts takes independent coffee shop owners from the familiar exhaustion of the second shift, through the real enemy of late numbers and a five-minute check, to a gentle invitation to try the Monday note.
+**Main statement:** Seven posts for independent coffee shop owners, one in each post format plus a second 7-Question post, take on the belief that POS reports and the year-end accountant already tell an owner whether the shop is paying them. [inference]
 
 **The evidence:**
-
-- **bj-06 Q01** · Owner Facebook post quoted by KROC (Rochester MN) · 2026-08-04 · https://kroc.com/chatfield-peddle-tea-coffee-closing/
-
-  > I have worked more hours than the rest of the staff combined. I have gotten up before the sun 309 of the last 314 days.
-
-- **bj-04 Q03** · Owner essay, Green Joe Coffee School blog · 2019-08-19 · https://greenjoecoffeeschool.com/news/why-i-closed-my-coffee-shop/
-
-  > Wife works in the evening. Husband in the morning. When is family time?
-
-- **bj-05 Q07** · Owner essay, Green Joe Coffee School blog · 2019-08-19 · https://greenjoecoffeeschool.com/news/why-i-closed-my-coffee-shop/
-
-  > By the fall I could see the numbers weren’t picking up where they needed to. So, my wife and I got off our payroll.
 
 - **bj-05 Q08** · Reddit r/smallbusiness · 2026-12-21 · https://www.reddit.com/r/smallbusiness/comments/1ynvvlj/comment/19ugacpwte55w/
 
   > Some months I’d be swarmed, others I’d be struggling to pay myself.
 
+- **bj-05 Q07** · Owner essay, Green Joe Coffee School blog · 2019-08-19 · https://greenjoecoffeeschool.com/news/why-i-closed-my-coffee-shop/
+
+  > By the fall I could see the numbers weren’t picking up where they needed to. So, my wife and I got off our payroll.
+
 - **bj-11 Q05** · Apple App Store review, Square Dashboard app · 2022-12-11 · https://itunes.apple.com/us/rss/customerreviews/page=5/id=992958748/sortBy=mostHelpful/json
 
   > They just updated it and now the chart no longer has the dollar amounts in $100s along the y axis.  It just labels the biggest hour of the day and you are supposed to infer or intuit what the smaller lines are.
 
-- **bj-11 Q06** · Apple App Store review, Clover app · 2022-07-15 · https://itunes.apple.com/us/rss/customerreviews/page=1/id=428620381/sortBy=mostHelpful/json
+- **bj-11 Q03** · Apple App Store review, Square Point of Sale (POS) app · 2022-03-08 · https://itunes.apple.com/us/rss/customerreviews/page=5/id=335393788/sortBy=mostHelpful/json
 
-  > I was just made aware of this horrible update by a customer this morning who was forced to place his order in 2 separate transactions.
+  > Was told they would pay all taxes including state taxes. However, come to found out my 4th quarter taxes were not paid and after talking to numerous payroll folks and several hours of calls they never fixed so I had to pay late fees as well as pay my old accountant to file for me.
 
-#### Day 1 (Totally Unaware)
+### How to use these posts
 
-Raise your hand if you have been up before the sun more mornings this year than you can count. One owner wrote: “I have gotten up before the sun 309 of the last 314 days.” If you run a cafe, that probably did not surprise you. Tell us your opening time below.
+Post one a day. Replace every highlighted Confirm before publishing line with your own true story or numbers, or cut it, before you post.
 
-Cites: bj-06 Q01
+### Post 1: POS reports are not your pay
 
-#### Day 2 (Problem Aware)
+_Format: 7-Question post_ [inference] (cites bj-11 Q05, bj-05 Q08)
 
-“Wife works in the evening. Husband in the morning. When is family time?” An owner asked that about their own cafe, and it is the question under every late night with the books. What is the one thing you would do with an evening back?
+Outline:
 
-Cites: bj-04 Q03
+1. What is the audience trying to accomplish? Know the shop is OK and paying them, without becoming the bookkeeper.
+2. What is the prevailing knowledge that is wrong? Your POS reports already tell you how the shop is doing.
+3. Why is the prevailing knowledge wrong? Reports show what already happened, and they never say whether last week covered your own pay.
+4. How will people object? (their objection, then Yea but...) My POS already has reports. / Yea but when did a report last tell you whether you got paid?
+5. What is the proper solution? One plain answer every Monday: is the shop OK, did it cover your pay, and what to watch.
+6. What are the benefits and desires? Evenings back, no surprises in the slow season, and family time that is family time.
+7. What's the call to action? Comment MONDAY and I'll send a sample note.
 
-#### Day 3 (Problem Aware)
+> 𝗬𝗼𝘂𝗿 𝗣𝗢𝗦 𝗿𝗲𝗽𝗼𝗿𝘁𝘀 𝗮𝗿𝗲 𝗻𝗼𝘁 𝘁𝗲𝗹𝗹𝗶𝗻𝗴 𝘆𝗼𝘂 𝗶𝗳 𝘆𝗼𝘂 𝗴𝗼𝘁 𝗽𝗮𝗶𝗱.
+>
+> [Confirm before publishing: one true line about your own experience, for example the years you spent running or advising a coffee shop.]
+>
+> Everybody wants to know the shop is OK.
+>
+> The problem is the reports only tell you what already happened.
+>
+> ONE PLAIN ANSWER
+>
+> Once you start doing this you'll see a slow week while it still matters.
+>
+> No more finding out in the fall.
+>
+> You'll stop doing the books after close.
+>
+> The evenings go back to family time.
+>
+> This is perfect for people who opened a shop for the coffee and ended up as the bookkeeper.
+>
+> .
+> .
+>
+> Here's how you make the switch
+>
+> #1 Pick one number
+> After payroll and this week's bills, what was left for you?
+>
+> #2 Look every Monday
+> Same day, same time, before the week starts.
+>
+> #3 Write the one thing to watch
+> One line you can act on this week.
+>
+> Hope this helps.
+>
+> Comment MONDAY and I'll send you what a Monday note looks like.
 
-The scariest line in a coffee shop owner’s year: “my wife and I got off our payroll.” It usually comes in the fall, months after the numbers started slipping. The enemy is not the slow season. It is finding out late.
+### Post 2: the accountant sees it too late
 
-Cites: bj-05 Q07
+_Format: 7-Question post_ [inference] (cites bj-11 Q03, bj-05 Q07)
 
-#### Day 4 (Solution Aware) [inference]
+Outline:
 
-Five-minute check for tonight: last week's sales, minus payroll, minus the bills due this week. What is left is your pay-yourself line. If it has been empty a few weeks running, that is your early warning. Want the one-page sheet? Comment sheet.
+1. What is the audience trying to accomplish? Get through the slow season without a nasty surprise at year end.
+2. What is the prevailing knowledge that is wrong? Your accountant keeps an eye on the numbers for you.
+3. Why is the prevailing knowledge wrong? The accountant sees the year after it ends, but the slow months hurt while they are happening.
+4. How will people object? (their objection, then Yea but...) My accountant already does my books. / Yea but they see it once a year, and you live it every week.
+5. What is the proper solution? Keep the accountant and add a weekly early read.
+6. What are the benefits and desires? A calm winter and a year-end file with no surprises.
+7. What's the call to action? Ask for a sample note in the comments.
 
-Cites: bj-05 Q08, bj-02 Q03
+> 𝗬𝗼𝘂𝗿 𝗮𝗰𝗰𝗼𝘂𝗻𝘁𝗮𝗻𝘁 𝗶𝘀 𝗻𝗼𝘁 𝘄𝗮𝘁𝗰𝗵𝗶𝗻𝗴 𝘆𝗼𝘂𝗿 𝘀𝗹𝗼𝘄 𝘀𝗲𝗮𝘀𝗼𝗻.
+>
+> [Confirm before publishing: one true line about what you have seen working with coffee shop owners.]
+>
+> Everybody wants a calm winter.
+>
+> The problem is the accountant only sees the year once it is over.
+>
+> WATCH IT WEEKLY
+>
+> Once you start doing this you'll know by Monday if the week covered you.
+>
+> No waiting for the year-end file.
+>
+> You'll spot the winter dip early.
+>
+> There is still time to adjust hours and orders.
+>
+> This is perfect for people who took themselves off payroll and only noticed how bad it was months later.
+>
+> .
+> .
+>
+> Here's how you make the switch
+>
+> #1 Keep your accountant
+> They still do the taxes and the year-end file.
+>
+> #2 Add a Monday check
+> One look at what was left for you after payroll and bills.
+>
+> #3 Act on one thing
+> One change for the week, not a new spreadsheet.
+>
+> Good luck this winter.
+>
+> Ask me for a sample note in the comments.
 
-#### Day 5 (Solution Aware)
+### Post 3: I had the dashboard backwards
 
-More charts are not the answer. One owner lost the dollar amounts on their sales chart after an update and was left to infer or intuit the rest. The question you actually need answered fits in one sentence: did last week pay you?
+_Format: I had it backwards_ [inference] (cites bj-11 Q05, bj-05 Q07)
 
-Cites: bj-11 Q05
+> 𝗥𝗲𝗮𝗱𝗶𝗻𝗴 𝘆𝗼𝘂𝗿 𝗣𝗢𝗦 𝗱𝗮𝘀𝗵𝗯𝗼𝗮𝗿𝗱 𝗶𝘀 𝗮 𝘄𝗮𝘀𝘁𝗲 𝗼𝗳 𝘁𝗶𝗺𝗲, 𝗯𝘂𝘁 𝗶𝗳 𝘆𝗼𝘂'𝗿𝗲 𝘀𝗲𝘁 𝗼𝗻 𝗶𝘁, 𝗱𝗼 𝘁𝗵𝗶𝘀..
+>
+> [Confirm before publishing: your years and real results with coffee shops, only what is true.]
+>
+> [Confirm before publishing: a time you, or a shop you worked with, found out too late that the shop had stopped paying the owner.]
+>
+> Then it clicked.
+>
+> 𝗧𝗵𝗲 𝗼𝘄𝗻𝗲𝗿'𝘀 𝗽𝗮𝘆 𝗶𝘀 𝘁𝗵𝗲 𝗻𝘂𝗺𝗯𝗲𝗿 𝘁𝗵𝗮𝘁 𝗺𝗮𝘁𝘁𝗲𝗿𝘀.
+>
+> They tell you to read every chart in the dashboard.
+>
+> If someone tells you that, RUN.
+>
+> Do this instead:
+>
+> Check what was left for you after payroll and bills.
+>
+> Check it every Monday.
+>
+> Pick one thing to watch.
+>
+> Want a simple Monday checklist?
+>
+> Drop a comment and I'll send it over.
 
-#### Day 6 (Niche Aware) [inference]
+### Post 4: late numbers
 
-Most back-office software in this space is built for restaurant groups, with demos, invoices by the thousand and big dashboards. If you run one coffee shop, you need something smaller and plainer: a weekly answer from the POS and payroll you already like.
+_Format: Problem / Solution / Story_ [inference] (cites bj-05 Q07, bj-05 Q06)
 
-Cites: ca-01 Q03, ca-02 Q03, bj-10 Q01
+> Late numbers
+>
+> Late numbers tell you the truth after it is too late to act.
+>
+> Let's roll back the clock..
+>
+> [Confirm before publishing: a real early moment from your own shop or work, ending with what someone said to you.]
+>
+> That was the moment it made sense.
+>
+> The numbers were never the problem, the timing was.
+>
+> From that point on I built the Monday note around one question: did last week cover the owner's pay?
 
-#### Day 7 (Offer Aware) [inference]
+### Post 5: how to see your pay line by Monday
 
-The Monday note: one plain-words note every Monday, read-only, that says if the shop is OK and can pay you. [Confirm before publishing: a small first group of coffee shops, free setup, four-week trial, no contract.] Want in? Reply yes and we will send the short form.
+_Format: Here's exactly how I do it_ [inference] (cites bj-11 Q05, bj-11 Q14)
 
-Cites: bj-11 Q06, bj-05 Q08
+> Here's how to know by Monday morning whether your shop paid you..
+>
+> Most owners never see it because POS reports are built to record sales.
+>
+> They stop before payroll and bills, so the one number you need is never on the screen.
+>
+> Here's what owners want:
+> One plain answer
+> A heads-up before the slow weeks
+>
+> Here's what they DO NOT want:
+> Another app at the counter
+> A chart they have to decode
+>
+> I'll break this down in a minute.
+>
+> 1. Pull last week's sales total.
+>
+> 2. Take off payroll.
+>
+> 3. Take off this week's bills.
+>
+> 4. What is left is your pay line.
+>
+> 5. Write down one thing to watch.
+>
+> Step 4 is the one that matters.
+>
+> If that line is thin two weeks running, change something before the slow season does it for you.
+>
+> Hope this helps.
+>
+> P.S. What is the one number you check first?
+>
+> Tell me in the comments.
+
+### Post 6: if the slow season started Monday
+
+_Format: If you had to..._ [inference] (cites bj-05 Q07, bj-08 Q01, bj-06 Q01)
+
+> If your slow season started next Monday, what would you do?
+>
+> Cut your own pay again?
+>
+> Borrow to get through the winter?
+>
+> Work every shift yourself?
+>
+> None of those are a plan.
+>
+> They are what happens when the numbers arrive late.
+>
+> The earlier you see it, the more choices you have.
+>
+> 𝗪𝗵𝗮𝘁 𝘄𝗼𝘂𝗹𝗱 𝘆𝗼𝘂 𝗱𝗼? 𝗧𝗲𝗹𝗹 𝗺𝗲 𝗶𝗻 𝘁𝗵𝗲 𝗰𝗼𝗺𝗺𝗲𝗻𝘁𝘀.
+
+### Post 7: a real week, once you have one
+
+_Format: Life-update proof_ [inference] (cites bj-04 Q03)
+
+> [Confirm before publishing: a real milestone from your business, for example the first owner who saw a slow week coming in time.]
+>
+> [Confirm before publishing: three to six short true lines about what changed for that owner, using only what they agreed to share.]
+>
+> This is why we do it.
 
 ### Worth exploring (Exploratory: not proven yet)
 
-- Day 1 invites comments on opening times; the replies themselves could become fresh, verifiable quotes for the next map refresh.
-- Reddit small-business threads are where owners ask these questions (ca-08 Q01 shows competitors are elsewhere); test Day 4 as a helpful comment, not an ad.
+- The 7-Question posts on POS reports and the accountant could become a two-part series, since both myths come up again and again in the map.
 
 ### Notes
 
-- Weekly Shop Check is a fictional sample business. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result. Trial, setup, contract and feedback terms the sample owner never stated are written as Confirm before publishing suggestions.
-- Posts retell public quotes as another owner's words; none are presented as this business's customers.
+- Pain and objection lines come from owner quotes: the late pay discovery (bj-05 Q07), swarmed and struggling months (bj-05 Q08), slower winters than expected (bj-05 Q06), borrowing to get through the winter (bj-08 Q01), working more hours than the staff (bj-06 Q01), charts that hide the numbers (bj-11 Q05), payroll and accountant trouble (bj-11 Q03), POS updates at the counter (bj-11 Q14) and family time (bj-04 Q03).
+- Weekly Shop Check is a fictional sample business with no real history, so every credential, story and milestone is a Confirm before publishing suggestion.
 
 ## Welcome emails
 

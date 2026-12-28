@@ -63,7 +63,7 @@ class Spec {
     { id: 'mc-story-ads', area: 'copy', file: 'copy-story-ads.html', dataFile: 'data/mc-story-ads.js', title: 'Story ads funnel', question: 'Which story ads move them from cold to hot?' },
     { id: 'mc-landing', area: 'copy', file: 'copy-landing.html', dataFile: 'data/mc-landing.js', title: 'Sales landing page', question: 'How does the page turn a visitor into a lead?' },
     { id: 'mc-page-review', area: 'copy', file: 'copy-page-review.html', dataFile: 'data/mc-page-review.js', title: 'Your page vs the framework', question: 'How does your current sales page compare with the framework?' },
-    { id: 'mc-posts', area: 'copy', file: 'copy-posts.html', dataFile: 'data/mc-posts.js', title: 'A week of posts', question: 'What seven posts speak to them across the stages?' },
+    { id: 'mc-posts', area: 'copy', file: 'copy-posts.html', dataFile: 'data/mc-posts.js', title: 'A week of posts', question: 'What seven posts, one per format, speak to them?' },
     { id: 'mc-emails', area: 'copy', file: 'copy-emails.html', dataFile: 'data/mc-emails.js', title: 'Welcome emails', question: 'How do we move a new contact from Problem Aware to Offer Aware?' }
   ];
 
@@ -106,6 +106,16 @@ class Spec {
     'Stage 1 · Cold: value',
     'Stage 2 · Warm: lead magnet',
     'Stage 3 · Hot: offer'
+  ];
+
+  // Social post formats for mc-posts, each with its parts in order (seven-question appears twice, on different myths).
+  static POST_FORMATS = [
+    { id: 'seven-question', parts: ['hook', 'credibility', 'problem', 'fix', 'benefits', 'perfect-for', 'spacer', 'switch', 'close'] },
+    { id: 'backwards', parts: ['hook', 'authority', 'struggle', 'turning-point', 'reveal', 'prevailing', 'instead', 'cta'] },
+    { id: 'problem-solution-story', parts: ['lesson', 'rollback', 'moment', 'realization', 'from-then'] },
+    { id: 'tactical', parts: ['hook', 'why-fail', 'wants', 'process', 'signoff'] },
+    { id: 'question-hook', parts: ['hook', 'questions', 'principle', 'ask'] },
+    { id: 'life-update', parts: ['headline', 'story', 'close'] }
   ];
 
   // Sales page outline (Perfect Product Descriptions, Byrdziak Media): landing.html sections, top to bottom, by data-ppd id.
@@ -734,6 +744,10 @@ class TemplateChecks {
         return g && g.id === p.id && g.area === p.area && g.file === p.file && g.title === p.title && g.question === p.question && (!p.area || g.dataFile === p.dataFile);
       });
     r.check(pagesOk, `EmpathySiteKit.PAGES must match overview + ${Spec.contentPages().length} SPEC v2 pages in table order`);
+    r.check(Array.isArray(kit.POST_FORMATS) && kit.POST_FORMATS.length === Spec.POST_FORMATS.length &&
+      Spec.POST_FORMATS.every((f, i) => kit.POST_FORMATS[i] && kit.POST_FORMATS[i].id === f.id && String(kit.POST_FORMATS[i].title || '').trim() &&
+        Array.isArray(kit.POST_FORMATS[i].parts) && kit.POST_FORMATS[i].parts.join() === f.parts.join()),
+      `EmpathySiteKit.POST_FORMATS must list the ${Spec.POST_FORMATS.length} post formats with their parts in order`);
     r.check(Array.isArray(kit.LANDING_SECTIONS) && kit.LANDING_SECTIONS.length === Spec.LANDING_SECTIONS.length &&
       Spec.LANDING_SECTIONS.every((sec, i) => kit.LANDING_SECTIONS[i] && kit.LANDING_SECTIONS[i].id === sec.id && kit.LANDING_SECTIONS[i].title === sec.title && String(kit.LANDING_SECTIONS[i].title || '').trim() && String(kit.LANDING_SECTIONS[i].prompt || '').trim()),
       `EmpathySiteKit.LANDING_SECTIONS must list the ${Spec.LANDING_SECTIONS.length} sales page sections in framework order, each with a title and prompt`);
@@ -892,7 +906,7 @@ class LandingMarkerCheck {
   }
 }
 
-/** The private framework's worked examples never ship. Phrases are stored as SHA-256 hashes so this file does not publish them. */
+/** The private sales page framework's worked examples and the post-format source's example posts and personal details never ship. Phrases are stored as SHA-256 hashes so this file does not publish them. */
 class ExampleLeakageCheck {
   static HASHES = new Set([
     'ce2bf1f4ddd4bda4885b922f7d159ff58542940005df491ab2e1b028f4a674e6',
@@ -907,7 +921,14 @@ class ExampleLeakageCheck {
     '79c9d21dcdefac8edd366373a290520cdd1ac13f7b074bfd1c27389c209bb496',
     'b715bcb335d3f78273d66ccc0666a4e586699d7cb9028b864917406904f4f449',
     '862fcdc7ff820bd13004088c0911185375ff6ad28cbc0199e726d8f9f45ce0a5',
-    'd1d44882dea3a4d446840d28659af4545f53fb045ded02d5d41075510aca135b'
+    'd1d44882dea3a4d446840d28659af4545f53fb045ded02d5d41075510aca135b',
+    '53f2dd02643a17159de2094e926e97d25e66cfb9fef888da2c5bec89674d6ad7',
+    '5344ae4677efc34b108f205590fcd8ba532c31a533bebd15b250ea671bad1fa5',
+    '743598aceb5d73b958867c51d6387329c3dc447fcecfc2b5983e5616c733b8a0',
+    'b73bc2f02e2ac025c929f99b1a1fc017019070112ee4a237e7b3e5d008e7f2a2',
+    '16d1551686f4cb08f88335d39d505708f5618bd8762c62fba9f9d1d3f3bdb850',
+    'a12f226257a54c0d4c93970bf214ee9d539bbc266e937b0f8466210f0dd3d80b',
+    'a89b0c09b824591d5f6cc0065ec4fe1ebcccdbcf5468c6af6db263de18ec1d35'
   ]);
   static MAX_WORDS = 3;
   static SKIP = /\.(?:png|jpe?g|gif|ico|webp|pdf|zip)$/i;
@@ -937,12 +958,12 @@ class ExampleLeakageCheck {
       for (const phrase of this.shingles(this.repo.read(f))) {
         if (ExampleLeakageCheck.HASHES.has(this.hash(phrase))) {
           leaks += 1;
-          this.report.error(`${f}: contains example copy from the private sales page framework (remove it; write original copy)`);
+          this.report.error(`${f}: contains private example copy or personal details from the framework sources (remove it; write original copy)`);
           break;
         }
       }
     }
-    this.report.check(leaks === 0, 'repo ships no example copy from the private sales page framework');
+    this.report.check(leaks === 0, 'repo ships no private example copy or personal details from the framework sources');
   }
 }
 
@@ -1044,6 +1065,132 @@ class LandingPageChecks {
         r.error(`${label}: LandingPage.render() threw: ${e.message}`);
       }
     }
+  }
+}
+
+/** The week of posts: seven posts in the post formats, each with its parts in order and the voice rules applied. */
+class PostChecks {
+  static OWNER_PARTS = { 'seven-question': ['credibility'], backwards: ['authority', 'struggle'], 'problem-solution-story': ['moment'], 'life-update': ['headline', 'story'] };
+  static AI_TELLS = /\b(?:delve[sd]?|delving|game-?changers?|unlock(?:s|ed|ing)?|unleash(?:es|ed|ing)?|elevate[sd]?|elevating|landscapes?|tapestry|seamless(?:ly)?|robust|leverag(?:e|es|ed|ing))\b|in today's fast-paced|it's not just [^.\n]{1,60}, it's|let's dive in|here's the thing:|navigate the complexities|i hope this finds you|\bin (?:summary|conclusion)\b/i;
+  static DASH = /—|\s–\s/;
+  static EMOJI = /\p{Extended_Pictographic}/gu;
+  static HASHTAG = /(?:^|\s)#[A-Za-z][\w-]*/g;
+  static STYLED = /[\u{1D400}-\u{1D7FF}]/u;
+  static FILLERS = /\b(?:[Hh]aha|lol|Yea|Ok)\b/g;
+  static SENTENCE_END = /[.!?…]+["”')]*(?=\s|$)/g;
+
+  constructor(report, auditor, scanner) { this.report = report; this.auditor = auditor; this.scanner = scanner; }
+
+  nonEmpty(v) { return typeof v === 'string' && v.trim().length > 0; }
+
+  text(post) { return (Array.isArray(post.parts) ? post.parts : []).map((p) => String((p && p.text) || '')).join('\n\n'); }
+
+  part(post, id) {
+    const p = (Array.isArray(post.parts) ? post.parts : []).find((x) => x && x.part === id);
+    return p && typeof p.text === 'string' ? p.text.trim() : '';
+  }
+
+  /** Mechanical voice rules from the voice checklist, on the post as published. */
+  checkVoice(pl, body) {
+    const r = this.report;
+    const plain = this.scanner.normalize(ConfirmMarker.strip(body)).replace(/’/g, "'");
+    const dash = PostChecks.DASH.exec(body);
+    r.check(!dash, `${pl}: no em-dashes or spaced en-dashes in posts`);
+    const tell = PostChecks.AI_TELLS.exec(plain);
+    r.check(!tell, `${pl}: AI-tell wording "${tell && tell[0]}"`);
+    const emoji = body.match(PostChecks.EMOJI) || [];
+    r.check(emoji.length <= 1, `${pl}: at most 1 emoji (found ${emoji.length})`);
+    const lines = body.split('\n').map((l) => l.trim()).filter(Boolean);
+    const tagLines = lines.filter((l) => PostChecks.HASHTAG.test(l)).length;
+    PostChecks.HASHTAG.lastIndex = 0;
+    const tags = body.match(PostChecks.HASHTAG) || [];
+    const lastTags = (lines[lines.length - 1] || '').match(PostChecks.HASHTAG) || [];
+    r.check(tags.length <= 3 && (tags.length === 0 || (tagLines === 1 && lastTags.length === tags.length)), `${pl}: 0 to 3 hashtags, only on the last line (found ${tags.length})`);
+    const fillers = plain.match(PostChecks.FILLERS) || [];
+    r.check(fillers.length <= 2, `${pl}: spoken fillers (Haha, Yea, Ok, lol) at most 2 (found ${fillers.length})`);
+    ConfirmMarker.strip(body).split(/\n\s*\n/).forEach((para, i) => {
+      const n = (para.trim().match(PostChecks.SENTENCE_END) || []).length;
+      r.check(n <= 2, `${pl}: paragraph ${i + 1} has ${n} sentences (max 2)`);
+    });
+    const styled = lines.filter((l) => PostChecks.STYLED.test(l));
+    r.check(styled.filter((l) => l !== lines[0]).length <= 1, `${pl}: Unicode bold or italic only on the hook and at most one other line (found ${styled.length} styled lines)`);
+    r.check(!TextAuditor.INLINE_REF.test(body), `${pl}: cite quotes in the post's quoteRefs and the page notes, not inside the post`);
+    TextAuditor.INLINE_REF.lastIndex = 0;
+  }
+
+  /** Format-specific structure the post must show. */
+  checkShape(pl, post, format) {
+    const r = this.report;
+    const has = (id, re, what) => r.check(re.test(this.part(post, id)), `${pl}.${id}: ${what}`);
+    const styled = (id) => r.check(PostChecks.STYLED.test(this.part(post, id).split('\n')[0]), `${pl}.${id}: first line is styled with Unicode bold`);
+    if (format === 'seven-question') {
+      const o = post.outline;
+      if (r.check(Array.isArray(o) && o.length === 7 && o.every((x) => this.nonEmpty(x)), `${pl}: needs the 7-question outline (7 non-empty answers)`)) {
+        const ex = o[3].split('\n').map((x) => x.trim()).filter(Boolean);
+        r.check(ex.length === 2 && /^Yea but\b/i.test(ex[1]), `${pl}.outline[3]: objection must be a two-line exchange, the second line starting "Yea but"`);
+      }
+      styled('hook');
+      has('problem', /^Everybody wants\b[\s\S]*\bThe problem is\b/, 'must read "Everybody wants ... The problem is ..."');
+      r.check(/^[A-Z0-9][A-Z0-9' ]+$/.test(this.part(post, 'fix')) && this.part(post, 'fix').split(/\s+/).length >= 2 && this.part(post, 'fix').split(/\s+/).length <= 4, `${pl}.fix: the fix in CAPS, 2 to 4 words`);
+      has('benefits', /^Once you start doing this you'll\b/, `must open "Once you start doing this you'll..."`);
+      has('perfect-for', /^This is perfect for people who\b/, 'must read "This is perfect for people who ..."');
+      r.check(this.part(post, 'spacer').split('\n').every((l) => l.trim() === '.'), `${pl}.spacer: spacer lines of just "."`);
+      has('switch', /^Here's how you make the switch\b[\s\S]*#1[\s\S]*#2[\s\S]*#3/, `must open "Here's how you make the switch" then #1, #2, #3`);
+    } else if (format === 'backwards') {
+      styled('hook');
+      styled('reveal');
+      has('prevailing', /\bRUN\b/, 'must call out what "they" tell you with a blunt warning (RUN)');
+    } else if (format === 'problem-solution-story') {
+      has('rollback', /^Let's roll back the clock\.\.$/, `must be "Let's roll back the clock.."`);
+      has('from-then', /^From that point on\b/, 'must open "From that point on..."');
+    } else if (format === 'tactical') {
+      has('hook', /^Here's how to\b/, `must open "Here's how to ..."`);
+      has('wants', /Here's what [^\n]+ wants?:[\s\S]*Here's what [^\n]+ DO NOT want:/, `needs paired lists "Here's what ... wants:" / "Here's what ... DO NOT want:"`);
+      const steps = (this.part(post, 'process').match(/^\d+[.)]\s/gm) || []).length;
+      r.check(steps >= 4 && steps <= 6, `${pl}.process: a numbered process of 4 to 6 steps (found ${steps})`);
+      has('signoff', /\bP\.S\./, 'needs a P.S.');
+    } else if (format === 'question-hook') {
+      has('hook', /^If you[^\n]*\?$/, 'stakes question as the first line ("If you ...?")');
+      const qs = this.part(post, 'questions').split('\n').map((l) => l.trim()).filter(Boolean);
+      r.check(qs.length >= 2 && qs.length <= 3 && qs.every((l) => l.endsWith('?')), `${pl}.questions: 2 or 3 follow-up questions`);
+      styled('ask');
+    }
+  }
+
+  run(prefix, d, audit, statedTexts, quoteIndex, checkRefs) {
+    const r = this.report;
+    const posts = d.posts;
+    if (!r.check(Array.isArray(posts) && posts.length === 7, `${prefix}: requires a top-level "posts" array of exactly 7 posts`)) return;
+    const counts = {};
+    posts.forEach((p) => { const f = p && p.format; counts[f] = (counts[f] || 0) + 1; });
+    r.check(Spec.POST_FORMATS.every((f) => counts[f.id] === (f.id === 'seven-question' ? 2 : 1)) && Object.keys(counts).every((k) => Spec.POST_FORMATS.some((f) => f.id === k)),
+      `${prefix}: posts must be one per format plus a second 7-Question post (found ${JSON.stringify(counts)})`);
+    const myths = posts.filter((p) => p && p.format === 'seven-question' && Array.isArray(p.outline)).map((p) => this.scanner.normalize(String(p.outline[1] || '')).toLowerCase());
+    r.check(myths.length !== 2 || myths[0] !== myths[1], `${prefix}: the two 7-Question posts must take on different prevailing-knowledge myths`);
+
+    posts.forEach((post, i) => {
+      const pl = `${prefix}.posts[${i}]`;
+      if (!r.check(Boolean(post && typeof post === 'object'), `${pl}: must be an object`)) return;
+      const format = Spec.POST_FORMATS.find((f) => f.id === post.format);
+      if (!r.check(Boolean(format), `${pl}: format "${post.format}" is not a known post format`)) return;
+      r.check(this.nonEmpty(post.title), `${pl}: title must be non-empty`);
+      const ids = (Array.isArray(post.parts) ? post.parts : []).map((p) => p && p.part);
+      r.check(ids.length === format.parts.length && format.parts.every((id, j) => ids[j] === id), `${pl}: ${format.id} parts must be [${format.parts.join(', ')}] in order (found [${ids.join(', ')}])`);
+      const refs = checkRefs(pl, post.quoteRefs, quoteIndex);
+      if (d.source !== 'answers') r.check(refs.length > 0, `${pl}: map-mode post must cite the buyer quotes behind it in quoteRefs`);
+      (Array.isArray(post.parts) ? post.parts : []).forEach((p, j) => {
+        if (r.check(Boolean(p && this.nonEmpty(p.text)), `${pl}.parts[${j}]: text must be non-empty`)) audit(`${pl}.${p.part}`, p.text, refs);
+      });
+      (Array.isArray(post.outline) ? post.outline : []).forEach((o, j) => { if (this.nonEmpty(o)) audit(`${pl}.outline[${j}]`, o, refs); });
+      for (const id of PostChecks.OWNER_PARTS[format.id] || []) {
+        const t = this.part(post, id);
+        const plain = this.scanner.normalize(ConfirmMarker.strip(t)).toLowerCase().replace(/[.\s]+$/, '');
+        r.check(ConfirmMarker.extract(t).length > 0 || (plain && statedTexts.some((s) => s.includes(plain))),
+          `${pl}.${id}: the owner's own credentials, numbers and stories need a [${Spec.CONFIRM_LABEL}: ...] marker unless they stated them`);
+      }
+      this.checkVoice(pl, this.text(post));
+      this.checkShape(pl, post, format.id);
+    });
   }
 }
 
@@ -1479,16 +1626,8 @@ class PageDataChecks {
     } else if (id === 'mc-page-review') {
       this.checkPageReview(prefix, d, blocks);
     } else if (id === 'mc-posts') {
-      const cb = this.findBlock(blocks, 'cards');
-      const wantTitles = ['Day 1', 'Day 2', 'Day 3', 'Day 4', 'Day 5', 'Day 6', 'Day 7'];
-      const items = cb && Array.isArray(cb.items) ? cb.items : [];
-      r.check(this.exactArray(items.map((i) => i && i.title), wantTitles), `${prefix}: requires cards block with exact 7 titles "Day 1".."Day 7"`);
-      items.forEach((it, i) => {
-        r.check(Spec.STAGES.includes(it && it.tag), `${prefix}.posts[${i}]: tag "${it && it.tag}" must be one of STAGES`);
-        if (d.source !== 'answers') {
-          r.check(Array.isArray(it && it.quoteRefs) && it.quoteRefs.length >= 1, `${prefix}.posts[${i}]: map-mode post must have non-empty quoteRefs`);
-        }
-      });
+      const audit = (lbl, txt, refs) => this.auditor.audit(lbl, txt, { quoteIndex, citedRefs: [...pagePool, ...(refs || [])], fallbackSources, checkBannedAndStats: true });
+      new PostChecks(r, this.auditor, this.scanner).run(prefix, d, audit, statedTexts || [], quoteIndex, (lbl, refs, qi) => this.checkRefs(lbl, refs, qi));
     } else if (id === 'mc-emails') {
       const cb = this.findBlock(blocks, 'cards');
       const items = cb && Array.isArray(cb.items) ? cb.items : [];
@@ -1687,6 +1826,9 @@ class EvidenceVoiceChecks {
       const d = pages[meta.id];
       if (!d || typeof d !== 'object') continue;
       this.checkRefs(`${label}: ${meta.id}.quoteRefs`, d.quoteRefs, quoteIndex);
+      (Array.isArray(d.posts) ? d.posts : []).forEach((p, i) => {
+        if (p && typeof p === 'object') this.checkRefs(`${label}: ${meta.id}.posts[${i}]`, p.quoteRefs, quoteIndex);
+      });
       const L = d.landing;
       if (!L || typeof L !== 'object') continue;
       this.checkRefs(`${label}: ${meta.id}.landing.proof`, L.proof, quoteIndex);
@@ -1767,7 +1909,7 @@ class NoteCountChecks {
  */
 class CommitmentChecks {
   static TERMS = /\b(?:guarantee[ds]?|money[- ]back|refunds?|risk[- ]free|no[- ]risk|free (?:setup|set-up|trial|consult\w*|call|audit|onboarding|month|week|session)|setup is free|trials?|(?:days?|weeks?|months?) free|weeks? to try|no (?:contracts?|lock-?in|commitment|obligation|setup fees?)|nothing to lock in|lock-?in|(?:cancel|disconnect|leave|stop) (?:at )?any ?time|disconnect|walk away|keep everything|(?:from|on) your phone|within \d+ (?:hours?|days?|weeks?|months?)|by (?:the|your) (?:first|second|third|fourth) (?:day|week|month|monday))\b/gi;
-  static SKIP_KEYS = new Set(['id', 'built', 'source', 'quoteRefs', 'answerKeys', 'notes', 'connectNote', 'url', 'links', 'type', 'flag', 'proof', 'name', 'stage']);
+  static SKIP_KEYS = new Set(['id', 'built', 'source', 'quoteRefs', 'answerKeys', 'notes', 'connectNote', 'url', 'links', 'type', 'flag', 'proof', 'name', 'stage', 'part', 'format']);
 
   constructor(report, scanner) { this.report = report; this.scanner = scanner; }
 

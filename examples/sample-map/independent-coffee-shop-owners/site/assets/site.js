@@ -21,6 +21,17 @@
     { id: 'copy', title: 'Marketing Copy' }
   ];
 
+  // Social post formats for the week of posts. Each post lists its parts in exactly this order.
+  const POST_FORMATS = [
+    { id: 'seven-question', title: '7-Question post', parts: ['hook', 'credibility', 'problem', 'fix', 'benefits', 'perfect-for', 'spacer', 'switch', 'close'],
+      outline: ['What is the audience trying to accomplish?', 'What is the prevailing knowledge that is wrong?', 'Why is the prevailing knowledge wrong?', 'How will people object? (their objection, then Yea but...)', 'What is the proper solution?', 'What are the benefits and desires?', "What's the call to action?"] },
+    { id: 'backwards', title: 'I had it backwards', parts: ['hook', 'authority', 'struggle', 'turning-point', 'reveal', 'prevailing', 'instead', 'cta'] },
+    { id: 'problem-solution-story', title: 'Problem / Solution / Story', parts: ['lesson', 'rollback', 'moment', 'realization', 'from-then'] },
+    { id: 'tactical', title: "Here's exactly how I do it", parts: ['hook', 'why-fail', 'wants', 'process', 'signoff'] },
+    { id: 'question-hook', title: 'If you had to...', parts: ['hook', 'questions', 'principle', 'ask'] },
+    { id: 'life-update', title: 'Life-update proof', parts: ['headline', 'story', 'close'] }
+  ];
+
   // Sales page outline: the Perfect Product Descriptions framework (Byrdziak Media), top to bottom.
   // landing.html renders one section per entry, marked data-ppd="<id>", in exactly this order.
   const LANDING_SECTIONS = [
@@ -83,7 +94,7 @@
     { id: 'mc-story-ads', area: 'copy', file: 'copy-story-ads.html', dataFile: 'data/mc-story-ads.js', title: 'Story ads funnel', question: 'Which story ads move them from cold to hot?' },
     { id: 'mc-landing', area: 'copy', file: 'copy-landing.html', dataFile: 'data/mc-landing.js', title: 'Sales landing page', question: 'How does the page turn a visitor into a lead?' },
     { id: 'mc-page-review', area: 'copy', file: 'copy-page-review.html', dataFile: 'data/mc-page-review.js', title: 'Your page vs the framework', question: 'How does your current sales page compare with the framework?' },
-    { id: 'mc-posts', area: 'copy', file: 'copy-posts.html', dataFile: 'data/mc-posts.js', title: 'A week of posts', question: 'What seven posts speak to them across the stages?' },
+    { id: 'mc-posts', area: 'copy', file: 'copy-posts.html', dataFile: 'data/mc-posts.js', title: 'A week of posts', question: 'What seven posts, one per format, speak to them?' },
     { id: 'mc-emails', area: 'copy', file: 'copy-emails.html', dataFile: 'data/mc-emails.js', title: 'Welcome emails', question: 'How do we move a new contact from Problem Aware to Offer Aware?' }
   ];
 
@@ -747,8 +758,32 @@ ${this.quotes.renderEvidence(page.id, data)}
 ${landingBar}
 ${page.id === 'mc-landing' ? this.landingOutline() : ''}
 ${this.blocks.renderAll(data.blocks, page.id)}
+${page.id === 'mc-posts' ? this.postsSection(data.posts, page.id) : ''}
 ${exploreHtml}
 ${notesHtml}`;
+    }
+
+    /** The week of posts: one card per post with its format, the 7-Question outline when present, and the ready-to-publish text. */
+    postsSection(posts, pageId) {
+      const list = Array.isArray(posts) ? posts.filter((p) => p && typeof p === 'object') : [];
+      if (!list.length) return '';
+      const cards = list.map((post) => {
+        const format = POST_FORMATS.find((f) => f.id === post.format);
+        const outline = Array.isArray(post.outline) && post.outline.length
+          ? `<details class="post-outline"><summary>Outline</summary><ol>${post.outline.map((o, i) => `<li><span class="muted">${Html.esc(format && format.outline ? format.outline[i] || '' : '')}</span> ${this.text.inline(o)}</li>`).join('')}</ol></details>`
+          : '';
+        const parts = (Array.isArray(post.parts) ? post.parts : []).map((part) => String(part && part.text || '')).join('\n\n');
+        const lines = parts.split('\n').map((line) => (line.trim() ? `<p>${this.text.inline(line)}</p>` : '')).join('');
+        return `<article class="card post-card">
+  <div class="section-head"><h3>${Html.esc(post.title || '')}</h3>${format ? `<span class="badge badge-format">${Html.esc(format.title)}</span>` : ''}${Html.badge(post.flag)}</div>
+  ${outline}
+  <div class="post-text">${lines}</div>
+  ${this.text.quoteRefPills(post.quoteRefs, pageId)}
+</article>`;
+      }).join('\n');
+      return `<section class="posts-section" aria-labelledby="posts-heading"><h2 id="posts-heading" class="section-title">The posts</h2>
+${cards}
+</section>`;
     }
 
     /** The framework outline landing.html follows, section by section, with anchors the sidebar links to. */
@@ -1191,7 +1226,7 @@ ${this.sections(data)}
 
   const store = new MapStore();
   root.EmpathyMap = store;
-  root.EmpathySiteKit = { AREAS, PAGES, STAGES, VOICES, LANDING_SECTIONS, CREDIT, MapStore, EmpathySite, LandingPage, Html };
+  root.EmpathySiteKit = { AREAS, PAGES, STAGES, VOICES, POST_FORMATS, LANDING_SECTIONS, CREDIT, MapStore, EmpathySite, LandingPage, Html };
   if (root.document && root.document.addEventListener) {
     root.document.addEventListener('DOMContentLoaded', () => new EmpathySite(store, root.document).mount());
   }
