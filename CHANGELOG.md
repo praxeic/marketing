@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.3 — 2026-12-27
+
+- Filled the five listing placeholders for directory submission: added the Praxeic dotless-i icon (`assets/icon.svg` source, `assets/icon.png` 512×512, `assets/logo.png` 1024×1024) and set Codex `interface.composerIcon` and `interface.logo`; set `interface.supportURL` to https://praxeic.com/support/, `interface.privacyPolicyURL` to https://praxeic.com/privacy/ and `interface.termsOfServiceURL` to https://praxeic.com/terms/.
+- Research cost rule: `/empathy-map` (`skills/empathy-map/SKILL.md`, new "Cost" section, plus steps 4 and 5) and Competitive Analysis (`skills/empathy-map/competitive.md`) now tell the host, when it supports sub-agents or sub-tasks, to hand page fetching, quote extraction and verbatim re-checks to helpers on the cheapest capable model, in parallel where allowed, and keep the main model for synthesis and writing. Hosts without sub-agents work exactly as before. All verbatim, fingerprint and guardrail rules still apply to helper output. `/marketing` and `empathy-map-ask` read only local files, so they are unchanged.
+- Claude listing fields: `.claude-plugin/plugin.json` now sets `icon` (`./assets/icon.png`), `documentationUrl` (the GitHub README), `supportUrl`, `privacyPolicyUrl` and `termsOfServiceUrl`, which Anthropic's directory reads for the listing.
+- README now states what the plugin sends over the network (nothing on its own) and discloses the footer credit link on the local website, for the directories' data-handling and security review.
+- `claude plugin validate` no longer warns ICON_MISSING; `scripts/validate.mjs` reports 0 TODO.
+
 ## 0.3.2 — 2026-12-27
 
 - Set the display title to "Read Your Customers' Minds" in the Codex `displayName` (`.codex-plugin/plugin.json`, `.agents/plugins/marketplace.json`), README, marketplace descriptions, LICENSE and TRADEMARK.md. Install name stays `marketing@praxeic`.

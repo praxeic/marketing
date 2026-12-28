@@ -1,6 +1,6 @@
 {
   "name": "marketing",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "Know exactly what to say to get your customers to want to buy your stuff. It builds one local website across four areas—Buyer's Journey, Competitive Analysis, Offer, and Marketing Copy—from verbatim public quotes with source links and dates, plus a publishable standalone sales landing page.",
   "license": "SEE LICENSE IN LICENSE",
   "repository": "https://github.com/praxeic/marketing",
@@ -18,5 +18,10 @@
     "name": "Praxeic",
     "url": "https://free-ai-employee.praxeic.com/?utm_source=claude_plugin"
   },
-  "homepage": "https://free-ai-employee.praxeic.com/?utm_source=claude_plugin"
+  "homepage": "https://free-ai-employee.praxeic.com/?utm_source=claude_plugin",
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://github.com/praxeic/marketing#readme",
+  "supportUrl": "https://praxeic.com/support/",
+  "privacyPolicyUrl": "https://praxeic.com/privacy/",
+  "termsOfServiceUrl": "https://praxeic.com/terms/"
 }

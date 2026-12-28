@@ -1,6 +1,6 @@
 {
   "name": "marketing",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "Know exactly what to say to get your customers to want to buy your stuff. It builds one local website across four areas—Buyer's Journey, Competitive Analysis, Offer, and Marketing Copy—from verbatim public quotes with source links and dates, plus a publishable standalone sales landing page.",
   "license": "SEE LICENSE IN LICENSE",
   "repository": "https://github.com/praxeic/marketing",
@@ -36,14 +36,16 @@
       "Write or check copy against your map"
     ],
     "websiteURL": "https://free-ai-employee.praxeic.com/?utm_source=chatgpt_plugin",
-    "supportURL": "https://placeholder.invalid/marketing/support",
-    "privacyPolicyURL": "https://placeholder.invalid/marketing/privacy",
-    "termsOfServiceURL": "https://placeholder.invalid/marketing/terms",
+    "supportURL": "https://praxeic.com/support/",
+    "privacyPolicyURL": "https://praxeic.com/privacy/",
+    "termsOfServiceURL": "https://praxeic.com/terms/",
     "defaultPrompt": [
       "Build an empathy map and competitive analysis for my business.",
       "Write my offer and marketing copy from my empathy map.",
       "Check this page against my empathy map."
     ],
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/logo.png",
     "brandColor": "#0C1015"
   },
   "extensions": {

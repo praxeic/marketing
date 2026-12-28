@@ -117,6 +117,7 @@ empathy-map/independent-coffee-shop-owners/
 - `skills/marketing/`: builds the Offer and Marketing Copy areas and generates standalone `landing.html`.
 - `scripts/validate.mjs`: zero-dependency local checker (`node scripts/validate.mjs`).
 - Skills only: no hooks, no MCP servers, no background services, no tracking.
+- Network use: the plugin sends nothing anywhere on its own. `/empathy-map` reads public web pages only through your AI app's own browsing or fetch tools while you run it. The local website's footer shows one Praxeic credit link (not on `landing.html`); nothing loads from it unless you click it, and you can ask the assistant to remove it.
 
 ## Made by Praxeic
 
