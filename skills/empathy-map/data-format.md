@@ -1,183 +1,336 @@
 # Website data format
 
-The website in `site/` reads its content from plain JavaScript files in `site/data/`. Browsers load these straight from disk, so the site works with no server. Write one file per part of the map, replacing the placeholder files you copied from the template. Keep the file names exactly as they are.
+The local website in `site/` reads its content from plain JavaScript files in `site/data/`. Browsers load these files straight from disk, so the site works offline with no server and no network requests.
 
-| File | Contents |
-|---|---|
-| `data/map.js` | The overview (README) |
-| `data/00.js` | ICP |
-| `data/01.js` | Category spend |
-| `data/02.js` | Loves |
-| `data/03.js` | Hates |
-| `data/04.js` | Wants and meaning |
-| `data/05.js` | Obstacle and emotional pain |
-| `data/05b.js` | Transformation |
-| `data/07.js` | Market gap |
-| `data/08.js` | USP, topic and offer |
-| `data/09.js` | Content topics |
+The site template ships only the HTML shells and `assets/` (`site.js` and `site.css`). It ships no `data/` files. A missing data file simply does not register and the page renders a clean `"Not built yet"` notice naming the command that builds it (`/empathy-map` or `/marketing`).
 
-Each file is one call with a JSON object. Text fields are plain text: no HTML, no Markdown. Write `(03 H04)`-style references in text and the site turns them into links to the quote. Use straight JSON quoting (escape `"` inside strings as `\"`).
+## Site map and files
 
-## data/map.js
+Overview is `index.html` (`id: "overview"`), backed by `data/map.js` and `data/marketing.js`. The 34 content pages are split across four areas (`BUYER'S JOURNEY`, `COMPETITIVE ANALYSIS`, `OFFER`, `MARKETING COPY`). Every content page has a matching data file at `data/<id>.js`.
+
+| Area | Page ID | HTML shell | Data file | Built by |
+|---|---|---|---|---|
+| Overview | `overview` | `index.html` | `data/map.js`, `data/marketing.js` | Both commands |
+| Buyer's Journey | `bj-01` | `bj-01-audience.html` | `data/bj-01.js` | `/empathy-map` |
+| Buyer's Journey | `bj-02` | `bj-02-surface-desire.html` | `data/bj-02.js` | `/empathy-map` |
+| Buyer's Journey | `bj-03` | `bj-03-who-they-become.html` | `data/bj-03.js` | `/empathy-map` |
+| Buyer's Journey | `bj-04` | `bj-04-transformation.html` | `data/bj-04.js` | `/empathy-map` |
+| Buyer's Journey | `bj-05` | `bj-05-obstacle.html` | `data/bj-05.js` | `/empathy-map` |
+| Buyer's Journey | `bj-06` | `bj-06-stuck.html` | `data/bj-06.js` | `/empathy-map` |
+| Buyer's Journey | `bj-07` | `bj-07-urgency.html` | `data/bj-07.js` | `/empathy-map` |
+| Buyer's Journey | `bj-08` | `bj-08-cost-of-inaction.html` | `data/bj-08.js` | `/empathy-map` |
+| Buyer's Journey | `bj-09` | `bj-09-spend.html` | `data/bj-09.js` | `/empathy-map` |
+| Buyer's Journey | `bj-10` | `bj-10-loves.html` | `data/bj-10.js` | `/empathy-map` |
+| Buyer's Journey | `bj-11` | `bj-11-hates.html` | `data/bj-11.js` | `/empathy-map` |
+| Buyer's Journey | `bj-12` | `bj-12-market-gap.html` | `data/bj-12.js` | `/empathy-map` |
+| Buyer's Journey | `bj-13` | `bj-13-actually-want.html` | `data/bj-13.js` | `/empathy-map` |
+| Buyer's Journey | `bj-14` | `bj-14-usp.html` | `data/bj-14.js` | `/empathy-map` |
+| Competitive Analysis | `ca-01` | `ca-01-competitors.html` | `data/ca-01.js` | `/empathy-map` |
+| Competitive Analysis | `ca-02` | `ca-02-social.html` | `data/ca-02.js` | `/empathy-map` |
+| Competitive Analysis | `ca-03` | `ca-03-hooks.html` | `data/ca-03.js` | `/empathy-map` |
+| Competitive Analysis | `ca-04` | `ca-04-ad-words.html` | `data/ca-04.js` | `/empathy-map` |
+| Competitive Analysis | `ca-05` | `ca-05-offers.html` | `data/ca-05.js` | `/empathy-map` |
+| Competitive Analysis | `ca-06` | `ca-06-funnels.html` | `data/ca-06.js` | `/empathy-map` |
+| Competitive Analysis | `ca-07` | `ca-07-media.html` | `data/ca-07.js` | `/empathy-map` |
+| Competitive Analysis | `ca-08` | `ca-08-channels.html` | `data/ca-08.js` | `/empathy-map` |
+| Offer | `of-01` | `offer-01-statement.html` | `data/of-01.js` | `/marketing` |
+| Offer | `of-02` | `offer-02-building-blocks.html` | `data/of-02.js` | `/marketing` |
+| Offer | `of-03` | `offer-03-offer-drop.html` | `data/of-03.js` | `/marketing` |
+| Marketing Copy | `mc-mission` | `copy-mission.html` | `data/mc-mission.js` | `/marketing` |
+| Marketing Copy | `mc-pitch` | `copy-pitch.html` | `data/mc-pitch.js` | `/marketing` |
+| Marketing Copy | `mc-story` | `copy-story.html` | `data/mc-story.js` | `/marketing` |
+| Marketing Copy | `mc-cta` | `copy-cta.html` | `data/mc-cta.js` | `/marketing` |
+| Marketing Copy | `mc-journey` | `copy-journey.html` | `data/mc-journey.js` | `/marketing` |
+| Marketing Copy | `mc-story-ads` | `copy-story-ads.html` | `data/mc-story-ads.js` | `/marketing` |
+| Marketing Copy | `mc-landing` | `copy-landing.html` | `data/mc-landing.js` | `/marketing` |
+| Marketing Copy | `mc-posts` | `copy-posts.html` | `data/mc-posts.js` | `/marketing` |
+| Marketing Copy | `mc-emails` | `copy-emails.html` | `data/mc-emails.js` | `/marketing` |
+
+There is no separate All quotes page. Every shell loads `assets/site.js`, `data/map.js`, `data/marketing.js`, and then all 34 `data/<id>.js` scripts in the exact table order above.
+
+## General text, quote, and flag rules
+
+- **Plain text only:** Every string field is plain text with no HTML and no Markdown. Escape `"` inside JSON strings as `\"`.
+- **Page-local quote IDs:** Quote IDs inside a page's `quotes` array are local to that page: `Q01`, `Q02`, `Q03`, and so on.
+- **Cross-page references:** Reference a quote from any page using `"<pageId> Q01"` (for example `"bj-05 Q01"`). Inside any text field, writing `(bj-05 Q01)` automatically renders as a clickable link to that quote on its home page.
+- **Evidence rule:** Every built page must satisfy `quotes.length + quoteRefs.length >= 1`, unless `source` is `"answers"` (then `answerKeys.length >= 1`) or `statement.flag` is `"unproven"`.
+- **Allowed flags:** Any `flag` field is one of `""`, `"inference"`, `"from your answers"`, `"estimate"`, `"unproven"`.
+- **Never empty:** Every statement, field, and item text must be non-empty. A skipped interview answer uses `"[Not answered yet: <thing in plain words>]"` with `"flag": "unproven"`.
+- **Verbatim quoted phrases:** Text enclosed in double-quote delimiters (`"..."`, `“...”`, `„…“`, `«…»`, `「…」`) must appear verbatim as a substring of a quote cited by that item or page (own `quotes`, page `quoteRefs`, or item `quoteRefs`) after Unicode NFC normalization, collapsing whitespace, and normalizing curly apostrophes to `'`. An odd number of straight double quotes in a field is invalid.
+- **No invented stats or branding in offer/copy data:** Never place percentages, dollar figures, multipliers (`3x`/`3×`), or customer/user counts outside a verbatim quoted phrase. Never include invented testimonials or personal contact details from source documents.
+
+## Overview files
+
+### `data/map.js`
+
+Written by `/empathy-map`. Registers map-level metadata and one-line summaries for the research areas.
 
 ```js
 EmpathyMap.overview({
   "audience": "Independent coffee shop owners",
-  "business": "What the user offers, in one line",
-  "category": "The category researched, in plain words",
+  "business": "What the business offers, in one line",
+  "industry": "Specialty coffee / local cafes",
+  "offer": "One-line core offer",
   "created": "YYYY-MM-DD",
-  "intro": "One paragraph summary of the whole map.",
-  "essence": "One or two sentences.",
-  "topThree": ["Finding one, with a short quote (03 H01)", "Finding two ...", "Finding three ..."],
-  "chain": [
-    { "step": "01", "text": "They already pay for ... (01 S03)" },
-    { "step": "02", "text": "..." }
-  ],
-  "usp": "The USP in one line.",
-  "topic": "The topic statement.",
-  "offer": "The offer statement.",
-  "fiveSecond": "The five-second test sentence.",
-  "method": "How the research was done and which rules were followed.",
-  "gaps": ["Sources used and not used ...", "URL re-check: 10 of 10 quotes found on the page on YYYY-MM-DD", "..."]
-});
-```
-
-## data/00.js to data/09.js
-
-```js
-EmpathyMap.step({
-  "id": "02",
-  "status": "",
-  "essence": "One or two sentences.",
-  "topThree": ["Theme one (13 excerpts). \"Short quote\" (02 L01)", "...", "..."],
-  "summary": ["One line per finding, citing quote IDs.", "Evidence limits: 44 excerpts from 43 speakers ..."],
-  "sections": [
-    { "heading": "How to read this", "text": "Plain text. Separate paragraphs with a blank line." }
-  ],
-  "themes": [
-    {
-      "title": "It acts inside my apps",
-      "note": "Optional one-line note about the theme.",
-      "quotes": [
-        {
-          "id": "L01",
-          "text": "The verbatim quote, exactly as on the page.",
-          "url": "The page URL",
-          "platform": "Reddit r/smallbusiness",
-          "author": "u/handle",
-          "date": "YYYY-MM-DD",
-          "context": "thread: the thread or review title; via browser, accessed YYYY-MM-DD (only when the page was read in a browser)"
-        }
-      ]
-    }
-  ],
-  "table": {
-    "columns": ["#", "Topic idea", "Category", "Evidence"],
-    "rows": [["T1", "Topic", "Pain point", "03 H11, 04 W36"]]
-  }
-});
-```
-
-### The emotional layer
-
-In `data/04.js` add `meanings`, one per want theme, and in `data/05.js` add `pains`, one per obstacle theme. `desire` and `obstacle` must equal the theme `title` exactly. `quotes` lists bare quote IDs like `"W03"`, without the step number, that already appear in the map. Set `inference` to `true` only when no quote states the feeling.
-
-```js
-  "meanings": [
-    { "desire": "A business that runs without me", "meaning": "Family time and freedom: they want to be present at home without the shop falling apart.", "quotes": ["W03", "W07"], "inference": false }
-  ],
-```
-
-```js
-  "pains": [
-    { "obstacle": "Everything runs through the owner", "pain": "Exhaustion and loneliness: nobody else can catch what breaks.", "quotes": ["O02", "O12"], "inference": false }
-  ],
-```
-
-### data/05b.js (transformation)
-
-```js
-EmpathyMap.step({
-  "id": "05b",
-  "essence": "One or two sentences.",
-  "transformation": {
-    "from": { "situation": "Everything runs through me", "feeling": "Exhausted and alone", "quotes": ["O02", "O35"] },
-    "to": { "situation": "I can take a Tuesday off and nothing breaks", "feeling": "Free, and proud of a business that works", "quotes": ["W03"] },
-    "statement": "From \"everything runs through me\" to \"if I can take a Tuesday off and nothing breaks, that is success.\""
+  "intro": "Short summary of the map and research scope.",
+  "areas": {
+    "bj": "One-line summary of the Buyer's Journey findings.",
+    "ca": "One-line summary of the Competitive Analysis findings."
   },
-  "sections": [],
-  "themes": []
+  "method": "How the public research was conducted and verified.",
+  "gaps": [
+    "Sources used and any blocked or login-walled sources.",
+    "URL re-check: N of N quotes verified on YYYY-MM-DD"
+  ]
 });
 ```
 
-Put any quotes that are new in this step (IDs T01, T02 ...) in `themes`, like a research step. The overview shows the transformation at the top, so you don't repeat it in `map.js`.
+### `data/marketing.js`
 
-### Notes
-
-- Research steps (01 to 05) fill `themes` with every quote. `sections` holds "How to read this" and anything else worth saying.
-- ICP (00) and the synthesis steps (07, 08, 09) leave `themes` empty and use `sections`. Step 08 can put its claims table in `table`; step 09 puts its topic list in `table`. `table` is optional everywhere.
-- `status` is optional, for example "PROPOSED" on the ICP.
-- Every quote ID is unique across the whole map.
-
-## Marketing kit data files
-
-The `/marketing` skill writes its own data files into the same `site/data/` folder. The site template ships the ten `marketing-*.html` shells, not these data files — a missing marketing data file renders a clean "Not built yet" notice.
-
-| File | Page shell | Contents |
-|---|---|---|
-| `data/marketing.js` | loaded by all `marketing-*.html` | Kit overview & interview answers |
-| `data/mk-mission.js` | `marketing-mission.html` | Mission statement (owner-facing) |
-| `data/mk-pitch.js` | `marketing-pitch.html` | Elevator pitch |
-| `data/mk-story.js` | `marketing-story.html` | Marketing story / About Us |
-| `data/mk-cta.js` | `marketing-cta.html` | Call to action |
-| `data/mk-icp.js` | `marketing-icp.html` | ICP description |
-| `data/mk-journey.js` | `marketing-journey.html` | Buyer's journey (5 stages × 6 fields) |
-| `data/mk-ad.js` | `marketing-ad.html` | Problem-aware ad copy |
-| `data/mk-landing.js` | `marketing-landing.html` | Sales landing page (also builds `landing.html`) |
-| `data/mk-social.js` | `marketing-social.html` | A week of social posts (7 posts) |
-| `data/mk-emails.js` | `marketing-emails.html` | Email welcome sequence (3–5 emails) |
-
-### Slot, citation, and flag rules
-
-Every slot object has the shape:
-
-```js
-{ "slot": "PROBLEM", "text": "Plain text", "quotes": ["H04", "O02"], "flag": "" }
-```
-
-- `flag` is one of: `""` (backed by the cited map quotes), `"inference"`, `"from your answers"`, `"estimate"`, `"unproven"`.
-- `quotes` must contain at least one bare quote ID that exists in the map (e.g. `"H04"`, no step prefix) unless `flag` is non-empty.
-- `text` is never empty. A skipped interview answer uses `"[Not answered yet: <slot in plain words>]"` with `"flag": "unproven"` and `"quotes": []`.
-- Any phrase inside quotation marks (`"..."`, `“...”`, `„…“`, `«…»`, `「…」`) in a marketing text field must appear verbatim in one of that item's cited quotes.
-- In interview mode (`"source": "answers"`), items straight from an answer use `"flag": "from your answers"` and `"quotes": []`; derived items use `"flag": "inference"` and `"quotes": []`.
-
-### data/marketing.js
+Written by `/marketing`. Registers business details, mode (`"map"` or `"answers"`), one-line summaries for the offer and copy areas, and interview answers when run in interview mode.
 
 ```js
 EmpathyMap.marketing({
   "business": "Business name",
   "audience": "Who they sell to",
-  "offer": "One line offer",
-  "contact": "How people contact you",
+  "industry": "Industry name",
+  "offer": "One-line offer",
+  "contact": "How people get in touch",
   "source": "map",
   "created": "YYYY-MM-DD",
-  "answers": []
+  "areas": {
+    "offer": "One-line summary of the Offer area.",
+    "copy": "One-line summary of the Marketing Copy area."
+  },
+  "answers": [
+    { "key": "business", "question": "What is your business name?", "answer": "...", "skipped": false }
+  ]
 });
 ```
 
-`source` is `"map"` or `"answers"`. In interview mode, `answers` records each question as it is answered: `[{ "key": "business", "question": "What is your business name?", "answer": "...", "skipped": false }]`.
+On the Overview page (`index.html`), the site renders one block per area showing the area's one-line summary and, for each page in that area, its title and main statement linked to the page (or `"Not built yet"` with the command that builds it).
 
-### data/mk-*.js
+## Page data envelope (`data/<id>.js`)
 
-Every deliverable file calls `EmpathyMap.marketingPage({ ... })` with common fields `{ "id": "<id>", "built": "YYYY-MM-DD", "intro": "Optional one line", "notes": ["Optional note"] }` plus the page-specific fields below:
+Every one of the 34 content pages calls `EmpathyMap.page({ ... })` with this envelope:
 
-- **`mission`** (`id: "mission"`): `slots` (`PROBLEM`, `AUDIENCE`, `DESIRE`, `EMPATHY`), `statement`.
-- **`pitch`** (`id: "pitch"`): `slots` (`AUDIENCE`, `DESIRE`, `PROBLEM`, `SOLUTION`), `statement`.
-- **`story`** (`id: "story"`): `slots` (`COMPANY`, `DESIRE`, `SOLUTION_NEED`, `PROBLEM`, `PAIN`, `FEAR`, `BELIEF`, `AUTHORITY_SOLUTION`), `statement`.
-- **`cta`** (`id: "cta"`): `slots` (`RESULT`, `CONTACT`, `ACTION`, `DESIRE`, `PAIN`), `steps` (array of 3 strings), `statement` (closing line).
-- **`icp`** (`id: "icp"`): `slots` (`NAME`, `GEO`, `AGE`, `INCOME`, `JOB`, `EXPERIENCE`, `SITUATION`, `PROBLEM`, `CONVERSION_INFO`), `statement`. Use `"flag": "estimate"` on `GEO`, `AGE`, and `INCOME` unless a quote states them.
-- **`journey`** (`id: "journey"`): `stages` — array of exactly 5 objects in this order: `"Totally Unaware"`, `"Problem Aware"`, `"Solution Aware"`, `"Niche Aware"`, `"Offer Aware"`. Each object has `stage` plus 6 fields (`mindset`, `info`, `create`, `test`, `terms`, `where`), each `{ "text": "...", "quotes": ["..."], "flag": "" }`.
-- **`ad`** (`id: "ad"`): `slots` (`PROBLEM`, `LOSS`, `PAIN`, `BELIEF`, `SOLUTION`), `statement`, `script` (the CTA script).
-- **`landing`** (`id: "landing"`): `headline` (customer transformation, not a feature), `subhead`, `story` (array of paragraph strings), `proof` (array of bare quote IDs shown verbatim with platform only), `objections` (`[{ "stage": "...", "objection": "...", "answer": "...", "quotes": ["..."], "flag": "" }]`), `cta` (`{ "heading": "...", "steps": ["...", "...", "..."], "button": "..." }`), `form` (`{ "fields": [{ "name": "name", "label": "Your name", "type": "text" }], "button": "..." }`), `connectNote` (how to connect the form to a form service or email tool).
-- **`social`** (`id: "social"`): `posts` — array of exactly 7 items: `[{ "day": 1, "stage": "Problem Aware", "text": "...", "quotes": ["..."], "flag": "" }]`.
-- **`emails`** (`id: "emails"`): `emails` — array of 3 to 5 items: `[{ "n": 1, "stage": "Problem Aware", "subject": "...", "body": "...", "cta": "...", "quotes": ["..."], "flag": "" }]`. First email must be `"Problem Aware"`, last must be `"Offer Aware"`, and stages must never go backwards.
+```js
+EmpathyMap.page({
+  "id": "bj-05",
+  "built": "YYYY-MM-DD",
+  "source": "research",
+  "statement": {
+    "text": "One clear sentence answering the page question, tailored to this business's industry and offer.",
+    "flag": ""
+  },
+  "quotes": [
+    {
+      "id": "Q01",
+      "text": "Verbatim quote as written on the public page.",
+      "url": "The public page URL using http or https",
+      "platform": "Forum or platform name",
+      "author": "Handle or speaker name",
+      "date": "YYYY-MM-DD",
+      "context": "Optional thread title or access note"
+    }
+  ],
+  "quoteRefs": ["bj-05 Q01"],
+  "answerKeys": [],
+  "explore": [
+    { "text": "Adjacent angle hinted at by the evidence.", "quoteRefs": ["bj-05 Q01"] }
+  ],
+  "blocks": [],
+  "notes": ["Evidence limits, blocked sources, or gaps."]
+});
+```
+
+Field notes:
+- `source` is `"research"` (for `bj-*` and `ca-*`), `"derived"` (for `of-*` and `mc-*` built from a map), or `"answers"` (for `of-*` and `mc-*` built in interview mode).
+- `quotes` holds verbatim quotes collected on this page. Each quote shows its text, platform, date, optional author/context, and a clickable source link on site pages.
+- `quoteRefs` holds `"<pageId> Q01"` references to quotes from other pages (used on `of-*` and `mc-*` pages). They render under `"The evidence"` in the exact same card format as own quotes.
+- `answerKeys` lists keys from `data/marketing.js` `answers` shown under `"From your answers"` in interview mode.
+- `explore` holds 1 to 3 items always rendered under the heading `"Worth exploring"` with the label `"Exploratory: not proven yet"`.
+- `notes` holds optional honesty notes, blocked-source notes, or evidence gaps.
+
+### Render order on every content page
+
+1. Page question (small)
+2. Main statement (large) + flag badge
+3. `"The evidence"` quotes (own quotes and resolved `quoteRefs`) and/or `"From your answers"`
+4. `blocks` (on `mc-landing`, preceded by the link to `landing.html`)
+5. `"Worth exploring"` (labelled `"Exploratory: not proven yet"`)
+6. `notes`
+
+An unbuilt page renders the exact text `"Not built yet"` along with the command that builds it (`/empathy-map` for `bj-*` and `ca-*`, `/marketing` for `of-*` and `mc-*`).
+
+## The six block types
+
+`blocks` is an array using only these six block types. The renderer escapes every text field, keeps only `http` or `https` URLs (dropping any other protocol), adds `rel="noopener noreferrer"` to external links, and never embeds `img`, `video`, or `iframe` elements.
+
+### 1. `text`
+
+```js
+{ "type": "text", "heading": "Optional heading", "text": "Paragraphs separated by a blank line.", "flag": "" }
+```
+
+### 2. `fields`
+
+```js
+{
+  "type": "fields",
+  "heading": "Optional heading",
+  "items": [
+    { "label": "Label", "text": "Plain text value.", "flag": "", "quoteRefs": ["bj-05 Q01"] }
+  ]
+}
+```
+
+### 3. `list`
+
+```js
+{
+  "type": "list",
+  "heading": "Optional heading",
+  "items": [
+    { "text": "Plain text item.", "tag": "Optional tag", "flag": "", "quoteRefs": ["bj-05 Q01"] }
+  ]
+}
+```
+
+### 4. `cards`
+
+```js
+{
+  "type": "cards",
+  "heading": "Optional heading",
+  "items": [
+    {
+      "title": "Card title",
+      "tag": "Optional tag",
+      "body": "Body paragraphs separated by a blank line.",
+      "meta": "Optional highlighted metadata line",
+      "flag": "",
+      "quoteRefs": ["bj-05 Q01"],
+      "links": [{ "label": "Link label", "url": "The page URL using http or https" }]
+    }
+  ]
+}
+```
+
+### 5. `steps`
+
+```js
+{
+  "type": "steps",
+  "heading": "Optional heading",
+  "items": [
+    {
+      "label": "Step label",
+      "text": "What happens in this step.",
+      "url": "Optional http or https URL",
+      "flag": "",
+      "quoteRefs": ["bj-05 Q01"]
+    }
+  ]
+}
+```
+
+### 6. `table`
+
+```js
+{
+  "type": "table",
+  "heading": "Optional heading",
+  "columns": ["Column 1", "Column 2"],
+  "rows": [["Cell 1", "Cell 2"]]
+}
+```
+
+## Required structure per page
+
+When a page's data file exists, the validator enforces these page-specific structures.
+
+### Awareness stages constant (`STAGES`)
+
+```js
+["Totally Unaware", "Problem Aware", "Solution Aware", "Niche Aware", "Offer Aware"]
+```
+
+### Buyer's Journey (`bj-01` to `bj-14`)
+
+- **`bj-01`**: `fields` block with item labels exactly `Demographic`, `Geographic`, `Psychographic`, `Financial` (estimates must carry `"flag": "estimate"`).
+- **`bj-06`**: `fields` block with item labels `"How it feels"` and `"How long stuck"`.
+- **`bj-07`**: at least 1 own quote in `quotes` showing urgency in their own words.
+- **`bj-08`**: `fields` block with item labels `"In 6 months"` and `"In 6 years"`.
+
+### Competitive Analysis (`ca-01` to `ca-08`)
+
+Every `ca-*` own quote and external link must record both a public `url` and a `date` (`YYYY-MM-DD`).
+
+- **`ca-01`**: `cards` block with heading `"Competitors"`, one card per real competitor (at least 2), each with at least 1 link (their site), `body` explaining how they answer the Buyer's Journey questions (what they think the audience thinks, feels, and wants).
+- **`ca-02`**: `table` block with columns `["Competitor", "Stage", "What they post", "Source"]`.
+- **`ca-04`**: `list` block whose items are tagged with a `STAGES` name; verbatim ad text stored in `quotes`. If a competitor has no active ads, record `"No active ads found on YYYY-MM-DD"` plus the ad library URL in `notes`.
+- **`ca-06`**: one `steps` block per competitor (`heading` = competitor name) with item labels exactly `Ad`, `Page`, `Opt-in`, `Follow-up`, `Offer`. Any step not found uses text `"Not found: <why>"` with `"flag": "unproven"`.
+- **`ca-07`**: `cards` block where each card has at least 1 link and a plain-text description of the media (never downloaded or re-hosted).
+
+### Offer (`of-01` to `of-03`)
+
+- **`of-01`**: `fields` block with labels exactly `Offer`, `Mechanism`, `How it works`; plus a `text` block with heading `"Big Domino"` holding the belief statement (`"If I can make <audience> believe the only way to get <result> is through <new method>, and the only way to do that is through <product>..."`).
+- **`of-02`**:
+  - `fields` block with heading `"Headline variables"` and labels exactly: `Audience`, `#1 keyword`, `#2 keyword`, `What you sell`, `What it is`, `Curiosity word`, `#1 result`, `#2 result`, `Magic-wand payoff`, `Pain to avoid`, `Roadblock (even if...)`, `Timeframe`.
+  - `list` block with heading `"Headlines"`: 8 to 10 items, each with `tag` set to `"hot"`, `"warm"`, or `"cold"`, with all three tags represented.
+  - `list` block with heading `"Benefits"`: at least 3 items.
+  - `list` block with heading `"Calls to action"`: at least 3 items written to sound like a text to a friend.
+- **`of-03`**: `cards` block with exactly 3 items titled `"1. Offer drop"`, `"2. Value drop"`, and `"3. Qualification question"`. The offer drop covers intro, rapport, headline, benefits, offer, and CTA; the value drop gives something useful in under 5 minutes; the qualification question is one easy yes/no where "no" leaves them in control.
+
+### Marketing Copy (`mc-mission` to `mc-emails`)
+
+- **`mc-mission`**, **`mc-pitch`**, **`mc-story`**, **`mc-cta`**: `statement.text` holds the filled workbook template, plus a `fields` block with heading `"Slots"` containing one item per slot:
+  - `mc-mission` slots: `PROBLEM`, `AUDIENCE`, `DESIRE`, `EMPATHY`
+  - `mc-pitch` slots: `AUDIENCE`, `DESIRE`, `PROBLEM`, `SOLUTION`
+  - `mc-story` slots: `COMPANY`, `DESIRE`, `SOLUTION_NEED`, `PROBLEM`, `PAIN`, `FEAR`, `BELIEF`, `AUTHORITY_SOLUTION`
+  - `mc-cta` slots: `RESULT`, `CONTACT`, `ACTION`, `DESIRE`, `PAIN`, plus a `steps` block with exactly 3 steps.
+- **`mc-journey`**: 5 `fields` blocks whose headings match `STAGES` in order, each with labels exactly: `Mindset`, `Info they need`, `Content to create`, `Content to test`, `Key terms`, `Where to advertise`.
+- **`mc-story-ads`**:
+  - `fields` block with heading `"The slice"` and labels `Focused slice`, `Low-risk ask`, `Honest exchange`.
+  - 3 `cards` blocks with headings exactly `"Stage 1 · Cold: value"`, `"Stage 2 · Warm: lead magnet"`, and `"Stage 3 · Hot: offer"`. Each block has 1 to 2 cards tagged `"Script"` plus 1 card tagged `"Short copy"`. In map mode every card carries `quoteRefs` and opens on a vivid moment from those quotes. Stage 1 has zero pitch; Stage 2 scripts include the suggestion bridge to the lead magnet.
+- **`mc-landing`**: `blocks` for the on-site preview PLUS a top-level `landing` object used to build standalone `landing.html`:
+  ```js
+  "landing": {
+    "headline": "Customer transformation headline",
+    "subhead": "Supporting line",
+    "story": ["Paragraph 1", "Paragraph 2"],
+    "proof": ["bj-05 Q01", "bj-04 Q02"],
+    "objections": [
+      { "stage": "Problem Aware", "objection": "...", "answer": "...", "quoteRefs": ["bj-05 Q01"], "flag": "" }
+    ],
+    "offer": { "heading": "Offer heading", "text": "Offer description" },
+    "cta": { "heading": "How to get started", "steps": ["Step 1", "Step 2", "Step 3"], "button": "Get in touch" },
+    "form": { "fields": [{ "name": "name", "label": "Your name", "type": "text" }], "button": "Get in touch" },
+    "connectNote": "Plain instructions for connecting the form before publishing."
+  }
+  ```
+  The rendered `copy-landing.html` page links directly to `landing.html`. The generated `landing.html` is standalone with inline CSS, zero scripts, zero external requests, and no footer credit; its flow is headline + subhead, story, `"In their own words"` (quote text and platform only, no link, no author), objections, offer, CTA + `<form>` (no `action` attribute), and the connect note as both an HTML comment and a visible `"Before you publish"` note. Never use the words `"testimonial"`, `"testimonials"`, `"our customers"`, or `"reviews"` in landing data.
+- **`mc-posts`**: `cards` block with exactly 7 items titled `"Day 1"` through `"Day 7"`, each with `tag` set to a `STAGES` name and non-empty `quoteRefs` in map mode.
+- **`mc-emails`**: `cards` block with 3 to 5 items titled `"Email N: <subject>"`, `tag` set to a `STAGES` name, `meta` holding the single CTA line. The first email is tagged `"Problem Aware"`, the last is tagged `"Offer Aware"`, and stages never go backwards.
+
+## Pinned site kit API (`assets/site.js`)
+
+`assets/site.js` registers two globals used by browsers, the validator, and `build-landing.mjs`:
+
+### `EmpathyMap` (default `MapStore` instance)
+
+- `EmpathyMap.overview(d)` stores `d` on `EmpathyMap.overviewData`.
+- `EmpathyMap.marketing(d)` stores `d` on `EmpathyMap.marketingData` (`{}` when absent).
+- `EmpathyMap.page(d)` stores `d` on `EmpathyMap.pages[d.id]`.
+
+### `EmpathySiteKit`
+
+- `AREAS`: `[{ id: 'bj', title: "Buyer's Journey" }, { id: 'ca', title: 'Competitive Analysis' }, { id: 'offer', title: 'Offer' }, { id: 'copy', title: 'Marketing Copy' }]`
+- `PAGES`: overview plus all 34 content pages as `{ id, area, file, dataFile, title, question }` in table order.
+- `STAGES`: the 5 awareness stages in order.
+- `CREDIT`: `{ href, text }` for the site footer credit (rendered once on every site page, omitted on `landing.html`).
+- `MapStore`: state container class for `overviewData`, `marketingData`, `pages`, and cross-page quote lookup.
+- `EmpathySite`: renderer class; `new EmpathySite(store, {}).render(id)` returns the complete HTML body for page `id`, including the 4-group nav (identical on every page with no duplicate links) and the single unchanged footer credit.
+- `LandingPage`: standalone landing-page renderer class; `new LandingPage(store).render()` returns the complete `landing.html` document string.
+- `Html`: static escaping and URL/type sanitization utility (`esc`, `safeUrl`, `safeInputType`, `safeComment`, `slug`, `plural`, `hostOf`, `badge`).
