@@ -5,15 +5,15 @@
     "url": "https://free-ai-employee.praxeic.com/?utm_source=claude_plugin"
   },
   "metadata": {
-    "description": "Know exactly what to say to get your customers to want to buy your stuff. Empathy Map by Praxeic turns your customers' own public words into an empathy map and copy that cites them.",
-    "version": "0.2.1"
+    "description": "Know exactly what to say to get your customers to want to buy your stuff. Empathy Map by Praxeic turns your customers' own public words into an empathy map, a complete marketing kit, and copy that cites them.",
+    "version": "0.3.0"
   },
   "plugins": [
     {
       "name": "empathy-map",
       "source": "./",
-      "description": "Know exactly what to say to get your customers to want to buy your stuff. It builds an empathy map from your customers' own words on public pages, then writes or checks copy against it.",
-      "version": "0.2.1",
+      "description": "Know exactly what to say to get your customers to want to buy your stuff. It builds an empathy map from your customers' own public words, writes your whole marketing kit in their voice, and checks copy against it.",
+      "version": "0.3.0",
       "category": "marketing",
       "keywords": [
         "empathy map",
