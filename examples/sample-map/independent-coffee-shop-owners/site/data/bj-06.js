@@ -3,7 +3,7 @@ EmpathyMap.page({
   "built": "2026-12-27",
   "source": "research",
   "statement": {
-    "text": "Being stuck feels like an exhausting purgatory that strains marriage and personal survival—and owners routinely endure it for 10 months, two full years, or even a decade before something breaks.",
+    "text": "Being stuck feels like an exhausting purgatory that strains marriage and personal survival—and owners describe it dragging on for 10 months or two full years, and hitting even owners who have been open for over a decade.",
     "flag": ""
   },
   "quotes": [
@@ -122,7 +122,7 @@ EmpathyMap.page({
         },
         {
           "label": "How long stuck",
-          "text": "Quotes show owners staying stuck through brutal stretches lasting from 10 months before pulling the plug (bj-05 Q05) and \"309 of the last 314 days\" (bj-06 Q01), to \"these past two years\" barely keeping their head above water (bj-05 Q01), and even veteran owners hitting crisis after 11 years open (bj-07 Q01).",
+          "text": "Quotes show owners staying stuck through brutal stretches lasting from 10 months before pulling the plug (bj-05 Q05) and \"309 of the last 314 days\" (bj-06 Q01), to \"these past two years\" barely keeping their head above water (bj-05 Q01), and even veteran owners more stressed than ever after 11 years in business (per the article) (bj-07 Q01).",
           "flag": "",
           "quoteRefs": [
             "bj-05 Q01",

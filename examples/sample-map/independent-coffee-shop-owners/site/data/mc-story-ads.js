@@ -114,7 +114,7 @@ EmpathyMap.page({
         {
           "title": "The five-minute pay-yourself check",
           "tag": "Script",
-          "body": "Open on: a phone at a hockey rink, someone checking the day's numbers between periods.\n\nVoice: Owners love that they can check daily numbers from anywhere. But here's the question your POS never answers: after payroll and this week's bills, was there anything left for you?\n\nVoice: The old way is waiting for the accountant, the year-end file, or the moment the savings run out. The new way takes five minutes.\n\nBridge: If you've got five minutes tonight, try this. I put the exact check on one page: last week's sales, minus payroll, minus the bills due this week. What's left is your pay-yourself line. Grab the sheet, run it once tonight, and you'll know more than most monthly reports tell you.",
+          "body": "Open on: a phone at a hockey rink, someone checking the day's numbers before a game.\n\nVoice: Owners love that they can check daily numbers from anywhere. But here's the question your POS never answers: after payroll and this week's bills, was there anything left for you?\n\nVoice: The old way is waiting for the accountant, the year-end file, or the moment the savings run out. The new way takes five minutes.\n\nBridge: If you've got five minutes tonight, try this. I put the exact check on one page: last week's sales, minus payroll, minus the bills due this week. What's left is your pay-yourself line. Grab the sheet, run it once tonight, and you'll know more than most monthly reports tell you.",
           "meta": "Video. Lead magnet: the pay-yourself check worksheet, emailed after joining the list.",
           "flag": "inference",
           "quoteRefs": [
@@ -126,7 +126,7 @@ EmpathyMap.page({
         {
           "title": "When the chart stopped showing dollars",
           "tag": "Script",
-          "body": "Open on: a dashboard with an unlabeled chart.\n\nVoice: One owner relied on a sales chart for years, until an update took away the dollar amounts. Now you're supposed to infer or intuit what the smaller lines are. Sound familiar?\n\nVoice: More charts aren't the answer. One plain sentence is: did last week pay you?\n\nBridge: So here's a suggestion. Before you open another report, try the pay-yourself check. It's one page, it uses numbers you already have, and it takes about five minutes. The link is right here.",
+          "body": "Open on: a dashboard with an unlabeled chart.\n\nVoice: One owner relied on a sales chart, until an update took away the dollar amounts. Now you're supposed to infer or intuit what the smaller lines are. Sound familiar?\n\nVoice: More charts aren't the answer. One plain sentence is: did last week pay you?\n\nBridge: So here's a suggestion. Before you open another report, try the pay-yourself check. It's one page, it uses numbers you already have, and it takes about five minutes. The link is right here.",
           "meta": "Video. Same lead magnet.",
           "flag": "inference",
           "quoteRefs": [

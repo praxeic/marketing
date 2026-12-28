@@ -368,7 +368,7 @@ Cites: bj-04 Q03
 
 #### The five-minute pay-yourself check (Script) [inference]
 
-Open on: a phone at a hockey rink, someone checking the day's numbers between periods.
+Open on: a phone at a hockey rink, someone checking the day's numbers before a game.
 
 Voice: Owners love that they can check daily numbers from anywhere. But here's the question your POS never answers: after payroll and this week's bills, was there anything left for you?
 
@@ -384,7 +384,7 @@ Cites: bj-10 Q01, bj-11 Q03, bj-05 Q04
 
 Open on: a dashboard with an unlabeled chart.
 
-Voice: One owner relied on a sales chart for years, until an update took away the dollar amounts. Now you're supposed to infer or intuit what the smaller lines are. Sound familiar?
+Voice: One owner relied on a sales chart, until an update took away the dollar amounts. Now you're supposed to infer or intuit what the smaller lines are. Sound familiar?
 
 Voice: More charts aren't the answer. One plain sentence is: did last week pay you?
 
@@ -668,7 +668,7 @@ _Reply and tell me what your line looked like._
 
 Cites: bj-05 Q08
 
-#### Email 2: Why it always shows up in the fall (Problem Aware) [inference]
+#### Email 2: Catch the slow season in spring, not in the fall (Problem Aware) [inference]
 
 One owner wrote: “By the fall I could see the numbers weren’t picking up where they needed to. So, my wife and I got off our payroll.”
 
@@ -680,7 +680,7 @@ _Run the check again this week and compare._
 
 Cites: bj-05 Q07, bj-05 Q05
 
-#### Email 3: You don't need restaurant-group software (Niche Aware) [inference]
+#### Email 3: Get one plain answer for your one shop, without restaurant-group software (Niche Aware) [inference]
 
 If you have looked for help, you have probably seen back-office platforms and CPA firms built for restaurant groups, most of them asking you to sit through a demo first.
 

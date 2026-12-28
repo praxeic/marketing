@@ -175,7 +175,7 @@ Cross-page references: ca-04 Q01, ca-04 Q03, ca-04 Q05, bj-05 Q07
 ## ca-05 · Their offers
 *What offers do they make?*
 
-**Statement:** Competitors split between flat-rate back-office software ($350/month per location at MarginEdge), custom-quoted multi-unit platforms (Restaurant365 and RASI), and full hospitality CPA retainers starting at $950 to $1,800/month (The Fork CPAs), with almost every buyer asked to sit through a sales demo first.
+**Statement:** Competitors split between flat-rate back-office software ("$350 per month, per location" at MarginEdge), custom-quoted multi-unit platforms (Restaurant365 and RASI), and full hospitality CPA retainers ("STARTING AT $950/MONTH" for bookkeeping at The Fork CPAs, plus a higher controller tier), with almost every buyer asked to sit through a sales demo first.
 
 ### The evidence
 
@@ -191,10 +191,10 @@ Cross-page references: ca-04 Q08
 
 #### Competitor offers
 
-- **MarginEdge** (Flat-rate software + add-ons): Entry offer: live sales demo (Get a demo CTA). Core offer: all-inclusive back-office platform at $350/month per location ($315/month billed annually) covering unlimited invoice processing, bill pay, inventory, recipes, daily P&L, and Tom AI assistant (ca-05 Q01). Optional add-ons: Liquor Smart Scale (+$150/mo), SmartPrep (+$95/mo), MarginEdge Card (free). Excludes onboarding fees and Toast API pass-through fee (ca-05 Q02). No public money-back guarantee listed.
+- **MarginEdge** (Flat-rate software + add-ons): Entry offer: live sales demo (Get a demo CTA). Core offer: all-inclusive back-office platform at "$350 per month, per location" (with an annual billing discount on the pricing page) covering unlimited invoice processing, bill pay, inventory, recipes, daily P&L, and Tom AI assistant (ca-05 Q01). Optional paid add-ons include Liquor Smart Scale and SmartPrep, alongside the free MarginEdge Card. Excludes onboarding fees and Toast API pass-through fee (ca-05 Q02). No public money-back guarantee listed.
   - *Checked 2026-12-27 · Public pricing posted*
   - [MarginEdge pricing (accessed 2026-12-27)](https://www.marginedge.com/pricing/)
-- **Restaurant365** (Modular ERP · quote-gated): Entry offer: free 2027 State of the Restaurant Industry Report or a personalized demo—paired in holiday Meta ads with a $100 Visa gift card or charitable donation (ca-04 Q08). Core offer: modular accounting, AP automation, inventory, scheduling, and payroll platform. Public pricing page returned 403 Forbidden nginx on 2026-12-27, so exact tier prices were not published publicly.
+- **Restaurant365** (Modular ERP · quote-gated): Entry offer: free 2027 State of the Restaurant Industry Report or a personalized demo—paired in holiday Meta ads with a "$100 Visa gift card" (ca-04 Q08). Core offer: modular accounting, AP automation, inventory, scheduling, and payroll platform. Public pricing page returned 403 Forbidden nginx on 2026-12-27, so exact tier prices were not published publicly.
   - *Checked 2026-12-27 · Pricing page returned 403*
   - [Restaurant365 request demo (accessed 2026-12-27)](https://www.restaurant365.com/request-demo/)
   - [2027 Industry Report (accessed 2026-12-27)](https://www.restaurant365.com/guides/2027-state-of-the-restaurant-industry-report/)
@@ -202,7 +202,7 @@ Cross-page references: ca-04 Q08
   - *Checked 2026-12-27 · Custom quote only*
   - [RASI plans & pricing (accessed 2026-12-27)](https://rasiusa.com/plans-pricing/)
   - [RASI bookkeeping (accessed 2026-12-27)](https://rasiusa.com/services/bookkeeping/)
-- **The Fork CPAs** (Done-for-you CPA & controller retainers): Entry offer: free QuickBooks Restaurant Chart of Accounts template (ca-05 Q05), Financial Success Guide, and discovery call (Book a call CTA). Core offer: monthly bookkeeping starting at $950/month (weekly books, monthly/4-week statements, sales tax filing, bill pay) and controller tier starting at $1,800/month adding unlimited controller access and monthly health check-up calls, built on QBO plus MarginEdge or Restaurant365 (ca-05 Q04).
+- **The Fork CPAs** (Done-for-you CPA & controller retainers): Entry offer: free QuickBooks Restaurant Chart of Accounts template (ca-05 Q05), Financial Success Guide, and discovery call (Book a call CTA). Core offer: monthly bookkeeping listed as "STARTING AT $950/MONTH" (weekly books, monthly/4-week statements, sales tax filing, bill pay) plus a higher controller tier adding unlimited controller access and monthly health check-up calls, built on QBO plus MarginEdge or Restaurant365 (ca-05 Q04).
   - *Checked 2026-12-27 · Starting prices published*
   - [The Fork CPAs pricing (accessed 2026-12-27)](https://theforkcpas.com/pricing/)
   - [Chart of Accounts template (accessed 2026-12-27)](https://theforkcpas.com/restaurant-bookkeeping-chart-of-accounts-template/)
@@ -236,14 +236,14 @@ Cross-page references: ca-04 Q03, ca-04 Q08, ca-05 Q01, ca-05 Q03, ca-05 Q04
 #### MarginEdge
 
 1. **Ad:** Active Meta video and static ads leading with invoice snapping, real-time food costs, or SmartPrep forecasting (ca-04 Q03). ([Source](https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&id=1702604307744733&is_targeted_country=false&media_type=all&search_type=page&sort_data[mode]=total_impressions&sort_data[direction]=desc&view_all_page_id=273198870189695))
-2. **Page:** Sends visitors to marginedge.com product/pricing pages highlighting invoice automation, Ask Tom AI, and flat $350/location pricing (ca-06 Q01, ca-05 Q01). ([Source](https://www.marginedge.com/pricing/))
+2. **Page:** Sends visitors to marginedge.com product/pricing pages highlighting invoice automation, Ask Tom AI, and flat "$350 per month, per location" pricing (ca-06 Q01, ca-05 Q01). ([Source](https://www.marginedge.com/pricing/))
 3. **Opt-in:** Get a demo / custom quote request page (and phone sales option); form was inspected publicly and never submitted per public-only guardrail. ([Source](https://www.marginedge.com/get-a-demo/))
 4. **Follow-up:** Not found: post-demo email and sales follow-up sit behind the unsubmitted demo request form. [unproven]
-5. **Offer:** Core platform subscription at $350/month per location ($315 billed annually) plus optional SmartPrep and Smart Scale add-ons (ca-05 Q01). ([Source](https://www.marginedge.com/pricing/))
+5. **Offer:** Core platform subscription at "$350 per month, per location" (with an annual billing option) plus optional SmartPrep and Smart Scale add-ons (ca-05 Q01). ([Source](https://www.marginedge.com/pricing/))
 
 #### Restaurant365
 
-1. **Ad:** Active Meta ads targeting P&L lag, AP sync errors, and a holiday $100 Visa gift card demo offer (ca-04 Q08). ([Source](https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&id=1720911156390360&is_targeted_country=false&media_type=all&search_type=page&sort_data[mode]=total_impressions&sort_data[direction]=desc&view_all_page_id=303650489667435))
+1. **Ad:** Active Meta ads targeting P&L lag, AP sync errors, and a holiday "$100 Visa gift card" demo offer (ca-04 Q08). ([Source](https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&id=1720911156390360&is_targeted_country=false&media_type=all&search_type=page&sort_data[mode]=total_impressions&sort_data[direction]=desc&view_all_page_id=303650489667435))
 2. **Page:** Dedicated demo landing page (request-demo) or ungated 2027 State of the Restaurant Industry Report banner on the homepage (ca-06 Q02). ([Source](https://www.restaurant365.com/guides/2027-state-of-the-restaurant-industry-report/))
 3. **Opt-in:** Personalized demo request page plus newsletter opt-in in the footer; no form was submitted per public-only guardrail. ([Source](https://www.restaurant365.com/request-demo/))
 4. **Follow-up:** Not found: email nurture and sales sequence sit behind the unsubmitted demo form. [unproven]
@@ -263,12 +263,12 @@ Cross-page references: ca-04 Q03, ca-04 Q08, ca-05 Q01, ca-05 Q03, ca-05 Q04
 2. **Page:** Dedicated lead-magnet landing pages for the QuickBooks Chart of Accounts template (ca-06 Q04) and the public Financial Success Guide. ([Source](https://theforkcpas.com/restaurant-bookkeeping-chart-of-accounts-template/))
 3. **Opt-in:** Chart of Accounts download form, hospitality newsletter opt-in, and Get Started booking page; no forms were submitted per public-only guardrail. ([Source](https://theforkcpas.com/get-started/))
 4. **Follow-up:** Not found: email follow-up after template download or newsletter join sits behind unsubmitted forms. [unproven]
-5. **Offer:** Monthly restaurant bookkeeping starting at $950/month and controller packages starting at $1,800/month (ca-05 Q04). ([Source](https://theforkcpas.com/pricing/))
+5. **Offer:** Monthly restaurant bookkeeping ("STARTING AT $950/MONTH") plus a higher controller tier (ca-05 Q04). ([Source](https://theforkcpas.com/pricing/))
 
 ### Worth exploring *(Exploratory: not proven yet)*
 
 - Requiring a sales call before an owner can see how their own numbers look adds friction for solo coffee shop owners working 60+ hours behind the bar—making a low-risk sample check a strong differentiator for Weekly Shop Check (fictional) (ca-06 Q01, ca-06 Q03).
-- The Fork CPAs uses a practical QuickBooks template top-of-funnel to earn trust before pitching a $950+/month retainer, proving practical financial templates work as a natural bridge (ca-06 Q04, ca-05 Q04).
+- The Fork CPAs uses a practical QuickBooks template top-of-funnel to earn trust before pitching a monthly retainer ("STARTING AT $950/MONTH"), proving practical financial templates work as a natural bridge (ca-06 Q04, ca-05 Q04).
 
 ### Notes
 

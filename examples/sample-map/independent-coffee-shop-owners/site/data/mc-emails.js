@@ -44,7 +44,7 @@ EmpathyMap.page({
           ]
         },
         {
-          "title": "Email 2: Why it always shows up in the fall",
+          "title": "Email 2: Catch the slow season in spring, not in the fall",
           "tag": "Problem Aware",
           "body": "One owner wrote: “By the fall I could see the numbers weren’t picking up where they needed to. So, my wife and I got off our payroll.”\n\nAnother shop kept going for about ten months before deciding they were continuing to sink.\n\nNeither of them was lazy or bad with money. The numbers just arrived late. A weekly check catches the slide while you can still change the schedule, the order or the menu.",
           "meta": "Run the check again this week and compare.",
@@ -55,7 +55,7 @@ EmpathyMap.page({
           ]
         },
         {
-          "title": "Email 3: You don't need restaurant-group software",
+          "title": "Email 3: Get one plain answer for your one shop, without restaurant-group software",
           "tag": "Niche Aware",
           "body": "If you have looked for help, you have probably seen back-office platforms and CPA firms built for restaurant groups, most of them asking you to sit through a demo first.\n\nThey are good at what they do. But a one-shop owner does not need a multi-location dashboard. You need one plain sentence a week, from the POS and payroll you already like, that tells you whether the week paid you.\n\nThat is the only thing we build.",
           "meta": "Curious what a Monday note looks like? Reply show me.",

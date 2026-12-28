@@ -208,7 +208,7 @@ EmpathyMap.page({
           ]
         },
         {
-          "text": "Four weeks of Monday notes for your one shop: free setup, read-only, walk away anytime",
+          "text": "Know your shop can pay you by your first Monday: four weeks free, read-only, walk away anytime",
           "tag": "hot",
           "flag": "inference",
           "quoteRefs": [

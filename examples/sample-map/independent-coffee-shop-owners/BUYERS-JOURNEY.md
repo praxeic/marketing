@@ -177,7 +177,7 @@ Cross-page references: bj-03 Q01, bj-03 Q06, bj-03 Q07, bj-06 Q01, bj-06 Q02, bj
 ## bj-06 · How it feels, how long
 *How does the obstacle feel, and how long have they been stuck?*
 
-**Statement:** Being stuck feels like an exhausting purgatory that strains marriage and personal survival—and owners routinely endure it for 10 months, two full years, or even a decade before something breaks.
+**Statement:** Being stuck feels like an exhausting purgatory that strains marriage and personal survival—and owners describe it dragging on for 10 months or two full years, and hitting even owners who have been open for over a decade.
 
 ### The evidence
 
@@ -197,7 +197,7 @@ Cross-page references: bj-05 Q01, bj-05 Q05, bj-07 Q01
 #### Emotional weight and duration
 
 - **How it feels:** All-consuming exhaustion, dread, humiliation, and marital strain: owners describe getting up before the sun "309 of the last 314 days" (bj-06 Q01), eating expired soup in January because they could not afford to throw it away (bj-06 Q04), feeling "a special type of purgatory to come to loathe your dream because it has taken your life" (bj-06 Q02), and watching the shop push a marriage "at each other’s throats" (bj-06 Q05, bj-06 Q06).
-- **How long stuck:** Quotes show owners staying stuck through brutal stretches lasting from 10 months before pulling the plug (bj-05 Q05) and "309 of the last 314 days" (bj-06 Q01), to "these past two years" barely keeping their head above water (bj-05 Q01), and even veteran owners hitting crisis after 11 years open (bj-07 Q01).
+- **How long stuck:** Quotes show owners staying stuck through brutal stretches lasting from 10 months before pulling the plug (bj-05 Q05) and "309 of the last 314 days" (bj-06 Q01), to "these past two years" barely keeping their head above water (bj-05 Q01), and even veteran owners more stressed than ever after 11 years in business (per the article) (bj-07 Q01).
 
 ### Worth exploring *(Exploratory: not proven yet)*
 
