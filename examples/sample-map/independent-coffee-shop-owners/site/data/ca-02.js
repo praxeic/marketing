@@ -14,7 +14,8 @@ EmpathyMap.page({
       "platform": "Instagram public profile (MarginEdge)",
       "author": "@marginedge",
       "date": "2026-12-27",
-      "context": "Instagram bio and story highlights ([me]mes, insights, confessions); via browser, accessed 2026-12-27"
+      "context": "Instagram bio and story highlights ([me]mes, insights, confessions); via browser, accessed 2026-12-27",
+      "fingerprint": "sha256:893904cd97010fa2907cf44ae481294f8af73bf625ac8d9be704f26d52c0e2c2"
     },
     {
       "id": "Q02",
@@ -23,7 +24,8 @@ EmpathyMap.page({
       "platform": "Competitor podcast page (MarginEdge)",
       "author": "MarginEdge (Science of Service Ep. 18)",
       "date": "2026-12-27",
-      "context": "Episode description for Bookkeeping Blind Spots with Trish Fields; accessed 2026-12-27"
+      "context": "Episode description for Bookkeeping Blind Spots with Trish Fields; accessed 2026-12-27",
+      "fingerprint": "sha256:6436a270383a2021e8216dfda452bac079f98bce8f1b04d358f58650fd80844b"
     },
     {
       "id": "Q03",
@@ -32,7 +34,8 @@ EmpathyMap.page({
       "platform": "YouTube (Restaurant365)",
       "author": "@Restaurant365",
       "date": "2026-12-27",
-      "context": "Public YouTube video title (51:13, 4.4K views, posted ~3mo prior); via browser, accessed 2026-12-27"
+      "context": "Public YouTube video title (51:13, 4.4K views, posted ~3mo prior); via browser, accessed 2026-12-27",
+      "fingerprint": "sha256:434756a115e79a5140e491afa34bea55ebc89af4098ed5034413c054ce81f58d"
     },
     {
       "id": "Q04",
@@ -41,7 +44,8 @@ EmpathyMap.page({
       "platform": "YouTube (RASI)",
       "author": "@RestaurantAccountingServices",
       "date": "2026-12-27",
-      "context": "Public YouTube tutorial title (3:44, 930 views); via browser, accessed 2026-12-27"
+      "context": "Public YouTube tutorial title (3:44, 930 views); via browser, accessed 2026-12-27",
+      "fingerprint": "sha256:bfc4611982420886c715185f111f14eb3c090b39a606ce706c3c018af5998cfe"
     },
     {
       "id": "Q05",
@@ -50,7 +54,8 @@ EmpathyMap.page({
       "platform": "LinkedIn public company page (The Fork CPAs)",
       "author": "The Fork CPAs",
       "date": "2026-12-27",
-      "context": "Public company tagline (2,909 followers); via browser, accessed 2026-12-27"
+      "context": "Public company tagline (2,909 followers); via browser, accessed 2026-12-27",
+      "fingerprint": "sha256:019a9724f21ad725a6f67feecd90ccf1e2d2d3dc416cab9ee91a40bd0d9ce0db"
     }
   ],
   "quoteRefs": [],

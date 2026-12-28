@@ -51,7 +51,9 @@ Before finalizing `BUYERS-JOURNEY.md`, `README.md`, and `site/data/map.js`, re-o
 
 1. Check every single URL—not just a sample.
 2. If a quote cannot be confirmed on the live page (typo mismatch, deleted post, broken link, wrong excerpt), fix the exact wording against the live page or remove the quote.
+   - When a quote **is** confirmed, write its verification fingerprint straight away with `node <this skill's folder>/fingerprint.mjs --stamp <site-dir> <page-id> <Qnn>` (see `data-format.md`). Only stamp a quote you just saw verbatim on the live page; any later edit to its text or URL makes the validator fail until it is re-verified and re-stamped.
 3. If you remove or renumber any quote, update every `quoteRefs` array, every inline `(bj-XX QNN)` reference across all pages, and `BUYERS-JOURNEY.md`.
+   - Every quote in `BUYERS-JOURNEY.md` must match its `site/data/bj-XX.js` quote word for word, with the same URL; the validator cross-checks the two.
 4. Record the exact verification line `"URL re-check: N of N"` (with the check date, e.g. `"URL re-check: 54 of 54 verified on YYYY-MM-DD"`) in `data/map.js` (`gaps`) and in `README.md`.
 
 ## Page data envelope (`data/bj-01.js` .. `data/bj-14.js`)

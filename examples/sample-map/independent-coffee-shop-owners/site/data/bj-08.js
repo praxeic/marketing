@@ -14,7 +14,8 @@ EmpathyMap.page({
       "platform": "Owner essay, Green Joe Coffee School blog",
       "author": "Vincent LaVolpa (former owner, Helix Coffee & Yoga, Albuquerque NM)",
       "date": "2019-08-19",
-      "context": "essay: Why I closed my Coffee Shop"
+      "context": "essay: Why I closed my Coffee Shop",
+      "fingerprint": "sha256:ae40407cba6318eb18015cda3371aeed480ead2cdf8edac8bb76d5301baf2f37"
     },
     {
       "id": "Q02",
@@ -23,7 +24,8 @@ EmpathyMap.page({
       "platform": "Owner essay, Slate",
       "author": "Michael Idov (former cafe owner, New York)",
       "date": "2005-12-29",
-      "context": "essay: My coffeehouse nightmare"
+      "context": "essay: My coffeehouse nightmare",
+      "fingerprint": "sha256:7a206aed5370fd7b2a3fb42a2eee1c69e4a668ca9a8be48b7469eace80f32ccc"
     }
   ],
   "quoteRefs": [

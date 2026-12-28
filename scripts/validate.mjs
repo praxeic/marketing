@@ -6,6 +6,7 @@ import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, relative, dirname, basename, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
+import { QuoteFingerprint } from '../skills/empathy-map/fingerprint.mjs';
 
 class Spec {
   static CREDIT_TEXT = 'Want an AI employee to act on this map? Praxeic sets one up free.';
@@ -855,6 +856,11 @@ class PageDataChecks {
         r.check(this.isHttpUrl(q.url), `${qLabel}: url must be http(s)`);
         r.check(this.nonEmpty(q.platform), `${qLabel}: platform must be non-empty`);
         r.check(this.nonEmpty(q.date), `${qLabel}: date must be non-empty`);
+        if (r.check(typeof q.fingerprint === 'string' && QuoteFingerprint.PATTERN.test(q.fingerprint),
+          `${qLabel}: fingerprint missing or malformed (re-verify the quote live, then run: node skills/empathy-map/fingerprint.mjs --stamp <site-dir> ${pageId} ${q.id})`)) {
+          r.check(QuoteFingerprint.matches(q),
+            `${qLabel}: fingerprint mismatch: quote text or url changed after it was verified live (re-open the source, restore the exact words, or re-verify and re-stamp)`);
+        }
         index.set(`${pageId} ${q.id}`, Object.assign({ pageId }, q));
       }
     }
@@ -1327,6 +1333,108 @@ class PageDataChecks {
   }
 }
 
+/** Cross-checks the plain-text Markdown mirrors against the site data they mirror. */
+class MirrorChecks {
+  static RESEARCH_MIRRORS = [
+    { area: 'bj', file: 'BUYERS-JOURNEY.md' },
+    { area: 'ca', file: 'COMPETITIVE-ANALYSIS.md' }
+  ];
+  static MARKETING_MIRRORS = [
+    { area: 'offer', file: 'OFFER.md' },
+    { area: 'copy', file: 'MARKETING-COPY.md' }
+  ];
+  static PAGE_HEADING = /^## ([a-z]{2}-\d{2}) · /;
+  static RESEARCH_QUOTE = /^- \*\*(Q\d+)\*\* · .*? — "(.*)" \(\[Source\]\((.*)\)\)\s*$/;
+  static CITED_QUOTE = /^- \*\*([a-z]{2}-\d{2}) (Q\d+)\*\* · .* · (\S+)\s*$/;
+
+  constructor(repo, report) { this.repo = repo; this.report = report; }
+
+  read(mapDir, file) {
+    const rel = join(mapDir, file);
+    return this.repo.exists(rel) ? readFileSync(this.repo.path(rel), 'utf8') : null;
+  }
+
+  /** Returns [{ref, text, url, line}] from a BUYERS-JOURNEY.md / COMPETITIVE-ANALYSIS.md style mirror. */
+  parseResearch(md) {
+    const out = [];
+    let pageId = '';
+    md.split('\n').forEach((line, i) => {
+      const h = line.match(MirrorChecks.PAGE_HEADING);
+      if (h) { pageId = h[1]; return; }
+      if (/^## /.test(line)) { pageId = ''; return; }
+      const q = line.match(MirrorChecks.RESEARCH_QUOTE);
+      if (q && pageId) out.push({ ref: `${pageId} ${q[1]}`, text: q[2], url: q[3], line: i + 1 });
+    });
+    return out;
+  }
+
+  /** Returns [{ref, text, url, line}] from an OFFER.md / MARKETING-COPY.md style mirror (quote in a "  > " block). */
+  parseCited(md) {
+    const lines = md.split('\n');
+    const out = [];
+    for (let i = 0; i < lines.length; i += 1) {
+      const m = lines[i].match(MirrorChecks.CITED_QUOTE);
+      if (!m) continue;
+      let j = i + 1;
+      while (j < lines.length && lines[j].trim() === '') j += 1;
+      const body = [];
+      while (j < lines.length && /^\s*>/.test(lines[j])) { body.push(lines[j].replace(/^\s*>\s?/, '')); j += 1; }
+      out.push({ ref: `${m[1]} ${m[2]}`, text: body.join(' '), url: m[3], line: i + 1 });
+    }
+    return out;
+  }
+
+  compare(label, file, entries, quoteIndex) {
+    const r = this.report;
+    for (const e of entries) {
+      const where = `${label}: ${file}:${e.line} ${e.ref}`;
+      const q = quoteIndex.get(e.ref);
+      if (!r.check(Boolean(q), `${where}: quote is not in site/data (mirror and data out of sync)`)) continue;
+      r.check(QuoteFingerprint.normalizeText(e.text) === QuoteFingerprint.normalizeText(q.text),
+        `${where}: quote text does not match site/data/${q.pageId}.js (mirror and data out of sync)`);
+      r.check(String(e.url).trim() === String(q.url).trim(),
+        `${where}: source url does not match site/data/${q.pageId}.js (mirror and data out of sync)`);
+    }
+  }
+
+  /** Every present page in the area has its current main statement in the mirror (catches stale mirrors). */
+  checkStatements(label, file, md, area, pages) {
+    const flat = QuoteFingerprint.normalizeText(md);
+    for (const p of Spec.pagesInArea(area)) {
+      const d = pages[p.id];
+      if (!d || !d.statement || typeof d.statement.text !== 'string' || !d.statement.text.trim()) continue;
+      this.report.check(flat.includes(QuoteFingerprint.normalizeText(d.statement.text)),
+        `${label}: ${file} is stale: it does not contain the current ${p.id} main statement (regenerate ${file} from site/data)`);
+    }
+  }
+
+  run(mapDir, label, pages, quoteIndex) {
+    const r = this.report;
+    for (const m of MirrorChecks.RESEARCH_MIRRORS) {
+      const present = Spec.pagesInArea(m.area).filter((p) => pages[p.id]);
+      if (!present.length) continue;
+      const md = this.read(mapDir, m.file);
+      if (md == null) continue;
+      const entries = this.parseResearch(md);
+      this.compare(label, m.file, entries, quoteIndex);
+      const listed = new Set(entries.map((e) => e.ref));
+      for (const p of present) {
+        for (const q of (Array.isArray(pages[p.id].quotes) ? pages[p.id].quotes : [])) {
+          if (q && q.id) r.check(listed.has(`${p.id} ${q.id}`), `${label}: ${m.file} is missing quote ${p.id} ${q.id} from site/data/${p.id}.js`);
+        }
+      }
+      this.checkStatements(label, m.file, md, m.area, pages);
+    }
+    for (const m of MirrorChecks.MARKETING_MIRRORS) {
+      if (!Spec.pagesInArea(m.area).some((p) => pages[p.id])) continue;
+      const md = this.read(mapDir, m.file);
+      if (md == null) continue;
+      this.compare(label, m.file, this.parseCited(md), quoteIndex);
+      this.checkStatements(label, m.file, md, m.area, pages);
+    }
+  }
+}
+
 class ExampleSiteChecks {
   constructor(repo, report) {
     this.repo = repo;
@@ -1335,6 +1443,7 @@ class ExampleSiteChecks {
     this.pageChecks = new SitePageChecks(repo, report);
     this.dataChecks = new PageDataChecks(report, this.scanner);
     this.landingChecks = new LandingPageChecks(repo, report);
+    this.mirrorChecks = new MirrorChecks(repo, report);
   }
 
   run() {
@@ -1413,6 +1522,8 @@ class ExampleSiteChecks {
     // Data validation across every present data/<id>.js
     const pages = (ctx.EmpathyMap && ctx.EmpathyMap.pages) || {};
     const quoteIndex = this.dataChecks.buildQuoteIndex(pages, label);
+
+    this.mirrorChecks.run(mapDir, label, pages, quoteIndex);
 
     if (this.repo.exists(join(siteRel, 'data/map.js'))) {
       this.dataChecks.checkOverview(label, ctx.EmpathyMap.overviewData);

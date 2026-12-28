@@ -14,7 +14,8 @@ EmpathyMap.page({
       "platform": "Competitor pricing page (MarginEdge)",
       "author": "MarginEdge",
       "date": "2026-12-27",
-      "context": "Core product card above Get a demo CTA; accessed 2026-12-27"
+      "context": "Core product card above Get a demo CTA; accessed 2026-12-27",
+      "fingerprint": "sha256:7567a7bede2a9558a87bbab7a41617587aac27e263882acfa7c5d4d5ba6a96f7"
     },
     {
       "id": "Q02",
@@ -23,7 +24,8 @@ EmpathyMap.page({
       "platform": "Competitor website (Restaurant365)",
       "author": "Restaurant365",
       "date": "2026-12-27",
-      "context": "Top announcement bar linking to 2027 Industry Report; accessed 2026-12-27"
+      "context": "Top announcement bar linking to 2027 Industry Report; accessed 2026-12-27",
+      "fingerprint": "sha256:a272a9fb4f30cf199b6991cd69fa47ee840c1a4c510f4a6601e5c68b5779fa9c"
     },
     {
       "id": "Q03",
@@ -32,7 +34,8 @@ EmpathyMap.page({
       "platform": "Competitor demo page (RASI)",
       "author": "RASI",
       "date": "2026-12-27",
-      "context": "Request a Demo landing page promise; accessed 2026-12-27"
+      "context": "Request a Demo landing page promise; accessed 2026-12-27",
+      "fingerprint": "sha256:44d9fe914790fb5683bf240a0f0ef3787dada3e00fdc99775ca94c54a4f421c6"
     },
     {
       "id": "Q04",
@@ -41,7 +44,8 @@ EmpathyMap.page({
       "platform": "Competitor opt-in page (The Fork CPAs)",
       "author": "The Fork CPAs",
       "date": "2026-12-27",
-      "context": "Chart of Accounts lead-magnet landing page; accessed 2026-12-27"
+      "context": "Chart of Accounts lead-magnet landing page; accessed 2026-12-27",
+      "fingerprint": "sha256:5425f19083e4be371be78fb44e5af7949efc0d7db43bdca8767ad5b7ab4c03d3"
     }
   ],
   "quoteRefs": [

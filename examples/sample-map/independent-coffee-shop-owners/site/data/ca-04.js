@@ -14,7 +14,8 @@ EmpathyMap.page({
       "platform": "Meta Ad Library",
       "author": "MarginEdge",
       "date": "2026-09-28",
-      "context": "Active ad Library ID 1676588620648149; 0:53 video; via browser, accessed 2026-12-27"
+      "context": "Active ad Library ID 1676588620648149; 0:53 video; via browser, accessed 2026-12-27",
+      "fingerprint": "sha256:15ff81e6a6a084419916331f5230bf8a15ca5aa61b181623c142069aaf86b84a"
     },
     {
       "id": "Q02",
@@ -23,7 +24,8 @@ EmpathyMap.page({
       "platform": "Meta Ad Library",
       "author": "MarginEdge",
       "date": "2026-06-22",
-      "context": "Active ad Library ID 1025920869827093; headline No More Surprises; via browser, accessed 2026-12-27"
+      "context": "Active ad Library ID 1025920869827093; headline No More Surprises; via browser, accessed 2026-12-27",
+      "fingerprint": "sha256:57b0611ccc05f5f147cb59f711ee9058eb2c3a9a997144ff7420b5f3bd299170"
     },
     {
       "id": "Q03",
@@ -32,7 +34,8 @@ EmpathyMap.page({
       "platform": "Meta Ad Library",
       "author": "MarginEdge",
       "date": "2026-06-22",
-      "context": "Active ad Library ID 1702604307744733; 0:21 video; via browser, accessed 2026-12-27"
+      "context": "Active ad Library ID 1702604307744733; 0:21 video; via browser, accessed 2026-12-27",
+      "fingerprint": "sha256:7a4c205327f425d9834afdee21998448a9cfaf85fc95c64e9bda8e0cdababf8a"
     },
     {
       "id": "Q04",
@@ -41,7 +44,8 @@ EmpathyMap.page({
       "platform": "Meta Ad Library",
       "author": "MarginEdge",
       "date": "2026-07-15",
-      "context": "Active ad Library ID 27697242753225945; 0:14 video; via browser, accessed 2026-12-27"
+      "context": "Active ad Library ID 27697242753225945; 0:14 video; via browser, accessed 2026-12-27",
+      "fingerprint": "sha256:a13f6da703911c6380be21e2ebed5b2b5c60a21937c815e7206009b1227650c4"
     },
     {
       "id": "Q05",
@@ -50,7 +54,8 @@ EmpathyMap.page({
       "platform": "Meta Ad Library",
       "author": "Restaurant365",
       "date": "2026-12-25",
-      "context": "Active ad Library ID 1083027424823459; 0:29 video; via browser, accessed 2026-12-27"
+      "context": "Active ad Library ID 1083027424823459; 0:29 video; via browser, accessed 2026-12-27",
+      "fingerprint": "sha256:8e98e362ccbd07e22eef44bd087f46e1bf5af09939882c766cb671c5552d9fb7"
     },
     {
       "id": "Q06",
@@ -59,7 +64,8 @@ EmpathyMap.page({
       "platform": "Meta Ad Library",
       "author": "Restaurant365",
       "date": "2026-12-16",
-      "context": "Active ad Library ID 1457201366497191; headline Fewer Systems. Fewer Accounting Problems.; via browser, accessed 2026-12-27"
+      "context": "Active ad Library ID 1457201366497191; headline Fewer Systems. Fewer Accounting Problems.; via browser, accessed 2026-12-27",
+      "fingerprint": "sha256:d81b447a39a67a69e5ae8a4ae7f6c46e0dfaf94fc1c63bc3346630b2691910d6"
     },
     {
       "id": "Q07",
@@ -68,7 +74,8 @@ EmpathyMap.page({
       "platform": "Meta Ad Library",
       "author": "Restaurant365",
       "date": "2026-12-16",
-      "context": "Active ad Library ID 1788713272215248; headline Stop AP Errors Before They Hit Your Books; via browser, accessed 2026-12-27"
+      "context": "Active ad Library ID 1788713272215248; headline Stop AP Errors Before They Hit Your Books; via browser, accessed 2026-12-27",
+      "fingerprint": "sha256:3f32061e1198daa6203dc9215dfb989462f9469507a893d5e0dc35488f61560b"
     },
     {
       "id": "Q08",
@@ -77,7 +84,8 @@ EmpathyMap.page({
       "platform": "Meta Ad Library",
       "author": "Restaurant365",
       "date": "2026-12-16",
-      "context": "Active ad Library ID 2591167014625460; CTA Sign up; via browser, accessed 2026-12-27"
+      "context": "Active ad Library ID 2591167014625460; CTA Sign up; via browser, accessed 2026-12-27",
+      "fingerprint": "sha256:f64b5182d7308901a3dd4267f28e855f4215779d1d2af3a34048d9085d0d19b2"
     }
   ],
   "quoteRefs": [],

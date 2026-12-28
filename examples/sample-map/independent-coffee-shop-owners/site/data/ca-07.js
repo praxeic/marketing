@@ -14,7 +14,8 @@ EmpathyMap.page({
       "platform": "Meta Ad Library (MarginEdge)",
       "author": "MarginEdge",
       "date": "2026-06-22",
-      "context": "0:09 short video ad Library ID 1990044895730906; via browser, accessed 2026-12-27"
+      "context": "0:09 short video ad Library ID 1990044895730906; via browser, accessed 2026-12-27",
+      "fingerprint": "sha256:72e99ff155ec1f39f906e3341878578a0ec21c5aaa73d0a80260f874fac78592"
     },
     {
       "id": "Q02",
@@ -23,7 +24,8 @@ EmpathyMap.page({
       "platform": "Competitor video case study (MarginEdge)",
       "author": "MarginEdge (featuring Hello Monty co-owner)",
       "date": "2026-12-27",
-      "context": "A Day in the Life: Hello Monty video page; accessed 2026-12-27"
+      "context": "A Day in the Life: Hello Monty video page; accessed 2026-12-27",
+      "fingerprint": "sha256:b96eb51f8567c38a15bad883691d96c393e195f4e4f56ee1b17d14b32592bb73"
     },
     {
       "id": "Q03",
@@ -32,7 +34,8 @@ EmpathyMap.page({
       "platform": "YouTube (Restaurant365)",
       "author": "@Restaurant365",
       "date": "2026-12-27",
-      "context": "Breakout operator documentary video (31:33, 426K views); via browser, accessed 2026-12-27"
+      "context": "Breakout operator documentary video (31:33, 426K views); via browser, accessed 2026-12-27",
+      "fingerprint": "sha256:6589098ca918cee0b3e249b778232fb665c47c683726cd587c7c5f805d94dbfd"
     },
     {
       "id": "Q04",
@@ -41,7 +44,8 @@ EmpathyMap.page({
       "platform": "Podcast episode summary (MarginEdge featuring Raffi Yousefian of The Fork CPAs)",
       "author": "MarginEdge / Science of Service Ep. 17",
       "date": "2026-12-27",
-      "context": "Cross-ecosystem podcast clip framing visibility over sales; accessed 2026-12-27"
+      "context": "Cross-ecosystem podcast clip framing visibility over sales; accessed 2026-12-27",
+      "fingerprint": "sha256:f4508f9c2c77674cc27e3d267135e294120b692f5d6489f91cec707220097e06"
     }
   ],
   "quoteRefs": [

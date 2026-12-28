@@ -14,7 +14,8 @@ EmpathyMap.page({
       "platform": "Competitor website (MarginEdge)",
       "author": "MarginEdge",
       "date": "2026-12-27",
-      "context": "Homepage transparent pricing section (pricing page also lists an annual billing option); accessed 2026-12-27"
+      "context": "Homepage transparent pricing section (pricing page also lists an annual billing option); accessed 2026-12-27",
+      "fingerprint": "sha256:c773a658365216f715cb5f2496f5b1d7fbbf839b9ddb6773a7cc4a18afa1d097"
     },
     {
       "id": "Q02",
@@ -23,7 +24,8 @@ EmpathyMap.page({
       "platform": "Competitor pricing page (MarginEdge)",
       "author": "MarginEdge",
       "date": "2026-12-27",
-      "context": "Pricing footnote showing onboarding and Toast pass-through fees; accessed 2026-12-27"
+      "context": "Pricing footnote showing onboarding and Toast pass-through fees; accessed 2026-12-27",
+      "fingerprint": "sha256:fafca8189ff7c2e4d2e8d6e7dcf879ac43d0aaa4c8dd6b4d3dee45da24f37c9a"
     },
     {
       "id": "Q03",
@@ -32,7 +34,8 @@ EmpathyMap.page({
       "platform": "Competitor pricing page (RASI)",
       "author": "RASI",
       "date": "2026-12-27",
-      "context": "Plans & Pricing page (all tiers link to Request Demo For A Quote); accessed 2026-12-27"
+      "context": "Plans & Pricing page (all tiers link to Request Demo For A Quote); accessed 2026-12-27",
+      "fingerprint": "sha256:2ee4fe21c3f95cf1ea7e303af756730fd39a4ddf8b0e6fb62e424ed29920cf9e"
     },
     {
       "id": "Q04",
@@ -41,7 +44,8 @@ EmpathyMap.page({
       "platform": "Competitor pricing page (The Fork CPAs)",
       "author": "The Fork CPAs",
       "date": "2026-12-27",
-      "context": "Entry monthly tier for weekly bookkeeping, financial statements, sales tax, and bill pay (a higher controller tier is also offered); accessed 2026-12-27"
+      "context": "Entry monthly tier for weekly bookkeeping, financial statements, sales tax, and bill pay (a higher controller tier is also offered); accessed 2026-12-27",
+      "fingerprint": "sha256:428819bcc490cf49516547b3cb8a77c95420fa69e011d91358a3d8d39b9a26b0"
     },
     {
       "id": "Q05",
@@ -50,7 +54,8 @@ EmpathyMap.page({
       "platform": "Competitor lead magnet page (The Fork CPAs)",
       "author": "The Fork CPAs",
       "date": "2026-12-27",
-      "context": "Free lead-magnet template CTA shown sitewide in top banner; accessed 2026-12-27"
+      "context": "Free lead-magnet template CTA shown sitewide in top banner; accessed 2026-12-27",
+      "fingerprint": "sha256:0b0192e10b78ba2c379a807a2fb04989e04638ab9cf472de246c2627bd3091eb"
     }
   ],
   "quoteRefs": [

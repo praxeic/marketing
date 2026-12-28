@@ -131,7 +131,8 @@ EmpathyMap.page({
       "platform": "Forum or platform name",
       "author": "Handle or speaker name",
       "date": "YYYY-MM-DD",
-      "context": "Optional thread title or access note"
+      "context": "Optional thread title or access note",
+      "fingerprint": "sha256:<64 hex characters>"
     }
   ],
   "quoteRefs": ["bj-05 Q01"],
@@ -146,6 +147,7 @@ EmpathyMap.page({
 
 Field notes:
 - `source` is `"research"` (for `bj-*` and `ca-*`), `"derived"` (for `of-*` and `mc-*` built from a map), or `"answers"` (for `of-*` and `mc-*` built in interview mode).
+- `quote.fingerprint` is required on every research quote. Write it only right after you re-opened `url` and saw `text` verbatim on the live page, with `node <this skill's folder>/fingerprint.mjs --stamp <site-dir> <page-id> <Qnn>` (or print it with `node fingerprint.mjs "<text>" "<url>"`). It is `sha256:` plus the SHA-256 of the quote text (curly quotes made straight, whitespace collapsed, wrapping quote marks dropped), a newline, and the trimmed URL. The validator recomputes it, so a quote whose words or URL change after verification fails. Never copy a fingerprint from another quote or stamp a quote you have not just verified. Without Node, compute the same value in Python: normalize the text as described, then `'sha256:' + hashlib.sha256((text + '\n' + url.strip()).encode('utf-8')).hexdigest()`.
 - `quotes` holds verbatim quotes collected on this page. Each quote shows its text, platform, date, optional author/context, and a clickable source link on site pages.
 - `quoteRefs` holds `"<pageId> Q01"` references to quotes from other pages (used on `of-*` and `mc-*` pages). They render under `"The evidence"` in the exact same card format as own quotes.
 - `answerKeys` lists keys from `data/marketing.js` `answers` shown under `"From your answers"` in interview mode.

@@ -14,7 +14,8 @@ EmpathyMap.page({
       "platform": "Owner interview, Yahoo News",
       "author": "Powers (owner, Made Coffee, Avon SD)",
       "date": "2025-10-27",
-      "context": "interview quoted in news article"
+      "context": "interview quoted in news article",
+      "fingerprint": "sha256:2f96f935cdf54d8ba0b3713153dd4f399c8ebb9031c22c5c213fde2d5d34369c"
     },
     {
       "id": "Q02",
@@ -23,7 +24,8 @@ EmpathyMap.page({
       "platform": "Owner essay, Green Joe Coffee School blog",
       "author": "Vincent LaVolpa (former owner, Helix Coffee & Yoga, Albuquerque NM)",
       "date": "2019-08-19",
-      "context": "essay: Why I closed my Coffee Shop"
+      "context": "essay: Why I closed my Coffee Shop",
+      "fingerprint": "sha256:d2b8c343c0969f60a2c81493744e10722e523cd2758d61503e2cd6fe5918c08c"
     },
     {
       "id": "Q03",
@@ -32,7 +34,8 @@ EmpathyMap.page({
       "platform": "Owner essay, Slate",
       "author": "Michael Idov (former cafe owner, New York)",
       "date": "2005-12-29",
-      "context": "essay: My coffeehouse nightmare"
+      "context": "essay: My coffeehouse nightmare",
+      "fingerprint": "sha256:fd46db8280301ee404ee9820d07b6b85d2839c0669fcea7a2f93384d7c3a8cdd"
     },
     {
       "id": "Q04",
@@ -41,7 +44,8 @@ EmpathyMap.page({
       "platform": "Apple App Store review, Sling app",
       "author": "Edwinks",
       "date": "2019-12-13",
-      "context": "review: Easy Scheduling App (5 stars)"
+      "context": "review: Easy Scheduling App (5 stars)",
+      "fingerprint": "sha256:40787f8def2aea807fe69b67adae4c1645e3be4bf1faece61e9c3484f4041448"
     },
     {
       "id": "Q05",
@@ -50,7 +54,8 @@ EmpathyMap.page({
       "platform": "Owner essay, Green Joe Coffee School blog",
       "author": "Vincent LaVolpa (former owner, Helix Coffee & Yoga, Albuquerque NM)",
       "date": "2019-08-19",
-      "context": "essay: Why I closed my Coffee Shop"
+      "context": "essay: Why I closed my Coffee Shop",
+      "fingerprint": "sha256:967a5807fc8684fe2106179ea34ba5d5b96afbe0f17937e043b9972a3d508e55"
     },
     {
       "id": "Q06",
@@ -59,7 +64,8 @@ EmpathyMap.page({
       "platform": "Reddit r/smallbusiness",
       "author": "u/donnycruz76",
       "date": "2026-12-18",
-      "context": "thread: Coffee shop owners – is opening a small independent coffee shop worth it? (runs high-volume coffee kiosks with their wife); via browser, accessed 2026-12-27"
+      "context": "thread: Coffee shop owners – is opening a small independent coffee shop worth it? (runs high-volume coffee kiosks with their wife); via browser, accessed 2026-12-27",
+      "fingerprint": "sha256:ebf922ecd776227b07880f32b2116d5332afb605c548105ec1b714b85bb6cc79"
     }
   ],
   "quoteRefs": [],

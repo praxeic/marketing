@@ -14,7 +14,8 @@ EmpathyMap.page({
       "platform": "Competitor website (MarginEdge)",
       "author": "MarginEdge",
       "date": "2026-12-27",
-      "context": "Homepage hero headline; accessed 2026-12-27"
+      "context": "Homepage hero headline; accessed 2026-12-27",
+      "fingerprint": "sha256:7ba904f33277094516d04febd030778bda356044ea35a0aa709a5625056a13fc"
     },
     {
       "id": "Q02",
@@ -23,7 +24,8 @@ EmpathyMap.page({
       "platform": "Competitor website (Restaurant365)",
       "author": "Restaurant365",
       "date": "2026-12-27",
-      "context": "Homepage comparison section headline; accessed 2026-12-27"
+      "context": "Homepage comparison section headline; accessed 2026-12-27",
+      "fingerprint": "sha256:ac16f3719be5885a8d6c1bea4896cac3b3d2f5e15db124c3cfdec8afe92700f7"
     },
     {
       "id": "Q03",
@@ -32,7 +34,8 @@ EmpathyMap.page({
       "platform": "Competitor website (Restaurant365)",
       "author": "Restaurant365",
       "date": "2026-12-27",
-      "context": "Homepage hero headline; accessed 2026-12-27"
+      "context": "Homepage hero headline; accessed 2026-12-27",
+      "fingerprint": "sha256:9435776bd0e0cbf694d2a1869f51cd6506f52547c007d2d3227b4e9e6025cd25"
     },
     {
       "id": "Q04",
@@ -41,7 +44,8 @@ EmpathyMap.page({
       "platform": "Competitor website (RASI)",
       "author": "RASI",
       "date": "2026-12-27",
-      "context": "Homepage hero subhead; accessed 2026-12-27"
+      "context": "Homepage hero subhead; accessed 2026-12-27",
+      "fingerprint": "sha256:5896cb7e939c9ba56a8821c822b73629b61f0678dfd8797dc19c736947cb623d"
     },
     {
       "id": "Q05",
@@ -50,7 +54,8 @@ EmpathyMap.page({
       "platform": "Competitor guide (The Fork CPAs)",
       "author": "The Fork CPAs",
       "date": "2026-12-27",
-      "context": "Owner salary section of Financial Success Guide; accessed 2026-12-27"
+      "context": "Owner salary section of Financial Success Guide; accessed 2026-12-27",
+      "fingerprint": "sha256:2ddde015225fe9507e9ca11ab646a7c0520d6aae0772f086a5f54f6053f2f42d"
     }
   ],
   "quoteRefs": [

@@ -14,7 +14,8 @@ EmpathyMap.page({
       "platform": "Owner Facebook post quoted by KROC (Rochester MN)",
       "author": "Jessica Pedelty (owner, Peddle Tea and Coffee, Chatfield MN)",
       "date": "2026-08-04",
-      "context": "closing announcement quoted in news article"
+      "context": "closing announcement quoted in news article",
+      "fingerprint": "sha256:dcf157efbed12def6d178cc2a51c0f812d29dcd46f6d3c93b77358eea605dcc7"
     },
     {
       "id": "Q02",
@@ -23,7 +24,8 @@ EmpathyMap.page({
       "platform": "Owner Facebook post quoted by KROC (Rochester MN)",
       "author": "Jessica Pedelty (owner, Peddle Tea and Coffee, Chatfield MN)",
       "date": "2026-08-04",
-      "context": "closing announcement quoted in news article"
+      "context": "closing announcement quoted in news article",
+      "fingerprint": "sha256:3a3cb60a4bbed63c9dc30315ddd56215d27bd55cd6cb0286c7d71cba94c9779f"
     },
     {
       "id": "Q03",
@@ -32,7 +34,8 @@ EmpathyMap.page({
       "platform": "Owner essay, Green Joe Coffee School blog",
       "author": "Vincent LaVolpa (former owner, Helix Coffee & Yoga, Albuquerque NM)",
       "date": "2019-08-19",
-      "context": "essay: Why I closed my Coffee Shop"
+      "context": "essay: Why I closed my Coffee Shop",
+      "fingerprint": "sha256:62c66aa91c82d06217a30ec4faf08fc1763a7d511bb5a07297582d3b5dd6ce24"
     },
     {
       "id": "Q04",
@@ -41,7 +44,8 @@ EmpathyMap.page({
       "platform": "Owner Facebook post quoted by KROC (Rochester MN)",
       "author": "Jessica Pedelty (owner, Peddle Tea and Coffee, Chatfield MN)",
       "date": "2026-08-04",
-      "context": "closing announcement quoted in news article"
+      "context": "closing announcement quoted in news article",
+      "fingerprint": "sha256:b4c043591ccbf5ed0deb4402ce040e4b107567514cf7d36ec6795b09f4332fe5"
     },
     {
       "id": "Q05",
@@ -50,7 +54,8 @@ EmpathyMap.page({
       "platform": "Owner essay, Green Joe Coffee School blog",
       "author": "Vincent LaVolpa (former owner, Helix Coffee & Yoga, Albuquerque NM)",
       "date": "2019-08-19",
-      "context": "essay: Why I closed my Coffee Shop"
+      "context": "essay: Why I closed my Coffee Shop",
+      "fingerprint": "sha256:c917f330a26cbf263b7c11f5e77a9fc3eb23a3c4760828bb016d8bbd10884741"
     },
     {
       "id": "Q06",
@@ -59,7 +64,8 @@ EmpathyMap.page({
       "platform": "Owner essay, Slate",
       "author": "Michael Idov (former cafe owner, New York)",
       "date": "2005-12-29",
-      "context": "essay: My coffeehouse nightmare"
+      "context": "essay: My coffeehouse nightmare",
+      "fingerprint": "sha256:947d4232f997656916befc0989bf67b7adc67355b34a26211cf57d1583dce50a"
     },
     {
       "id": "Q07",
@@ -68,7 +74,8 @@ EmpathyMap.page({
       "platform": "Owner interview, InForum (Fargo ND)",
       "author": "Val Olson (owner, Charlie's Place, Fargo ND)",
       "date": "2026-01-22",
-      "context": "interview quoted in news article"
+      "context": "interview quoted in news article",
+      "fingerprint": "sha256:888deae34ec57131fe1bd3d702f3d174416e6feafa71c6a6a1b9a87ce9bf7717"
     },
     {
       "id": "Q08",
@@ -77,7 +84,8 @@ EmpathyMap.page({
       "platform": "Reddit r/smallbusiness",
       "author": "u/EmergencyMoney7",
       "date": "2026-12-21",
-      "context": "thread: Coffee shop owners – is opening a small independent coffee shop worth it? (former coffee shop owner in London, UK, not US); via browser, accessed 2026-12-27"
+      "context": "thread: Coffee shop owners – is opening a small independent coffee shop worth it? (former coffee shop owner in London, UK, not US); via browser, accessed 2026-12-27",
+      "fingerprint": "sha256:0c0970d9ee1edc8a786e4bbf5451de432bb45b99212f1ff1107ea8871e6b061b"
     }
   ],
   "quoteRefs": [

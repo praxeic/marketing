@@ -14,7 +14,8 @@ EmpathyMap.page({
       "platform": "Owner Facebook post quoted by KROC (Rochester MN)",
       "author": "Jessica Pedelty (owner, Peddle Tea and Coffee, Chatfield MN)",
       "date": "2026-08-04",
-      "context": "closing announcement quoted in news article"
+      "context": "closing announcement quoted in news article",
+      "fingerprint": "sha256:6e445d14755a398e98ff5203d9ba31d16a63f3b74123845ae23f7787d282e621"
     },
     {
       "id": "Q02",
@@ -23,7 +24,8 @@ EmpathyMap.page({
       "platform": "Owner announcement quoted by Tyler Morning Telegraph",
       "author": "Lydia Baskin (owner, Big Shot Coffee House, Tyler TX)",
       "date": "2026-10-07",
-      "context": "closing announcement quoted in news article"
+      "context": "closing announcement quoted in news article",
+      "fingerprint": "sha256:7df275675fc4a79b90f8650b185dc76c66d185ad5835ccb725f4c6c554178453"
     },
     {
       "id": "Q03",
@@ -32,7 +34,8 @@ EmpathyMap.page({
       "platform": "Owner interview, InForum (Fargo ND)",
       "author": "Val Olson (owner, Charlie's Place, Fargo ND)",
       "date": "2026-01-22",
-      "context": "interview quoted in news article"
+      "context": "interview quoted in news article",
+      "fingerprint": "sha256:f52f45a05a62a6d5dc4d354a7b8a619fb1461d4b1eb4ccf59cc4729ae930cce6"
     },
     {
       "id": "Q04",
@@ -41,7 +44,8 @@ EmpathyMap.page({
       "platform": "Owner announcement quoted by KROC (Rochester MN)",
       "author": "Apoth-a-Teas owners (Rochester MN)",
       "date": "2026-01-08",
-      "context": "closing announcement quoted in news article"
+      "context": "closing announcement quoted in news article",
+      "fingerprint": "sha256:7aed4463b8619842a071214c5cd99df05e5b32dd3200b85dedebe3b7ef077911"
     },
     {
       "id": "Q05",
@@ -50,7 +54,8 @@ EmpathyMap.page({
       "platform": "Owner interview, Yahoo News",
       "author": "Powers (owner, Made Coffee, Avon SD)",
       "date": "2025-10-27",
-      "context": "interview quoted in news article"
+      "context": "interview quoted in news article",
+      "fingerprint": "sha256:a0bdaedc3911f605d2a4ead0c59ccf4354086dd2167f7702e934c5e41e4225b3"
     },
     {
       "id": "Q06",
@@ -59,7 +64,8 @@ EmpathyMap.page({
       "platform": "Owner Facebook post quoted by KROC (Rochester MN)",
       "author": "Jessica Pedelty (owner, Peddle Tea and Coffee, Chatfield MN)",
       "date": "2026-08-04",
-      "context": "closing announcement quoted in news article"
+      "context": "closing announcement quoted in news article",
+      "fingerprint": "sha256:61778990c0bbbbb20614d5a5526ec4bda6b627ae95c787e98f2fa19968636539"
     },
     {
       "id": "Q07",
@@ -68,7 +74,8 @@ EmpathyMap.page({
       "platform": "Reddit r/smallbusiness",
       "author": "u/DifferentFootball115",
       "date": "2026-11-07",
-      "context": "thread: Coffee Shop Sell or Keep (US east coast beach-town owner whose shop now runs on systems and shift leaders); via browser, accessed 2026-12-27"
+      "context": "thread: Coffee Shop Sell or Keep (US east coast beach-town owner whose shop now runs on systems and shift leaders); via browser, accessed 2026-12-27",
+      "fingerprint": "sha256:89e8a6857a0aa0c77fcfcba498c4cd653dfb48823de8dfde100a9a1fdb235402"
     }
   ],
   "quoteRefs": [

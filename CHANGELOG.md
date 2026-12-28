@@ -12,6 +12,10 @@
 - Updated `empathy-map-ask` to read and cite the four-area map (`bj-*`, `ca-*`, `of-*`, `mc-*`).
 - Updated `scripts/validate.mjs` to SPEC v2: enforces the 3-skill layout, 0.3.0 manifest parity across all 5 manifests, exact 35 template shells and script order with zero data stubs, identical four-group navigation and single unchanged Praxeic footer credit on site pages, page data envelopes, cross-page quote reference resolution, verbatim quoted-phrase verification, per-page required structures, standalone `landing.html` section order and zero-external-request rules, and banned-term/no-stats rules.
 
+- Tamper-evident research quotes: every `bj-*` / `ca-*` quote carries a `fingerprint` (SHA-256 of its normalized text and URL) written by `skills/empathy-map/fingerprint.mjs` right after the quote is verified live; `scripts/validate.mjs` recomputes it and fails on any changed word or URL. The validator also cross-checks every quote in `BUYERS-JOURNEY.md`, `COMPETITIVE-ANALYSIS.md`, `OFFER.md`, and `MARKETING-COPY.md` against `site/data/`, and flags a stale `OFFER.md` / `MARKETING-COPY.md` missing a page's current main statement. The sample's 123 quotes are fingerprinted.
+- `/marketing` now regenerates `OFFER.md` / `MARKETING-COPY.md` from the current data whenever any page in that area is built or refreshed, so partial rebuilds no longer leave stale mirrors; existing data and HTML stay byte-identical.
+- Installs as `praxeic/marketing`: marketplace renamed to `praxeic` (Claude and Codex), so the plugin installs as `empathy-map@praxeic`. Removed the 0.1.0-era install proof transcripts.
+
 ## 0.2.1 — 2026-12-27
 
 - Listing copy now leads with what you get: every plugin and marketplace description, and the README headline, open with "Know exactly what to say to get your customers to want to buy your stuff." The Codex short description (30-character limit) reads "Know exactly what to say". No skill, method or sample changes.

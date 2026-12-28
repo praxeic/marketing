@@ -14,7 +14,8 @@ EmpathyMap.page({
       "platform": "Apple App Store review, Square Dashboard app",
       "author": "Jimmybobob79",
       "date": "2022-12-11",
-      "context": "review: They just made a great app WAY less useful PLEASE REVERT! (1 stars)"
+      "context": "review: They just made a great app WAY less useful PLEASE REVERT! (1 stars)",
+      "fingerprint": "sha256:6df40441e67dc2b2dfdad5ae34c9e3a912bb52e89a38fef4a87450f3d14c3aef"
     },
     {
       "id": "Q02",
@@ -23,7 +24,8 @@ EmpathyMap.page({
       "platform": "Apple App Store review, Square Dashboard app",
       "author": "Jimmybobob79",
       "date": "2022-12-11",
-      "context": "review: They just made a great app WAY less useful PLEASE REVERT! (1 stars)"
+      "context": "review: They just made a great app WAY less useful PLEASE REVERT! (1 stars)",
+      "fingerprint": "sha256:b2b15c7a01c469026c6d760dfa888c1a8d3f5f63c6b17f3f47983f93cd78cb25"
     },
     {
       "id": "Q03",
@@ -32,7 +34,8 @@ EmpathyMap.page({
       "platform": "Owner interview, InForum (Fargo ND)",
       "author": "Val Olson (owner, Charlie's Place, Fargo ND)",
       "date": "2026-01-22",
-      "context": "interview quoted in news article"
+      "context": "interview quoted in news article",
+      "fingerprint": "sha256:b04aedb298b287074f88f9ca14da47857a22955c1ed66ef25ada718fa58177e6"
     },
     {
       "id": "Q04",
@@ -41,7 +44,8 @@ EmpathyMap.page({
       "platform": "Hacker News",
       "author": "mindfulgeek",
       "date": "2020-03-18",
-      "context": "thread: The state of the restaurant industry"
+      "context": "thread: The state of the restaurant industry",
+      "fingerprint": "sha256:73cad3558bee46f37b062d75c0f668a002c7c779161c12d469bc3a9f134fa433"
     },
     {
       "id": "Q05",
@@ -50,7 +54,8 @@ EmpathyMap.page({
       "platform": "Owner essay, Green Joe Coffee School blog",
       "author": "Vincent LaVolpa (former owner, Helix Coffee & Yoga, Albuquerque NM)",
       "date": "2019-08-19",
-      "context": "essay: Why I closed my Coffee Shop"
+      "context": "essay: Why I closed my Coffee Shop",
+      "fingerprint": "sha256:95193831f3d909423e9a05a5980835e19e33712bcf46a4b86b974715d49ddfc9"
     },
     {
       "id": "Q06",
@@ -59,7 +64,8 @@ EmpathyMap.page({
       "platform": "Reddit r/smallbusiness",
       "author": "u/Illustrious_Big_3211",
       "date": "2026-02-15",
-      "context": "thread: Cafe owners: bookkeeping vs “finance partner\", what’s actually worth it? (asking cafe owners with 1–3 locations; the poster’s own shop isn’t described); via browser, accessed 2026-12-27"
+      "context": "thread: Cafe owners: bookkeeping vs “finance partner\", what’s actually worth it? (asking cafe owners with 1–3 locations; the poster’s own shop isn’t described); via browser, accessed 2026-12-27",
+      "fingerprint": "sha256:34a820c2c55fe8f7696117512fbdb4f3597bab41e43076e0a2121632ba5989a2"
     },
     {
       "id": "Q07",
@@ -68,7 +74,8 @@ EmpathyMap.page({
       "platform": "Apple App Store review, Square Team app",
       "author": "twiizzzz4",
       "date": "2025-09-22",
-      "context": "review: Please let me sync to my google calendar (4 stars)"
+      "context": "review: Please let me sync to my google calendar (4 stars)",
+      "fingerprint": "sha256:4c5b21464a69060c1fedaac11dad44a8748e7a089d64e66204458928708ad97e"
     },
     {
       "id": "Q08",
@@ -77,7 +84,8 @@ EmpathyMap.page({
       "platform": "Apple App Store review, 7shifts app",
       "author": "Scottie45030",
       "date": "2022-11-06",
-      "context": "review: Good overall! (4 stars)"
+      "context": "review: Good overall! (4 stars)",
+      "fingerprint": "sha256:cc5d1328aa95dc8d4684ebd2acb476f12c5feced26abb5dc9b344eda636a4618"
     },
     {
       "id": "Q09",
@@ -86,7 +94,8 @@ EmpathyMap.page({
       "platform": "Hacker News",
       "author": "efriese",
       "date": "2017-05-01",
-      "context": "thread: My coffeehouse nightmare (2005)"
+      "context": "thread: My coffeehouse nightmare (2005)",
+      "fingerprint": "sha256:9d23cc933b82d9b113e7faa260f42ad5acfe92ad685afdc384120b44a4787686"
     }
   ],
   "quoteRefs": [],

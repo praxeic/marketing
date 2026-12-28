@@ -25,7 +25,7 @@ Then classify the folder in this exact order:
    - Offer two choices: **Resume** from the next unanswered question, or **Restart** from question 1.
    - On **Restart**, keep the folder and site skeleton, rewrite only `answers` back to `[]` in `site/data/marketing.js`, and start at question 1.
 2. **Completed interview.** A folder whose `site/data/marketing.js` exists, parses cleanly, has `"source": "answers"` and 10 entries in `answers` (counting both answered and skipped questions), and has no real empathy map (`site/data/map.js` with real collected quotes in `site/data/bj-01.js`..`bj-14.js`).
-   - Continue at **Step 3a–3c in interview mode**: skip every existing `of-*`, `mc-*`, `OFFER.md`, `MARKETING-COPY.md`, and `site/landing.html` untouched, build only missing ones from `answers` (`"source": "answers"`, `answerKeys`, and flags as in Step 2), then report built vs skipped (**Step 5**). A second run writes nothing.
+   - Continue at **Step 3a–3c in interview mode**: skip every existing `of-*`, `mc-*`, and `site/landing.html` untouched, build only missing ones from `answers`, regenerate `OFFER.md` / `MARKETING-COPY.md` for any area where a page was built (see **Markdown mirrors follow the data** in Step 3) (`"source": "answers"`, `answerKeys`, and flags as in Step 2), then report built vs skipped (**Step 5**). A second run writes nothing.
 3. **Real empathy map found.** A folder containing `site/data/map.js` with real collected quotes in `site/data/bj-01.js` through `site/data/bj-14.js` (and optionally `site/data/ca-01.js` through `site/data/ca-08.js`), not an empty placeholder with zero quotes.
    - If more than one map or marketing folder exists, list them and ask the user which one to work on before writing anything.
    - If a folder only has older-format step files (`site/data/00.js`..`09.js`) and no `site/data/bj-01.js`, tell the user that folder uses the older layout and offer to run `/empathy-map` first to convert it into the four-area site (preserving old files in `site/_v0.2/`), or run the 10-question interview instead.
@@ -96,7 +96,12 @@ Before generating or editing anything, verify every existing `.js` file in `site
   - **MARKETING COPY:** `mc-mission`, `mc-pitch`, `mc-story`, `mc-cta`, `mc-journey`, `mc-story-ads`, `mc-landing`, `mc-posts`, `mc-emails` (`site/data/mc-*.js`)
   - If `site/data/<id>.js` already exists, **skip** it completely (leave it byte-identical) and record it in your skipped list.
   - If `site/data/<id>.js` is missing, build that file following `method.md` and `../empathy-map/data-format.md` — in map mode from `site/data/map.js`, `bj-*.js`, `ca-*.js` (and Markdown files), or in completed-interview mode from `answers` in `site/data/marketing.js` (`"source": "answers"`, `answerKeys`, and flags as in Step 2).
-- Write `empathy-map/<slug>/OFFER.md` and `empathy-map/<slug>/MARKETING-COPY.md` **only if each file does not exist** (skip any existing Markdown mirror completely, byte-identical).
+- **Markdown mirrors follow the data.** `OFFER.md` and `MARKETING-COPY.md` are plain-text mirrors generated from `site/data/`, never a separate source of truth:
+  - If this run builds (or, after an explicit yes, refreshes) **any** `of-*` page, regenerate the whole `OFFER.md` from the current `site/data/of-01.js`..`of-03.js` — including pages you skipped because they already existed — so it matches the data exactly.
+  - If this run builds or refreshes **any** `mc-*` page, regenerate the whole `MARKETING-COPY.md` the same way from every current `site/data/mc-*.js`.
+  - If nothing in an area was built this run, leave that area's mirror byte-identical.
+  - Regenerating a mirror only reads the existing `of-*` / `mc-*` data; it never rewrites an existing data file, HTML page, or `landing.html`.
+  - `node scripts/validate.mjs` (and any host check) flags a mirror as stale when it lacks a page's current main statement or quotes a cited quote differently from `site/data/`.
 - For `site/landing.html`:
   - If `site/landing.html` already exists, **skip** it completely (leave it byte-identical).
   - If `site/landing.html` is missing and `site/data/mc-landing.js` exists, generate `site/landing.html` (Step 4).

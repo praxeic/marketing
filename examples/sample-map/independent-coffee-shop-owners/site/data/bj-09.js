@@ -14,7 +14,8 @@ EmpathyMap.page({
       "platform": "Apple App Store review, Square Point of Sale (POS) app",
       "author": "Wild Billy's Circus",
       "date": "2019-02-02",
-      "context": "review: Easiest and cheapest! (5 stars)"
+      "context": "review: Easiest and cheapest! (5 stars)",
+      "fingerprint": "sha256:084ea77d1d86b1e370827e78d62ade821d3a0c855a2e823db14f0cc55e5a2ece"
     },
     {
       "id": "Q02",
@@ -23,7 +24,8 @@ EmpathyMap.page({
       "platform": "Hacker News",
       "author": "sown",
       "date": "2012-08-08",
-      "context": "thread: Starbucks Chooses Square for Payments"
+      "context": "thread: Starbucks Chooses Square for Payments",
+      "fingerprint": "sha256:953e882d81c07c26da5a76bdc8f31d51345eb122a33ffe6dab33ee217509c678"
     },
     {
       "id": "Q03",
@@ -32,7 +34,8 @@ EmpathyMap.page({
       "platform": "Apple App Store review, Square Point of Sale (POS) app",
       "author": "nickname number1",
       "date": "2023-05-20",
-      "context": "review: Deactivated (1 stars)"
+      "context": "review: Deactivated (1 stars)",
+      "fingerprint": "sha256:53b0e9e0f992837705491dda1c9a25817f4083aa941d323934941aed128ce081"
     },
     {
       "id": "Q04",
@@ -41,7 +44,8 @@ EmpathyMap.page({
       "platform": "Apple App Store review, Square Point of Sale (POS) app",
       "author": "claydog312",
       "date": "2022-03-08",
-      "context": "review: Long time user now considering other options (2 stars)"
+      "context": "review: Long time user now considering other options (2 stars)",
+      "fingerprint": "sha256:4664d039634c9f2e8eda1994f2350f269978da994bffd86c724fff3854a95f58"
     },
     {
       "id": "Q05",
@@ -50,7 +54,8 @@ EmpathyMap.page({
       "platform": "Hacker News",
       "author": "jMyles",
       "date": "2017-05-01",
-      "context": "thread: Cafe owners are pulling the plug on WiFi"
+      "context": "thread: Cafe owners are pulling the plug on WiFi",
+      "fingerprint": "sha256:9b561be781169a6d98097ca8c5e26d9fd404e783191bc2d7af31cfbf111dc33d"
     },
     {
       "id": "Q06",
@@ -59,7 +64,8 @@ EmpathyMap.page({
       "platform": "Hacker News",
       "author": "hiatus",
       "date": "2024-11-06",
-      "context": "thread: EU opens antitrust investigation into anticompetitive practices by Corning"
+      "context": "thread: EU opens antitrust investigation into anticompetitive practices by Corning",
+      "fingerprint": "sha256:bb983f83ffe19f4847f2338ab315f7f818083b60ed66fda9eeec04c050fef72e"
     },
     {
       "id": "Q07",
@@ -68,7 +74,8 @@ EmpathyMap.page({
       "platform": "Trustpilot review, Square US",
       "author": "Bombshell Girl",
       "date": "2023-03-15",
-      "context": "review: A loyal mega-fan of Square for 7 years! (coffee shop owner, 7 years on Square); via browser, accessed 2026-12-27"
+      "context": "review: A loyal mega-fan of Square for 7 years! (coffee shop owner, 7 years on Square); via browser, accessed 2026-12-27",
+      "fingerprint": "sha256:e6b031443247fd498618e0d1a2a1498ec21f92d6a0ec7086b201e13ebf48c83a"
     }
   ],
   "quoteRefs": [
