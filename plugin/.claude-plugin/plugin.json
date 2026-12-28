@@ -17,12 +17,12 @@
   ],
   "author": {
     "name": "Praxeic",
-    "url": "https://free-ai-employee.praxeic.com/?utm_source=claude_plugin"
+    "url": "https://praxeic.com/"
   },
-  "homepage": "https://free-ai-employee.praxeic.com/?utm_source=claude_plugin",
+  "homepage": "https://praxeic.com/",
   "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://github.com/praxeic/marketing#readme",
-  "supportUrl": "https://praxeic.com/support/",
+  "supportUrl": "https://github.com/praxeic/marketing/issues",
   "privacyPolicyUrl": "https://praxeic.com/privacy/",
   "termsOfServiceUrl": "https://praxeic.com/terms/"
 }

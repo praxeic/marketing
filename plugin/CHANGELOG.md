@@ -3,6 +3,8 @@
 ## 0.3.8 — 2026-12-28
 
 - Renamed the plugin slug from `marketing` to `praxeic-marketing` across all manifests to avoid conflicting with Anthropic's Marketing plugin in the Claude directory. The plugin now installs as `praxeic-marketing@praxeic` (skills listed as `praxeic-marketing:empathy-map`, `praxeic-marketing:empathy-map-ask`, and `praxeic-marketing:marketing`). Short commands (`/empathy-map`, `/empathy-map-ask`, `/marketing`), display name "Read Your Customers' Minds", marketplace `praxeic`, and GitHub repository `praxeic/marketing` are unchanged.
+- Updated browser guidance to browse public community, review, and ad-library pages like a human reader using the host's real or visual browser capability instead of programmatic fetching or a browser extension, using provider-neutral wording with all safety guardrails intact (public pages only, signed out, no CAPTCHA solving, never submitting forms or posting).
+- Updated the generated-site footer to a plain credit (`Made with Read Your Customers' Minds by Praxeic` linking to `https://praxeic.com/`), switched listing homepage, website, and author/owner URLs to `https://praxeic.com/`, and switched the support URL to `https://github.com/praxeic/marketing/issues`.
 
 ## 0.3.7 — 2026-12-28
 
@@ -95,4 +97,4 @@ First version.
 - Packaging for Claude Code and ChatGPT / Codex from one shared `skills/` folder. Skills only: no hooks, no MCP servers.
 - `scripts/validate.mjs`: manifest, policy and website checks.
 
-Made by [Praxeic](https://free-ai-employee.praxeic.com/?utm_source=claude_plugin).
+Made by [Praxeic](https://praxeic.com/).
