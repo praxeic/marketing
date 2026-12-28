@@ -1,8 +1,12 @@
 # Changelog
 
+## 0.3.2 — 2026-12-27
+
+- Set the display title to "Read Your Customers' Minds" in the Codex `displayName` (`.codex-plugin/plugin.json`, `.agents/plugins/marketplace.json`), README, marketplace descriptions, LICENSE and TRADEMARK.md. Install name stays `marketing@praxeic`.
+
 ## 0.3.1 — 2026-12-27
 
-- Renamed the plugin from `empathy-map` to `marketing` in every manifest (`plugin.json`, `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, both marketplace files). The marketplace is still `praxeic`, so it now installs with `/plugin install marketing@praxeic` (or `/plugin install marketing --marketplace praxeic/marketing`, `claude plugin install marketing@praxeic`, `codex plugin add marketing@praxeic`). Display name is now "Marketing by Praxeic".
+- Renamed the plugin from `empathy-map` to `marketing` in every manifest (`plugin.json`, `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, both marketplace files). The marketplace is still `praxeic`, so it now installs with `/plugin install marketing@praxeic` (or `/plugin install marketing --marketplace praxeic/marketing`, `claude plugin install marketing@praxeic`, `codex plugin add marketing@praxeic`). Display name was set to a placeholder title (replaced in 0.3.2).
 - Skills keep their names, so Claude Code and Codex now list them as `marketing:empathy-map`, `marketing:empathy-map-ask`, and `marketing:marketing`. The short forms `/empathy-map`, `/empathy-map-ask`, and `/marketing` still work in Claude Code.
 - `scripts/validate.mjs` now checks that every manifest uses the plugin name `marketing`.
 - Replaced the placeholder Apache-2.0 license with the Praxeic Free Use License: free to use, including for your business, and everything you create is yours, but it is not open source (no redistributing, reselling or rebranding). Every manifest now says `"license": "SEE LICENSE IN LICENSE"`. Added `TRADEMARK.md`.
