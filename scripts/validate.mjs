@@ -1,13 +1,18 @@
 #!/usr/bin/env node
 // Local checks for the Read Your Customers' Minds plugin (marketing@praxeic) (SPEC v2). No dependencies, zero network.
 // Run from the repo root: node scripts/validate.mjs [optional-root-dir]
+// The plugin is plugin/; the website template and map tools are edited in template-src/ and packed into plugin/ as Markdown.
 // Exit code 1 on any failure. Placeholders and pending v1 samples are reported as TODO.
-import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync, statSync, mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join, relative, dirname, basename, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { createHash } from 'node:crypto';
-import { QuoteFingerprint } from '../skills/empathy-map/fingerprint.mjs';
+import { tmpdir } from 'node:os';
+import { spawnSync } from 'node:child_process';
+import { QuoteFingerprint } from '../template-src/fingerprint.mjs';
+import { PluginFileAudit } from './audit-plugin-files.mjs';
+import { TemplatePackSet } from './pack-templates.mjs';
 
 class Spec {
   static CREDIT_TEXT = 'Want an AI employee to act on this map? Praxeic sets one up free.';
@@ -62,7 +67,6 @@ class Spec {
     { id: 'mc-journey', area: 'copy', file: 'copy-journey.html', dataFile: 'data/mc-journey.js', title: "Buyer's journey messaging", question: 'What do they think and need at each of the five stages?' },
     { id: 'mc-story-ads', area: 'copy', file: 'copy-story-ads.html', dataFile: 'data/mc-story-ads.js', title: 'Story ads funnel', question: 'Which story ads move them from cold to hot?' },
     { id: 'mc-landing', area: 'copy', file: 'copy-landing.html', dataFile: 'data/mc-landing.js', title: 'Sales landing page', question: 'How does the page turn a visitor into a lead?' },
-    { id: 'mc-page-review', area: 'copy', file: 'copy-page-review.html', dataFile: 'data/mc-page-review.js', title: 'Your page vs the framework', question: 'How does your current sales page compare with the framework?' },
     { id: 'mc-posts', area: 'copy', file: 'copy-posts.html', dataFile: 'data/mc-posts.js', title: 'A week of posts', question: 'What seven posts, one per format, speak to them?' },
     { id: 'mc-emails', area: 'copy', file: 'copy-emails.html', dataFile: 'data/mc-emails.js', title: 'Welcome emails', question: 'How do we move a new contact from Problem Aware to Offer Aware?' }
   ];
@@ -141,9 +145,6 @@ class Spec {
   ];
   static LANDING_PLACEHOLDERS = { proof: 'TESTIMONIAL', 'offer-1': 'IMAGE', features: 'DEMONSTRATION VIDEO', testimonial: 'TESTIMONIAL', testimonials: 'TESTIMONIAL SECTION' };
   static LANDING_CTA_SECTIONS = ['offer-1', 'offer-2', 'offer-final'];
-  static REVIEW_COLUMNS = ['Framework section', 'Status', 'Suggested copy'];
-  static REVIEW_STATUSES = new Set(['present', 'weak', 'missing']);
-  static REVIEW_NONE = 'not reviewed';
 
   static contentPages() { return Spec.PAGES.filter((p) => p.area !== ''); }
   static pagesInArea(area) { return Spec.PAGES.filter((p) => p.area === area); }
@@ -229,40 +230,55 @@ class HtmlUtils {
   }
 }
 
+/** Where things live: the plugin is the plugin/ folder; the repo root holds the marketplaces and tooling. */
+class Layout {
+  static PLUGIN = 'plugin';
+  static CLAUDE = 'plugin/.claude-plugin/plugin.json';
+  static CODEX = 'plugin/.codex-plugin/plugin.json';
+  static CLAUDE_MARKET = '.claude-plugin/marketplace.json';
+  static CODEX_MARKET = '.agents/plugins/marketplace.json';
+  static MARKET_SOURCE = './plugin';
+  static CLAUDE_ICON = './.claude-plugin/icon.png';
+  static inPlugin(rel) { return join(Layout.PLUGIN, rel); }
+}
+
 class ManifestChecks {
   static PLUGIN_NAME = 'marketing';
+  static MARKETPLACE_NAME = 'praxeic';
   static PLACEHOLDER = 'placeholder.invalid';
   static LEAD_HOST = 'https://free-ai-employee.praxeic.com/';
   static PROMO = /\b(free|pricing|price|trial|discount|upgrade|sulla)\b/i;
   static CODEX_PROMO = /\b(free|pricing|price|trial|discount|upgrade|sign up|sulla)\b/i;
+  static CLAUDE_LISTING_FIELDS = ['documentationUrl', 'supportUrl', 'privacyPolicyUrl', 'termsOfServiceUrl'];
   constructor(repo, report) { this.repo = repo; this.report = report; }
 
   run() {
-    const files = ['plugin.json', '.claude-plugin/plugin.json', '.codex-plugin/plugin.json',
-      '.claude-plugin/marketplace.json', '.agents/plugins/marketplace.json'];
+    const files = [Layout.CLAUDE, Layout.CODEX, Layout.CLAUDE_MARKET, Layout.CODEX_MARKET];
     const m = {};
     for (const f of files) {
       if (!this.report.check(this.repo.exists(f), `${f} is missing`)) continue;
       try { m[f] = this.repo.json(f); this.report.check(true, ''); }
       catch (e) { this.report.error(`${f} is not valid JSON: ${e.message}`); }
     }
-    const portable = m['plugin.json'], claude = m['.claude-plugin/plugin.json'], codex = m['.codex-plugin/plugin.json'];
-    if (portable && claude && codex) this.identity(portable, claude, codex);
-    if (portable) this.report.check(!('extensions' in portable), 'plugin.json must not have "extensions"');
-    if (claude) this.leads(claude, 'claude_plugin', '.claude-plugin/plugin.json');
-    if (codex) { this.leads(codex, 'chatgpt_plugin', '.codex-plugin/plugin.json'); this.codex(codex); }
-    if (m['.claude-plugin/marketplace.json'] && portable) this.claudeMarketplace(m['.claude-plugin/marketplace.json'], portable);
-    if (m['.agents/plugins/marketplace.json'] && portable) this.codexMarketplace(m['.agents/plugins/marketplace.json'], portable);
+    const claude = m[Layout.CLAUDE], codex = m[Layout.CODEX];
+    this.report.check(!this.repo.exists('plugin.json') && !this.repo.exists(Layout.inPlugin('plugin.json')), 'no agent-plugins root plugin.json (Claude ignores it; Codex reads .codex-plugin/plugin.json)');
+    this.report.check(!this.repo.exists('.claude-plugin/plugin.json') && !this.repo.exists('.codex-plugin'), 'plugin manifests live only in plugin/, not at the repo root');
+    if (claude && codex) this.identity(claude, codex);
+    if (claude) { this.leads(claude, 'claude_plugin', Layout.CLAUDE); this.claudeListing(claude); }
+    if (codex) { this.leads(codex, 'chatgpt_plugin', Layout.CODEX); this.codex(codex); }
+    if (m[Layout.CLAUDE_MARKET] && claude) this.claudeMarketplace(m[Layout.CLAUDE_MARKET], claude);
+    if (m[Layout.CODEX_MARKET] && claude) this.codexMarketplace(m[Layout.CODEX_MARKET], claude);
+    if (claude) this.changelog(claude.version);
     for (const [f, data] of Object.entries(m)) { this.placeholders(f, data); this.noExtensions(f, data); }
   }
 
   identity(...manifests) {
     for (const key of ['name', 'version', 'description']) {
       const values = new Set(manifests.map((x) => JSON.stringify(x[key])));
-      this.report.check(values.size === 1, `"${key}" differs between the three plugin manifests`);
+      this.report.check(values.size === 1, `"${key}" differs between the plugin manifests`);
     }
     const name = manifests[0].name;
-    this.report.check(name === ManifestChecks.PLUGIN_NAME, `plugin name "${name}" must be "${ManifestChecks.PLUGIN_NAME}" (installs as ${ManifestChecks.PLUGIN_NAME}@praxeic)`);
+    this.report.check(name === ManifestChecks.PLUGIN_NAME, `plugin name "${name}" must be "${ManifestChecks.PLUGIN_NAME}" (installs as ${ManifestChecks.PLUGIN_NAME}@${ManifestChecks.MARKETPLACE_NAME})`);
     this.report.check(/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name || ''), `name "${name}" must be kebab-case`);
     this.report.check(/^\d+\.\d+\.\d+$/.test(manifests[0].version || ''), 'version must be semver');
     this.report.check(!ManifestChecks.PROMO.test(manifests[0].description || ''), 'description must not mention pricing, promotions or Sulla');
@@ -274,12 +290,20 @@ class ManifestChecks {
     this.report.check(manifest.author && manifest.author.url === want, `${file} author.url must be ${want}`);
   }
 
+  /** The directory reads the icon at .claude-plugin/icon.png and the listing URL fields. */
+  claudeListing(c) {
+    const r = this.report;
+    r.check(c.icon === Layout.CLAUDE_ICON, `${Layout.CLAUDE} icon must be "${Layout.CLAUDE_ICON}"`);
+    r.check(this.repo.exists(Layout.inPlugin(Layout.CLAUDE_ICON)), `${Layout.CLAUDE_ICON} not found in plugin/`);
+    for (const k of ManifestChecks.CLAUDE_LISTING_FIELDS) r.check(typeof c[k] === 'string' && c[k].startsWith('https://'), `${Layout.CLAUDE} ${k} must be HTTPS`);
+  }
+
   codex(c) {
     const r = this.report;
-    r.check(!('$schema' in c), '.codex-plugin/plugin.json must omit $schema');
+    r.check(!('$schema' in c), `${Layout.CODEX} must omit $schema`);
     r.check(c.skills === './skills/', 'codex "skills" must be "./skills/"');
     const oa = (c.extensions && c.extensions['com.openai']) || {};
-    if (oa.onboardingSkill) r.check(this.repo.exists(oa.onboardingSkill), `onboardingSkill ${oa.onboardingSkill} not found`);
+    if (oa.onboardingSkill) r.check(this.repo.exists(Layout.inPlugin(oa.onboardingSkill)), `onboardingSkill ${oa.onboardingSkill} not found in plugin/`);
     const i = c.interface || {};
     const limits = { displayName: 30, shortDescription: 30, longDescription: 4000, developerName: 80 };
     for (const [k, max] of Object.entries(limits)) r.check(typeof i[k] === 'string' && i[k].length > 0 && i[k].length <= max, `interface.${k} required, <=${max} chars`);
@@ -289,27 +313,39 @@ class ManifestChecks {
     r.check(prompts.length <= 3 && prompts.every((s) => s.length <= 128), 'interface.defaultPrompt: <=3, <=128 chars');
     for (const k of ['websiteURL', 'supportURL', 'privacyPolicyURL', 'termsOfServiceURL']) r.check(typeof i[k] === 'string' && i[k].startsWith('https://'), `interface.${k} must be HTTPS`);
     for (const k of ['composerIcon', 'logo']) {
-      if (!i[k]) this.report.warn(`.codex-plugin/plugin.json interface.${k} not set (icon pending, see docs/LISTING-PLACEHOLDERS.md)`);
-      else r.check(this.repo.exists(i[k]), `interface.${k} file not found`);
+      if (!i[k]) this.report.warn(`${Layout.CODEX} interface.${k} not set (icon pending, see docs/LISTING-PLACEHOLDERS.md)`);
+      else r.check(this.repo.exists(Layout.inPlugin(i[k])), `interface.${k} file not found in plugin/`);
     }
   }
 
-  claudeMarketplace(mk, portable) {
-    const entry = (mk.plugins || []).find((p) => p.name === portable.name);
-    if (!this.report.check(Boolean(entry), '.claude-plugin/marketplace.json does not list the plugin')) return;
-    this.report.check(entry.source === './', 'Claude marketplace source must be "./"');
-    this.report.check(entry.version === portable.version, 'Claude marketplace version must match plugin version');
-    this.report.check(Boolean(mk.metadata && mk.metadata.version === portable.version), 'Claude marketplace metadata.version must match plugin version');
+  claudeMarketplace(mk, plugin) {
+    this.report.check(mk.name === ManifestChecks.MARKETPLACE_NAME, `${Layout.CLAUDE_MARKET} name must be "${ManifestChecks.MARKETPLACE_NAME}"`);
+    const entry = (mk.plugins || []).find((p) => p.name === plugin.name);
+    if (!this.report.check(Boolean(entry), `${Layout.CLAUDE_MARKET} does not list the plugin`)) return;
+    this.report.check(entry.source === Layout.MARKET_SOURCE, `Claude marketplace source must be "${Layout.MARKET_SOURCE}"`);
+    this.report.check(entry.version === plugin.version, 'Claude marketplace version must match plugin version');
+    this.report.check(Boolean(mk.metadata && mk.metadata.version === plugin.version), 'Claude marketplace metadata.version must match plugin version');
     this.report.check(!ManifestChecks.PROMO.test(entry.description || ''), 'Claude marketplace plugin description must not mention pricing, promotions or Sulla');
     this.report.check(!ManifestChecks.PROMO.test((mk.metadata && mk.metadata.description) || ''), 'Claude marketplace metadata description must not mention pricing, promotions or Sulla');
   }
 
-  codexMarketplace(mk, portable) {
-    const entry = (mk.plugins || []).find((p) => p.name === portable.name);
-    if (!this.report.check(Boolean(entry), '.agents/plugins/marketplace.json does not list the plugin')) return;
-    this.report.check(entry.source && entry.source.path === './', 'Codex marketplace source.path must be "./"');
+  codexMarketplace(mk, plugin) {
+    this.report.check(mk.name === ManifestChecks.MARKETPLACE_NAME, `${Layout.CODEX_MARKET} name must be "${ManifestChecks.MARKETPLACE_NAME}"`);
+    const entry = (mk.plugins || []).find((p) => p.name === plugin.name);
+    if (!this.report.check(Boolean(entry), `${Layout.CODEX_MARKET} does not list the plugin`)) return;
+    this.report.check(entry.source && entry.source.path === Layout.MARKET_SOURCE, `Codex marketplace source.path must be "${Layout.MARKET_SOURCE}"`);
     this.report.check(Boolean(entry.policy && entry.policy.installation && entry.category), 'Codex marketplace entry needs policy and category');
-    this.report.check(entry.version === portable.version, 'Codex marketplace version must match plugin version');
+    this.report.check(entry.version === plugin.version, 'Codex marketplace version must match plugin version');
+  }
+
+  /** The newest CHANGELOG entry is the manifest version; the root LICENSE copy matches the plugin's. */
+  changelog(version) {
+    const log = Layout.inPlugin('CHANGELOG.md');
+    if (!this.report.check(this.repo.exists(log), `${log} is missing`)) return;
+    const top = /^## (\d+\.\d+\.\d+)\b/m.exec(this.repo.read(log));
+    this.report.check(Boolean(top) && top[1] === version, `${log} newest entry must be ${version} (found ${top && top[1]})`);
+    for (const f of ['LICENSE', 'TRADEMARK.md', 'README.md']) this.report.check(this.repo.exists(Layout.inPlugin(f)), `plugin/${f} is missing`);
+    this.report.check(this.repo.exists('LICENSE') && this.repo.read('LICENSE') === this.repo.read(Layout.inPlugin('LICENSE')), 'root LICENSE must equal plugin/LICENSE');
   }
 
   noExtensions(file, data) {
@@ -331,31 +367,41 @@ class SkillChecks {
   static EXPECTED = ['empathy-map', 'empathy-map-ask', 'marketing'];
   static URL = /(https?:\/\/|\bwww\.|\b[a-z0-9-]+\.(com|io|net|org|ai|app|dev)\b)/i;
   static PROMO = /(praxeic|free-ai-employee|utm_|ai employee|sign up|subscribe|discount|pricing plan|upgrade|\bsulla\b)/i;
+  static SKILLS = 'plugin/skills';
   constructor(repo, report) { this.repo = repo; this.report = report; }
 
+  /** Packed template files hold the site's own code (including the footer credit), checked as the template instead. */
+  packedOutputs() { return new Set(new TemplatePackSet(this.repo.root).packs().map((p) => p.output)); }
+
   run() {
-    const r = this.report;
-    r.check(!this.repo.exists('hooks') && !this.repo.exists('hooks.json') && !this.repo.exists('.claude-plugin/hooks.json'), 'no hooks allowed');
-    r.check(!this.repo.exists('.mcp.json') && !this.repo.exists('.app.json'), 'no MCP servers or apps allowed');
-    const skills = this.repo.listDir('skills').filter((d) => this.repo.exists(`skills/${d}/SKILL.md`)).sort();
+    const r = this.report, P = Layout.PLUGIN;
+    r.check(!this.repo.exists(`${P}/hooks`) && !this.repo.exists(`${P}/hooks.json`) && !this.repo.exists(`${P}/.claude-plugin/hooks.json`), 'no hooks allowed');
+    r.check(!this.repo.exists(`${P}/.mcp.json`) && !this.repo.exists(`${P}/.app.json`), 'no MCP servers or apps allowed');
+    const skills = this.repo.listDir(SkillChecks.SKILLS).filter((d) => this.repo.exists(`${SkillChecks.SKILLS}/${d}/SKILL.md`)).sort();
     const expected = [...SkillChecks.EXPECTED].sort();
     r.check(
       skills.length === expected.length && expected.every((s, i) => skills[i] === s),
       `skills must be exactly [${expected.join(', ')}] (found [${skills.join(', ')}])`
     );
     for (const s of skills) this.frontmatter(s);
-    for (const f of this.repo.files('skills').filter((x) => x.endsWith('.md'))) this.instructions(f);
+    const packed = this.packedOutputs();
+    for (const f of this.repo.files(SkillChecks.SKILLS).filter((x) => x.endsWith('.md') && !packed.has(x))) this.instructions(f);
   }
 
   frontmatter(skill) {
-    const text = this.repo.read(`skills/${skill}/SKILL.md`);
+    const file = `${SkillChecks.SKILLS}/${skill}/SKILL.md`;
+    const text = this.repo.read(file);
     const m = /^---\n([\s\S]*?)\n---\n/.exec(text);
-    if (!this.report.check(Boolean(m), `skills/${skill}/SKILL.md needs YAML frontmatter`)) return;
+    if (!this.report.check(Boolean(m), `${file} needs YAML frontmatter`)) return;
     const name = (/^name:\s*(.+)$/m.exec(m[1]) || [])[1];
-    const desc = (/^description:\s*(.+)$/m.exec(m[1]) || [])[1] || '';
-    this.report.check(name === skill, `skills/${skill}: frontmatter name must be "${skill}"`);
-    this.report.check(desc.length > 0 && desc.length <= 1024, `skills/${skill}: description required, <=1024 chars`);
-    this.report.check(!/^(hooks|allowed-tools|mcp):/m.test(m[1]), `skills/${skill}: frontmatter must not declare hooks, tools or MCP`);
+    const raw = (/^description:\s*(.+)$/m.exec(m[1]) || [])[1] || '';
+    this.report.check(name === skill, `${file}: frontmatter name must be "${skill}"`);
+    const quoted = /^"((?:[^"\\]|\\.)*)"$/.exec(raw);
+    if (this.report.check(Boolean(quoted), `${file}: description must be one double-quoted string (write \\" for a quote and \\\\ for a backslash)`)) {
+      const desc = JSON.parse(`"${quoted[1]}"`);
+      this.report.check(desc.length > 0 && desc.length <= 1024, `${file}: description required, <=1024 chars`);
+    }
+    this.report.check(!/^(hooks|allowed-tools|mcp):/m.test(m[1]), `${file}: frontmatter must not declare hooks, tools or MCP`);
   }
 
   instructions(file) {
@@ -364,6 +410,110 @@ class SkillChecks {
       this.report.check(!SkillChecks.URL.test(line), `${file}:${i + 1} contains a URL or domain (not allowed in skill instructions)`);
       this.report.check(!SkillChecks.PROMO.test(line), `${file}:${i + 1} contains promotional or forbidden text`);
     });
+  }
+}
+
+/** Every file in plugin/ passes the directory's allowed-file rules (scripts/audit-plugin-files.mjs). */
+class PluginFileChecks {
+  constructor(repo, report) { this.repo = repo; this.report = report; }
+
+  run() {
+    const result = new PluginFileAudit(this.repo.path(Layout.PLUGIN)).run();
+    for (const v of result.verdicts) this.report.check(v.allowed, `plugin/${v.path}: not an allowed plugin file (${v.denials.join('; ')})`);
+    this.report.check(!result.overLimit, `plugin/: non-image files total ${result.nonImageBytes} bytes, over 500 KiB`);
+  }
+}
+
+/** The packed Markdown matches template-src/, and the unpacker shipped in SKILL.md rebuilds template-src/ byte for byte. */
+class PackRoundTripChecks {
+  static SKILL = 'plugin/skills/empathy-map/SKILL.md';
+  static SKILL_DIR = 'plugin/skills/empathy-map';
+  static UNPACKERS = [
+    { info: 'js', file: 'unpack.mjs', command: () => process.execPath },
+    { info: 'python', file: 'unpack.py', command: () => 'python3' }
+  ];
+  constructor(repo, report) { this.repo = repo; this.report = report; this.packs = new TemplatePackSet(repo.root); }
+
+  sha(buf) { return createHash('sha256').update(buf).digest('hex'); }
+
+  /** The fenced block with this info string that defines class TemplateUnpacker. */
+  extract(info) {
+    const lines = this.repo.read(PackRoundTripChecks.SKILL).split('\n');
+    for (let i = 0; i < lines.length; i += 1) {
+      if (lines[i] !== '```' + info) continue;
+      const end = lines.indexOf('```', i + 1);
+      const body = lines.slice(i + 1, end).join('\n') + '\n';
+      if (end > i && body.includes('class TemplateUnpacker')) return body;
+    }
+    return null;
+  }
+
+  available(cmd) { return spawnSync(cmd, ['--version'], { encoding: 'utf8' }).status === 0; }
+
+  unpack(cmd, script, mode, to, flags = []) {
+    const res = spawnSync(cmd, [script, mode, this.repo.path(PackRoundTripChecks.SKILL_DIR), to, ...flags], { encoding: 'utf8' });
+    if (res.status !== 0) throw new Error((res.stderr || res.stdout || `exit ${res.status}`).trim());
+    return res.stdout;
+  }
+
+  compareTree(label, gotDir, wantRel, files) {
+    for (const f of files) {
+      const got = join(gotDir, f);
+      const ok = existsSync(got) && this.sha(readFileSync(got)) === this.sha(readFileSync(this.repo.path(join(wantRel, f))));
+      this.report.check(ok, `${label}: unpacked ${f} differs from ${wantRel}/${f}`);
+    }
+    const extra = this.listAll(gotDir).filter((f) => !files.includes(f));
+    this.report.check(extra.length === 0, `${label}: unpacker wrote unexpected files [${extra.join(', ')}]`);
+  }
+
+  listAll(dir) {
+    const out = [];
+    const walk = (abs) => { for (const n of readdirSync(abs)) { const p = join(abs, n); if (statSync(p).isDirectory()) walk(p); else out.push(relative(dir, p).split('\\').join('/')); } };
+    if (existsSync(dir)) walk(dir);
+    return out.sort();
+  }
+
+  /** Repeat runs keep user edits: shells are never overwritten, --assets replaces a differing asset after a .bak copy. */
+  checkFlags(label, cmd, script, siteDir) {
+    const shell = join(siteDir, 'index.html'), asset = join(siteDir, 'assets/site.css');
+    writeFileSync(shell, 'edited by the user\n');
+    writeFileSync(asset, 'old asset\n');
+    this.unpack(cmd, script, 'site', siteDir);
+    this.report.check(readFileSync(shell, 'utf8') === 'edited by the user\n' && readFileSync(asset, 'utf8') === 'old asset\n', `${label}: default unpack must not overwrite existing files`);
+    this.unpack(cmd, script, 'site', siteDir, ['--assets']);
+    this.report.check(readFileSync(shell, 'utf8') === 'edited by the user\n', `${label}: --assets must never overwrite an .html shell`);
+    this.report.check(readFileSync(asset, 'utf8') === this.repo.read(join(TemplatePackSet.TEMPLATE_DIR, 'assets/site.css')), `${label}: --assets must refresh a differing asset`);
+    this.report.check(existsSync(`${asset}.bak`) && readFileSync(`${asset}.bak`, 'utf8') === 'old asset\n', `${label}: --assets must save the old asset as .bak first`);
+  }
+
+  run() {
+    const r = this.report;
+    const stale = this.packs.stale();
+    r.check(stale.length === 0, `packed template files are out of date with template-src/ (run node scripts/pack-templates.mjs): ${stale.join(', ')}`);
+    const templateFiles = this.packs.listFiles(TemplatePackSet.TEMPLATE_DIR);
+    const tmp = mkdtempSync(join(tmpdir(), 'marketing-roundtrip-'));
+    try {
+      for (const u of PackRoundTripChecks.UNPACKERS) {
+        const body = this.extract(u.info);
+        if (!r.check(Boolean(body), `${PackRoundTripChecks.SKILL} must ship the ${u.file} unpacker in a \`\`\`${u.info} block`)) continue;
+        const cmd = u.command();
+        if (u.info !== 'js' && !this.available(cmd)) { console.log(`note  ${u.file} round trip skipped: ${cmd} not installed`); continue; }
+        const dir = join(tmp, u.info), script = join(dir, u.file);
+        const site = join(dir, 'site'), tools = join(dir, '.tools');
+        mkdirSync(dir, { recursive: true });
+        writeFileSync(script, body);
+        const label = `round trip (${u.file})`;
+        try {
+          this.unpack(cmd, script, 'site', site);
+          this.unpack(cmd, script, 'tools', tools);
+        } catch (e) { r.error(`${label}: unpacker failed: ${e.message}`); continue; }
+        this.compareTree(`${label} template`, site, TemplatePackSet.TEMPLATE_DIR, templateFiles);
+        this.compareTree(`${label} tools`, tools, TemplatePackSet.TOOLS_DIR, TemplatePackSet.TOOL_FILES);
+        this.checkFlags(label, cmd, script, site);
+      }
+    } finally {
+      rmSync(tmp, { recursive: true, force: true });
+    }
   }
 }
 
@@ -654,7 +804,7 @@ class SitePageChecks {
 }
 
 class TemplateChecks {
-  static TEMPLATE = 'skills/empathy-map/site-template';
+  static TEMPLATE = 'template-src/site-template';
   constructor(repo, report) {
     this.repo = repo;
     this.report = report;
@@ -1250,7 +1400,7 @@ class PageDataChecks {
         r.check(typeof q.voice === 'string' && allowed.has(q.voice),
           `${qLabel}: voice must be one of [${[...allowed].join(', ')}] on this page (found "${q.voice}"); journalist narration, editorials and vendor or consultant advice are not buyer voice, so drop the quote`);
         if (r.check(typeof q.fingerprint === 'string' && QuoteFingerprint.PATTERN.test(q.fingerprint),
-          `${qLabel}: fingerprint missing or malformed (re-verify the quote live, then run: node skills/empathy-map/fingerprint.mjs --stamp <site-dir> ${pageId} ${q.id})`)) {
+          `${qLabel}: fingerprint missing or malformed (re-verify the quote live, then run: node template-src/fingerprint.mjs --stamp <site-dir> ${pageId} ${q.id})`)) {
           r.check(QuoteFingerprint.matches(q),
             `${qLabel}: fingerprint mismatch: quote text or url changed after it was verified live (re-open the source, restore the exact words, or re-verify and re-stamp)`);
         }
@@ -1623,8 +1773,6 @@ class PageDataChecks {
       });
     } else if (id === 'mc-landing') {
       this.checkLandingObject(prefix, d, quoteIndex, pagePool, fallbackSources, statedTexts);
-    } else if (id === 'mc-page-review') {
-      this.checkPageReview(prefix, d, blocks);
     } else if (id === 'mc-posts') {
       const audit = (lbl, txt, refs) => this.auditor.audit(lbl, txt, { quoteIndex, citedRefs: [...pagePool, ...(refs || [])], fallbackSources, checkBannedAndStats: true });
       new PostChecks(r, this.auditor, this.scanner).run(prefix, d, audit, statedTexts || [], quoteIndex, (lbl, refs, qi) => this.checkRefs(lbl, refs, qi));
@@ -1784,28 +1932,6 @@ class PageDataChecks {
     text(`${lp}.form.button`, form.button);
     text(`${lp}.connectNote`, L.connectNote);
   }
-
-  /** "Your page vs the framework": one row per sales page section, marked present / weak / missing (or not reviewed when no URL was given). */
-  checkPageReview(prefix, d, blocks) {
-    const r = this.report;
-    const review = d.review && typeof d.review === 'object' ? d.review : null;
-    if (!r.check(Boolean(review) && typeof review.url === 'string', `${prefix}: requires "review": { "url": "<the page reviewed, or empty when none was given>" }`)) return;
-    const url = review.url.trim();
-    r.check(url === '' || this.isHttpUrl(url), `${prefix}.review.url must be an http(s) URL or empty`);
-    const tb = blocks.find((b) => b && b.type === 'table' && b.heading === 'Your page vs the framework');
-    if (!r.check(Boolean(tb) && this.exactArray(tb.columns, Spec.REVIEW_COLUMNS), `${prefix}: requires table block "Your page vs the framework" with columns [${Spec.REVIEW_COLUMNS.join(', ')}]`)) return;
-    const titles = Spec.LANDING_SECTIONS.map((sec) => sec.title);
-    const rows = Array.isArray(tb.rows) ? tb.rows : [];
-    r.check(rows.length === titles.length && titles.every((t, i) => Array.isArray(rows[i]) && rows[i][0] === t),
-      `${prefix}: table needs one row per sales page section, in framework order (${titles.length} rows)`);
-    rows.forEach((row, i) => {
-      const status = Array.isArray(row) ? String(row[1] || '').trim().toLowerCase() : '';
-      if (url) r.check(Spec.REVIEW_STATUSES.has(status), `${prefix}.rows[${i}]: status must be present, weak or missing (found "${status}")`);
-      else r.check(status === Spec.REVIEW_NONE, `${prefix}.rows[${i}]: no page URL was given, so status must be "${Spec.REVIEW_NONE}"`);
-      if (status !== 'present') r.check(Array.isArray(row) && this.nonEmpty(row[2]), `${prefix}.rows[${i}]: ${status || 'this'} section needs suggested copy`);
-    });
-    if (!url) r.check(/\bno\b[^.]*\b(?:page|url)\b[^.]*\bgiven\b/i.test(String(d.statement && d.statement.text)), `${prefix}: with no URL, the main statement must say no page was given`);
-  }
 }
 
 /** Offer and Marketing Copy evidence (page quoteRefs, landing proof, objection quoteRefs) must be buyer or prospect voice. */
@@ -1936,7 +2062,6 @@ class CommitmentChecks {
 
   checkPage(label, id, d, stated) {
     for (const { path, text } of this.strings(d, '', [])) {
-      if (id === 'mc-page-review' && /^blocks\[\d+\]\.rows\[\d+\]\[0\]$/.test(path)) continue; // fixed framework section names
       const free = ConfirmMarker.strip(this.scanner.scan(text).outside);
       for (const m of free.matchAll(CommitmentChecks.TERMS)) {
         const term = this.scanner.normalize(m[0]).toLowerCase();
@@ -2221,6 +2346,8 @@ class Validator {
   run() {
     new ManifestChecks(this.repo, this.report).run();
     new SkillChecks(this.repo, this.report).run();
+    new PluginFileChecks(this.repo, this.report).run();
+    new PackRoundTripChecks(this.repo, this.report).run();
     new TemplateChecks(this.repo, this.report).run();
     new ExampleSiteChecks(this.repo, this.report).run();
     new ExampleLeakageCheck(this.repo, this.report).run();
