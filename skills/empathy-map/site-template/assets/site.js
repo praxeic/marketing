@@ -551,16 +551,26 @@
       return area.title.toUpperCase().replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
+    /** Left sidebar: Overview first, then one collapsible group per area; only the current page's group starts open. */
     nav(current) {
       const overviewPage = PAGES[0];
+      const currentPage = PAGES.find((p) => p.id === current);
+      const currentArea = currentPage ? currentPage.area : '';
       const groups = AREAS.map((area) => {
-        const links = PAGES.filter((p) => p.area === area.id).map((p) => this.navLink(p, current)).join('');
-        return `<div class="nav-row" data-area="${Html.esc(area.id)}"><span class="nav-group-label">${this.navGroupHeading(area)}</span><div class="nav-links">${links}</div></div>`;
+        const links = PAGES.filter((p) => p.area === area.id).map((p) => `<li>${this.navLink(p, current)}</li>`).join('');
+        const open = area.id === currentArea ? ' open' : '';
+        return `<details class="nav-group" data-area="${Html.esc(area.id)}"${open}><summary class="nav-group-label">${this.navGroupHeading(area)}</summary><ul class="nav-links">${links}</ul></details>`;
       }).join('\n  ');
-      return `<nav class="site-nav" aria-label="Site navigation"><div class="wrap">
-  <div class="nav-row nav-overview">${this.navLink(overviewPage, current)}</div>
+      return `<nav class="site-nav" id="site-nav" aria-label="Site navigation">
+  <div class="sidebar-head"><span class="sidebar-title">Empathy map</span><button type="button" class="nav-close" data-nav-close aria-label="Close menu">Close</button></div>
+  <div class="nav-overview">${this.navLink(overviewPage, current)}</div>
   ${groups}
-</div></nav>`;
+</nav>`;
+    }
+
+    /** Top bar shown only on narrow screens; its Menu button opens the sidebar as a drawer. */
+    menuBar() {
+      return `<div class="menu-bar"><button type="button" class="menu-toggle" aria-controls="site-nav" aria-expanded="false">Menu</button><span class="menu-title">${Html.esc(this.title())}</span></div>`;
     }
 
     pager(current) {
@@ -910,6 +920,65 @@ form{display:grid;gap:14px;margin-top:14px}
     }
   }
 
+  /** Opens and closes the sidebar as a drawer on narrow screens (Menu button, overlay, Close, Escape) and keeps focus sensible. */
+  class NavDrawer {
+    constructor(doc, win) {
+      this.doc = doc;
+      this.win = win;
+      this.button = doc.querySelector('.menu-toggle');
+      this.nav = doc.getElementById('site-nav');
+    }
+
+    isOpen() {
+      return this.doc.body.classList.contains('nav-open');
+    }
+
+    focusables() {
+      return Array.from(this.nav.querySelectorAll('a[href], summary, button')).filter((el) => {
+        const group = el.closest ? el.closest('details') : null;
+        return !group || group.open || el.tagName === 'SUMMARY';
+      });
+    }
+
+    open() {
+      this.doc.body.classList.add('nav-open');
+      this.button.setAttribute('aria-expanded', 'true');
+      const target = this.nav.querySelector('[aria-current="page"]') || this.focusables()[0];
+      if (target && target.focus) target.focus();
+    }
+
+    close(restoreFocus) {
+      if (!this.isOpen()) return;
+      this.doc.body.classList.remove('nav-open');
+      this.button.setAttribute('aria-expanded', 'false');
+      if (restoreFocus) this.button.focus();
+    }
+
+    trapTab(event) {
+      const items = this.focusables();
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (event.shiftKey && this.doc.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && this.doc.activeElement === last) { event.preventDefault(); first.focus(); }
+    }
+
+    bind() {
+      if (!this.button || !this.nav) return;
+      this.button.addEventListener('click', () => (this.isOpen() ? this.close(true) : this.open()));
+      this.doc.querySelectorAll('[data-nav-close]').forEach((el) => el.addEventListener('click', () => this.close(true)));
+      this.doc.addEventListener('keydown', (event) => {
+        if (!this.isOpen()) return;
+        if (event.key === 'Escape') this.close(true);
+        else if (event.key === 'Tab') this.trapTab(event);
+      });
+      const wide = this.win.matchMedia ? this.win.matchMedia('(min-width: 801px)') : null;
+      if (wide && wide.addEventListener) wide.addEventListener('change', (e) => { if (e.matches) this.close(false); });
+      const current = this.nav.querySelector('[aria-current="page"]');
+      if (current && current.scrollIntoView) current.scrollIntoView({ block: 'nearest' });
+    }
+  }
+
   class EmpathySite {
     constructor(store, doc) {
       this.store = store;
@@ -920,7 +989,7 @@ form{display:grid;gap:14px;margin-top:14px}
     /** Returns the full HTML for one page; used by mount() and by scripts/validate.mjs. */
     render(pageId) {
       const body = new PageRenderer(this.store).render(pageId);
-      return `${this.layout.header()}${this.layout.nav(pageId)}<main class="wrap">${body}${this.layout.pager(pageId)}</main>${this.layout.footer()}`;
+      return `${this.layout.menuBar()}${this.layout.nav(pageId)}<div class="nav-overlay" data-nav-close></div><div class="site-content">${this.layout.header()}<main class="wrap">${body}${this.layout.pager(pageId)}</main>${this.layout.footer()}</div>`;
     }
 
     mount() {
@@ -929,6 +998,7 @@ form{display:grid;gap:14px;margin-top:14px}
       app.innerHTML = this.render(pageId);
       const page = PAGES.find((p) => p.id === pageId);
       this.doc.title = `${page && page.id !== 'overview' ? page.title + ' · ' : ''}${this.layout.title()} · Empathy map`;
+      new NavDrawer(this.doc, root).bind();
       const hash = (root.location && root.location.hash || '').slice(1);
       const target = hash && this.doc.getElementById(decodeURIComponent(hash));
       if (target && target.scrollIntoView) target.scrollIntoView();

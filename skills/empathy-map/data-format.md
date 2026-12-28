@@ -338,7 +338,8 @@ Every `ca-*` own quote and external link must record both a public `url` and a `
 - `STAGES`: the 5 awareness stages in order.
 - `CREDIT`: `{ href, text }` for the site footer credit (rendered once on every site page, omitted on `landing.html`).
 - `MapStore`: state container class for `overviewData`, `marketingData`, `pages`, and cross-page quote lookup.
-- `EmpathySite`: renderer class; `new EmpathySite(store, {}).render(id)` returns the complete HTML body for page `id`, including the 4-group nav (identical on every page with no duplicate links) and the single unchanged footer credit.
+- `EmpathySite`: renderer class; `new EmpathySite(store, {}).render(id)` returns the complete HTML body for page `id`, including the left sidebar nav (Overview, then the four area groups as collapsible `<details>` with only the current page's group open, `aria-current="page"` on the current link, the same links on every page with no duplicates) and the narrow-screen Menu button that opens it as a drawer and the single unchanged footer credit.
 - `LandingPage`: standalone landing-page renderer class; `new LandingPage(store).render()` returns the complete `landing.html` document string.
 - `VOICES`: `['buyer', 'prospect', 'competitor']`.
+- `NavDrawer` (internal, not exported): wires the Menu button, Close button, overlay, and Escape key to open and close the sidebar drawer on screens 800px wide or narrower.
 - `Html`: static escaping and URL/type sanitization utility (`esc`, `text`, `confirmMarkers`, `voiceLabel`, `safeUrl`, `safeInputType`, `safeComment`, `slug`, `plural`, `hostOf`, `badge`). `Html.text` escapes a string and then renders `[Confirm before publishing: ...]` markers as `<span class="confirm-before-publishing">`.

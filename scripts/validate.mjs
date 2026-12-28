@@ -179,6 +179,7 @@ class HtmlUtils {
 
   static normalizeNav(navHtml) {
     return String(navHtml || '')
+      .replace(/(<details\b[^>]*?)\s+open(?=[\s>])/g, '$1')
       .replace(/\s+aria-current="page"/g, '')
       .replace(/\s+class="([^"]*)"/g, (_, cls) => {
         const rest = cls.split(/\s+/).filter((c) => c && c !== 'active');
@@ -486,8 +487,53 @@ class TextAuditor {
   }
 }
 
+/** The site navigation is a left sidebar: Overview, then 4 collapsible area groups; only the current group starts open; a Menu drawer on narrow screens. */
+class SidebarChecks {
+  static WIDTH = '260px';
+  static BREAKPOINT = /@media\s*\(max-width:\s*800px\)\s*\{([\s\S]*?)\n\}/;
+
+  constructor(report) { this.report = report; }
+
+  checkPage(label, page, html, navHtml) {
+    const r = this.report;
+    const where = `${label}: ${page.file} sidebar`;
+    r.check(/<nav\b[^>]*\bclass="site-nav"[^>]*\bid="site-nav"/.test(navHtml), `${where}: <nav class="site-nav" id="site-nav"> missing`);
+    const groups = [...navHtml.matchAll(/<details\b([^>]*)>\s*<summary\b[^>]*>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/gi)];
+    r.check(groups.length === Spec.AREAS.length && Spec.AREAS.every((a, i) => groups[i] && HtmlUtils.stripTags(groups[i][2]).toUpperCase() === a.navHeading),
+      `${where}: needs ${Spec.AREAS.length} <details> groups labelled ${Spec.AREAS.map((a) => a.navHeading).join(', ')} in order`);
+    const beforeGroups = navHtml.split(/<details\b/i)[0];
+    r.check(/href="index\.html"/.test(beforeGroups), `${where}: Overview link must come before the area groups`);
+    const current = [...navHtml.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*\baria-current="page"/g)].map((m) => m[1]);
+    r.check(current.length === 1 && current[0] === page.file, `${where}: exactly one link, to ${page.file}, must have aria-current="page"`);
+    groups.forEach((g, i) => {
+      const area = Spec.AREAS[i];
+      if (!area) return;
+      const isOpen = /(?:^|\s)open(?=\s|$)/.test(g[1]);
+      r.check(isOpen === (area.id === page.area), `${where}: group ${area.navHeading} must be ${area.id === page.area ? 'open' : 'collapsed'} on this page`);
+    });
+    r.check(/<button\b[^>]*class="menu-toggle"[^>]*aria-controls="site-nav"[^>]*aria-expanded="false"/.test(html), `${where}: needs a Menu button with aria-controls="site-nav" aria-expanded="false"`);
+    r.check(/class="nav-close"/.test(navHtml) && /class="nav-overlay"/.test(html), `${where}: drawer needs a Close button and an overlay`);
+    r.check(/<div class="site-content">/.test(html), `${where}: page content must sit in .site-content beside the sidebar`);
+  }
+
+  checkCss(label, css) {
+    const r = this.report;
+    const navRule = (/\.site-nav\s*\{([^}]*)\}/.exec(css) || [])[1] || '';
+    r.check(/position:\s*fixed/.test(navRule) && /overflow-y:\s*auto/.test(navRule) && /height:\s*100vh/.test(navRule) && navRule.includes(`width: ${SidebarChecks.WIDTH}`),
+      `${label}: site.css .site-nav must be a fixed ${SidebarChecks.WIDTH} sidebar, height 100vh, with its own overflow-y: auto`);
+    r.check(new RegExp(`\\.site-content\\s*\\{[^}]*margin-left:\\s*${SidebarChecks.WIDTH}`).test(css), `${label}: site.css .site-content must be offset by the sidebar width`);
+    const mq = SidebarChecks.BREAKPOINT.exec(css);
+    r.check(Boolean(mq && /\.menu-bar\s*\{[^}]*display:\s*flex/.test(mq[1]) && /body\.nav-open\s+\.site-nav/.test(mq[1])),
+      `${label}: site.css needs @media (max-width: 800px) showing .menu-bar and opening .site-nav as a drawer under body.nav-open`);
+  }
+
+  checkScript(label, js) {
+    this.report.check(/class NavDrawer\b/.test(js) && /'Escape'/.test(js), `${label}: site.js must ship the NavDrawer class (Menu drawer that Escape closes)`);
+  }
+}
+
 class SitePageChecks {
-  constructor(repo, report) { this.repo = repo; this.report = report; }
+  constructor(repo, report) { this.repo = repo; this.report = report; this.sidebar = new SidebarChecks(report); }
 
   checkShell(siteRel, page, label, allowMissingData) {
     const r = this.report;
@@ -548,6 +594,7 @@ class SitePageChecks {
         } else {
           r.check(normNav === baselineNav, `${label}: ${page.file} nav differs from ${rendered[0].page.file}`);
         }
+        this.sidebar.checkPage(label, page, html, navMatch[0]);
       }
 
       const localLinks = [...html.matchAll(/href="([^"#]+)(?:#[^"]*)?"/gi)]
@@ -596,6 +643,8 @@ class TemplateChecks {
     const css = this.repo.read(`${t}/assets/site.css`);
     r.check(!/\b(fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon|importScripts)\b|import\(/.test(js), 'site.js must make no network requests');
     r.check(!/url\(|@import|@font-face/i.test(css), 'site.css must load no fonts or images');
+    this.pageChecks.sidebar.checkCss('template', css);
+    this.pageChecks.sidebar.checkScript('template', js);
     const urls = [...js.matchAll(/https?:\/\/[^\s'"`)]+/g)].map((x) => x[0]);
     r.check(urls.length === 1 && urls[0] === Spec.CREDIT_URL, `site.js must contain exactly one URL, the footer credit (found ${urls.length})`);
   }
@@ -780,6 +829,7 @@ class LandingPageChecks {
     r.check(!/@import|@font-face|<iframe|<object|<embed|url\(\s*['"]?(?:https?:)?\/\//i.test(html), `${label}: landing.html must not load external fonts, styles or embeds`);
     r.check(!/<script\b/i.test(html), `${label}: landing.html must not contain <script>`);
     r.check(!/<nav\b/i.test(html), `${label}: landing.html must not contain site <nav>`);
+    r.check(!/site-nav|menu-toggle|nav-overlay|sidebar/i.test(html), `${label}: landing.html must not contain the site sidebar or Menu button`);
     r.check(/<style\b/i.test(html), `${label}: landing.html must use inline <style>`);
     r.check(/<meta\b[^>]*name=["']viewport["']/i.test(html), `${label}: landing.html needs a viewport meta tag`);
 
