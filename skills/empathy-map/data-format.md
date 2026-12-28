@@ -6,7 +6,7 @@ The site template ships only the HTML shells and `assets/` (`site.js` and `site.
 
 ## Site map and files
 
-Overview is `index.html` (`id: "overview"`), backed by `data/map.js` and `data/marketing.js`. The 34 content pages are split across four areas (`BUYER'S JOURNEY`, `COMPETITIVE ANALYSIS`, `OFFER`, `MARKETING COPY`). Every content page has a matching data file at `data/<id>.js`.
+Overview is `index.html` (`id: "overview"`), backed by `data/map.js` and `data/marketing.js`. The 35 content pages are split across four areas (`BUYER'S JOURNEY`, `COMPETITIVE ANALYSIS`, `OFFER`, `MARKETING COPY`). Every content page has a matching data file at `data/<id>.js`.
 
 | Area | Page ID | HTML shell | Data file | Built by |
 |---|---|---|---|---|
@@ -43,10 +43,11 @@ Overview is `index.html` (`id: "overview"`), backed by `data/map.js` and `data/m
 | Marketing Copy | `mc-journey` | `copy-journey.html` | `data/mc-journey.js` | `/marketing` |
 | Marketing Copy | `mc-story-ads` | `copy-story-ads.html` | `data/mc-story-ads.js` | `/marketing` |
 | Marketing Copy | `mc-landing` | `copy-landing.html` | `data/mc-landing.js` | `/marketing` |
+| Marketing Copy | `mc-page-review` | `copy-page-review.html` | `data/mc-page-review.js` | `/marketing` |
 | Marketing Copy | `mc-posts` | `copy-posts.html` | `data/mc-posts.js` | `/marketing` |
 | Marketing Copy | `mc-emails` | `copy-emails.html` | `data/mc-emails.js` | `/marketing` |
 
-There is no separate All quotes page. Every shell loads `assets/site.js`, `data/map.js`, `data/marketing.js`, and then all 34 `data/<id>.js` scripts in the exact table order above.
+There is no separate All quotes page. Every shell loads `assets/site.js`, `data/map.js`, `data/marketing.js`, and then all 35 `data/<id>.js` scripts in the exact table order above.
 
 ## General text, quote, and flag rules
 
@@ -115,7 +116,7 @@ On the Overview page (`index.html`), the site renders one block per area showing
 
 ## Page data envelope (`data/<id>.js`)
 
-Every one of the 34 content pages calls `EmpathyMap.page({ ... })` with this envelope:
+Every one of the 35 content pages calls `EmpathyMap.page({ ... })` with this envelope:
 
 ```js
 EmpathyMap.page({
@@ -301,24 +302,38 @@ Every `ca-*` own quote and external link must record both a public `url` and a `
 - **`mc-story-ads`**:
   - `fields` block with heading `"The slice"` and labels `Focused slice`, `Low-risk ask`, `Honest exchange`.
   - 3 `cards` blocks with headings exactly `"Stage 1 · Cold: value"`, `"Stage 2 · Warm: lead magnet"`, and `"Stage 3 · Hot: offer"`. Each block has 1 to 2 cards tagged `"Script"` plus 1 card tagged `"Short copy"`. In map mode every card carries `quoteRefs` and opens on a vivid moment from those quotes. Stage 1 has zero pitch; Stage 2 scripts include the suggestion bridge to the lead magnet.
-- **`mc-landing`**: `blocks` for the on-site preview PLUS a top-level `landing` object used to build standalone `landing.html`:
+- **`mc-landing`**: `blocks` for the on-site preview PLUS a top-level `landing` object used to build standalone `landing.html`. The page follows the Perfect Product Descriptions framework (Byrdziak Media):
   ```js
   "landing": {
-    "headline": "Customer transformation headline",
-    "subhead": "Supporting line",
-    "story": ["Paragraph 1", "Paragraph 2"],
+    "headline": "Now you can [desire] even if [obstacle]",
+    "subhead": "So that you can [result] without [pain]",
+    "results": { "heading": "...", "text": "[Confirm before publishing: real results from your customers: result, method, timeframe]", "quoteRefs": [], "flag": "unproven" },
+    "pain": { "heading": "...", "paragraphs": ["Start in the middle of their story..."], "quoteRefs": ["bj-05 Q01"] },
+    "desire": { "heading": "...", "paragraphs": ["..."], "quoteRefs": ["bj-03 Q01"] },
     "proof": ["bj-05 Q01", "bj-04 Q02"],
+    "cost": { "heading": "You shouldn't have to choose between ... and ...", "paragraphs": ["..."], "quoteRefs": ["bj-08 Q01"] },
+    "empathy": { "heading": "...", "paragraphs": ["At ..., we believe ...", "[Confirm before publishing: what earns you the right to help]"], "quoteRefs": [] },
+    "gap": { "prevailing": "Ask anybody how to ... and they will tell you ...", "marketGap": "The reality is ...", "agitation": "It is not your fault ...", "quoteRefs": ["bj-12 Q01"] },
+    "usp": { "heading": "There's a better way", "paragraphs": ["Unlike ..., this works because ..."], "imagine": ["Imagine dramatically reducing ...", "Imagine never having to ... again."], "quoteRefs": [] },
+    "clarity": { "name": "Offer name", "tagline": "What it does", "announcement": "Your offer is ... for ... that want ...", "perfectFor": ["A", "B", "C"] },
+    "benefits": [{ "text": "Find ...", "aside": "so you can stop ...", "quoteRefs": ["bj-04 Q01"], "flag": "" }],
+    "valueStack": { "title": "Everything in ...", "items": [{ "item": "...", "competitorPrice": "[Confirm before publishing: ...]" }], "competitorPrice": "[Confirm before publishing: ...]", "yourPrice": "[Confirm before publishing: ...]" },
+    "features": { "heading": "What's inside", "items": [{ "name": "...", "description": "..." }], "result": "At the end you'll have ..." },
+    "cta": { "heading": "The 3-step plan heading", "steps": ["Step 1", "Step 2", "Step 3"], "button": "YES! I want my ..." },
+    "guarantee": { "heading": "...", "text": "[Confirm before publishing: the risk reversal you will honour]" },
+    "urgency": { "heading": "Why now", "text": "A real reason only. [Confirm before publishing: any real limit]" },
     "objections": [
       { "stage": "Problem Aware", "objection": "...", "answer": "...", "quoteRefs": ["bj-05 Q01"], "flag": "" }
     ],
-    "offer": { "heading": "Offer heading", "text": "Offer description" },
-    "cta": { "heading": "How to get started", "steps": ["Step 1", "Step 2", "Step 3"], "button": "Get in touch" },
-    "form": { "fields": [{ "name": "name", "label": "Your name", "type": "text" }], "button": "Get in touch" },
+    "letter": { "from": "[Confirm before publishing: your name, your city]", "paragraphs": ["Are you ready? ..."], "signoff": "[Confirm before publishing: your name, your title]" },
+    "form": { "fields": [{ "name": "name", "label": "Your name", "type": "text" }], "button": "YES! I want my ..." },
     "connectNote": "Plain instructions for connecting the form before publishing."
   }
   ```
-  The rendered `copy-landing.html` page links directly to `landing.html`. The generated `landing.html` is standalone with inline CSS, zero scripts, zero external requests, and no footer credit; its flow is headline + subhead, story, `"In their own words"` (quote text and platform only, no link, no author), objections, offer, CTA + `<form>` (no `action` attribute), and the connect note as both an HTML comment and a visible `"Before you publish"` note. Never use the words `"testimonial"`, `"testimonials"`, `"our customers"`, or `"reviews"` in landing data.
-- **`mc-posts`**: `cards` block with exactly 7 items titled `"Day 1"` through `"Day 7"`, each with `tag` set to a `STAGES` name and non-empty `quoteRefs` in map mode.
+  `objections` is the FAQ. `cta.steps` is the 3-step plan and `cta.button` is the call to action every value stack repeats. `landing.html` renders the sections in this exact order, each marked `data-ppd="<id>"` (the `id` in `EmpathySiteKit.LANDING_SECTIONS`): `headline`, `results`, `pain`, `desire`, `proof`, `cost`, `empathy`, `gap`, `usp`, `clarity`, `benefits`, `offer-1` (value stack + CTA, with an `[IMAGE]` placeholder), `features` (with a `[DEMONSTRATION VIDEO]` placeholder), `plan`, `offer-2`, `guarantee`, `testimonial` (`[TESTIMONIAL]` placeholder), `urgency`, `faq`, `letter`, `testimonials` (`[TESTIMONIAL SECTION]` placeholder), `offer-final` (value stack, CTA, `<form>` with no `action` attribute, and the connect note as both an HTML comment and a visible `"Before you publish"` note). The `proof` section shows `"In their own words"` (quote text and platform only, no link, no author) and a `[TESTIMONIAL]` placeholder. Placeholders are owner notes rendered as `<div class="asset-placeholder">`; outside them, never use the words `"testimonial"`, `"testimonials"`, `"our customers"`, or `"reviews"` in landing data. In map mode `pain`, `desire`, `cost` and `gap` cite `quoteRefs` (buyer or prospect voice). `results.text`, `guarantee.text`, `urgency.text`, `valueStack.competitorPrice`, `valueStack.yourPrice`, `letter.from` and `letter.signoff` carry a `[Confirm before publishing: ...]` marker unless the user stated them. Urgency is authentic only: never a countdown, timer, clock deadline, or "only N left" the user did not state.
+  The rendered `copy-landing.html` page links directly to `landing.html` and shows the framework as a Page outline (one item per section with an `id="ppd-<id>"` anchor); the sidebar lists the same sections under "Sales landing page". `landing.html` is standalone with inline CSS, zero scripts, zero external requests, and no footer credit.
+- **`mc-page-review`**: a top-level `"review": { "url": "" }` holding the public sales page or funnel URL the user gave (empty when none was given), plus a `table` block with heading `"Your page vs the framework"`, columns exactly `["Framework section", "Status", "Suggested copy"]`, and one row per `LANDING_SECTIONS` entry in order (first cell = the section `title`). With a URL, each status is `present`, `weak` or `missing`, and every `weak` or `missing` row carries suggested copy from the research. With no URL, every status is `not reviewed` and the main statement says no page was given.
+- **`mc-posts`**: a top-level `"posts"` array of exactly 7 posts: one per `POST_FORMATS` entry plus a second `seven-question` post on a different myth. Each post is `{ "format": "<id>", "title": "...", "outline": [7 strings] (seven-question only; the 4th is a two-line objection and `Yea but` reply), "parts": [{ "part": "<id>", "text": "..." }], "quoteRefs": [...], "flag": "..." }`, with `parts` in the format's exact order. Posts follow the voice checklist in `../marketing/method.md` (no em-dashes, no AI tells, at most 1 emoji and 3 end-of-post hashtags, no paragraph over 2 sentences, Unicode bold only on the hook and one other line), and the owner's own credentials and stories carry `[Confirm before publishing: ...]` unless stated. `quoteRefs` is non-empty in map mode.
 - **`mc-emails`**: `cards` block with 3 to 5 items titled `"Email N: <subject>"`, `tag` set to a `STAGES` name, `meta` holding the single CTA line. The first email is tagged `"Problem Aware"`, the last is tagged `"Offer Aware"`, and stages never go backwards.
 
 ## Pinned site kit API (`assets/site.js`)
@@ -334,8 +349,10 @@ Every `ca-*` own quote and external link must record both a public `url` and a `
 ### `EmpathySiteKit`
 
 - `AREAS`: `[{ id: 'bj', title: "Buyer's Journey" }, { id: 'ca', title: 'Competitive Analysis' }, { id: 'offer', title: 'Offer' }, { id: 'copy', title: 'Marketing Copy' }]`
-- `PAGES`: overview plus all 34 content pages as `{ id, area, file, dataFile, title, question }` in table order.
+- `PAGES`: overview plus all 35 content pages as `{ id, area, file, dataFile, title, question }` in table order.
 - `STAGES`: the 5 awareness stages in order.
+- `POST_FORMATS`: the six social post formats, `[{ id, title, parts }]` (the 7-Question format also has its 7 `outline` questions).
+- `LANDING_SECTIONS`: the sales page outline, `[{ id, title, prompt }]` in framework order; `landing.html` marks each section `data-ppd="<id>"`.
 - `CREDIT`: `{ href, text }` for the site footer credit (rendered once on every site page, omitted on `landing.html`).
 - `MapStore`: state container class for `overviewData`, `marketingData`, `pages`, and cross-page quote lookup.
 - `EmpathySite`: renderer class; `new EmpathySite(store, {}).render(id)` returns the complete HTML body for page `id`, including the left sidebar nav (Overview, then the four area groups as collapsible `<details>` with only the current page's group open, `aria-current="page"` on the current link, the same links on every page with no duplicates) and the narrow-screen Menu button that opens it as a drawer and the single unchanged footer credit.
