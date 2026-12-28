@@ -53,6 +53,10 @@ When a public page returns a 403/429, a bot shell, or an empty JavaScript shell 
 
 ---
 
+### Cost: cheaper helpers for page reading
+
+Follow the "Cost" section in `SKILL.md`: when your host supports sub-agents or sub-tasks, delegate public page fetching, ad and quote extraction, and the live re-checks in Step 5 to helpers on the cheapest capable model, in parallel where allowed, and keep the main model for choosing competitors, judging evidence, and writing every page. Every guardrail above still applies to each helper. Without sub-agents, do the reading yourself as written.
+
 ## Step 2: Shared rules for every page (`ca-01` through `ca-08`)
 
 Every Competitive Analysis page follows the same page structure and data envelope as the rest of the site.
