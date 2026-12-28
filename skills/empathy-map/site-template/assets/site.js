@@ -21,6 +21,44 @@
     { id: 'copy', title: 'Marketing Copy' }
   ];
 
+  // Social post formats for the week of posts. Each post lists its parts in exactly this order.
+  const POST_FORMATS = [
+    { id: 'seven-question', title: '7-Question post', parts: ['hook', 'credibility', 'problem', 'fix', 'benefits', 'perfect-for', 'spacer', 'switch', 'close'],
+      outline: ['What is the audience trying to accomplish?', 'What is the prevailing knowledge that is wrong?', 'Why is the prevailing knowledge wrong?', 'How will people object? (their objection, then Yea but...)', 'What is the proper solution?', 'What are the benefits and desires?', "What's the call to action?"] },
+    { id: 'backwards', title: 'I had it backwards', parts: ['hook', 'authority', 'struggle', 'turning-point', 'reveal', 'prevailing', 'instead', 'cta'] },
+    { id: 'problem-solution-story', title: 'Problem / Solution / Story', parts: ['lesson', 'rollback', 'moment', 'realization', 'from-then'] },
+    { id: 'tactical', title: "Here's exactly how I do it", parts: ['hook', 'why-fail', 'wants', 'process', 'signoff'] },
+    { id: 'question-hook', title: 'If you had to...', parts: ['hook', 'questions', 'principle', 'ask'] },
+    { id: 'life-update', title: 'Life-update proof', parts: ['headline', 'story', 'close'] }
+  ];
+
+  // Sales page outline: the Perfect Product Descriptions framework (Byrdziak Media), top to bottom.
+  // landing.html renders one section per entry, marked data-ppd="<id>", in exactly this order.
+  const LANDING_SECTIONS = [
+    { id: 'headline', title: 'Headline', prompt: 'Now you can [desire] even if [obstacle], so that you can [result] without [pain]. Never the product name.' },
+    { id: 'results', title: "Others' results", prompt: 'Open with results others got: [result] using [your method] within [timeframe], even if... Real results only.' },
+    { id: 'pain', title: 'Their painful situation', prompt: 'Start in the middle of the story: the exact situation and the feeling that sends them searching.' },
+    { id: 'desire', title: 'Their desired solution', prompt: 'What they want on the surface, how it fits who they are, and how it would feel to get it.' },
+    { id: 'proof', title: 'Proof callout', prompt: 'Their own words, plus a [TESTIMONIAL] from a real customer once you have one.' },
+    { id: 'cost', title: 'Cost of inaction', prompt: "You shouldn't have to choose between [this] and [that]. What staying stuck costs them, and for how long." },
+    { id: 'empathy', title: 'Empathy and authority', prompt: 'At [business], we believe [belief]. Show what earns you the right to help: convey it, do not claim it.' },
+    { id: 'gap', title: 'Prevailing knowledge, market gap, agitation', prompt: 'Ask anybody how to [solve it] and they will tell you [usual advice]. Why that fails, and why it is not their fault.' },
+    { id: 'usp', title: 'Unique selling proposition', prompt: "There's a better way: unlike [others], this works because [mechanism]. Then: Imagine dramatically reducing... Imagine never having to... again." },
+    { id: 'clarity', title: 'Clarity announcement', prompt: 'Your offer is [what it is] for [who] that want [desire without pain]. Perfect for [A], [B] and [C].' },
+    { id: 'benefits', title: 'Benefits', prompt: "You'll be able to: Find [x] (so you can stop [y]). Create [x] (without [y]). Build [x] (so you can [y])." },
+    { id: 'offer-1', title: 'Value stack and call to action', prompt: '[IMAGE], what is included at the competitor price against your price, then YES! I want my [offer]!' },
+    { id: 'features', title: 'Features', prompt: "Name, description, and At the end you'll have [result]. Add a [DEMONSTRATION VIDEO] or [IMAGE]." },
+    { id: 'plan', title: 'The 3-step plan', prompt: 'What doing business with you looks like: Step 1, Step 2, Step 3.' },
+    { id: 'offer-2', title: 'Value stack and call to action (repeat)', prompt: 'Recap the offer again without the fluff, then the same call to action.' },
+    { id: 'guarantee', title: 'Guarantee', prompt: 'The risk reversal you will actually honour. Only what you stand behind.' },
+    { id: 'testimonial', title: 'Testimonial callout', prompt: 'A [TESTIMONIAL] that pre-handles a hesitation.' },
+    { id: 'urgency', title: 'Urgency and scarcity', prompt: 'Why now? Only if it is real: first-round access, limited places or pricing, season, single run. Never a fake deadline or countdown.' },
+    { id: 'faq', title: 'FAQ', prompt: 'The logical close: time needed, how fast, will it work for me, support, what if it is not what I expect.' },
+    { id: 'letter', title: 'Closing letter', prompt: 'From the desk of [name], [city]: remind them who they are, why now, and the cost of waiting. Signed [name], [title].' },
+    { id: 'testimonials', title: 'Testimonials section', prompt: '[TESTIMONIAL SECTION]: the full set of real customer words.' },
+    { id: 'offer-final', title: 'Final value stack and call to action', prompt: 'The last recap of the offer, the call to action and the form.' }
+  ];
+
   const PAGES = [
     { id: 'overview', area: '', file: 'index.html', dataFile: 'data/map.js', title: 'Overview', question: '' },
     { id: 'bj-01', area: 'bj', file: 'bj-01-audience.html', dataFile: 'data/bj-01.js', title: 'Audience profile', question: 'Who are they: demographic, geographic, psychographic and financial?' },
@@ -55,7 +93,8 @@
     { id: 'mc-journey', area: 'copy', file: 'copy-journey.html', dataFile: 'data/mc-journey.js', title: "Buyer's journey messaging", question: 'What do they think and need at each of the five stages?' },
     { id: 'mc-story-ads', area: 'copy', file: 'copy-story-ads.html', dataFile: 'data/mc-story-ads.js', title: 'Story ads funnel', question: 'Which story ads move them from cold to hot?' },
     { id: 'mc-landing', area: 'copy', file: 'copy-landing.html', dataFile: 'data/mc-landing.js', title: 'Sales landing page', question: 'How does the page turn a visitor into a lead?' },
-    { id: 'mc-posts', area: 'copy', file: 'copy-posts.html', dataFile: 'data/mc-posts.js', title: 'A week of posts', question: 'What seven posts speak to them across the stages?' },
+    { id: 'mc-page-review', area: 'copy', file: 'copy-page-review.html', dataFile: 'data/mc-page-review.js', title: 'Your page vs the framework', question: 'How does your current sales page compare with the framework?' },
+    { id: 'mc-posts', area: 'copy', file: 'copy-posts.html', dataFile: 'data/mc-posts.js', title: 'A week of posts', question: 'What seven posts, one per format, speak to them?' },
     { id: 'mc-emails', area: 'copy', file: 'copy-emails.html', dataFile: 'data/mc-emails.js', title: 'Welcome emails', question: 'How do we move a new contact from Problem Aware to Offer Aware?' }
   ];
 
@@ -547,6 +586,12 @@
       return `<a href="${page.file}"${cls}>${Html.esc(page.title)}</a>`;
     }
 
+    /** The sales page outline under "Sales landing page": one in-page link per framework section. */
+    landingOutline(page) {
+      const items = LANDING_SECTIONS.map((sec) => `<li><a class="nav-sub-link" href="${page.file}#ppd-${sec.id}">${Html.esc(sec.title)}</a></li>`).join('');
+      return `<ol class="nav-sub" aria-label="Sales page outline">${items}</ol>`;
+    }
+
     navGroupHeading(area) {
       return area.title.toUpperCase().replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
@@ -557,7 +602,7 @@
       const currentPage = PAGES.find((p) => p.id === current);
       const currentArea = currentPage ? currentPage.area : '';
       const groups = AREAS.map((area) => {
-        const links = PAGES.filter((p) => p.area === area.id).map((p) => `<li>${this.navLink(p, current)}</li>`).join('');
+        const links = PAGES.filter((p) => p.area === area.id).map((p) => `<li>${this.navLink(p, current)}${p.id === 'mc-landing' ? this.landingOutline(p) : ''}</li>`).join('');
         const open = area.id === currentArea ? ' open' : '';
         return `<details class="nav-group" data-area="${Html.esc(area.id)}"${open}><summary class="nav-group-label">${this.navGroupHeading(area)}</summary><ul class="nav-links">${links}</ul></details>`;
       }).join('\n  ');
@@ -711,9 +756,43 @@ ${gaps}`;
 </section>
 ${this.quotes.renderEvidence(page.id, data)}
 ${landingBar}
+${page.id === 'mc-landing' ? this.landingOutline() : ''}
 ${this.blocks.renderAll(data.blocks, page.id)}
+${page.id === 'mc-posts' ? this.postsSection(data.posts, page.id) : ''}
 ${exploreHtml}
 ${notesHtml}`;
+    }
+
+    /** The week of posts: one card per post with its format, the 7-Question outline when present, and the ready-to-publish text. */
+    postsSection(posts, pageId) {
+      const list = Array.isArray(posts) ? posts.filter((p) => p && typeof p === 'object') : [];
+      if (!list.length) return '';
+      const cards = list.map((post) => {
+        const format = POST_FORMATS.find((f) => f.id === post.format);
+        const outline = Array.isArray(post.outline) && post.outline.length
+          ? `<details class="post-outline"><summary>Outline</summary><ol>${post.outline.map((o, i) => `<li><span class="muted">${Html.esc(format && format.outline ? format.outline[i] || '' : '')}</span> ${this.text.inline(o)}</li>`).join('')}</ol></details>`
+          : '';
+        const parts = (Array.isArray(post.parts) ? post.parts : []).map((part) => String(part && part.text || '')).join('\n\n');
+        const lines = parts.split('\n').map((line) => (line.trim() ? `<p>${this.text.inline(line)}</p>` : '')).join('');
+        return `<article class="card post-card">
+  <div class="section-head"><h3>${Html.esc(post.title || '')}</h3>${format ? `<span class="badge badge-format">${Html.esc(format.title)}</span>` : ''}${Html.badge(post.flag)}</div>
+  ${outline}
+  <div class="post-text">${lines}</div>
+  ${this.text.quoteRefPills(post.quoteRefs, pageId)}
+</article>`;
+      }).join('\n');
+      return `<section class="posts-section" aria-labelledby="posts-heading"><h2 id="posts-heading" class="section-title">The posts</h2>
+${cards}
+</section>`;
+    }
+
+    /** The framework outline landing.html follows, section by section, with anchors the sidebar links to. */
+    landingOutline() {
+      const rows = LANDING_SECTIONS.map((sec) => `<li id="ppd-${sec.id}"><h3>${Html.esc(sec.title)}</h3><p>${Html.esc(sec.prompt)}</p></li>`).join('\n');
+      return `<section class="card ppd-outline" aria-labelledby="ppd-outline-heading">
+  <div class="section-head"><h2 id="ppd-outline-heading">Page outline</h2><span class="muted">Perfect Product Descriptions (Byrdziak Media)</span></div>
+  <ol class="ppd-list">${rows}</ol>
+</section>`;
     }
 
     exploreSection(explore, pageId) {
@@ -781,8 +860,27 @@ form{display:grid;gap:14px;margin-top:14px}
 .field input,.field textarea{width:100%;font:inherit;font-weight:400;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
 .confirm-before-publishing{background:#fffbeb;border-bottom:2px dashed #f59e0b;padding:0 3px;border-radius:3px}
 .connect-note{margin-top:18px;padding:12px 14px;border-radius:10px;background:#fffbeb;border:1px solid #fde68a;border-left:4px solid #f59e0b;font-size:14px;color:var(--ink-2)}
+.asset-placeholder{margin:12px 0;padding:14px;border:2px dashed var(--line);border-radius:10px;background:var(--bg);font-size:14px;color:var(--ink-2)}
+.imagine,.benefits,.features{margin:12px 0 0;padding-left:20px}
+.imagine li,.benefits li,.features li{margin:0 0 8px}
+.aside{color:var(--ink-2)}
+.tagline{font-size:19px;font-weight:600}
+.clarity-box{border:2px solid var(--lime)}
+.stack{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:15px}
+.stack th,.stack td{text-align:left;padding:8px 0;border-bottom:1px solid var(--line)}
+.stack .price,.stack th:last-child{text-align:right;padding-left:12px}
+.stack-line{display:flex;justify-content:space-between;gap:12px;font-weight:600}
+.stack-yours{font-size:19px}
+.letter .signoff{font-style:italic}
 @media (max-width:640px){.wrap{padding:0 16px}.hero{padding:36px 0 32px}.section{padding:18px 16px}.steps{grid-template-columns:1fr}}
 `.trim();
+
+    static PLACEHOLDERS = {
+      'TESTIMONIAL': "Add a real customer's words here, with their permission, before you publish.",
+      'TESTIMONIAL SECTION': 'Add the full set of real customer words here once you have them.',
+      'IMAGE': 'Add a real photo: the place, the feeling, and your product in it.',
+      'DEMONSTRATION VIDEO': 'Add a short video that shows the product working.'
+    };
 
     constructor(store) {
       this.store = store;
@@ -796,49 +894,150 @@ form{display:grid;gap:14px;margin-top:14px}
         .map((p) => `<p>${Html.text(p).replace(/\n/g, '<br>')}</p>`).join('\n');
     }
 
+    obj(value) {
+      return value && typeof value === 'object' && !Array.isArray(value) ? value : {};
+    }
+
+    list(value) {
+      return Array.isArray(value) ? value.filter((x) => x != null && x !== '') : [];
+    }
+
+    heading(text, fallback) {
+      const h = String(text || fallback || '').trim();
+      return h ? `<h2>${Html.text(h)}</h2>` : '';
+    }
+
+    /** An owner-only stand-in for an asset the business does not have yet (a real customer quote, photo or video). */
+    placeholder(kind) {
+      const note = LandingPage.PLACEHOLDERS[kind] || 'Add a real asset here.';
+      return `<div class="asset-placeholder" data-placeholder="${Html.esc(kind)}"><strong>[${Html.esc(kind)}]</strong> ${Html.esc(note)}</div>`;
+    }
+
+    /** One framework section, marked with its outline id so its order can be checked. */
+    section(id, inner, extraClass) {
+      if (!String(inner || '').trim()) return '';
+      return `<section class="section${extraClass ? ` ${extraClass}` : ''}" data-ppd="${Html.esc(id)}" id="ppd-${Html.esc(id)}">
+${inner}
+</section>`;
+    }
+
+    prose(id, value, fallbackHeading) {
+      const v = this.obj(value);
+      return this.section(id, `${this.heading(v.heading, fallbackHeading)}
+${this.paragraphs(v.paragraphs != null ? v.paragraphs : v.text)}`);
+    }
+
     proofSection(proofRefs) {
-      const cards = (Array.isArray(proofRefs) ? proofRefs : []).map((ref) => {
+      const cards = this.list(proofRefs).map((ref) => {
         const resolved = this.store.resolveQuote(ref);
         if (!resolved || !resolved.quote) return '';
         const q = resolved.quote;
         return `<figure class="quote"><blockquote>${Html.esc(q.text)}</blockquote><cite>${Html.esc(q.platform || 'Public post')}</cite></figure>`;
       }).filter(Boolean);
-      if (!cards.length) return '';
-      return `<section class="section" aria-labelledby="proof-heading">
-  <h2 id="proof-heading">In their own words</h2>
-  <div class="proof-grid">${cards.join('\n')}</div>
-</section>`;
+      const quotes = cards.length
+        ? `<h2>In their own words</h2>
+<div class="proof-grid">${cards.join('\n')}</div>`
+        : '';
+      return this.section('proof', `${quotes}
+${this.placeholder('TESTIMONIAL')}`);
     }
 
-    objectionsSection(objections) {
-      const list = Array.isArray(objections) ? objections.filter((o) => o && typeof o === 'object') : [];
-      if (!list.length) return '';
+    gapSection(gap) {
+      const g = this.obj(gap);
+      const parts = [g.prevailing, g.marketGap, g.agitation].filter((x) => String(x || '').trim());
+      return this.section('gap', `${this.heading(g.heading)}
+${this.paragraphs(parts)}`);
+    }
+
+    uspSection(usp) {
+      const u = this.obj(usp);
+      const imagine = this.list(u.imagine).map((line) => `<li>${Html.text(line)}</li>`).join('');
+      return this.section('usp', `${this.heading(u.heading, "There's a better way")}
+${this.paragraphs(u.paragraphs != null ? u.paragraphs : u.text)}
+${imagine ? `<ul class="imagine">${imagine}</ul>` : ''}`);
+    }
+
+    claritySection(clarity) {
+      const c = this.obj(clarity);
+      const perfect = this.list(c.perfectFor);
+      const perfectLine = perfect.length
+        ? `<p class="perfect-for"><strong>Perfect for</strong> ${perfect.map((x) => Html.text(x)).join(', ')}</p>`
+        : '';
+      return this.section('clarity', `${c.name ? `<h2>${Html.text(c.name)}</h2>` : ''}
+${c.tagline ? `<p class="tagline">${Html.text(c.tagline)}</p>` : ''}
+${c.announcement ? `<p>${Html.text(c.announcement)}</p>` : ''}
+${perfectLine}`, 'clarity-box');
+    }
+
+    benefitsSection(benefits) {
+      const items = this.list(benefits).map((b) => {
+        const v = typeof b === 'string' ? { text: b } : this.obj(b);
+        return `<li>${Html.text(v.text || '')}${v.aside ? ` <span class="aside">(${Html.text(v.aside)})</span>` : ''}</li>`;
+      }).join('\n');
+      return this.section('benefits', items ? `<h2>You'll be able to:</h2>
+<ul class="benefits">${items}</ul>` : '');
+    }
+
+    /** Value stack: what is included at the competitor price against your price, then the call to action. */
+    valueStack(id, data, opts) {
+      const v = this.obj(data.valueStack);
+      const cta = this.obj(data.cta);
+      const rows = this.list(v.items).map((it) => {
+        const row = typeof it === 'string' ? { item: it } : this.obj(it);
+        return `<tr><td>${Html.text(row.item || '')}</td><td class="price">${Html.text(row.competitorPrice || '')}</td></tr>`;
+      }).join('\n');
+      const inner = `${opts.image ? this.placeholder('IMAGE') : ''}
+${this.heading(v.title)}
+${rows ? `<table class="stack"><thead><tr><th scope="col">What you get</th><th scope="col">Elsewhere</th></tr></thead><tbody>${rows}</tbody></table>` : ''}
+${v.competitorPrice ? `<p class="stack-line"><span>Competitor's price</span> <span>${Html.text(v.competitorPrice)}</span></p>` : ''}
+${v.yourPrice ? `<p class="stack-line stack-yours"><span>Your price</span> <span>${Html.text(v.yourPrice)}</span></p>` : ''}
+${opts.form ? '' : `<a class="btn" href="#get-started">${Html.esc(cta.button || 'Get started')}</a>`}
+${opts.form ? this.formBlock(data) : ''}`;
+      return this.section(id, inner, opts.form ? 'offer-box cta-box' : 'offer-box');
+    }
+
+    featuresSection(features) {
+      const f = this.obj(features);
+      const items = this.list(f.items).map((it) => {
+        const row = typeof it === 'string' ? { name: it } : this.obj(it);
+        return `<li><h3>${Html.text(row.name || '')}</h3>${row.description ? `<p>${Html.text(row.description)}</p>` : ''}</li>`;
+      }).join('\n');
+      if (!items && !f.result) return '';
+      return this.section('features', `${this.heading(f.heading, "What's inside")}
+${this.placeholder('DEMONSTRATION VIDEO')}
+${items ? `<ul class="features">${items}</ul>` : ''}
+${f.result ? `<p class="result">${Html.text(f.result)}</p>` : ''}`);
+    }
+
+    planSection(cta) {
+      const c = this.obj(cta);
+      const steps = this.list(c.steps).map((s) => `<li>${Html.text(s)}</li>`).join('');
+      return this.section('plan', steps ? `${this.heading(c.heading, 'How it works')}
+<ol class="steps">${steps}</ol>` : '');
+    }
+
+    faqSection(objections) {
+      const list = this.list(objections).filter((o) => typeof o === 'object');
       const items = list.map((o) => `<div class="objection">
   <h3>${Html.text(o.objection || '')}</h3>
   <p>${Html.text(o.answer || '')}</p>
 </div>`).join('\n');
-      return `<section class="section" aria-labelledby="objections-heading">
-  <h2 id="objections-heading">Common questions</h2>
-  ${items}
-</section>`;
+      return this.section('faq', items ? `<h2>Frequently asked questions</h2>
+${items}` : '');
     }
 
-    offerSection(offer) {
-      if (!offer || typeof offer !== 'object') return '';
-      const heading = String(offer.heading || '').trim();
-      const body = this.paragraphs(offer.text);
-      if (!heading && !body) return '';
-      return `<section class="section offer-box" aria-labelledby="offer-heading">
-  ${heading ? `<h2 id="offer-heading">${Html.text(heading)}</h2>` : ''}
-  ${body}
-</section>`;
+    letterSection(letter) {
+      const l = this.obj(letter);
+      const body = this.paragraphs(l.paragraphs);
+      if (!body) return '';
+      return this.section('letter', `${l.from ? `<p class="kicker">From the desk of ${Html.text(l.from)}</p>` : ''}
+${body}
+${l.signoff ? `<p class="signoff">${Html.text(l.signoff)}</p>` : ''}`, 'letter');
     }
 
-    ctaAndFormSection(data) {
-      const cta = (data.cta && typeof data.cta === 'object') ? data.cta : {};
-      const form = (data.form && typeof data.form === 'object') ? data.form : {};
-      const steps = (Array.isArray(cta.steps) ? cta.steps : [])
-        .map((s) => `<li>${Html.text(s)}</li>`).join('');
+    formBlock(data) {
+      const form = this.obj(data.form);
+      const cta = this.obj(data.cta);
       const fields = Array.isArray(form.fields) && form.fields.length ? form.fields : [
         { name: 'name', label: 'Your name', type: 'text' },
         { name: 'email', label: 'Email address', type: 'email' },
@@ -856,16 +1055,41 @@ form{display:grid;gap:14px;margin-top:14px}
       }).join('\n');
       const note = data.connectNote || 'Connect this form before publishing: set the form action attribute to a form handler or your email tool, then remove this note.';
       const btnText = form.button || cta.button || 'Get in touch';
-      return `<section class="section cta-box" id="get-started" aria-labelledby="cta-heading">
-  <h2 id="cta-heading">${Html.esc(cta.heading || 'How to get started')}</h2>
-  ${steps ? `<ol class="steps">${steps}</ol>` : ''}
+      return `<div id="get-started">
   <!-- HOW TO CONNECT THIS FORM: ${Html.safeComment(note)} -->
   <form method="post">
     ${inputs}
     <div><button class="btn" type="submit">${Html.esc(btnText)}</button></div>
   </form>
   <aside class="connect-note"><strong>Before you publish:</strong> ${Html.esc(note)}</aside>
-</section>`;
+</div>`;
+    }
+
+    /** Every framework section in LANDING_SECTIONS order. */
+    sections(data) {
+      return [
+        this.prose('results', data.results, ''),
+        this.prose('pain', data.pain, ''),
+        this.prose('desire', data.desire, ''),
+        this.proofSection(data.proof),
+        this.prose('cost', data.cost, ''),
+        this.prose('empathy', data.empathy, ''),
+        this.gapSection(data.gap),
+        this.uspSection(data.usp),
+        this.claritySection(data.clarity),
+        this.benefitsSection(data.benefits),
+        this.valueStack('offer-1', data, { image: true }),
+        this.featuresSection(data.features),
+        this.planSection(data.cta),
+        this.valueStack('offer-2', data, {}),
+        this.prose('guarantee', data.guarantee, ''),
+        this.section('testimonial', this.placeholder('TESTIMONIAL')),
+        this.prose('urgency', data.urgency, 'Why now'),
+        this.faqSection(data.objections),
+        this.letterSection(data.letter),
+        this.section('testimonials', this.placeholder('TESTIMONIAL SECTION')),
+        this.valueStack('offer-final', data, { form: true })
+      ].filter(Boolean).join('\n');
     }
 
     render() {
@@ -890,8 +1114,7 @@ form{display:grid;gap:14px;margin-top:14px}
 </html>`;
       }
       const ctaBtn = (data.cta && data.cta.button) || (data.form && data.form.button) || 'Get in touch';
-      const title = [data.headline, business].filter(Boolean).join(' · ') || 'Sales landing page';
-      const storyHtml = this.paragraphs(data.story);
+      const title = [String(data.headline || '').replace(Html.CONFIRM_MARKER, '').trim(), business].filter(Boolean).join(' · ') || 'Sales landing page';
       return `<!doctype html>
 <html lang="en">
 <head>
@@ -902,18 +1125,14 @@ form{display:grid;gap:14px;margin-top:14px}
   <style>${LandingPage.CSS}</style>
 </head>
 <body>
-  <header class="hero"><div class="wrap">
+  <header class="hero" data-ppd="headline" id="ppd-headline"><div class="wrap">
     ${business ? `<div class="kicker">${Html.esc(business)}</div>` : ''}
     <h1>${Html.text(data.headline || '')}</h1>
     ${data.subhead ? `<p class="subhead">${Html.text(data.subhead)}</p>` : ''}
     <a class="btn" href="#get-started">${Html.esc(ctaBtn)}</a>
   </div></header>
   <main class="wrap">
-    ${storyHtml ? `<section class="section" aria-label="Story">${storyHtml}</section>` : ''}
-    ${this.proofSection(data.proof)}
-    ${this.objectionsSection(data.objections)}
-    ${this.offerSection(data.offer)}
-    ${this.ctaAndFormSection(data)}
+${this.sections(data)}
   </main>
 </body>
 </html>`;
@@ -1007,7 +1226,7 @@ form{display:grid;gap:14px;margin-top:14px}
 
   const store = new MapStore();
   root.EmpathyMap = store;
-  root.EmpathySiteKit = { AREAS, PAGES, STAGES, VOICES, CREDIT, MapStore, EmpathySite, LandingPage, Html };
+  root.EmpathySiteKit = { AREAS, PAGES, STAGES, VOICES, POST_FORMATS, LANDING_SECTIONS, CREDIT, MapStore, EmpathySite, LandingPage, Html };
   if (root.document && root.document.addEventListener) {
     root.document.addEventListener('DOMContentLoaded', () => new EmpathySite(store, root.document).mount());
   }
