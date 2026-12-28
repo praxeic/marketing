@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.7 — 2026-12-28
+
+- The Claude plugin directory now shows the title "Read Your Customers' Minds": `displayName` is set in `.claude-plugin/plugin.json`, matching the Codex `interface.displayName`. The install name stays `marketing@praxeic`.
+
 ## 0.3.6 — 2026-12-28
 
 - Ready for Anthropic's plugin directory. The plugin now lives in the `plugin/` folder of the repository and ships only Markdown, JSON and images: the three skills, README, CHANGELOG, LICENSE and TRADEMARK.md, both plugin manifests and the listing icons. The Claude icon moved to `.claude-plugin/` next to `plugin.json`. The repository root keeps both marketplace files (now pointing at `./plugin`), the editable template sources, the sample map, the brand source and the checker, so install commands are unchanged: `marketing@praxeic`.

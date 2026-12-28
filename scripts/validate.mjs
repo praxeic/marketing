@@ -249,6 +249,7 @@ class ManifestChecks {
   static LEAD_HOST = 'https://free-ai-employee.praxeic.com/';
   static PROMO = /\b(free|pricing|price|trial|discount|upgrade|sulla)\b/i;
   static CODEX_PROMO = /\b(free|pricing|price|trial|discount|upgrade|sign up|sulla)\b/i;
+  static DISPLAY_NAME = "Read Your Customers' Minds";
   static CLAUDE_LISTING_FIELDS = ['documentationUrl', 'supportUrl', 'privacyPolicyUrl', 'termsOfServiceUrl'];
   constructor(repo, report) { this.repo = repo; this.report = report; }
 
@@ -293,6 +294,7 @@ class ManifestChecks {
   /** The directory reads the icon at .claude-plugin/icon.png and the listing URL fields. */
   claudeListing(c) {
     const r = this.report;
+    r.check(c.displayName === ManifestChecks.DISPLAY_NAME, `${Layout.CLAUDE} displayName must be "${ManifestChecks.DISPLAY_NAME}"`);
     r.check(c.icon === Layout.CLAUDE_ICON, `${Layout.CLAUDE} icon must be "${Layout.CLAUDE_ICON}"`);
     r.check(this.repo.exists(Layout.inPlugin(Layout.CLAUDE_ICON)), `${Layout.CLAUDE_ICON} not found in plugin/`);
     for (const k of ManifestChecks.CLAUDE_LISTING_FIELDS) r.check(typeof c[k] === 'string' && c[k].startsWith('https://'), `${Layout.CLAUDE} ${k} must be HTTPS`);
@@ -305,6 +307,7 @@ class ManifestChecks {
     const oa = (c.extensions && c.extensions['com.openai']) || {};
     if (oa.onboardingSkill) r.check(this.repo.exists(Layout.inPlugin(oa.onboardingSkill)), `onboardingSkill ${oa.onboardingSkill} not found in plugin/`);
     const i = c.interface || {};
+    r.check(i.displayName === ManifestChecks.DISPLAY_NAME, `${Layout.CODEX} interface.displayName must be "${ManifestChecks.DISPLAY_NAME}"`);
     const limits = { displayName: 30, shortDescription: 30, longDescription: 4000, developerName: 80 };
     for (const [k, max] of Object.entries(limits)) r.check(typeof i[k] === 'string' && i[k].length > 0 && i[k].length <= max, `interface.${k} required, <=${max} chars`);
     r.check(!ManifestChecks.CODEX_PROMO.test([i.shortDescription, i.longDescription, ...(i.capabilities || []), ...(i.defaultPrompt || [])].join(' ')), 'codex interface text must not mention pricing, promotions or Sulla');
