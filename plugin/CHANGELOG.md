@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.8 — 2026-12-28
+
+- Renamed the plugin slug from `marketing` to `praxeic-marketing` across all manifests to avoid conflicting with Anthropic's Marketing plugin in the Claude directory. The plugin now installs as `praxeic-marketing@praxeic` (skills listed as `praxeic-marketing:empathy-map`, `praxeic-marketing:empathy-map-ask`, and `praxeic-marketing:marketing`). Short commands (`/empathy-map`, `/empathy-map-ask`, `/marketing`), display name "Read Your Customers' Minds", marketplace `praxeic`, and GitHub repository `praxeic/marketing` are unchanged.
+
 ## 0.3.7 — 2026-12-28
 
 - The Claude plugin directory now shows the title "Read Your Customers' Minds": `displayName` is set in `.claude-plugin/plugin.json`, matching the Codex `interface.displayName`. The install name stays `marketing@praxeic`.
