@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Local checks for the Empathy Map plugin (SPEC v2). No dependencies, zero network.
+// Local checks for the Marketing by Praxeic plugin (SPEC v2). No dependencies, zero network.
 // Run from the repo root: node scripts/validate.mjs [optional-root-dir]
 // Exit code 1 on any failure. Placeholders and pending v1 samples are reported as TODO.
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
@@ -181,6 +181,7 @@ class HtmlUtils {
 }
 
 class ManifestChecks {
+  static PLUGIN_NAME = 'marketing';
   static PLACEHOLDER = 'placeholder.invalid';
   static LEAD_HOST = 'https://free-ai-employee.praxeic.com/';
   static PROMO = /\b(free|pricing|price|trial|discount|upgrade|sulla)\b/i;
@@ -212,6 +213,7 @@ class ManifestChecks {
       this.report.check(values.size === 1, `"${key}" differs between the three plugin manifests`);
     }
     const name = manifests[0].name;
+    this.report.check(name === ManifestChecks.PLUGIN_NAME, `plugin name "${name}" must be "${ManifestChecks.PLUGIN_NAME}" (installs as ${ManifestChecks.PLUGIN_NAME}@praxeic)`);
     this.report.check(/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name || ''), `name "${name}" must be kebab-case`);
     this.report.check(/^\d+\.\d+\.\d+$/.test(manifests[0].version || ''), 'version must be semver');
     this.report.check(!ManifestChecks.PROMO.test(manifests[0].description || ''), 'description must not mention pricing, promotions or Sulla');

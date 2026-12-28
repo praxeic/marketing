@@ -1,8 +1,8 @@
 {
-  "name": "empathy-map",
-  "version": "0.3.0",
+  "name": "marketing",
+  "version": "0.3.1",
   "description": "Know exactly what to say to get your customers to want to buy your stuff. It builds one local website across four areas—Buyer's Journey, Competitive Analysis, Offer, and Marketing Copy—from verbatim public quotes with source links and dates, plus a publishable standalone sales landing page.",
-  "license": "Apache-2.0",
+  "license": "SEE LICENSE IN LICENSE",
   "repository": "https://github.com/praxeic/marketing",
   "keywords": [
     "empathy map",
@@ -21,9 +21,9 @@
   "homepage": "https://free-ai-employee.praxeic.com/?utm_source=chatgpt_plugin",
   "skills": "./skills/",
   "interface": {
-    "displayName": "Empathy Map",
+    "displayName": "Marketing by Praxeic",
     "shortDescription": "Know exactly what to say",
-    "longDescription": "Know exactly what to say to get your customers to want to buy your stuff. Empathy Map builds one local website across four areas—Buyer's Journey, Competitive Analysis, Offer, and Marketing Copy—so you can see what buyers actually say, how competitors position and advertise, and how to turn that proof into copy that sells. Run /empathy-map to research 14 Buyer's Journey questions from public pages and 8 Competitive Analysis questions across public ad libraries, social feeds, websites and funnels. Every page opens with one tailored main statement, verbatim quotes with source links and dates underneath, and 1–3 focused Worth exploring angles. Then run /marketing to build your Offer (core offer and Big Domino belief statement, Headline Generator variables, 8–10 headlines across hot, warm and cold audiences, benefits, friend-text CTAs, and a 3-message offer drop) and Marketing Copy (mission, elevator pitch, story, CTA, 5-stage buyer's journey messaging, a 3-stage story ads funnel from cold value to warm lead magnet to hot offer, a standalone sales landing page with zero external requests, a week of 7 social posts, and 3–5 welcome emails). No map yet? /marketing offers to run /empathy-map first or walks through a short resumable interview. You can also ask it to write or check any piece of copy against your saved map. Everything stays local in your project folder with no account, no server and no tracking.",
+    "longDescription": "Know exactly what to say to get your customers to want to buy your stuff. Marketing by Praxeic builds one local website across four areas—Buyer's Journey, Competitive Analysis, Offer, and Marketing Copy—so you can see what buyers actually say, how competitors position and advertise, and how to turn that proof into copy that sells. Run /empathy-map to research 14 Buyer's Journey questions from public pages and 8 Competitive Analysis questions across public ad libraries, social feeds, websites and funnels. Every page opens with one tailored main statement, verbatim quotes with source links and dates underneath, and 1–3 focused Worth exploring angles. Then run /marketing to build your Offer (core offer and Big Domino belief statement, Headline Generator variables, 8–10 headlines across hot, warm and cold audiences, benefits, friend-text CTAs, and a 3-message offer drop) and Marketing Copy (mission, elevator pitch, story, CTA, 5-stage buyer's journey messaging, a 3-stage story ads funnel from cold value to warm lead magnet to hot offer, a standalone sales landing page with zero external requests, a week of 7 social posts, and 3–5 welcome emails). No map yet? /marketing offers to run /empathy-map first or walks through a short resumable interview. You can also ask it to write or check any piece of copy against your saved map. Everything stays local in your project folder with no account, no server and no tracking.",
     "developerName": "Praxeic",
     "category": "Productivity",
     "capabilities": [
@@ -36,9 +36,9 @@
       "Write or check copy against your map"
     ],
     "websiteURL": "https://free-ai-employee.praxeic.com/?utm_source=chatgpt_plugin",
-    "supportURL": "https://placeholder.invalid/empathy-map/support",
-    "privacyPolicyURL": "https://placeholder.invalid/empathy-map/privacy",
-    "termsOfServiceURL": "https://placeholder.invalid/empathy-map/terms",
+    "supportURL": "https://placeholder.invalid/marketing/support",
+    "privacyPolicyURL": "https://placeholder.invalid/marketing/privacy",
+    "termsOfServiceURL": "https://placeholder.invalid/marketing/terms",
     "defaultPrompt": [
       "Build an empathy map and competitive analysis for my business.",
       "Write my offer and marketing copy from my empathy map.",
