@@ -1,17 +1,18 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "empathy-map",
-  "version": "0.2.1",
-  "description": "Know exactly what to say to get your customers to want to buy your stuff. It collects what your customers already say on public pages, word for word with a link to every source, and turns it into an empathy map you can browse as a small local website. Then it writes or checks your copy and cites the quotes behind every point.",
+  "version": "0.3.0",
+  "description": "Know exactly what to say to get your customers to want to buy your stuff. It builds one local website across four areas—Buyer's Journey, Competitive Analysis, Offer, and Marketing Copy—from verbatim public quotes with source links and dates, plus a publishable standalone sales landing page.",
   "license": "Apache-2.0",
-  "repository": "https://github.com/merchantprotocol/praxeic-empathy-map",
+  "repository": "https://github.com/praxeic/marketing",
   "keywords": [
     "empathy map",
+    "buyer's journey",
+    "competitive analysis",
     "customer research",
+    "offer",
     "marketing",
     "voice of customer",
-    "ICP",
-    "USP",
     "copywriting"
   ],
   "author": {

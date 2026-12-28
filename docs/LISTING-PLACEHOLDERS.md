@@ -11,11 +11,11 @@ Everything below is deliberately left as a placeholder in V1. `node scripts/vali
 | Terms of service URL | `.codex-plugin/plugin.json` `interface.termsOfServiceURL` | TODO (placeholder.invalid) | |
 | Public name | all manifests (`displayName` "Empathy Map", developer "Praxeic") | Working name | Jonathon decides the final public name. |
 | License | `LICENSE` (Apache-2.0) | Placeholder | Jonathon decides before the repo goes public. |
-| Repository visibility | GitHub `merchantprotocol/praxeic-empathy-map` | Private | Both directories need a public install source. |
-| Screenshots for the listing | portal upload | TODO | Use the sample site in `examples/sample-map/`. |
+| Repository visibility | GitHub `praxeic/marketing` (install source; repo transfer to the `praxeic` org happens after merge) | Private | Both directories need a public install source. |
+| Screenshots for the listing | portal upload | TODO | Use the sample site in `examples/sample-map/` (screenshots can include the four-area website and standalone `landing.html`). |
 
 ## Policy notes to re-check before submission
 
-- **URLs.** Anthropic's auto-validation allows URLs only in `plugin.json` homepage/url/author fields and the top-level README, CHANGELOG and LICENSE. The skill instructions (`skills/**/*.md`) contain none; `validate.mjs` enforces that. The one URL outside those files is the footer credit link in `skills/empathy-map/site-template/assets/site.js`, which is rendered only on the user's own local website. If the reviewer objects, remove the `CREDIT` link there and keep the plain-text credit.
+- **URLs.** Anthropic's auto-validation allows URLs only in `plugin.json` homepage/url/author fields and the top-level README, CHANGELOG and LICENSE. The skill instructions (`skills/**/*.md`) contain none; `validate.mjs` enforces that. The one URL outside those files is the footer credit link in `skills/empathy-map/site-template/assets/site.js`, which is rendered only on the user's own local website pages (never on standalone `landing.html`). If the reviewer objects, remove the `CREDIT` link there and keep the plain-text credit.
 - **Promotion.** The only promotion is the maker credit (homepage, author, README) and that single footer line. No pitch or offer appears in any skill or in the conversation.
 - **OpenAI.** Descriptions contain no pricing or promotional words (`validate.mjs` checks for them). The footer line says "sets one up free"; if OpenAI reads that as promotion inside the plugin, change the footer text in `site.js`.

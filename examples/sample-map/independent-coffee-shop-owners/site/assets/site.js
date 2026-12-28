@@ -1,21 +1,59 @@
 /* Empathy Map local website. Works from file:// with no server, no network and no dependencies.
-   Load order on every page: assets/site.js, then data/*.js. Rendering starts on DOMContentLoaded. */
+   Load order on every page: assets/site.js, data/map.js, data/marketing.js, then data/<id>.js in table order. */
 (function (root) {
   'use strict';
 
+  const STAGES = [
+    'Totally Unaware',
+    'Problem Aware',
+    'Solution Aware',
+    'Niche Aware',
+    'Offer Aware'
+  ];
+
+  const AREAS = [
+    { id: 'bj', title: "Buyer's Journey" },
+    { id: 'ca', title: 'Competitive Analysis' },
+    { id: 'offer', title: 'Offer' },
+    { id: 'copy', title: 'Marketing Copy' }
+  ];
+
   const PAGES = [
-    { id: 'overview', file: 'index.html', num: '', title: 'Overview' },
-    { id: '00', file: '00-icp.html', num: '00', title: 'ICP', question: 'Who exactly are we researching?' },
-    { id: '01', file: '01-category-spend.html', num: '01', title: 'Category spend', question: 'What do they already pay for, and how much?' },
-    { id: '02', file: '02-loves.html', num: '02', title: 'Loves', question: 'What do they love about what they pay for?' },
-    { id: '03', file: '03-hates.html', num: '03', title: 'Hates', question: 'What do they hate about it?' },
-    { id: '04', file: '04-wants.html', num: '04', title: 'Wants & meaning', question: 'What do they actually want, and why does it matter to them?' },
-    { id: '05', file: '05-obstacle.html', num: '05', title: 'Obstacle & pain', question: 'What keeps them from getting it, and how does that feel?' },
-    { id: '05b', file: '05b-transformation.html', num: '05b', title: 'Transformation', question: 'From what, to what, in their own words?' },
-    { id: '07', file: '07-market-gap.html', num: '07', title: 'Market gap', question: 'What is missing that would get them past the obstacle?' },
-    { id: '08', file: '08-usp.html', num: '08', title: 'USP, topic & offer', question: 'What must the solution be, and how do we say it?' },
-    { id: '09', file: '09-content-topics.html', num: '09', title: 'Content topics', question: 'What should they publish first?' },
-    { id: 'quotes', file: 'quotes.html', num: '', title: 'All quotes' }
+    { id: 'overview', area: '', file: 'index.html', dataFile: 'data/map.js', title: 'Overview', question: '' },
+    { id: 'bj-01', area: 'bj', file: 'bj-01-audience.html', dataFile: 'data/bj-01.js', title: 'Audience profile', question: 'Who are they: demographic, geographic, psychographic and financial?' },
+    { id: 'bj-02', area: 'bj', file: 'bj-02-surface-desire.html', dataFile: 'data/bj-02.js', title: 'Surface desire', question: 'What do they say they want?' },
+    { id: 'bj-03', area: 'bj', file: 'bj-03-who-they-become.html', dataFile: 'data/bj-03.js', title: 'Who they want to become', question: 'Who do they want to become, and how would that feel?' },
+    { id: 'bj-04', area: 'bj', file: 'bj-04-transformation.html', dataFile: 'data/bj-04.js', title: 'The transformation', question: 'What transformation do they want, in their words?' },
+    { id: 'bj-05', area: 'bj', file: 'bj-05-obstacle.html', dataFile: 'data/bj-05.js', title: 'The obstacle', question: 'What is preventing it?' },
+    { id: 'bj-06', area: 'bj', file: 'bj-06-stuck.html', dataFile: 'data/bj-06.js', title: 'How it feels, how long', question: 'How does the obstacle feel, and how long have they been stuck?' },
+    { id: 'bj-07', area: 'bj', file: 'bj-07-urgency.html', dataFile: 'data/bj-07.js', title: 'Why now', question: 'Why is it urgent right now, in their words?' },
+    { id: 'bj-08', area: 'bj', file: 'bj-08-cost-of-inaction.html', dataFile: 'data/bj-08.js', title: 'Cost of inaction', question: 'Where will they be in 6 months and in 6 years if nothing changes?' },
+    { id: 'bj-09', area: 'bj', file: 'bj-09-spend.html', dataFile: 'data/bj-09.js', title: 'What they spend on now', question: 'What do they spend money on now to get past the obstacle?' },
+    { id: 'bj-10', area: 'bj', file: 'bj-10-loves.html', dataFile: 'data/bj-10.js', title: 'What they love', question: 'What do they love about those purchases?' },
+    { id: 'bj-11', area: 'bj', file: 'bj-11-hates.html', dataFile: 'data/bj-11.js', title: 'What they hate', question: 'What do they hate about those purchases?' },
+    { id: 'bj-12', area: 'bj', file: 'bj-12-market-gap.html', dataFile: 'data/bj-12.js', title: 'Market gap', question: 'How do competing solutions fail to deliver the transformation?' },
+    { id: 'bj-13', area: 'bj', file: 'bj-13-actually-want.html', dataFile: 'data/bj-13.js', title: 'What they actually want', question: 'What do they actually want?' },
+    { id: 'bj-14', area: 'bj', file: 'bj-14-usp.html', dataFile: 'data/bj-14.js', title: 'Our USP', question: 'How do we deliver the transformation when nobody else can?' },
+    { id: 'ca-01', area: 'ca', file: 'ca-01-competitors.html', dataFile: 'data/ca-01.js', title: 'Competitors', question: "Who are the competitors, and how do they answer the Buyer's Journey questions?" },
+    { id: 'ca-02', area: 'ca', file: 'ca-02-social.html', dataFile: 'data/ca-02.js', title: 'Social by stage', question: "What do they post for each buyer's-journey stage?" },
+    { id: 'ca-03', area: 'ca', file: 'ca-03-hooks.html', dataFile: 'data/ca-03.js', title: 'Hooks and angles', question: 'What hooks and angles do they use?' },
+    { id: 'ca-04', area: 'ca', file: 'ca-04-ad-words.html', dataFile: 'data/ca-04.js', title: 'Ad words by stage', question: 'What words do their paid ads use at each awareness stage?' },
+    { id: 'ca-05', area: 'ca', file: 'ca-05-offers.html', dataFile: 'data/ca-05.js', title: 'Their offers', question: 'What offers do they make?' },
+    { id: 'ca-06', area: 'ca', file: 'ca-06-funnels.html', dataFile: 'data/ca-06.js', title: 'Funnels mapped', question: 'How do their funnels work, step by step?' },
+    { id: 'ca-07', area: 'ca', file: 'ca-07-media.html', dataFile: 'data/ca-07.js', title: 'Scroll-stopping media', question: 'What media stops the scroll?' },
+    { id: 'ca-08', area: 'ca', file: 'ca-08-channels.html', dataFile: 'data/ca-08.js', title: 'Distribution channels', question: 'Where do they distribute?' },
+    { id: 'of-01', area: 'offer', file: 'offer-01-statement.html', dataFile: 'data/of-01.js', title: 'Core offer', question: 'What do we offer, by what mechanism, and how does it work?' },
+    { id: 'of-02', area: 'offer', file: 'offer-02-building-blocks.html', dataFile: 'data/of-02.js', title: 'Headlines and benefits', question: 'What headlines, benefits and calls to action sell it?' },
+    { id: 'of-03', area: 'offer', file: 'offer-03-offer-drop.html', dataFile: 'data/of-03.js', title: 'Offer drop', question: 'What three messages introduce the offer?' },
+    { id: 'mc-mission', area: 'copy', file: 'copy-mission.html', dataFile: 'data/mc-mission.js', title: 'Mission statement', question: "Why does this business exist, in the customer's words?" },
+    { id: 'mc-pitch', area: 'copy', file: 'copy-pitch.html', dataFile: 'data/mc-pitch.js', title: 'Elevator pitch', question: 'How do you explain what you do in one sentence?' },
+    { id: 'mc-story', area: 'copy', file: 'copy-story.html', dataFile: 'data/mc-story.js', title: 'Marketing story', question: 'What story earns trust?' },
+    { id: 'mc-cta', area: 'copy', file: 'copy-cta.html', dataFile: 'data/mc-cta.js', title: 'Call to action', question: 'What are the three simple steps to get started?' },
+    { id: 'mc-journey', area: 'copy', file: 'copy-journey.html', dataFile: 'data/mc-journey.js', title: "Buyer's journey messaging", question: 'What do they think and need at each of the five stages?' },
+    { id: 'mc-story-ads', area: 'copy', file: 'copy-story-ads.html', dataFile: 'data/mc-story-ads.js', title: 'Story ads funnel', question: 'Which story ads move them from cold to hot?' },
+    { id: 'mc-landing', area: 'copy', file: 'copy-landing.html', dataFile: 'data/mc-landing.js', title: 'Sales landing page', question: 'How does the page turn a visitor into a lead?' },
+    { id: 'mc-posts', area: 'copy', file: 'copy-posts.html', dataFile: 'data/mc-posts.js', title: 'A week of posts', question: 'What seven posts speak to them across the stages?' },
+    { id: 'mc-emails', area: 'copy', file: 'copy-emails.html', dataFile: 'data/mc-emails.js', title: 'Welcome emails', question: 'How do we move a new contact from Problem Aware to Offer Aware?' }
   ];
 
   const CREDIT = {
@@ -35,56 +73,151 @@
       return /^https?:\/\//i.test(url) ? url : '';
     }
 
-    static plural(n, word) { return `${n} ${word}${n === 1 ? '' : 's'}`; }
+    static safeInputType(value) {
+      const allowed = ['text', 'email', 'tel', 'url', 'number', 'textarea'];
+      const v = String(value || 'text').toLowerCase().trim();
+      return allowed.includes(v) ? v : 'text';
+    }
+
+    static safeComment(value) {
+      return Html.esc(value).replace(/-{2,}/g, ' - ').replace(/^-|-$/g, '');
+    }
+
+    static slug(value) {
+      return String(value || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    }
+
+    static plural(n, word) {
+      return `${n} ${word}${n === 1 ? '' : 's'}`;
+    }
 
     static hostOf(url) {
       const m = /^https?:\/\/([^/?#]+)/i.exec(url || '');
       return m ? m[1].replace(/^www\./, '') : '';
+    }
+
+    static badge(flag) {
+      const value = String(flag || '').trim();
+      if (!value) return '';
+      const cls = Html.slug(value);
+      return `<span class="badge badge-${Html.esc(cls)}">${Html.esc(value)}</span>`;
     }
   }
 
   class MapStore {
     constructor() {
       this.overviewData = {};
-      this.stepData = {};
+      this.marketingData = {};
+      this.pages = {};
     }
 
-    overview(data) { this.overviewData = data || {}; }
+    overview(data) {
+      this.overviewData = data && typeof data === 'object' ? data : {};
+    }
 
-    step(data) { if (data && data.id) this.stepData[String(data.id)] = data; }
+    marketing(data) {
+      this.marketingData = data && typeof data === 'object' ? data : {};
+    }
 
-    get(id) { return this.stepData[id] || { id: id, themes: [], sections: [] }; }
+    page(data) {
+      if (data && data.id) this.pages[String(data.id)] = data;
+    }
 
-    quotesFor(id) {
-      const out = [];
-      for (const theme of this.get(id).themes || []) {
-        for (const q of theme.quotes || []) out.push(Object.assign({ step: id, theme: theme.title || '' }, q));
-      }
-      return out;
+    getPage(id) {
+      return this.pages[String(id)] || null;
+    }
+
+    pageMeta(id) {
+      return PAGES.find((p) => p.id === String(id)) || null;
+    }
+
+    areaMeta(areaId) {
+      return AREAS.find((a) => a.id === String(areaId)) || null;
+    }
+
+    commandFor(areaId) {
+      return (areaId === 'bj' || areaId === 'ca') ? '/empathy-map' : '/marketing';
+    }
+
+    ownQuotes(pageId) {
+      const data = this.getPage(pageId);
+      if (!data || !Array.isArray(data.quotes)) return [];
+      return data.quotes
+        .filter((q) => q && typeof q === 'object')
+        .map((q) => Object.assign({ pageId: String(pageId) }, q));
     }
 
     allQuotes() {
       let out = [];
-      for (const page of PAGES) if (/^\d\db?$/.test(page.id)) out = out.concat(this.quotesFor(page.id));
+      for (const p of PAGES) {
+        if (p.area) out = out.concat(this.ownQuotes(p.id));
+      }
       return out;
     }
 
+    parseRef(ref, defaultPageId) {
+      const raw = String(ref || '').trim();
+      if (!raw) return null;
+      const parts = raw.split(/\s+/);
+      if (parts.length >= 2) {
+        return { pageId: parts[0], qid: parts[1] };
+      }
+      if (defaultPageId) {
+        return { pageId: String(defaultPageId), qid: parts[0] };
+      }
+      return null;
+    }
+
+    resolveQuote(ref, defaultPageId) {
+      const parsed = this.parseRef(ref, defaultPageId);
+      if (!parsed) return null;
+      const pageData = this.getPage(parsed.pageId);
+      if (!pageData || !Array.isArray(pageData.quotes)) return null;
+      const quote = pageData.quotes.find((q) => q && String(q.id) === parsed.qid);
+      if (!quote) return null;
+      const meta = this.pageMeta(parsed.pageId);
+      return {
+        pageId: parsed.pageId,
+        pageFile: meta ? meta.file : '',
+        pageTitle: meta ? meta.title : parsed.pageId,
+        quote: Object.assign({ pageId: parsed.pageId }, quote)
+      };
+    }
+
+    answerMap() {
+      const map = {};
+      const list = Array.isArray(this.marketingData.answers) ? this.marketingData.answers : [];
+      for (const item of list) {
+        if (item && item.key != null) map[String(item.key)] = item;
+      }
+      return map;
+    }
+
+    areaSummary(areaId) {
+      const oAreas = (this.overviewData && this.overviewData.areas) || {};
+      const mAreas = (this.marketingData && this.marketingData.areas) || {};
+      return oAreas[areaId] || mAreas[areaId] || '';
+    }
+
     speakers(quotes) {
-      return new Set(quotes.map((q) => (q.author || q.url || q.id || '').toLowerCase())).size;
+      return new Set((quotes || []).map((q) => (q.author || q.url || q.id || '').toLowerCase())).size;
     }
   }
 
   class TextRenderer {
     constructor(store) {
-      this.index = {};
-      for (const q of store.allQuotes()) this.index[q.id] = q.step;
+      this.store = store;
+      this.pageById = {};
+      for (const p of PAGES) {
+        if (p.area) this.pageById[p.id] = p;
+      }
     }
 
-    /** Escapes plain text and links (03 H04)-style references to the quote they cite. */
+    /** Escapes plain text and turns cross-page (bj-05 Q01) references into links. */
     inline(text) {
-      return Html.esc(text).replace(/\b(0[0-9]b?)\s([SLHWOT]\d{1,3})\b/g, (all, step, id) => {
-        const page = PAGES.find((p) => p.id === (this.index[id] || step));
-        return page ? `<a class="ref" href="${page.file}#${id}">${step} ${id}</a>` : all;
+      return Html.esc(text).replace(/\b((?:bj|ca|of|mc)-[a-z0-9-]+)\s+(Q\d{1,3})\b/g, (all, pageId, qid) => {
+        const page = this.pageById[pageId];
+        return page ? `<a class="ref" href="${page.file}#${Html.esc(qid)}">${Html.esc(pageId)} ${Html.esc(qid)}</a>` : all;
       });
     }
 
@@ -93,114 +226,326 @@
         .map((p) => `<p>${this.inline(p).replace(/\n/g, '<br>')}</p>`).join('');
     }
 
-    list(items, ordered) {
-      if (!items || !items.length) return '';
-      const tag = ordered ? 'ol' : 'ul';
-      return `<${tag}>${items.map((i) => `<li>${this.inline(i)}</li>`).join('')}</${tag}>`;
+    quoteRefPills(refs, currentPageId) {
+      const list = Array.isArray(refs) ? refs.filter((r) => String(r || '').trim()) : [];
+      if (!list.length) return '';
+      const pills = list.map((ref) => {
+        const parsed = this.store.parseRef(ref, currentPageId);
+        const page = parsed && this.pageById[parsed.pageId];
+        if (!parsed || !page) {
+          return `<span class="ref missing">${Html.esc(ref)}</span>`;
+        }
+        const label = `${parsed.pageId} ${parsed.qid}`;
+        return `<a class="ref" href="${page.file}#${Html.esc(parsed.qid)}">${Html.esc(label)}</a>`;
+      }).join('');
+      return `<div class="ref-list" aria-label="Cited quotes">${pills}</div>`;
     }
   }
 
-  class QuoteCard {
-    constructor(text) { this.text = text; }
+  class QuoteRenderer {
+    constructor(store) {
+      this.store = store;
+    }
 
-    render(q, showStep) {
+    card(q, options) {
+      const opts = options || {};
       const url = Html.safeUrl(q.url);
       const meta = [q.platform, q.author, q.date, q.context].filter(Boolean).map(Html.esc).join(' · ');
-      const step = showStep ? `<span class="tag">${Html.esc(q.step)} · ${Html.esc(q.theme)}</span>` : '';
+      const idAttr = opts.anchor ? ` id="${Html.esc(q.id)}"` : '';
+      const qidLabel = opts.fromPageId ? `${opts.fromPageId} ${q.id}` : q.id;
+      const originLink = opts.fromPageFile
+        ? `<a class="quote-origin" href="${opts.fromPageFile}#${Html.esc(q.id)}">From ${Html.esc(opts.fromPageTitle || opts.fromPageId)}</a>`
+        : '';
       const source = url
         ? `<a class="source" href="${Html.esc(url)}" target="_blank" rel="noopener noreferrer">Source: ${Html.esc(Html.hostOf(url))}</a>`
         : '<span class="source missing">No source link</span>';
-      const haystack = [q.id, q.text, q.platform, q.author, q.theme, q.context].join(' ').toLowerCase();
-      return `<article class="quote" id="${Html.esc(q.id)}" data-step="${Html.esc(q.step)}" data-search="${Html.esc(haystack)}">
-  <div class="quote-head"><span class="qid">${Html.esc(q.id)}</span>${step}</div>
+      return `<article class="quote"${idAttr}>
+  <div class="quote-head"><span class="qid">${Html.esc(qidLabel)}</span>${originLink}</div>
   <blockquote>${Html.esc(q.text)}</blockquote>
-  <div class="quote-meta">${meta}</div>
+  ${meta ? `<div class="quote-meta">${meta}</div>` : ''}
   ${source}
 </article>`;
     }
-  }
 
-  class Evidence {
-    constructor(store) {
-      this.byId = {};
-      for (const q of store.allQuotes()) this.byId[q.id] = q;
+    missingRefCard(ref) {
+      return `<article class="quote quote-missing">
+  <div class="quote-head"><span class="qid">${Html.esc(ref)}</span></div>
+  <p class="muted">Referenced quote not loaded yet.</p>
+</article>`;
     }
 
-    /** Short list of cited quotes, each linking to its card on the step page. */
-    render(ids) {
-      const items = (ids || []).map((id) => {
-        const key = String(id).trim().split(/\s+/).pop();
-        const q = this.byId[key];
-        if (!q) return `<li class="missing">${Html.esc(id)}: quote not found in this map</li>`;
-        const page = PAGES.find((p) => p.id === q.step);
-        return `<li><a class="ref" href="${page ? page.file : ''}#${Html.esc(q.id)}">${Html.esc(q.step)} ${Html.esc(q.id)}</a> <q>${Html.esc(q.text)}</q></li>`;
+    renderEvidence(pageId, data) {
+      const own = Array.isArray(data.quotes) ? data.quotes.filter((q) => q && typeof q === 'object') : [];
+      const refs = Array.isArray(data.quoteRefs) ? data.quoteRefs.filter((r) => String(r || '').trim()) : [];
+      const cards = [];
+      for (const q of own) {
+        cards.push(this.card(q, { anchor: true }));
+      }
+      for (const ref of refs) {
+        const resolved = this.store.resolveQuote(ref, pageId);
+        if (resolved) {
+          cards.push(this.card(resolved.quote, {
+            anchor: false,
+            fromPageId: resolved.pageId,
+            fromPageFile: resolved.pageFile,
+            fromPageTitle: resolved.pageTitle
+          }));
+        } else {
+          cards.push(this.missingRefCard(ref));
+        }
+      }
+      const sections = [];
+      if (cards.length) {
+        sections.push(`<section class="evidence-section" aria-labelledby="evidence-heading">
+  <div class="section-head"><h2 id="evidence-heading">The evidence</h2><span class="muted">${Html.plural(cards.length, 'quote')}</span></div>
+  ${cards.join('\n')}
+</section>`);
+      }
+
+      const answerKeys = Array.isArray(data.answerKeys) ? data.answerKeys.filter((k) => String(k || '').trim()) : [];
+      if (data.source === 'answers' || answerKeys.length > 0) {
+        sections.push(this.renderAnswers(answerKeys));
+      }
+
+      if (!sections.length) {
+        sections.push('<section class="card evidence-empty"><h2>The evidence</h2><p class="muted">No quotes attached yet.</p></section>');
+      }
+      return sections.join('\n');
+    }
+
+    renderAnswers(answerKeys) {
+      const map = this.store.answerMap();
+      if (!answerKeys.length) {
+        return `<section class="card answers-section" aria-labelledby="answers-heading">
+  <div class="section-head"><h2 id="answers-heading">From your answers</h2>${Html.badge('from your answers')}</div>
+  <p class="muted">Built from your interview answers.</p>
+</section>`;
+      }
+      const rows = answerKeys.map((key) => {
+        const entry = map[String(key)];
+        const label = entry && entry.question ? entry.question : String(key);
+        const skipped = !entry || entry.skipped || !String(entry.answer || '').trim();
+        const value = skipped
+          ? `<p class="muted">[Not answered yet]</p>`
+          : `<p>${Html.esc(entry.answer)}</p>`;
+        const flag = skipped ? Html.badge('unproven') : '';
+        return `<div class="field-row">
+  <div class="field-label"><span class="label">${Html.esc(label)}</span>${flag}</div>
+  <div class="field-value">${value}</div>
+</div>`;
+      }).join('\n');
+      return `<section class="card answers-section" aria-labelledby="answers-heading">
+  <div class="section-head"><h2 id="answers-heading">From your answers</h2>${Html.badge('from your answers')}</div>
+  <div class="fields-list">${rows}</div>
+</section>`;
+    }
+  }
+
+  class BlockRenderer {
+    constructor(store, text) {
+      this.store = store;
+      this.text = text;
+    }
+
+    renderAll(blocks, pageId) {
+      if (!Array.isArray(blocks) || !blocks.length) return '';
+      return blocks.map((b) => this.render(b, pageId)).filter(Boolean).join('\n');
+    }
+
+    render(block, pageId) {
+      if (!block || typeof block !== 'object') return '';
+      const map = {
+        text: () => this.textBlock(block),
+        fields: () => this.fieldsBlock(block, pageId),
+        list: () => this.listBlock(block, pageId),
+        cards: () => this.cardsBlock(block, pageId),
+        steps: () => this.stepsBlock(block, pageId),
+        table: () => this.tableBlock(block)
+      };
+      const fn = map[block.type];
+      return fn ? fn() : '';
+    }
+
+    heading(text, flag) {
+      const badge = Html.badge(flag);
+      if (text) return `<div class="section-head"><h2>${Html.esc(text)}</h2>${badge}</div>`;
+      return badge ? `<div class="section-head">${badge}</div>` : '';
+    }
+
+    textBlock(block) {
+      return `<section class="card block block-text">
+  ${this.heading(block.heading, block.flag)}
+  <div class="block-body">${this.text.paragraphs(block.text || '')}</div>
+</section>`;
+    }
+
+    fieldsBlock(block, pageId) {
+      const items = Array.isArray(block.items) ? block.items.filter((i) => i && typeof i === 'object') : [];
+      if (!items.length && !block.heading) return '';
+      const rows = items.map((item) => `<div class="field-row">
+  <div class="field-label"><span class="label">${Html.esc(item.label || '')}</span>${Html.badge(item.flag)}</div>
+  <div class="field-value">${this.text.paragraphs(item.text || '')}${this.text.quoteRefPills(item.quoteRefs, pageId)}</div>
+</div>`).join('\n');
+      return `<section class="card block block-fields">
+  ${this.heading(block.heading, block.flag)}
+  <div class="fields-list">${rows}</div>
+</section>`;
+    }
+
+    listBlock(block, pageId) {
+      const items = Array.isArray(block.items) ? block.items : [];
+      if (!items.length && !block.heading) return '';
+      const rows = items.map((raw) => {
+        if (typeof raw === 'string') {
+          return `<li class="list-item"><div class="list-item-body"><p>${this.text.inline(raw)}</p></div></li>`;
+        }
+        if (!raw || typeof raw !== 'object') return '';
+        const tag = raw.tag ? `<span class="tag">${Html.esc(raw.tag)}</span>` : '';
+        const badge = Html.badge(raw.flag);
+        const head = (tag || badge) ? `<div class="list-item-head">${tag}${badge}</div>` : '';
+        return `<li class="list-item">
+  ${head}
+  <div class="list-item-body">${this.text.paragraphs(raw.text || '')}</div>
+  ${this.text.quoteRefPills(raw.quoteRefs, pageId)}
+</li>`;
+      }).filter(Boolean).join('\n');
+      return `<section class="card block block-list">
+  ${this.heading(block.heading, block.flag)}
+  <ul class="item-list">${rows}</ul>
+</section>`;
+    }
+
+    cardsBlock(block, pageId) {
+      const items = Array.isArray(block.items) ? block.items.filter((i) => i && typeof i === 'object') : [];
+      if (!items.length && !block.heading) return '';
+      const cards = items.map((item) => {
+        const tag = item.tag ? `<span class="tag">${Html.esc(item.tag)}</span>` : '';
+        const badge = Html.badge(item.flag);
+        const links = (Array.isArray(item.links) ? item.links : []).map((l) => {
+          if (!l || typeof l !== 'object') return '';
+          const url = Html.safeUrl(l.url);
+          if (!url) return '';
+          const label = l.label || Html.hostOf(url) || url;
+          return `<a class="ext-link" href="${Html.esc(url)}" target="_blank" rel="noopener noreferrer">${Html.esc(label)}</a>`;
+        }).filter(Boolean).join('');
+        return `<article class="item-card">
+  <div class="item-card-head">${item.title ? `<h3>${Html.esc(item.title)}</h3>` : ''}<div class="item-card-tags">${tag}${badge}</div></div>
+  <div class="item-card-body">${this.text.paragraphs(item.body || '')}</div>
+  ${item.meta ? `<div class="item-card-meta">${this.text.inline(item.meta)}</div>` : ''}
+  ${links ? `<div class="item-card-links">${links}</div>` : ''}
+  ${this.text.quoteRefPills(item.quoteRefs, pageId)}
+</article>`;
+      }).join('\n');
+      return `<section class="block block-cards">
+  ${this.heading(block.heading, block.flag)}
+  <div class="cards-grid">${cards}</div>
+</section>`;
+    }
+
+    stepsBlock(block, pageId) {
+      const items = Array.isArray(block.items) ? block.items.filter((i) => i && typeof i === 'object') : [];
+      if (!items.length && !block.heading) return '';
+      const rows = items.map((item, idx) => {
+        const url = Html.safeUrl(item.url);
+        const link = url
+          ? `<p class="step-link"><a class="ext-link" href="${Html.esc(url)}" target="_blank" rel="noopener noreferrer">${Html.esc(Html.hostOf(url) || url)}</a></p>`
+          : '';
+        return `<li class="step-item">
+  <div class="step-num" aria-hidden="true">${idx + 1}</div>
+  <div class="step-body">
+    <div class="step-head"><strong>${Html.esc(item.label || `Step ${idx + 1}`)}</strong>${Html.badge(item.flag)}</div>
+    ${this.text.paragraphs(item.text || '')}
+    ${link}
+    ${this.text.quoteRefPills(item.quoteRefs, pageId)}
+  </div>
+</li>`;
+      }).join('\n');
+      return `<section class="card block block-steps">
+  ${this.heading(block.heading, block.flag)}
+  <ol class="step-list">${rows}</ol>
+</section>`;
+    }
+
+    tableCell(value) {
+      const raw = String(value == null ? '' : value).trim();
+      const url = !/\s/.test(raw) ? Html.safeUrl(raw) : '';
+      if (url) {
+        return `<a class="ext-link" href="${Html.esc(url)}" target="_blank" rel="noopener noreferrer">${Html.esc(Html.hostOf(url) || url)}</a>`;
+      }
+      return this.text.inline(value);
+    }
+
+    tableBlock(block) {
+      const cols = Array.isArray(block.columns) ? block.columns : [];
+      const rows = Array.isArray(block.rows) ? block.rows : [];
+      if (!cols.length && !rows.length && !block.heading) return '';
+      const thead = cols.length
+        ? `<thead><tr>${cols.map((c) => `<th>${Html.esc(c)}</th>`).join('')}</tr></thead>`
+        : '';
+      const tbody = rows.map((r) => {
+        const cells = Array.isArray(r) ? r : [r];
+        return `<tr>${cells.map((c) => `<td>${this.tableCell(c)}</td>`).join('')}</tr>`;
       }).join('');
-      return items ? `<ul class="evidence">${items}</ul>` : '<p class="missing">No quote cited.</p>';
-    }
-  }
-
-  class EmotionRenderer {
-    constructor(store, text) { this.evidence = new Evidence(store); this.text = text; }
-
-    rows(entries, keyField, keyLabel, valueField, valueLabel) {
-      return entries.map((e) => `<div class="emotion">
-  <div class="emotion-key"><div class="label">${keyLabel}</div><strong>${this.text.inline(e[keyField])}</strong></div>
-  <div class="emotion-value"><div class="label">${valueLabel}${e.inference ? ' <span class="inference">inference</span>' : ''}</div><p>${this.text.inline(e[valueField])}</p>${this.evidence.render(e.quotes)}</div>
-</div>`).join('');
-    }
-
-    meanings(list) {
-      if (!list || !list.length) return '';
-      return `<section class="card emotional" id="why-it-matters"><h2>Why it matters to them</h2><p class="muted">The emotional driver under each want, in their own words.</p>${this.rows(list, 'desire', 'Desire', 'meaning', 'Why it matters')}</section>`;
-    }
-
-    pains(list) {
-      if (!list || !list.length) return '';
-      return `<section class="card emotional" id="emotional-pain"><h2>Emotional pain</h2><p class="muted">How each obstacle feels, in their own words.</p>${this.rows(list, 'obstacle', 'Obstacle', 'pain', 'How it feels')}</section>`;
-    }
-
-    transformation(t, withQuotes) {
-      if (!t || !t.from || !t.to) return '';
-      const side = (cls, label, x) => `<div class="tx-side ${cls}"><div class="label">${label}</div><p class="tx-situation">${this.text.inline(x.situation)}</p>${x.feeling ? `<p class="tx-feeling">Feels: ${this.text.inline(x.feeling)}</p>` : ''}${withQuotes ? this.evidence.render(x.quotes) : ''}</div>`;
-      return `<section class="transformation" id="transformation"><div class="label">The transformation</div>
-  <div class="tx-grid">${side('tx-from', 'From', t.from)}<div class="tx-arrow" aria-hidden="true">→</div>${side('tx-to', 'To', t.to)}</div>
-  ${t.statement ? `<p class="tx-statement">${this.text.inline(t.statement)}</p>` : ''}
-  ${withQuotes ? '' : '<p class="muted"><a href="05b-transformation.html">See the quotes behind it</a></p>'}
+      return `<section class="card block block-table">
+  ${this.heading(block.heading, block.flag)}
+  <div class="table-wrap"><table class="data-table">${thead}<tbody>${tbody}</tbody></table></div>
 </section>`;
     }
   }
 
   class Layout {
-    constructor(store) { this.store = store; }
+    constructor(store) {
+      this.store = store;
+    }
 
     title() {
-      const o = this.store.overviewData;
-      return o.audience || o.business || 'Empathy map';
+      const o = this.store.overviewData || {};
+      const m = this.store.marketingData || {};
+      if (o.audience && o.audience !== 'Your audience') return o.audience;
+      return m.business || m.audience || o.audience || o.business || 'Empathy map';
     }
 
     header() {
-      const o = this.store.overviewData;
-      const sub = [o.business, o.created ? `Built ${o.created}` : ''].filter(Boolean).map(Html.esc).join(' · ');
+      const o = this.store.overviewData || {};
+      const m = this.store.marketingData || {};
+      const biz = o.business || m.business || '';
+      const industry = o.industry || m.industry || '';
+      const created = o.created || m.created || '';
+      const sub = [biz, industry, created ? `Built ${created}` : ''].filter(Boolean).map(Html.esc).join(' · ');
       return `<header class="top"><div class="wrap">
   <a class="brand" href="index.html"><span class="brand-kicker">Empathy map</span><span class="brand-name">${Html.esc(this.title())}</span></a>
   ${sub ? `<div class="brand-sub">${sub}</div>` : ''}
 </div></header>`;
     }
 
+    navLink(page, current) {
+      const cls = page.id === current ? ' class="active" aria-current="page"' : '';
+      return `<a href="${page.file}"${cls}>${Html.esc(page.title)}</a>`;
+    }
+
+    navGroupHeading(area) {
+      return area.title.toUpperCase().replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
     nav(current) {
-      const links = PAGES.map((p) => {
-        const label = p.num ? `<span class="num">${p.num}</span> ${Html.esc(p.title)}` : Html.esc(p.title);
-        const cls = p.id === current ? ' class="active" aria-current="page"' : '';
-        return `<a href="${p.file}"${cls}>${label}</a>`;
-      }).join('');
-      return `<nav class="steps" aria-label="Map sections"><div class="wrap">${links}</div></nav>`;
+      const overviewPage = PAGES[0];
+      const groups = AREAS.map((area) => {
+        const links = PAGES.filter((p) => p.area === area.id).map((p) => this.navLink(p, current)).join('');
+        return `<div class="nav-row" data-area="${Html.esc(area.id)}"><span class="nav-group-label">${this.navGroupHeading(area)}</span><div class="nav-links">${links}</div></div>`;
+      }).join('\n  ');
+      return `<nav class="site-nav" aria-label="Site navigation"><div class="wrap">
+  <div class="nav-row nav-overview">${this.navLink(overviewPage, current)}</div>
+  ${groups}
+</div></nav>`;
     }
 
     pager(current) {
       const i = PAGES.findIndex((p) => p.id === current);
-      const prev = PAGES[i - 1], next = PAGES[i + 1];
-      const left = prev ? `<a href="${prev.file}">← ${Html.esc(prev.num ? prev.num + ' ' + prev.title : prev.title)}</a>` : '<span></span>';
-      const right = next ? `<a href="${next.file}">${Html.esc(next.num ? next.num + ' ' + next.title : next.title)} →</a>` : '<span></span>';
+      if (i === -1) return '';
+      const prev = PAGES[i - 1];
+      const next = PAGES[i + 1];
+      const left = prev ? `<a href="${prev.file}">← ${Html.esc(prev.title)}</a>` : '<span></span>';
+      const right = next ? `<a href="${next.file}">${Html.esc(next.title)} →</a>` : '<span></span>';
       return `<div class="pager">${left}${right}</div>`;
     }
 
@@ -216,100 +561,327 @@
     constructor(store) {
       this.store = store;
       this.text = new TextRenderer(store);
-      this.cards = new QuoteCard(this.text);
-      this.emotion = new EmotionRenderer(store, this.text);
+      this.quotes = new QuoteRenderer(store);
+      this.blocks = new BlockRenderer(store, this.text);
     }
 
     render(id) {
       if (id === 'overview') return this.overview();
-      if (id === 'quotes') return this.quotes();
-      return this.step(id);
-    }
-
-    /** Counts distinct quotes cited by a transformation (it reuses quotes from earlier steps). */
-    citedIn(tx) {
-      if (!tx) return 0;
-      const ids = [].concat((tx.from || {}).quotes || [], (tx.to || {}).quotes || [], tx.quotes || []);
-      return new Set(ids.map((id) => String(id).trim().split(/\s+/).pop())).size;
+      return this.contentPage(id);
     }
 
     overview() {
-      const o = this.store.overviewData, t = this.text;
-      const total = this.store.allQuotes();
-      const rows = PAGES.filter((p) => p.num).map((p) => {
-        const n = p.id === '05b' ? this.citedIn(this.store.get('05b').transformation) : this.store.quotesFor(p.id).length;
-        return `<tr><td class="num">${p.num}</td><td><a href="${p.file}">${Html.esc(p.title)}</a></td><td>${Html.esc(p.question)}</td><td class="count">${n ? Html.plural(n, 'quote') : (['00', '07', '08', '09'].includes(p.id) ? 'synthesis' : '0 quotes')}</td></tr>`;
-      }).join('');
-      const chain = (o.chain || []).map((c) => `<li><span class="num">${Html.esc(c.step)}</span> ${t.inline(c.text)}</li>`).join('');
-      const statement = (label, value) => value ? `<div class="statement"><div class="label">${label}</div><p>${t.inline(value)}</p></div>` : '';
+      const o = this.store.overviewData || {};
+      const m = this.store.marketingData || {};
+      const totalQuotes = this.store.allQuotes();
+      const contentPages = PAGES.filter((p) => p.area);
+      const builtCount = contentPages.filter((p) => Boolean(this.store.getPage(p.id))).length;
+      const business = o.business || m.business || '';
+      const industry = o.industry || m.industry || '';
+      const offer = o.offer || m.offer || '';
+      const pills = [];
+      if (business) pills.push(`<span><b>Business</b> ${Html.esc(business)}</span>`);
+      if (industry) pills.push(`<span><b>Industry</b> ${Html.esc(industry)}</span>`);
+      if (offer) pills.push(`<span><b>Offer</b> ${Html.esc(offer)}</span>`);
+      pills.push(`<span><b>${builtCount}</b> of ${contentPages.length} pages built</span>`);
+      if (totalQuotes.length) {
+        pills.push(`<span><b>${totalQuotes.length}</b> ${totalQuotes.length === 1 ? 'quote' : 'quotes'}</span>`);
+      }
+
+      const areaBlocks = AREAS.map((area) => {
+        const areaPages = PAGES.filter((p) => p.area === area.id);
+        const areaBuilt = areaPages.filter((p) => Boolean(this.store.getPage(p.id))).length;
+        const oneLiner = this.store.areaSummary(area.id);
+        const cmd = this.store.commandFor(area.id);
+        const rows = areaPages.map((p) => {
+          const data = this.store.getPage(p.id);
+          const stmt = data && data.statement
+            ? (typeof data.statement === 'string' ? { text: data.statement, flag: '' } : data.statement)
+            : null;
+          const summary = stmt && stmt.text
+            ? `<span class="overview-stmt">${this.text.inline(stmt.text)}</span>${Html.badge(stmt.flag)}`
+            : `<span class="muted">Not built yet — run <code>${Html.esc(cmd)}</code></span>`;
+          return `<li class="overview-row"><a class="overview-page-link" href="${p.file}">${Html.esc(p.title)}</a><div class="overview-page-summary">${summary}</div></li>`;
+        }).join('\n');
+        return `<section class="card overview-area" id="area-${Html.esc(area.id)}">
+  <div class="section-head"><h2>${Html.esc(area.title)}</h2><span class="muted">${areaBuilt} of ${areaPages.length} built</span></div>
+  ${oneLiner ? `<p class="area-summary">${this.text.inline(oneLiner)}</p>` : ''}
+  <ul class="overview-list">${rows}</ul>
+</section>`;
+      }).join('\n');
+
+      const method = o.method
+        ? `<section class="card"><h2>Method</h2>${this.text.paragraphs(o.method)}</section>`
+        : '';
+      const gaps = Array.isArray(o.gaps) && o.gaps.length
+        ? `<section class="card honesty"><h2>Gaps and honesty notes</h2><ul class="notes-list">${o.gaps.map((g) => `<li>${this.text.inline(g)}</li>`).join('')}</ul></section>`
+        : '';
+
       return `<section class="hero">
-  <h1>${Html.esc(o.audience || 'Empathy map')}</h1>
-  ${o.intro ? `<p class="lead">${t.inline(o.intro)}</p>` : ''}
-  <div class="stats"><span>${Html.plural(total.length, 'verbatim quote').replace(/^(\d+)/, '<b>$1</b>')}</span><span>${Html.plural(this.store.speakers(total), 'speaker').replace(/^(\d+)/, '<b>$1</b>')}</span><span><b>${new Set(total.map((q) => Html.hostOf(q.url))).size}</b> source sites</span></div>
+  <div class="kicker">Overview</div>
+  <h1>${Html.esc(o.audience || m.audience || business || 'Empathy map')}</h1>
+  ${o.intro ? `<p class="lead">${this.text.inline(o.intro)}</p>` : ''}
+  <div class="stats">${pills.join('')}</div>
 </section>
-${this.emotion.transformation(this.store.get('05b').transformation, false)}
-${o.usp ? `<section class="usp"><div class="label">USP</div><p>${t.inline(o.usp)}</p></section>` : ''}
-<section class="card"><h2>The essence</h2>${t.paragraphs(o.essence)}${o.topThree && o.topThree.length ? '<h3>Top three</h3>' + t.list(o.topThree, true) : ''}</section>
-<section class="grid2">${statement('Topic', o.topic)}${statement('Offer', o.offer)}${statement('Five-second test', o.fiveSecond)}</section>
-${chain ? `<section class="card"><h2>The chain in one screen</h2><ol class="chain">${chain}</ol></section>` : ''}
-<section class="card"><h2>Read it in order</h2><table class="toc"><thead><tr><th>#</th><th>Step</th><th>What it answers</th><th>Evidence</th></tr></thead><tbody>${rows}</tbody></table><p class="muted">There's no 06, same as the method.</p></section>
-${o.method ? `<section class="card"><h2>Method</h2>${t.paragraphs(o.method)}</section>` : ''}
-${o.gaps && o.gaps.length ? `<section class="card honesty"><h2>Gaps and honesty notes</h2>${t.list(o.gaps)}</section>` : ''}`;
+${areaBlocks}
+${method}
+${gaps}`;
     }
 
-    step(id) {
-      const page = PAGES.find((p) => p.id === id) || PAGES[1];
-      const s = this.store.get(page.id), t = this.text;
-      const quotes = this.store.quotesFor(page.id);
-      const themes = (s.themes || []).filter((th) => (th.quotes || []).length);
-      const ranking = themes.length ? `<section class="card"><h2>Theme ranking</h2><table class="toc"><thead><tr><th>#</th><th>Theme</th><th>Excerpts</th><th>Speakers</th></tr></thead><tbody>${themes.map((th, i) => `<tr><td class="num">${i + 1}</td><td><a href="#theme-${i + 1}">${Html.esc(th.title)}</a></td><td class="count">${th.quotes.length}</td><td class="count">${this.store.speakers(th.quotes)}</td></tr>`).join('')}</tbody></table></section>` : '';
-      const themeHtml = themes.map((th, i) => `<section class="theme" id="theme-${i + 1}"><h2>${i + 1}. ${Html.esc(th.title)} <span class="muted">${Html.plural(th.quotes.length, 'excerpt')}</span></h2>${th.note ? `<p class="muted">${t.inline(th.note)}</p>` : ''}${th.quotes.map((q) => this.cards.render(Object.assign({ step: page.id, theme: th.title }, q), false)).join('')}</section>`).join('');
-      const sections = (s.sections || []).map((sec) => `<section class="card"><h2>${Html.esc(sec.heading)}</h2>${t.paragraphs(sec.text)}</section>`).join('');
-      const table = s.table && s.table.rows ? `<section class="card"><table class="toc"><thead><tr>${(s.table.columns || []).map((c) => `<th>${Html.esc(c)}</th>`).join('')}</tr></thead><tbody>${s.table.rows.map((r) => `<tr>${r.map((c) => `<td>${t.inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></section>` : '';
-      const empty = !s.essence && !quotes.length && !sections && !s.transformation ? '<section class="card"><p class="muted">This step hasn\'t been written yet.</p></section>' : '';
-      return `<section class="hero"><div class="kicker">Step ${page.num}${s.status ? ' · ' + Html.esc(s.status) : ''}</div><h1>${Html.esc(page.title)}</h1><p class="lead">${Html.esc(page.question)}</p>${quotes.length ? `<div class="stats"><span>${Html.plural(quotes.length, 'quote').replace(/^(\d+)/, '<b>$1</b>')}</span><span>${Html.plural(this.store.speakers(quotes), 'speaker').replace(/^(\d+)/, '<b>$1</b>')}</span></div>` : ''}</section>
-${s.essence ? `<section class="card"><h2>The essence</h2>${t.paragraphs(s.essence)}${s.topThree && s.topThree.length ? '<h3>Top three</h3>' + t.list(s.topThree, true) : ''}</section>` : ''}
-${s.summary && s.summary.length ? `<section class="card"><h2>Summary</h2>${t.list(s.summary, true)}</section>` : ''}
-${this.emotion.transformation(s.transformation, true)}${this.emotion.pains(s.pains)}${this.emotion.meanings(s.meanings)}
-${empty}${sections}${table}${ranking}${themeHtml}`;
+    contentPage(id) {
+      const page = this.store.pageMeta(id);
+      if (!page) {
+        return '<section class="card not-built"><h1>Page not found</h1><p class="muted">This page is not part of the site map.</p></section>';
+      }
+      const area = this.store.areaMeta(page.area);
+      const data = this.store.getPage(page.id);
+      const cmd = this.store.commandFor(page.area);
+
+      const kickerParts = [area ? area.title : ''];
+      if (data && data.built) kickerParts.push(`Built ${data.built}`);
+      const kicker = kickerParts.filter(Boolean).join(' · ');
+
+      if (!data) {
+        return `<section class="hero">
+  <div class="kicker">${Html.esc(kicker)}</div>
+  <h1>${Html.esc(page.title)}</h1>
+  <p class="page-question">${Html.esc(page.question)}</p>
+</section>
+<section class="card not-built">
+  <p class="muted">Not built yet. Run <code>${Html.esc(cmd)}</code> to build this page.</p>
+</section>`;
+      }
+
+      const stmtObj = typeof data.statement === 'string'
+        ? { text: data.statement, flag: '' }
+        : (data.statement && typeof data.statement === 'object' ? data.statement : { text: '', flag: '' });
+
+      const landingBar = page.id === 'mc-landing'
+        ? `<section class="card export-bar">
+  <div><div class="label">Standalone landing page</div><p>Publishable HTML with inline styles, zero scripts, and zero external requests.</p></div>
+  <a class="action-btn" href="landing.html">Open landing.html →</a>
+</section>`
+        : '';
+
+      const exploreHtml = this.exploreSection(data.explore, page.id);
+      const notesHtml = this.notesSection(data.notes);
+
+      return `<section class="hero">
+  <div class="kicker">${Html.esc(kicker)}</div>
+  <h1>${Html.esc(page.title)}</h1>
+  <p class="page-question">${Html.esc(page.question)}</p>
+</section>
+<section class="main-statement" aria-label="Main statement">
+  <div class="statement-meta"><span class="label">Main statement</span>${Html.badge(stmtObj.flag)}</div>
+  <p class="statement-text">${this.text.inline(stmtObj.text || '')}</p>
+</section>
+${this.quotes.renderEvidence(page.id, data)}
+${landingBar}
+${this.blocks.renderAll(data.blocks, page.id)}
+${exploreHtml}
+${notesHtml}`;
     }
 
-    quotes() {
-      const all = this.store.allQuotes();
-      const options = PAGES.filter((p) => this.store.quotesFor(p.id).length)
-        .map((p) => `<option value="${p.id}">${p.num} ${Html.esc(p.title)}</option>`).join('');
-      return `<section class="hero"><h1>All quotes</h1><p class="lead">Every verbatim quote in the map, with its source. Search by any word, or filter by step.</p></section>
-<section class="filters" role="search">
-  <input id="q" type="search" placeholder="Search quotes, sources, themes…" aria-label="Search quotes">
-  <select id="step" aria-label="Filter by step"><option value="">All steps</option>${options}</select>
-  <span id="count" class="muted">${Html.plural(all.length, 'quote')}</span>
-</section>
-<section id="quote-list">${all.map((q) => this.cards.render(q, true)).join('')}</section>`;
+    exploreSection(explore, pageId) {
+      const items = Array.isArray(explore) ? explore.filter(Boolean) : [];
+      if (!items.length) return '';
+      const rows = items.map((raw) => {
+        if (typeof raw === 'string') {
+          return `<li><p>${this.text.inline(raw)}</p></li>`;
+        }
+        return `<li><p>${this.text.inline(raw.text || '')}</p>${this.text.quoteRefPills(raw.quoteRefs, pageId)}</li>`;
+      }).join('\n');
+      return `<section class="card explore-section" aria-labelledby="explore-heading">
+  <div class="section-head"><h2 id="explore-heading">Worth exploring</h2><span class="badge badge-exploratory">Exploratory: not proven yet</span></div>
+  <ul class="explore-list">${rows}</ul>
+</section>`;
+    }
+
+    notesSection(notes) {
+      const list = Array.isArray(notes) ? notes.filter((n) => String(n || '').trim()) : [];
+      if (!list.length) return '';
+      return `<section class="card honesty notes-section">
+  <h2>Notes</h2>
+  <ul class="notes-list">${list.map((n) => `<li>${this.text.inline(n)}</li>`).join('')}</ul>
+</section>`;
     }
   }
 
-  class QuoteFilter {
-    constructor(doc) { this.doc = doc; }
+  class LandingPage {
+    static CSS = `
+:root{--ink:#0c1015;--ink-2:#334155;--muted:#64748b;--paper:#ffffff;--bg:#f6f7f8;--line:#e1e3e5;--lime:#ccf541;--lime-soft:#f3fccf;--radius:14px;--font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--display:"Archivo","Helvetica Neue",Arial,system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--font);overflow-x:clip}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:3px;text-underline-offset:3px}
+a:hover{background:var(--lime-soft)}
+a:focus-visible,input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.hero{background:var(--paper);border-bottom:1px solid var(--line);padding:56px 0 48px}
+.kicker,.label{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--display);font-size:clamp(30px,6vw,48px);line-height:1.1;letter-spacing:-.03em;margin:10px 0 16px;overflow-wrap:anywhere}
+h2{font-family:var(--display);font-size:clamp(22px,4vw,28px);line-height:1.2;letter-spacing:-.02em;margin:0 0 14px;overflow-wrap:anywhere}
+h3{font-size:18px;line-height:1.35;margin:0 0 6px;overflow-wrap:anywhere}
+.subhead{font-size:19px;color:var(--ink-2);margin:0 0 24px;max-width:640px;overflow-wrap:anywhere}
+.btn{display:inline-block;background:var(--lime);color:var(--ink);text-decoration:none;font-weight:700;font-size:16px;padding:12px 22px;border-radius:999px;border:1px solid var(--ink);cursor:pointer}
+.btn:hover{background:#bfe92f}
+main{padding:28px 0 48px}
+.section{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin:18px 0;overflow-wrap:anywhere}
+.section p{margin:0 0 12px}
+.section p:last-child{margin-bottom:0}
+.proof-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px;margin-top:12px}
+.quote{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0}
+.quote blockquote{margin:0 0 8px;font-size:16px;line-height:1.55}
+.quote blockquote::before{content:"\\201C"}
+.quote blockquote::after{content:"\\201D"}
+.quote cite{display:block;font-style:normal;font-size:13px;font-weight:600;color:var(--muted)}
+.objection{padding:14px 0;border-top:1px solid var(--line)}
+.objection:first-of-type{border-top:0;padding-top:4px}
+.offer-box{background:var(--paper);border:2px solid var(--ink)}
+.cta-box{background:var(--lime-soft);border-color:#dcef9c}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;list-style:none;margin:16px 0 22px;padding:0;counter-reset:step}
+.steps li{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px;counter-increment:step}
+.steps li::before{content:"Step " counter(step);display:block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+form{display:grid;gap:14px;margin-top:14px}
+.field{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:600}
+.field input,.field textarea{width:100%;font:inherit;font-weight:400;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+.connect-note{margin-top:18px;padding:12px 14px;border-radius:10px;background:#fffbeb;border:1px solid #fde68a;border-left:4px solid #f59e0b;font-size:14px;color:var(--ink-2)}
+@media (max-width:640px){.wrap{padding:0 16px}.hero{padding:36px 0 32px}.section{padding:18px 16px}.steps{grid-template-columns:1fr}}
+`.trim();
 
-    bind() {
-      const input = this.doc.getElementById('q'), select = this.doc.getElementById('step');
-      if (!input || !select) return;
-      const apply = () => this.apply(input.value, select.value);
-      input.addEventListener('input', apply);
-      select.addEventListener('change', apply);
+    constructor(store) {
+      this.store = store;
     }
 
-    apply(query, step) {
-      const words = String(query || '').toLowerCase().split(/\s+/).filter(Boolean);
-      let shown = 0;
-      for (const card of this.doc.querySelectorAll('#quote-list .quote')) {
-        const hay = card.getAttribute('data-search') || '';
-        const ok = (!step || card.getAttribute('data-step') === step) && words.every((w) => hay.includes(w));
-        card.hidden = !ok;
-        if (ok) shown += 1;
+    paragraphs(value) {
+      const items = Array.isArray(value)
+        ? value
+        : String(value || '').split(/\n\s*\n/);
+      return items.filter((p) => String(p || '').trim())
+        .map((p) => `<p>${Html.esc(p).replace(/\n/g, '<br>')}</p>`).join('\n');
+    }
+
+    proofSection(proofRefs) {
+      const cards = (Array.isArray(proofRefs) ? proofRefs : []).map((ref) => {
+        const resolved = this.store.resolveQuote(ref);
+        if (!resolved || !resolved.quote) return '';
+        const q = resolved.quote;
+        return `<figure class="quote"><blockquote>${Html.esc(q.text)}</blockquote><cite>${Html.esc(q.platform || 'Public post')}</cite></figure>`;
+      }).filter(Boolean);
+      if (!cards.length) return '';
+      return `<section class="section" aria-labelledby="proof-heading">
+  <h2 id="proof-heading">In their own words</h2>
+  <div class="proof-grid">${cards.join('\n')}</div>
+</section>`;
+    }
+
+    objectionsSection(objections) {
+      const list = Array.isArray(objections) ? objections.filter((o) => o && typeof o === 'object') : [];
+      if (!list.length) return '';
+      const items = list.map((o) => `<div class="objection">
+  <h3>${Html.esc(o.objection || '')}</h3>
+  <p>${Html.esc(o.answer || '')}</p>
+</div>`).join('\n');
+      return `<section class="section" aria-labelledby="objections-heading">
+  <h2 id="objections-heading">Common questions</h2>
+  ${items}
+</section>`;
+    }
+
+    offerSection(offer) {
+      if (!offer || typeof offer !== 'object') return '';
+      const heading = String(offer.heading || '').trim();
+      const body = this.paragraphs(offer.text);
+      if (!heading && !body) return '';
+      return `<section class="section offer-box" aria-labelledby="offer-heading">
+  ${heading ? `<h2 id="offer-heading">${Html.esc(heading)}</h2>` : ''}
+  ${body}
+</section>`;
+    }
+
+    ctaAndFormSection(data) {
+      const cta = (data.cta && typeof data.cta === 'object') ? data.cta : {};
+      const form = (data.form && typeof data.form === 'object') ? data.form : {};
+      const steps = (Array.isArray(cta.steps) ? cta.steps : [])
+        .map((s) => `<li>${Html.esc(s)}</li>`).join('');
+      const fields = Array.isArray(form.fields) && form.fields.length ? form.fields : [
+        { name: 'name', label: 'Your name', type: 'text' },
+        { name: 'email', label: 'Email address', type: 'email' },
+        { name: 'message', label: 'How can we help?', type: 'textarea' }
+      ];
+      const inputs = fields.map((f, idx) => {
+        const id = `field-${idx + 1}`;
+        const name = Html.esc((f && f.name) || id);
+        const label = Html.esc((f && (f.label || f.name)) || 'Field');
+        const type = Html.safeInputType(f && f.type);
+        const ctrl = type === 'textarea'
+          ? `<textarea id="${id}" name="${name}" rows="4"></textarea>`
+          : `<input id="${id}" name="${name}" type="${type}">`;
+        return `<label class="field" for="${id}"><span>${label}</span>${ctrl}</label>`;
+      }).join('\n');
+      const note = data.connectNote || 'Connect this form before publishing: set the form action attribute to a form handler or your email tool, then remove this note.';
+      const btnText = form.button || cta.button || 'Get in touch';
+      return `<section class="section cta-box" id="get-started" aria-labelledby="cta-heading">
+  <h2 id="cta-heading">${Html.esc(cta.heading || 'How to get started')}</h2>
+  ${steps ? `<ol class="steps">${steps}</ol>` : ''}
+  <!-- HOW TO CONNECT THIS FORM: ${Html.safeComment(note)} -->
+  <form method="post">
+    ${inputs}
+    <div><button class="btn" type="submit">${Html.esc(btnText)}</button></div>
+  </form>
+  <aside class="connect-note"><strong>Before you publish:</strong> ${Html.esc(note)}</aside>
+</section>`;
+    }
+
+    render() {
+      const page = this.store.getPage('mc-landing');
+      const data = page && page.landing && typeof page.landing === 'object' ? page.landing : null;
+      const m = this.store.marketingData || {};
+      const o = this.store.overviewData || {};
+      const business = m.business || o.business || '';
+      if (!data) {
+        return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sales landing page</title>
+  <link rel="icon" href="data:,">
+  <style>${LandingPage.CSS}</style>
+</head>
+<body>
+  <main class="wrap"><section class="section"><h1>Sales landing page</h1><p>Not built yet. Run /marketing to write this page.</p></section></main>
+</body>
+</html>`;
       }
-      const count = this.doc.getElementById('count');
-      if (count) count.textContent = `${shown} quote${shown === 1 ? '' : 's'}`;
+      const ctaBtn = (data.cta && data.cta.button) || (data.form && data.form.button) || 'Get in touch';
+      const title = [data.headline, business].filter(Boolean).join(' · ') || 'Sales landing page';
+      const storyHtml = this.paragraphs(data.story);
+      return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${Html.esc(title)}</title>
+  <link rel="icon" href="data:,">
+  <style>${LandingPage.CSS}</style>
+</head>
+<body>
+  <header class="hero"><div class="wrap">
+    ${business ? `<div class="kicker">${Html.esc(business)}</div>` : ''}
+    <h1>${Html.esc(data.headline || '')}</h1>
+    ${data.subhead ? `<p class="subhead">${Html.esc(data.subhead)}</p>` : ''}
+    <a class="btn" href="#get-started">${Html.esc(ctaBtn)}</a>
+  </div></header>
+  <main class="wrap">
+    ${storyHtml ? `<section class="section" aria-label="Story">${storyHtml}</section>` : ''}
+    ${this.proofSection(data.proof)}
+    ${this.objectionsSection(data.objections)}
+    ${this.offerSection(data.offer)}
+    ${this.ctaAndFormSection(data)}
+  </main>
+</body>
+</html>`;
     }
   }
 
@@ -332,7 +904,6 @@ ${empty}${sections}${table}${ranking}${themeHtml}`;
       app.innerHTML = this.render(pageId);
       const page = PAGES.find((p) => p.id === pageId);
       this.doc.title = `${page && page.id !== 'overview' ? page.title + ' · ' : ''}${this.layout.title()} · Empathy map`;
-      if (pageId === 'quotes') new QuoteFilter(this.doc).bind();
       const hash = (root.location && root.location.hash || '').slice(1);
       const target = hash && this.doc.getElementById(decodeURIComponent(hash));
       if (target && target.scrollIntoView) target.scrollIntoView();
@@ -341,7 +912,7 @@ ${empty}${sections}${table}${ranking}${themeHtml}`;
 
   const store = new MapStore();
   root.EmpathyMap = store;
-  root.EmpathySiteKit = { PAGES, CREDIT, MapStore, EmpathySite, Html };
+  root.EmpathySiteKit = { AREAS, PAGES, STAGES, CREDIT, MapStore, EmpathySite, LandingPage, Html };
   if (root.document && root.document.addEventListener) {
     root.document.addEventListener('DOMContentLoaded', () => new EmpathySite(store, root.document).mount());
   }

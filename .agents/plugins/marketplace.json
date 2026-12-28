@@ -1,11 +1,12 @@
 {
-  "name": "praxeic-empathy-map",
+  "name": "praxeic",
   "interface": {
     "displayName": "Empathy Map by Praxeic"
   },
   "plugins": [
     {
       "name": "empathy-map",
+      "version": "0.3.0",
       "source": {
         "source": "local",
         "path": "./"

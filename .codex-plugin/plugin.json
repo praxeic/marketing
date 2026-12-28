@@ -1,16 +1,17 @@
 {
   "name": "empathy-map",
-  "version": "0.2.1",
-  "description": "Know exactly what to say to get your customers to want to buy your stuff. It collects what your customers already say on public pages, word for word with a link to every source, and turns it into an empathy map you can browse as a small local website. Then it writes or checks your copy and cites the quotes behind every point.",
+  "version": "0.3.0",
+  "description": "Know exactly what to say to get your customers to want to buy your stuff. It builds one local website across four areas—Buyer's Journey, Competitive Analysis, Offer, and Marketing Copy—from verbatim public quotes with source links and dates, plus a publishable standalone sales landing page.",
   "license": "Apache-2.0",
-  "repository": "https://github.com/merchantprotocol/praxeic-empathy-map",
+  "repository": "https://github.com/praxeic/marketing",
   "keywords": [
     "empathy map",
+    "buyer's journey",
+    "competitive analysis",
     "customer research",
+    "offer",
     "marketing",
     "voice of customer",
-    "ICP",
-    "USP",
     "copywriting"
   ],
   "author": {
@@ -22,24 +23,25 @@
   "interface": {
     "displayName": "Empathy Map",
     "shortDescription": "Know exactly what to say",
-    "longDescription": "Know exactly what to say to get your customers to want to buy your stuff. Empathy Map researches what your customers already say in public about the products and services they pay for in your category, and turns it into a map you can act on. It follows one method in order: ICP, category spend, loves, hates, wants and why they matter, obstacle and how it feels, the from-to transformation, market gap, then a USP, topic and offer, plus content topics. Every quote is copied word for word from a public page and keeps its source link, platform and date. The map is saved as Markdown files in your project, with a small website that opens straight from disk so you can browse each step and search every quote. Later, ask it to write an ad, headline or email, or to check a page of copy against what your customer actually says, and it cites the quotes behind every point. It uses only your AI's own web search; it has no account, no server and collects no data.",
+    "longDescription": "Know exactly what to say to get your customers to want to buy your stuff. Empathy Map builds one local website across four areas—Buyer's Journey, Competitive Analysis, Offer, and Marketing Copy—so you can see what buyers actually say, how competitors position and advertise, and how to turn that proof into copy that sells. Run /empathy-map to research 14 Buyer's Journey questions from public pages and 8 Competitive Analysis questions across public ad libraries, social feeds, websites and funnels. Every page opens with one tailored main statement, verbatim quotes with source links and dates underneath, and 1–3 focused Worth exploring angles. Then run /marketing to build your Offer (core offer and Big Domino belief statement, Headline Generator variables, 8–10 headlines across hot, warm and cold audiences, benefits, friend-text CTAs, and a 3-message offer drop) and Marketing Copy (mission, elevator pitch, story, CTA, 5-stage buyer's journey messaging, a 3-stage story ads funnel from cold value to warm lead magnet to hot offer, a standalone sales landing page with zero external requests, a week of 7 social posts, and 3–5 welcome emails). No map yet? /marketing offers to run /empathy-map first or walks through a short resumable interview. You can also ask it to write or check any piece of copy against your saved map. Everything stays local in your project folder with no account, no server and no tracking.",
     "developerName": "Praxeic",
     "category": "Productivity",
     "capabilities": [
-      "Research customers from public quotes",
-      "Build an empathy map",
-      "Find the market gap and USP",
-      "Write a topic and offer",
-      "Build a local website of the map",
-      "Write or check copy against the map"
+      "Research Buyer's Journey from public quotes",
+      "Analyze competitors, ads and funnels",
+      "Build a core offer, headlines and offer drop",
+      "Write a 3-stage story ads funnel",
+      "Generate full marketing copy and emails",
+      "Export a standalone sales landing page",
+      "Write or check copy against your map"
     ],
     "websiteURL": "https://free-ai-employee.praxeic.com/?utm_source=chatgpt_plugin",
     "supportURL": "https://placeholder.invalid/empathy-map/support",
     "privacyPolicyURL": "https://placeholder.invalid/empathy-map/privacy",
     "termsOfServiceURL": "https://placeholder.invalid/empathy-map/terms",
     "defaultPrompt": [
-      "Build an empathy map for my business.",
-      "Write an ad from my empathy map.",
+      "Build an empathy map and competitive analysis for my business.",
+      "Write my offer and marketing copy from my empathy map.",
       "Check this page against my empathy map."
     ],
     "brandColor": "#0C1015"

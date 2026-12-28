@@ -1,23 +1,24 @@
 {
-  "name": "praxeic-empathy-map",
+  "name": "praxeic",
   "owner": {
     "name": "Praxeic",
     "url": "https://free-ai-employee.praxeic.com/?utm_source=claude_plugin"
   },
   "metadata": {
-    "description": "Know exactly what to say to get your customers to want to buy your stuff. Empathy Map by Praxeic turns your customers' own public words into an empathy map and copy that cites them.",
-    "version": "0.2.1"
+    "description": "Know exactly what to say to get your customers to want to buy your stuff. Empathy Map by Praxeic turns public customer words and competitor research into one four-area local site covering Buyer's Journey, Competitive Analysis, Offer, and Marketing Copy.",
+    "version": "0.3.0"
   },
   "plugins": [
     {
       "name": "empathy-map",
       "source": "./",
-      "description": "Know exactly what to say to get your customers to want to buy your stuff. It builds an empathy map from your customers' own words on public pages, then writes or checks copy against it.",
-      "version": "0.2.1",
+      "description": "Know exactly what to say to get your customers to want to buy your stuff. Researches your Buyer's Journey and Competitive Analysis from public pages, then writes your Offer, Marketing Copy, and standalone sales landing page citing the quotes behind every point.",
+      "version": "0.3.0",
       "category": "marketing",
       "keywords": [
         "empathy map",
-        "customer research",
+        "buyer's journey",
+        "competitive analysis",
         "marketing"
       ]
     }

@@ -1,82 +1,60 @@
-<sub>[Index](README.md) · [00 ICP →](00-ICP.md)</sub>
-
 # Independent coffee shop owners Empathy Map
 
-Independent coffee shop owners in the US pay for card processing and a POS, payroll and scheduling apps, and an accountant at tax time, but the biggest cost they carry is their own unpaid time. They love tools that just work during a rush and let them see the numbers from anywhere. They hate updates that take those numbers away, money held with no human to call, and payroll taxes done wrong. They want a shop they're proud of that doesn't eat their family time, and live numbers to make decisions now. What stops them is margins too thin to build a cushion, so the owner becomes the cushion and finds out too late. The gap is a money partner that tells them every week, in plain words, whether the shop is OK and can pay them. Built 2026-12-26 from 79 verbatim public quotes (10 added on 2026-12-27 through a browser from Reddit and Trustpilot).
+**Business:** Weekly Shop Check (fictional sample business) · **Industry:** Independent coffee shops / local specialty cafes (US) · **Offer:** Fictional sample offer: a weekly plain-words bookkeeping and cash-flow check built from the POS and payroll data a coffee shop already uses, answering if the shop is OK and can pay the owner.
+**Built:** 2026-12-27 · **Website:** open `site/index.html`
 
-## The transformation (FROM → TO, in their words)
+Independent coffee shop owners in the US run tight single-location shops where they wear every hat—barista, scheduler, janitor, and unpaid bookkeeper. They already pay for POS systems, card processing, scheduling apps, and year-end accountants, love tools that work reliably during a rush and show numbers from anywhere, and hate updates that hide clear dollar figures, frozen funds with no human to call, and botched payroll taxes. Rising bean and supply costs make the cash-flow gap urgent right now, while real hospitality accounting competitors (MarginEdge, Restaurant365, RASI, and The Fork CPAs) focus mainly on multi-unit restaurants, quote-gated demos, or $950+/month retainers—leaving room for a plain-words weekly shop check built for one-shop cafe owners.
 
-**FROM:** Everything runs through the owner: more hours than the whole staff, numbers seen only when it's already sinking, barely keeping their head above water. Feels: Exhausted and trapped, to the point of loathing the dream (05 O02).
+## Areas
 
-**TO:** The shop runs and the owner can see the day's numbers from anywhere, with time for family, doing the part of the work they love. Feels: Free and proud: "I am proud of what I built" and "I love creating fun little drinks" (04 W10, 05b T01).
+- **Buyer's Journey** (`BUYERS-JOURNEY.md`): Owners become the unpaid cushion because margins are thin and warnings arrive months too late; they want weekly clarity that the shop is healthy and can pay them, without giving up their evenings or love of the craft.
+- **Competitive Analysis** (`COMPETITIVE-ANALYSIS.md`): Four real US hospitality competitors (MarginEdge, Restaurant365, RASI, The Fork CPAs) target growing restaurant groups via demo-gated funnels and food-cost ads, leaving single-unit coffee shop owners and the owner-paycheck angle open.
+- **Offer** (`OFFER.md`, built with `/marketing`): one focused slice for one-shop owners: a Monday note with a pay-yourself line, free setup and a four-week trial, read-only and no lock-in.
+- **Marketing Copy** (`MARKETING-COPY.md`, built with `/marketing`): mission, pitch, story, call to action, five-stage messaging, a three-stage story ads funnel, seven posts and four welcome emails. The publishable sales page is `site/landing.html`.
 
-> From "it has taken your life" to "I was reviewing daily numbers just now while at a hockey rink".
+Weekly Shop Check is fictional, so everything it does or offers is flagged inference. Run `/marketing` again and it skips every existing file and writes nothing.
 
-## Topic, offer and five-second test
+## Buyer's Journey at a glance
 
-**USP:** Know every week if your shop is OK and can pay you, without becoming your own bookkeeper.
-
-**Topic:** For independent coffee shop owners: how to see your real numbers every week and pay yourself, without the shop taking your life.
-
-**Offer (proposal):** books kept from the POS and payroll data they already have, plus a weekly one-screen answer to "are we OK, and can I pay myself this week", a quarterly payroll-tax check, and an early warning for the slow season. See [08](08-USP.md).
-
-**Five-second test:** We tell you every week if your coffee shop can pay you.
-
-## The essence
-
-Owners carry the shop on their own unpaid time because margins are too thin to build a cushion, and they find out too late. They want live numbers and their evenings back, in a shop they're proud of.
-
-**Top three**
-1. **The owner is the cushion.** “I have worked more hours than the rest of the staff combined. I have gotten up before the sun 309 of the last 314 days.” (05 O01)
-2. **They find out too late.** “After about 10 months or so, we just thought we are continuing to sink, so that is the only reason we’ve decided to pull the plug here.” (05 O17)
-3. **They love seeing the numbers from anywhere.** “I was reviewing daily numbers just now while at a hockey rink waiting for a game to start, when I started this review!” (02 L01)
-
-## The chain in one screen
-
-- **01** They already pay for processing, POS and payroll apps, but the biggest cost is their own unpaid time (01 S09, 01 S11).
-- **02** They love tools that just work and show the numbers from anywhere: "reviewing daily numbers just now while at a hockey rink" (02 L01).
-- **03** They hate updates that take numbers away (03 H05), money held with no human to call (03 H01), and payroll taxes done wrong (03 H03).
-- **04** They want a shop they're proud of (04 W10), family time (04 W06), and live numbers to decide now (04 W02).
-- **05** Margins are too thin to build a cushion, so the owner becomes the cushion: "it has taken your life" (05 O02, 05 O07).
-- **05b** From "it has taken your life" (05 O02) to "I love creating fun little drinks" (05b T01).
-- **07** Nothing they pay for tells them early, in plain words, whether the month is working (05 O17).
-- **08** We tell you every week if your coffee shop can pay you.
-
-## Read it in order
-
-| # | Step | What it answers | Evidence |
+| id | Page | Statement | Own quotes |
 |---|---|---|---|
-| 00 | [ICP](00-ICP.md) | Who exactly are we researching? | PROPOSED |
-| 01 | [Category spend](01-category-spend.md) | What do they already pay for? | 13 |
-| 02 | [Loves](02-loves.md) | What do they love about it? | 12 |
-| 03 | [Hates](03-hates.md) | What do they hate about it? | 14 |
-| 04 | [Wants and meaning](04-wants.md) | What do they want, and why does it matter? | 16 |
-| 05 | [Obstacle and pain](05-obstacle.md) | What stops them, and how does it feel? | 22 |
-| 05b | [Transformation](05b-transformation.md) | From what, to what? | 2 new + reused |
-| 07 | [Market gap](07-market-gap.md) | What's missing? | synthesis |
-| 08 | [USP, topic, offer](08-USP.md) | What must the solution be? | synthesis |
-| 09 | [Content topics](09-content-topics.md) | What to publish first? | 12 topics |
+| bj-01 | Audience profile | Independent US coffee shop owners are hands-on owner-operators—often couples running a single neighborhood shop with a small staff on razor-thin margins—who wear the bookkeeper hat themselves because they cannot afford a back-office team. | 6 |
+| bj-02 | Surface desire | Out loud, independent coffee shop owners say they want real-time sales and labor numbers they can act on today, enough cash reserve to cover rent and payroll, and practical help deciding what to staff and spend. | 9 |
+| bj-03 | Who they want to become | They want to become proud, creative cafe owners who host a beloved neighborhood gathering place and steer the shop in 10 to 20 focused hours a week while still making it to family dinners and kids games. | 7 |
+| bj-04 | The transformation | The transformation Weekly Shop Check (fictional) speaks to is moving from a shop that has swallowed the owner alive with late-night guesswork to a sustainable cafe whose numbers they can trust in minutes from anywhere. | 5 |
+| bj-05 | The obstacle | Thin cafe margins, volatile seasonal swings, and rising costs leave no financial cushion, so owners find out too late that the shop is sinking and end up covering the gap with their own unpaid hours, personal savings, or emergency debt. | 9 |
+| bj-06 | How it feels, how long | Being stuck feels like an exhausting purgatory that strains marriage and personal survival—and owners describe it dragging on for 10 months or two full years, and hitting even owners who have been open for over a decade. | 8 |
+| bj-07 | Why now | The problem is urgent right now because soaring green-bean and packaging tariffs, cash-flow squeezes, and fragile customer price tolerance mean a single unmonitored quarter can force an owner off payroll or toward a second job. | 6 |
+| bj-08 | Cost of inaction | If nothing changes, owners spend the next 6 months stopping their own pay and taking emergency debt—and over 6 years risk closing the shop, draining savings, and watching a dream wreck their health and marriage. | 2 |
+| bj-09 | What they spend on now | Independent coffee shop owners already spend money on POS hardware, card processing, scheduling and payroll apps, year-end accountants, wholesale supplies, and survival loans—while carrying bookkeeping mostly on their own unpaid time. | 7 |
+| bj-10 | What they love | Owners love money and operations tools that work reliably during a rush, save time for a busy operator, and let them check daily numbers and payroll from anywhere—even from a hockey rink. | 10 |
+| bj-11 | What they hate | They hate software updates that strip away clear dollar numbers or break the counter during a rush, frozen funds with no human to call, botched payroll taxes that trigger late fees, and expensive accountants who still fail to deliver. | 14 |
+| bj-12 | Market gap | Existing POS apps record sales, payroll apps move wages, and accountants show up after tax damage—leaving a wide gap for a plain-words weekly money partner built for single-shop coffee owners rather than multi-unit restaurant groups. | 0 |
+| bj-13 | What they actually want | Underneath requests for dashboards or bookkeepers, coffee shop owners actually want weekly certainty that their shop is healthy and can pay them—without losing their evenings, their marriage, or the craft they opened for. | 0 |
+| bj-14 | Our USP | Weekly Shop Check (fictional sample business) reads the POS and payroll tools an independent coffee shop already uses to deliver one plain-words weekly check—telling the owner if the shop is healthy and can pay them, without making them become their own bookkeeper. | 0 |
 
-There's no 06, same as the method.
+## Competitive Analysis at a glance
+
+| id | Page | Statement | Own quotes |
+|---|---|---|---|
+| ca-01 | Competitors | Four real US restaurant bookkeeping and back-office competitors—MarginEdge, Restaurant365, RASI, and The Fork CPAs—all frame the buyer as a growth-minded restaurant operator drowning in invoices and delayed P&Ls, leaving single-unit independent coffee shop owners who simply want to know if the shop can pay them underserved. | 5 |
+| ca-02 | Social by stage | Across public YouTube channels, podcasts, blogs, and social bios, competitors publish heavily at Problem Aware and Solution Aware (operator stories, food-cost tips, accounting guides) and Offer Aware product demos, leaving Totally Unaware owner-lifestyle content mostly to memes and large multi-unit founder interviews. | 5 |
+| ca-03 | Hooks and angles | Competitors rely on four recurring hooks—late P&L regret, hating paperwork and manual data entry, eliminating guesswork with real-time food costs, and insider hospitality credibility—leaving the personal owner-paycheck angle almost untouched. | 5 |
+| ca-04 | Ad words by stage | In Meta’s public Ad Library on 2026-12-27, MarginEdge (~73 active ads) and Restaurant365 (~19 active ads) concentrate on Problem Aware through Offer Aware copy about real-time food costs, AP sync errors, and a $100 demo gift card, while RASI and The Fork CPAs had no active Meta ads running. | 8 |
+| ca-05 | Their offers | Competitors split between flat-rate back-office software ("$350 per month, per location" at MarginEdge), custom-quoted multi-unit platforms (Restaurant365 and RASI), and full hospitality CPA retainers ("STARTING AT $950/MONTH" for bookkeeping at The Fork CPAs, plus a higher controller tier), with almost every buyer asked to sit through a sales demo first. | 5 |
+| ca-06 | Funnels mapped | All four competitors funnel traffic toward a live sales demo or discovery call—with only Restaurant365 and The Fork CPAs offering a clear free content lead magnet ahead of the call, and every follow-up sequence hidden behind unsubmitted forms. | 4 |
+| ca-07 | Scroll-stopping media | The media that stops the scroll in this category uses short 14- to 53-second real-operator video clips (snapping invoices, kitchen day-in-the-life tours, and fast before-and-after time savings) alongside bold single-stat P&L warnings—all described and linked here, never re-hosted. | 4 |
+| ca-08 | Distribution channels | Competitors concentrate on Meta paid ads (MarginEdge and Restaurant365), YouTube, LinkedIn, accounting-firm partnerships, and hospitality podcasts—while largely ignoring the Reddit communities, POS review ecosystems, and local small-business channels where solo coffee shop owners actually ask for help. | 4 |
 
 ## Method
 
-Category research, not product research: I searched for what independent coffee shop owners say about the money tools and services they already pay for, never for the user's offer. Every quote is copied character for character from a page I opened, with its URL, platform, date and public name. Vendors, bookkeeping firms, customers and employees were excluded. Feelings come only from quotes; anything else is labelled inference. Counts are excerpts, not a survey: 79 excerpts from 38 speakers. Run by Claude acting as the host AI and following the empathy-map skill (the nested headless CLI could not sign in).
+Public category and competitive research completed on 2026-12-27. Buyer's Journey (83 verbatim owner quotes across bj-01..bj-14) re-uses and re-verifies all 79 quotes from the v0.2 coffee-shop sample plus 4 fresh 2025-2026 US local-news owner quotes on current cost urgency; vendors, shills, and customers were excluded. Competitive Analysis (40 verbatim competitor quotes across ca-01..ca-08) examined four real US hospitality bookkeeping/back-office competitors using public websites, YouTube channels, public social headers, and Meta's public Ad Library in hidden browser tabs under strict public-only guardrails (no logins, no CAPTCHA solving, no form submissions, no downloaded media). Weekly Shop Check is explicitly labelled a fictional sample business.
 
 ## Gaps and honesty notes
 
-- Sources used: 32 from owner essays and owner statements quoted in news, 29 from Apple App Store reviews, 8 from Hacker News comments, 5 from Trustpilot reviews and 5 from Reddit (r/smallbusiness). 8 distinct article or essay pages. Every Reddit and Trustpilot quote was read in a browser (plain fetching is blocked) and is marked "via browser, accessed 2026-12-27" in its context.
-- Reached only through the browser fallback (2026-12-27): Reddit and Trustpilot refuse plain fetching (403 or a bot challenge), so their pages were opened in a browser and quotes copied from the rendered page. G2 and Capterra also opened normally in the browser, with no bot check, but their first pages of Square and Toast reviews held no review by a coffee shop owner, so neither supplied a quote. No CAPTCHA, bot check or login wall was met, and none was bypassed.
-- Not reached: BBB and the Square, QuickBooks and Toast seller communities (403 or 502 to a raw fetch; not retried in the browser this run). Facebook groups are private and were not used.
-- Trustpilot, first run: the summarizing fetch tool returned 9 one-sentence excerpts that could not be confirmed against raw page text (403), so all 9 were dropped. The 5 Trustpilot quotes now in the map are different ones, each copied from and re-confirmed on its review permalink in a browser.
-- URL re-check: 69 of 69 quotes found on the live page on 2026-12-26. Every quote was re-fetched from its URL and matched as an exact substring (after collapsing whitespace and HTML entities). The 10 browser-sourced quotes were re-opened in the browser on 2026-12-27 and 10 of 10 matched as exact substrings of the rendered page text (whitespace collapsed); a deliberately altered quote did not match.
-- Apple App Store quote URLs point to Apple's public review feed pages (sorted by most helpful). Apple has no per-review permalink, and a feed page can shift as new reviews arrive.
-- Speaker skew: one essay (Vincent LaVolpa, Green Joe Coffee School blog) supplies 11 of 79 excerpts. He now runs a coffee school; the essay is about his own closed shop. Michael Idov's Slate essay is from 2005.
-- Closure skew: many owner statements come from closing announcements quoted in local news. That sharpens the pains and the pride but under-represents thriving shops.
-- Category skew: the reachable evidence is mostly about POS, card processing, payroll and scheduling tools. The only price for outside finance help is one Reddit poster weighing a ~$750 a month freelance finance partner (01 S12), and no coffee shop owner reviews a bookkeeping service in this sample. The bookkeeping-specific parts of 07 and 08 are proposals.
-- Geography: the news-quoted owners are in the US (MN, GA, ND, SD, TX, NM, NY). App Store reviews come from the US store, but reviewers' locations aren't shown. Hacker News commenters' locations are unknown, and one (a coffee cart) may not be in the US.
-- Roles: one quote is from a coffee shop manager (labelled), one from a coffee concession stand owner before opening, one from a nonprofit-backed coffee shop, and two from cafe-markets that also sell tea or groceries.
-
-Open `site/index.html` in any browser to browse the map and every quote. It works offline.
-
-<sub>[Index](README.md) · [00 ICP →](00-ICP.md)</sub>
+- URL re-check: 123 of 123 verified on 2026-12-27 (83 of 83 Buyer's Journey quotes across 38 live URLs + 40 of 40 Competitive Analysis quotes across 20 live URLs; every quote confirmed verbatim on the live page via fetch or hidden browser tab).
+- Sources used (Buyer's Journey): owner statements quoted in US local news (KROC, InForum, Yahoo News, Tyler Morning Telegraph, WUGA, TSPR, The Pennsylvania Independent), owner essays (Green Joe Coffee School, Slate), Apple App Store reviews, Hacker News, Trustpilot reviews, and Reddit (r/smallbusiness).
+- Browser-fallback sources (2026-12-27): Reddit, Trustpilot, Meta Ad Library, YouTube channel pages, and public Instagram/Facebook/LinkedIn headers were opened in hidden browser tabs (all tabs closed after reading). No CAPTCHA was solved and no forms were submitted.
+- Blocked or login-walled sources: https://www.restaurant365.com/pricing/ returned HTTP 403 Forbidden nginx on both plain fetch and browser on 2026-12-27; Instagram post feeds/comments, Facebook post timelines, and LinkedIn company post feeds require login and were not bypassed; BBB and Square/QuickBooks/Toast seller communities blocked raw fetch (403/502); private Facebook groups were excluded.
+- Zero-ad competitors checked on 2026-12-27: The Fork CPAs (No active ads found on 2026-12-27, https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&view_all_page_id=100887125886938&search_type=page) and RASI (No active ads found on 2026-12-27, https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=rasiusa.com&search_type=keyword_unordered).
+- Sample skews: several Buyer's Journey owner statements come from closing announcements and one essay (Vincent LaVolpa, Green Joe Coffee School) supplies 11 quotes; Michael Idov's Slate essay is from 2005; no owner quote reviews a monthly coffee-shop bookkeeping service directly, so Weekly Shop Check positioning in bj-12 and bj-14 is flagged inference/unproven where appropriate.
