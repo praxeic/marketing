@@ -28,21 +28,21 @@ No account, no sign-in, no server, no tracking. Everything stays in your project
 In Claude Code, type:
 
 ```
-/plugin marketplace add merchantprotocol/praxeic-empathy-map
-/plugin install empathy-map@praxeic-empathy-map
+/plugin marketplace add praxeic/marketing
+/plugin install empathy-map@praxeic
 ```
 
 On Claude Code 2.1.275 or later you can do it in one step:
 
 ```
-/plugin install empathy-map --marketplace merchantprotocol/praxeic-empathy-map
+/plugin install empathy-map --marketplace praxeic/marketing
 ```
 
 Or from a terminal:
 
 ```
-claude plugin marketplace add merchantprotocol/praxeic-empathy-map
-claude plugin install empathy-map@praxeic-empathy-map
+claude plugin marketplace add praxeic/marketing
+claude plugin install empathy-map@praxeic
 ```
 
 ### ChatGPT / Codex
@@ -50,8 +50,8 @@ claude plugin install empathy-map@praxeic-empathy-map
 In a terminal with the Codex CLI:
 
 ```
-codex plugin marketplace add merchantprotocol/praxeic-empathy-map
-codex plugin add empathy-map@praxeic-empathy-map
+codex plugin marketplace add praxeic/marketing
+codex plugin add empathy-map@praxeic
 ```
 
 Then start Codex in your project folder. In ChatGPT, the plugin will appear in the plugin directory once it's listed there.

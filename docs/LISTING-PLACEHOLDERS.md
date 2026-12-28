@@ -11,7 +11,7 @@ Everything below is deliberately left as a placeholder in V1. `node scripts/vali
 | Terms of service URL | `.codex-plugin/plugin.json` `interface.termsOfServiceURL` | TODO (placeholder.invalid) | |
 | Public name | all manifests (`displayName` "Empathy Map", developer "Praxeic") | Working name | Jonathon decides the final public name. |
 | License | `LICENSE` (Apache-2.0) | Placeholder | Jonathon decides before the repo goes public. |
-| Repository visibility | GitHub `merchantprotocol/praxeic-empathy-map` | Private | Both directories need a public install source. |
+| Repository visibility | GitHub `praxeic/marketing` (install source; repo transfer to the `praxeic` org happens after merge) | Private | Both directories need a public install source. |
 | Screenshots for the listing | portal upload | TODO | Use the sample site in `examples/sample-map/` (screenshots can include the four-area website and standalone `landing.html`). |
 
 ## Policy notes to re-check before submission

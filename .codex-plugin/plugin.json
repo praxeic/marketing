@@ -3,7 +3,7 @@
   "version": "0.3.0",
   "description": "Know exactly what to say to get your customers to want to buy your stuff. It builds one local website across four areas—Buyer's Journey, Competitive Analysis, Offer, and Marketing Copy—from verbatim public quotes with source links and dates, plus a publishable standalone sales landing page.",
   "license": "Apache-2.0",
-  "repository": "https://github.com/merchantprotocol/praxeic-empathy-map",
+  "repository": "https://github.com/praxeic/marketing",
   "keywords": [
     "empathy map",
     "buyer's journey",
