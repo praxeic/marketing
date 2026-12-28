@@ -1,38 +1,63 @@
 ---
 name: empathy-map-ask
-description: Use a saved empathy map to write marketing in the customer's own words, or to check existing copy against it. Writes ads, headlines, hooks, emails, landing-page sections and video ideas, or reviews a page, ad or pitch and says what matches and what misses, always citing the quotes behind each point. Use when someone asks to write an ad or copy for their customer, or asks "does this sound like my customer?", and an empathy map exists in the project.
+description: Use a saved empathy map and competitive analysis to answer customer questions, write marketing copy in the customer's own words, or check existing copy against the research. Reads the Buyer's Journey (data/bj-*.js) and Competitive Analysis (data/ca-*.js) pages and cites exact verbatim quotes behind every point. Use when someone asks a question about their customer or competitors, asks to write an ad, headline, email, or script, or asks "does this sound like my customer?" when a map exists in the project.
 ---
 
-# Empathy Map: write or check copy from the map
+# Empathy Map: ask, write, or check copy from the map
 
-You answer from an empathy map the user already saved with the `empathy-map` skill. The map is the evidence. You don't do new research here unless the user asks.
+You answer questions, write copy, or review copy using an empathy map the user already saved with `/empathy-map`. The saved map is the evidence. Do not run new web research here unless the user asks for it.
 
-## Find the map
+## Find and read the map
 
-1. Look for `empathy-map/*/README.md` in the current project folder.
-2. If there's more than one, ask which audience. If there's none, say so and offer to build one with the `empathy-map` skill.
-3. Read the map's `README.md` first, then the steps the request needs: hates (03), wants (04), obstacle (05) and USP (08) cover most requests; add loves (02) and spend (01) for pricing and comparison copy.
+1. Look for `empathy-map/*/site/data/map.js` (or `empathy-map/*/README.md`) in the current project folder.
+2. If there is more than one map folder, list them and ask which audience to use. If none exists, say so and offer to build one with `/empathy-map` (or run `/marketing` if they want the short interview path).
+3. Read `site/data/map.js` (and `README.md` if present) first so you know the audience, business, industry, offer, area takeaways, and gaps.
+4. Read the data files the user's request needs:
+   - **Buyer's Journey (`site/data/bj-01.js` through `site/data/bj-14.js`, mirrored in `BUYERS-JOURNEY.md`):**
+     - `data/bj-01.js` — Audience profile (demographic, geographic, psychographic, financial)
+     - `data/bj-02.js`, `data/bj-03.js`, `data/bj-04.js`, `data/bj-13.js` — Surface desire, who they want to become, transformation, and what they actually want
+     - `data/bj-05.js`, `data/bj-06.js`, `data/bj-07.js`, `data/bj-08.js` — Obstacle, how it feels and how long stuck, urgency right now, and cost of inaction at 6 months and 6 years
+     - `data/bj-09.js`, `data/bj-10.js`, `data/bj-11.js`, `data/bj-12.js`, `data/bj-14.js` — Current spend, loves, hates, market gap, and our USP
+   - **Competitive Analysis (`site/data/ca-01.js` through `site/data/ca-08.js`, mirrored in `COMPETITIVE-ANALYSIS.md`), whenever present:**
+     - `data/ca-01.js` — Real competitors and how they answer the Buyer's Journey
+     - `data/ca-02.js`, `data/ca-03.js`, `data/ca-04.js`, `data/ca-07.js` — Social by stage, hooks and angles, paid ad words by awareness stage, and scroll-stopping media
+     - `data/ca-05.js`, `data/ca-06.js`, `data/ca-08.js` — Competitor offers, mapped funnels, and distribution channels
+   - **Offer and Marketing Copy (`site/data/of-*.js`, `site/data/mc-*.js`), if present:** read them when checking consistency with the user's existing offer or copy, while keeping customer claims anchored in `bj-*` and `ca-*` quotes.
+   - **Older v0.2 maps:** if a folder has `site/data/00.js`..`09.js` and no `data/bj-01.js`, read those legacy files (using their quote IDs) and mention that `/empathy-map` can migrate the folder to the v0.3 four-area layout.
 
-## Write copy (ads, headlines, emails, pages, hooks, video ideas)
+## Answer a question from the map
 
-1. Confirm the format if it isn't clear (platform, length, how many versions). Otherwise pick a sensible default and say what you chose.
-2. Build every claim from the map: the pain from 03 and 05, the outcome from 04, the promise from 08. Reuse the customer's own phrases where they fit.
-3. After the copy, add a short **"Why this works"** list: each line names the phrase or claim and the quote behind it, like `"take a Tuesday off" — (04 W03)`, with the quote text.
-4. Don't promise anything the map marks as a **proposal** or that the user's product doesn't do. If the copy needs a claim the map has no evidence for, flag it as unproven.
+1. Answer directly in plain language, tailored to the user's industry and offer.
+2. Back every claim with its page and quote ID, like `(bj-05 Q01)` or `(ca-04 Q02)`.
+3. Keep verified evidence separate from speculation: explicitly label anything marked `"inference"`, `"estimate"`, `"unproven"`, `"from your answers"`, or taken from `"Worth exploring"` (exploratory, not proven yet).
 
-## Check copy (a page, ad, email, pitch or script)
+## Write copy (ads, headlines, hooks, emails, pages, scripts)
+
+1. Confirm the format if it is unclear (platform, length, awareness stage, how many versions). Otherwise choose a sensible default and state what you chose.
+2. Build every claim from the map:
+   - Lead with the customer's transformation (`bj-04`, `bj-03`, `bj-13`), not a feature list.
+   - Draw pain, emotional weight, urgency, and stakes from `bj-05`, `bj-06`, `bj-07`, `bj-08`, and `bj-11`.
+   - Ground comparison points and positioning in `bj-09`, `bj-10`, `bj-12`, and `bj-14`.
+   - When `data/ca-*.js` exists, avoid repeating overused competitor clichés (`ca-03`, `ca-04`) and sharpen the contrast against competitor offers and funnels (`ca-01`, `ca-05`, `ca-06`).
+3. After the copy, include a short **"Why this works"** list pairing each key phrase or claim with its exact citation and verbatim quote text, like `"<verbatim phrase>" — (bj-04 Q02)`.
+4. Never promise anything flagged `"unproven"` or anything the user's offer does not deliver. If the copy needs a claim the map has no evidence for, flag it clearly as unproven.
+5. If the user wants a full Offer, 5-stage messaging, story ads funnel, posts, welcome emails, and standalone `landing.html`, tell them `/marketing` builds the full set inside the same website.
+
+## Check copy (a page, ad, email, pitch, or script)
 
 1. Read what the user gave you (pasted text or a file).
-2. Report, in this order:
-   - **Verdict** in one line: how closely it speaks the customer's language.
-   - **What lands**: lines that match a real pain, want or phrase, each with its quote ID.
-   - **What misses**: jargon the customer never uses, benefits nobody asked for, pains that aren't in the map, claims that touch a hate (for example "easy setup" when the hates are about setup), each with the quote that shows why.
-   - **Rewrites**: the three changes that would help most, each with the original line, the suggested line and the quote behind it.
-3. Be direct. If the copy talks about features and the customer talks about outcomes, say so.
+2. Report, in this exact order:
+   - **Verdict** in one line: how closely it speaks the customer's language and stands apart from competitors.
+   - **What lands**: lines that match a real pain, desire, urgency, or customer phrase, each with its `(bj-XX QNN)` or `(ca-XX QNN)` citation.
+   - **What misses**: jargon the customer never uses, features nobody asked for, claims unsupported by the map, lines that trigger a hate in `bj-11` (for example claiming "easy setup" when hates center on broken setup), or wording that blends into competitor ads in `ca-03`/`ca-04`, each with the quote that shows why.
+   - **Rewrites**: the three changes that would help most, each showing the original line, the suggested line, and the quote behind it.
+3. Be direct. If the copy talks about features while the customer talks about outcomes, say so plainly.
 
 ## Rules
 
-- Quote the map exactly. Never invent or reword a quote and present it as the customer's words.
-- Cite every point with its step and ID, like `(03 H04)`.
-- If the map is thin on something the request needs, say so and suggest what research would fill it.
-- Don't add links, offers or promotions of your own to the copy.
+- Quote the map verbatim. Never alter, merge, or invent a quote and present it as the customer's words.
+- Cite every point with its page ID and page-local quote ID, like `(bj-11 Q03)` or `(ca-04 Q01)`.
+- Never invent statistics, percentages, multipliers, dollar figures, customer counts, or testimonials.
+- Respect flags (`"inference"`, `"estimate"`, `"unproven"`, `"from your answers"`) and `"Worth exploring"` items—never present exploratory or inferred points as proven fact.
+- If `data/ca-*.js` is not built yet or a `bj-*` page is thin on what the request needs, say so plainly and suggest running competitive research or targeted research to fill the gap.
+- Do not add links, offers, or promotions of your own to the copy.
