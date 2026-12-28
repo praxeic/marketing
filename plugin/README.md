@@ -49,7 +49,7 @@ claude plugin install praxeic-marketing@praxeic
 
 #### Sites that block plain fetching
 
-Reddit, Meta Ad Library, and many review sites refuse plain web fetching (HTTP 403). If your host provides a browser tool (for example Claude in Chrome in Claude Code), research uses it for those public pages, signed out. The same guardrails apply in the browser: public pages only, no sign-in, never solving CAPTCHAs, never submitting forms or posting. Without a browser tool, blocked sites are skipped and listed in the map's gaps.
+For human-facing community, review, and ad-library sites (such as Reddit, Meta Ad Library, Trustpilot, G2, Capterra, and public social feeds) that block plain web fetching, research uses your host's real browser or visual browsing capability like a human reader—signed out and read-only—instead of programmatic fetching or requiring a browser extension. The same guardrails apply in the browser: public pages only, no sign-in, never solving CAPTCHAs, never submitting forms or posting. If no browser capability is available, blocked sites are skipped and listed in the map's gaps, and you can open the public page yourself and paste quotes.
 
 ### ChatGPT / Codex
 
@@ -116,7 +116,7 @@ empathy-map/independent-coffee-shop-owners/
 - **Sales page framework:** `landing.html` follows the Perfect Product Descriptions order (Byrdziak Media), from headline through value stacks, guarantee, FAQ and closing letter.
 - **No invented promises:** any guarantee, trial, price, timeframe, contract term, feature, or policy you didn't state shows up as a highlighted **Confirm before publishing** suggestion on the site, in `OFFER.md` / `MARKETING-COPY.md`, and in `landing.html`, never as fact.
 - **Counts that match:** quote counts in page notes are written after the live re-check, from what survived it.
-- **Public-only browser guardrails:** when a public site blocks plain fetching, it opens the public page with your AI's browser tool under strict rules—public pages only, no logins, no CAPTCHA solving, never submitting forms or opt-ins, no posting or messaging, slow pace, and competitor media described and linked (never downloaded or re-hosted).
+- **Public-only browser guardrails:** for public community, review, and ad-library sites that block plain fetching, research uses your host's real browser or visual browsing capability like a human reader under strict rules—public pages only, no logins, no CAPTCHA solving, never submitting forms or opt-ins, no posting or messaging, slow pace, and competitor media described and linked (never downloaded or re-hosted).
 - **Honest gaps and flags:** inferences, estimates, interview answers, and missing/blocked steps are explicitly flagged; zero-ad competitors and login walls are recorded honestly; no stats, testimonials, or results are ever invented.
 
 ## What's inside
@@ -130,7 +130,7 @@ empathy-map/independent-coffee-shop-owners/
 
 ## Made by Praxeic
 
-Read Your Customers' Minds is made by [Praxeic](https://free-ai-employee.praxeic.com/?utm_source=claude_plugin). Praxeic sets up AI employees for small businesses.
+Read Your Customers' Minds is made by [Praxeic](https://praxeic.com/).
 
 ## License
 

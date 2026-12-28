@@ -348,8 +348,8 @@ File: assets/site.js
   ];
 
   const CREDIT = {
-    href: 'https://free-ai-employee.praxeic.com/?utm_source=empathy_map_site',
-    text: 'Want an AI employee to act on this map? Praxeic sets one up free.'
+    href: 'https://praxeic.com/',
+    text: "Made with Read Your Customers' Minds by Praxeic"
   };
 
   class Html {
