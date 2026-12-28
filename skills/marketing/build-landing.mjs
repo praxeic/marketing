@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Builds the standalone landing.html from a site's data/mk-landing.js and map quotes.
+// Builds the standalone landing.html from a site's data/mc-landing.js (+ map/marketing data).
 // Zero dependencies, zero network calls.
 // Usage: node build-landing.mjs <site-dir> [--force]
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
@@ -7,9 +7,23 @@ import { join, resolve } from 'node:path';
 import vm from 'node:vm';
 
 class LandingBuilder {
+  static PRIORITY_FILES = ['map.js', 'marketing.js'];
+
   constructor(siteDir, options = {}) {
     this.siteDir = resolve(siteDir);
     this.force = Boolean(options.force);
+  }
+
+  dataFiles(dataDir) {
+    const all = readdirSync(dataDir).filter((f) => f.endsWith('.js')).sort();
+    const ordered = [];
+    for (const name of LandingBuilder.PRIORITY_FILES) {
+      if (all.includes(name)) ordered.push(name);
+    }
+    for (const name of all) {
+      if (!LandingBuilder.PRIORITY_FILES.includes(name)) ordered.push(name);
+    }
+    return ordered;
   }
 
   loadContext() {
@@ -17,15 +31,14 @@ class LandingBuilder {
     const dataDir = join(this.siteDir, 'data');
     if (!existsSync(siteJs)) throw new Error(`Missing ${siteJs}`);
     if (!existsSync(dataDir)) throw new Error(`Missing ${dataDir}`);
-    const mkLanding = join(dataDir, 'mk-landing.js');
-    if (!existsSync(mkLanding)) throw new Error(`Missing ${mkLanding}`);
+    const landingData = join(dataDir, 'mc-landing.js');
+    if (!existsSync(landingData)) throw new Error(`Missing ${landingData}`);
 
     const ctx = { console };
     ctx.globalThis = ctx;
     vm.createContext(ctx);
     vm.runInContext(readFileSync(siteJs, 'utf8'), ctx, { filename: 'assets/site.js' });
-    const files = readdirSync(dataDir).filter((f) => f.endsWith('.js')).sort();
-    for (const f of files) {
+    for (const f of this.dataFiles(dataDir)) {
       vm.runInContext(readFileSync(join(dataDir, f), 'utf8'), ctx, { filename: `data/${f}` });
     }
     return ctx;
@@ -37,10 +50,17 @@ class LandingBuilder {
       return { written: false, path: outPath, message: `Skipped: ${outPath} already exists (pass --force to overwrite).` };
     }
     const ctx = this.loadContext();
-    if (!ctx.EmpathySiteKit || !ctx.EmpathySiteKit.LandingPage) {
+    if (!ctx.EmpathySiteKit || typeof ctx.EmpathySiteKit.LandingPage !== 'function') {
       throw new Error('assets/site.js does not export EmpathySiteKit.LandingPage (refresh assets/site.js from site-template).');
     }
+    const pages = ctx.EmpathyMap && ctx.EmpathyMap.pages;
+    if (!pages || !pages['mc-landing']) {
+      throw new Error('data/mc-landing.js did not register page "mc-landing" via EmpathyMap.page(...).');
+    }
     const html = new ctx.EmpathySiteKit.LandingPage(ctx.EmpathyMap).render();
+    if (typeof html !== 'string' || !html.trim()) {
+      throw new Error('EmpathySiteKit.LandingPage.render() returned empty output.');
+    }
     writeFileSync(outPath, html, 'utf8');
     return { written: true, path: outPath, message: `Wrote ${outPath}` };
   }
@@ -53,8 +73,17 @@ class Cli {
 
   parse() {
     const args = this.argv.slice(2);
-    const force = args.includes('--force');
-    const positional = args.filter((a) => !a.startsWith('--'));
+    let force = false;
+    const positional = [];
+    for (const arg of args) {
+      if (arg === '--force') {
+        force = true;
+      } else if (arg.startsWith('--')) {
+        throw new Error(`Unknown option: ${arg}. Usage: node build-landing.mjs <site-dir> [--force]`);
+      } else {
+        positional.push(arg);
+      }
+    }
     if (positional.length !== 1) {
       throw new Error('Usage: node build-landing.mjs <site-dir> [--force]');
     }
