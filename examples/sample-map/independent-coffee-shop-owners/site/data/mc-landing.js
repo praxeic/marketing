@@ -15,9 +15,7 @@ EmpathyMap.page({
     "bj-03 Q06",
     "bj-11 Q03",
     "bj-11 Q05",
-    "bj-11 Q14",
-    "ca-01 Q03",
-    "ca-04 Q08"
+    "bj-11 Q14"
   ],
   "answerKeys": [],
   "explore": [
@@ -72,7 +70,7 @@ EmpathyMap.page({
           ]
         },
         {
-          "text": "Offer: the Monday note, free setup, four-week trial, honest feedback, no lock-in.",
+          "text": "Offer: the Monday note. [Confirm before publishing: free setup, four-week trial, honest feedback, no lock-in.]",
           "tag": "Offer",
           "flag": "inference",
           "quoteRefs": [
@@ -96,7 +94,7 @@ EmpathyMap.page({
   ],
   "landing": {
     "headline": "Know every Monday that your coffee shop is OK and can pay you",
-    "subhead": "One plain-words note from the POS and payroll you already use. No new app at the counter, no demo call, no contract, so you stop finding out months too late.",
+    "subhead": "One plain-words note from the POS and payroll you already use. No new app at the counter and no demo call, so you stop finding out months too late. [Confirm before publishing: no contract.]",
     "story": [
       "You opened the shop for the coffee, the regulars and the little drinks you love making. Somewhere along the way you also became the janitor, the scheduler and the bookkeeper, and the books only get done after close.",
       "Then the slow months come. You are watching the money closely now, but the reports tell you what already happened. By the time it is clear, you have stopped paying yourself, the savings are thinner, and the evenings that were supposed to be family time are spent on spreadsheets.",
@@ -134,16 +132,13 @@ EmpathyMap.page({
         "stage": "Niche Aware",
         "objection": "Isn't this the kind of software built for restaurant groups?",
         "answer": "No. It is built for one coffee shop and the tools it already uses. There is no multi-location dashboard and no sales demo to sit through.",
-        "quoteRefs": [
-          "ca-01 Q03",
-          "ca-04 Q08"
-        ],
+        "quoteRefs": [],
         "flag": "inference"
       },
       {
         "stage": "Offer Aware",
         "objection": "I don't want another app to learn or another contract.",
-        "answer": "There is no app at the counter and no contract. It connects read-only, so nothing changes during a rush, and you can disconnect anytime.",
+        "answer": "There is no app at the counter. It connects read-only, so nothing changes during a rush. [Confirm before publishing: no contract, and you can disconnect anytime.]",
         "quoteRefs": [
           "bj-11 Q06",
           "bj-11 Q14"
@@ -153,7 +148,7 @@ EmpathyMap.page({
     ],
     "offer": {
       "heading": "The Monday note, for your one shop",
-      "text": "Every Monday morning you get three plain answers: is the shop OK, did last week cover your own pay, and the one thing to watch this week.\n\nIt reads your POS and payroll read-only, so there is nothing to enter and nothing new at the counter. Setup is free and the first four weeks are a trial for a small first group of shops. In return we ask for real use and honest feedback, and a few words we may share only if it genuinely works for you. No contract, no lock-in, disconnect anytime."
+      "text": "Every Monday morning you get three plain answers: is the shop OK, did last week cover your own pay, and the one thing to watch this week.\n\nIt reads your POS and payroll read-only, so there is nothing to enter and nothing new at the counter. [Confirm before publishing: setup is free and the first four weeks are a trial for a small first group of shops; in return we ask for real use and honest feedback, and a few words we may share only if it genuinely works for you; no contract, no lock-in, disconnect anytime.]"
     },
     "cta": {
       "heading": "Three simple steps to know where you stand",
@@ -197,7 +192,7 @@ EmpathyMap.page({
     "connectNote": "Connect this form before publishing: point the form action attribute to your form handler or email tool, send one test submission, replace the fictional business name, then delete this Before you publish note."
   },
   "notes": [
-    "Weekly Shop Check is a fictional sample business. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result.",
+    "Weekly Shop Check is a fictional sample business. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result. Trial, setup, contract and feedback terms the sample owner never stated are written as Confirm before publishing suggestions.",
     "Proof quotes are public statements from coffee shop owners, not customers of this business, and are shown as their own words with platform only."
   ]
 });

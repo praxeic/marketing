@@ -71,6 +71,6 @@ EmpathyMap.page({
   ],
   "notes": [
     "Weekly Shop Check is explicitly a fictional sample business used to demonstrate the Empathy Map v0.3 workflow; no client results, guarantees, or prices are claimed.",
-    "Grounded in 8 verified cross-page quotes from bj-01, bj-02, bj-05, bj-10, and bj-11."
+    "Grounded in 8 cross-page references to verified quotes from bj-01, bj-02, bj-05, bj-10, and bj-11."
   ]
 });

@@ -13,6 +13,7 @@ EmpathyMap.page({
       "url": "https://itunes.apple.com/us/rss/customerreviews/page=5/id=992958748/sortBy=mostHelpful/json",
       "platform": "Apple App Store review, Square Dashboard app",
       "author": "Jimmybobob79",
+      "voice": "buyer",
       "date": "2022-12-11",
       "context": "review: They just made a great app WAY less useful PLEASE REVERT! (1 stars)",
       "fingerprint": "sha256:6df40441e67dc2b2dfdad5ae34c9e3a912bb52e89a38fef4a87450f3d14c3aef"
@@ -23,6 +24,7 @@ EmpathyMap.page({
       "url": "https://itunes.apple.com/us/rss/customerreviews/page=5/id=992958748/sortBy=mostHelpful/json",
       "platform": "Apple App Store review, Square Dashboard app",
       "author": "Jimmybobob79",
+      "voice": "buyer",
       "date": "2022-12-11",
       "context": "review: They just made a great app WAY less useful PLEASE REVERT! (1 stars)",
       "fingerprint": "sha256:b2b15c7a01c469026c6d760dfa888c1a8d3f5f63c6b17f3f47983f93cd78cb25"
@@ -33,6 +35,7 @@ EmpathyMap.page({
       "url": "https://www.inforum.com/business/owner-of-charlies-place-says-coffee-shop-will-likely-return-in-a-more-sustainable-format-someday",
       "platform": "Owner interview, InForum (Fargo ND)",
       "author": "Val Olson (owner, Charlie's Place, Fargo ND)",
+      "voice": "prospect",
       "date": "2026-01-22",
       "context": "interview quoted in news article",
       "fingerprint": "sha256:b04aedb298b287074f88f9ca14da47857a22955c1ed66ef25ada718fa58177e6"
@@ -43,6 +46,7 @@ EmpathyMap.page({
       "url": "https://news.ycombinator.com/item?id=22612206",
       "platform": "Hacker News",
       "author": "mindfulgeek",
+      "voice": "prospect",
       "date": "2020-03-18",
       "context": "thread: The state of the restaurant industry",
       "fingerprint": "sha256:73cad3558bee46f37b062d75c0f668a002c7c779161c12d469bc3a9f134fa433"
@@ -53,6 +57,7 @@ EmpathyMap.page({
       "url": "https://greenjoecoffeeschool.com/news/why-i-closed-my-coffee-shop/",
       "platform": "Owner essay, Green Joe Coffee School blog",
       "author": "Vincent LaVolpa (former owner, Helix Coffee & Yoga, Albuquerque NM)",
+      "voice": "prospect",
       "date": "2019-08-19",
       "context": "essay: Why I closed my Coffee Shop",
       "fingerprint": "sha256:95193831f3d909423e9a05a5980835e19e33712bcf46a4b86b974715d49ddfc9"
@@ -63,6 +68,7 @@ EmpathyMap.page({
       "url": "https://www.reddit.com/r/smallbusiness/comments/1r5i1r7/cafe_owners_bookkeeping_vs_finance_partner_whats/",
       "platform": "Reddit r/smallbusiness",
       "author": "u/Illustrious_Big_3211",
+      "voice": "prospect",
       "date": "2026-02-15",
       "context": "thread: Cafe owners: bookkeeping vs “finance partner\", what’s actually worth it? (asking cafe owners with 1–3 locations; the poster’s own shop isn’t described); via browser, accessed 2026-12-27",
       "fingerprint": "sha256:34a820c2c55fe8f7696117512fbdb4f3597bab41e43076e0a2121632ba5989a2"
@@ -73,6 +79,7 @@ EmpathyMap.page({
       "url": "https://itunes.apple.com/us/rss/customerreviews/page=2/id=1435368303/sortBy=mostHelpful/json",
       "platform": "Apple App Store review, Square Team app",
       "author": "twiizzzz4",
+      "voice": "buyer",
       "date": "2025-09-22",
       "context": "review: Please let me sync to my google calendar (4 stars)",
       "fingerprint": "sha256:4c5b21464a69060c1fedaac11dad44a8748e7a089d64e66204458928708ad97e"
@@ -83,6 +90,7 @@ EmpathyMap.page({
       "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=731444612/sortBy=mostHelpful/json",
       "platform": "Apple App Store review, 7shifts app",
       "author": "Scottie45030",
+      "voice": "buyer",
       "date": "2022-11-06",
       "context": "review: Good overall! (4 stars)",
       "fingerprint": "sha256:cc5d1328aa95dc8d4684ebd2acb476f12c5feced26abb5dc9b344eda636a4618"
@@ -93,6 +101,7 @@ EmpathyMap.page({
       "url": "https://news.ycombinator.com/item?id=14238586",
       "platform": "Hacker News",
       "author": "efriese",
+      "voice": "prospect",
       "date": "2017-05-01",
       "context": "thread: My coffeehouse nightmare (2005)",
       "fingerprint": "sha256:9d23cc933b82d9b113e7faa260f42ad5acfe92ad685afdc384120b44a4787686"

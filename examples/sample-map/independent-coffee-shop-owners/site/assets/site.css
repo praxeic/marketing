@@ -199,3 +199,6 @@ table.data-table { width: 100%; border-collapse: collapse; font-size: 15px; }
   body { background: #fff; }
   .card, .item-card, .quote, .main-statement { break-inside: avoid; }
 }
+.voice { display: inline-block; border-radius: 6px; padding: 1px 7px; font-size: 11px; font-weight: 700; background: #ecfdf5; color: #065f46; }
+.voice-competitor { background: #f1f5f9; color: #334155; }
+.confirm-before-publishing { background: #fffbeb; border-bottom: 2px dashed #f59e0b; padding: 0 3px; border-radius: 3px; }

@@ -13,6 +13,7 @@ EmpathyMap.page({
       "url": "https://itunes.apple.com/us/rss/customerreviews/page=5/id=335393788/sortBy=mostHelpful/json",
       "platform": "Apple App Store review, Square Point of Sale (POS) app",
       "author": "Wild Billy's Circus",
+      "voice": "buyer",
       "date": "2019-02-02",
       "context": "review: Easiest and cheapest! (5 stars)",
       "fingerprint": "sha256:a9d211ff8789a090fc53cad5d99e3b92418820f253b4fc75ed985f4484dba01d"
@@ -23,6 +24,7 @@ EmpathyMap.page({
       "url": "https://itunes.apple.com/us/rss/customerreviews/page=5/id=335393788/sortBy=mostHelpful/json",
       "platform": "Apple App Store review, Square Point of Sale (POS) app",
       "author": "Wild Billy's Circus",
+      "voice": "buyer",
       "date": "2019-02-02",
       "context": "review: Easiest and cheapest! (5 stars)",
       "fingerprint": "sha256:66f28b4055a1a16c3c9259701f5e2f48070f47c61e1bc41487b3151e9643eb46"
@@ -33,6 +35,7 @@ EmpathyMap.page({
       "url": "https://itunes.apple.com/us/rss/customerreviews/page=8/id=383126470/sortBy=mostHelpful/json",
       "platform": "Apple App Store review, When I Work app",
       "author": "SueDBC",
+      "voice": "buyer",
       "date": "2023-08-14",
       "context": "review: Perfect for a small business (5 stars)",
       "fingerprint": "sha256:22b2baae288cf11a0e38199ebdfd327e90df875d734eee8e5b0db12ef5ea6b3b"
@@ -43,6 +46,7 @@ EmpathyMap.page({
       "url": "https://itunes.apple.com/us/rss/customerreviews/page=9/id=324389392/sortBy=mostHelpful/json",
       "platform": "Apple App Store review, QuickBooks GoPayment POS app",
       "author": "Pschertz",
+      "voice": "buyer",
       "date": "2013-07-14",
       "context": "review: Great App (4 stars)",
       "fingerprint": "sha256:ecaaab45e36c66399a68ce3a15549f91cd55a4435be1fdc0c0e1d4c8e2602f21"
@@ -53,6 +57,7 @@ EmpathyMap.page({
       "url": "https://itunes.apple.com/us/rss/customerreviews/page=6/id=324389392/sortBy=mostHelpful/json",
       "platform": "Apple App Store review, QuickBooks GoPayment POS app",
       "author": "RiclisJ",
+      "voice": "buyer",
       "date": "2013-04-24",
       "context": "review: Beans (5 stars)",
       "fingerprint": "sha256:6d1a03ea8d268f9417086d2909596efaaec6746643fdb47764b53432cf99e2e0"
@@ -63,6 +68,7 @@ EmpathyMap.page({
       "url": "https://itunes.apple.com/us/rss/customerreviews/page=5/id=871544379/sortBy=mostHelpful/json",
       "platform": "Apple App Store review, Homebase app",
       "author": "thelonstr",
+      "voice": "buyer",
       "date": "2022-01-17",
       "context": "review: Coffee shop and e-commerce business (5 stars)",
       "fingerprint": "sha256:33f0c74d94ac6475105bedfea83bdce91d58a522d2fbc19de48ac55594dfc85f"
@@ -73,6 +79,7 @@ EmpathyMap.page({
       "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=731444612/sortBy=mostHelpful/json",
       "platform": "Apple App Store review, 7shifts app",
       "author": "Scottie45030",
+      "voice": "buyer",
       "date": "2022-11-06",
       "context": "review: Good overall! (4 stars)",
       "fingerprint": "sha256:83c8605795fa31de201854ac56a8cc3530f50c6013dab538d3813c46bf4ac95e"
@@ -83,6 +90,7 @@ EmpathyMap.page({
       "url": "https://itunes.apple.com/us/rss/customerreviews/page=8/id=871544379/sortBy=mostHelpful/json",
       "platform": "Apple App Store review, Homebase app",
       "author": "jsw-kew",
+      "voice": "buyer",
       "date": "2021-09-30",
       "context": "review: An app built for team success! (5 stars)",
       "fingerprint": "sha256:68dd14bcaac31be8932b2e66d9dd04e669d4aa83325289b7e15ad24cfe893fee"
@@ -93,6 +101,7 @@ EmpathyMap.page({
       "url": "https://www.trustpilot.com/reviews/5e7e450f3c93ae031454b586",
       "platform": "Trustpilot review, Square US",
       "author": "P Conti",
+      "voice": "buyer",
       "date": "2020-03-27",
       "context": "review: Small-Business Friendly Platform (owns a small coffee shop; unprompted review); via browser, accessed 2026-12-27",
       "fingerprint": "sha256:6cdfca7b22d95a96e5b1695288092e344a45f57b20fa576ed6e56b1867a06016"
@@ -103,6 +112,7 @@ EmpathyMap.page({
       "url": "https://www.trustpilot.com/reviews/61029f01f9f487044c4bc8d1",
       "platform": "Trustpilot review, Square US",
       "author": "Kendra DeSandre",
+      "voice": "buyer",
       "date": "2021-07-29",
       "context": "review: Dependable service (grew from a coffee stand into a cafe; unprompted review); via browser, accessed 2026-12-27",
       "fingerprint": "sha256:ad723463a9b5ddf5295e28a4a6d702c7ebf313eb15718ea5615552384e54a009"

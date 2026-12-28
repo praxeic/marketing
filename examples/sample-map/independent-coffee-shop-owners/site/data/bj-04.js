@@ -13,6 +13,7 @@ EmpathyMap.page({
       "url": "https://slate.com/human-interest/2005/12/my-coffeehouse-nightmare.html",
       "platform": "Owner essay, Slate",
       "author": "Michael Idov (former cafe owner, New York)",
+      "voice": "prospect",
       "date": "2005-12-29",
       "context": "essay: My coffeehouse nightmare",
       "fingerprint": "sha256:2f670d50cbd0ba4cd81c6f838e39a0f6582f8700caf66b24917ada679544934f"
@@ -23,6 +24,7 @@ EmpathyMap.page({
       "url": "https://kroc.com/apoth-a-teas-closing-rochester-mn/",
       "platform": "Owner announcement quoted by KROC (Rochester MN)",
       "author": "Apoth-a-Teas owners (Rochester MN)",
+      "voice": "prospect",
       "date": "2026-01-08",
       "context": "closing announcement quoted in news article",
       "fingerprint": "sha256:c0dbd33011aa0bd7dfe949256dccbad3c75e15a9110e8bc3eae2435df8feedc3"
@@ -33,6 +35,7 @@ EmpathyMap.page({
       "url": "https://greenjoecoffeeschool.com/news/why-i-closed-my-coffee-shop/",
       "platform": "Owner essay, Green Joe Coffee School blog",
       "author": "Vincent LaVolpa (former owner, Helix Coffee & Yoga, Albuquerque NM)",
+      "voice": "prospect",
       "date": "2019-08-19",
       "context": "essay: Why I closed my Coffee Shop",
       "fingerprint": "sha256:25167db5a08249354d7ef54abcb08c4e0eebea1f3c1da60853855ed96a7107f7"
@@ -43,6 +46,7 @@ EmpathyMap.page({
       "url": "https://greenjoecoffeeschool.com/news/why-i-closed-my-coffee-shop/",
       "platform": "Owner essay, Green Joe Coffee School blog",
       "author": "Vincent LaVolpa (former owner, Helix Coffee & Yoga, Albuquerque NM)",
+      "voice": "prospect",
       "date": "2019-08-19",
       "context": "essay: Why I closed my Coffee Shop",
       "fingerprint": "sha256:921b3dab9b9fc4d466dfb1458bce263ad8e7a95f01816b277c345059b19b771f"
@@ -53,6 +57,7 @@ EmpathyMap.page({
       "url": "https://www.yahoo.com/news/articles/made-coffee-brings-faith-purpose-235200861.html",
       "platform": "Owner interview, Yahoo News",
       "author": "Powers (owner, Made Coffee, Avon SD)",
+      "voice": "prospect",
       "date": "2025-10-27",
       "context": "interview quoted in news article",
       "fingerprint": "sha256:d0d2882a3aded982c7b6cae5092a9dca43c64288733449dbd5f0e61232e63b64"

@@ -13,6 +13,7 @@ EmpathyMap.page({
       "url": "https://www.wuga.org/local-news/2025-12-09/two-local-cafes-announce-plans-to-close",
       "platform": "Owner Instagram post quoted by WUGA (Athens GA)",
       "author": "Birdies (Athens GA)",
+      "voice": "prospect",
       "date": "2025-12-09",
       "context": "closing announcement quoted in news article",
       "fingerprint": "sha256:bea48518dafce742e11b96cb900d48af6a2b90739d4e95c7c90b01eb2b898aa8"
@@ -23,6 +24,7 @@ EmpathyMap.page({
       "url": "https://kroc.com/apoth-a-teas-closing-rochester-mn/",
       "platform": "Owner announcement quoted by KROC (Rochester MN)",
       "author": "Apoth-a-Teas owners (Rochester MN)",
+      "voice": "prospect",
       "date": "2026-01-08",
       "context": "closing announcement quoted in news article",
       "fingerprint": "sha256:831824e1b3067e9154877a60ccc66ee1271bb93d99b1d997b2b518c93dda5eb8"
@@ -33,6 +35,7 @@ EmpathyMap.page({
       "url": "https://news.ycombinator.com/item?id=44895315",
       "platform": "Hacker News",
       "author": "muzani",
+      "voice": "prospect",
       "date": "2025-08-13",
       "context": "thread: Ask HN: Would you swap your desk for a restaurant shift?",
       "fingerprint": "sha256:c655c6b1cad2e9ef54d82573caff771c53adb8de562c8c2547cbefd80e1f096d"
@@ -43,6 +46,7 @@ EmpathyMap.page({
       "url": "https://greenjoecoffeeschool.com/news/why-i-closed-my-coffee-shop/",
       "platform": "Owner essay, Green Joe Coffee School blog",
       "author": "Vincent LaVolpa (former owner, Helix Coffee & Yoga, Albuquerque NM)",
+      "voice": "prospect",
       "date": "2019-08-19",
       "context": "essay: Why I closed my Coffee Shop",
       "fingerprint": "sha256:4d075b83d5c28afd842a25b6e7f8632a84548b38afbac362ff099ea13a32832d"
@@ -53,6 +57,7 @@ EmpathyMap.page({
       "url": "https://www.inforum.com/business/owner-of-charlies-place-says-coffee-shop-will-likely-return-in-a-more-sustainable-format-someday",
       "platform": "Owner interview, InForum (Fargo ND)",
       "author": "Val Olson (owner, Charlie's Place, Fargo ND)",
+      "voice": "prospect",
       "date": "2026-01-22",
       "context": "interview quoted in news article",
       "fingerprint": "sha256:9314fb7d3e28e1b20866f58017e366b86957f1a7fe07d0e27ff4132289e0e791"
@@ -63,6 +68,7 @@ EmpathyMap.page({
       "url": "https://greenjoecoffeeschool.com/news/why-i-closed-my-coffee-shop/",
       "platform": "Owner essay, Green Joe Coffee School blog",
       "author": "Vincent LaVolpa (former owner, Helix Coffee & Yoga, Albuquerque NM)",
+      "voice": "prospect",
       "date": "2019-08-19",
       "context": "essay: Why I closed my Coffee Shop",
       "fingerprint": "sha256:9c672f3ee9b1b89ee307440daddd499d5eef8506395acb779870f5fa11be88af"
@@ -73,6 +79,7 @@ EmpathyMap.page({
       "url": "https://greenjoecoffeeschool.com/news/why-i-closed-my-coffee-shop/",
       "platform": "Owner essay, Green Joe Coffee School blog",
       "author": "Vincent LaVolpa (former owner, Helix Coffee & Yoga, Albuquerque NM)",
+      "voice": "prospect",
       "date": "2019-08-19",
       "context": "essay: Why I closed my Coffee Shop",
       "fingerprint": "sha256:7a6c79f2092f05f96b5c06c9c82f8657f9d8e414512c80561ef6830215ffed33"
@@ -83,6 +90,7 @@ EmpathyMap.page({
       "url": "https://www.reddit.com/r/smallbusiness/comments/1ynvvlj/comment/19ugacpwte55w/",
       "platform": "Reddit r/smallbusiness",
       "author": "u/EmergencyMoney7",
+      "voice": "prospect",
       "date": "2026-12-21",
       "context": "thread: Coffee shop owners – is opening a small independent coffee shop worth it? (former coffee shop owner in London, UK, not US); via browser, accessed 2026-12-27",
       "fingerprint": "sha256:90aa22b03d6a87f19fefbc692392f4986af4a12b8ad28ffa23f0e2c496319565"
@@ -93,6 +101,7 @@ EmpathyMap.page({
       "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=335393788/sortBy=mostHelpful/json",
       "platform": "Apple App Store review, Square Point of Sale (POS) app",
       "author": "nickname number1",
+      "voice": "buyer",
       "date": "2023-05-20",
       "context": "review: Deactivated (1 stars)",
       "fingerprint": "sha256:459057f81a482f48fcacf17e12d63fba44496693df397af2dcf6456fb577807b"
