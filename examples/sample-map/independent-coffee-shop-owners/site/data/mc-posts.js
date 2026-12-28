@@ -13,7 +13,6 @@ EmpathyMap.page({
     "bj-05 Q07",
     "bj-05 Q08",
     "bj-11 Q05",
-    "ca-01 Q03",
     "bj-11 Q06"
   ],
   "answerKeys": [],
@@ -96,7 +95,7 @@ EmpathyMap.page({
         {
           "title": "Day 7",
           "tag": "Offer Aware",
-          "body": "We are opening a small first group of coffee shops for the Monday note: one plain-words note every Monday that says if the shop is OK and can pay you. Free setup, four-week trial, read-only, no contract. Want in? Reply yes and we will send the short form.",
+          "body": "The Monday note: one plain-words note every Monday, read-only, that says if the shop is OK and can pay you. [Confirm before publishing: a small first group of coffee shops, free setup, four-week trial, no contract.] Want in? Reply yes and we will send the short form.",
           "flag": "inference",
           "quoteRefs": [
             "bj-11 Q06",
@@ -107,7 +106,7 @@ EmpathyMap.page({
     }
   ],
   "notes": [
-    "Weekly Shop Check is a fictional sample business. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result.",
+    "Weekly Shop Check is a fictional sample business. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result. Trial, setup, contract and feedback terms the sample owner never stated are written as Confirm before publishing suggestions.",
     "Posts retell public quotes as another owner's words; none are presented as this business's customers."
   ]
 });

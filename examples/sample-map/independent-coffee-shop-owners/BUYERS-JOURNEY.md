@@ -32,7 +32,7 @@ Tailored to: Weekly Shop Check (fictional sample business) — Fictional sample 
 
 ### Notes
 
-- Built from 6 verbatim owner quotes across Yahoo News, Green Joe Coffee School, Slate, Apple App Store, and Reddit r/smallbusiness; verified live on 2026-12-27.
+- Built from 6 own verbatim quotes by owners across Yahoo News, Green Joe Coffee School, Slate, Apple App Store, and Reddit r/smallbusiness; verified live on 2026-12-27.
 - Geographic and broader financial ranges are marked estimate because App Store and Hacker News commenters rarely state full revenue or location.
 - Fictional sample business context: Weekly Shop Check is a fictional weekly plain-words bookkeeping and cash-flow service built from existing POS and payroll data.
 
@@ -385,7 +385,7 @@ Cross-page references: bj-01 Q04
 
 ### Notes
 
-- 14 verbatim quotes from 11 distinct speakers across Apple App Store (Square, Clover, Shopify POS, QuickBooks GoPayment, 7shifts), Trustpilot (Square US, Toast), and Hacker News.
+- 14 own verbatim quotes from 11 distinct speakers across Apple App Store (Square, Clover, Shopify POS, QuickBooks GoPayment, 7shifts), Trustpilot (Square US, Toast), and Hacker News.
 - All 14 quotes re-verified verbatim on 2026-12-27.
 
 ## bj-12 · Market gap
@@ -439,7 +439,7 @@ Cross-page references: bj-02 Q01, bj-02 Q02, bj-02 Q04, bj-03 Q01, bj-03 Q06, bj
 
 ### Notes
 
-- Synthesis page drawing directly on 10 verified quotes across bj-02, bj-03, bj-04, bj-05, bj-10, and bj-11.
+- Synthesis page drawing directly on 10 cross-page references to verified quotes across bj-02, bj-03, bj-04, bj-05, bj-10, and bj-11.
 - Connects surface requests directly to identity, household boundaries, and support expectations for Weekly Shop Check (fictional).
 
 ## bj-14 · Our USP
@@ -467,4 +467,4 @@ Cross-page references: bj-01 Q01, bj-02 Q02, bj-05 Q05, bj-05 Q06, bj-05 Q07, bj
 ### Notes
 
 - Weekly Shop Check is explicitly a fictional sample business used to demonstrate the Empathy Map v0.3 workflow; no client results, guarantees, or prices are claimed.
-- Grounded in 8 verified cross-page quotes from bj-01, bj-02, bj-05, bj-10, and bj-11.
+- Grounded in 8 cross-page references to verified quotes from bj-01, bj-02, bj-05, bj-10, and bj-11.

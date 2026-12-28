@@ -65,6 +65,15 @@ class Spec {
     { id: 'mc-emails', area: 'copy', file: 'copy-emails.html', dataFile: 'data/mc-emails.js', title: 'Welcome emails', question: 'How do we move a new contact from Problem Aware to Offer Aware?' }
   ];
 
+  // Who is speaking in a quote. bj-* and the Offer / Marketing Copy evidence must be buyer or prospect
+  // (first-person words of someone in the audience); ca-* may also quote competitor marketing.
+  static VOICES = ['buyer', 'prospect', 'competitor'];
+  static AUDIENCE_VOICES = new Set(['buyer', 'prospect']);
+  static voicesForArea(area) { return area === 'ca' ? new Set(Spec.VOICES) : Spec.AUDIENCE_VOICES; }
+
+  static CONFIRM_LABEL = 'Confirm before publishing';
+  static CONFIRM_CLASS = 'confirm-before-publishing';
+
   static VALID_FLAGS = new Set(['', 'inference', 'from your answers', 'estimate', 'unproven']);
   static VALID_SOURCES = new Set(['research', 'answers', 'derived']);
   static VALID_BLOCK_TYPES = new Set(['text', 'fields', 'list', 'cards', 'steps', 'table']);
@@ -170,6 +179,7 @@ class HtmlUtils {
 
   static normalizeNav(navHtml) {
     return String(navHtml || '')
+      .replace(/(<details\b[^>]*?)\s+open(?=[\s>])/g, '$1')
       .replace(/\s+aria-current="page"/g, '')
       .replace(/\s+class="([^"]*)"/g, (_, cls) => {
         const rest = cls.split(/\s+/).filter((c) => c && c !== 'active');
@@ -401,6 +411,19 @@ class QuotePhraseScanner {
   }
 }
 
+/** The visible "[Confirm before publishing: ...]" marker for any commitment the user did not state. */
+class ConfirmMarker {
+  static PATTERN = /\[Confirm before publishing:([^\]]+)\]/g;
+
+  static extract(text) {
+    return [...String(text == null ? '' : text).matchAll(ConfirmMarker.PATTERN)].map((m) => HtmlUtils.collapse(m[1]));
+  }
+
+  static strip(text) {
+    return String(text == null ? '' : text).replace(ConfirmMarker.PATTERN, ' ');
+  }
+}
+
 class TextAuditor {
   static INLINE_REF = /\(([a-z]{2}-[a-z0-9-]+)\s+(Q\d+)\)/g;
   static BANNED = /(praxeic|\bsulla\b|ai\s+employee|utm_|free-ai-employee)/i;
@@ -440,8 +463,9 @@ class TextAuditor {
     r.check(!scanned.oddStraightQuotes, `${itemLabel}: odd count of straight double quotes`);
 
     if (checkBannedAndStats) {
+      const unmarked = ConfirmMarker.strip(scanned.outside);
       for (const stat of TextAuditor.STATS) {
-        const m = stat.re.exec(scanned.outside);
+        const m = stat.re.exec(unmarked);
         r.check(!m, `${itemLabel}: contains unquoted ${stat.name} "${m && m[0]}"`);
       }
     }
@@ -463,8 +487,53 @@ class TextAuditor {
   }
 }
 
+/** The site navigation is a left sidebar: Overview, then 4 collapsible area groups; only the current group starts open; a Menu drawer on narrow screens. */
+class SidebarChecks {
+  static WIDTH = '260px';
+  static BREAKPOINT = /@media\s*\(max-width:\s*800px\)\s*\{([\s\S]*?)\n\}/;
+
+  constructor(report) { this.report = report; }
+
+  checkPage(label, page, html, navHtml) {
+    const r = this.report;
+    const where = `${label}: ${page.file} sidebar`;
+    r.check(/<nav\b[^>]*\bclass="site-nav"[^>]*\bid="site-nav"/.test(navHtml), `${where}: <nav class="site-nav" id="site-nav"> missing`);
+    const groups = [...navHtml.matchAll(/<details\b([^>]*)>\s*<summary\b[^>]*>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/gi)];
+    r.check(groups.length === Spec.AREAS.length && Spec.AREAS.every((a, i) => groups[i] && HtmlUtils.stripTags(groups[i][2]).toUpperCase() === a.navHeading),
+      `${where}: needs ${Spec.AREAS.length} <details> groups labelled ${Spec.AREAS.map((a) => a.navHeading).join(', ')} in order`);
+    const beforeGroups = navHtml.split(/<details\b/i)[0];
+    r.check(/href="index\.html"/.test(beforeGroups), `${where}: Overview link must come before the area groups`);
+    const current = [...navHtml.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*\baria-current="page"/g)].map((m) => m[1]);
+    r.check(current.length === 1 && current[0] === page.file, `${where}: exactly one link, to ${page.file}, must have aria-current="page"`);
+    groups.forEach((g, i) => {
+      const area = Spec.AREAS[i];
+      if (!area) return;
+      const isOpen = /(?:^|\s)open(?=\s|$)/.test(g[1]);
+      r.check(isOpen === (area.id === page.area), `${where}: group ${area.navHeading} must be ${area.id === page.area ? 'open' : 'collapsed'} on this page`);
+    });
+    r.check(/<button\b[^>]*class="menu-toggle"[^>]*aria-controls="site-nav"[^>]*aria-expanded="false"/.test(html), `${where}: needs a Menu button with aria-controls="site-nav" aria-expanded="false"`);
+    r.check(/class="nav-close"/.test(navHtml) && /class="nav-overlay"/.test(html), `${where}: drawer needs a Close button and an overlay`);
+    r.check(/<div class="site-content">/.test(html), `${where}: page content must sit in .site-content beside the sidebar`);
+  }
+
+  checkCss(label, css) {
+    const r = this.report;
+    const navRule = (/\.site-nav\s*\{([^}]*)\}/.exec(css) || [])[1] || '';
+    r.check(/position:\s*fixed/.test(navRule) && /overflow-y:\s*auto/.test(navRule) && /height:\s*100vh/.test(navRule) && navRule.includes(`width: ${SidebarChecks.WIDTH}`),
+      `${label}: site.css .site-nav must be a fixed ${SidebarChecks.WIDTH} sidebar, height 100vh, with its own overflow-y: auto`);
+    r.check(new RegExp(`\\.site-content\\s*\\{[^}]*margin-left:\\s*${SidebarChecks.WIDTH}`).test(css), `${label}: site.css .site-content must be offset by the sidebar width`);
+    const mq = SidebarChecks.BREAKPOINT.exec(css);
+    r.check(Boolean(mq && /\.menu-bar\s*\{[^}]*display:\s*flex/.test(mq[1]) && /body\.nav-open\s+\.site-nav/.test(mq[1])),
+      `${label}: site.css needs @media (max-width: 800px) showing .menu-bar and opening .site-nav as a drawer under body.nav-open`);
+  }
+
+  checkScript(label, js) {
+    this.report.check(/class NavDrawer\b/.test(js) && /'Escape'/.test(js), `${label}: site.js must ship the NavDrawer class (Menu drawer that Escape closes)`);
+  }
+}
+
 class SitePageChecks {
-  constructor(repo, report) { this.repo = repo; this.report = report; }
+  constructor(repo, report) { this.repo = repo; this.report = report; this.sidebar = new SidebarChecks(report); }
 
   checkShell(siteRel, page, label, allowMissingData) {
     const r = this.report;
@@ -525,6 +594,7 @@ class SitePageChecks {
         } else {
           r.check(normNav === baselineNav, `${label}: ${page.file} nav differs from ${rendered[0].page.file}`);
         }
+        this.sidebar.checkPage(label, page, html, navMatch[0]);
       }
 
       const localLinks = [...html.matchAll(/href="([^"#]+)(?:#[^"]*)?"/gi)]
@@ -564,6 +634,7 @@ class TemplateChecks {
     const htmlByPage = this.pageChecks.checkRendered(t, 'template', ctx);
     if (htmlByPage) this.checkUnbuiltPages(htmlByPage);
     this.checkEscaping(t);
+    this.checkVoiceAndConfirm(t, ctx);
   }
 
   checkOfflineAssets(t) {
@@ -572,6 +643,8 @@ class TemplateChecks {
     const css = this.repo.read(`${t}/assets/site.css`);
     r.check(!/\b(fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon|importScripts)\b|import\(/.test(js), 'site.js must make no network requests');
     r.check(!/url\(|@import|@font-face/i.test(css), 'site.css must load no fonts or images');
+    this.pageChecks.sidebar.checkCss('template', css);
+    this.pageChecks.sidebar.checkScript('template', js);
     const urls = [...js.matchAll(/https?:\/\/[^\s'"`)]+/g)].map((x) => x[0]);
     r.check(urls.length === 1 && urls[0] === Spec.CREDIT_URL, `site.js must contain exactly one URL, the footer credit (found ${urls.length})`);
   }
@@ -641,6 +714,40 @@ class TemplateChecks {
     }
   }
 
+  /** The kit exports the voice list, labels each quote's voice, and renders confirm markers visibly (and escaped) on site pages and landing.html. */
+  checkVoiceAndConfirm(t, ctx) {
+    const r = this.report;
+    const kit = ctx.EmpathySiteKit;
+    r.check(Array.isArray(kit.VOICES) && kit.VOICES.length === Spec.VOICES.length && Spec.VOICES.every((v, i) => kit.VOICES[i] === v),
+      `EmpathySiteKit.VOICES must be [${Spec.VOICES.join(', ')}]`);
+    const marker = `[${Spec.CONFIRM_LABEL}: four-week trial <b>x</b>]`;
+    const fixture = [
+      `EmpathyMap.page(${JSON.stringify({
+        id: 'bj-05', built: '2026-12-27', source: 'research', statement: { text: 'Owners find out late.', flag: '' },
+        quotes: [{ id: 'Q01', text: 'I found out in the fall.', url: 'https://example.com/a', platform: 'Forum', author: 'owner', voice: 'prospect', date: '2026-12-27' }],
+        quoteRefs: [], answerKeys: [], explore: [{ text: 'Angle.', quoteRefs: [] }], blocks: [], notes: []
+      })});`,
+      `EmpathyMap.page(${JSON.stringify({
+        id: 'mc-landing', built: '2026-12-27', source: 'derived', statement: { text: `Offer. ${marker}`, flag: 'inference' },
+        quotes: [], quoteRefs: ['bj-05 Q01'], answerKeys: [], explore: [{ text: 'Angle.', quoteRefs: [] }], blocks: [], notes: [],
+        landing: { headline: 'Know every Monday', subhead: 'Plain.', story: ['Story.'], proof: ['bj-05 Q01'], objections: [],
+          offer: { heading: 'The note', text: `Read-only. ${marker}` }, cta: { heading: 'Start', steps: ['a', 'b', 'c'], button: 'Go' },
+          form: { fields: [{ name: 'email', label: 'Email', type: 'email' }], button: 'Go' }, connectNote: 'Connect it.' }
+      })});`
+    ].join('\n');
+    const fx = new SiteRenderer(this.repo.path(t)).load(fixture);
+    const site = new fx.EmpathySiteKit.EmpathySite(fx.EmpathyMap, {});
+    const span = `class="${Spec.CONFIRM_CLASS}"`;
+    r.check(site.render('bj-05').includes('voice-prospect'), 'template: quote cards must show the quote voice label');
+    const page = site.render('mc-landing');
+    r.check(page.includes(span) && page.includes(Spec.CONFIRM_LABEL), `template: site pages must render confirm markers as <span ${span}>`);
+    const landing = new fx.EmpathySiteKit.LandingPage(fx.EmpathyMap).render();
+    r.check(landing.includes(span) && landing.includes(Spec.CONFIRM_LABEL), `template: landing.html must render confirm markers as <span ${span}>`);
+    r.check(!/<b>x/.test(page + landing), 'template: confirm marker contents must stay escaped');
+    const css = this.repo.read(`${t}/assets/site.css`);
+    r.check(css.includes(`.${Spec.CONFIRM_CLASS}`), `site.css must style .${Spec.CONFIRM_CLASS}`);
+  }
+
   checkEscaping(t) {
     const payload = '<img src=x onerror=alert(1)><script>alert(1)</script><b>x</b>';
     const fixture = [
@@ -696,6 +803,9 @@ class LandingPageChecks {
   constructor(repo, report) { this.repo = repo; this.report = report; }
 
   findPos(haystack, needle, from = 0) {
+    // Confirm markers render as a highlighted span, so match the plain text before the first marker.
+    const plain = String(needle == null ? '' : needle).split(`[${Spec.CONFIRM_LABEL}:`)[0];
+    if (plain.trim()) needle = plain;
     const raw = HtmlUtils.collapse(needle);
     const esc = HtmlUtils.collapse(HtmlUtils.escape(needle));
     const p1 = haystack.indexOf(esc, from);
@@ -719,6 +829,7 @@ class LandingPageChecks {
     r.check(!/@import|@font-face|<iframe|<object|<embed|url\(\s*['"]?(?:https?:)?\/\//i.test(html), `${label}: landing.html must not load external fonts, styles or embeds`);
     r.check(!/<script\b/i.test(html), `${label}: landing.html must not contain <script>`);
     r.check(!/<nav\b/i.test(html), `${label}: landing.html must not contain site <nav>`);
+    r.check(!/site-nav|menu-toggle|nav-overlay|sidebar/i.test(html), `${label}: landing.html must not contain the site sidebar or Menu button`);
     r.check(/<style\b/i.test(html), `${label}: landing.html must use inline <style>`);
     r.check(/<meta\b[^>]*name=["']viewport["']/i.test(html), `${label}: landing.html needs a viewport meta tag`);
 
@@ -858,6 +969,10 @@ class PageDataChecks {
         r.check(this.isHttpUrl(q.url), `${qLabel}: url must be http(s)`);
         r.check(this.nonEmpty(q.platform), `${qLabel}: platform must be non-empty`);
         r.check(this.nonEmpty(q.date), `${qLabel}: date must be non-empty`);
+        const meta = Spec.pageById(pageId);
+        const allowed = Spec.voicesForArea(meta ? meta.area : '');
+        r.check(typeof q.voice === 'string' && allowed.has(q.voice),
+          `${qLabel}: voice must be one of [${[...allowed].join(', ')}] on this page (found "${q.voice}"); journalist narration, editorials and vendor or consultant advice are not buyer voice, so drop the quote`);
         if (r.check(typeof q.fingerprint === 'string' && QuoteFingerprint.PATTERN.test(q.fingerprint),
           `${qLabel}: fingerprint missing or malformed (re-verify the quote live, then run: node skills/empathy-map/fingerprint.mjs --stamp <site-dir> ${pageId} ${q.id})`)) {
           r.check(QuoteFingerprint.matches(q),
@@ -1335,6 +1450,159 @@ class PageDataChecks {
   }
 }
 
+/** Offer and Marketing Copy evidence (page quoteRefs, landing proof, objection quoteRefs) must be buyer or prospect voice. */
+class EvidenceVoiceChecks {
+  constructor(report) { this.report = report; }
+
+  checkRefs(where, refs, quoteIndex) {
+    for (const ref of Array.isArray(refs) ? refs : []) {
+      const q = typeof ref === 'string' ? quoteIndex.get(ref.trim()) : null;
+      if (!q) continue;
+      this.report.check(Spec.AUDIENCE_VOICES.has(q.voice),
+        `${where}: evidence "${ref}" is ${q.voice || 'untagged'} voice; Offer and Marketing Copy evidence must be buyer or prospect words (cite competitor lines only as item-level context)`);
+    }
+  }
+
+  run(label, pages, quoteIndex) {
+    for (const meta of [...Spec.pagesInArea('offer'), ...Spec.pagesInArea('copy')]) {
+      const d = pages[meta.id];
+      if (!d || typeof d !== 'object') continue;
+      this.checkRefs(`${label}: ${meta.id}.quoteRefs`, d.quoteRefs, quoteIndex);
+      const L = d.landing;
+      if (!L || typeof L !== 'object') continue;
+      this.checkRefs(`${label}: ${meta.id}.landing.proof`, L.proof, quoteIndex);
+      (Array.isArray(L.objections) ? L.objections : []).forEach((o, i) => {
+        if (o && typeof o === 'object') this.checkRefs(`${label}: ${meta.id}.landing.objections[${i}]`, o.quoteRefs, quoteIndex);
+      });
+    }
+  }
+}
+
+/** Quote counts written in notes must match the data they describe (counts are derived after verification, never hand-written before). */
+class NoteCountChecks {
+  static OWN = /\b(\d+) own (?:verbatim )?quotes?\b/gi;
+  static REFS = /\b(\d+) cross-page (?:quote )?references?\b/gi;
+  static RECHECK = /URL re-check: (\d+) of (\d+)/i;
+  static AREA_RECHECK = [
+    { area: 'bj', re: /\b(\d+) of (\d+) Buyer's Journey quotes\b/i },
+    { area: 'ca', re: /\b(\d+) of (\d+) Competitive Analysis quotes\b/i }
+  ];
+
+  constructor(report) { this.report = report; }
+
+  countIn(pages, area) {
+    return Spec.pagesInArea(area).reduce((n, p) => n + (pages[p.id] && Array.isArray(pages[p.id].quotes) ? pages[p.id].quotes.length : 0), 0);
+  }
+
+  checkPage(label, id, d) {
+    const own = Array.isArray(d.quotes) ? d.quotes.length : 0;
+    const refs = Array.isArray(d.quoteRefs) ? d.quoteRefs.length : 0;
+    (Array.isArray(d.notes) ? d.notes : []).forEach((n, i) => {
+      for (const m of String(n).matchAll(NoteCountChecks.OWN)) {
+        this.report.check(Number(m[1]) === own, `${label}: ${id}.notes[${i}] says "${m[0]}" but the page has ${own} own quotes (regenerate the note after verification)`);
+      }
+      for (const m of String(n).matchAll(NoteCountChecks.REFS)) {
+        this.report.check(Number(m[1]) === refs, `${label}: ${id}.notes[${i}] says "${m[0]}" but the page has ${refs} quoteRefs (regenerate the note after verification)`);
+      }
+    });
+  }
+
+  checkOverview(label, overview, pages) {
+    const gaps = overview && Array.isArray(overview.gaps) ? overview.gaps : [];
+    const total = this.countIn(pages, 'bj') + this.countIn(pages, 'ca');
+    for (const g of gaps) {
+      const m = NoteCountChecks.RECHECK.exec(String(g));
+      if (m) {
+        this.report.check(Number(m[1]) === total && Number(m[2]) === total,
+          `${label}: map.js gaps says "${m[0]}" but the site has ${total} research quotes, all verified (regenerate the line after verification)`);
+      }
+      for (const a of NoteCountChecks.AREA_RECHECK) {
+        const am = a.re.exec(String(g));
+        if (!am) continue;
+        const n = this.countIn(pages, a.area);
+        this.report.check(Number(am[1]) === n && Number(am[2]) === n, `${label}: map.js gaps says "${am[0]}" but the area has ${n} quotes`);
+      }
+    }
+  }
+
+  run(label, pages, overview) {
+    for (const meta of Spec.contentPages()) {
+      const d = pages[meta.id];
+      if (d && typeof d === 'object') this.checkPage(label, meta.id, d);
+    }
+    this.checkOverview(label, overview, pages);
+  }
+}
+
+/**
+ * Guarantees, risk reversals, trials, contract terms, timeframes and similar commitments the user never stated
+ * must sit inside a "[Confirm before publishing: ...]" marker in Offer / Marketing Copy data, and every marker
+ * must stay visible on the rendered page and in landing.html.
+ */
+class CommitmentChecks {
+  static TERMS = /\b(?:guarantee[ds]?|money[- ]back|refunds?|risk[- ]free|no[- ]risk|free (?:setup|set-up|trial|consult\w*|call|audit|onboarding|month|week|session)|setup is free|trials?|(?:days?|weeks?|months?) free|weeks? to try|no (?:contracts?|lock-?in|commitment|obligation|setup fees?)|nothing to lock in|lock-?in|(?:cancel|disconnect|leave|stop) (?:at )?any ?time|disconnect|walk away|keep everything|(?:from|on) your phone|within \d+ (?:hours?|days?|weeks?|months?)|by (?:the|your) (?:first|second|third|fourth) (?:day|week|month|monday))\b/gi;
+  static SKIP_KEYS = new Set(['id', 'built', 'source', 'quoteRefs', 'answerKeys', 'notes', 'connectNote', 'url', 'links', 'type', 'flag', 'proof', 'name', 'stage']);
+
+  constructor(report, scanner) { this.report = report; this.scanner = scanner; }
+
+  /** Text the user actually stated: their offer line and interview answers. */
+  statedText(marketing) {
+    const m = marketing && typeof marketing === 'object' ? marketing : {};
+    const parts = [m.business, m.offer, m.contact];
+    for (const a of Array.isArray(m.answers) ? m.answers : []) if (a && typeof a.answer === 'string') parts.push(a.answer);
+    return this.scanner.normalize(parts.filter((x) => typeof x === 'string').join(' \n ')).toLowerCase();
+  }
+
+  strings(value, path, out) {
+    if (typeof value === 'string') out.push({ path, text: value });
+    else if (Array.isArray(value)) value.forEach((v, i) => this.strings(v, `${path}[${i}]`, out));
+    else if (value && typeof value === 'object') {
+      for (const [k, v] of Object.entries(value)) if (!CommitmentChecks.SKIP_KEYS.has(k)) this.strings(v, path ? `${path}.${k}` : k, out);
+    }
+    return out;
+  }
+
+  markers(value, path) {
+    return this.strings(value, path, []).flatMap((s) => ConfirmMarker.extract(s.text));
+  }
+
+  checkPage(label, id, d, stated) {
+    for (const { path, text } of this.strings(d, '', [])) {
+      const free = ConfirmMarker.strip(this.scanner.scan(text).outside);
+      for (const m of free.matchAll(CommitmentChecks.TERMS)) {
+        const term = this.scanner.normalize(m[0]).toLowerCase();
+        this.report.check(stated.includes(term),
+          `${label}: ${id}.${path}: "${m[0]}" is a commitment the user never stated; write it as [${Spec.CONFIRM_LABEL}: ...] or remove it`);
+      }
+    }
+  }
+
+  countRendered(html) {
+    return String(html || '').split(`class="${Spec.CONFIRM_CLASS}"`).length - 1;
+  }
+
+  run(label, pages, marketing, renderedById, landingHtml) {
+    const stated = this.statedText(marketing);
+    if (marketing && marketing.areas && typeof marketing.areas === 'object') this.checkPage(label, 'marketing', { areas: marketing.areas }, stated);
+    for (const meta of [...Spec.pagesInArea('offer'), ...Spec.pagesInArea('copy')]) {
+      const d = pages[meta.id];
+      if (!d || typeof d !== 'object') continue;
+      this.checkPage(label, meta.id, d, stated);
+      const html = renderedById ? renderedById.get(meta.id) : null;
+      const onPage = this.markers(Object.assign({}, d, { landing: null }), '').length;
+      if (html != null) {
+        this.report.check(this.countRendered(html) >= onPage,
+          `${label}: ${meta.id} has ${onPage} "${Spec.CONFIRM_LABEL}" markers but the rendered page shows ${this.countRendered(html)} (refresh site.js from the template)`);
+      }
+      if (meta.id === 'mc-landing' && d.landing && landingHtml != null) {
+        const want = this.markers(d.landing, 'landing').length;
+        this.report.check(this.countRendered(landingHtml) === want,
+          `${label}: landing.html shows ${this.countRendered(landingHtml)} "${Spec.CONFIRM_LABEL}" markers but mc-landing landing data has ${want} (rebuild landing.html)`);
+      }
+    }
+  }
+}
+
 /** Cross-checks the plain-text Markdown mirrors against the site data they mirror. */
 class MirrorChecks {
   static RESEARCH_MIRRORS = [
@@ -1410,6 +1678,19 @@ class MirrorChecks {
     }
   }
 
+  /** Every "[Confirm before publishing: ...]" suggestion in the area's data shows up the same way in the mirror. */
+  checkConfirmMarkers(label, file, md, area, pages) {
+    const flat = HtmlUtils.collapse(QuoteFingerprint.normalizeText(md));
+    const markers = new CommitmentChecks(this.report, new QuotePhraseScanner());
+    for (const p of Spec.pagesInArea(area)) {
+      if (!pages[p.id]) continue;
+      for (const body of markers.markers(pages[p.id], '')) {
+        const want = HtmlUtils.collapse(QuoteFingerprint.normalizeText(`[${Spec.CONFIRM_LABEL}: ${body}]`));
+        this.report.check(flat.includes(want), `${label}: ${file} is missing the ${p.id} suggestion "${want}" (regenerate ${file} from site/data)`);
+      }
+    }
+  }
+
   run(mapDir, label, pages, quoteIndex) {
     const r = this.report;
     for (const m of MirrorChecks.RESEARCH_MIRRORS) {
@@ -1433,6 +1714,7 @@ class MirrorChecks {
       if (md == null) continue;
       this.compare(label, m.file, this.parseCited(md), quoteIndex);
       this.checkStatements(label, m.file, md, m.area, pages);
+      this.checkConfirmMarkers(label, m.file, md, m.area, pages);
     }
   }
 }
@@ -1446,6 +1728,9 @@ class ExampleSiteChecks {
     this.dataChecks = new PageDataChecks(report, this.scanner);
     this.landingChecks = new LandingPageChecks(repo, report);
     this.mirrorChecks = new MirrorChecks(repo, report);
+    this.voiceChecks = new EvidenceVoiceChecks(report);
+    this.noteCountChecks = new NoteCountChecks(report);
+    this.commitmentChecks = new CommitmentChecks(report, this.scanner);
   }
 
   run() {
@@ -1550,6 +1835,12 @@ class ExampleSiteChecks {
       const landingData = pages['mc-landing'] && pages['mc-landing'].landing;
       this.landingChecks.run(siteRel, label, ctx, landingData);
     }
+
+    this.voiceChecks.run(label, pages, quoteIndex);
+    this.noteCountChecks.run(label, pages, ctx.EmpathyMap.overviewData);
+    const landingRel = join(siteRel, 'landing.html');
+    this.commitmentChecks.run(label, pages, ctx.EmpathyMap.marketingData, renderedById,
+      this.repo.exists(landingRel) ? this.repo.read(landingRel) : null);
   }
 }
 

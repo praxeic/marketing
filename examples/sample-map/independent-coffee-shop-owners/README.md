@@ -9,7 +9,7 @@ Independent coffee shop owners in the US run tight single-location shops where t
 
 - **Buyer's Journey** (`BUYERS-JOURNEY.md`): Owners become the unpaid cushion because margins are thin and warnings arrive months too late; they want weekly clarity that the shop is healthy and can pay them, without giving up their evenings or love of the craft.
 - **Competitive Analysis** (`COMPETITIVE-ANALYSIS.md`): Four real US hospitality competitors (MarginEdge, Restaurant365, RASI, The Fork CPAs) target growing restaurant groups via demo-gated funnels and food-cost ads, leaving single-unit coffee shop owners and the owner-paycheck angle open.
-- **Offer** (`OFFER.md`, built with `/marketing`): one focused slice for one-shop owners: a Monday note with a pay-yourself line, free setup and a four-week trial, read-only and no lock-in.
+- **Offer** (`OFFER.md`, built with `/marketing`): one focused slice for one-shop owners: a read-only Monday note with a pay-yourself line; any terms the sample owner never stated are marked Confirm before publishing.
 - **Marketing Copy** (`MARKETING-COPY.md`, built with `/marketing`): mission, pitch, story, call to action, five-stage messaging, a three-stage story ads funnel, seven posts and four welcome emails. The publishable sales page is `site/landing.html`.
 
 Weekly Shop Check is fictional, so everything it does or offers is flagged inference. Run `/marketing` again and it skips every existing file and writes nothing.

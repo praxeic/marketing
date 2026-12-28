@@ -36,7 +36,7 @@ EmpathyMap.page({
         {
           "title": "1. Offer drop",
           "tag": "Message",
-          "body": "Intro: Hi, quick note from one small-business person to another.\n\nRapport: If you run your shop like a lot of independent owners, you open early, close late, and the books wait until after close, or until the fall, when it is suddenly clear the shop stopped paying you.\n\nHeadline: Know every Monday that your shop is OK and can pay you.\n\nBenefits: You see a slow season coming while you can still fix it. Paying yourself becomes a line you check, not the first thing you cut. Your evenings stay yours.\n\nOffer: Weekly Shop Check reads your POS and payroll read-only and sends one plain-words note every Monday. Setup is free and the first four weeks are a trial. All we ask is honest feedback. No contract, disconnect anytime.\n\nCTA: Want me to send you this Monday's note for your shop? Just reply yes.",
+          "body": "Intro: Hi, quick note from one small-business person to another.\n\nRapport: If you run your shop like a lot of independent owners, you open early, close late, and the books wait until after close, or until the fall, when it is suddenly clear the shop stopped paying you.\n\nHeadline: Know every Monday that your shop is OK and can pay you.\n\nBenefits: You see a slow season coming while you can still fix it. Paying yourself becomes a line you check, not the first thing you cut. Your evenings stay yours.\n\nOffer: Weekly Shop Check reads your POS and payroll read-only and sends one plain-words note every Monday. [Confirm before publishing: setup is free and the first four weeks are a trial; all we ask is honest feedback; no contract, disconnect anytime.]\n\nCTA: Want me to send you this Monday's note for your shop? Just reply yes.",
           "meta": "Send to owners who already engaged with a post or ad.",
           "flag": "inference",
           "quoteRefs": [
@@ -71,6 +71,6 @@ EmpathyMap.page({
     }
   ],
   "notes": [
-    "Weekly Shop Check is a fictional sample business. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result."
+    "Weekly Shop Check is a fictional sample business. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result. Trial, setup, contract and feedback terms the sample owner never stated are written as Confirm before publishing suggestions."
   ]
 });

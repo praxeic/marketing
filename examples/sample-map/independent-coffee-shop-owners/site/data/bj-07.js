@@ -13,6 +13,7 @@ EmpathyMap.page({
       "url": "https://pennsylvaniaindependent.com/economy/small-business-owners-in-pennsylvania-struggle-in-wake-of-tariffs/",
       "platform": "quoted by The Pennsylvania Independent",
       "author": "Andrea Grove (owner, Elementary Coffee Co., Harrisburg PA)",
+      "voice": "prospect",
       "date": "2026-02-17",
       "context": "Owner interview after 11 years in business; rising bean and cup tariffs; accessed 2026-12-27",
       "fingerprint": "sha256:15b3f597c4063cd2068ba8898d99768d3106d988e584b89305fb26ae58127c6c"
@@ -23,6 +24,7 @@ EmpathyMap.page({
       "url": "https://pennsylvaniaindependent.com/economy/small-business-owners-in-pennsylvania-struggle-in-wake-of-tariffs/",
       "platform": "quoted by The Pennsylvania Independent",
       "author": "Andrea Grove (owner, Elementary Coffee Co., Harrisburg PA)",
+      "voice": "prospect",
       "date": "2026-02-17",
       "context": "Cut her own wages in December and January after 11 years in business; accessed 2026-12-27",
       "fingerprint": "sha256:68c179fcadca1e1d0d9086401e6ab48258846a54252e52c93edfd6abd0a5718b"
@@ -33,6 +35,7 @@ EmpathyMap.page({
       "url": "https://www.tspr.org/2025-11-14/coffee-prices-high-tariffs",
       "platform": "quoted by Tri States Public Radio (Harvest Public Media)",
       "author": "Jon Cates (co-owner, Broadway Roasting Company, Kansas City MO)",
+      "voice": "prospect",
       "date": "2025-11-14",
       "context": "Roastery and cafe owner on coffee bean tariffs; accessed 2026-12-27",
       "fingerprint": "sha256:dea35f9f53a51a05339165382b3ddeb67fea1328f570e72f3287094dfd3e5d32"
@@ -43,6 +46,7 @@ EmpathyMap.page({
       "url": "https://www.tspr.org/2025-11-14/coffee-prices-high-tariffs",
       "platform": "quoted by Tri States Public Radio (Harvest Public Media)",
       "author": "Craig Batory (owner, Craig's Coffee, Detroit MI)",
+      "voice": "prospect",
       "date": "2025-11-14",
       "context": "Paying up to 50% more for coffee than a year earlier, started in 2020; accessed 2026-12-27",
       "fingerprint": "sha256:fbac25dafcbe9ec008f91b6f3ba07354acb1aea6fcbd28f636643dc0d23accbc"
@@ -53,6 +57,7 @@ EmpathyMap.page({
       "url": "https://news.ycombinator.com/item?id=22612206",
       "platform": "Hacker News",
       "author": "mindfulgeek",
+      "voice": "prospect",
       "date": "2020-03-18",
       "context": "thread: The state of the restaurant industry",
       "fingerprint": "sha256:f18ff27b96f686f79d25e558d1632c396ce040535775366f9c4ec59fa10eb698"
@@ -63,6 +68,7 @@ EmpathyMap.page({
       "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=428620381/sortBy=mostHelpful/json",
       "platform": "Apple App Store review, Clover app",
       "author": "Savvymouse300",
+      "voice": "buyer",
       "date": "2022-07-15",
       "context": "review: UPDATE = SALES KILLER (1 stars)",
       "fingerprint": "sha256:8b9c00fabf2b2f82c2466542b1a84312f456e494b58ffa187351ab2df9a93643"

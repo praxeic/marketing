@@ -42,6 +42,9 @@ EmpathyMap.marketing({
 - **Never-empty rule:** never leave any statement, field, card, step, or item text empty. When an interview question was skipped, write `"[Not answered yet: <missing detail in plain words>]"` with `"flag": "unproven"`.
 - **Inline citations:** write `(bj-05 Q01)` or `(ca-04 Q02)` in prose to link directly to that quote.
 - **Verbatim quoted phrases:** any phrase wrapped in `"..."`, `“...”`, `„…“`, `«…»`, or `「…」` in any text field MUST appear verbatim inside a quote cited by that item or page (own `quotes`, page `quoteRefs`, or item `quoteRefs`), compared after Unicode NFC normalization, whitespace collapsing, and converting curly apostrophes to straight apostrophes. Never leave an odd count of straight double quotes (`"`) in any text field. Keep non-English quotes in their original language.
+- **Evidence is buyer voice.** Every quote you cite as evidence (page `quoteRefs`, `landing.proof`, `landing.objections[].quoteRefs`) must be a `buyer` or `prospect` quote: first-person words of someone in the audience. Never use a `competitor` quote, a journalist's narration, an editorial line, or vendor, consultant, or blog advice as proof of what buyers think. A `competitor` quote may be cited only in an item's own `quoteRefs` (or an `explore` item) as competitor context, for example where competitors advertise. If too few buyer-voice quotes back a page, cite fewer and flag the statement rather than padding it.
+- **Confirm before publishing.** Never state a guarantee, risk reversal, trial, price, timeframe, contract or cancellation term, feature, or policy the user did not give you (in `data/marketing.js` `business`, `offer`, `contact`, or `answers`). Write it as a suggestion inside `[Confirm before publishing: <suggestion>]`, for example `[Confirm before publishing: a four-week trial, cancel anytime]`. Never put `]` inside the marker. Use the identical marker in the site data, in `OFFER.md` / `MARKETING-COPY.md`, and in `landing` data (so `landing.html` shows it too); the site renders it as a highlighted `confirm-before-publishing` span. The validator fails commitment words outside a marker unless they appear in the user's own words.
+- **Counts come from the data.** Any count in `notes` (quotes cited, pages used) is written from the finished data, never estimated beforehand.
 - **No invented numbers or fake proof:** outside a verbatim quoted phrase from a cited quote, never write percentages, multipliers, currency amounts, or customer/client/people/user counts. Never invent testimonials, reviews, or contact details.
 - **Transformation-first headlines:** lead with who the customer becomes or what changes in their life/work, never a feature list.
 - **Tailor every page:** anchor every sentence in this specific business's industry, audience, and offer — never generic marketing boilerplate.
@@ -83,9 +86,9 @@ Build `of-01`, `of-02`, and `of-03` before Marketing Copy so every ad, email, an
 
 Apply these principles generically to whatever business and industry the user runs:
 - **One focused slice, not the whole suite:** carve out the single highest-relief, easiest-to-deliver slice of the solution that solves the loudest obstacle first, rather than pitching an overwhelming all-in-one package.
-- **Low-risk, real ask:** lower the barrier with a concrete, believable starting path — such as a no-cost setup, a time-boxed pilot, a capped small cohort, or a short reviewed application instead of an open sales calendar.
-- **Honest exchange:** be plain about what both sides give — real use and candid feedback, with a testimonial only if it genuinely works. Never fabricate testimonials or promise guaranteed numbers.
-- **Customer stays in control:** state plainly that there is no lock-in and walking away is easy.
+- **Low-risk, real ask:** lower the barrier with a concrete, believable starting path — such as a no-cost setup, a time-boxed pilot, a capped small cohort, or a short reviewed application instead of an open sales calendar. Unless the user already told you the terms, propose them as `[Confirm before publishing: ...]` suggestions, never as fact.
+- **Honest exchange:** be plain about what both sides give — real use and candid feedback, with a testimonial only if it genuinely works. Never fabricate testimonials or promise guaranteed numbers. The exchange terms are a suggestion to confirm unless the user stated them.
+- **Customer stays in control:** suggest how the customer keeps control (for example no lock-in and an easy exit), as a `[Confirm before publishing: ...]` suggestion unless the user stated it.
 
 ### 1. Core offer (`data/of-01.js`, `offer-01-statement.html`)
 
@@ -93,7 +96,7 @@ Apply these principles generically to whatever business and industry the user ru
 - **`statement.text`:** ONE clear sentence combining what we offer, the mechanism that makes it work, and the customer outcome, tailored to this industry and audience (the Power Offer "Offer" step).
 - **Required blocks:**
   1. `fields` block with **exact labels**:
-     - `Offer` — the concrete focused slice being offered, plus its low-risk ask and honest exchange (no lock-in).
+     - `Offer` — the concrete focused slice being offered, plus its suggested low-risk ask, honest exchange, and customer control, each inside `[Confirm before publishing: ...]` unless the user stated it.
      - `Mechanism` — the distinct new method or vehicle that overcomes the market gap (`bj-12`) where existing options fail.
      - `How it works` — plain-language walkthrough of what happens step by step once someone says yes.
   2. `text` block with **exact heading** `"Big Domino"`:
@@ -198,12 +201,12 @@ Apply these principles generically to whatever business and industry the user ru
   - Open every script and short copy on a **vivid, concrete moment** straight from the customer quotes (time of day, setting, exact frustration) — never a vague slogan.
   - **Name the real enemy** (the broken workflow, hidden second shift, lock-in contract, or leaky process keeping them stuck), never blame the customer.
   - **Contrast the old way with the new mechanism** so the shift feels obvious and relieving.
-  - Build around **one focused slice**, a **low-risk real ask**, an **honest exchange** (real use + feedback; testimonial only if it works, never fake ones), and **customer control** (no lock-in).
+  - Build around **one focused slice**, a **low-risk real ask**, an **honest exchange** (real use + feedback; testimonial only if it works, never fake ones), and **customer control** (for example no lock-in). Terms the user never stated go inside `[Confirm before publishing: ...]`.
 - **Required blocks:**
   1. `fields` block with **exact heading** `"The slice"`, containing 3 items with **exact labels**:
      - `Focused slice` — the one narrow, high-relief wedge this funnel promotes (not the whole suite)
-     - `Low-risk ask` — the real, low-friction way in (no-cost setup, time-boxed pilot, capped cohort, or reviewed application instead of an open sales calendar)
-     - `Honest exchange` — what both sides agree to (real use + honest feedback; testimonial only if it earns one; easy exit with no lock-in)
+     - `Low-risk ask` — the real, low-friction way in (no-cost setup, time-boxed pilot, capped cohort, or reviewed application instead of an open sales calendar), marked `[Confirm before publishing: ...]` unless the user stated it
+     - `Honest exchange` — what both sides agree to (real use + honest feedback; testimonial only if it earns one; easy exit), marked `[Confirm before publishing: ...]` unless the user stated it
   2. `cards` block with **exact heading** `"Stage 1 · Cold: value"`:
      - **1–2 cards tagged `"Script"`** + **1 card tagged `"Short copy"`**
      - Pure "what and why" value — **ZERO pitch** (do not pitch the product, price, or offer). Viewers self-qualify on both the pain and the desire. Opens on a vivid moment from cited quotes and names the real enemy.
@@ -212,7 +215,7 @@ Apply these principles generically to whatever business and industry the user ru
      - Offers something genuinely useful they can use right away (for example tonight or in minutes). Every `"Script"` card MUST include a **natural suggestion bridge** into the lead magnet (a smooth conversational pivot from the insight to trying the quick resource). Contrasts the old way with the new mechanism.
   4. `cards` block with **exact heading** `"Stage 3 · Hot: offer"`:
      - **1–2 cards tagged `"Script"`** + **1 card tagged `"Short copy"`**
-     - Presents the focused-slice offer (`of-01`) to warm viewers who already engaged. States the low-risk ask, honest exchange, and customer control (no lock-in), ending with a friend-text CTA.
+     - Presents the focused-slice offer (`of-01`) to warm viewers who already engaged. States the low-risk ask, honest exchange, and customer control (as `[Confirm before publishing: ...]` suggestions unless the user stated them), ending with a friend-text CTA.
 - **Map-mode evidence rule:** EVERY card across all three stage blocks MUST have non-empty `quoteRefs` pointing to the `bj-*` / `ca-*` quotes that supply its vivid moment, enemy, and desire.
 
 ### 10. Sales landing page (`data/mc-landing.js`, `copy-landing.html`, and `landing.html`)
@@ -239,7 +242,7 @@ Apply these principles generically to whatever business and industry the user ru
       ],
       "offer": {
         "heading": "What you get and how it works",
-        "text": "The focused slice, mechanism, low-risk ask, honest exchange, and no lock-in."
+        "text": "The focused slice and mechanism. [Confirm before publishing: the low-risk ask, honest exchange, and easy exit the user has not stated yet.]"
       },
       "cta": {
         "heading": "Three simple steps to get started",
@@ -372,7 +375,7 @@ For each page section, include in this exact order:
 1. Heading (`## <Page title>`) and the page question.
 2. **Main statement** (with any non-empty flag noted in brackets).
 3. **The evidence:** in map mode, each cited quote from `quoteRefs` with verbatim quote text, source link, date, and platform; in interview mode, the relevant answers under `"From your answers"`.
-4. **Deliverable content:** the blocks in clean plain Markdown (fields, lists, cards, steps, Big Domino, scripts, posts, emails, or landing summary).
+4. **Deliverable content:** the blocks in clean plain Markdown (fields, lists, cards, steps, Big Domino, scripts, posts, emails, or landing summary). Keep every `[Confirm before publishing: ...]` marker word for word; the validator checks the mirror carries each one.
 5. **Worth exploring (Exploratory: not proven yet):** the 1–3 `explore` items.
 6. **Notes** (when present).
 
@@ -380,7 +383,7 @@ For each page section, include in this exact order:
 
 ## Fallback HTML skeleton for `landing.html` (when Node is unavailable)
 
-When Node is available, run `build-landing.mjs` instead of filling this by hand. When Node is unavailable, copy this skeleton into `site/landing.html` and replace every `{{PLACEHOLDER}}` with HTML-escaped plain text (`&` → `&amp;`, `<` → `&lt;`, `>` → `&gt;`, `"` → `&quot;`, `'` → `&#39;`). Keep inline CSS only, zero `<script>` tags, zero external requests (no external `src` or `href` at all), and NO footer credit. Omit the proof section if `landing.proof` is empty (interview mode). Never write `"testimonial"`, `"testimonials"`, `"our customers"`, or `"reviews"`.
+When Node is available, run `build-landing.mjs` instead of filling this by hand. When Node is unavailable, copy this skeleton into `site/landing.html` and replace every `{{PLACEHOLDER}}` with HTML-escaped plain text (`&` → `&amp;`, `<` → `&lt;`, `>` → `&gt;`, `"` → `&quot;`, `'` → `&#39;`). Keep inline CSS only, zero `<script>` tags, zero external requests (no external `src` or `href` at all), and NO footer credit. Omit the proof section if `landing.proof` is empty (interview mode). Never write `"testimonial"`, `"testimonials"`, `"our customers"`, or `"reviews"`. Render each `[Confirm before publishing: <suggestion>]` marker as `<span class="confirm-before-publishing"><strong>Confirm before publishing:</strong> <suggestion></span>` (escape the suggestion like any other value).
 
 ```html
 <!doctype html>
@@ -393,6 +396,7 @@ When Node is available, run `build-landing.mjs` instead of filling this by hand.
   <style>
 :root{--ink:#0c1015;--ink-2:#334155;--muted:#64748b;--paper:#ffffff;--bg:#f6f7f8;--line:#e1e3e5;--lime:#ccf541;--lime-soft:#f3fccf;--radius:14px;--font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--display:"Archivo","Helvetica Neue",Arial,system-ui,sans-serif}
 *{box-sizing:border-box}
+.confirm-before-publishing{background:#fffbeb;border-bottom:2px dashed #f59e0b;padding:0 3px;border-radius:3px}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--font);overflow-wrap:anywhere}
 .wrap{max-width:780px;margin:0 auto;padding:0 20px}

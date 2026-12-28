@@ -15,10 +15,7 @@ EmpathyMap.page({
     "bj-10 Q01",
     "bj-11 Q03",
     "bj-11 Q05",
-    "bj-11 Q13",
-    "ca-05 Q01",
-    "ca-05 Q04",
-    "ca-03 Q02"
+    "bj-11 Q13"
   ],
   "answerKeys": [],
   "explore": [
@@ -41,7 +38,7 @@ EmpathyMap.page({
       "items": [
         {
           "label": "Offer",
-          "text": "The Monday note: for one shop, one plain-words check every Monday morning. Setup is free and the first four weeks are a trial for a small first group of shops. In return the owner reads the notes and tells us honestly what helped and what did not; a few words we may share only if it genuinely works for them. No contract, nothing to lock in, disconnect anytime.",
+          "text": "The Monday note: for one shop, one plain-words check every Monday morning. [Confirm before publishing: setup is free and the first four weeks are a trial for a small first group of shops; in return the owner reads the notes and tells us honestly what helped and what did not, and a few words we may share only if it genuinely works for them; no contract, nothing to lock in, disconnect anytime.]",
           "flag": "inference",
           "quoteRefs": [
             "bj-11 Q03",
@@ -62,7 +59,7 @@ EmpathyMap.page({
         },
         {
           "label": "How it works",
-          "text": "One short setup call connects the POS and payroll read-only; nothing changes at the counter and no new app goes on the iPad. Every Monday the owner gets three plain answers: is the shop OK, did last week cover your pay, and the one thing to watch this week (a slow-season dip, a payroll that outran sales, a supplier bill coming due). After four weeks the owner decides whether to keep it; saying no simply ends it.",
+          "text": "One short setup call connects the POS and payroll read-only; nothing changes at the counter and no new app goes on the iPad. Every Monday the owner gets three plain answers: is the shop OK, did last week cover your pay, and the one thing to watch this week (a slow-season dip, a payroll that outran sales, a supplier bill coming due). [Confirm before publishing: after four weeks the owner decides whether to keep it; saying no simply ends it.]",
           "flag": "inference",
           "quoteRefs": [
             "bj-11 Q06",
@@ -80,7 +77,7 @@ EmpathyMap.page({
     }
   ],
   "notes": [
-    "Weekly Shop Check is a fictional sample business. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result.",
-    "This sample sets no cost for the offer. Competitor terms on ca-05 are their own published terms, cited as evidence only."
+    "Weekly Shop Check is a fictional sample business. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result. Trial, setup, contract and feedback terms the sample owner never stated are written as Confirm before publishing suggestions.",
+    "This sample sets no cost for the offer. Competitor terms on ca-05 are their own published terms, cited only as item-level competitor context, never as buyer evidence."
   ]
 });

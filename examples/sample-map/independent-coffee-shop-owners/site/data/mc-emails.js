@@ -12,8 +12,6 @@ EmpathyMap.page({
     "bj-05 Q07",
     "bj-05 Q05",
     "bj-11 Q05",
-    "ca-01 Q03",
-    "ca-04 Q08",
     "bj-11 Q06"
   ],
   "answerKeys": [],
@@ -69,7 +67,7 @@ EmpathyMap.page({
         {
           "title": "Email 4: Want this Monday's note for your shop?",
           "tag": "Offer Aware",
-          "body": "Here is the offer, plainly.\n\nEvery Monday you get three answers: is the shop OK, did last week pay you, and the one thing to watch. We connect read-only, so nothing changes at the counter.\n\nWe are opening a small first group of shops: free setup and a four-week trial. We ask for real use and honest feedback, and a few words we may share only if it genuinely works for you. No contract. Disconnect anytime.\n\nIf the timing is wrong, no problem at all.",
+          "body": "Here is the offer, plainly.\n\nEvery Monday you get three answers: is the shop OK, did last week pay you, and the one thing to watch. We connect read-only, so nothing changes at the counter.\n\n[Confirm before publishing: we are opening a small first group of shops with free setup and a four-week trial; we ask for real use and honest feedback, and a few words we may share only if it genuinely works for you; no contract, disconnect anytime.]\n\nIf the timing is wrong, no problem at all.",
           "meta": "Want me to send you this Monday's note for your shop? Just reply yes.",
           "flag": "inference",
           "quoteRefs": [
@@ -81,6 +79,6 @@ EmpathyMap.page({
     }
   ],
   "notes": [
-    "Weekly Shop Check is a fictional sample business. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result."
+    "Weekly Shop Check is a fictional sample business. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result. Trial, setup, contract and feedback terms the sample owner never stated are written as Confirm before publishing suggestions."
   ]
 });

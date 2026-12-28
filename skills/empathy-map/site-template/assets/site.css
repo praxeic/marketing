@@ -30,16 +30,25 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 .brand-name { font-family: var(--display); font-size: 24px; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; overflow-wrap: anywhere; }
 .brand-sub { margin-top: 4px; color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
 
-/* Navigation (Overview + 4 area rows, identical on every page) */
-.site-nav { background: var(--paper); border-bottom: 1px solid var(--line); }
-.site-nav .wrap { display: flex; flex-direction: column; gap: 2px; padding-top: 8px; padding-bottom: 8px; }
-.nav-row { display: flex; align-items: center; gap: 8px; padding: 4px 0; border-top: 1px solid var(--line); min-width: 0; }
-.nav-row.nav-overview { border-top: 0; padding-top: 2px; }
-.nav-group-label { flex: none; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); min-width: 156px; }
-.nav-links { display: flex; align-items: center; gap: 4px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 2px 0; min-width: 0; flex: 1 1 auto; }
-.site-nav a { flex: none; padding: 4px 10px; border-radius: 999px; font-size: 13.5px; text-decoration: none; color: var(--ink-2); white-space: nowrap; }
+/* Navigation: left sidebar (Overview + 4 collapsible area groups, same links on every page) */
+.site-nav { position: fixed; top: 0; left: 0; bottom: 0; z-index: 30; width: 260px; height: 100vh; overflow-y: auto; overscroll-behavior: contain; background: var(--paper); border-right: 1px solid var(--line); padding: 16px 12px 28px; }
+.site-content { margin-left: 260px; min-width: 0; }
+.sidebar-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 10px 10px; }
+.sidebar-title { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.nav-close, .menu-toggle { font: inherit; font-size: 14px; font-weight: 700; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.nav-close:hover, .menu-toggle:hover { background: var(--lime-soft); }
+.nav-close { display: none; }
+.site-nav a { display: block; padding: 6px 10px; border-radius: 8px; font-size: 14px; line-height: 1.35; text-decoration: none; color: var(--ink-2); overflow-wrap: anywhere; }
 .site-nav a:hover { background: var(--bg); }
-.site-nav a.active { background: var(--ink); color: #fff; }
+.site-nav a.active, .site-nav a[aria-current="page"] { background: var(--ink); color: #fff; }
+.nav-group { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 4px; }
+.nav-group > summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 8px; cursor: pointer; list-style: none; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.nav-group > summary::-webkit-details-marker { display: none; }
+.nav-group > summary::after { content: "+"; font-size: 15px; font-weight: 700; letter-spacing: 0; }
+.nav-group[open] > summary::after { content: "\2212"; }
+.nav-group > summary:hover { background: var(--bg); color: var(--ink); }
+.nav-links { list-style: none; margin: 2px 0 6px; padding: 0; }
+.menu-bar, .nav-overlay { display: none; }
 
 /* Main & hero */
 main { padding-top: 24px; padding-bottom: 36px; }
@@ -182,9 +191,19 @@ table.data-table { width: 100%; border-collapse: collapse; font-size: 15px; }
 .px-wordmark .px-i { position: relative; display: inline-block; }
 .px-wordmark .px-i::after { content: ""; position: absolute; left: 50%; top: -.06em; width: .27em; height: .27em; transform: translateX(-50%); background: var(--lime); border-radius: .05em; box-shadow: inset 0 0 0 .035em var(--ink); }
 
-@media (max-width: 720px) {
-  .nav-row { flex-direction: column; align-items: stretch; gap: 4px; }
-  .nav-group-label { min-width: 0; }
+@media (max-width: 800px) {
+  .site-content { margin-left: 0; }
+  .menu-bar { display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 1px solid var(--line); padding: 8px 16px; }
+  .menu-title { font-weight: 700; font-size: 15px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .site-nav { z-index: 40; width: min(300px, 86vw); transform: translateX(-100%); visibility: hidden; transition: transform .2s ease, visibility .2s; box-shadow: 0 0 0 1px var(--line); }
+  body.nav-open .site-nav { transform: none; visibility: visible; }
+  .nav-close { display: inline-block; }
+  body.nav-open { overflow: hidden; }
+  body.nav-open .nav-overlay { display: block; position: fixed; inset: 0; z-index: 35; background: var(--ink); opacity: .45; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav { transition: none; }
 }
 
 @media (max-width: 640px) {
@@ -195,7 +214,11 @@ table.data-table { width: 100%; border-collapse: collapse; font-size: 15px; }
 }
 
 @media print {
-  .site-nav, .pager { display: none; }
+  .site-nav, .menu-bar, .nav-overlay, .pager { display: none; }
+  .site-content { margin-left: 0; }
   body { background: #fff; }
   .card, .item-card, .quote, .main-statement { break-inside: avoid; }
 }
+.voice { display: inline-block; border-radius: 6px; padding: 1px 7px; font-size: 11px; font-weight: 700; background: #ecfdf5; color: #065f46; }
+.voice-competitor { background: #f1f5f9; color: #334155; }
+.confirm-before-publishing { background: #fffbeb; border-bottom: 2px dashed #f59e0b; padding: 0 3px; border-radius: 3px; }

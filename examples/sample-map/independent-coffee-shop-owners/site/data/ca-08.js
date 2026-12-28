@@ -13,6 +13,7 @@ EmpathyMap.page({
       "url": "https://www.youtube.com/channel/UCzJgEPY9e_zBhSxjUfIEEaA/videos",
       "platform": "YouTube channel description (RASI)",
       "author": "@RestaurantAccountingServices",
+      "voice": "competitor",
       "date": "2026-12-27",
       "context": "Public YouTube About/header summary; via browser, accessed 2026-12-27",
       "fingerprint": "sha256:bc53ad4e8ead04ceda58aa909b3ad8cb062be6d693b78d847eb4f64eb8335025"
@@ -23,6 +24,7 @@ EmpathyMap.page({
       "url": "https://www.youtube.com/c/MarginEdge/videos",
       "platform": "YouTube channel description (MarginEdge)",
       "author": "@MarginEdge",
+      "voice": "competitor",
       "date": "2026-12-27",
       "context": "Public YouTube header summary (758 subscribers, 154 videos); via browser, accessed 2026-12-27",
       "fingerprint": "sha256:469cd98f1988824e168aa124c08b19b92827b497f26ea8a761b37f4823bfaddd"
@@ -33,6 +35,7 @@ EmpathyMap.page({
       "url": "https://www.youtube.com/@Restaurant365/videos",
       "platform": "YouTube channel description (Restaurant365)",
       "author": "@Restaurant365",
+      "voice": "competitor",
       "date": "2026-12-27",
       "context": "Public YouTube header summary (2.72K subscribers, 260 videos); via browser, accessed 2026-12-27",
       "fingerprint": "sha256:c6495c2101d8b61840dff5373b15ec9ae6a2e612e0d553b50c7e462ad702539f"
@@ -43,6 +46,7 @@ EmpathyMap.page({
       "url": "https://www.linkedin.com/company/the-fork-cpas/",
       "platform": "LinkedIn About (The Fork CPAs)",
       "author": "The Fork CPAs",
+      "voice": "competitor",
       "date": "2026-12-27",
       "context": "Public LinkedIn company description; via browser, accessed 2026-12-27",
       "fingerprint": "sha256:c61e1c7a37e74a14ceff005ee10ef6d5ab97cf4e7ad0f3952996a21347e71652"
