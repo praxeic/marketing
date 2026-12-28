@@ -7,7 +7,7 @@ EmpathyMap.marketing({
   "source": "map",
   "created": "2026-12-27",
   "areas": {
-    "offer": "One focused slice for one-shop owners: a Monday note with a pay-yourself line, free setup and a four-week trial, read-only and no lock-in.",
+    "offer": "One focused slice for one-shop owners: a read-only Monday note with a pay-yourself line; any terms the sample owner never stated are marked Confirm before publishing.",
     "copy": "Lead with the owner who finds out in the fall that the shop stopped paying them in spring; earn trust with a five-minute pay-yourself check, then offer the Monday note."
   },
   "answers": []

@@ -3,7 +3,7 @@ EmpathyMap.page({
   "built": "2026-12-27",
   "source": "derived",
   "statement": {
-    "text": "Three story ads earn permission in order: a cold story about the owner who finds out too late with zero pitch, a warm five-minute pay-yourself check they can use tonight, and a hot offer of the Monday note with free setup and no lock-in.",
+    "text": "Three story ads earn permission in order: a cold story about the owner who finds out too late with zero pitch, a warm five-minute pay-yourself check they can use tonight, and a hot offer of the Monday note [Confirm before publishing: with free setup and no lock-in].",
     "flag": "inference"
   },
   "quotes": [],
@@ -15,8 +15,7 @@ EmpathyMap.page({
     "bj-05 Q08",
     "bj-11 Q05",
     "bj-10 Q01",
-    "bj-11 Q06",
-    "ca-04 Q08"
+    "bj-11 Q06"
   ],
   "answerKeys": [],
   "explore": [
@@ -50,7 +49,7 @@ EmpathyMap.page({
         },
         {
           "label": "Low-risk ask",
-          "text": "Free setup and a four-week trial for a small first group of shops, after a short form that a person reads, not an open sales calendar or a demo.",
+          "text": "[Confirm before publishing: free setup and a four-week trial for a small first group of shops], after a short form that a person reads, not an open sales calendar or a demo.",
           "flag": "inference",
           "quoteRefs": [
             "ca-04 Q08",
@@ -59,7 +58,7 @@ EmpathyMap.page({
         },
         {
           "label": "Honest exchange",
-          "text": "Owners read the notes and tell us honestly what helped and what did not; a few words we may share only if it genuinely works for them. Read-only, no contract, disconnect anytime.",
+          "text": "[Confirm before publishing: owners read the notes and tell us honestly what helped and what did not; a few words we may share only if it genuinely works for them.] Read-only. [Confirm before publishing: no contract, disconnect anytime.]",
           "flag": "inference",
           "quoteRefs": [
             "bj-11 Q13",
@@ -153,7 +152,7 @@ EmpathyMap.page({
         {
           "title": "Your Monday note",
           "tag": "Script",
-          "body": "Open on: Monday morning, the espresso machine warming up, a phone buzzing with a short note.\n\nVoice: You ran the pay-yourself check. Now imagine not having to. Every Monday, one plain-words note: is the shop OK, did last week pay you, and the one thing to watch.\n\nVoice: It reads your POS and payroll read-only, so nothing changes at the counter during a rush. No demo, no restaurant-group software, no contract.\n\nVoice: We are opening a small first group of shops: free setup, four weeks to try it. We ask for honest feedback, and a few words only if it genuinely works for you. If it doesn't, you disconnect and that's it.\n\nCTA: Want me to send you this Monday's note for your shop? Just reply yes.",
+          "body": "Open on: Monday morning, the espresso machine warming up, a phone buzzing with a short note.\n\nVoice: You ran the pay-yourself check. Now imagine not having to. Every Monday, one plain-words note: is the shop OK, did last week pay you, and the one thing to watch.\n\nVoice: It reads your POS and payroll read-only, so nothing changes at the counter during a rush. No demo, no restaurant-group software. [Confirm before publishing: no contract.]\n\nVoice: [Confirm before publishing: we are opening a small first group of shops with free setup and four weeks to try it; we ask for honest feedback, and a few words only if it genuinely works for you; if it doesn't, you disconnect and that's it.]\n\nCTA: Want me to send you this Monday's note for your shop? Just reply yes.",
           "meta": "Video to people who used the worksheet or watched Stage 2.",
           "flag": "inference",
           "quoteRefs": [
@@ -166,7 +165,7 @@ EmpathyMap.page({
         {
           "title": "Know before the season turns",
           "tag": "Short copy",
-          "body": "You opened the shop for the coffee and the people, not the books. The Monday note tells you every week if the shop is OK and can pay you, straight from the POS and payroll you already use. Free setup, four-week trial, read-only, walk away anytime. Want this Monday's note? Reply yes.",
+          "body": "You opened the shop for the coffee and the people, not the books. The Monday note tells you every week if the shop is OK and can pay you, straight from the POS and payroll you already use. Read-only. [Confirm before publishing: free setup, four-week trial, walk away anytime.] Want this Monday's note? Reply yes.",
           "meta": "Retargeting caption with the landing page link.",
           "flag": "inference",
           "quoteRefs": [
@@ -178,7 +177,7 @@ EmpathyMap.page({
     }
   ],
   "notes": [
-    "Weekly Shop Check is a fictional sample business. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result.",
+    "Weekly Shop Check is a fictional sample business. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result. Trial, setup, contract and feedback terms the sample owner never stated are written as Confirm before publishing suggestions.",
     "Scripts retell public quotes in second person or as one owner's words; no quote is attributed to this business's customers."
   ]
 });

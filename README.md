@@ -47,6 +47,16 @@ claude plugin marketplace add praxeic/marketing
 claude plugin install marketing@praxeic
 ```
 
+#### Let it read sites that block plain fetching
+
+Reddit, Meta Ad Library, and many review sites refuse plain web fetching (HTTP 403), and Claude Code has no browser of its own. Start Claude Code with the Claude in Chrome extension so research can read those public pages through your own browser:
+
+```
+claude --chrome
+```
+
+The same guardrails apply in the browser: public pages only, no logins, never solving CAPTCHAs, never submitting forms or posting. Without it, blocked sites are skipped and listed in the map's gaps.
+
 ### ChatGPT / Codex
 
 In a terminal with the Codex CLI:
@@ -107,6 +117,9 @@ empathy-map/independent-coffee-shop-owners/
 
 - **Category first:** Buyer's Journey research studies what buyers say about the category—not your own product—so your product can't steer the evidence.
 - **Verbatim quotes with receipts:** every quote is copied word for word from a page actually opened, keeping its source URL, platform, and date. Every quoted phrase inside your Offer and Marketing Copy must appear verbatim in a cited quote.
+- **The buyer's own words:** Buyer's Journey quotes and the evidence behind your Offer and Marketing Copy are first-person words of buyers or prospects (reviews, forum posts, comments, interview lines quoting the buyer directly). Journalist narration, editorials, and vendor or consultant blog advice don't count. Every quote is tagged `buyer`, `prospect`, or (on Competitive Analysis pages only) `competitor`, and the checker drops any quote that fails the verbatim or voice check. Thin pages stay thin and are flagged, never padded.
+- **No invented promises:** any guarantee, trial, price, timeframe, contract term, feature, or policy you didn't state shows up as a highlighted **Confirm before publishing** suggestion on the site, in `OFFER.md` / `MARKETING-COPY.md`, and in `landing.html`, never as fact.
+- **Counts that match:** quote counts in page notes are written after the live re-check, from what survived it.
 - **Public-only browser guardrails:** when a public site blocks plain fetching, it opens the public page with your AI's browser tool under strict rules—public pages only, no logins, no CAPTCHA solving, never submitting forms or opt-ins, no posting or messaging, slow pace, and competitor media described and linked (never downloaded or re-hosted).
 - **Honest gaps and flags:** inferences, estimates, interview answers, and missing/blocked steps are explicitly flagged; zero-ad competitors and login walls are recorded honestly; no stats, testimonials, or results are ever invented.
 

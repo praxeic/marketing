@@ -11,6 +11,9 @@
     'Offer Aware'
   ];
 
+  // Who is speaking in a quote. Buyer's Journey and Offer evidence: buyer or prospect only. Competitive Analysis may also use competitor.
+  const VOICES = ['buyer', 'prospect', 'competitor'];
+
   const AREAS = [
     { id: 'bj', title: "Buyer's Journey" },
     { id: 'ca', title: 'Competitive Analysis' },
@@ -62,6 +65,10 @@
   };
 
   class Html {
+    static CONFIRM_LABEL = 'Confirm before publishing';
+    static CONFIRM_CLASS = 'confirm-before-publishing';
+    static CONFIRM_MARKER = /\[Confirm before publishing:([^\]]+)\]/g;
+
     static esc(value) {
       return String(value == null ? '' : value)
         .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -94,6 +101,23 @@
     static hostOf(url) {
       const m = /^https?:\/\/([^/?#]+)/i.exec(url || '');
       return m ? m[1].replace(/^www\./, '') : '';
+    }
+
+    /** Turns escaped "[Confirm before publishing: ...]" markers into a visible highlighted span. */
+    static confirmMarkers(escaped) {
+      return String(escaped == null ? '' : escaped).replace(Html.CONFIRM_MARKER, (all, body) =>
+        `<span class="${Html.CONFIRM_CLASS}"><strong>${Html.CONFIRM_LABEL}:</strong> ${body.trim()}</span>`);
+    }
+
+    /** Escapes plain text, then renders confirm markers. */
+    static text(value) {
+      return Html.confirmMarkers(Html.esc(value));
+    }
+
+    static voiceLabel(voice) {
+      const v = String(voice || '').trim().toLowerCase();
+      if (!VOICES.includes(v)) return '';
+      return `<span class="voice voice-${v}">${v.charAt(0).toUpperCase()}${v.slice(1)} voice</span>`;
     }
 
     static badge(flag) {
@@ -215,7 +239,7 @@
 
     /** Escapes plain text and turns cross-page (bj-05 Q01) references into links. */
     inline(text) {
-      return Html.esc(text).replace(/\b((?:bj|ca|of|mc)-[a-z0-9-]+)\s+(Q\d{1,3})\b/g, (all, pageId, qid) => {
+      return Html.text(text).replace(/\b((?:bj|ca|of|mc)-[a-z0-9-]+)\s+(Q\d{1,3})\b/g, (all, pageId, qid) => {
         const page = this.pageById[pageId];
         return page ? `<a class="ref" href="${page.file}#${Html.esc(qid)}">${Html.esc(pageId)} ${Html.esc(qid)}</a>` : all;
       });
@@ -260,7 +284,7 @@
         ? `<a class="source" href="${Html.esc(url)}" target="_blank" rel="noopener noreferrer">Source: ${Html.esc(Html.hostOf(url))}</a>`
         : '<span class="source missing">No source link</span>';
       return `<article class="quote"${idAttr}>
-  <div class="quote-head"><span class="qid">${Html.esc(qidLabel)}</span>${originLink}</div>
+  <div class="quote-head"><span class="qid">${Html.esc(qidLabel)}</span>${Html.voiceLabel(q.voice)}${originLink}</div>
   <blockquote>${Html.esc(q.text)}</blockquote>
   ${meta ? `<div class="quote-meta">${meta}</div>` : ''}
   ${source}
@@ -527,16 +551,26 @@
       return area.title.toUpperCase().replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
+    /** Left sidebar: Overview first, then one collapsible group per area; only the current page's group starts open. */
     nav(current) {
       const overviewPage = PAGES[0];
+      const currentPage = PAGES.find((p) => p.id === current);
+      const currentArea = currentPage ? currentPage.area : '';
       const groups = AREAS.map((area) => {
-        const links = PAGES.filter((p) => p.area === area.id).map((p) => this.navLink(p, current)).join('');
-        return `<div class="nav-row" data-area="${Html.esc(area.id)}"><span class="nav-group-label">${this.navGroupHeading(area)}</span><div class="nav-links">${links}</div></div>`;
+        const links = PAGES.filter((p) => p.area === area.id).map((p) => `<li>${this.navLink(p, current)}</li>`).join('');
+        const open = area.id === currentArea ? ' open' : '';
+        return `<details class="nav-group" data-area="${Html.esc(area.id)}"${open}><summary class="nav-group-label">${this.navGroupHeading(area)}</summary><ul class="nav-links">${links}</ul></details>`;
       }).join('\n  ');
-      return `<nav class="site-nav" aria-label="Site navigation"><div class="wrap">
-  <div class="nav-row nav-overview">${this.navLink(overviewPage, current)}</div>
+      return `<nav class="site-nav" id="site-nav" aria-label="Site navigation">
+  <div class="sidebar-head"><span class="sidebar-title">Empathy map</span><button type="button" class="nav-close" data-nav-close aria-label="Close menu">Close</button></div>
+  <div class="nav-overview">${this.navLink(overviewPage, current)}</div>
   ${groups}
-</div></nav>`;
+</nav>`;
+    }
+
+    /** Top bar shown only on narrow screens; its Menu button opens the sidebar as a drawer. */
+    menuBar() {
+      return `<div class="menu-bar"><button type="button" class="menu-toggle" aria-controls="site-nav" aria-expanded="false">Menu</button><span class="menu-title">${Html.esc(this.title())}</span></div>`;
     }
 
     pager(current) {
@@ -745,6 +779,7 @@ main{padding:28px 0 48px}
 form{display:grid;gap:14px;margin-top:14px}
 .field{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:600}
 .field input,.field textarea{width:100%;font:inherit;font-weight:400;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+.confirm-before-publishing{background:#fffbeb;border-bottom:2px dashed #f59e0b;padding:0 3px;border-radius:3px}
 .connect-note{margin-top:18px;padding:12px 14px;border-radius:10px;background:#fffbeb;border:1px solid #fde68a;border-left:4px solid #f59e0b;font-size:14px;color:var(--ink-2)}
 @media (max-width:640px){.wrap{padding:0 16px}.hero{padding:36px 0 32px}.section{padding:18px 16px}.steps{grid-template-columns:1fr}}
 `.trim();
@@ -758,7 +793,7 @@ form{display:grid;gap:14px;margin-top:14px}
         ? value
         : String(value || '').split(/\n\s*\n/);
       return items.filter((p) => String(p || '').trim())
-        .map((p) => `<p>${Html.esc(p).replace(/\n/g, '<br>')}</p>`).join('\n');
+        .map((p) => `<p>${Html.text(p).replace(/\n/g, '<br>')}</p>`).join('\n');
     }
 
     proofSection(proofRefs) {
@@ -779,8 +814,8 @@ form{display:grid;gap:14px;margin-top:14px}
       const list = Array.isArray(objections) ? objections.filter((o) => o && typeof o === 'object') : [];
       if (!list.length) return '';
       const items = list.map((o) => `<div class="objection">
-  <h3>${Html.esc(o.objection || '')}</h3>
-  <p>${Html.esc(o.answer || '')}</p>
+  <h3>${Html.text(o.objection || '')}</h3>
+  <p>${Html.text(o.answer || '')}</p>
 </div>`).join('\n');
       return `<section class="section" aria-labelledby="objections-heading">
   <h2 id="objections-heading">Common questions</h2>
@@ -794,7 +829,7 @@ form{display:grid;gap:14px;margin-top:14px}
       const body = this.paragraphs(offer.text);
       if (!heading && !body) return '';
       return `<section class="section offer-box" aria-labelledby="offer-heading">
-  ${heading ? `<h2 id="offer-heading">${Html.esc(heading)}</h2>` : ''}
+  ${heading ? `<h2 id="offer-heading">${Html.text(heading)}</h2>` : ''}
   ${body}
 </section>`;
     }
@@ -803,7 +838,7 @@ form{display:grid;gap:14px;margin-top:14px}
       const cta = (data.cta && typeof data.cta === 'object') ? data.cta : {};
       const form = (data.form && typeof data.form === 'object') ? data.form : {};
       const steps = (Array.isArray(cta.steps) ? cta.steps : [])
-        .map((s) => `<li>${Html.esc(s)}</li>`).join('');
+        .map((s) => `<li>${Html.text(s)}</li>`).join('');
       const fields = Array.isArray(form.fields) && form.fields.length ? form.fields : [
         { name: 'name', label: 'Your name', type: 'text' },
         { name: 'email', label: 'Email address', type: 'email' },
@@ -869,8 +904,8 @@ form{display:grid;gap:14px;margin-top:14px}
 <body>
   <header class="hero"><div class="wrap">
     ${business ? `<div class="kicker">${Html.esc(business)}</div>` : ''}
-    <h1>${Html.esc(data.headline || '')}</h1>
-    ${data.subhead ? `<p class="subhead">${Html.esc(data.subhead)}</p>` : ''}
+    <h1>${Html.text(data.headline || '')}</h1>
+    ${data.subhead ? `<p class="subhead">${Html.text(data.subhead)}</p>` : ''}
     <a class="btn" href="#get-started">${Html.esc(ctaBtn)}</a>
   </div></header>
   <main class="wrap">
@@ -885,6 +920,65 @@ form{display:grid;gap:14px;margin-top:14px}
     }
   }
 
+  /** Opens and closes the sidebar as a drawer on narrow screens (Menu button, overlay, Close, Escape) and keeps focus sensible. */
+  class NavDrawer {
+    constructor(doc, win) {
+      this.doc = doc;
+      this.win = win;
+      this.button = doc.querySelector('.menu-toggle');
+      this.nav = doc.getElementById('site-nav');
+    }
+
+    isOpen() {
+      return this.doc.body.classList.contains('nav-open');
+    }
+
+    focusables() {
+      return Array.from(this.nav.querySelectorAll('a[href], summary, button')).filter((el) => {
+        const group = el.closest ? el.closest('details') : null;
+        return !group || group.open || el.tagName === 'SUMMARY';
+      });
+    }
+
+    open() {
+      this.doc.body.classList.add('nav-open');
+      this.button.setAttribute('aria-expanded', 'true');
+      const target = this.nav.querySelector('[aria-current="page"]') || this.focusables()[0];
+      if (target && target.focus) target.focus();
+    }
+
+    close(restoreFocus) {
+      if (!this.isOpen()) return;
+      this.doc.body.classList.remove('nav-open');
+      this.button.setAttribute('aria-expanded', 'false');
+      if (restoreFocus) this.button.focus();
+    }
+
+    trapTab(event) {
+      const items = this.focusables();
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (event.shiftKey && this.doc.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && this.doc.activeElement === last) { event.preventDefault(); first.focus(); }
+    }
+
+    bind() {
+      if (!this.button || !this.nav) return;
+      this.button.addEventListener('click', () => (this.isOpen() ? this.close(true) : this.open()));
+      this.doc.querySelectorAll('[data-nav-close]').forEach((el) => el.addEventListener('click', () => this.close(true)));
+      this.doc.addEventListener('keydown', (event) => {
+        if (!this.isOpen()) return;
+        if (event.key === 'Escape') this.close(true);
+        else if (event.key === 'Tab') this.trapTab(event);
+      });
+      const wide = this.win.matchMedia ? this.win.matchMedia('(min-width: 801px)') : null;
+      if (wide && wide.addEventListener) wide.addEventListener('change', (e) => { if (e.matches) this.close(false); });
+      const current = this.nav.querySelector('[aria-current="page"]');
+      if (current && current.scrollIntoView) current.scrollIntoView({ block: 'nearest' });
+    }
+  }
+
   class EmpathySite {
     constructor(store, doc) {
       this.store = store;
@@ -895,7 +989,7 @@ form{display:grid;gap:14px;margin-top:14px}
     /** Returns the full HTML for one page; used by mount() and by scripts/validate.mjs. */
     render(pageId) {
       const body = new PageRenderer(this.store).render(pageId);
-      return `${this.layout.header()}${this.layout.nav(pageId)}<main class="wrap">${body}${this.layout.pager(pageId)}</main>${this.layout.footer()}`;
+      return `${this.layout.menuBar()}${this.layout.nav(pageId)}<div class="nav-overlay" data-nav-close></div><div class="site-content">${this.layout.header()}<main class="wrap">${body}${this.layout.pager(pageId)}</main>${this.layout.footer()}</div>`;
     }
 
     mount() {
@@ -904,6 +998,7 @@ form{display:grid;gap:14px;margin-top:14px}
       app.innerHTML = this.render(pageId);
       const page = PAGES.find((p) => p.id === pageId);
       this.doc.title = `${page && page.id !== 'overview' ? page.title + ' · ' : ''}${this.layout.title()} · Empathy map`;
+      new NavDrawer(this.doc, root).bind();
       const hash = (root.location && root.location.hash || '').slice(1);
       const target = hash && this.doc.getElementById(decodeURIComponent(hash));
       if (target && target.scrollIntoView) target.scrollIntoView();
@@ -912,7 +1007,7 @@ form{display:grid;gap:14px;margin-top:14px}
 
   const store = new MapStore();
   root.EmpathyMap = store;
-  root.EmpathySiteKit = { AREAS, PAGES, STAGES, CREDIT, MapStore, EmpathySite, LandingPage, Html };
+  root.EmpathySiteKit = { AREAS, PAGES, STAGES, VOICES, CREDIT, MapStore, EmpathySite, LandingPage, Html };
   if (root.document && root.document.addEventListener) {
     root.document.addEventListener('DOMContentLoaded', () => new EmpathySite(store, root.document).mount());
   }

@@ -12,9 +12,7 @@ EmpathyMap.page({
     "bj-06 Q02",
     "bj-06 Q03",
     "bj-11 Q05",
-    "bj-05 Q06",
-    "ca-04 Q08",
-    "ca-01 Q03"
+    "bj-05 Q06"
   ],
   "answerKeys": [],
   "explore": [
@@ -107,7 +105,7 @@ EmpathyMap.page({
     }
   ],
   "notes": [
-    "Weekly Shop Check is a fictional sample business. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result.",
+    "Weekly Shop Check is a fictional sample business. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result. Trial, setup, contract and feedback terms the sample owner never stated are written as Confirm before publishing suggestions.",
     "No founder history or track record exists for this fictional business, so none is claimed."
   ]
 });

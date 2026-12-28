@@ -57,6 +57,9 @@ There is no separate All quotes page. Every shell loads `assets/site.js`, `data/
 - **Allowed flags:** Any `flag` field is one of `""`, `"inference"`, `"from your answers"`, `"estimate"`, `"unproven"`.
 - **Never empty:** Every statement, field, and item text must be non-empty. A skipped interview answer uses `"[Not answered yet: <thing in plain words>]"` with `"flag": "unproven"`.
 - **Verbatim quoted phrases:** Text enclosed in double-quote delimiters (`"..."`, `“...”`, `„…“`, `«…»`, `「…」`) must appear verbatim as a substring of a quote cited by that item or page (own `quotes`, page `quoteRefs`, or item `quoteRefs`) after Unicode NFC normalization, collapsing whitespace, and normalizing curly apostrophes to `'`. An odd number of straight double quotes in a field is invalid.
+- **Quote voice:** Every quote carries `voice`, saying who is speaking: `"buyer"` (paid for a product or service in the category and talks about it), `"prospect"` (a member of the audience talking about their own life, problem, or wants), or `"competitor"` (a competitor's own marketing). `bj-*` quotes are `buyer` or `prospect` only; `ca-*` quotes may also be `competitor`. Journalist narration, editorial lines, and vendor, consultant, or blog advice are none of these and never become quotes. On `of-*` and `mc-*` pages the evidence (page `quoteRefs`, `landing.proof`, and `landing.objections[].quoteRefs`) must resolve to `buyer` or `prospect` quotes; a `competitor` quote may be cited only in an item's own `quoteRefs` or an `explore` item, as competitor context.
+- **Confirm before publishing:** In `of-*`, `mc-*`, and `data/marketing.js` `areas`, any guarantee, risk reversal, trial, price, timeframe, contract or cancellation term, feature, or policy the user did not state (in `data/marketing.js` `business`, `offer`, `contact`, or `answers`) is written inside the marker `[Confirm before publishing: <suggestion>]`, never as fact. The marker text has no `]` inside it. Site pages and `landing.html` render it as `<span class="confirm-before-publishing">` with a visible "Confirm before publishing:" label, and the Markdown mirrors keep the bracketed marker word for word. The validator fails unmarked commitment words (guarantee, refund, money-back, risk-free, trial, free setup, no contract, no lock-in, cancel or disconnect anytime, walk away, keep everything, from your phone, within N days, by your second week, and similar) unless the user's own words contain them.
+- **Counts are derived after verification:** Quote counts in `notes`, `gaps`, and the Markdown mirrors are written from the data after the live re-check, never before it. Phrase them as `"N own quotes"` (or `"N own verbatim quotes"`) and `"N cross-page references"`; the validator compares them with `quotes.length` and `quoteRefs.length`, and checks `"URL re-check: N of N"` against the total research quote count.
 - **No invented stats or branding in offer/copy data:** Never place percentages, dollar figures, multipliers (`3x`/`3×`), or customer/user counts outside a verbatim quoted phrase. Never include invented testimonials or personal contact details from source documents.
 
 ## Overview files
@@ -130,6 +133,7 @@ EmpathyMap.page({
       "url": "The public page URL using http or https",
       "platform": "Forum or platform name",
       "author": "Handle or speaker name",
+      "voice": "buyer | prospect | competitor",
       "date": "YYYY-MM-DD",
       "context": "Optional thread title or access note",
       "fingerprint": "sha256:<64 hex characters>"
@@ -148,11 +152,12 @@ EmpathyMap.page({
 Field notes:
 - `source` is `"research"` (for `bj-*` and `ca-*`), `"derived"` (for `of-*` and `mc-*` built from a map), or `"answers"` (for `of-*` and `mc-*` built in interview mode).
 - `quote.fingerprint` is required on every research quote. Write it only right after you re-opened `url` and saw `text` verbatim on the live page, with `node <this skill's folder>/fingerprint.mjs --stamp <site-dir> <page-id> <Qnn>` (or print it with `node fingerprint.mjs "<text>" "<url>"`). It is `sha256:` plus the SHA-256 of the quote text (curly quotes made straight, whitespace collapsed, wrapping quote marks dropped), a newline, and the trimmed URL. The validator recomputes it, so a quote whose words or URL change after verification fails. Never copy a fingerprint from another quote or stamp a quote you have not just verified. Without Node, compute the same value in Python: normalize the text as described, then `'sha256:' + hashlib.sha256((text + '\n' + url.strip()).encode('utf-8')).hexdigest()`.
+- `quote.voice` is required on every quote: `"buyer"` or `"prospect"` on `bj-*` (and on any `of-*` / `mc-*` own quote), and `"buyer"`, `"prospect"`, or `"competitor"` on `ca-*`. Quote cards show it as a small voice label. A verifier that re-opens a quote checks it is verbatim **and** that the voice is allowed on that page; a quote failing either is dropped, never relabelled to pass.
 - `quotes` holds verbatim quotes collected on this page. Each quote shows its text, platform, date, optional author/context, and a clickable source link on site pages.
 - `quoteRefs` holds `"<pageId> Q01"` references to quotes from other pages (used on `of-*` and `mc-*` pages). They render under `"The evidence"` in the exact same card format as own quotes.
 - `answerKeys` lists keys from `data/marketing.js` `answers` shown under `"From your answers"` in interview mode.
 - `explore` holds 1 to 3 items always rendered under the heading `"Worth exploring"` with the label `"Exploratory: not proven yet"`.
-- `notes` holds optional honesty notes, blocked-source notes, or evidence gaps.
+- `notes` holds optional honesty notes, blocked-source notes, or evidence gaps. Any count in a note is regenerated from the page after verification.
 
 ### Render order on every content page
 
@@ -333,6 +338,8 @@ Every `ca-*` own quote and external link must record both a public `url` and a `
 - `STAGES`: the 5 awareness stages in order.
 - `CREDIT`: `{ href, text }` for the site footer credit (rendered once on every site page, omitted on `landing.html`).
 - `MapStore`: state container class for `overviewData`, `marketingData`, `pages`, and cross-page quote lookup.
-- `EmpathySite`: renderer class; `new EmpathySite(store, {}).render(id)` returns the complete HTML body for page `id`, including the 4-group nav (identical on every page with no duplicate links) and the single unchanged footer credit.
+- `EmpathySite`: renderer class; `new EmpathySite(store, {}).render(id)` returns the complete HTML body for page `id`, including the left sidebar nav (Overview, then the four area groups as collapsible `<details>` with only the current page's group open, `aria-current="page"` on the current link, the same links on every page with no duplicates) and the narrow-screen Menu button that opens it as a drawer and the single unchanged footer credit.
 - `LandingPage`: standalone landing-page renderer class; `new LandingPage(store).render()` returns the complete `landing.html` document string.
-- `Html`: static escaping and URL/type sanitization utility (`esc`, `safeUrl`, `safeInputType`, `safeComment`, `slug`, `plural`, `hostOf`, `badge`).
+- `VOICES`: `['buyer', 'prospect', 'competitor']`.
+- `NavDrawer` (internal, not exported): wires the Menu button, Close button, overlay, and Escape key to open and close the sidebar drawer on screens 800px wide or narrower.
+- `Html`: static escaping and URL/type sanitization utility (`esc`, `text`, `confirmMarkers`, `voiceLabel`, `safeUrl`, `safeInputType`, `safeComment`, `slug`, `plural`, `hostOf`, `badge`). `Html.text` escapes a string and then renders `[Confirm before publishing: ...]` markers as `<span class="confirm-before-publishing">`.

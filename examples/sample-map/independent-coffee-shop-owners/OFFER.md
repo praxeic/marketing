@@ -42,21 +42,9 @@ _What do we offer, by what mechanism, and how does it work?_
 
   > This is such a relief to me after having gone with two different accountants before using Square. Both of the accountants were very expensive and did not do nearly as good a job, not as reliable, nor as easy as Square.
 
-- **ca-05 Q01** · Competitor website (MarginEdge) · 2026-12-27 · https://www.marginedge.com/
-
-  > MarginEdge costs $350 per month, per location. That includes Tom and our AI connector, with no usage fees, plus unlimited invoice processing.
-
-- **ca-05 Q04** · Competitor pricing page (The Fork CPAs) · 2026-12-27 · https://theforkcpas.com/pricing/
-
-  > STARTING AT $950/MONTH
-
-- **ca-03 Q02** · Competitor website (Restaurant365) · 2026-12-27 · https://www.restaurant365.com/
-
-  > Waiting on the numbers is costing you margin
-
-- **Offer:** The Monday note: for one shop, one plain-words check every Monday morning. Setup is free and the first four weeks are a trial for a small first group of shops. In return the owner reads the notes and tells us honestly what helped and what did not; a few words we may share only if it genuinely works for them. No contract, nothing to lock in, disconnect anytime. [inference] (cites bj-11 Q03, bj-11 Q13, ca-05 Q04)
+- **Offer:** The Monday note: for one shop, one plain-words check every Monday morning. [Confirm before publishing: setup is free and the first four weeks are a trial for a small first group of shops; in return the owner reads the notes and tells us honestly what helped and what did not, and a few words we may share only if it genuinely works for them; no contract, nothing to lock in, disconnect anytime.] [inference] (cites bj-11 Q03, bj-11 Q13, ca-05 Q04)
 - **Mechanism:** The pay-yourself line. Instead of another dashboard to read or a year-end accountant who shows up after the damage, the note reads last week's sales and payroll straight from the tools the shop already trusts and answers one question first: after payroll and this week's bills, was there money left for you? Owners already like checking numbers from anywhere (bj-10 Q01); what they never get is that answer before the season turns (bj-05 Q07). [inference] (cites bj-10 Q01, bj-05 Q07, bj-11 Q05, bj-11 Q03)
-- **How it works:** One short setup call connects the POS and payroll read-only; nothing changes at the counter and no new app goes on the iPad. Every Monday the owner gets three plain answers: is the shop OK, did last week cover your pay, and the one thing to watch this week (a slow-season dip, a payroll that outran sales, a supplier bill coming due). After four weeks the owner decides whether to keep it; saying no simply ends it. [inference] (cites bj-11 Q06, bj-11 Q14, bj-05 Q06)
+- **How it works:** One short setup call connects the POS and payroll read-only; nothing changes at the counter and no new app goes on the iPad. Every Monday the owner gets three plain answers: is the shop OK, did last week cover your pay, and the one thing to watch this week (a slow-season dip, a payroll that outran sales, a supplier bill coming due). [Confirm before publishing: after four weeks the owner decides whether to keep it; saying no simply ends it.] [inference] (cites bj-11 Q06, bj-11 Q14, bj-05 Q06)
 
 ### Big Domino
 
@@ -71,8 +59,8 @@ If I can make independent coffee shop owners believe the only way to know every 
 
 ### Notes
 
-- Weekly Shop Check is a fictional sample business. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result.
-- This sample sets no cost for the offer. Competitor terms on ca-05 are their own published terms, cited as evidence only.
+- Weekly Shop Check is a fictional sample business. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result. Trial, setup, contract and feedback terms the sample owner never stated are written as Confirm before publishing suggestions.
+- This sample sets no cost for the offer. Competitor terms on ca-05 are their own published terms, cited only as item-level competitor context, never as buyer evidence.
 
 ## Headlines and benefits
 
@@ -122,14 +110,6 @@ _What headlines, benefits and calls to action sell it?_
 
   > They just updated it and now the chart no longer has the dollar amounts in $100s along the y axis.  It just labels the biggest hour of the day and you are supposed to infer or intuit what the smaller lines are.
 
-- **ca-03 Q02** · Competitor website (Restaurant365) · 2026-12-27 · https://www.restaurant365.com/
-
-  > Waiting on the numbers is costing you margin
-
-- **ca-04 Q05** · Meta Ad Library · 2026-12-25 · https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&id=1720911156390360&is_targeted_country=false&media_type=all&search_type=page&sort_data[mode]=total_impressions&sort_data[direction]=desc&view_all_page_id=303650489667435
-
-  > By the time your P&L tells you where your margin went, it’s already gone. Restaurant365 connects restaurant accounting, AP, and operations so you can make more informed decisions before your bottom line takes the hit.
-
 ### Headline variables
 
 - **Audience:** Independent coffee shop owners: one-shop owner-operators, often couples, who wear every hat. (cites bj-01 Q01, bj-01 Q06)
@@ -154,7 +134,7 @@ _What headlines, benefits and calls to action sell it?_
 - **warm:** The pay-yourself line: see a slow season coming while you can still fix it [inference] (cites bj-05 Q06, ca-04 Q05)
 - **warm:** Make real-time decisions about staffing and spending without becoming your own bookkeeper [inference] (cites bj-02 Q01, bj-01 Q01)
 - **hot:** Independent coffee shop owners: know by Monday morning that your shop is OK and can pay you [inference] (cites bj-05 Q08)
-- **hot:** Know your shop can pay you by your first Monday: four weeks free, read-only, walk away anytime [inference] (cites bj-11 Q06)
+- **hot:** Know every Monday that your shop can pay you, read-only [Confirm before publishing: by your first Monday, four weeks free, walk away anytime] [inference] (cites bj-11 Q06)
 - **hot:** Pay yourself with confidence from the POS and payroll you already use, starting your first Monday [inference] (cites bj-10 Q01)
 
 ### Benefits
@@ -170,7 +150,7 @@ _What headlines, benefits and calls to action sell it?_
 - Want me to send you this Monday's note for your shop? Just reply yes. [inference]
 - Text me the name of your POS and I'll tell you if setup is a quick one. [inference]
 - If you want to know whether last week paid you, reply check and I'll set it up. [inference] (cites bj-05 Q08)
-- No pressure at all. Want the four-week trial before the slow months hit? [inference] (cites bj-05 Q06)
+- No pressure at all. Want to see your own Monday note before the slow months hit? [Confirm before publishing: a four-week trial] [inference] (cites bj-05 Q06)
 
 ### Worth exploring (Exploratory: not proven yet)
 
@@ -179,7 +159,7 @@ _What headlines, benefits and calls to action sell it?_
 
 ### Notes
 
-- Weekly Shop Check is a fictional sample business. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result.
+- Weekly Shop Check is a fictional sample business. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result. Trial, setup, contract and feedback terms the sample owner never stated are written as Confirm before publishing suggestions.
 - Keywords are taken from owners' own wording; no search-volume data was collected, so keyword ranking is a judgement call.
 
 ## Offer drop
@@ -224,7 +204,7 @@ Headline: Know every Monday that your shop is OK and can pay you.
 
 Benefits: You see a slow season coming while you can still fix it. Paying yourself becomes a line you check, not the first thing you cut. Your evenings stay yours.
 
-Offer: Weekly Shop Check reads your POS and payroll read-only and sends one plain-words note every Monday. Setup is free and the first four weeks are a trial. All we ask is honest feedback. No contract, disconnect anytime.
+Offer: Weekly Shop Check reads your POS and payroll read-only and sends one plain-words note every Monday. [Confirm before publishing: setup is free and the first four weeks are a trial; all we ask is honest feedback; no contract, disconnect anytime.]
 
 CTA: Want me to send you this Monday's note for your shop? Just reply yes.
 
@@ -255,4 +235,4 @@ Cites: bj-11 Q02
 
 ### Notes
 
-- Weekly Shop Check is a fictional sample business. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result.
+- Weekly Shop Check is a fictional sample business. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result. Trial, setup, contract and feedback terms the sample owner never stated are written as Confirm before publishing suggestions.

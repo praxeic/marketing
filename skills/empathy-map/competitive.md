@@ -49,7 +49,7 @@ Before researching the eight pages, build a verified shortlist of real competito
 - **Competitors' public websites and landing pages** — homepages, product/service pages, sales pages, lead-magnet/opt-in pages, public package or tier pages, FAQs, and public case-study pages.
 - **Public funnel paths** — following public links from an ad library entry or social bio to the landing page, opt-in page, and any publicly linked offer or booking page (without submitting any form).
 
-When a public page returns a 403/429, a bot shell, or an empty JavaScript shell on plain fetch, use your browser fallback tool (if available) under the hard guardrails above, read the rendered text, confirm exact wording before keeping any quote, and note `via browser, accessed YYYY-MM-DD` in the quote's `context`. If no browser tool is available or the browser also hits a login wall or CAPTCHA, log it in `notes` and `gaps` and carry on with reachable public sources.
+When a public page returns a 403/429, a bot shell, or an empty JavaScript shell on plain fetch, use your browser fallback tool (if available) under the hard guardrails above, read the rendered text, confirm exact wording before keeping any quote, and note `via browser, accessed YYYY-MM-DD` in the quote's `context`. If no browser tool is available or the browser also hits a login wall or CAPTCHA, log it in `notes` and `gaps` and carry on with reachable public sources. In Claude Code, a browser tool is only there when Claude Code was started with `claude --chrome` (the Claude in Chrome extension); when ad libraries or social sites keep refusing plain fetching, tell the user once that restarting with `claude --chrome` lets you read those public pages through their own browser.
 
 ---
 
@@ -94,8 +94,10 @@ EmpathyMap.page({
       "url": "<public page or ad library URL>",
       "platform": "Competitor site | Meta Ad Library | Public social platform",
       "author": "Competitor name or public handle",
+      "voice": "competitor",
       "date": "YYYY-MM-DD",
-      "context": "Page or ad context; accessed YYYY-MM-DD"
+      "context": "Page or ad context; accessed YYYY-MM-DD",
+      "fingerprint": "sha256:<written by fingerprint.mjs --stamp after the live check>"
     }
   ],
   "quoteRefs": [],
@@ -118,6 +120,7 @@ Follow these rules on every page:
 - **One main statement tailored to the user's offer:** `statement.text` is ONE clear sentence that directly answers that page's question from the collected evidence and relates it to the user's industry and offer. Keep `statement.flag` as `""` when directly backed by quotes, `"inference"` when synthesized indirectly, or `"unproven"` only if all sources for that page were blocked or empty.
 - **Evidence rule:** Every page must have `quotes.length + quoteRefs.length >= 1` unless `statement.flag` is `"unproven"`. Own quote IDs are page-local (`Q01`, `Q02`, ...). Cross-page references use `"<pageId> Q01"` (for example `"ca-04 Q01"` or `"bj-05 Q02"`). Inline references inside prose use `(ca-04 Q01)` so the site turns them into links.
 - **Quoted-phrase integrity:** Any phrase wrapped in double quotation marks (`"..."`, `“...”`, `„…“`, `«…»`, `「…」`) anywhere in a statement, block text, explore item, or note MUST appear verbatim as a substring of a quote cited by that item or page (after Unicode NFC normalization, whitespace collapsing, and converting curly apostrophes to straight apostrophes). Never leave an odd number of straight double quotes in any field. If you are referring to a concept rather than quoting verbatim, do not wrap it in double quotes.
+- **Quote voice (`voice`, required):** Competitive Analysis pages may quote a competitor's own marketing (site copy, ads, bios, captions); tag those `"voice": "competitor"`. A first-person comment from a member of the audience (for example under a competitor's post) is `"buyer"` or `"prospect"`, exactly as on Buyer's Journey pages. Journalist narration, editorials, and third-party consultant or blog advice are neither the competitor's own words nor buyer voice, so never quote them. `/marketing` never uses a `competitor` quote as Offer or Marketing Copy evidence.
 - **Allowed `flag` values:** `""`, `"inference"`, `"from your answers"`, `"estimate"`, `"unproven"`.
 - **Allowed block types (only these 6):** `text`, `fields`, `list`, `cards`, `steps`, `table`. All links inside blocks must use standard `https` or `http` URLs; never embed images, videos, or iframes.
 - **Never-empty rule:** Every statement, field text, card title/body, list item text, step text, and table cell must be non-empty.
@@ -312,8 +315,9 @@ Repeat the section pattern for `ca-02` through `ca-08`. Every quote ID (`Q01..`)
    - Set `areas.ca` to one concise sentence summarizing the competitive landscape for the Overview page.
    - Add competitive-research honesty notes to `gaps`: public sources checked, sites reached via browser fallback, any blocked/login-walled sources, competitors with no active ads, and the URL re-check count (for example `"Competitive URL re-check: 8 of 8 URLs verified on YYYY-MM-DD"`).
    - Never erase `areas.bj` or existing Buyer's Journey gaps.
+   - Write every count (in `notes`, `gaps`, and `COMPETITIVE-ANALYSIS.md`) only after the Step 5 re-check, from the data as it stands then; use `"N own quotes"` and `"N cross-page references"` for page counts.
 4. **Never touch other areas' files.** Leave `bj-*.js`, `of-*.js`, `mc-*.js`, `marketing.js`, and `landing.html` untouched. If `site/` does not yet have the `ca-01`..`ca-08` HTML shells, copy missing shells only from `site-template/` without overwriting existing files.
-5. **Re-check live URLs and quotes before finishing.** Re-open a sample of competitive URLs (at least 5 across competitors and sources, or all of them if fewer, including at least one browser-sourced page when used) and confirm every quoted phrase still appears verbatim on the live page. Fix or remove any quote that does not match, then update both `site/data/ca-0X.js` and `COMPETITIVE-ANALYSIS.md`. Every `ca-*` quote needs a verification fingerprint, written when you copy it verbatim from the live page (and again after any fix here) (`node fingerprint.mjs --stamp <site-dir> ca-0X <Qnn>`, see `data-format.md`), and every quote in `COMPETITIVE-ANALYSIS.md` must match its data file word for word with the same URL.
+5. **Re-check live URLs and quotes before finishing.** Re-open a sample of competitive URLs (at least 5 across competitors and sources, or all of them if fewer, including at least one browser-sourced page when used) and confirm every quoted phrase still appears verbatim on the live page and that its `voice` is right (the competitor's own marketing is `competitor`; audience comments are `buyer` or `prospect`). Fix or remove any quote that fails either check, then update both `site/data/ca-0X.js` and `COMPETITIVE-ANALYSIS.md`. Every `ca-*` quote needs a verification fingerprint, written when you copy it verbatim from the live page (and again after any fix here) (`node fingerprint.mjs --stamp <site-dir> ca-0X <Qnn>`, see `data-format.md`), and every quote in `COMPETITIVE-ANALYSIS.md` must match its data file word for word with the same URL.
 6. **Verify guardrails and hygiene.**
    - Confirm zero competitor images or videos were downloaded into the map folder or `site/`.
    - Confirm every `ca-01`..`ca-08` page has one tailored main statement, verbatim quotes (or explicit `unproven` flag when blocked), `explore` (1–3 items), `notes`, and required block structures (`ca-01` competitor cards with site links, `ca-02` 4-column table, `ca-04` stage-tagged list + verbatim ad quotes + zero-ad notes where applicable, `ca-06` 5-step funnel per competitor with honest `Not found` steps, `ca-07` described + linked media cards).

@@ -13,6 +13,7 @@ EmpathyMap.page({
       "url": "https://www.yahoo.com/news/articles/made-coffee-brings-faith-purpose-235200861.html",
       "platform": "Owner interview, Yahoo News",
       "author": "Powers (owner, Made Coffee, Avon SD)",
+      "voice": "prospect",
       "date": "2025-10-27",
       "context": "interview quoted in news article",
       "fingerprint": "sha256:2f96f935cdf54d8ba0b3713153dd4f399c8ebb9031c22c5c213fde2d5d34369c"
@@ -23,6 +24,7 @@ EmpathyMap.page({
       "url": "https://greenjoecoffeeschool.com/news/why-i-closed-my-coffee-shop/",
       "platform": "Owner essay, Green Joe Coffee School blog",
       "author": "Vincent LaVolpa (former owner, Helix Coffee & Yoga, Albuquerque NM)",
+      "voice": "prospect",
       "date": "2019-08-19",
       "context": "essay: Why I closed my Coffee Shop",
       "fingerprint": "sha256:d2b8c343c0969f60a2c81493744e10722e523cd2758d61503e2cd6fe5918c08c"
@@ -33,6 +35,7 @@ EmpathyMap.page({
       "url": "https://slate.com/human-interest/2005/12/my-coffeehouse-nightmare.html",
       "platform": "Owner essay, Slate",
       "author": "Michael Idov (former cafe owner, New York)",
+      "voice": "prospect",
       "date": "2005-12-29",
       "context": "essay: My coffeehouse nightmare",
       "fingerprint": "sha256:fd46db8280301ee404ee9820d07b6b85d2839c0669fcea7a2f93384d7c3a8cdd"
@@ -43,6 +46,7 @@ EmpathyMap.page({
       "url": "https://itunes.apple.com/us/rss/customerreviews/page=2/id=922995624/sortBy=mostHelpful/json",
       "platform": "Apple App Store review, Sling app",
       "author": "Edwinks",
+      "voice": "buyer",
       "date": "2019-12-13",
       "context": "review: Easy Scheduling App (5 stars)",
       "fingerprint": "sha256:40787f8def2aea807fe69b67adae4c1645e3be4bf1faece61e9c3484f4041448"
@@ -53,6 +57,7 @@ EmpathyMap.page({
       "url": "https://greenjoecoffeeschool.com/news/why-i-closed-my-coffee-shop/",
       "platform": "Owner essay, Green Joe Coffee School blog",
       "author": "Vincent LaVolpa (former owner, Helix Coffee & Yoga, Albuquerque NM)",
+      "voice": "prospect",
       "date": "2019-08-19",
       "context": "essay: Why I closed my Coffee Shop",
       "fingerprint": "sha256:967a5807fc8684fe2106179ea34ba5d5b96afbe0f17937e043b9972a3d508e55"
@@ -63,6 +68,7 @@ EmpathyMap.page({
       "url": "https://www.reddit.com/r/smallbusiness/comments/1ynvvlj/comment/19ubvjnj9k5nk/",
       "platform": "Reddit r/smallbusiness",
       "author": "u/donnycruz76",
+      "voice": "prospect",
       "date": "2026-12-18",
       "context": "thread: Coffee shop owners – is opening a small independent coffee shop worth it? (runs high-volume coffee kiosks with their wife); via browser, accessed 2026-12-27",
       "fingerprint": "sha256:ebf922ecd776227b07880f32b2116d5332afb605c548105ec1b714b85bb6cc79"
@@ -134,7 +140,7 @@ EmpathyMap.page({
     }
   ],
   "notes": [
-    "Built from 6 verbatim owner quotes across Yahoo News, Green Joe Coffee School, Slate, Apple App Store, and Reddit r/smallbusiness; verified live on 2026-12-27.",
+    "Built from 6 own verbatim quotes by owners across Yahoo News, Green Joe Coffee School, Slate, Apple App Store, and Reddit r/smallbusiness; verified live on 2026-12-27.",
     "Geographic and broader financial ranges are marked estimate because App Store and Hacker News commenters rarely state full revenue or location.",
     "Fictional sample business context: Weekly Shop Check is a fictional weekly plain-words bookkeeping and cash-flow service built from existing POS and payroll data."
   ]

@@ -13,6 +13,7 @@ EmpathyMap.page({
       "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=335393788/sortBy=mostHelpful/json",
       "platform": "Apple App Store review, Square Point of Sale (POS) app",
       "author": "nickname number1",
+      "voice": "buyer",
       "date": "2023-05-20",
       "context": "review: Deactivated (1 stars)",
       "fingerprint": "sha256:c54fc95d6f6e8516a68d8a30ee93ffdd25278cbf2025a8564fd79f024bb28893"
@@ -23,6 +24,7 @@ EmpathyMap.page({
       "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=335393788/sortBy=mostHelpful/json",
       "platform": "Apple App Store review, Square Point of Sale (POS) app",
       "author": "nickname number1",
+      "voice": "buyer",
       "date": "2023-05-20",
       "context": "review: Deactivated (1 stars)",
       "fingerprint": "sha256:2f6fdd6bfe3000037af344b92c7ca737684e2215a48e4c86d0791ade0617f1f2"
@@ -33,6 +35,7 @@ EmpathyMap.page({
       "url": "https://itunes.apple.com/us/rss/customerreviews/page=5/id=335393788/sortBy=mostHelpful/json",
       "platform": "Apple App Store review, Square Point of Sale (POS) app",
       "author": "claydog312",
+      "voice": "buyer",
       "date": "2022-03-08",
       "context": "review: Long time user now considering other options (2 stars)",
       "fingerprint": "sha256:5d3b14011acaa06375ca3d93d77f0439b81d83d0f8b757ef5a0efeebc6db003f"
@@ -43,6 +46,7 @@ EmpathyMap.page({
       "url": "https://itunes.apple.com/us/rss/customerreviews/page=5/id=335393788/sortBy=mostHelpful/json",
       "platform": "Apple App Store review, Square Point of Sale (POS) app",
       "author": "claydog312",
+      "voice": "buyer",
       "date": "2022-03-08",
       "context": "review: Long time user now considering other options (2 stars)",
       "fingerprint": "sha256:69426a54760e30b1bc32f3849497ae5b2a7a9beefada02ee735fb04769f0e8cc"
@@ -53,6 +57,7 @@ EmpathyMap.page({
       "url": "https://itunes.apple.com/us/rss/customerreviews/page=5/id=992958748/sortBy=mostHelpful/json",
       "platform": "Apple App Store review, Square Dashboard app",
       "author": "Jimmybobob79",
+      "voice": "buyer",
       "date": "2022-12-11",
       "context": "review: They just made a great app WAY less useful PLEASE REVERT! (1 stars)",
       "fingerprint": "sha256:6add46b7657ed1b42bafe97e1b70e839b2648b03db4df717f4a0a53c71952dfd"
@@ -63,6 +68,7 @@ EmpathyMap.page({
       "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=428620381/sortBy=mostHelpful/json",
       "platform": "Apple App Store review, Clover app",
       "author": "Savvymouse300",
+      "voice": "buyer",
       "date": "2022-07-15",
       "context": "review: UPDATE = SALES KILLER (1 stars)",
       "fingerprint": "sha256:ae302f3f3332181cc0f648bcae695a2bb1a0070af6f536d56c3e4bf6a21ce6c2"
@@ -73,6 +79,7 @@ EmpathyMap.page({
       "url": "https://itunes.apple.com/us/rss/customerreviews/page=4/id=686830644/sortBy=mostHelpful/json",
       "platform": "Apple App Store review, Shopify POS app",
       "author": "MarkC777",
+      "voice": "buyer",
       "date": "2020-10-29",
       "context": "review: Slows us way down (1 stars)",
       "fingerprint": "sha256:b331e3b0212011b00cda305b0acbae0747b60e27dbdb33df616cacf6f8c358e5"
@@ -83,6 +90,7 @@ EmpathyMap.page({
       "url": "https://itunes.apple.com/us/rss/customerreviews/page=6/id=324389392/sortBy=mostHelpful/json",
       "platform": "Apple App Store review, QuickBooks GoPayment POS app",
       "author": "RiclisJ",
+      "voice": "buyer",
       "date": "2013-04-24",
       "context": "review: Beans (5 stars)",
       "fingerprint": "sha256:62b8e6bbafb6a383cb80d85cea7b88aef6480f3a655f504fbada83fb9b6057ce"
@@ -93,6 +101,7 @@ EmpathyMap.page({
       "url": "https://itunes.apple.com/us/rss/customerreviews/page=6/id=324389392/sortBy=mostHelpful/json",
       "platform": "Apple App Store review, QuickBooks GoPayment POS app",
       "author": "ewimes",
+      "voice": "buyer",
       "date": "2013-03-27",
       "context": "review: Healthy Coffee Owner (3 stars)",
       "fingerprint": "sha256:5319dc786ec093adc561fa470a1a96ac8def67011fba5787583a9bb6d6969534"
@@ -103,6 +112,7 @@ EmpathyMap.page({
       "url": "https://itunes.apple.com/us/rss/customerreviews/page=5/id=686830644/sortBy=mostHelpful/json",
       "platform": "Apple App Store review, Shopify POS app",
       "author": "frtne",
+      "voice": "buyer",
       "date": "2020-06-26",
       "context": "review: Almost there (4 stars)",
       "fingerprint": "sha256:ec835b8c4272877fd7da859ae216a2bf0b9e29128ae2f5b09abb6bcabbf11067"
@@ -113,6 +123,7 @@ EmpathyMap.page({
       "url": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=731444612/sortBy=mostHelpful/json",
       "platform": "Apple App Store review, 7shifts app",
       "author": "Scottie45030",
+      "voice": "buyer",
       "date": "2022-11-06",
       "context": "review: Good overall! (4 stars)",
       "fingerprint": "sha256:c610b2eda916591f9622deeeeadbd56d075b2b4b69c16b73665066f5d41e7d27"
@@ -123,6 +134,7 @@ EmpathyMap.page({
       "url": "https://news.ycombinator.com/item?id=4353911",
       "platform": "Hacker News",
       "author": "sown",
+      "voice": "prospect",
       "date": "2012-08-08",
       "context": "thread: Starbucks Chooses Square for Payments",
       "fingerprint": "sha256:a9337a28ea63023738171b4b2829a03a90d07e4825d1eda504d40e0a3d698a25"
@@ -133,6 +145,7 @@ EmpathyMap.page({
       "url": "https://www.trustpilot.com/reviews/6412863f74a15da3fb07e050",
       "platform": "Trustpilot review, Square US",
       "author": "Bombshell Girl",
+      "voice": "buyer",
       "date": "2023-03-15",
       "context": "review: A loyal mega-fan of Square for 7 years! (coffee shop owner on why they moved payroll off two accountants); via browser, accessed 2026-12-27",
       "fingerprint": "sha256:ae5cb4da80577d5b77f10ee9c5802c54c8e344c916c609e7e3fbbfa09e257873"
@@ -143,6 +156,7 @@ EmpathyMap.page({
       "url": "https://www.trustpilot.com/reviews/6441720c746ca7dfea0d649b",
       "platform": "Trustpilot review, Toast",
       "author": "Brian",
+      "voice": "buyer",
       "date": "2023-04-20",
       "context": "review: Toast has been fantastic and has given us tools to compete with corporate brands. (coffee shop owner on the iPad POS they used before Toast; review marked Verified, may be invited); via browser, accessed 2026-12-27",
       "fingerprint": "sha256:b8e0d8c4cd1f4dbd4be6d00f187102da76389fb31478c06c9896a013ff64bf4c"
@@ -218,7 +232,7 @@ EmpathyMap.page({
     }
   ],
   "notes": [
-    "14 verbatim quotes from 11 distinct speakers across Apple App Store (Square, Clover, Shopify POS, QuickBooks GoPayment, 7shifts), Trustpilot (Square US, Toast), and Hacker News.",
+    "14 own verbatim quotes from 11 distinct speakers across Apple App Store (Square, Clover, Shopify POS, QuickBooks GoPayment, 7shifts), Trustpilot (Square US, Toast), and Hacker News.",
     "All 14 quotes re-verified verbatim on 2026-12-27."
   ]
 });

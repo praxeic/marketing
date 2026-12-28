@@ -13,6 +13,7 @@ EmpathyMap.page({
       "url": "https://www.marginedge.com/",
       "platform": "Competitor website (MarginEdge)",
       "author": "MarginEdge",
+      "voice": "competitor",
       "date": "2026-12-27",
       "context": "Homepage hero subhead; accessed 2026-12-27",
       "fingerprint": "sha256:2e90e619c9110688844ba6de4ad58069c3a3a2a1bba7df1e70d8e16f69ff878b"
@@ -23,6 +24,7 @@ EmpathyMap.page({
       "url": "https://www.restaurant365.com/",
       "platform": "Competitor website (Restaurant365)",
       "author": "Restaurant365",
+      "voice": "competitor",
       "date": "2026-12-27",
       "context": "Homepage hero copy; accessed 2026-12-27",
       "fingerprint": "sha256:5fadce31a36a9407be2308afe10666b879b86b0b4265f66db8d3108d8bfe9132"
@@ -33,6 +35,7 @@ EmpathyMap.page({
       "url": "https://www.restaurant365.com/coffee-shops/",
       "platform": "Competitor website (Restaurant365)",
       "author": "Restaurant365",
+      "voice": "competitor",
       "date": "2026-12-27",
       "context": "Coffee Shops industry page; accessed 2026-12-27",
       "fingerprint": "sha256:bf1f0afde9c88d9a1b5bb648c3f59e64c049fa9a3fe3ad24c4609454ca3f5ea8"
@@ -43,6 +46,7 @@ EmpathyMap.page({
       "url": "https://rasiusa.com/",
       "platform": "Competitor website (RASI)",
       "author": "RASI (Restaurant Accounting Services, Inc.)",
+      "voice": "competitor",
       "date": "2026-12-27",
       "context": "Homepage weekly financial reporting section; accessed 2026-12-27",
       "fingerprint": "sha256:794de504244db42cd59a5fb0ab624c1f26f05c737ba88c7a3c8ed7c86ab40c66"
@@ -53,6 +57,7 @@ EmpathyMap.page({
       "url": "https://theforkcpas.com/",
       "platform": "Competitor website (The Fork CPAs)",
       "author": "The Fork CPAs",
+      "voice": "competitor",
       "date": "2026-12-27",
       "context": "Homepage problem section; accessed 2026-12-27",
       "fingerprint": "sha256:adfa25dff3949425da8248315524324d466bc4d3be07c4f41d394d4f5e0fa27b"

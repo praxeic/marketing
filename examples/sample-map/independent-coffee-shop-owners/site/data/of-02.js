@@ -17,9 +17,7 @@ EmpathyMap.page({
     "bj-04 Q04",
     "bj-06 Q01",
     "bj-10 Q01",
-    "bj-11 Q05",
-    "ca-03 Q02",
-    "ca-04 Q05"
+    "bj-11 Q05"
   ],
   "answerKeys": [],
   "explore": [
@@ -208,7 +206,7 @@ EmpathyMap.page({
           ]
         },
         {
-          "text": "Know your shop can pay you by your first Monday: four weeks free, read-only, walk away anytime",
+          "text": "Know every Monday that your shop can pay you, read-only [Confirm before publishing: by your first Monday, four weeks free, walk away anytime]",
           "tag": "hot",
           "flag": "inference",
           "quoteRefs": [
@@ -292,7 +290,7 @@ EmpathyMap.page({
           ]
         },
         {
-          "text": "No pressure at all. Want the four-week trial before the slow months hit?",
+          "text": "No pressure at all. Want to see your own Monday note before the slow months hit? [Confirm before publishing: a four-week trial]",
           "flag": "inference",
           "quoteRefs": [
             "bj-05 Q06"
@@ -302,7 +300,7 @@ EmpathyMap.page({
     }
   ],
   "notes": [
-    "Weekly Shop Check is a fictional sample business. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result.",
+    "Weekly Shop Check is a fictional sample business. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result. Trial, setup, contract and feedback terms the sample owner never stated are written as Confirm before publishing suggestions.",
     "Keywords are taken from owners' own wording; no search-volume data was collected, so keyword ranking is a judgement call."
   ]
 });

@@ -44,7 +44,7 @@ _Why does this business exist, in the customer's words?_
 ### Notes
 
 - For the owner only, not customer-facing copy.
-- Weekly Shop Check is a fictional sample business. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result.
+- Weekly Shop Check is a fictional sample business. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result. Trial, setup, contract and feedback terms the sample owner never stated are written as Confirm before publishing suggestions.
 
 ## Elevator pitch
 
@@ -83,7 +83,7 @@ _How do you explain what you do in one sentence?_
 
 ### Notes
 
-- Weekly Shop Check is a fictional sample business. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result.
+- Weekly Shop Check is a fictional sample business. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result. Trial, setup, contract and feedback terms the sample owner never stated are written as Confirm before publishing suggestions.
 
 ## Marketing story
 
@@ -113,14 +113,6 @@ _What story earns trust?_
 
   > I knew the winter months would be slow, but I didn’t realize how slow.
 
-- **ca-04 Q08** · Meta Ad Library · 2026-12-16 · https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&id=1720911156390360&is_targeted_country=false&media_type=all&search_type=page&sort_data[mode]=total_impressions&sort_data[direction]=desc&view_all_page_id=303650489667435
-
-  > Restaurant operators, this one’s for you. Take a demo of Restaurant365 this holiday season, and we’ll send you a $100 Visa gift card. See accounting, inventory, scheduling and payroll in one platform.
-
-- **ca-01 Q03** · Competitor website (Restaurant365) · 2026-12-27 · https://www.restaurant365.com/coffee-shops/
-
-  > Restaurant365 helps coffee shops, cafés, and bakeries run more efficiently with cloud-based software that automates accounting, controls costs, and brews smarter decisions.
-
 ### Slots
 
 - **COMPANY:** Weekly Shop Check (fictional sample business) [inference]
@@ -139,7 +131,7 @@ _What story earns trust?_
 
 ### Notes
 
-- Weekly Shop Check is a fictional sample business. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result.
+- Weekly Shop Check is a fictional sample business. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result. Trial, setup, contract and feedback terms the sample owner never stated are written as Confirm before publishing suggestions.
 - No founder history or track record exists for this fictional business, so none is claimed.
 
 ## Call to action
@@ -184,7 +176,7 @@ _What are the three simple steps to get started?_
 
 ### Notes
 
-- Weekly Shop Check is a fictional sample business. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result.
+- Weekly Shop Check is a fictional sample business. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result. Trial, setup, contract and feedback terms the sample owner never stated are written as Confirm before publishing suggestions.
 - Contact path not set: a real business adds its own before publishing.
 
 ## Buyer's journey messaging
@@ -206,14 +198,6 @@ _What do they think and need at each of the five stages?_
 - **bj-02 Q06** · Reddit r/smallbusiness · 2026-02-15 · https://www.reddit.com/r/smallbusiness/comments/1r5i1r7/cafe_owners_bookkeeping_vs_finance_partner_whats/
 
   > I have an opportunity to hire someone (freelance) and I’m trying to decide if most cafes benefit more from basic bookkeeping coverage, or from someone who acts like a finance partner (helps translate numbers into actions-pricing, waste, menu mix, labor efficiency, etc.), with his cost per month ~$750.
-
-- **ca-01 Q03** · Competitor website (Restaurant365) · 2026-12-27 · https://www.restaurant365.com/coffee-shops/
-
-  > Restaurant365 helps coffee shops, cafés, and bakeries run more efficiently with cloud-based software that automates accounting, controls costs, and brews smarter decisions.
-
-- **ca-05 Q01** · Competitor website (MarginEdge) · 2026-12-27 · https://www.marginedge.com/
-
-  > MarginEdge costs $350 per month, per location. That includes Tom and our AI connector, with no usage fees, plus unlimited invoice processing.
 
 - **bj-11 Q06** · Apple App Store review, Clover app · 2022-07-15 · https://itunes.apple.com/us/rss/customerreviews/page=1/id=428620381/sortBy=mostHelpful/json
 
@@ -249,7 +233,7 @@ _What do they think and need at each of the five stages?_
 ### Niche Aware
 
 - **Mindset:** They have seen restaurant back-office software and CPA retainers and suspect it is built for groups, gated behind demos, and too much for one shop. [inference] (cites ca-01 Q03, ca-05 Q01, ca-05 Q04, ca-04 Q08)
-- **Info they need:** A check built for a single coffee shop, using the tools they already like, with no demo call and no contract. [inference] (cites bj-10 Q01, bj-10 Q09)
+- **Info they need:** A check built for a single coffee shop, using the tools they already like, with no demo call. [Confirm before publishing: no contract.] [inference] (cites bj-10 Q01, bj-10 Q09)
 - **Content to create:** One-shop vs restaurant-group explainer; a walk-through of a sample Monday note on screen. [inference] (cites ca-07 Q04, ca-01 Q02)
 - **Content to test:** Headline: The pay-yourself line, see a slow season coming while you can still fix it. Test against competitors' food-cost hooks. [inference] (cites ca-03 Q02, ca-04 Q02)
 - **Key terms:** coffee shop, small business, little time, dependable service (cites bj-10 Q09, bj-10 Q10)
@@ -258,7 +242,7 @@ _What do they think and need at each of the five stages?_
 ### Offer Aware
 
 - **Mindset:** They like the idea but worry about another app breaking the counter, handing over access, or getting locked into a contract. [inference] (cites bj-11 Q06, bj-11 Q14, bj-11 Q01)
-- **Info they need:** Read-only, nothing changes at the counter, free setup, a four-week trial, and they can walk away anytime. [inference] (cites bj-11 Q07)
+- **Info they need:** Read-only, nothing changes at the counter. [Confirm before publishing: free setup, a four-week trial, and they can walk away anytime.] [inference] (cites bj-11 Q07)
 - **Content to create:** What happens after you say yes: the setup call, the first Monday note, and how to stop it. [inference] (cites bj-11 Q04)
 - **Content to test:** Friend-text CTA: Want me to send you this Monday's note for your shop? Just reply yes. [inference]
 - **Key terms:** a real person, works quickly, keeps track, perfect for my coffee business (cites bj-11 Q01, bj-10 Q05, bj-10 Q04)
@@ -271,14 +255,14 @@ _What do they think and need at each of the five stages?_
 
 ### Notes
 
-- Weekly Shop Check is a fictional sample business. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result.
+- Weekly Shop Check is a fictional sample business. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result. Trial, setup, contract and feedback terms the sample owner never stated are written as Confirm before publishing suggestions.
 - Platform choices are inferred from where quotes were found and where competitors are absent (ca-08); no ad performance data exists.
 
 ## Story ads funnel
 
 _Which story ads move them from cold to hot?_
 
-**Main statement:** Three story ads earn permission in order: a cold story about the owner who finds out too late with zero pitch, a warm five-minute pay-yourself check they can use tonight, and a hot offer of the Monday note with free setup and no lock-in. [inference]
+**Main statement:** Three story ads earn permission in order: a cold story about the owner who finds out too late with zero pitch, a warm five-minute pay-yourself check they can use tonight, and a hot offer of the Monday note [Confirm before publishing: with free setup and no lock-in]. [inference]
 
 **The evidence:**
 
@@ -314,15 +298,11 @@ _Which story ads move them from cold to hot?_
 
   > I was just made aware of this horrible update by a customer this morning who was forced to place his order in 2 separate transactions.
 
-- **ca-04 Q08** · Meta Ad Library · 2026-12-16 · https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&id=1720911156390360&is_targeted_country=false&media_type=all&search_type=page&sort_data[mode]=total_impressions&sort_data[direction]=desc&view_all_page_id=303650489667435
-
-  > Restaurant operators, this one’s for you. Take a demo of Restaurant365 this holiday season, and we’ll send you a $100 Visa gift card. See accounting, inventory, scheduling and payroll in one platform.
-
 ### The slice
 
 - **Focused slice:** Only the Monday note with its pay-yourself line. Not bookkeeping, not taxes, not inventory or menu costing. [inference] (cites bj-05 Q07, bj-05 Q08)
-- **Low-risk ask:** Free setup and a four-week trial for a small first group of shops, after a short form that a person reads, not an open sales calendar or a demo. [inference] (cites ca-04 Q08, ca-05 Q04)
-- **Honest exchange:** Owners read the notes and tell us honestly what helped and what did not; a few words we may share only if it genuinely works for them. Read-only, no contract, disconnect anytime. [inference] (cites bj-11 Q13, bj-11 Q06)
+- **Low-risk ask:** [Confirm before publishing: free setup and a four-week trial for a small first group of shops], after a short form that a person reads, not an open sales calendar or a demo. [inference] (cites ca-04 Q08, ca-05 Q04)
+- **Honest exchange:** [Confirm before publishing: owners read the notes and tell us honestly what helped and what did not; a few words we may share only if it genuinely works for them.] Read-only. [Confirm before publishing: no contract, disconnect anytime.] [inference] (cites bj-11 Q13, bj-11 Q06)
 
 ### Stage 1 · Cold: value
 
@@ -410,9 +390,9 @@ Open on: Monday morning, the espresso machine warming up, a phone buzzing with a
 
 Voice: You ran the pay-yourself check. Now imagine not having to. Every Monday, one plain-words note: is the shop OK, did last week pay you, and the one thing to watch.
 
-Voice: It reads your POS and payroll read-only, so nothing changes at the counter during a rush. No demo, no restaurant-group software, no contract.
+Voice: It reads your POS and payroll read-only, so nothing changes at the counter during a rush. No demo, no restaurant-group software. [Confirm before publishing: no contract.]
 
-Voice: We are opening a small first group of shops: free setup, four weeks to try it. We ask for honest feedback, and a few words only if it genuinely works for you. If it doesn't, you disconnect and that's it.
+Voice: [Confirm before publishing: we are opening a small first group of shops with free setup and four weeks to try it; we ask for honest feedback, and a few words only if it genuinely works for you; if it doesn't, you disconnect and that's it.]
 
 CTA: Want me to send you this Monday's note for your shop? Just reply yes.
 
@@ -422,7 +402,7 @@ Cites: bj-05 Q08, bj-11 Q07, ca-04 Q08, bj-03 Q07
 
 #### Know before the season turns (Short copy) [inference]
 
-You opened the shop for the coffee and the people, not the books. The Monday note tells you every week if the shop is OK and can pay you, straight from the POS and payroll you already use. Free setup, four-week trial, read-only, walk away anytime. Want this Monday's note? Reply yes.
+You opened the shop for the coffee and the people, not the books. The Monday note tells you every week if the shop is OK and can pay you, straight from the POS and payroll you already use. Read-only. [Confirm before publishing: free setup, four-week trial, walk away anytime.] Want this Monday's note? Reply yes.
 
 _Retargeting caption with the landing page link._
 
@@ -435,7 +415,7 @@ Cites: bj-03 Q06, bj-05 Q06
 
 ### Notes
 
-- Weekly Shop Check is a fictional sample business. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result.
+- Weekly Shop Check is a fictional sample business. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result. Trial, setup, contract and feedback terms the sample owner never stated are written as Confirm before publishing suggestions.
 - Scripts retell public quotes in second person or as one owner's words; no quote is attributed to this business's customers.
 
 ## Sales landing page
@@ -478,14 +458,6 @@ _How does the page turn a visitor into a lead?_
 
   > The limiting and crippling factor with that POS system was that it was iPad based. Whenever Apple would release an update, our staff was prompted to update the iPad, even though the POS system wasn’t ready to operate on the updated version.
 
-- **ca-01 Q03** · Competitor website (Restaurant365) · 2026-12-27 · https://www.restaurant365.com/coffee-shops/
-
-  > Restaurant365 helps coffee shops, cafés, and bakeries run more efficiently with cloud-based software that automates accounting, controls costs, and brews smarter decisions.
-
-- **ca-04 Q08** · Meta Ad Library · 2026-12-16 · https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&id=1720911156390360&is_targeted_country=false&media_type=all&search_type=page&sort_data[mode]=total_impressions&sort_data[direction]=desc&view_all_page_id=303650489667435
-
-  > Restaurant operators, this one’s for you. Take a demo of Restaurant365 this holiday season, and we’ll send you a $100 Visa gift card. See accounting, inventory, scheduling and payroll in one platform.
-
 ### Hero promise
 
 Know every Monday that your coffee shop is OK and can pay you.
@@ -499,7 +471,7 @@ One plain-words note from the POS and payroll you already use, so you stop findi
 - **Story:** Story: the owner who opened for the coffee and ended up as the unpaid bookkeeper. [inference] (cites bj-06 Q03, bj-01 Q01)
 - **Proof:** In their own words: five owner quotes, shown with platform only. (cites bj-05 Q08, bj-05 Q07, bj-06 Q01, bj-04 Q03, bj-03 Q06)
 - **Objections:** Common questions: accountant, POS reports, built for groups, another app or contract. [inference] (cites bj-11 Q03, bj-11 Q05, ca-01 Q03, bj-11 Q14)
-- **Offer:** Offer: the Monday note, free setup, four-week trial, honest feedback, no lock-in. [inference] (cites ca-04 Q08)
+- **Offer:** Offer: the Monday note. [Confirm before publishing: free setup, four-week trial, honest feedback, no lock-in.] [inference] (cites ca-04 Q08)
 - **CTA:** Three steps and a short form with a Before you publish note. [inference]
 
 ### Before you publish
@@ -509,14 +481,14 @@ Open landing.html to see the standalone page. Connect the form to your own form 
 ### Landing page (landing.html)
 
 - **Headline:** Know every Monday that your coffee shop is OK and can pay you
-- **Subhead:** One plain-words note from the POS and payroll you already use. No new app at the counter, no demo call, no contract, so you stop finding out months too late.
+- **Subhead:** One plain-words note from the POS and payroll you already use. No new app at the counter and no demo call, so you stop finding out months too late. [Confirm before publishing: no contract.]
 - **Story:** You opened the shop for the coffee, the regulars and the little drinks you love making. Somewhere along the way you also became the janitor, the scheduler and the bookkeeper, and the books only get done after close. Then the slow months come. You are watching the money closely now, but the reports tell you what already happened. By the time it is clear, you have stopped paying yourself, the savings are thinner, and the evenings that were supposed to be family time are spent on spreadsheets. The problem is not that you are bad at numbers. It is that the numbers arrive late and the tools built to fix that are made for restaurant groups. You need one plain answer every week: is the shop OK, and can it pay you?
 - **In their own words:** bj-05 Q08, bj-05 Q07, bj-06 Q01, bj-04 Q03, bj-03 Q06
 - **Problem Aware question:** My accountant already does my books. Keep your accountant. The Monday note is not bookkeeping or tax work; it is a weekly early read so the slow season and the year-end file hold no surprises. [inference]
 - **Solution Aware question:** My POS already has reports. Your POS is great at recording sales. The note answers the question it does not: after payroll and this week's bills, was there money left for you? In one plain sentence, not a chart you have to decode. [inference]
 - **Niche Aware question:** Isn't this the kind of software built for restaurant groups? No. It is built for one coffee shop and the tools it already uses. There is no multi-location dashboard and no sales demo to sit through. [inference]
-- **Offer Aware question:** I don't want another app to learn or another contract. There is no app at the counter and no contract. It connects read-only, so nothing changes during a rush, and you can disconnect anytime. [inference]
-- **The Monday note, for your one shop:** Every Monday morning you get three plain answers: is the shop OK, did last week cover your own pay, and the one thing to watch this week. It reads your POS and payroll read-only, so there is nothing to enter and nothing new at the counter. Setup is free and the first four weeks are a trial for a small first group of shops. In return we ask for real use and honest feedback, and a few words we may share only if it genuinely works for you. No contract, no lock-in, disconnect anytime.
+- **Offer Aware question:** I don't want another app to learn or another contract. There is no app at the counter. It connects read-only, so nothing changes during a rush. [Confirm before publishing: no contract, and you can disconnect anytime.] [inference]
+- **The Monday note, for your one shop:** Every Monday morning you get three plain answers: is the shop OK, did last week cover your own pay, and the one thing to watch this week. It reads your POS and payroll read-only, so there is nothing to enter and nothing new at the counter. [Confirm before publishing: setup is free and the first four weeks are a trial for a small first group of shops; in return we ask for real use and honest feedback, and a few words we may share only if it genuinely works for you; no contract, no lock-in, disconnect anytime.]
 - **Three simple steps to know where you stand:** 1. Tell us about your shop in the short form below. 2. Connect your POS and payroll read-only in one short setup call. 3. Read your first Monday note with your morning coffee. Button: Save my spot
 - **Form fields:** Your name, Your shop, Email address, Which POS and payroll do you use?, Anything we should know?
 - **Before you publish:** Connect this form before publishing: point the form action attribute to your form handler or email tool, send one test submission, replace the fictional business name, then delete this Before you publish note.
@@ -527,7 +499,7 @@ Open landing.html to see the standalone page. Connect the form to your own form 
 
 ### Notes
 
-- Weekly Shop Check is a fictional sample business. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result.
+- Weekly Shop Check is a fictional sample business. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result. Trial, setup, contract and feedback terms the sample owner never stated are written as Confirm before publishing suggestions.
 - Proof quotes are public statements from coffee shop owners, not customers of this business, and are shown as their own words with platform only.
 
 ## A week of posts
@@ -557,10 +529,6 @@ _What seven posts speak to them across the stages?_
 - **bj-11 Q05** · Apple App Store review, Square Dashboard app · 2022-12-11 · https://itunes.apple.com/us/rss/customerreviews/page=5/id=992958748/sortBy=mostHelpful/json
 
   > They just updated it and now the chart no longer has the dollar amounts in $100s along the y axis.  It just labels the biggest hour of the day and you are supposed to infer or intuit what the smaller lines are.
-
-- **ca-01 Q03** · Competitor website (Restaurant365) · 2026-12-27 · https://www.restaurant365.com/coffee-shops/
-
-  > Restaurant365 helps coffee shops, cafés, and bakeries run more efficiently with cloud-based software that automates accounting, controls costs, and brews smarter decisions.
 
 - **bj-11 Q06** · Apple App Store review, Clover app · 2022-07-15 · https://itunes.apple.com/us/rss/customerreviews/page=1/id=428620381/sortBy=mostHelpful/json
 
@@ -604,7 +572,7 @@ Cites: ca-01 Q03, ca-02 Q03, bj-10 Q01
 
 #### Day 7 (Offer Aware) [inference]
 
-We are opening a small first group of coffee shops for the Monday note: one plain-words note every Monday that says if the shop is OK and can pay you. Free setup, four-week trial, read-only, no contract. Want in? Reply yes and we will send the short form.
+The Monday note: one plain-words note every Monday, read-only, that says if the shop is OK and can pay you. [Confirm before publishing: a small first group of coffee shops, free setup, four-week trial, no contract.] Want in? Reply yes and we will send the short form.
 
 Cites: bj-11 Q06, bj-05 Q08
 
@@ -615,7 +583,7 @@ Cites: bj-11 Q06, bj-05 Q08
 
 ### Notes
 
-- Weekly Shop Check is a fictional sample business. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result.
+- Weekly Shop Check is a fictional sample business. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result. Trial, setup, contract and feedback terms the sample owner never stated are written as Confirm before publishing suggestions.
 - Posts retell public quotes as another owner's words; none are presented as this business's customers.
 
 ## Welcome emails
@@ -641,14 +609,6 @@ _How do we move a new contact from Problem Aware to Offer Aware?_
 - **bj-11 Q05** · Apple App Store review, Square Dashboard app · 2022-12-11 · https://itunes.apple.com/us/rss/customerreviews/page=5/id=992958748/sortBy=mostHelpful/json
 
   > They just updated it and now the chart no longer has the dollar amounts in $100s along the y axis.  It just labels the biggest hour of the day and you are supposed to infer or intuit what the smaller lines are.
-
-- **ca-01 Q03** · Competitor website (Restaurant365) · 2026-12-27 · https://www.restaurant365.com/coffee-shops/
-
-  > Restaurant365 helps coffee shops, cafés, and bakeries run more efficiently with cloud-based software that automates accounting, controls costs, and brews smarter decisions.
-
-- **ca-04 Q08** · Meta Ad Library · 2026-12-16 · https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&id=1720911156390360&is_targeted_country=false&media_type=all&search_type=page&sort_data[mode]=total_impressions&sort_data[direction]=desc&view_all_page_id=303650489667435
-
-  > Restaurant operators, this one’s for you. Take a demo of Restaurant365 this holiday season, and we’ll send you a $100 Visa gift card. See accounting, inventory, scheduling and payroll in one platform.
 
 - **bj-11 Q06** · Apple App Store review, Clover app · 2022-07-15 · https://itunes.apple.com/us/rss/customerreviews/page=1/id=428620381/sortBy=mostHelpful/json
 
@@ -698,7 +658,7 @@ Here is the offer, plainly.
 
 Every Monday you get three answers: is the shop OK, did last week pay you, and the one thing to watch. We connect read-only, so nothing changes at the counter.
 
-We are opening a small first group of shops: free setup and a four-week trial. We ask for real use and honest feedback, and a few words we may share only if it genuinely works for you. No contract. Disconnect anytime.
+[Confirm before publishing: we are opening a small first group of shops with free setup and a four-week trial; we ask for real use and honest feedback, and a few words we may share only if it genuinely works for you; no contract, disconnect anytime.]
 
 If the timing is wrong, no problem at all.
 
@@ -713,4 +673,4 @@ Cites: bj-11 Q06, bj-11 Q07
 
 ### Notes
 
-- Weekly Shop Check is a fictional sample business. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result.
+- Weekly Shop Check is a fictional sample business. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result. Trial, setup, contract and feedback terms the sample owner never stated are written as Confirm before publishing suggestions.

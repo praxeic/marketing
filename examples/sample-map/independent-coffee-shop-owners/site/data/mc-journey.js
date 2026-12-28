@@ -11,8 +11,6 @@ EmpathyMap.page({
     "bj-06 Q01",
     "bj-05 Q07",
     "bj-02 Q06",
-    "ca-01 Q03",
-    "ca-05 Q01",
     "bj-11 Q06"
   ],
   "answerKeys": [],
@@ -235,7 +233,7 @@ EmpathyMap.page({
         },
         {
           "label": "Info they need",
-          "text": "A check built for a single coffee shop, using the tools they already like, with no demo call and no contract.",
+          "text": "A check built for a single coffee shop, using the tools they already like, with no demo call. [Confirm before publishing: no contract.]",
           "flag": "inference",
           "quoteRefs": [
             "bj-10 Q01",
@@ -296,7 +294,7 @@ EmpathyMap.page({
         },
         {
           "label": "Info they need",
-          "text": "Read-only, nothing changes at the counter, free setup, a four-week trial, and they can walk away anytime.",
+          "text": "Read-only, nothing changes at the counter. [Confirm before publishing: free setup, a four-week trial, and they can walk away anytime.]",
           "flag": "inference",
           "quoteRefs": [
             "bj-11 Q07"
@@ -336,7 +334,7 @@ EmpathyMap.page({
     }
   ],
   "notes": [
-    "Weekly Shop Check is a fictional sample business. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result.",
+    "Weekly Shop Check is a fictional sample business. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result. Trial, setup, contract and feedback terms the sample owner never stated are written as Confirm before publishing suggestions.",
     "Platform choices are inferred from where quotes were found and where competitors are absent (ca-08); no ad performance data exists."
   ]
 });
