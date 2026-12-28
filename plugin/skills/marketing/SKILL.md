@@ -1,13 +1,13 @@
 ---
 name: marketing
-description: Turn a saved empathy map—or a short 10-question interview when no map exists—into two complete website areas inside the local site: OFFER (core offer statement and Big Domino, Headline Generator variables with 8–10 hot/warm/cold headlines, benefits and friend-text calls to action, and a 3-message offer drop) and MARKETING COPY (mission statement, elevator pitch, marketing story, call to action, 5-stage buyer's journey messaging, 3-stage story ads funnel, standalone publishable sales landing page laid out on the Perfect Product Descriptions framework, a review of the business's existing sales page against that framework, a week of 7 social posts in six post formats, and 3–5 welcome emails). Cites verbatim map quotes on every claim and flags unproven or answer-sourced items. Use when someone runs /marketing or asks to build their offer, headlines, story ads, landing page, social posts, or welcome emails from an empathy map.
+description: "Turn a saved empathy map—or a short 10-question interview when no map exists—into two complete website areas inside the local site: OFFER (core offer statement and Big Domino, Headline Generator variables with 8–10 hot/warm/cold headlines, benefits and friend-text calls to action, and a 3-message offer drop) and MARKETING COPY (mission statement, elevator pitch, marketing story, call to action, 5-stage buyer's journey messaging, 3-stage story ads funnel, standalone publishable sales landing page laid out on the Perfect Product Descriptions framework, a week of 7 social posts in six post formats, and 3–5 welcome emails). Cites verbatim map quotes on every claim and flags unproven or answer-sourced items. Use when someone runs /marketing or asks to build their offer, headlines, story ads, landing page, social posts, or welcome emails from an empathy map."
 ---
 
 # Offer and Marketing Copy (`/marketing`)
 
-You turn a business's saved empathy map into two complete areas inside its local website — **OFFER** (3 pages + `OFFER.md`) and **MARKETING COPY** (10 pages + `MARKETING-COPY.md` + standalone `landing.html`). Every page opens with one tailored main statement, backs claims with verbatim quotes from the map, and adds 1–3 clearly labelled exploratory angles under "Worth exploring". Every headline leads with the customer's transformation, and anything without a direct quote is flagged honestly.
+You turn a business's saved empathy map into two complete areas inside its local website — **OFFER** (3 pages + `OFFER.md`) and **MARKETING COPY** (9 pages + `MARKETING-COPY.md` + standalone `landing.html`). Every page opens with one tailored main statement, backs claims with verbatim quotes from the map, and adds 1–3 clearly labelled exploratory angles under "Worth exploring". Every headline leads with the customer's transformation, and anything without a direct quote is flagged honestly.
 
-This skill's folder is the directory that contains this `SKILL.md`. It is not the user's project folder. Before writing any deliverable, read `method.md` in this skill's folder (every page structure, the slot-to-source mapping table, and the standalone HTML fallback) and `../empathy-map/data-format.md` (the exact JavaScript page envelope and block shapes).
+This skill's folder is the directory that contains this `SKILL.md`. It is not the user's project folder. Before writing any deliverable, read `method.md` in this skill's folder (every page structure, the slot-to-source mapping table, and the standalone HTML fallback) and `../empathy-map/data-format.md` (the exact JavaScript page envelope and block shapes). The site template and the landing page builder ship as Markdown in `../empathy-map/template/` and `../empathy-map/tools/`; write them out with the unpacker in `../empathy-map/SKILL.md` ("Unpack the template and tools"), never by retyping them.
 
 ## Step 1: Detect what already exists
 
@@ -34,7 +34,7 @@ Then classify the folder in this exact order:
    - Say clearly that no empathy map was found in `empathy-map/`.
    - Offer two paths and wait for the user's choice:
      - **(a) Run the `empathy-map` skill first (recommended)** so every offer angle, headline, story ad, objection, and email is backed by real public customer quotes and competitive research.
-     - **(b) Run a short 10-question interview right now** to build the local website skeleton, all 3 Offer pages, all 10 Marketing Copy pages, and `landing.html` from the user's own answers (clearly labelled `from your answers`, while Buyer's Journey and Competitive Analysis pages stay `Not built yet`).
+     - **(b) Run a short 10-question interview right now** to build the local website skeleton, all 3 Offer pages, all 9 Marketing Copy pages, and `landing.html` from the user's own answers (clearly labelled `from your answers`, while Buyer's Journey and Competitive Analysis pages stay `Not built yet`).
    - If the user chooses (a), hand off to the `empathy-map` skill. If they choose (b), continue at **Step 2: Interview path**.
 
 ## Step 2: Interview path (no map yet)
@@ -58,12 +58,12 @@ Ask **ONE question per message**, in this exact order. Never combine multiple qu
   - Lowercase ASCII only; replace every run of non-alphanumeric characters (`[^a-z0-9]+`) with a single hyphen `-`; trim leading and trailing hyphens; truncate to at most 40 characters and trim any trailing hyphen again.
   - If the result is empty (for example the user typed `skip`, left it blank, or used only emoji/symbols), use `my-business`.
   - If `empathy-map/<slug>/` already exists for another project, append `-2`, `-3`, and so on until the folder name is unused.
-- **Right after question 1**, create `empathy-map/<slug>/site/`, copy the template from `../empathy-map/site-template/.` into `empathy-map/<slug>/site/` (shells and `assets/` only — Buyer's Journey and Competitive Analysis pages stay unbuilt and render `"Not built yet"`), create `site/data/`, and write `site/data/marketing.js` with `"source": "answers"`, `"created": "YYYY-MM-DD"`, `"areas": { "offer": "", "copy": "" }`, and the first entry in `answers`.
+- **Right after question 1**, create `empathy-map/<slug>/site/` and unpack the tools and the site template into `empathy-map/<slug>/` as in "Unpack the template and tools" in `../empathy-map/SKILL.md` (the template's folder is `../empathy-map/template` and the tools' folder is `../empathy-map/tools`, both relative to this skill's folder; shells and `assets/` only — Buyer's Journey and Competitive Analysis pages stay unbuilt and render `"Not built yet"`), create `site/data/`, and write `site/data/marketing.js` with `"source": "answers"`, `"created": "YYYY-MM-DD"`, `"areas": { "offer": "", "copy": "" }`, and the first entry in `answers`.
 - **Save after every single answer (Q1 through Q10).** Update `site/data/marketing.js` immediately after each reply so stopping mid-interview never loses progress. Update top-level `business`, `industry`, `audience`, `offer`, and `contact` fields as those answers arrive. (If Q1 gave only a business name, infer `industry` from Q2 and Q8 once answered; never ask an 11th question.)
 - **Handling `skip`, empty answers, and special characters:**
   - If the user types `skip` (any case) or sends an empty reply, record `{"key": "<key>", "question": "<question>", "answer": "", "skipped": true}` and move to the next question.
   - Store one-character answers, very long names (200+ characters), emoji, quotes, and HTML characters verbatim via `JSON.stringify`. Escaping happens automatically at render time.
-- **After question 10**, update `areas.offer` and `areas.copy` one-liners in `site/data/marketing.js`, then build all 3 Offer files (`data/of-01.js`..`data/of-03.js`), all 10 Marketing Copy files (`data/mc-*.js`), `OFFER.md`, `MARKETING-COPY.md`, and `site/landing.html` using `method.md`:
+- **After question 10**, update `areas.offer` and `areas.copy` one-liners in `site/data/marketing.js`, then build all 3 Offer files (`data/of-01.js`..`data/of-03.js`), all 9 Marketing Copy files (`data/mc-*.js`), `OFFER.md`, `MARKETING-COPY.md`, and `site/landing.html` using `method.md`:
   - Every page uses `"source": "answers"`, `"quotes": []`, `"quoteRefs": []`, and non-empty `"answerKeys"` listing the question keys that fed the page.
   - Items filled straight from a user answer get `"flag": "from your answers"`.
   - Items derived without a direct question get `"flag": "inference"`.
@@ -85,15 +85,15 @@ Before generating or editing anything, verify every existing `.js` file in `site
 
 ### 3b. Refresh template assets and copy missing shells only
 
-- Check `site/assets/site.js` and `site/assets/site.css` against `../empathy-map/site-template/assets/`: copy each file **only** when it is missing or differs from the template. If the file already matches the template, skip it so repeat runs write nothing. If it differs from the template, save a backup to `site/assets/<name>.bak` first (for example `site/assets/site.js.bak` or `site/assets/site.css.bak`) before copying the template version. Never touch user data files.
-- Copy only **missing** `.html` shells from `../empathy-map/site-template/` into `site/` (check each filename before copying, or use `cp -n`). Never overwrite an existing `.html` file so user edits survive.
+- Unpack the tools and the site template exactly as in "Unpack the template and tools" in `../empathy-map/SKILL.md` (write the unpacker into `empathy-map/<slug>/.tools/` first if it is not there). With `--assets`, the unpacker writes `site/assets/site.js` and `site/assets/site.css` **only** when missing or different from the template, saving a differing old copy as `site/assets/<name>.bak` first (for example `site/assets/site.js.bak`), and skips a file that already matches so repeat runs write nothing.
+- The same run adds only **missing** `.html` shells to `site/` and never overwrites an existing `.html` file, so user edits survive. Never touch user data files.
 
 ### 3c. Never-overwrite logic (idempotent on repeat runs)
 
 - Write `site/data/marketing.js` **only if it does not exist** (pulling `business`, `audience`, `industry`, and `offer` from `site/data/map.js`; if how customers contact the business is unknown, ask once or mark it `"[Not answered yet: how people contact you]"` — never invent contact details).
 - Check all 12 deliverables in this order — **OFFER first, then MARKETING COPY**:
   - **OFFER:** `of-01`, `of-02`, `of-03` (`site/data/of-01.js` through `site/data/of-03.js`)
-  - **MARKETING COPY:** `mc-mission`, `mc-pitch`, `mc-story`, `mc-cta`, `mc-journey`, `mc-story-ads`, `mc-landing`, `mc-page-review`, `mc-posts`, `mc-emails` (`site/data/mc-*.js`)
+  - **MARKETING COPY:** `mc-mission`, `mc-pitch`, `mc-story`, `mc-cta`, `mc-journey`, `mc-story-ads`, `mc-landing`, `mc-posts`, `mc-emails` (`site/data/mc-*.js`)
   - If `site/data/<id>.js` already exists, **skip** it completely (leave it byte-identical) and record it in your skipped list.
   - If `site/data/<id>.js` is missing, build that file following `method.md` and `../empathy-map/data-format.md` — in map mode from `site/data/map.js`, `bj-*.js`, `ca-*.js` (and Markdown files), or in completed-interview mode from `answers` in `site/data/marketing.js` (`"source": "answers"`, `answerKeys`, and flags as in Step 2).
 - **Markdown mirrors follow the data.** `OFFER.md` and `MARKETING-COPY.md` are plain-text mirrors generated from `site/data/`, never a separate source of truth:
@@ -107,14 +107,6 @@ Before generating or editing anything, verify every existing `.js` file in `site
   - If `site/landing.html` is missing and `site/data/mc-landing.js` exists, generate `site/landing.html` (Step 4).
 - **Running `/marketing` twice in a row** must write nothing on the second run, leave every file byte-identical, produce no duplicate nav links, and report every existing deliverable as skipped.
 - **User-requested refreshes (or refreshing a corrupt file):** never refresh silently. Only after the user explicitly says yes to refreshing a specific file, copy the existing file to `<filename>.bak` first (for example `data/of-01.js.bak`, `data/mc-mission.js.bak`, `landing.html.bak`, or `OFFER.md.bak`), and then write the refreshed file.
-
-### 3d. Ask about an existing sales page (once, before Marketing Copy)
-
-If `site/data/mc-page-review.js` is missing, ask ONE question before building Marketing Copy: "Do you already have a sales page or funnel? Paste its public URL, or say none." This is not part of the 10-question interview; ask it in both paths, and never ask it again on a repeat run.
-
-- **URL given:** read that one public page (plain fetch first; if blocked, use the browser fallback in `../empathy-map/SKILL.md`, including `claude --chrome` in Claude Code; public pages only, no logins, never solve CAPTCHAs). When your host supports sub-agents or sub-tasks, hand the fetch and the section mapping to a helper on the cheapest capable model and keep the main model for writing. Then build `mc-page-review` as in `method.md`: each framework section marked present, weak or missing, with suggested copy from the research for every gap.
-- **None given:** build `mc-page-review` saying no page was given, every section `not reviewed`.
-- Either way, still build the full framework `landing.html` as a test variant.
 
 ## Step 4: Build OFFER, MARKETING COPY, Markdown mirrors, and `landing.html`
 
@@ -131,7 +123,7 @@ Follow `method.md` for every page's required blocks, exact headings, exact field
 7. **Offer and story-ads discipline.** Keep the offer to one focused slice with a low-risk real ask and an honest exchange (real use and feedback, testimonial only if it works, customer stays in control). Those terms are suggestions until the user states them (rule 11). In `mc-story-ads`, Stage 1 has zero pitch, Stage 2 bridges naturally to a useful lead magnet, Stage 3 offers the focused slice to warm viewers, and every map-mode card opens on a vivid moment from its `quoteRefs`.
 8. **Mission note.** `mc-mission` is for the business owner, not for customers. Keep it grounded in the customer's problem and desire.
 9. **Landing page: framework order, privacy and zero external requests.** `landing.html` follows the Perfect Product Descriptions (Byrdziak Media) section order in `method.md`, each section marked `data-ppd`. Public map quotes are audience quotes, not this business's customers: the proof callout is titled `"In their own words"` and displays quote text and platform only, no source link and no author handle. Real customer words, photos and videos the owner does not have yet appear only as the `[TESTIMONIAL]`, `[TESTIMONIAL SECTION]`, `[IMAGE]` and `[DEMONSTRATION VIDEO]` placeholders; never write "testimonials", "our customers", or "reviews" anywhere else. Results, prices, guarantee, scarcity, authority and the closing letter's name, city and title are `[Confirm before publishing: ...]` unless the user stated them, and urgency is real or absent: never a countdown or clock deadline. `landing.html` has NO footer credit, NO site navigation, NO `<script>` tags, and ZERO external requests (no external `src` or `href` at all).
-9b. **Posts follow the post formats and voice checklist.** The 7 posts in `mc-posts` are one per post format plus a second 7-Question post on a different myth, each with its parts in the order `method.md` gives, and every post passes the voice checklist there (no em-dashes, no AI tells, at most 1 emoji and 3 end-of-post hashtags, no paragraph over 2 sentences, Unicode bold only on the hook and one other line). The owner's own credentials, numbers, stories and milestones are `[Confirm before publishing: ...]` unless the user stated them.
+9b. **Posts follow the post formats and voice checklist.** The 7 posts in `mc-posts` are one per post format plus a second 7-Question post on a different myth, each with its parts in the order `method.md` gives, and every post passes the voice checklist there (no em-dashes, no AI tells, at most 1 emoji and 3 end-of-post hashtags, no paragraph over 2 sentences, Unicode bold only on the hook and one other line). The owner's own qualifications, numbers, stories and milestones are `[Confirm before publishing: ...]` unless the user stated them.
 10. **No self-promotion, pricing, or extra links.** Never insert promotional wording, pricing, upsells, tracking parameters, or extra links into any data file, Markdown mirror, or page.
 11. **Confirm before publishing: never invent commitments.** Any guarantee, risk reversal, trial, price, timeframe, contract or cancellation term (for example "no lock-in" or "cancel anytime"), feature, or policy the user did not state in `data/marketing.js` (`business`, `offer`, `contact`, or `answers`) appears only as a suggestion inside `[Confirm before publishing: <suggestion>]`, never as fact. Use the same marker, word for word, in the site data, in `OFFER.md` and `MARKETING-COPY.md`, and in the `landing` data so `landing.html` shows it; the site and `landing.html` render it as a highlighted `confirm-before-publishing` span. Tell the user in the Step 5 report which suggestions need their confirmation.
 12. **Evidence is the buyer's own words.** Cite only `buyer` or `prospect` quotes (see `voice` in `../empathy-map/data-format.md`) as evidence: page `quoteRefs`, `landing.proof`, and objection `quoteRefs`. A `competitor` quote (their own marketing) may be cited only in an item's own `quoteRefs` or an `explore` item, as competitor context. Never treat journalist narration, editorials, or vendor or consultant advice as buyer proof. If few buyer-voice quotes back a page, cite fewer and flag it rather than padding.
@@ -141,9 +133,9 @@ Follow `method.md` for every page's required blocks, exact headings, exact field
 
 - **With Node available (preferred):** run:
   ```bash
-  node "<skill folder>/build-landing.mjs" "empathy-map/<slug>/site"
+  node "empathy-map/<slug>/.tools/build-landing.mjs" "empathy-map/<slug>/site"
   ```
-  This reads `site/assets/site.js`, `site/data/mc-landing.js`, and the map/marketing data with zero dependencies and zero network calls, and writes `site/landing.html` only when missing. Never pass `--force` unless the user approved a refresh and you already backed up `landing.html` to `landing.html.bak`.
+  The builder comes from `../empathy-map/tools` (unpacked into the map's `.tools/` folder; see "Unpack the template and tools" in `../empathy-map/SKILL.md`). It reads `site/assets/site.js`, `site/data/mc-landing.js`, and the map/marketing data with zero dependencies and zero network calls, and writes `site/landing.html` only when missing. Never pass `--force` unless the user approved a refresh and you already backed up `landing.html` to `landing.html.bak`.
 - **Without Node available (fallback):** copy the standalone HTML skeleton in `method.md`, escape `&`, `<`, `>`, and `"` in every filled value, keep the inline CSS, zero `<script>` tags, zero external requests, and NO footer credit. Keep every `data-ppd` section in framework order, from the headline to the final value stack with the lead `<form>` (no `action`) and the connect note as both an HTML comment and a visible `"Before you publish"` owner note.
 
 ## Step 5: Report to the user
@@ -152,6 +144,6 @@ End with a concise, plain report listing:
 
 1. **Built:** every file created in this run (`data/marketing.js`, each `data/of-*.js`, each `data/mc-*.js`, `OFFER.md`, `MARKETING-COPY.md`, and `landing.html`).
 2. **Skipped (preserved untouched):** every existing file you did not overwrite, plus any corrupt files reported untouched.
-3. **Where to open:** `empathy-map/<slug>/site/index.html` (browse all four areas including Offer and Marketing Copy), `empathy-map/<slug>/OFFER.md`, `empathy-map/<slug>/MARKETING-COPY.md`, and `empathy-map/<slug>/site/landing.html` (standalone publishable sales page; the Your page vs the framework page compares it with the existing page, if one was given).
+3. **Where to open:** `empathy-map/<slug>/site/index.html` (browse all four areas including Offer and Marketing Copy), `empathy-map/<slug>/OFFER.md`, `empathy-map/<slug>/MARKETING-COPY.md`, and `empathy-map/<slug>/site/landing.html` (standalone publishable sales page).
 4. **Confirm before publishing:** list every `[Confirm before publishing: ...]` suggestion you wrote (trial, setup, contract, timeframe, guarantee, and similar terms) and ask the user to confirm, change, or remove each one before publishing.
 5. **Refresh offer:** if any files were skipped or flagged corrupt, tell the user you can refresh any specific file on request (saving a `.bak` backup before overwriting).

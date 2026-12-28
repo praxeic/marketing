@@ -1,6 +1,6 @@
 ---
 name: empathy-map
-description: Build a customer empathy map and competitive analysis from verbatim public quotes. Researches the 14 Buyer's Journey questions tailored to the user's industry and offer, runs or offers the 8-question Competitive Analysis, saves plain-text Markdown mirrors, and builds a local four-area website that works offline from disk. Use when someone asks for customer research, an empathy map, buyer's journey research, competitive analysis, an ICP, a USP, voice-of-customer quotes, or market research for a business.
+description: "Build a customer empathy map and competitive analysis from verbatim public quotes. Researches the 14 Buyer's Journey questions tailored to the user's industry and offer, runs or offers the 8-question Competitive Analysis, saves plain-text Markdown mirrors, and builds a local four-area website that works offline from disk. Use when someone asks for customer research, an empathy map, buyer's journey research, competitive analysis, an ICP, a USP, voice-of-customer quotes, or market research for a business."
 ---
 
 # Empathy Map
@@ -85,16 +85,15 @@ Many of the best places (Reddit, Trustpilot, G2, Capterra, and other review site
 
 1. **Fetch normally first.** Use your ordinary web fetch or search tools.
 2. **Spot a block.** Treat it as blocked when you get a 403 or 429, a bot check or challenge page ("verify you are human", "checking your browser", a CAPTCHA), or a page that is only a JavaScript shell with no posts or reviews in it.
-3. **Open it in a browser.** If you have any browser tool (Claude in Chrome, computer use, the ChatGPT agent browser, a browser MCP server, or another tool that opens and reads real web pages), open the same public page there and let it load. Read the rendered text of the page, not a summary.
+3. **Open it with a browser tool.** If your host provides a browser tool (for example Claude in Chrome, computer use, the ChatGPT agent browser, a browser MCP server, or another tool that opens and reads real web pages), open the same public page there, signed out, and let it load. Read the rendered text of the page, not a summary.
 4. **Copy quotes exactly as for any other source.** Copy each quote character for character from the rendered page, never from memory or a search snippet. Record the page URL (the post or review permalink when shown), the platform, the post date, the public handle, and add `"via browser, accessed YYYY-MM-DD"` to the quote's `context`. Confirm the exact words appear in the rendered page text before keeping the quote.
-5. **In Claude Code, the browser is the user's Chrome.** Claude Code only gets a browser tool when it was started with `claude --chrome` (the Claude in Chrome extension). If Reddit, an ad library, or a review site keeps refusing plain fetching and you have no browser tool, tell the user once that restarting Claude Code with `claude --chrome` lets you read those public pages through their own browser next time.
-6. **If you have no browser tool,** don't stall. List each skipped site and why (for example "Reddit: 403 to plain fetch, no browser tool available") in `data/map.js` (`gaps`) and `README.md`, tell the user that turning on a browser tool would let you read those sites next time, and carry on with the sources you can reach.
+5. **If you have no browser tool,** don't stall. List each skipped site and why (for example "Reddit: 403 to plain fetch, no browser tool available") in `data/map.js` (`gaps`) and `README.md`, tell the user once that turning on a browser tool in their host (for example Claude in Chrome in Claude Code) would let you read those public pages next time, and carry on with the sources you can reach.
 
 **Guardrails (never break these):**
 
 - **Public pages only.** Read only what anyone can see without an account.
 - **Never solve a CAPTCHA or work around a bot check yourself.** Don't click through challenge boxes, retry with tricks, change your identity, or use third-party unblocking services. If the browser also shows a challenge, stop on that site, record it in `gaps`, and move on.
-- **Login walls go to the user.** If a page needs a sign-in, don't sign in and don't use saved logins. Ask the user whether they want to clear it themselves in their own browser, or skip the site. Never type a password.
+- **Login walls are skipped.** If a page needs a sign-in, don't sign in, don't create an account, and don't rely on any signed-in session. Record the page as blocked by a login wall in `gaps` and move on to public sources.
 - **Read only.** Never post, comment, vote, like, follow, message, join, submit a form, or report anything.
 - **Go slowly and politely.** Open one page at a time, wait a few seconds between pages, and open no more pages than you need. If a site starts refusing you (429, "slow down"), stop using it for this run.
 - **Close what you opened.** Close the browser tabs you opened when you are done with them.
@@ -109,6 +108,7 @@ empathy-map/<audience-slug>/
   README.md                overview: audience, industry, offer, area summaries, method, gaps
   BUYERS-JOURNEY.md        plain-text mirror of bj-01..bj-14 (statement, quotes, Worth exploring)
   COMPETITIVE-ANALYSIS.md  plain-text mirror of ca-01..ca-08 (written by competitive.md)
+  .tools/                  unpacker, fingerprint and landing page tools (see "Unpack the template and tools")
   site/                    local website (open site/index.html)
     index.html, bj-01-audience.html ... copy-emails.html
     assets/site.js, assets/site.css
@@ -146,7 +146,7 @@ Research reads a lot of pages. When your host lets you start sub-agents or sub-t
 ## How to run it
 
 1. **Gather business context.** Get what they sell (offer and industry) and who it's for (audience), plus optional geography, competitors, and online communities. Check `empathy-map/<audience-slug>/` for an existing map or v0.2 migration case.
-2. **Read `method.md` and `data-format.md`** in this skill's folder so every page envelope, required block structure, citation format, and flag matches the spec.
+2. **Read `method.md` and `data-format.md`** in this skill's folder so every page envelope, required block structure, citation format, and flag matches the spec. Then unpack the tools and the site template into `empathy-map/<audience-slug>/` (see "Unpack the template and tools") so `.tools/` and `site/` exist before the first page is written.
 3. **Plan your sources and searches.** Pick 3 to 6 public places where this audience talks openly (forums, review sites for tools they pay for, app-store reviews, owner essays, local news quoting real buyers, trade forums).
 4. **Research all 14 Buyer's Journey questions (`bj-01` through `bj-14`).** Follow `method.md` for every page:
    - Collect verbatim public quotes with URL, platform, date, and handle (using the browser fallback when plain fetching is blocked, and cheaper helpers for the page reading when your host supports them; see "Cost" above).
@@ -154,7 +154,7 @@ Research reads a lot of pages. When your host lets you start sub-agents or sub-t
    - Include the required structures: `bj-01` four profile fields (`Demographic`, `Geographic`, `Psychographic`, `Financial`), `bj-06` (`How it feels`, `How long stuck`), `bj-07` (at least one own urgency quote), and `bj-08` (`In 6 months`, `In 6 years`).
    - Add 1–3 focused `"Worth exploring"` items per page.
    - Write each `site/data/bj-XX.js` as soon as that page is finished so progress survives if the chat stops.
-5. **Re-check every quote URL.** (Hand the re-opening to cheaper helpers when your host supports them; see "Cost" above.) Re-open every quote URL across `bj-01`..`bj-14` (re-opening browser-sourced quotes in the browser) and confirm the verbatim text is on the live page and that the words are the buyer's or prospect's own (not narration, an editorial line, or vendor advice). Drop any quote that fails either check. For each confirmed quote, write its verification fingerprint with `node fingerprint.mjs --stamp <site-dir> <page-id> <Qnn>` (`fingerprint.mjs` sits next to this file; see `data-format.md`). Fix or remove any quote that fails, then update every citation (`quoteRefs` and inline `(bj-XX QNN)` references) that pointed to it. Record `"URL re-check: N of N"` (with date) in `data/map.js` `gaps` and `README.md`.
+5. **Re-check every quote URL.** (Hand the re-opening to cheaper helpers when your host supports them; see "Cost" above.) Re-open every quote URL across `bj-01`..`bj-14` (re-opening browser-sourced quotes in the browser) and confirm the verbatim text is on the live page and that the words are the buyer's or prospect's own (not narration, an editorial line, or vendor advice). Drop any quote that fails either check. For each confirmed quote, write its verification fingerprint with `node "empathy-map/<audience-slug>/.tools/fingerprint.mjs" --stamp <site-dir> <page-id> <Qnn>` (unpacked from `tools/`; see "Unpack the template and tools" and `data-format.md`). Fix or remove any quote that fails, then update every citation (`quoteRefs` and inline `(bj-XX QNN)` references) that pointed to it. Record `"URL re-check: N of N"` (with date) in `data/map.js` `gaps` and `README.md`.
    - **Write counts only after this step.** Every quote count in `notes`, `gaps`, `README.md`, and the Markdown mirrors is regenerated from the data after the re-check, never written beforehand. Phrase page counts as `"N own quotes"` / `"N own verbatim quotes"` and `"N cross-page references"` so the validator can compare them with the page.
 6. **Write `BUYERS-JOURNEY.md`, `README.md`, and `site/data/map.js`.** Follow `method.md` and `data-format.md`. Populate `areas.bj` with a sharp one-line summary of the Buyer's Journey findings.
 7. **Build or rebuild the website** (see section below).
@@ -163,20 +163,159 @@ Research reads a lot of pages. When your host lets you start sub-agents or sub-t
    - When the user only asked for Buyer's Journey or wants to check in between areas, share the Buyer's Journey summary and offer to run Competitive Analysis next by following `competitive.md` (or go straight to `/marketing` if they prefer).
 9. **Report to the user.** Share where the files are saved, how many quotes came from how many sources, the `"URL re-check: N of N"` result, which sites were skipped or read through the browser, the one-sentence USP (`bj-14`), and the path to open `empathy-map/<audience-slug>/site/index.html`. Offer the next steps: Competitive Analysis (if not yet run), `empathy-map-ask` for quick copy checks, or `/marketing` to build the Offer, Marketing Copy, and standalone `landing.html`.
 
+## Unpack the template and tools
+
+The website template and the two map tools ship as Markdown so the plugin holds no scripts: `template/` (in this skill's folder) packs the site's page shells and `assets/`, and `tools/` packs `fingerprint.mjs` and `build-landing.mjs`. Each `File:` line in those files names a target path, and the fenced block under it is that file's exact content. Never retype the blocks; write them out with the small unpacker below.
+
+1. **Write the unpacker once per map.** Create `empathy-map/<audience-slug>/.tools/` and save the Node unpacker below as `unpack.mjs` in it, character for character. If Node is missing but Python 3 is available, save the Python version as `unpack.py` instead and run it with `python3` in place of `node` in every command below. The `.tools/` folder sits next to `site/`, never inside it, so the website stays exactly as shipped.
+2. **Unpack the tools.** Pass the `tools` folder of this skill and the map's `.tools/` folder. `--all` replaces any tool that differs, so a plugin update reaches the map:
+   ```bash
+   node "empathy-map/<audience-slug>/.tools/unpack.mjs" "<skill folder>/tools" "empathy-map/<audience-slug>/.tools" --all
+   ```
+3. **Unpack the site template.** Pass the `template` folder of this skill and the map's `site/` folder:
+   ```bash
+   node "empathy-map/<audience-slug>/.tools/unpack.mjs" "<skill folder>/template" "empathy-map/<audience-slug>/site" --assets
+   ```
+   By default the unpacker writes only files that are missing and never overwrites an existing file, so user-edited `.html` shells survive. `--assets` also replaces a file under `assets/` that differs from the template, saving the old one as `<name>.bak` first. A file that already matches is left untouched, so repeat runs write nothing. Each line it prints says `wrote`, `same`, `replaced` (with the backup name) or `kept` (an existing file that differs and was left alone).
+4. **No Node and no Python?** Create each file yourself with your file-write tool: for every `File:` line, write the fenced block's content exactly, ending with one newline, to that path under the target folder, following the same missing-only and `assets/` rules.
+
+The Node unpacker (`unpack.mjs`):
+
+```js
+// Writes every "File:" block from the Markdown files in a folder, byte for byte.
+// Usage: node unpack.mjs <markdown-folder> <target-folder> [--assets] [--all]
+import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync, copyFileSync } from 'node:fs';
+import { join, dirname, resolve, sep } from 'node:path';
+
+class TemplateUnpacker {
+  constructor(source, target, flags) {
+    this.source = resolve(source);
+    this.target = resolve(target);
+    this.flags = new Set(flags);
+  }
+
+  blocks(text) {
+    const lines = text.replace(/\r\n/g, '\n').split('\n');
+    const out = [];
+    for (let i = 0; i < lines.length; i += 1) {
+      const name = /^File: (\S+)$/.exec(lines[i]);
+      if (!name) continue;
+      let open = i + 1;
+      while (open < lines.length && !/^(`{3,}|~{3,})$/.test(lines[open])) open += 1;
+      const close = open < lines.length ? lines.indexOf(lines[open], open + 1) : -1;
+      if (close < 0) throw new Error(`no closed block for ${name[1]}`);
+      out.push({ path: name[1], body: lines.slice(open + 1, close).join('\n') + '\n' });
+      i = close;
+    }
+    return out;
+  }
+
+  write({ path, body }) {
+    const dest = resolve(this.target, path);
+    if (!dest.startsWith(this.target + sep)) throw new Error(`unsafe path ${path}`);
+    if (existsSync(dest)) {
+      if (readFileSync(dest, 'utf8') === body) return `same      ${path}`;
+      const all = this.flags.has('--all');
+      if (!all && !(this.flags.has('--assets') && path.startsWith('assets/'))) return `kept      ${path} (differs, not overwritten)`;
+      if (!all) copyFileSync(dest, `${dest}.bak`);
+      writeFileSync(dest, body);
+      return `replaced  ${path}${all ? '' : ` (old copy saved as ${path}.bak)`}`;
+    }
+    mkdirSync(dirname(dest), { recursive: true });
+    writeFileSync(dest, body);
+    return `wrote     ${path}`;
+  }
+
+  run() {
+    for (const file of readdirSync(this.source).filter((f) => f.endsWith('.md')).sort()) {
+      for (const block of this.blocks(readFileSync(join(this.source, file), 'utf8'))) console.log(this.write(block));
+    }
+  }
+}
+
+const [source, target, ...flags] = process.argv.slice(2);
+if (!source || !target) {
+  console.error('Usage: node unpack.mjs <markdown-folder> <target-folder> [--assets] [--all]');
+  process.exit(2);
+}
+new TemplateUnpacker(source, target, flags).run();
+```
+
+The Python 3 unpacker (`unpack.py`), the same behaviour for hosts without Node:
+
+```python
+# Writes every "File:" block from the Markdown files in a folder, byte for byte.
+# Usage: python3 unpack.py <markdown-folder> <target-folder> [--assets] [--all]
+import os, re, shutil, sys
+
+
+class TemplateUnpacker:
+    def __init__(self, source, target, flags):
+        self.source = os.path.abspath(source)
+        self.target = os.path.abspath(target)
+        self.flags = set(flags)
+
+    def blocks(self, text):
+        lines = text.replace('\r\n', '\n').split('\n')
+        i = 0
+        while i < len(lines):
+            name = re.fullmatch(r'File: (\S+)', lines[i])
+            if name:
+                start = i + 1
+                while start < len(lines) and not re.fullmatch(r'`{3,}|~{3,}', lines[start]):
+                    start += 1
+                if start >= len(lines) or lines[start] not in lines[start + 1:]:
+                    raise ValueError('no closed block for ' + name.group(1))
+                close = lines.index(lines[start], start + 1)
+                yield name.group(1), '\n'.join(lines[start + 1:close]) + '\n'
+                i = close
+            i += 1
+
+    def write(self, path, body):
+        dest = os.path.abspath(os.path.join(self.target, path))
+        if not dest.startswith(self.target + os.sep):
+            raise ValueError('unsafe path ' + path)
+        if os.path.exists(dest):
+            with open(dest, encoding='utf-8', newline='') as f:
+                if f.read() == body:
+                    return 'same      ' + path
+            everything = '--all' in self.flags
+            if not everything and not ('--assets' in self.flags and path.startswith('assets/')):
+                return 'kept      ' + path + ' (differs, not overwritten)'
+            if not everything:
+                shutil.copyfile(dest, dest + '.bak')
+            self.save(dest, body)
+            return 'replaced  ' + path + ('' if everything else ' (old copy saved as ' + path + '.bak)')
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        self.save(dest, body)
+        return 'wrote     ' + path
+
+    def save(self, dest, body):
+        with open(dest, 'w', encoding='utf-8', newline='') as f:
+            f.write(body)
+
+    def run(self):
+        for name in sorted(n for n in os.listdir(self.source) if n.endswith('.md')):
+            with open(os.path.join(self.source, name), encoding='utf-8', newline='') as f:
+                for path, body in self.blocks(f.read()):
+                    print(self.write(path, body))
+
+
+if __name__ == '__main__':
+    if len(sys.argv) < 3:
+        sys.exit('Usage: python3 unpack.py <markdown-folder> <target-folder> [--assets] [--all]')
+    TemplateUnpacker(sys.argv[1], sys.argv[2], sys.argv[3:]).run()
+```
+
 ## Build or rebuild the website
 
-The `site-template/` folder in this skill's directory ships HTML shells and `assets/` (`site.js`, `site.css`) only—**no** data files. Any page whose `data/<id>.js` has not been written yet renders cleanly as `"Not built yet"`.
+The `template/` folder in this skill's directory packs HTML shells and `assets/` (`site.js`, `site.css`) only—**no** data files. Any page whose `data/<id>.js` has not been written yet renders cleanly as `"Not built yet"`.
 
-- **Brand new site:** copy the template in one shell command rather than reading or retyping files one by one:
-  ```bash
-  cp -R "<skill folder>/site-template/." "empathy-map/<audience-slug>/site/"
-  ```
-- **Rebuild or refresh an existing site:**
-  - Refresh `assets/site.js` and `assets/site.css` from `<skill folder>/site-template/assets/`.
-  - Copy only **missing** `.html` shells from `<skill folder>/site-template/` into `site/` (for example `cp -n "<skill folder>/site-template/"*.html "empathy-map/<audience-slug>/site/"`) so user-edited shells are never overwritten.
+- **Brand new site:** unpack the tools and the template as in "Unpack the template and tools" above. Don't read or retype the template files one by one.
+- **Rebuild or refresh an existing site:** run the same two unpack commands. With `--assets`, `assets/site.js` and `assets/site.css` are refreshed from the template (a differing old copy is saved as `.bak`), only **missing** `.html` shells are added, and user-edited shells are never overwritten.
   - Write only the data files for the area you built (`data/map.js`, `data/bj-01.js`..`data/bj-14.js`, and `data/ca-01.js`..`data/ca-08.js` when running `competitive.md`). **Never touch** `data/marketing.js`, `data/of-*.js`, `data/mc-*.js`, or `landing.html`.
 - **Generate valid JavaScript data files.** One unescaped quote mark breaks a page. Generate `data/map.js` and every `data/bj-*.js` with a short script using `JSON.stringify` (Node) or `json.dumps` (Python) rather than hand-escaping quotes. Verify every written file parses cleanly: run `node --check` on each file if Node is available, or re-read each file and confirm it is one valid call containing valid JSON.
-- **Keep it offline and clean.** Don't edit the HTML, CSS, or `site.js` you copied. Don't add external scripts, fonts, or images: the site opens straight from disk in any browser with no server and no sign-in.
+- **Keep it offline and clean.** Don't edit the HTML, CSS, or `site.js` you unpacked. Don't add external scripts, fonts, or images: the site opens straight from disk in any browser with no server and no sign-in.
 
 ## Doing it well
 

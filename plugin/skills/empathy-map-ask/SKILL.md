@@ -1,6 +1,6 @@
 ---
 name: empathy-map-ask
-description: Use a saved empathy map and competitive analysis to answer customer questions, write marketing copy in the customer's own words, or check existing copy against the research. Reads the Buyer's Journey (data/bj-*.js) and Competitive Analysis (data/ca-*.js) pages and cites exact verbatim quotes behind every point. Use when someone asks a question about their customer or competitors, asks to write an ad, headline, email, or script, or asks "does this sound like my customer?" when a map exists in the project.
+description: "Use a saved empathy map and competitive analysis to answer customer questions, write marketing copy in the customer's own words, or check existing copy against the research. Reads the Buyer's Journey (data/bj-*.js) and Competitive Analysis (data/ca-*.js) pages and cites exact verbatim quotes behind every point. Use when someone asks a question about their customer or competitors, asks to write an ad, headline, email, or script, or asks \"does this sound like my customer?\" when a map exists in the project."
 ---
 
 # Empathy Map: ask, write, or check copy from the map

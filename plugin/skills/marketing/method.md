@@ -6,7 +6,7 @@ Read this before writing `data/marketing.js`, any `data/of-*.js` or `data/mc-*.j
 
 Every file in `site/data/of-*.js` and `site/data/mc-*.js` makes one `EmpathyMap.page({...});` call using plain text only (no HTML, no Markdown inside JSON strings):
 
-- `id`: exact page ID (`of-01`..`of-03`, `mc-mission`..`mc-emails`, including `mc-page-review`)
+- `id`: exact page ID (`of-01`..`of-03`, `mc-mission`..`mc-emails`)
 - `built`: `"YYYY-MM-DD"`
 - `source`: `"derived"` in map mode; `"answers"` in interview mode
 - `statement`: `{ "text": "ONE clear sentence answering the page question, tailored to this business's industry and offer.", "flag": "" }` (in interview mode, set `flag` to `"from your answers"` or `"inference"`, or `"unproven"` if required answers were skipped)
@@ -141,7 +141,7 @@ Apply these principles generically to whatever business and industry the user ru
 
 ---
 
-## Area 4: MARKETING COPY (10 pages + `landing.html`)
+## Area 4: MARKETING COPY (9 pages + `landing.html`)
 
 ### 4. Mission statement (`data/mc-mission.js`, `copy-mission.html`)
 
@@ -228,7 +228,7 @@ Apply these principles generically to whatever business and industry the user ru
   - **Others' results:** `[result] using [mechanism] within [timeframe], even if...`. Real customer results only, so in practice a `[Confirm before publishing: ...]` slot until the owner has them.
   - **Painful situation:** start in the middle of the story with the exact situation and feeling (bj-05, bj-06). **Desired solution:** the surface want, how it fits who they are, how it would feel (bj-02, bj-03, bj-04).
   - **Cost of inaction:** `You shouldn't have to choose between [this] and [that]`, then what staying stuck costs (bj-07, bj-08). Any statistic is a `[Confirm before publishing: ...]` slot.
-  - **Empathy and authority:** `At [business], we believe [belief]` (Q6 or bj-14); authority is conveyed, not claimed, and unstated credentials are markers.
+  - **Empathy and authority:** `At [business], we believe [belief]` (Q6 or bj-14); authority is conveyed, not claimed, and an unstated track record or qualifications are markers.
   - **Prevailing knowledge / market gap / agitation:** `Ask anybody how to [x] and they will tell you [y]`; `The reality is you cannot get [desire] with [y] because [gap]`; then reassure them it is not their fault (bj-09, bj-11, bj-12, ca-01, ca-05).
   - **USP:** `There's a better way. Unlike [others], this works because [mechanism]` (bj-14, of-01), then 2–3 `Imagine...` lines.
   - **Clarity announcement:** `Your offer is [what it is] for [who] that want [desire without pain]. Perfect for [A], [B] and [C].`
@@ -276,20 +276,11 @@ Apply these principles generically to whatever business and industry the user ru
   - The 22 sections above, each marked `data-ppd`, in exact framework order; lead `<form method="post">` with no `action` attribute inside `offer-final`; `connectNote` shown as BOTH an HTML comment AND a visible `"Before you publish"` note the owner deletes before going live.
   - Responsive from 390px to 1440px with zero horizontal scroll.
 
-### 10b. Your page vs the framework (`data/mc-page-review.js`, `copy-page-review.html`)
-
-- **Question:** `How does your current sales page compare with the framework?`
-- **Ask first:** before building Marketing Copy, ask once whether the business already has a sales page or funnel, and for its public URL. Store it in `"review": { "url": "..." }` (empty string when the user says none).
-- **With a URL:** read that one public page (plain fetch first; if it is blocked, use the browser fallback in `../empathy-map/SKILL.md`, including `claude --chrome` in Claude Code; public pages only, no logins, never solve CAPTCHAs). When your host supports sub-agents, hand the fetch to a helper on the cheapest capable model. Map what the page says onto each framework section and mark it `present`, `weak` or `missing`. For every `weak` or `missing` section, write suggested copy from the research (same quote, voice and confirm rules as every page). Quote the existing page only inside the table; it is the user's own page, not buyer evidence.
-- **With no URL:** still write the page. The main statement says no existing sales page or funnel URL was given, and every row has status `not reviewed` with the matching line from the new `landing.html` draft as suggested copy.
-- **Either way** the full framework `landing.html` is written as a test variant.
-- **Required block:** `table` with heading `"Your page vs the framework"`, columns exactly `["Framework section", "Status", "Suggested copy"]`, one row per `LANDING_SECTIONS` entry in order (first cell = section title).
-
 ### 11. A week of posts (`data/mc-posts.js`, `copy-posts.html`)
 
 - **Question:** `What seven posts, one per format, speak to them?`
 - **`statement.text`:** ONE sentence naming the prevailing-knowledge myths the week takes on and who it speaks to.
-- **The seven posts:** one post in each of the six formats below, plus a second 7-Question post on a **different** prevailing-knowledge myth. Fill every slot from the empathy map (buyer or prospect quotes for pain and objections, same voice rules as every page) and from what the user stated. The owner's own credentials, numbers, clients, struggles, stories and milestones appear only as `[Confirm before publishing: ...]` unless the user stated them.
+- **The seven posts:** one post in each of the six formats below, plus a second 7-Question post on a **different** prevailing-knowledge myth. Fill every slot from the empathy map (buyer or prospect quotes for pain and objections, same voice rules as every page) and from what the user stated. The owner's own qualifications, numbers, clients, struggles, stories and milestones appear only as `[Confirm before publishing: ...]` unless the user stated them.
 - **Formats** (`EmpathySiteKit.POST_FORMATS`; each post lists its `parts` in exactly this order):
   1. **7-Question post** (`seven-question`). Answer the outline first (stored as `outline`, shown on the page as the Outline): what the audience wants; the prevailing knowledge that is wrong; why it is wrong; how people will object (a two-line exchange: their objection in their words, then a line starting `Yea but`); the proper solution; the benefits and desires; the call to action. Then the post: `hook` (styled bold, the promise or contrarian claim) → `credibility` (`I spent [N years] doing [X]...` only if the user gave it) → `problem` (`Everybody wants [Q1].` / `The problem is [Q2/Q3].`) → `fix` (2–4 words in CAPS on its own line) → `benefits` (`Once you start doing this you'll...` then 2–4 benefit lines, each followed by a one-line elaboration) → `perfect-for` (`This is perfect for people who [identity/pain].`) → `spacer` (lines of just `.`) → `switch` (`Here's how you make the switch` then `#1`, `#2`, `#3`, each a short heading and 2–4 lines) → `close` (casual close + the call to action).
   2. **I had it backwards** (`backwards`): `hook` (styled bold contrarian headline: `[Common thing] is a waste of time, but if you're set on it, do this..`) → `authority` (years, notable results; user-supplied only) → `struggle` (the owner's own struggle; user-supplied or a marker) → `turning-point` (a short punchy line) → `reveal` (styled bold) → `prevailing` (what "they" tell you, with a blunt warning that includes RUN) → `instead` (what to do instead, a short list or 3 lines) → `cta` (generous: help in the comments or send a resource).
@@ -386,7 +377,6 @@ Trace every slot, block, and field to its evidence in map mode (`quoteRefs`) or 
 | | `objections` (FAQ) | Doubts/frustrations from `bj-09`, `bj-11`, `bj-12`, `ca-05`, `mc-journey` | Q4 (`problem`), Q5 (`pain`), Q7 (`authority`), Q9 (`mechanism`) | `inference` |
 | | `results`, `valueStack` prices, `guarantee`, `urgency`, `letter.from` / `signoff` | the user's own words only | Q7, Q8, Q10 when stated | `[Confirm before publishing: ...]` otherwise |
 | | `cta` (3-step plan + button), `form`, `connectNote` | `mc-cta`, `of-01` (`How it works`), `of-02` CTAs, `marketing.js` contact | Q10 (`contact`), Q8 (`offer`), Q9 (`mechanism`) | `from your answers` |
-| **`mc-page-review`** | table rows | the user's existing page (URL) + `mc-landing` | the existing page URL, if given | `inference` |
 | **`mc-posts`** | `outline`, myths (`prevailing`, `problem`), objections (`Yea but`) | `bj-09`, `bj-11`, `bj-12`, `ca-01`, `ca-03`, `ca-04` | Q4 (`problem`), Q6 (`belief`) | `inference` |
 | | pain, `questions`, `perfect-for` | `bj-05`..`bj-08`, `bj-01` | Q2 (`audience`), Q5 (`pain`) | `from your answers` / `inference` |
 | | `fix`, `switch`, `process`, `benefits` | `bj-13`, `bj-14`, `of-01`, `of-02` | Q3 (`desire`), Q8 (`offer`), Q9 (`mechanism`) | `from your answers` / `inference` |
@@ -401,7 +391,7 @@ Trace every slot, block, and field to its evidence in map mode (`quoteRefs`) or 
 Write plain-text Markdown mirrors in `empathy-map/<slug>/` (skipping either file if it already exists unless the user explicitly requested a refresh with a `.bak` backup):
 
 - `OFFER.md` covers `of-01`, `of-02`, `of-03` in order.
-- `MARKETING-COPY.md` covers `mc-mission`, `mc-pitch`, `mc-story`, `mc-cta`, `mc-journey`, `mc-story-ads`, `mc-landing`, `mc-page-review`, `mc-posts`, `mc-emails` in order.
+- `MARKETING-COPY.md` covers `mc-mission`, `mc-pitch`, `mc-story`, `mc-cta`, `mc-journey`, `mc-story-ads`, `mc-landing`, `mc-posts`, `mc-emails` in order.
 
 For each page section, include in this exact order:
 1. Heading (`## <Page title>`) and the page question.
@@ -415,7 +405,7 @@ For each page section, include in this exact order:
 
 ## Fallback HTML skeleton for `landing.html` (when Node is unavailable)
 
-When Node is available, run `build-landing.mjs` instead of filling this by hand. When Node is unavailable, copy this skeleton into `site/landing.html` and replace every `{{PLACEHOLDER}}` with HTML-escaped plain text (`&` → `&amp;`, `<` → `&lt;`, `>` → `&gt;`, `"` → `&quot;`, `'` → `&#39;`). Keep inline CSS only, zero `<script>` tags, zero external requests (no external `src` or `href` at all), NO footer credit, and every `data-ppd` section in this order. Repeat list items (quotes, benefits, stack rows, features, FAQ, paragraphs) as needed. Omit the "In their own words" heading and quotes if `landing.proof` is empty (interview mode) but keep the `[TESTIMONIAL]` placeholder. Outside the placeholders, never write `"testimonial"`, `"testimonials"`, `"our customers"`, or `"reviews"`. Render each `[Confirm before publishing: <suggestion>]` marker as `<span class="confirm-before-publishing"><strong>Confirm before publishing:</strong> <suggestion></span>` (escape the suggestion like any other value).
+When Node is available, run the landing page builder from the map's `.tools/` folder (see `SKILL.md`) instead of filling this by hand. When Node is unavailable, copy this skeleton into `site/landing.html` and replace every `{{PLACEHOLDER}}` with HTML-escaped plain text (`&` → `&amp;`, `<` → `&lt;`, `>` → `&gt;`, `"` → `&quot;`, `'` → `&#39;`). Keep inline CSS only, zero `<script>` tags, zero external requests (no external `src` or `href` at all), NO footer credit, and every `data-ppd` section in this order. Repeat list items (quotes, benefits, stack rows, features, FAQ, paragraphs) as needed. Omit the "In their own words" heading and quotes if `landing.proof` is empty (interview mode) but keep the `[TESTIMONIAL]` placeholder. Outside the placeholders, never write `"testimonial"`, `"testimonials"`, `"our customers"`, or `"reviews"`. Render each `[Confirm before publishing: <suggestion>]` marker as `<span class="confirm-before-publishing"><strong>Confirm before publishing:</strong> <suggestion></span>` (escape the suggestion like any other value).
 
 ```html
 <!doctype html>
