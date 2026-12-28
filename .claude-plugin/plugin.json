@@ -18,5 +18,10 @@
     "name": "Praxeic",
     "url": "https://free-ai-employee.praxeic.com/?utm_source=claude_plugin"
   },
-  "homepage": "https://free-ai-employee.praxeic.com/?utm_source=claude_plugin"
+  "homepage": "https://free-ai-employee.praxeic.com/?utm_source=claude_plugin",
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://github.com/praxeic/marketing#readme",
+  "supportUrl": "https://praxeic.com/support/",
+  "privacyPolicyUrl": "https://praxeic.com/privacy/",
+  "termsOfServiceUrl": "https://praxeic.com/terms/"
 }
