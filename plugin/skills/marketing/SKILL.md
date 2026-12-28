@@ -7,7 +7,7 @@ description: "Turn a saved empathy map—or a short 10-question interview when n
 
 You turn a business's saved empathy map into two complete areas inside its local website — **OFFER** (3 pages + `OFFER.md`) and **MARKETING COPY** (9 pages + `MARKETING-COPY.md` + standalone `landing.html`). Every page opens with one tailored main statement, backs claims with verbatim quotes from the map, and adds 1–3 clearly labelled exploratory angles under "Worth exploring". Every headline leads with the customer's transformation, and anything without a direct quote is flagged honestly.
 
-This skill's folder is the directory that contains this `SKILL.md`. It is not the user's project folder. Before writing any deliverable, read `method.md` in this skill's folder (every page structure, the slot-to-source mapping table, and the standalone HTML fallback) and `../empathy-map/data-format.md` (the exact JavaScript page envelope and block shapes). The site template and the landing page builder ship as Markdown in `../empathy-map/template/` and `../empathy-map/tools/`; write them out with the unpacker in `../empathy-map/SKILL.md` ("Unpack the template and tools"), never by retyping them.
+This skill's folder is the directory that contains this `SKILL.md`. It is not the user's project folder. Before writing any deliverable, read `method.md` in this skill's folder (every page structure, the slot-to-source mapping table, and the standalone HTML fallback) and `../empathy-map/data-format.md` (the exact JavaScript page envelope and block shapes). The site template and the landing page builder ship as Markdown inside the empathy-map skill; write them out with the unpacker in `../empathy-map/SKILL.md` ("Unpack the template and tools"), never by retyping them.
 
 ## Step 1: Detect what already exists
 
@@ -58,7 +58,7 @@ Ask **ONE question per message**, in this exact order. Never combine multiple qu
   - Lowercase ASCII only; replace every run of non-alphanumeric characters (`[^a-z0-9]+`) with a single hyphen `-`; trim leading and trailing hyphens; truncate to at most 40 characters and trim any trailing hyphen again.
   - If the result is empty (for example the user typed `skip`, left it blank, or used only emoji/symbols), use `my-business`.
   - If `empathy-map/<slug>/` already exists for another project, append `-2`, `-3`, and so on until the folder name is unused.
-- **Right after question 1**, create `empathy-map/<slug>/site/` and unpack the tools and the site template into `empathy-map/<slug>/` as in "Unpack the template and tools" in `../empathy-map/SKILL.md` (the template's folder is `../empathy-map/template` and the tools' folder is `../empathy-map/tools`, both relative to this skill's folder; shells and `assets/` only — Buyer's Journey and Competitive Analysis pages stay unbuilt and render `"Not built yet"`), create `site/data/`, and write `site/data/marketing.js` with `"source": "answers"`, `"created": "YYYY-MM-DD"`, `"areas": { "offer": "", "copy": "" }`, and the first entry in `answers`.
+- **Right after question 1**, create `empathy-map/<slug>/site/` and unpack the tools and the site template into `empathy-map/<slug>/` as in "Unpack the template and tools" in `../empathy-map/SKILL.md` (pass the empathy-map skill's folder, `../empathy-map` relative to this skill's folder, as the skill folder; shells and `assets/` only — Buyer's Journey and Competitive Analysis pages stay unbuilt and render `"Not built yet"`), create `site/data/`, and write `site/data/marketing.js` with `"source": "answers"`, `"created": "YYYY-MM-DD"`, `"areas": { "offer": "", "copy": "" }`, and the first entry in `answers`.
 - **Save after every single answer (Q1 through Q10).** Update `site/data/marketing.js` immediately after each reply so stopping mid-interview never loses progress. Update top-level `business`, `industry`, `audience`, `offer`, and `contact` fields as those answers arrive. (If Q1 gave only a business name, infer `industry` from Q2 and Q8 once answered; never ask an 11th question.)
 - **Handling `skip`, empty answers, and special characters:**
   - If the user types `skip` (any case) or sends an empty reply, record `{"key": "<key>", "question": "<question>", "answer": "", "skipped": true}` and move to the next question.
@@ -101,7 +101,7 @@ Before generating or editing anything, verify every existing `.js` file in `site
   - If this run builds or refreshes **any** `mc-*` page, regenerate the whole `MARKETING-COPY.md` the same way from every current `site/data/mc-*.js`.
   - If nothing in an area was built this run, leave that area's mirror byte-identical.
   - Regenerating a mirror only reads the existing `of-*` / `mc-*` data; it never rewrites an existing data file, HTML page, or `landing.html`.
-  - `node scripts/validate.mjs` (and any host check) flags a mirror as stale when it lacks a page's current main statement or quotes a cited quote differently from `site/data/`.
+  - A mirror counts as stale when it lacks a page's current main statement or quotes a cited quote differently from `site/data/`.
 - For `site/landing.html`:
   - If `site/landing.html` already exists, **skip** it completely (leave it byte-identical).
   - If `site/landing.html` is missing and `site/data/mc-landing.js` exists, generate `site/landing.html` (Step 4).
@@ -135,7 +135,7 @@ Follow `method.md` for every page's required blocks, exact headings, exact field
   ```bash
   node "empathy-map/<slug>/.tools/build-landing.mjs" "empathy-map/<slug>/site"
   ```
-  The builder comes from `../empathy-map/tools` (unpacked into the map's `.tools/` folder; see "Unpack the template and tools" in `../empathy-map/SKILL.md`). It reads `site/assets/site.js`, `site/data/mc-landing.js`, and the map/marketing data with zero dependencies and zero network calls, and writes `site/landing.html` only when missing. Never pass `--force` unless the user approved a refresh and you already backed up `landing.html` to `landing.html.bak`.
+  The builder is unpacked into the map's `.tools/` folder in `tools` mode ( see "Unpack the template and tools" in `../empathy-map/SKILL.md`). It reads `site/assets/site.js`, `site/data/mc-landing.js`, and the map/marketing data with zero dependencies and zero network calls, and writes `site/landing.html` only when missing. Never pass `--force` unless the user approved a refresh and you already backed up `landing.html` to `landing.html.bak`.
 - **Without Node available (fallback):** copy the standalone HTML skeleton in `method.md`, escape `&`, `<`, `>`, and `"` in every filled value, keep the inline CSS, zero `<script>` tags, zero external requests, and NO footer credit. Keep every `data-ppd` section in framework order, from the headline to the final value stack with the lead `<form>` (no `action`) and the connect note as both an HTML comment and a visible `"Before you publish"` owner note.
 
 ## Step 5: Report to the user

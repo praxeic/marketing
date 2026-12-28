@@ -105,6 +105,7 @@ empathy-map/independent-coffee-shop-owners/
   MARKETING-COPY.md         plain-text mirror of all 9 Marketing Copy pages (written by /marketing)
   site/index.html           local four-area website (double-click to open; no server needed)
   site/landing.html         standalone publishable sales landing page (created by /marketing)
+  .tools/                   small local helpers the skills unpack and run (no network)
 ```
 
 ## The rules it follows

@@ -93,7 +93,7 @@ Many of the best places (Reddit, Trustpilot, G2, Capterra, and other review site
 
 - **Public pages only.** Read only what anyone can see without an account.
 - **Never solve a CAPTCHA or work around a bot check yourself.** Don't click through challenge boxes, retry with tricks, change your identity, or use third-party unblocking services. If the browser also shows a challenge, stop on that site, record it in `gaps`, and move on.
-- **Login walls are skipped.** If a page needs a sign-in, don't sign in, don't create an account, and don't rely on any signed-in session. Record the page as blocked by a login wall in `gaps` and move on to public sources.
+- **Login walls are skipped.** If a page needs a sign-in, don't sign in, don't use or create any account. Record the page as blocked by a login wall in `gaps` and move on to public sources.
 - **Read only.** Never post, comment, vote, like, follow, message, join, submit a form, or report anything.
 - **Go slowly and politely.** Open one page at a time, wait a few seconds between pages, and open no more pages than you need. If a site starts refusing you (429, "slow down"), stop using it for this run.
 - **Close what you opened.** Close the browser tabs you opened when you are done with them.
@@ -168,29 +168,33 @@ Research reads a lot of pages. When your host lets you start sub-agents or sub-t
 The website template and the two map tools ship as Markdown so the plugin holds no scripts: `template/` (in this skill's folder) packs the site's page shells and `assets/`, and `tools/` packs `fingerprint.mjs` and `build-landing.mjs`. Each `File:` line in those files names a target path, and the fenced block under it is that file's exact content. Never retype the blocks; write them out with the small unpacker below.
 
 1. **Write the unpacker once per map.** Create `empathy-map/<audience-slug>/.tools/` and save the Node unpacker below as `unpack.mjs` in it, character for character. If Node is missing but Python 3 is available, save the Python version as `unpack.py` instead and run it with `python3` in place of `node` in every command below. The `.tools/` folder sits next to `site/`, never inside it, so the website stays exactly as shipped.
-2. **Unpack the tools.** Pass the `tools` folder of this skill and the map's `.tools/` folder. `--all` replaces any tool that differs, so a plugin update reaches the map:
+2. **Unpack the tools.** The first argument is what to unpack (`tools`), the second is this skill's folder (the folder itself, not a file in it), the third is the map's `.tools/` folder. In `tools` mode any tool that differs is replaced, so a plugin update reaches the map:
    ```bash
-   node "empathy-map/<audience-slug>/.tools/unpack.mjs" "<skill folder>/tools" "empathy-map/<audience-slug>/.tools" --all
+   node "empathy-map/<audience-slug>/.tools/unpack.mjs" tools "<skill folder>" "empathy-map/<audience-slug>/.tools"
    ```
-3. **Unpack the site template.** Pass the `template` folder of this skill and the map's `site/` folder:
+3. **Unpack the site template.** Same command in `site` mode, with the map's `site/` folder as the target:
    ```bash
-   node "empathy-map/<audience-slug>/.tools/unpack.mjs" "<skill folder>/template" "empathy-map/<audience-slug>/site" --assets
+   node "empathy-map/<audience-slug>/.tools/unpack.mjs" site "<skill folder>" "empathy-map/<audience-slug>/site" --assets
    ```
-   By default the unpacker writes only files that are missing and never overwrites an existing file, so user-edited `.html` shells survive. `--assets` also replaces a file under `assets/` that differs from the template, saving the old one as `<name>.bak` first. A file that already matches is left untouched, so repeat runs write nothing. Each line it prints says `wrote`, `same`, `replaced` (with the backup name) or `kept` (an existing file that differs and was left alone).
-4. **No Node and no Python?** Create each file yourself with your file-write tool: for every `File:` line, write the fenced block's content exactly, ending with one newline, to that path under the target folder, following the same missing-only and `assets/` rules.
+   In `site` mode the unpacker writes only files that are missing and never overwrites an existing file, so user-edited `.html` shells survive. `--assets` also replaces a file under `assets/` that differs from the template, saving the old one as `<name>.bak` first. A file that already matches is left untouched, so repeat runs write nothing. Each line it prints says `wrote`, `same`, `replaced` (with the backup name) or `kept` (an existing file that differs and was left alone).
+4. **No Node and no Python?** Read the Markdown files in this skill's `template` and `tools` folders with your file-read tool and create each file yourself with your file-write tool: for every `File:` line, write the fenced block's content exactly, ending with one newline, to that path under the target folder, following the same missing-only and `assets/` rules.
 
 The Node unpacker (`unpack.mjs`):
 
 ```js
-// Writes every "File:" block from the Markdown files in a folder, byte for byte.
-// Usage: node unpack.mjs <markdown-folder> <target-folder> [--assets] [--all]
+// Writes every "File:" block from the skill's packed Markdown, byte for byte.
+// Usage: node unpack.mjs <site|tools> <skill-folder> <target-folder> [--assets]
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync, copyFileSync } from 'node:fs';
 import { join, dirname, resolve, sep } from 'node:path';
 
 class TemplateUnpacker {
-  constructor(source, target, flags) {
-    this.source = resolve(source);
+  static FOLDERS = { site: 'template', tools: 'tools' };
+
+  constructor(mode, skillDir, target, flags) {
+    if (!TemplateUnpacker.FOLDERS[mode]) throw new Error(`mode must be site or tools, not ${mode}`);
+    this.source = join(resolve(skillDir), TemplateUnpacker.FOLDERS[mode]);
     this.target = resolve(target);
+    this.replaceAll = mode === 'tools';
     this.flags = new Set(flags);
   }
 
@@ -215,7 +219,7 @@ class TemplateUnpacker {
     if (!dest.startsWith(this.target + sep)) throw new Error(`unsafe path ${path}`);
     if (existsSync(dest)) {
       if (readFileSync(dest, 'utf8') === body) return `same      ${path}`;
-      const all = this.flags.has('--all');
+      const all = this.replaceAll;
       if (!all && !(this.flags.has('--assets') && path.startsWith('assets/'))) return `kept      ${path} (differs, not overwritten)`;
       if (!all) copyFileSync(dest, `${dest}.bak`);
       writeFileSync(dest, body);
@@ -233,26 +237,31 @@ class TemplateUnpacker {
   }
 }
 
-const [source, target, ...flags] = process.argv.slice(2);
-if (!source || !target) {
-  console.error('Usage: node unpack.mjs <markdown-folder> <target-folder> [--assets] [--all]');
+const [mode, skillDir, target, ...flags] = process.argv.slice(2);
+if (!mode || !skillDir || !target) {
+  console.error('Usage: node unpack.mjs <site|tools> <skill-folder> <target-folder> [--assets]');
   process.exit(2);
 }
-new TemplateUnpacker(source, target, flags).run();
+new TemplateUnpacker(mode, skillDir, target, flags).run();
 ```
 
 The Python 3 unpacker (`unpack.py`), the same behaviour for hosts without Node:
 
 ```python
-# Writes every "File:" block from the Markdown files in a folder, byte for byte.
-# Usage: python3 unpack.py <markdown-folder> <target-folder> [--assets] [--all]
+# Writes every "File:" block from the skill's packed Markdown, byte for byte.
+# Usage: python3 unpack.py <site|tools> <skill-folder> <target-folder> [--assets]
 import os, re, shutil, sys
 
 
 class TemplateUnpacker:
-    def __init__(self, source, target, flags):
-        self.source = os.path.abspath(source)
+    FOLDERS = {'site': 'template', 'tools': 'tools'}
+
+    def __init__(self, mode, skill_dir, target, flags):
+        if mode not in self.FOLDERS:
+            raise ValueError('mode must be site or tools, not ' + mode)
+        self.source = os.path.join(os.path.abspath(skill_dir), self.FOLDERS[mode])
         self.target = os.path.abspath(target)
+        self.replace_all = mode == 'tools'
         self.flags = set(flags)
 
     def blocks(self, text):
@@ -261,13 +270,13 @@ class TemplateUnpacker:
         while i < len(lines):
             name = re.fullmatch(r'File: (\S+)', lines[i])
             if name:
-                start = i + 1
-                while start < len(lines) and not re.fullmatch(r'`{3,}|~{3,}', lines[start]):
-                    start += 1
-                if start >= len(lines) or lines[start] not in lines[start + 1:]:
+                first = i + 1
+                while first < len(lines) and not re.fullmatch(r'`{3,}|~{3,}', lines[first]):
+                    first += 1
+                if first >= len(lines) or lines[first] not in lines[first + 1:]:
                     raise ValueError('no closed block for ' + name.group(1))
-                close = lines.index(lines[start], start + 1)
-                yield name.group(1), '\n'.join(lines[start + 1:close]) + '\n'
+                close = lines.index(lines[first], first + 1)
+                yield name.group(1), '\n'.join(lines[first + 1:close]) + '\n'
                 i = close
             i += 1
 
@@ -279,7 +288,7 @@ class TemplateUnpacker:
             with open(dest, encoding='utf-8', newline='') as f:
                 if f.read() == body:
                     return 'same      ' + path
-            everything = '--all' in self.flags
+            everything = self.replace_all
             if not everything and not ('--assets' in self.flags and path.startswith('assets/')):
                 return 'kept      ' + path + ' (differs, not overwritten)'
             if not everything:
@@ -302,9 +311,9 @@ class TemplateUnpacker:
 
 
 if __name__ == '__main__':
-    if len(sys.argv) < 3:
-        sys.exit('Usage: python3 unpack.py <markdown-folder> <target-folder> [--assets] [--all]')
-    TemplateUnpacker(sys.argv[1], sys.argv[2], sys.argv[3:]).run()
+    if len(sys.argv) < 4:
+        sys.exit('Usage: python3 unpack.py <site|tools> <skill-folder> <target-folder> [--assets]')
+    TemplateUnpacker(sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4:]).run()
 ```
 
 ## Build or rebuild the website
@@ -312,7 +321,7 @@ if __name__ == '__main__':
 The `template/` folder in this skill's directory packs HTML shells and `assets/` (`site.js`, `site.css`) only—**no** data files. Any page whose `data/<id>.js` has not been written yet renders cleanly as `"Not built yet"`.
 
 - **Brand new site:** unpack the tools and the template as in "Unpack the template and tools" above. Don't read or retype the template files one by one.
-- **Rebuild or refresh an existing site:** run the same two unpack commands. With `--assets`, `assets/site.js` and `assets/site.css` are refreshed from the template (a differing old copy is saved as `.bak`), only **missing** `.html` shells are added, and user-edited shells are never overwritten.
+- **Rebuild or refresh an existing site:** run the same two unpack commands (`tools`, then `site` with `--assets`). With `--assets`, `assets/site.js` and `assets/site.css` are refreshed from the template (a differing old copy is saved as `.bak`), only **missing** `.html` shells are added, and user-edited shells are never overwritten.
   - Write only the data files for the area you built (`data/map.js`, `data/bj-01.js`..`data/bj-14.js`, and `data/ca-01.js`..`data/ca-08.js` when running `competitive.md`). **Never touch** `data/marketing.js`, `data/of-*.js`, `data/mc-*.js`, or `landing.html`.
 - **Generate valid JavaScript data files.** One unescaped quote mark breaks a page. Generate `data/map.js` and every `data/bj-*.js` with a short script using `JSON.stringify` (Node) or `json.dumps` (Python) rather than hand-escaping quotes. Verify every written file parses cleanly: run `node --check` on each file if Node is available, or re-read each file and confirm it is one valid call containing valid JSON.
 - **Keep it offline and clean.** Don't edit the HTML, CSS, or `site.js` you unpacked. Don't add external scripts, fonts, or images: the site opens straight from disk in any browser with no server and no sign-in.
