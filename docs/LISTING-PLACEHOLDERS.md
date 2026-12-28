@@ -9,9 +9,9 @@ Everything below is deliberately left as a placeholder in V1. `node scripts/vali
 | Support URL | `.codex-plugin/plugin.json` `interface.supportURL` | TODO (placeholder.invalid) | Needs a real Praxeic support page. |
 | Privacy policy URL | `.codex-plugin/plugin.json` `interface.privacyPolicyURL` | TODO (placeholder.invalid) | The plugin collects no data; the policy can say exactly that. |
 | Terms of service URL | `.codex-plugin/plugin.json` `interface.termsOfServiceURL` | TODO (placeholder.invalid) | |
-| Public name | all manifests (`displayName` "Empathy Map", developer "Praxeic") | Working name | Jonathon decides the final public name. |
-| License | `LICENSE` (Apache-2.0) | Placeholder | Jonathon decides before the repo goes public. |
-| Repository visibility | GitHub `praxeic/marketing` (install source; repo transfer to the `praxeic` org happens after merge) | Private | Both directories need a public install source. |
+| Public name | plugin name `marketing` (installs as `marketing@praxeic`); `displayName` "Marketing by Praxeic", developer "Praxeic" | Set 2026-12-27 | Renamed from `empathy-map` in 0.3.1 at Jonathon's request. |
+| License | `LICENSE` (Praxeic Free Use License; manifests say `SEE LICENSE IN LICENSE`) | Set 2026-12-27 | Approved by Jonathon. Trademarks in `TRADEMARK.md`. |
+| Repository visibility | GitHub `praxeic/marketing` (install source: `/plugin marketplace add praxeic/marketing`, then `/plugin install marketing@praxeic`) | Private | Both directories need a public install source. |
 | Screenshots for the listing | portal upload | TODO | Use the sample site in `examples/sample-map/` (screenshots can include the four-area website and standalone `landing.html`). |
 
 ## Policy notes to re-check before submission

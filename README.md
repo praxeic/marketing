@@ -1,8 +1,8 @@
-# Empathy Map
+# Marketing by Praxeic
 
 **Know exactly what to say to get your customers to want to buy your stuff.**
 
-Empathy Map is a plugin for Claude and for ChatGPT / Codex. Tell it who you sell to and what you offer. It builds one local website across four areas—**Buyer's Journey**, **Competitive Analysis**, **Offer**, and **Marketing Copy**—grounded in verbatim public quotes with a link and date on every source, plus plain-text Markdown mirrors and a publishable standalone sales landing page.
+Marketing by Praxeic (plugin name `marketing`) is a plugin for Claude and for ChatGPT / Codex. Tell it who you sell to and what you offer. It builds one local website across four areas—**Buyer's Journey**, **Competitive Analysis**, **Offer**, and **Marketing Copy**—grounded in verbatim public quotes with a link and date on every source, plus plain-text Markdown mirrors and a publishable standalone sales landing page.
 
 Every content page follows the same rule:
 - **One main statement first:** a single clear sentence answering that page's question, tailored to your industry and offer.
@@ -29,20 +29,20 @@ In Claude Code, type:
 
 ```
 /plugin marketplace add praxeic/marketing
-/plugin install empathy-map@praxeic
+/plugin install marketing@praxeic
 ```
 
 On Claude Code 2.1.275 or later you can do it in one step:
 
 ```
-/plugin install empathy-map --marketplace praxeic/marketing
+/plugin install marketing --marketplace praxeic/marketing
 ```
 
 Or from a terminal:
 
 ```
 claude plugin marketplace add praxeic/marketing
-claude plugin install empathy-map@praxeic
+claude plugin install marketing@praxeic
 ```
 
 ### ChatGPT / Codex
@@ -51,7 +51,7 @@ In a terminal with the Codex CLI:
 
 ```
 codex plugin marketplace add praxeic/marketing
-codex plugin add empathy-map@praxeic
+codex plugin add marketing@praxeic
 ```
 
 Then start Codex in your project folder. In ChatGPT, the plugin will appear in the plugin directory once it's listed there.
@@ -64,8 +64,8 @@ Then start Codex in your project folder. In ChatGPT, the plugin will appear in t
 
 Go from guessing what your market thinks to seeing their exact words—and how competitors talk to them—on one browsable site.
 
-- **Claude Code:** run **`/empathy-map:empathy-map`** (short: `/empathy-map`).
-- **ChatGPT / Codex:** invoke the **`empathy-map`** skill, or ask *"Build an empathy map for my business. I sell to independent coffee shop owners."*
+- **Claude Code:** run **`/marketing:empathy-map`** (short: `/empathy-map`).
+- **ChatGPT / Codex:** invoke the **`marketing:empathy-map`** skill, or ask *"Build an empathy map for my business. I sell to independent coffee shop owners."*
 
 It researches all 14 Buyer's Journey questions from public discussions and reviews, re-checks every source URL, and writes the Buyer's Journey pages plus `BUYERS-JOURNEY.md`. Then it runs (or offers) the 8-question Competitive Analysis across public ad libraries (such as Meta Ad Library), competitors' public social profiles, websites, and landing pages, writing the Competitive Analysis pages plus `COMPETITIVE-ANALYSIS.md`.
 
@@ -75,8 +75,8 @@ It researches all 14 Buyer's Journey questions from public discussions and revie
 
 Turn your research into a sharp offer, story ads, emails, social posts, and a publishable landing page written in your customers' words.
 
-- **Claude Code:** run **`/empathy-map:marketing`** (short: `/marketing`).
-- **ChatGPT / Codex:** invoke the **`marketing`** skill, or ask *"Write my offer and marketing copy from my empathy map."*
+- **Claude Code:** run **`/marketing:marketing`** (short: `/marketing`).
+- **ChatGPT / Codex:** invoke the **`marketing:marketing`** skill, or ask *"Write my offer and marketing copy from my empathy map."*
 
 It builds the **Offer** area first (`of-01` through `of-03`) so every downstream piece pulls from one consistent focused-slice offer, then builds all 9 **Marketing Copy** pages (`mc-mission` through `mc-emails`) and generates a standalone **`site/landing.html`** with inline CSS, zero external requests, lead-form markup, and a "Before you publish" connect note.
 
@@ -84,7 +84,7 @@ It builds the **Offer** area first (`of-01` through `of-03`) so every downstream
 
 **Never overwrites your work.** If some pages already exist—including pages you edited—`/marketing` builds only what's missing, leaves existing files untouched, and reports what it built versus skipped.
 
-### Ask questions or check copy anytime (`empathy-map-ask`)
+### Ask questions or check copy anytime (`/marketing:empathy-map-ask`, short: `/empathy-map-ask`)
 
 Once your map is saved, ask for one-off copy or a copy audit in plain language: *"Write three cold video hooks from my empathy map"* or *"Check my homepage against my empathy map."* It reads your four-area map and cites the exact quotes behind every suggestion.
 
@@ -118,8 +118,8 @@ empathy-map/independent-coffee-shop-owners/
 
 ## Made by Praxeic
 
-Empathy Map is made by [Praxeic](https://free-ai-employee.praxeic.com/?utm_source=claude_plugin). Praxeic sets up AI employees for small businesses.
+Marketing by Praxeic is made by [Praxeic](https://free-ai-employee.praxeic.com/?utm_source=claude_plugin). Praxeic sets up AI employees for small businesses.
 
 ## License
 
-Apache-2.0 (placeholder until the public release). See [LICENSE](LICENSE).
+Free to use, including for your business. Not open source: you may not redistribute, resell or rebrand it. See [LICENSE](LICENSE) and [TRADEMARK.md](TRADEMARK.md).
