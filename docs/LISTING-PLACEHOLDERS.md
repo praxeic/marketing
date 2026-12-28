@@ -9,9 +9,9 @@ All five manifest placeholders were filled in 0.3.3 (2026-12-27). `node scripts/
 | Support URL | `.codex-plugin/plugin.json` `interface.supportURL` and `.claude-plugin/plugin.json` `supportUrl` = `https://praxeic.com/support/` | Set 2026-12-27 (0.3.3) | Live (HTTP 200, 2026-12-27). |
 | Privacy policy URL | `.codex-plugin/plugin.json` `interface.privacyPolicyURL` and `.claude-plugin/plugin.json` `privacyPolicyUrl` = `https://praxeic.com/privacy/` | Set 2026-12-27 (0.3.3) | The plugin collects no data; the policy can say exactly that. |
 | Terms of service URL | `.codex-plugin/plugin.json` `interface.termsOfServiceURL` and `.claude-plugin/plugin.json` `termsOfServiceUrl` = `https://praxeic.com/terms/` | Set 2026-12-27 (0.3.3) | |
-| Public name | plugin name `marketing` (installs as `marketing@praxeic`); `displayName` "Read Your Customers' Minds", developer "Praxeic" | Set 2026-12-27 | Renamed from `empathy-map` in 0.3.1; display title "Read Your Customers' Minds" picked by Jonathon in 0.3.2. |
+| Public name | plugin name `praxeic-marketing` (installs as `praxeic-marketing@praxeic`); `displayName` "Read Your Customers' Minds", developer "Praxeic" | Updated 2026-12-28 (0.3.8) | Renamed from `empathy-map` in 0.3.1; display title "Read Your Customers' Minds" picked by Jonathon in 0.3.2; plugin slug renamed from `marketing` to `praxeic-marketing` in 0.3.8 to avoid conflicting with Anthropic's Marketing plugin in the Claude directory. |
 | License | `plugin/LICENSE` and a root copy (Praxeic Free Use License; manifests say `SEE LICENSE IN LICENSE`) | Set 2026-12-27 | Approved by Jonathon. Trademarks in `TRADEMARK.md`. |
-| Repository visibility | GitHub `praxeic/marketing` (install source: `/plugin marketplace add praxeic/marketing`, then `/plugin install marketing@praxeic`) | Public (2026-12-27) | Both directories need a public install source. |
+| Repository visibility | GitHub `praxeic/marketing` (install source: `/plugin marketplace add praxeic/marketing`, then `/plugin install praxeic-marketing@praxeic`) | Public (2026-12-27) | Both directories need a public install source. |
 | Screenshots for the listing | portal upload | TODO | Use the sample site in `examples/sample-map/` (screenshots can include the four-area website and standalone `landing.html`). |
 
 ## Policy notes to re-check before submission

@@ -1,4 +1,4 @@
-# Read Your Customers' Minds (`marketing@praxeic`)
+# Read Your Customers' Minds (`praxeic-marketing@praxeic`)
 
 **Know exactly what to say to get your customers to want to buy your stuff.**
 
@@ -10,14 +10,14 @@ In Claude Code:
 
 ```
 /plugin marketplace add praxeic/marketing
-/plugin install marketing@praxeic
+/plugin install praxeic-marketing@praxeic
 ```
 
 With the Codex CLI:
 
 ```
 codex plugin marketplace add praxeic/marketing
-codex plugin add marketing@praxeic
+codex plugin add praxeic-marketing@praxeic
 ```
 
 ## What's in this repository
