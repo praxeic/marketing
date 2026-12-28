@@ -48,6 +48,13 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 .nav-group[open] > summary::after { content: "\2212"; }
 .nav-group > summary:hover { background: var(--bg); color: var(--ink); }
 .nav-links { list-style: none; margin: 2px 0 6px; padding: 0; }
+.nav-sub { list-style: none; margin: 0 0 4px 12px; padding: 0 0 0 8px; border-left: 2px solid var(--line); }
+.nav-sub a { display: block; padding: 3px 8px; font-size: 12px; line-height: 1.35; color: var(--muted); }
+.nav-sub a:hover { color: var(--ink); }
+.ppd-list { margin: 12px 0 0; padding-left: 22px; }
+.ppd-list li { margin: 0 0 10px; scroll-margin-top: 16px; }
+.ppd-list h3 { font-size: 15px; }
+.ppd-list p { margin: 2px 0 0; color: var(--ink-2); font-size: 14px; }
 .menu-bar, .nav-overlay { display: none; }
 
 /* Main & hero */

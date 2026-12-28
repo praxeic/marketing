@@ -21,7 +21,7 @@ No account, no sign-in, no server, no tracking. Everything stays in your project
 | **BUYER'S JOURNEY** (14 pages) | `/empathy-map` | Audience profile (demographic, geographic, psychographic, financial), surface desire, who they want to become, the transformation, the obstacle, how it feels and how long stuck, why now, cost of inaction (6 months and 6 years), current spend, what they love, what they hate, market gap, what they actually want, and our USP. |
 | **COMPETITIVE ANALYSIS** (8 pages) | `/empathy-map` | Real competitors and how they answer the Buyer's Journey, social posts by awareness stage, hooks and angles, verbatim paid ad words by stage, competitor offers, step-by-step mapped funnels (Ad → Page → Opt-in → Follow-up → Offer), scroll-stopping media (described and linked, never re-hosted), and distribution channels. |
 | **OFFER** (3 pages) | `/marketing` | Core offer statement (offer, mechanism, how it works) + Big Domino belief statement; Headline Generator variables, 8–10 headlines across hot/warm/cold audiences, benefits, and friend-text CTAs; and a 3-message offer drop (offer drop, under-5-minute value drop, and yes/no qualification question). |
-| **MARKETING COPY** (9 pages + `landing.html`) | `/marketing` | Mission statement, elevator pitch, marketing story, 3-step call to action, 5-stage buyer's journey messaging, 3-stage story ads funnel (cold value → warm lead magnet → hot offer), sales landing page preview + standalone `landing.html`, a week of 7 stage-tagged social posts, and 3–5 welcome emails (Problem Aware → Offer Aware). |
+| **MARKETING COPY** (10 pages + `landing.html`) | `/marketing` | Mission statement, elevator pitch, marketing story, 3-step call to action, 5-stage buyer's journey messaging, 3-stage story ads funnel (cold value → warm lead magnet → hot offer), sales landing page preview + standalone `landing.html` (laid out section by section on the Perfect Product Descriptions framework), a review of your existing sales page against that framework, a week of 7 stage-tagged social posts, and 3–5 welcome emails (Problem Aware → Offer Aware). |
 
 ## Install
 
@@ -90,7 +90,7 @@ Turn your research into a sharp offer, story ads, emails, social posts, and a pu
 - **Claude Code:** run **`/marketing:marketing`** (short: `/marketing`).
 - **ChatGPT / Codex:** invoke the **`marketing:marketing`** skill, or ask *"Write my offer and marketing copy from my empathy map."*
 
-It builds the **Offer** area first (`of-01` through `of-03`) so every downstream piece pulls from one consistent focused-slice offer, then builds all 9 **Marketing Copy** pages (`mc-mission` through `mc-emails`) and generates a standalone **`site/landing.html`** with inline CSS, zero external requests, lead-form markup, and a "Before you publish" connect note.
+It builds the **Offer** area first (`of-01` through `of-03`) so every downstream piece pulls from one consistent focused-slice offer, then builds all 10 **Marketing Copy** pages (`mc-mission` through `mc-emails`) and generates a standalone **`site/landing.html`** with inline CSS, zero external requests, lead-form markup, and a "Before you publish" connect note.
 
 **No map yet?** `/marketing` tells you and offers two paths: run `/empathy-map` first (recommended so every claim cites real public quotes), or walk through a short one-question-at-a-time interview. It saves after every answer so you can stop and resume later, lets you type `skip`, builds the site plus your Offer and Marketing Copy pages, and labels answer-sourced copy clearly as *"from your answers"*.
 
@@ -108,7 +108,7 @@ empathy-map/independent-coffee-shop-owners/
   BUYERS-JOURNEY.md         plain-text mirror of all 14 Buyer's Journey pages
   COMPETITIVE-ANALYSIS.md   plain-text mirror of all 8 Competitive Analysis pages
   OFFER.md                  plain-text mirror of all 3 Offer pages (written by /marketing)
-  MARKETING-COPY.md         plain-text mirror of all 9 Marketing Copy pages (written by /marketing)
+  MARKETING-COPY.md         plain-text mirror of all 10 Marketing Copy pages (written by /marketing)
   site/index.html           local four-area website (double-click to open; no server needed)
   site/landing.html         standalone publishable sales landing page (created by /marketing)
 ```
@@ -118,6 +118,7 @@ empathy-map/independent-coffee-shop-owners/
 - **Category first:** Buyer's Journey research studies what buyers say about the category—not your own product—so your product can't steer the evidence.
 - **Verbatim quotes with receipts:** every quote is copied word for word from a page actually opened, keeping its source URL, platform, and date. Every quoted phrase inside your Offer and Marketing Copy must appear verbatim in a cited quote.
 - **The buyer's own words:** Buyer's Journey quotes and the evidence behind your Offer and Marketing Copy are first-person words of buyers or prospects (reviews, forum posts, comments, interview lines quoting the buyer directly). Journalist narration, editorials, and vendor or consultant blog advice don't count. Every quote is tagged `buyer`, `prospect`, or (on Competitive Analysis pages only) `competitor`, and the checker drops any quote that fails the verbatim or voice check. Thin pages stay thin and are flagged, never padded.
+- **Sales page framework:** `landing.html` follows the Perfect Product Descriptions order (Byrdziak Media), from headline through value stacks, guarantee, FAQ and closing letter; give `/marketing` your current sales page URL and it also marks each section of that page present, weak or missing.
 - **No invented promises:** any guarantee, trial, price, timeframe, contract term, feature, or policy you didn't state shows up as a highlighted **Confirm before publishing** suggestion on the site, in `OFFER.md` / `MARKETING-COPY.md`, and in `landing.html`, never as fact.
 - **Counts that match:** quote counts in page notes are written after the live re-check, from what survived it.
 - **Public-only browser guardrails:** when a public site blocks plain fetching, it opens the public page with your AI's browser tool under strict rules—public pages only, no logins, no CAPTCHA solving, never submitting forms or opt-ins, no posting or messaging, slow pace, and competitor media described and linked (never downloaded or re-hosted).

@@ -6,7 +6,7 @@ Read this before writing `data/marketing.js`, any `data/of-*.js` or `data/mc-*.j
 
 Every file in `site/data/of-*.js` and `site/data/mc-*.js` makes one `EmpathyMap.page({...});` call using plain text only (no HTML, no Markdown inside JSON strings):
 
-- `id`: exact page ID (`of-01`..`of-03`, `mc-mission`..`mc-emails`)
+- `id`: exact page ID (`of-01`..`of-03`, `mc-mission`..`mc-emails`, including `mc-page-review`)
 - `built`: `"YYYY-MM-DD"`
 - `source`: `"derived"` in map mode; `"answers"` in interview mode
 - `statement`: `{ "text": "ONE clear sentence answering the page question, tailored to this business's industry and offer.", "flag": "" }` (in interview mode, set `flag` to `"from your answers"` or `"inference"`, or `"unproven"` if required answers were skipped)
@@ -42,7 +42,7 @@ EmpathyMap.marketing({
 - **Never-empty rule:** never leave any statement, field, card, step, or item text empty. When an interview question was skipped, write `"[Not answered yet: <missing detail in plain words>]"` with `"flag": "unproven"`.
 - **Inline citations:** write `(bj-05 Q01)` or `(ca-04 Q02)` in prose to link directly to that quote.
 - **Verbatim quoted phrases:** any phrase wrapped in `"..."`, `“...”`, `„…“`, `«…»`, or `「…」` in any text field MUST appear verbatim inside a quote cited by that item or page (own `quotes`, page `quoteRefs`, or item `quoteRefs`), compared after Unicode NFC normalization, whitespace collapsing, and converting curly apostrophes to straight apostrophes. Never leave an odd count of straight double quotes (`"`) in any text field. Keep non-English quotes in their original language.
-- **Evidence is buyer voice.** Every quote you cite as evidence (page `quoteRefs`, `landing.proof`, `landing.objections[].quoteRefs`) must be a `buyer` or `prospect` quote: first-person words of someone in the audience. Never use a `competitor` quote, a journalist's narration, an editorial line, or vendor, consultant, or blog advice as proof of what buyers think. A `competitor` quote may be cited only in an item's own `quoteRefs` (or an `explore` item) as competitor context, for example where competitors advertise. If too few buyer-voice quotes back a page, cite fewer and flag the statement rather than padding it.
+- **Evidence is buyer voice.** Every quote you cite as evidence (page `quoteRefs`, `landing.proof`, landing section `quoteRefs`, `landing.objections[].quoteRefs`) must be a `buyer` or `prospect` quote: first-person words of someone in the audience. Never use a `competitor` quote, a journalist's narration, an editorial line, or vendor, consultant, or blog advice as proof of what buyers think. A `competitor` quote may be cited only in an item's own `quoteRefs` (or an `explore` item) as competitor context, for example where competitors advertise. If too few buyer-voice quotes back a page, cite fewer and flag the statement rather than padding it.
 - **Confirm before publishing.** Never state a guarantee, risk reversal, trial, price, timeframe, contract or cancellation term, feature, or policy the user did not give you (in `data/marketing.js` `business`, `offer`, `contact`, or `answers`). Write it as a suggestion inside `[Confirm before publishing: <suggestion>]`, for example `[Confirm before publishing: a four-week trial, cancel anytime]`. Never put `]` inside the marker. Use the identical marker in the site data, in `OFFER.md` / `MARKETING-COPY.md`, and in `landing` data (so `landing.html` shows it too); the site renders it as a highlighted `confirm-before-publishing` span. The validator fails commitment words outside a marker unless they appear in the user's own words.
 - **Counts come from the data.** Any count in `notes` (quotes cited, pages used) is written from the finished data, never estimated beforehand.
 - **No invented numbers or fake proof:** outside a verbatim quoted phrase from a cited quote, never write percentages, multipliers, currency amounts, or customer/client/people/user counts. Never invent testimonials, reviews, or contact details.
@@ -141,7 +141,7 @@ Apply these principles generically to whatever business and industry the user ru
 
 ---
 
-## Area 4: MARKETING COPY (9 pages + `landing.html`)
+## Area 4: MARKETING COPY (10 pages + `landing.html`)
 
 ### 4. Mission statement (`data/mc-mission.js`, `copy-mission.html`)
 
@@ -221,57 +221,69 @@ Apply these principles generically to whatever business and industry the user ru
 ### 10. Sales landing page (`data/mc-landing.js`, `copy-landing.html`, and `landing.html`)
 
 - **Question:** `How does the page turn a visitor into a lead?`
-- **`statement.text`:** ONE sentence stating the transformation-first headline promise and conversion flow of the standalone sales page.
+- **`statement.text`:** ONE sentence stating the transformation-first headline promise and how the page moves through the framework to the form.
+- **Framework:** the page follows the Perfect Product Descriptions framework (Byrdziak Media). Write it in story order, but you may draft it the framework's shortcut way: midway first (clarity announcement, benefits, features), then the ending (3-step plan, guarantee, urgency, FAQ, closing letter), then the USP (prevailing knowledge, market gap, agitation, USP, "Imagine..."), then the sprinkles (proof, placeholders, value stacks, calls to action), then the emotional anchoring at the top (others' results, painful situation, desired solution, cost of inaction, empathy, headline).
+- **Section guidance (fill-in prompts):**
+  - **Headline** (not the product name): `Now you can [desire] even if [obstacle]` / subhead `So that you can [result] without [pain]`.
+  - **Others' results:** `[result] using [mechanism] within [timeframe], even if...`. Real customer results only, so in practice a `[Confirm before publishing: ...]` slot until the owner has them.
+  - **Painful situation:** start in the middle of the story with the exact situation and feeling (bj-05, bj-06). **Desired solution:** the surface want, how it fits who they are, how it would feel (bj-02, bj-03, bj-04).
+  - **Cost of inaction:** `You shouldn't have to choose between [this] and [that]`, then what staying stuck costs (bj-07, bj-08). Any statistic is a `[Confirm before publishing: ...]` slot.
+  - **Empathy and authority:** `At [business], we believe [belief]` (Q6 or bj-14); authority is conveyed, not claimed, and unstated credentials are markers.
+  - **Prevailing knowledge / market gap / agitation:** `Ask anybody how to [x] and they will tell you [y]`; `The reality is you cannot get [desire] with [y] because [gap]`; then reassure them it is not their fault (bj-09, bj-11, bj-12, ca-01, ca-05).
+  - **USP:** `There's a better way. Unlike [others], this works because [mechanism]` (bj-14, of-01), then 2–3 `Imagine...` lines.
+  - **Clarity announcement:** `Your offer is [what it is] for [who] that want [desire without pain]. Perfect for [A], [B] and [C].`
+  - **Benefits:** `You'll be able to:` lines, each with a parenthetical `(so you can stop ...)`, `(without ...)` or `(perfect for people who ...)`. Benefit verbs such as find, create, build, stop, start, grow, simplify, track.
+  - **Value stack + CTA** (three times: after benefits, after the 3-step plan, and at the end): offer title, each item against its competitor price, competitor's total, your price, then `YES! I want my [offer]`. Prices the user did not state are markers.
+  - **Features:** name, description, and `At the end you'll have [result]`. **3-step plan:** what doing business with you looks like (`cta.steps`).
+  - **Guarantee:** only the risk reversal the owner will honour (marker unless stated). **Urgency and scarcity:** authentic only (first-round access, limited places or pricing, season, single run); never a countdown or clock deadline, and unstated limits are markers.
+  - **FAQ:** the logical close: real objections from the map (time needed, how fast, will it work for me, support, what if it is not what I expect).
+  - **Closing letter:** `From the desk of [name], [city]`, remind them who they are, why now and what waiting costs, signed `[name], [title]` (markers unless stated).
+  - **Sprinkled proof:** "In their own words" audience quotes after the desired solution, plus `[TESTIMONIAL]`, `[TESTIMONIAL SECTION]`, `[IMAGE]` and `[DEMONSTRATION VIDEO]` placeholders where the owner has no real asset yet. The renderer places them; never invent a testimonial, image description or result to fill them.
 - **Required structure in `data/mc-landing.js`:**
-  - `blocks`: clean on-site preview blocks summarizing the landing page flow (hero promise, offer summary, objections preview, CTA steps, form connect note). The page renderer links directly to `landing.html`.
+  - `blocks`: clean on-site preview blocks summarizing the landing page flow (hero promise, page flow by framework part, before-you-publish note). The page renderer links directly to `landing.html` and shows the framework Page outline.
   - Top-level `"landing"` object with exact shape:
-    ```json
-    "landing": {
-      "headline": "Customer transformation headline (never a feature list)",
-      "subhead": "Plain-language subhead reinforcing the transformation and audience",
-      "story": ["Paragraph 1 following the marketing story...", "Paragraph 2..."],
-      "proof": ["bj-05 Q01", "bj-04 Q02"],
-      "objections": [
-        {
-          "stage": "Problem Aware",
-          "objection": "Real objection in plain words",
-          "answer": "Honest, grounded answer",
-          "quoteRefs": ["bj-11 Q01"],
-          "flag": ""
-        }
-      ],
-      "offer": {
-        "heading": "What you get and how it works",
-        "text": "The focused slice and mechanism. [Confirm before publishing: the low-risk ask, honest exchange, and easy exit the user has not stated yet.]"
-      },
-      "cta": {
-        "heading": "Three simple steps to get started",
-        "steps": ["Step 1", "Step 2", "Step 3"],
-        "button": "Clear action label"
-      },
-      "form": {
-        "fields": [
-          { "name": "name", "label": "Your name", "type": "text" },
-          { "name": "email", "label": "Email address", "type": "email" },
-          { "name": "message", "label": "How can we help?", "type": "textarea" }
-        ],
-        "button": "Get in touch"
-      },
-      "connectNote": "Connect this form before publishing: point the form action attribute to your form handler or email tool, test a submission, then delete this Before you publish note."
-    }
-    ```
+  ```js
+  "landing": {
+    "headline": "Now you can [desire] even if [obstacle]",
+    "subhead": "So that you can [result] without [pain]",
+    "results": { "heading": "...", "text": "[Confirm before publishing: real results from your customers: result, method, timeframe]", "quoteRefs": [], "flag": "unproven" },
+    "pain": { "heading": "...", "paragraphs": ["Start in the middle of their story..."], "quoteRefs": ["bj-05 Q01"] },
+    "desire": { "heading": "...", "paragraphs": ["..."], "quoteRefs": ["bj-03 Q01"] },
+    "proof": ["bj-05 Q01", "bj-04 Q02"],
+    "cost": { "heading": "You shouldn't have to choose between ... and ...", "paragraphs": ["..."], "quoteRefs": ["bj-08 Q01"] },
+    "empathy": { "heading": "...", "paragraphs": ["At ..., we believe ...", "[Confirm before publishing: what earns you the right to help]"], "quoteRefs": [] },
+    "gap": { "prevailing": "Ask anybody how to ... and they will tell you ...", "marketGap": "The reality is ...", "agitation": "It is not your fault ...", "quoteRefs": ["bj-12 Q01"] },
+    "usp": { "heading": "There's a better way", "paragraphs": ["Unlike ..., this works because ..."], "imagine": ["Imagine dramatically reducing ...", "Imagine never having to ... again."], "quoteRefs": [] },
+    "clarity": { "name": "Offer name", "tagline": "What it does", "announcement": "Your offer is ... for ... that want ...", "perfectFor": ["A", "B", "C"] },
+    "benefits": [{ "text": "Find ...", "aside": "so you can stop ...", "quoteRefs": ["bj-04 Q01"], "flag": "" }],
+    "valueStack": { "title": "Everything in ...", "items": [{ "item": "...", "competitorPrice": "[Confirm before publishing: ...]" }], "competitorPrice": "[Confirm before publishing: ...]", "yourPrice": "[Confirm before publishing: ...]" },
+    "features": { "heading": "What's inside", "items": [{ "name": "...", "description": "..." }], "result": "At the end you'll have ..." },
+    "cta": { "heading": "The 3-step plan heading", "steps": ["Step 1", "Step 2", "Step 3"], "button": "YES! I want my ..." },
+    "guarantee": { "heading": "...", "text": "[Confirm before publishing: the risk reversal you will honour]" },
+    "urgency": { "heading": "Why now", "text": "A real reason only. [Confirm before publishing: any real limit]" },
+    "objections": [
+      { "stage": "Problem Aware", "objection": "...", "answer": "...", "quoteRefs": ["bj-05 Q01"], "flag": "" }
+    ],
+    "letter": { "from": "[Confirm before publishing: your name, your city]", "paragraphs": ["Are you ready? ..."], "signoff": "[Confirm before publishing: your name, your title]" },
+    "form": { "fields": [{ "name": "name", "label": "Your name", "type": "text" }], "button": "YES! I want my ..." },
+    "connectNote": "Plain instructions for connecting the form before publishing."
+  }
+  ```
+  `objections` is the FAQ. `cta.steps` is the 3-step plan and `cta.button` is the call to action every value stack repeats. `landing.html` renders the sections in this exact order, each marked `data-ppd="<id>"` (the `id` in `EmpathySiteKit.LANDING_SECTIONS`): `headline`, `results`, `pain`, `desire`, `proof`, `cost`, `empathy`, `gap`, `usp`, `clarity`, `benefits`, `offer-1` (value stack + CTA, with an `[IMAGE]` placeholder), `features` (with a `[DEMONSTRATION VIDEO]` placeholder), `plan`, `offer-2`, `guarantee`, `testimonial` (`[TESTIMONIAL]` placeholder), `urgency`, `faq`, `letter`, `testimonials` (`[TESTIMONIAL SECTION]` placeholder), `offer-final` (value stack, CTA, `<form>` with no `action` attribute, and the connect note as both an HTML comment and a visible `"Before you publish"` note). The `proof` section shows `"In their own words"` (quote text and platform only, no link, no author) and a `[TESTIMONIAL]` placeholder. Placeholders are owner notes rendered as `<div class="asset-placeholder">`; outside them, never use the words `"testimonial"`, `"testimonials"`, `"our customers"`, or `"reviews"` in landing data. In map mode `pain`, `desire`, `cost` and `gap` cite `quoteRefs` (buyer or prospect voice). `results.text`, `guarantee.text`, `urgency.text`, `valueStack.competitorPrice`, `valueStack.yourPrice`, `letter.from` and `letter.signoff` carry a `[Confirm before publishing: ...]` marker unless the user stated them. Urgency is authentic only: never a countdown, timer, clock deadline, or "only N left" the user did not state.
+
 - **Standalone `landing.html` requirements:**
   - Inline CSS only, no site navigation, **zero `<script>` tags**, **zero external requests (no external `src` or `href` at all)**, and **NO footer credit**.
-  - Exact section flow in order:
-    1. `headline` (customer transformation) + `subhead`
-    2. `story`
-    3. `proof` under heading `"In their own words"` (quote text and platform ONLY — no link, no author handle; never use `"testimonial"`, `"testimonials"`, `"our customers"`, or `"reviews"`)
-    4. `objections`
-    5. `offer` (focused slice, mechanism, low-risk ask, honest exchange)
-    6. `cta` (heading, 3 simple steps, button)
-    7. Lead `<form method="post">` with no `action` attribute and fields from `landing.form.fields`
-    8. `connectNote` shown as BOTH an HTML comment AND a visible `"Before you publish"` note the owner deletes before going live
+  - The 22 sections above, each marked `data-ppd`, in exact framework order; lead `<form method="post">` with no `action` attribute inside `offer-final`; `connectNote` shown as BOTH an HTML comment AND a visible `"Before you publish"` note the owner deletes before going live.
   - Responsive from 390px to 1440px with zero horizontal scroll.
+
+### 10b. Your page vs the framework (`data/mc-page-review.js`, `copy-page-review.html`)
+
+- **Question:** `How does your current sales page compare with the framework?`
+- **Ask first:** before building Marketing Copy, ask once whether the business already has a sales page or funnel, and for its public URL. Store it in `"review": { "url": "..." }` (empty string when the user says none).
+- **With a URL:** read that one public page (plain fetch first; if it is blocked, use the browser fallback in `../empathy-map/SKILL.md`, including `claude --chrome` in Claude Code; public pages only, no logins, never solve CAPTCHAs). When your host supports sub-agents, hand the fetch to a helper on the cheapest capable model. Map what the page says onto each framework section and mark it `present`, `weak` or `missing`. For every `weak` or `missing` section, write suggested copy from the research (same quote, voice and confirm rules as every page). Quote the existing page only inside the table; it is the user's own page, not buyer evidence.
+- **With no URL:** still write the page. The main statement says no existing sales page or funnel URL was given, and every row has status `not reviewed` with the matching line from the new `landing.html` draft as suggested copy.
+- **Either way** the full framework `landing.html` is written as a test variant.
+- **Required block:** `table` with heading `"Your page vs the framework"`, columns exactly `["Framework section", "Status", "Suggested copy"]`, one row per `LANDING_SECTIONS` entry in order (first cell = section title).
 
 ### 11. A week of posts (`data/mc-posts.js`, `copy-posts.html`)
 
@@ -354,11 +366,16 @@ Trace every slot, block, and field to its evidence in map mode (`quoteRefs`) or 
 | | `Stage 2 · Warm: lead magnet` (scripts + short copy) | Old-way pain from `bj-09`, `bj-11`, `bj-12`; mechanism & quick win from `bj-14`, `of-01`, `of-03` | Q3, Q4, Q6, Q9 | `inference` / `from your answers` |
 | | `Stage 3 · Hot: offer` (scripts + short copy) | Offer & low-risk slice from `of-01`, `of-02`, `bj-13`, `bj-14`, `ca-05` | Q3, Q7, Q8, Q9, Q10 | `inference` / `from your answers` |
 | **`mc-landing`** | `headline`, `subhead` | `bj-03`, `bj-04`, `bj-13`, `bj-14`, `of-02` | Q3 (`desire`), Q4 (`problem`), Q8 (`offer`) | `from your answers` |
-| | `story` | `mc-story` + `bj-03`..`bj-08`, `bj-12`, `bj-14` | Q1–Q9 | `from your answers` |
+| | `pain`, `desire` | `bj-02`..`bj-06`, `mc-story` | Q3 (`desire`), Q4 (`problem`), Q5 (`pain`) | `from your answers` |
+| | `cost` | `bj-07`, `bj-08` | Q5 (`pain`) | `from your answers` / `inference` |
+| | `empathy` | `bj-14`, `mc-mission` | Q6 (`belief`), Q7 (`authority`) | `from your answers` or marker |
+| | `gap` | `bj-09`, `bj-11`, `bj-12`, `ca-01`, `ca-05` | Q4 (`problem`), Q6 (`belief`) | `inference` |
+| | `usp`, `clarity`, `benefits`, `features` | `bj-13`, `bj-14`, `of-01`, `of-02` | Q2, Q3, Q8 (`offer`), Q9 (`mechanism`) | `from your answers` / `inference` |
 | | `proof` | Best verbatim `quoteRefs` from `bj-03`, `bj-04`, `bj-05`, `bj-06`, `bj-10`, `bj-13` | `[]` (none until map exists) | `from your answers` |
-| | `objections` | Doubts/frustrations from `bj-09`, `bj-11`, `bj-12`, `ca-05`, `mc-journey` | Q4 (`problem`), Q5 (`pain`), Q7 (`authority`), Q9 (`mechanism`) | `inference` |
-| | `offer` | `of-01` (`Offer`, `Mechanism`, `How it works`) | Q8 (`offer`), Q9 (`mechanism`) | `from your answers` |
-| | `cta`, `form`, `connectNote` | `mc-cta`, `of-02` CTAs, `marketing.js` contact | Q10 (`contact`), Q8 (`offer`), Q9 (`mechanism`) | `from your answers` |
+| | `objections` (FAQ) | Doubts/frustrations from `bj-09`, `bj-11`, `bj-12`, `ca-05`, `mc-journey` | Q4 (`problem`), Q5 (`pain`), Q7 (`authority`), Q9 (`mechanism`) | `inference` |
+| | `results`, `valueStack` prices, `guarantee`, `urgency`, `letter.from` / `signoff` | the user's own words only | Q7, Q8, Q10 when stated | `[Confirm before publishing: ...]` otherwise |
+| | `cta` (3-step plan + button), `form`, `connectNote` | `mc-cta`, `of-01` (`How it works`), `of-02` CTAs, `marketing.js` contact | Q10 (`contact`), Q8 (`offer`), Q9 (`mechanism`) | `from your answers` |
+| **`mc-page-review`** | table rows | the user's existing page (URL) + `mc-landing` | the existing page URL, if given | `inference` |
 | **`mc-posts`** | `Day 1`..`Day 7` | `bj-02`..`bj-14`, `ca-02` (social by stage), `ca-03` (hooks), `mc-journey` | Q2–Q9 spread across all 5 stages | `inference` / `from your answers` |
 | **`mc-emails`** | `Email 1`..`Email N` (`Problem Aware` → `Offer Aware`) | `bj-05`..`bj-14`, `of-01`..`of-03`, `mc-cta`, `mc-journey` | Q3–Q10 moving `Problem Aware` → `Offer Aware` | `inference` / `from your answers` |
 
@@ -369,7 +386,7 @@ Trace every slot, block, and field to its evidence in map mode (`quoteRefs`) or 
 Write plain-text Markdown mirrors in `empathy-map/<slug>/` (skipping either file if it already exists unless the user explicitly requested a refresh with a `.bak` backup):
 
 - `OFFER.md` covers `of-01`, `of-02`, `of-03` in order.
-- `MARKETING-COPY.md` covers `mc-mission`, `mc-pitch`, `mc-story`, `mc-cta`, `mc-journey`, `mc-story-ads`, `mc-landing`, `mc-posts`, `mc-emails` in order.
+- `MARKETING-COPY.md` covers `mc-mission`, `mc-pitch`, `mc-story`, `mc-cta`, `mc-journey`, `mc-story-ads`, `mc-landing`, `mc-page-review`, `mc-posts`, `mc-emails` in order.
 
 For each page section, include in this exact order:
 1. Heading (`## <Page title>`) and the page question.
@@ -383,7 +400,7 @@ For each page section, include in this exact order:
 
 ## Fallback HTML skeleton for `landing.html` (when Node is unavailable)
 
-When Node is available, run `build-landing.mjs` instead of filling this by hand. When Node is unavailable, copy this skeleton into `site/landing.html` and replace every `{{PLACEHOLDER}}` with HTML-escaped plain text (`&` → `&amp;`, `<` → `&lt;`, `>` → `&gt;`, `"` → `&quot;`, `'` → `&#39;`). Keep inline CSS only, zero `<script>` tags, zero external requests (no external `src` or `href` at all), and NO footer credit. Omit the proof section if `landing.proof` is empty (interview mode). Never write `"testimonial"`, `"testimonials"`, `"our customers"`, or `"reviews"`. Render each `[Confirm before publishing: <suggestion>]` marker as `<span class="confirm-before-publishing"><strong>Confirm before publishing:</strong> <suggestion></span>` (escape the suggestion like any other value).
+When Node is available, run `build-landing.mjs` instead of filling this by hand. When Node is unavailable, copy this skeleton into `site/landing.html` and replace every `{{PLACEHOLDER}}` with HTML-escaped plain text (`&` → `&amp;`, `<` → `&lt;`, `>` → `&gt;`, `"` → `&quot;`, `'` → `&#39;`). Keep inline CSS only, zero `<script>` tags, zero external requests (no external `src` or `href` at all), NO footer credit, and every `data-ppd` section in this order. Repeat list items (quotes, benefits, stack rows, features, FAQ, paragraphs) as needed. Omit the "In their own words" heading and quotes if `landing.proof` is empty (interview mode) but keep the `[TESTIMONIAL]` placeholder. Outside the placeholders, never write `"testimonial"`, `"testimonials"`, `"our customers"`, or `"reviews"`. Render each `[Confirm before publishing: <suggestion>]` marker as `<span class="confirm-before-publishing"><strong>Confirm before publishing:</strong> <suggestion></span>` (escape the suggestion like any other value).
 
 ```html
 <!doctype html>
@@ -393,79 +410,177 @@ When Node is available, run `build-landing.mjs` instead of filling this by hand.
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{HEADLINE}} · {{BUSINESS}}</title>
   <link rel="icon" href="data:,">
-  <style>
-:root{--ink:#0c1015;--ink-2:#334155;--muted:#64748b;--paper:#ffffff;--bg:#f6f7f8;--line:#e1e3e5;--lime:#ccf541;--lime-soft:#f3fccf;--radius:14px;--font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--display:"Archivo","Helvetica Neue",Arial,system-ui,sans-serif}
+  <style>:root{--ink:#0c1015;--ink-2:#334155;--muted:#64748b;--paper:#ffffff;--bg:#f6f7f8;--line:#e1e3e5;--lime:#ccf541;--lime-soft:#f3fccf;--radius:14px;--font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--display:"Archivo","Helvetica Neue",Arial,system-ui,sans-serif}
 *{box-sizing:border-box}
-.confirm-before-publishing{background:#fffbeb;border-bottom:2px dashed #f59e0b;padding:0 3px;border-radius:3px}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--font);overflow-wrap:anywhere}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--font);overflow-x:clip}
 .wrap{max-width:780px;margin:0 auto;padding:0 20px}
 a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:3px;text-underline-offset:3px}
+a:hover{background:var(--lime-soft)}
+a:focus-visible,input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
 .hero{background:var(--paper);border-bottom:1px solid var(--line);padding:56px 0 48px}
-.kicker{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-h1{font-family:var(--display);font-size:clamp(30px,6vw,48px);line-height:1.1;letter-spacing:-.03em;margin:10px 0 16px}
-h2{font-family:var(--display);font-size:clamp(22px,4vw,28px);line-height:1.2;margin:0 0 14px}
-h3{font-size:18px;margin:0 0 6px}
-.subhead{font-size:19px;color:var(--ink-2);margin:0 0 24px;max-width:640px}
-.btn{display:inline-block;max-width:100%;background:var(--lime);color:var(--ink);text-decoration:none;font-weight:700;font-size:16px;padding:12px 22px;border-radius:999px;border:1px solid var(--ink);cursor:pointer}
+.kicker,.label{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--display);font-size:clamp(30px,6vw,48px);line-height:1.1;letter-spacing:-.03em;margin:10px 0 16px;overflow-wrap:anywhere}
+h2{font-family:var(--display);font-size:clamp(22px,4vw,28px);line-height:1.2;letter-spacing:-.02em;margin:0 0 14px;overflow-wrap:anywhere}
+h3{font-size:18px;line-height:1.35;margin:0 0 6px;overflow-wrap:anywhere}
+.subhead{font-size:19px;color:var(--ink-2);margin:0 0 24px;max-width:640px;overflow-wrap:anywhere}
+.btn{display:inline-block;background:var(--lime);color:var(--ink);text-decoration:none;font-weight:700;font-size:16px;padding:12px 22px;border-radius:999px;border:1px solid var(--ink);cursor:pointer}
+.btn:hover{background:#bfe92f}
 main{padding:28px 0 48px}
-.section{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin:18px 0}
+.section{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin:18px 0;overflow-wrap:anywhere}
 .section p{margin:0 0 12px}
 .section p:last-child{margin-bottom:0}
-.proof-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:12px}
+.proof-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px;margin-top:12px}
 .quote{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0}
-.quote blockquote{margin:0 0 8px}
+.quote blockquote{margin:0 0 8px;font-size:16px;line-height:1.55}
+.quote blockquote::before{content:"\201C"}
+.quote blockquote::after{content:"\201D"}
 .quote cite{display:block;font-style:normal;font-size:13px;font-weight:600;color:var(--muted)}
 .objection{padding:14px 0;border-top:1px solid var(--line)}
 .objection:first-of-type{border-top:0;padding-top:4px}
+.offer-box{background:var(--paper);border:2px solid var(--ink)}
 .cta-box{background:var(--lime-soft);border-color:#dcef9c}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;list-style:none;margin:16px 0 22px;padding:0;counter-reset:step}
 .steps li{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px;counter-increment:step}
 .steps li::before{content:"Step " counter(step);display:block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
 form{display:grid;gap:14px;margin-top:14px}
 .field{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:600}
-.field input,.field textarea{width:100%;max-width:100%;font:inherit;font-weight:400;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+.field input,.field textarea{width:100%;font:inherit;font-weight:400;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+.confirm-before-publishing{background:#fffbeb;border-bottom:2px dashed #f59e0b;padding:0 3px;border-radius:3px}
 .connect-note{margin-top:18px;padding:12px 14px;border-radius:10px;background:#fffbeb;border:1px solid #fde68a;border-left:4px solid #f59e0b;font-size:14px;color:var(--ink-2)}
-@media (max-width:640px){.hero{padding:36px 0 32px}.section{padding:18px 16px}.steps{grid-template-columns:1fr}}
-  </style>
+.asset-placeholder{margin:12px 0;padding:14px;border:2px dashed var(--line);border-radius:10px;background:var(--bg);font-size:14px;color:var(--ink-2)}
+.imagine,.benefits,.features{margin:12px 0 0;padding-left:20px}
+.imagine li,.benefits li,.features li{margin:0 0 8px}
+.aside{color:var(--ink-2)}
+.tagline{font-size:19px;font-weight:600}
+.clarity-box{border:2px solid var(--lime)}
+.stack{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:15px}
+.stack th,.stack td{text-align:left;padding:8px 0;border-bottom:1px solid var(--line)}
+.stack .price,.stack th:last-child{text-align:right;padding-left:12px}
+.stack-line{display:flex;justify-content:space-between;gap:12px;font-weight:600}
+.stack-yours{font-size:19px}
+.letter .signoff{font-style:italic}
+@media (max-width:640px){.wrap{padding:0 16px}.hero{padding:36px 0 32px}.section{padding:18px 16px}.steps{grid-template-columns:1fr}}</style>
 </head>
 <body>
-  <header class="hero"><div class="wrap">
+  <header class="hero" data-ppd="headline" id="ppd-headline"><div class="wrap">
     <div class="kicker">{{BUSINESS}}</div>
     <h1>{{HEADLINE}}</h1>
     <p class="subhead">{{SUBHEAD}}</p>
-    <a class="btn" href="#get-started">{{CTA_BUTTON}}</a>
+    <a class="btn" href="#get-started">YES! I want my {{OFFER_NAME}}</a>
   </div></header>
   <main class="wrap">
-    <section class="section" aria-label="Story">
-      <p>{{STORY_PARAGRAPH_1}}</p>
-    </section>
-    <section class="section" aria-labelledby="proof-heading">
-      <h2 id="proof-heading">In their own words</h2>
-      <div class="proof-grid">
-        <figure class="quote"><blockquote>{{QUOTE_TEXT}}</blockquote><cite>{{QUOTE_PLATFORM}}</cite></figure>
-      </div>
-    </section>
-    <section class="section" aria-labelledby="objections-heading">
-      <h2 id="objections-heading">Common questions</h2>
-      <div class="objection"><h3>{{OBJECTION}}</h3><p>{{OBJECTION_ANSWER}}</p></div>
-    </section>
-    <section class="section" aria-labelledby="offer-heading">
-      <h2 id="offer-heading">{{OFFER_HEADING}}</h2>
-      <p>{{OFFER_TEXT}}</p>
-    </section>
-    <section class="section cta-box" id="get-started" aria-labelledby="cta-heading">
-      <h2 id="cta-heading">{{CTA_HEADING}}</h2>
-      <ol class="steps"><li>{{STEP_1}}</li><li>{{STEP_2}}</li><li>{{STEP_3}}</li></ol>
-      <!-- HOW TO CONNECT THIS FORM: {{CONNECT_NOTE}} -->
-      <form method="post">
-        <label class="field" for="field-1"><span>Your name</span><input id="field-1" name="name" type="text"></label>
-        <label class="field" for="field-2"><span>Email address</span><input id="field-2" name="email" type="email"></label>
-        <label class="field" for="field-3"><span>How can we help?</span><textarea id="field-3" name="message" rows="4"></textarea></label>
-        <div><button class="btn" type="submit">{{FORM_BUTTON}}</button></div>
-      </form>
-      <aside class="connect-note"><strong>Before you publish:</strong> {{CONNECT_NOTE}}</aside>
-    </section>
+<section class="section" data-ppd="results" id="ppd-results">
+<h2>{{RESULTS_HEADING}}</h2>
+<p>{{RESULTS_PARAGRAPH}}</p>
+</section>
+<section class="section" data-ppd="pain" id="ppd-pain">
+<h2>{{PAIN_HEADING}}</h2>
+<p>{{PAIN_PARAGRAPH}}</p>
+</section>
+<section class="section" data-ppd="desire" id="ppd-desire">
+<h2>{{DESIRE_HEADING}}</h2>
+<p>{{DESIRE_PARAGRAPH}}</p>
+</section>
+<section class="section" data-ppd="proof" id="ppd-proof">
+<h2>In their own words</h2>
+<div class="proof-grid"><figure class="quote"><blockquote>{{QUOTE_TEXT}}</blockquote><cite>{{QUOTE_PLATFORM}}</cite></figure></div>
+<div class="asset-placeholder" data-placeholder="TESTIMONIAL"><strong>[TESTIMONIAL]</strong> Add a real customer&#39;s words here, with their permission, before you publish.</div>
+</section>
+<section class="section" data-ppd="cost" id="ppd-cost">
+<h2>{{COST_HEADING}}</h2>
+<p>{{COST_PARAGRAPH}}</p>
+</section>
+<section class="section" data-ppd="empathy" id="ppd-empathy">
+<h2>{{EMPATHY_HEADING}}</h2>
+<p>{{EMPATHY_PARAGRAPH}}</p>
+</section>
+<section class="section" data-ppd="gap" id="ppd-gap">
+<p>{{PREVAILING_KNOWLEDGE}}</p>
+<p>{{MARKET_GAP}}</p>
+<p>{{AGITATION}}</p>
+</section>
+<section class="section" data-ppd="usp" id="ppd-usp">
+<h2>There&#39;s a better way</h2>
+<p>{{USP}}</p>
+<ul class="imagine"><li>Imagine {{IMAGINE_1}}</li></ul>
+</section>
+<section class="section clarity-box" data-ppd="clarity" id="ppd-clarity">
+<h2>{{OFFER_NAME}}</h2>
+<p class="tagline">{{TAGLINE}}</p>
+<p>Your offer is {{WHAT}} for {{WHO}} that want {{DESIRE}}.</p>
+<p class="perfect-for"><strong>Perfect for</strong> {{A}}, {{B}}, {{C}}</p>
+</section>
+<section class="section" data-ppd="benefits" id="ppd-benefits">
+<h2>You'll be able to:</h2>
+<ul class="benefits"><li>{{BENEFIT_1}} <span class="aside">({{SO_YOU_CAN_1}})</span></li></ul>
+</section>
+<section class="section offer-box" data-ppd="offer-1" id="ppd-offer-1">
+<div class="asset-placeholder" data-placeholder="IMAGE"><strong>[IMAGE]</strong> Add a real photo: the place, the feeling, and your product in it.</div>
+<h2>{{STACK_TITLE}}</h2>
+<table class="stack"><thead><tr><th scope="col">What you get</th><th scope="col">Elsewhere</th></tr></thead><tbody><tr><td>{{STACK_ITEM}}</td><td class="price">{{COMPETITOR_ITEM_PRICE}}</td></tr></tbody></table>
+<p class="stack-line"><span>Competitor's price</span> <span>{{COMPETITOR_PRICE}}</span></p>
+<p class="stack-line stack-yours"><span>Your price</span> <span>{{YOUR_PRICE}}</span></p>
+<a class="btn" href="#get-started">YES! I want my {{OFFER_NAME}}</a>
+</section>
+<section class="section" data-ppd="features" id="ppd-features">
+<h2>What&#39;s inside</h2>
+<div class="asset-placeholder" data-placeholder="DEMONSTRATION VIDEO"><strong>[DEMONSTRATION VIDEO]</strong> Add a short video that shows the product working.</div>
+<ul class="features"><li><h3>{{FEATURE_NAME}}</h3><p>{{FEATURE_DESCRIPTION}}</p></li></ul>
+<p class="result">At the end you&#39;ll have {{RESULT}}</p>
+</section>
+<section class="section" data-ppd="plan" id="ppd-plan">
+<h2>{{PLAN_HEADING}}</h2>
+<ol class="steps"><li>{{STEP_1}}</li><li>{{STEP_2}}</li><li>{{STEP_3}}</li></ol>
+</section>
+<section class="section offer-box" data-ppd="offer-2" id="ppd-offer-2">
+<h2>{{STACK_TITLE}}</h2>
+<table class="stack"><thead><tr><th scope="col">What you get</th><th scope="col">Elsewhere</th></tr></thead><tbody><tr><td>{{STACK_ITEM}}</td><td class="price">{{COMPETITOR_ITEM_PRICE}}</td></tr></tbody></table>
+<p class="stack-line"><span>Competitor's price</span> <span>{{COMPETITOR_PRICE}}</span></p>
+<p class="stack-line stack-yours"><span>Your price</span> <span>{{YOUR_PRICE}}</span></p>
+<a class="btn" href="#get-started">YES! I want my {{OFFER_NAME}}</a>
+</section>
+<section class="section" data-ppd="guarantee" id="ppd-guarantee">
+<h2>{{GUARANTEE_HEADING}}</h2>
+<p>{{GUARANTEE}}</p>
+</section>
+<section class="section" data-ppd="testimonial" id="ppd-testimonial">
+<div class="asset-placeholder" data-placeholder="TESTIMONIAL"><strong>[TESTIMONIAL]</strong> Add a real customer&#39;s words here, with their permission, before you publish.</div>
+</section>
+<section class="section" data-ppd="urgency" id="ppd-urgency">
+<h2>Why now</h2>
+<p>{{URGENCY}}</p>
+</section>
+<section class="section" data-ppd="faq" id="ppd-faq">
+<h2>Frequently asked questions</h2>
+<div class="objection">
+  <h3>{{FAQ_QUESTION}}</h3>
+  <p>{{FAQ_ANSWER}}</p>
+</div>
+</section>
+<section class="section letter" data-ppd="letter" id="ppd-letter">
+<p class="kicker">From the desk of {{NAME}}, {{CITY}}</p>
+<p>{{LETTER_PARAGRAPH}}</p>
+<p class="signoff">{{NAME}}, {{TITLE}}</p>
+</section>
+<section class="section" data-ppd="testimonials" id="ppd-testimonials">
+<div class="asset-placeholder" data-placeholder="TESTIMONIAL SECTION"><strong>[TESTIMONIAL SECTION]</strong> Add the full set of real customer words here once you have them.</div>
+</section>
+<section class="section offer-box cta-box" data-ppd="offer-final" id="ppd-offer-final">
+<h2>{{STACK_TITLE}}</h2>
+<table class="stack"><thead><tr><th scope="col">What you get</th><th scope="col">Elsewhere</th></tr></thead><tbody><tr><td>{{STACK_ITEM}}</td><td class="price">{{COMPETITOR_ITEM_PRICE}}</td></tr></tbody></table>
+<p class="stack-line"><span>Competitor's price</span> <span>{{COMPETITOR_PRICE}}</span></p>
+<p class="stack-line stack-yours"><span>Your price</span> <span>{{YOUR_PRICE}}</span></p>
+<div id="get-started">
+  <!-- HOW TO CONNECT THIS FORM: {{CONNECT_NOTE}} -->
+  <form method="post">
+    <label class="field" for="field-1"><span>Your name</span><input id="field-1" name="name" type="text"></label>
+<label class="field" for="field-2"><span>Email address</span><input id="field-2" name="email" type="email"></label>
+    <div><button class="btn" type="submit">{{FORM_BUTTON}}</button></div>
+  </form>
+  <aside class="connect-note"><strong>Before you publish:</strong> {{CONNECT_NOTE}}</aside>
+</div>
+</section>
   </main>
 </body>
 </html>
