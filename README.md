@@ -6,7 +6,7 @@ Empathy Map is a plugin for Claude and for ChatGPT / Codex. Tell it who you sell
 
 **ICP → category spend → loves → hates → wants and why they matter → obstacle and how it feels → transformation → market gap → USP, topic and offer → content topics**
 
-You get the whole map as Markdown files in your project, plus a small website you open straight from your computer to browse each step and search every quote. Later, ask it to write an ad, a headline or an email, or to check a page of copy against what your customer really says. It cites the quotes behind every point.
+You get the whole map as Markdown files in your project, plus a small website you open straight from your computer to browse each step and search every quote. Then run **`/marketing`** to go from knowing your customers to having your whole marketing written in their words—10 ready-to-use pages added to the same website, plus a standalone sales landing page—or ask it to write or check any piece of copy against what your customer really says. It cites the quotes behind every point.
 
 No account, no sign-in, no server, no tracking. It uses only your AI's own web search, and everything it writes stays in your project folder.
 
@@ -52,7 +52,32 @@ Then start Codex in your project folder. In ChatGPT, the plugin will appear in t
 1. Open your AI in your project folder and type **`/empathy-map`** (in Claude Code the full name is `/empathy-map:empathy-map`), or just ask: *"Build an empathy map for my business. I sell to independent coffee shop owners."*
 2. It asks for anything it's missing, then researches. A full map takes a while: it reads a lot of pages.
 3. When it's done, open **`empathy-map/<your-audience>/site/index.html`** in any browser. Double-click it; no server needed.
-4. Ask for copy: *"Write three Facebook ads from my empathy map"* or *"Check my homepage against my empathy map."*
+4. Build your full marketing kit: run **`/marketing`** (in Claude Code, `/empathy-map:marketing`) or ask Codex to *"Write my whole marketing kit from my empathy map."*
+5. Ask for one-off copy or a copy check anytime: *"Write three Facebook ads from my empathy map"* or *"Check my homepage against my empathy map."*
+
+## `/marketing`: turn your map into your whole marketing kit
+
+Go from knowing your customers to having your whole marketing written in their words.
+
+- **Claude Code:** run **`/empathy-map:marketing`** (short: `/marketing`).
+- **ChatGPT / Codex:** invoke the **`marketing`** skill, or ask *"Write my whole marketing kit from my empathy map."*
+
+It adds a **Marketing** section to your map's local website with 10 pages, plus a standalone publishable landing page:
+
+1. **Mission statement** (`marketing-mission.html`) — owner-facing mission statement (for you, not customers).
+2. **Elevator pitch** (`marketing-pitch.html`) — one-sentence pitch built from your customer's desire, problem and solution.
+3. **Marketing story** (`marketing-story.html`) — your About Us / customer-first story.
+4. **Call to action** (`marketing-cta.html`) — three-step path to results and closing line.
+5. **ICP description** (`marketing-icp.html`) — grounded customer profile, with any estimates clearly labelled.
+6. **Buyer's journey** (`marketing-journey.html`) — messaging across all 5 awareness stages (Totally Unaware, Problem Aware, Solution Aware, Niche Aware, Offer Aware).
+7. **Problem-aware ad** (`marketing-ad.html`) — ad copy and CTA script.
+8. **Sales landing page** (`marketing-landing.html` and standalone `landing.html`) — transformation-first headline, story, customer-language proof, objections, CTA and ready-to-connect lead form markup (zero external requests).
+9. **A week of posts** (`marketing-social.html`) — 7 social posts tagged with awareness stage and cited quotes.
+10. **Welcome emails** (`marketing-emails.html`) — 3–5 emails moving readers from Problem Aware to Offer Aware.
+
+**No map yet?** `/marketing` tells you and offers two paths: run `/empathy-map` first (recommended, so every claim is backed by real public quotes), or walk through a short one-question-at-a-time interview. It saves after every answer so you can stop and resume later, lets you skip any question, builds the site skeleton plus all 10 marketing pages, and labels answer-sourced copy clearly as *"from your answers"*.
+
+**Never overwrites your work.** If some marketing pages already exist—including pages you edited—`/marketing` builds only what's missing, leaves existing pages untouched, and reports what it built and what it skipped. It refreshes an existing page only if you explicitly ask.
 
 ## What you get
 
@@ -69,7 +94,8 @@ empathy-map/independent-coffee-shop-owners/
   07-market-gap.md         what's missing
   08-USP.md                the USP, topic statement, offer and five-second test
   09-content-topics.md     FAQs, gateway topics, hottest pains
-  site/index.html          the local website
+  site/index.html          the local website (map steps, all quotes, and Marketing pages)
+  site/landing.html        standalone sales landing page (created by /marketing)
 ```
 
 There's no step 06. That's part of the method.
@@ -87,6 +113,7 @@ There's no step 06. That's part of the method.
 
 - `skills/empathy-map/`: the method, the page layout and the website template.
 - `skills/empathy-map-ask/`: writes and checks copy from a saved map.
+- `skills/marketing/`: turns a saved map (or a short interview) into the 10-page marketing kit and standalone `landing.html`.
 - `scripts/validate.mjs`: local checks (`node scripts/validate.mjs`).
 - Only skills: no hooks, no MCP servers, no background tasks.
 

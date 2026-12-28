@@ -6,6 +6,7 @@
   "plugins": [
     {
       "name": "empathy-map",
+      "version": "0.3.0",
       "source": {
         "source": "local",
         "path": "./"

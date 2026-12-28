@@ -12,7 +12,7 @@ Everything below is deliberately left as a placeholder in V1. `node scripts/vali
 | Public name | all manifests (`displayName` "Empathy Map", developer "Praxeic") | Working name | Jonathon decides the final public name. |
 | License | `LICENSE` (Apache-2.0) | Placeholder | Jonathon decides before the repo goes public. |
 | Repository visibility | GitHub `merchantprotocol/praxeic-empathy-map` | Private | Both directories need a public install source. |
-| Screenshots for the listing | portal upload | TODO | Use the sample site in `examples/sample-map/`. |
+| Screenshots for the listing | portal upload | TODO | Use the sample site in `examples/sample-map/` (screenshots can include the marketing pages and standalone landing page). |
 
 ## Policy notes to re-check before submission
 
