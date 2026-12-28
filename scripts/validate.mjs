@@ -1,11 +1,109 @@
 #!/usr/bin/env node
-// Local checks for the Empathy Map plugin. No dependencies.
-// Run from the repo root: node scripts/validate.mjs
-// Exit code 1 on any failure. Placeholders are reported as TODO.
+// Local checks for the Empathy Map plugin (SPEC v2). No dependencies, zero network.
+// Run from the repo root: node scripts/validate.mjs [optional-root-dir]
+// Exit code 1 on any failure. Placeholders and pending v1 samples are reported as TODO.
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
-import { join, relative, dirname, basename } from 'node:path';
+import { join, relative, dirname, basename, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
+
+class Spec {
+  static CREDIT_TEXT = 'Want an AI employee to act on this map? Praxeic sets one up free.';
+  static CREDIT_URL = 'https://free-ai-employee.praxeic.com/?utm_source=empathy_map_site';
+
+  static STAGES = [
+    'Totally Unaware',
+    'Problem Aware',
+    'Solution Aware',
+    'Niche Aware',
+    'Offer Aware'
+  ];
+
+  static AREAS = [
+    { id: 'bj', title: "Buyer's Journey", navHeading: "BUYER'S JOURNEY" },
+    { id: 'ca', title: 'Competitive Analysis', navHeading: 'COMPETITIVE ANALYSIS' },
+    { id: 'offer', title: 'Offer', navHeading: 'OFFER' },
+    { id: 'copy', title: 'Marketing Copy', navHeading: 'MARKETING COPY' }
+  ];
+
+  static PAGES = [
+    { id: 'overview', area: '', file: 'index.html', dataFile: 'data/map.js', title: 'Overview', question: '' },
+    { id: 'bj-01', area: 'bj', file: 'bj-01-audience.html', dataFile: 'data/bj-01.js', title: 'Audience profile', question: 'Who are they: demographic, geographic, psychographic and financial?' },
+    { id: 'bj-02', area: 'bj', file: 'bj-02-surface-desire.html', dataFile: 'data/bj-02.js', title: 'Surface desire', question: 'What do they say they want?' },
+    { id: 'bj-03', area: 'bj', file: 'bj-03-who-they-become.html', dataFile: 'data/bj-03.js', title: 'Who they want to become', question: 'Who do they want to become, and how would that feel?' },
+    { id: 'bj-04', area: 'bj', file: 'bj-04-transformation.html', dataFile: 'data/bj-04.js', title: 'The transformation', question: 'What transformation do they want, in their words?' },
+    { id: 'bj-05', area: 'bj', file: 'bj-05-obstacle.html', dataFile: 'data/bj-05.js', title: 'The obstacle', question: 'What is preventing it?' },
+    { id: 'bj-06', area: 'bj', file: 'bj-06-stuck.html', dataFile: 'data/bj-06.js', title: 'How it feels, how long', question: 'How does the obstacle feel, and how long have they been stuck?' },
+    { id: 'bj-07', area: 'bj', file: 'bj-07-urgency.html', dataFile: 'data/bj-07.js', title: 'Why now', question: 'Why is it urgent right now, in their words?' },
+    { id: 'bj-08', area: 'bj', file: 'bj-08-cost-of-inaction.html', dataFile: 'data/bj-08.js', title: 'Cost of inaction', question: 'Where will they be in 6 months and in 6 years if nothing changes?' },
+    { id: 'bj-09', area: 'bj', file: 'bj-09-spend.html', dataFile: 'data/bj-09.js', title: 'What they spend on now', question: 'What do they spend money on now to get past the obstacle?' },
+    { id: 'bj-10', area: 'bj', file: 'bj-10-loves.html', dataFile: 'data/bj-10.js', title: 'What they love', question: 'What do they love about those purchases?' },
+    { id: 'bj-11', area: 'bj', file: 'bj-11-hates.html', dataFile: 'data/bj-11.js', title: 'What they hate', question: 'What do they hate about those purchases?' },
+    { id: 'bj-12', area: 'bj', file: 'bj-12-market-gap.html', dataFile: 'data/bj-12.js', title: 'Market gap', question: 'How do competing solutions fail to deliver the transformation?' },
+    { id: 'bj-13', area: 'bj', file: 'bj-13-actually-want.html', dataFile: 'data/bj-13.js', title: 'What they actually want', question: 'What do they actually want?' },
+    { id: 'bj-14', area: 'bj', file: 'bj-14-usp.html', dataFile: 'data/bj-14.js', title: 'Our USP', question: 'How do we deliver the transformation when nobody else can?' },
+    { id: 'ca-01', area: 'ca', file: 'ca-01-competitors.html', dataFile: 'data/ca-01.js', title: 'Competitors', question: "Who are the competitors, and how do they answer the Buyer's Journey questions?" },
+    { id: 'ca-02', area: 'ca', file: 'ca-02-social.html', dataFile: 'data/ca-02.js', title: 'Social by stage', question: "What do they post for each buyer's-journey stage?" },
+    { id: 'ca-03', area: 'ca', file: 'ca-03-hooks.html', dataFile: 'data/ca-03.js', title: 'Hooks and angles', question: 'What hooks and angles do they use?' },
+    { id: 'ca-04', area: 'ca', file: 'ca-04-ad-words.html', dataFile: 'data/ca-04.js', title: 'Ad words by stage', question: 'What words do their paid ads use at each awareness stage?' },
+    { id: 'ca-05', area: 'ca', file: 'ca-05-offers.html', dataFile: 'data/ca-05.js', title: 'Their offers', question: 'What offers do they make?' },
+    { id: 'ca-06', area: 'ca', file: 'ca-06-funnels.html', dataFile: 'data/ca-06.js', title: 'Funnels mapped', question: 'How do their funnels work, step by step?' },
+    { id: 'ca-07', area: 'ca', file: 'ca-07-media.html', dataFile: 'data/ca-07.js', title: 'Scroll-stopping media', question: 'What media stops the scroll?' },
+    { id: 'ca-08', area: 'ca', file: 'ca-08-channels.html', dataFile: 'data/ca-08.js', title: 'Distribution channels', question: 'Where do they distribute?' },
+    { id: 'of-01', area: 'offer', file: 'offer-01-statement.html', dataFile: 'data/of-01.js', title: 'Core offer', question: 'What do we offer, by what mechanism, and how does it work?' },
+    { id: 'of-02', area: 'offer', file: 'offer-02-building-blocks.html', dataFile: 'data/of-02.js', title: 'Headlines and benefits', question: 'What headlines, benefits and calls to action sell it?' },
+    { id: 'of-03', area: 'offer', file: 'offer-03-offer-drop.html', dataFile: 'data/of-03.js', title: 'Offer drop', question: 'What three messages introduce the offer?' },
+    { id: 'mc-mission', area: 'copy', file: 'copy-mission.html', dataFile: 'data/mc-mission.js', title: 'Mission statement', question: "Why does this business exist, in the customer's words?" },
+    { id: 'mc-pitch', area: 'copy', file: 'copy-pitch.html', dataFile: 'data/mc-pitch.js', title: 'Elevator pitch', question: 'How do you explain what you do in one sentence?' },
+    { id: 'mc-story', area: 'copy', file: 'copy-story.html', dataFile: 'data/mc-story.js', title: 'Marketing story', question: 'What story earns trust?' },
+    { id: 'mc-cta', area: 'copy', file: 'copy-cta.html', dataFile: 'data/mc-cta.js', title: 'Call to action', question: 'What are the three simple steps to get started?' },
+    { id: 'mc-journey', area: 'copy', file: 'copy-journey.html', dataFile: 'data/mc-journey.js', title: "Buyer's journey messaging", question: 'What do they think and need at each of the five stages?' },
+    { id: 'mc-story-ads', area: 'copy', file: 'copy-story-ads.html', dataFile: 'data/mc-story-ads.js', title: 'Story ads funnel', question: 'Which story ads move them from cold to hot?' },
+    { id: 'mc-landing', area: 'copy', file: 'copy-landing.html', dataFile: 'data/mc-landing.js', title: 'Sales landing page', question: 'How does the page turn a visitor into a lead?' },
+    { id: 'mc-posts', area: 'copy', file: 'copy-posts.html', dataFile: 'data/mc-posts.js', title: 'A week of posts', question: 'What seven posts speak to them across the stages?' },
+    { id: 'mc-emails', area: 'copy', file: 'copy-emails.html', dataFile: 'data/mc-emails.js', title: 'Welcome emails', question: 'How do we move a new contact from Problem Aware to Offer Aware?' }
+  ];
+
+  static VALID_FLAGS = new Set(['', 'inference', 'from your answers', 'estimate', 'unproven']);
+  static VALID_SOURCES = new Set(['research', 'answers', 'derived']);
+  static VALID_BLOCK_TYPES = new Set(['text', 'fields', 'list', 'cards', 'steps', 'table']);
+
+  static OLD_V02_HTML = /^(?:0\db?-[^/]+\.html|quotes\.html|marketing-[^/]+\.html)$/;
+  static OLD_V02_DATA = /^(?:0\db?\.js|mk-[^/]+\.js)$/;
+  static OLD_V02_MD = /^0\db?-[^/]+\.md$/;
+
+  static SLOTS = {
+    'mc-mission': ['PROBLEM', 'AUDIENCE', 'DESIRE', 'EMPATHY'],
+    'mc-pitch': ['AUDIENCE', 'DESIRE', 'PROBLEM', 'SOLUTION'],
+    'mc-story': ['COMPANY', 'DESIRE', 'SOLUTION_NEED', 'PROBLEM', 'PAIN', 'FEAR', 'BELIEF', 'AUTHORITY_SOLUTION'],
+    'mc-cta': ['RESULT', 'CONTACT', 'ACTION', 'DESIRE', 'PAIN']
+  };
+
+  static HEADLINE_VARS = [
+    'Audience', '#1 keyword', '#2 keyword', 'What you sell', 'What it is',
+    'Curiosity word', '#1 result', '#2 result', 'Magic-wand payoff',
+    'Pain to avoid', 'Roadblock (even if...)', 'Timeframe'
+  ];
+
+  static JOURNEY_LABELS = [
+    'Mindset', 'Info they need', 'Content to create',
+    'Content to test', 'Key terms', 'Where to advertise'
+  ];
+
+  static STORY_AD_STAGES = [
+    'Stage 1 · Cold: value',
+    'Stage 2 · Warm: lead magnet',
+    'Stage 3 · Hot: offer'
+  ];
+
+  static contentPages() { return Spec.PAGES.filter((p) => p.area !== ''); }
+  static pagesInArea(area) { return Spec.PAGES.filter((p) => p.area === area); }
+  static pageById(id) { return Spec.PAGES.find((p) => p.id === id) || null; }
+  static expectedScripts() {
+    return ['assets/site.js', 'data/map.js', 'data/marketing.js', ...Spec.contentPages().map((p) => p.dataFile)];
+  }
+  static commandFor(area) { return (area === 'bj' || area === 'ca') ? '/empathy-map' : '/marketing'; }
+}
 
 class Report {
   constructor() { this.errors = []; this.warnings = []; this.passes = 0; }
@@ -26,6 +124,10 @@ class Repo {
   exists(rel) { return existsSync(this.path(rel)); }
   read(rel) { return readFileSync(this.path(rel), 'utf8'); }
   json(rel) { return JSON.parse(this.read(rel)); }
+  listDir(rel) {
+    const abs = this.path(rel);
+    return existsSync(abs) ? readdirSync(abs) : [];
+  }
   files(dir = '.') {
     const out = [];
     const walk = (abs) => {
@@ -41,9 +143,47 @@ class Repo {
   }
 }
 
+class HtmlUtils {
+  static escape(value) {
+    return String(value == null ? '' : value)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  static decodeEntities(value) {
+    return String(value == null ? '' : value)
+      .replace(/&#39;|&apos;/g, "'")
+      .replace(/&quot;/g, '"')
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      .replace(/&amp;/g, '&');
+  }
+
+  static collapse(value) {
+    return String(value == null ? '' : value).replace(/\s+/g, ' ').trim();
+  }
+
+  static stripTags(value) {
+    return HtmlUtils.collapse(HtmlUtils.decodeEntities(String(value == null ? '' : value).replace(/<[^>]+>/g, ' ')));
+  }
+
+  static normalizeNav(navHtml) {
+    return String(navHtml || '')
+      .replace(/\s+aria-current="page"/g, '')
+      .replace(/\s+class="([^"]*)"/g, (_, cls) => {
+        const rest = cls.split(/\s+/).filter((c) => c && c !== 'active');
+        return rest.length ? ` class="${rest.join(' ')}"` : '';
+      })
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+}
+
 class ManifestChecks {
   static PLACEHOLDER = 'placeholder.invalid';
   static LEAD_HOST = 'https://free-ai-employee.praxeic.com/';
+  static PROMO = /\b(free|pricing|price|trial|discount|upgrade|sulla)\b/i;
+  static CODEX_PROMO = /\b(free|pricing|price|trial|discount|upgrade|sign up|sulla)\b/i;
   constructor(repo, report) { this.repo = repo; this.report = report; }
 
   run() {
@@ -72,8 +212,8 @@ class ManifestChecks {
     }
     const name = manifests[0].name;
     this.report.check(/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name || ''), `name "${name}" must be kebab-case`);
-    this.report.check(/^\d+\.\d+\.\d+/.test(manifests[0].version || ''), 'version must be semver');
-    this.report.check(!/\b(free|pricing|price|trial|discount|upgrade)\b/i.test(manifests[0].description || ''), 'description must not mention pricing or promotions');
+    this.report.check(/^\d+\.\d+\.\d+$/.test(manifests[0].version || ''), 'version must be semver');
+    this.report.check(!ManifestChecks.PROMO.test(manifests[0].description || ''), 'description must not mention pricing, promotions or Sulla');
   }
 
   leads(manifest, source, file) {
@@ -91,7 +231,7 @@ class ManifestChecks {
     const i = c.interface || {};
     const limits = { displayName: 30, shortDescription: 30, longDescription: 4000, developerName: 80 };
     for (const [k, max] of Object.entries(limits)) r.check(typeof i[k] === 'string' && i[k].length > 0 && i[k].length <= max, `interface.${k} required, <=${max} chars`);
-    r.check(!/\b(free|pricing|price|trial|discount|upgrade|sign up)\b/i.test([i.shortDescription, i.longDescription, ...(i.capabilities || []), ...(i.defaultPrompt || [])].join(' ')), 'codex interface text must not mention pricing or promotions');
+    r.check(!ManifestChecks.CODEX_PROMO.test([i.shortDescription, i.longDescription, ...(i.capabilities || []), ...(i.defaultPrompt || [])].join(' ')), 'codex interface text must not mention pricing, promotions or Sulla');
     r.check(Array.isArray(i.capabilities) && i.capabilities.length <= 20, 'interface.capabilities: array, <=20 items');
     const prompts = Array.isArray(i.defaultPrompt) ? i.defaultPrompt : [];
     r.check(prompts.length <= 3 && prompts.every((s) => s.length <= 128), 'interface.defaultPrompt: <=3, <=128 chars');
@@ -108,6 +248,8 @@ class ManifestChecks {
     this.report.check(entry.source === './', 'Claude marketplace source must be "./"');
     this.report.check(entry.version === portable.version, 'Claude marketplace version must match plugin version');
     this.report.check(Boolean(mk.metadata && mk.metadata.version === portable.version), 'Claude marketplace metadata.version must match plugin version');
+    this.report.check(!ManifestChecks.PROMO.test(entry.description || ''), 'Claude marketplace plugin description must not mention pricing, promotions or Sulla');
+    this.report.check(!ManifestChecks.PROMO.test((mk.metadata && mk.metadata.description) || ''), 'Claude marketplace metadata description must not mention pricing, promotions or Sulla');
   }
 
   codexMarketplace(mk, portable) {
@@ -136,14 +278,14 @@ class ManifestChecks {
 class SkillChecks {
   static EXPECTED = ['empathy-map', 'empathy-map-ask', 'marketing'];
   static URL = /(https?:\/\/|\bwww\.|\b[a-z0-9-]+\.(com|io|net|org|ai|app|dev)\b)/i;
-  static PROMO = /(praxeic|free-ai-employee|utm_|ai employee|sign up|subscribe|discount|pricing plan|upgrade)/i;
+  static PROMO = /(praxeic|free-ai-employee|utm_|ai employee|sign up|subscribe|discount|pricing plan|upgrade|\bsulla\b)/i;
   constructor(repo, report) { this.repo = repo; this.report = report; }
 
   run() {
     const r = this.report;
     r.check(!this.repo.exists('hooks') && !this.repo.exists('hooks.json') && !this.repo.exists('.claude-plugin/hooks.json'), 'no hooks allowed');
     r.check(!this.repo.exists('.mcp.json') && !this.repo.exists('.app.json'), 'no MCP servers or apps allowed');
-    const skills = readdirSync(this.repo.path('skills')).filter((d) => this.repo.exists(`skills/${d}/SKILL.md`)).sort();
+    const skills = this.repo.listDir('skills').filter((d) => this.repo.exists(`skills/${d}/SKILL.md`)).sort();
     const expected = [...SkillChecks.EXPECTED].sort();
     r.check(
       skills.length === expected.length && expected.every((s, i) => skills[i] === s),
@@ -168,23 +310,33 @@ class SkillChecks {
     const lines = this.repo.read(file).split('\n');
     lines.forEach((line, i) => {
       this.report.check(!SkillChecks.URL.test(line), `${file}:${i + 1} contains a URL or domain (not allowed in skill instructions)`);
-      this.report.check(!SkillChecks.PROMO.test(line), `${file}:${i + 1} contains promotional text`);
+      this.report.check(!SkillChecks.PROMO.test(line), `${file}:${i + 1} contains promotional or forbidden text`);
     });
   }
 }
 
 class SiteRenderer {
+  static PRIORITY_DATA = ['map.js', 'marketing.js'];
   constructor(siteDir) { this.siteDir = siteDir; }
+
+  orderedDataFiles(dataDir) {
+    const all = readdirSync(dataDir).filter((x) => x.endsWith('.js')).sort();
+    const out = [];
+    for (const name of SiteRenderer.PRIORITY_DATA) if (all.includes(name)) out.push(name);
+    for (const name of all) if (!SiteRenderer.PRIORITY_DATA.includes(name)) out.push(name);
+    return out;
+  }
 
   load(extraData) {
     const ctx = { console };
     ctx.globalThis = ctx;
     vm.createContext(ctx);
-    vm.runInContext(readFileSync(join(this.siteDir, 'assets/site.js'), 'utf8'), ctx, { filename: 'site.js' });
+    vm.runInContext(readFileSync(join(this.siteDir, 'assets/site.js'), 'utf8'), ctx, { filename: 'assets/site.js' });
     const dataDir = join(this.siteDir, 'data');
     if (existsSync(dataDir)) {
-      for (const f of readdirSync(dataDir).filter((x) => x.endsWith('.js')).sort())
+      for (const f of this.orderedDataFiles(dataDir)) {
         vm.runInContext(readFileSync(join(dataDir, f), 'utf8'), ctx, { filename: `data/${f}` });
+      }
     }
     if (extraData) vm.runInContext(extraData, ctx, { filename: 'fixture.js' });
     return ctx;
@@ -246,55 +398,306 @@ class QuotePhraseScanner {
   }
 }
 
-class MarketingTemplateChecks {
-  static IDS = ['mission', 'pitch', 'story', 'cta', 'icp', 'journey', 'ad', 'landing', 'social', 'emails'];
-  static STAGES = ['Totally Unaware', 'Problem Aware', 'Solution Aware', 'Niche Aware', 'Offer Aware'];
+class TextAuditor {
+  static INLINE_REF = /\(([a-z]{2}-[a-z0-9-]+)\s+(Q\d+)\)/g;
+  static BANNED = /(praxeic|\bsulla\b|ai\s+employee|utm_|free-ai-employee)/i;
+  static STATS = [
+    { name: 'percentage (%)', re: /%/ },
+    { name: 'multiplier (Nx/N×)', re: /\b\d+(?:\.\d+)?[x×]\b/i },
+    { name: 'dollar amount ($N)', re: /\$\s*\d/ },
+    { name: 'customer/user count', re: /\b\d[\d,.]*\+?\s+(?:customers?|clients?|people|users?)\b/i }
+  ];
+
+  constructor(report, scanner) {
+    this.report = report;
+    this.scanner = scanner;
+  }
+
+  checkInlineRefs(itemLabel, text, quoteIndex) {
+    const found = [];
+    for (const m of String(text || '').matchAll(TextAuditor.INLINE_REF)) {
+      const ref = `${m[1]} ${m[2]}`;
+      this.report.check(quoteIndex.has(ref), `${itemLabel}: inline ref "(${ref})" does not resolve to any quote`);
+      if (quoteIndex.has(ref)) found.push(ref);
+    }
+    return found;
+  }
+
+  audit(itemLabel, text, opts) {
+    const r = this.report;
+    const { quoteIndex, citedRefs, fallbackSources, checkBannedAndStats } = opts;
+    const inlineRefs = this.checkInlineRefs(itemLabel, text, quoteIndex);
+
+    if (checkBannedAndStats) {
+      const banned = TextAuditor.BANNED.exec(text);
+      r.check(!banned, `${itemLabel}: contains banned term "${banned && banned[0]}"`);
+    }
+
+    const scanned = this.scanner.scan(text);
+    r.check(!scanned.oddStraightQuotes, `${itemLabel}: odd count of straight double quotes`);
+
+    if (checkBannedAndStats) {
+      for (const stat of TextAuditor.STATS) {
+        const m = stat.re.exec(scanned.outside);
+        r.check(!m, `${itemLabel}: contains unquoted ${stat.name} "${m && m[0]}"`);
+      }
+    }
+
+    if (scanned.phrases.length > 0) {
+      const refPool = [...new Set([...(citedRefs || []), ...inlineRefs])];
+      const citedTexts = refPool
+        .filter((ref) => quoteIndex.has(ref))
+        .map((ref) => this.scanner.normalize(quoteIndex.get(ref).text));
+      const sources = citedTexts.length > 0 ? citedTexts : (fallbackSources || []);
+      for (const rawPhrase of scanned.phrases) {
+        const normPhrase = this.scanner.normalize(rawPhrase);
+        r.check(
+          normPhrase.length > 0 && sources.some((src) => src.includes(normPhrase)),
+          `${itemLabel}: quoted phrase "${rawPhrase}" does not appear verbatim in any cited quote`
+        );
+      }
+    }
+  }
+}
+
+class SitePageChecks {
   constructor(repo, report) { this.repo = repo; this.report = report; }
 
-  run(templateRel, ctx) {
-    const r = this.report, kit = ctx.EmpathySiteKit;
-    const mk = kit.MARKETING;
-    r.check(
-      Array.isArray(mk) && mk.length === MarketingTemplateChecks.IDS.length &&
-      MarketingTemplateChecks.IDS.every((id, i) => mk[i] && mk[i].id === id && mk[i].pageId === `mk-${id}` && mk[i].file === `marketing-${id}.html` && mk[i].dataFile === `data/mk-${id}.js`),
-      'EmpathySiteKit.MARKETING must list the 10 marketing pages in nav order'
-    );
-    const stages = kit.STAGES;
-    r.check(
-      Array.isArray(stages) && stages.length === MarketingTemplateChecks.STAGES.length &&
-      MarketingTemplateChecks.STAGES.every((s, i) => stages[i] === s),
-      'EmpathySiteKit.STAGES must list the 5 awareness stages in order'
-    );
-    r.check(typeof kit.LandingPage === 'function', 'EmpathySiteKit.LandingPage must be exported');
-    const mkPages = (kit.PAGES || []).filter((p) => p.group === 'marketing');
-    r.check(mkPages.length === MarketingTemplateChecks.IDS.length, `EmpathySiteKit.PAGES must include 10 entries with group "marketing" (found ${mkPages.length})`);
+  checkShell(siteRel, page, label, allowMissingData) {
+    const r = this.report;
+    const fileRel = join(siteRel, page.file);
+    if (!r.check(this.repo.exists(fileRel), `${label}: ${page.file} is missing`)) return;
+    const html = this.repo.read(fileRel);
+    const bodyMatch = /<body\b[^>]*\bdata-page="([^"]*)"/i.exec(html);
+    r.check(Boolean(bodyMatch && bodyMatch[1] === page.id), `${label}: ${page.file} must have <body data-page="${page.id}">`);
 
-    for (const id of MarketingTemplateChecks.IDS) {
-      r.check(this.repo.exists(`${templateRel}/marketing-${id}.html`), `template missing marketing-${id}.html`);
-      r.check(!this.repo.exists(`${templateRel}/data/mk-${id}.js`), `template must NOT ship data/mk-${id}.js`);
-    }
-    r.check(!this.repo.exists(`${templateRel}/data/marketing.js`), 'template must NOT ship data/marketing.js');
-    r.check(!this.repo.exists(`${templateRel}/landing.html`), 'template must NOT ship landing.html');
+    const scripts = [...html.matchAll(/<script\b[^>]*\bsrc="([^"]*)"[^>]*>/gi)].map((m) => m[1]);
+    const expected = Spec.expectedScripts();
+    const sameOrder = scripts.length === expected.length && expected.every((s, i) => scripts[i] === s);
+    r.check(sameOrder, `${label}: ${page.file} script order must match SPEC v2 (${expected.length} scripts; found ${scripts.length})`);
 
-    const site = new kit.EmpathySite(ctx.EmpathyMap, {});
-    for (const id of MarketingTemplateChecks.IDS) {
-      const html = site.render(`mk-${id}`);
-      r.check(html.includes('Not built yet'), `template: unbuilt mk-${id} must render "Not built yet"`);
+    const refs = [...html.matchAll(/\b(?:src|href)="([^"]*)"/gi)].map((x) => x[1]);
+    r.check(refs.every((u) => !/^(https?:)?\/\//i.test(u)), `${label}: ${page.file} loads something from the network`);
+    r.check(!/@import|<iframe|<object|<embed/i.test(html), `${label}: ${page.file} has embedded external content`);
+    const nonData = refs.filter((u) => !u.startsWith('data:') && !(allowMissingData && u.startsWith('data/')));
+    r.check(nonData.every((u) => this.repo.exists(join(siteRel, u))), `${label}: ${page.file} references a missing local asset`);
+  }
+
+  checkRendered(siteRel, label, ctx) {
+    const r = this.report;
+    let rendered;
+    try { rendered = new SiteRenderer(this.repo.path(siteRel)).pages(ctx); }
+    catch (e) { r.error(`${label}: render threw: ${e.message}`); return null; }
+
+    const expectedFiles = Spec.PAGES.map((p) => p.file);
+    const expectedHeadings = Spec.AREAS.map((a) => a.navHeading);
+    let baselineNav = null;
+
+    for (const { page, html } of rendered) {
+      r.check(html.split(Spec.CREDIT_TEXT).length - 1 === 1, `${label}: ${page.file} must show the footer credit text exactly once`);
+      r.check(html.split(Spec.CREDIT_URL).length - 1 === 1, `${label}: ${page.file} must link the footer credit URL exactly once`);
+
+      const navMatch = /<nav\b[^>]*>[\s\S]*?<\/nav>/i.exec(html);
+      if (r.check(Boolean(navMatch), `${label}: ${page.file} must contain a <nav>`)) {
+        const navHtml = navMatch[0];
+        const normNav = HtmlUtils.normalizeNav(navHtml);
+        if (baselineNav === null) {
+          baselineNav = normNav;
+          const navLinks = [...navHtml.matchAll(/<a\b[^>]*\bhref="([^"#]+)(?:#[^"]*)?"[^>]*>/gi)].map((m) => m[1]);
+          const uniqueLinks = new Set(navLinks);
+          r.check(navLinks.length === uniqueLinks.size, `${label}: nav contains duplicate links`);
+          r.check(
+            navLinks.length === expectedFiles.length && expectedFiles.every((f, i) => navLinks[i] === f),
+            `${label}: nav must list overview + 34 pages in exact SPEC v2 order (found ${navLinks.length})`
+          );
+
+          const navWithoutLinks = navHtml.replace(/<a\b[^>]*>[\s\S]*?<\/a>/gi, ' ');
+          const navHeadingsUpper = HtmlUtils.stripTags(navWithoutLinks).toUpperCase();
+          let lastPos = -1;
+          for (const heading of expectedHeadings) {
+            const pos = navHeadingsUpper.indexOf(heading, lastPos + 1);
+            r.check(pos !== -1, `${label}: nav missing group heading "${heading}" in order`);
+            if (pos !== -1) lastPos = pos;
+          }
+        } else {
+          r.check(normNav === baselineNav, `${label}: ${page.file} nav differs from ${rendered[0].page.file}`);
+        }
+      }
+
+      const localLinks = [...html.matchAll(/href="([^"#]+)(?:#[^"]*)?"/gi)]
+        .map((x) => x[1])
+        .filter((u) => !/^https?:\/\//i.test(u) && !u.startsWith('data:'));
+      r.check(
+        localLinks.every((u) => expectedFiles.includes(u) || u === 'landing.html'),
+        `${label}: ${page.file} has a broken local link (${localLinks.filter((u) => !expectedFiles.includes(u) && u !== 'landing.html').join(', ')})`
+      );
     }
+
+    return new Map(rendered.map((x) => [x.page.id, x.html]));
+  }
+}
+
+class TemplateChecks {
+  static TEMPLATE = 'skills/empathy-map/site-template';
+  constructor(repo, report) {
+    this.repo = repo;
+    this.report = report;
+    this.pageChecks = new SitePageChecks(repo, report);
+  }
+
+  run() {
+    const t = TemplateChecks.TEMPLATE, r = this.report;
+    if (!r.check(this.repo.exists(`${t}/assets/site.js`), 'site template assets/site.js missing')) return;
+    r.check(this.repo.exists(`${t}/assets/site.css`), 'site template assets/site.css missing');
+
+    this.checkOfflineAssets(t);
+    this.checkShellInventory(t);
+
+    let ctx;
+    try { ctx = new SiteRenderer(this.repo.path(t)).load(); r.check(true, ''); }
+    catch (e) { r.error(`template: site.js failed to load: ${e.message}`); return; }
+
+    if (!this.checkPinnedApi(ctx)) return;
+    const htmlByPage = this.pageChecks.checkRendered(t, 'template', ctx);
+    if (htmlByPage) this.checkUnbuiltPages(htmlByPage);
+    this.checkEscaping(t);
+  }
+
+  checkOfflineAssets(t) {
+    const r = this.report;
+    const js = this.repo.read(`${t}/assets/site.js`);
+    const css = this.repo.read(`${t}/assets/site.css`);
+    r.check(!/\b(fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon|importScripts)\b|import\(/.test(js), 'site.js must make no network requests');
+    r.check(!/url\(|@import|@font-face/i.test(css), 'site.css must load no fonts or images');
+    const urls = [...js.matchAll(/https?:\/\/[^\s'"`)]+/g)].map((x) => x[0]);
+    r.check(urls.length === 1 && urls[0] === Spec.CREDIT_URL, `site.js must contain exactly one URL, the footer credit (found ${urls.length})`);
+  }
+
+  checkShellInventory(t) {
+    const r = this.report;
+    const htmlFiles = this.repo.files(t).filter((f) => f.endsWith('.html')).map((f) => relative(t, f)).sort();
+    const expectedHtml = Spec.PAGES.map((p) => p.file).sort();
+    r.check(
+      htmlFiles.length === expectedHtml.length && expectedHtml.every((f, i) => htmlFiles[i] === f),
+      `template must have exact 35 SPEC v2 shells (found ${htmlFiles.length}; extra: [${htmlFiles.filter((f) => !expectedHtml.includes(f)).join(', ')}]; missing: [${expectedHtml.filter((f) => !htmlFiles.includes(f)).join(', ')}])`
+    );
+    for (const f of htmlFiles) {
+      r.check(!Spec.OLD_V02_HTML.test(basename(f)), `template must not contain old v0.2 shell ${f}`);
+      r.check(basename(f) !== 'landing.html', 'template must not ship landing.html');
+    }
+
+    const dataJs = this.repo.files(`${t}/data`).filter((f) => f.endsWith('.js'));
+    r.check(dataJs.length === 0, `template must ship NO data/*.js stubs (found ${dataJs.join(', ')})`);
+
+    for (const page of Spec.PAGES) {
+      this.pageChecks.checkShell(t, page, 'template', true);
+    }
+  }
+
+  checkPinnedApi(ctx) {
+    const r = this.report, kit = ctx.EmpathySiteKit, store = ctx.EmpathyMap;
+    const hasCore = r.check(Boolean(kit && store), 'site.js must expose EmpathySiteKit and EmpathyMap');
+    if (!hasCore) return false;
+
+    for (const fn of ['overview', 'marketing', 'page']) {
+      r.check(typeof store[fn] === 'function', `EmpathyMap.${fn} must be a function`);
+    }
+    for (const cls of ['MapStore', 'EmpathySite', 'LandingPage', 'Html']) {
+      r.check(typeof kit[cls] === 'function', `EmpathySiteKit.${cls} must be exported`);
+    }
+    r.check(
+      Boolean(kit.CREDIT && kit.CREDIT.href === Spec.CREDIT_URL && kit.CREDIT.text === Spec.CREDIT_TEXT),
+      'EmpathySiteKit.CREDIT must preserve exact Praxeic footer text and URL'
+    );
+    r.check(
+      Array.isArray(kit.AREAS) && kit.AREAS.length === Spec.AREAS.length &&
+      Spec.AREAS.every((a, i) => kit.AREAS[i] && kit.AREAS[i].id === a.id && kit.AREAS[i].title === a.title),
+      'EmpathySiteKit.AREAS must match the 4 areas in SPEC v2 section 6'
+    );
+    r.check(
+      Array.isArray(kit.STAGES) && kit.STAGES.length === Spec.STAGES.length &&
+      Spec.STAGES.every((s, i) => kit.STAGES[i] === s),
+      'EmpathySiteKit.STAGES must match the 5 awareness stages in order'
+    );
+    const pagesOk = Array.isArray(kit.PAGES) && kit.PAGES.length === Spec.PAGES.length &&
+      Spec.PAGES.every((p, i) => {
+        const g = kit.PAGES[i];
+        return g && g.id === p.id && g.area === p.area && g.file === p.file && g.title === p.title && g.question === p.question && (!p.area || g.dataFile === p.dataFile);
+      });
+    r.check(pagesOk, 'EmpathySiteKit.PAGES must match overview + 34 SPEC v2 pages in table order');
+    return pagesOk;
+  }
+
+  checkUnbuiltPages(htmlByPage) {
+    const r = this.report;
+    for (const page of Spec.contentPages()) {
+      const html = htmlByPage.get(page.id) || '';
+      const cmd = Spec.commandFor(page.area);
+      r.check(html.includes('Not built yet'), `template: unbuilt ${page.id} must render "Not built yet"`);
+      r.check(html.includes(cmd), `template: unbuilt ${page.id} must mention ${cmd}`);
+    }
+  }
+
+  checkEscaping(t) {
+    const payload = '<img src=x onerror=alert(1)><script>alert(1)</script><b>x</b>';
+    const fixture = [
+      `EmpathyMap.overview(${JSON.stringify({
+        audience: payload, business: payload, industry: payload, offer: payload, created: '2026-12-27',
+        intro: payload, areas: { bj: payload, ca: payload }, method: payload, gaps: [payload]
+      })});`,
+      `EmpathyMap.marketing(${JSON.stringify({
+        business: payload, audience: payload, industry: payload, offer: payload, contact: payload,
+        source: 'map', created: '2026-12-27', areas: { offer: payload, copy: payload }, answers: []
+      })});`,
+      `EmpathyMap.page(${JSON.stringify({
+        id: 'bj-05', built: '2026-12-27', source: 'research',
+        statement: { text: payload, flag: '' },
+        quotes: [{ id: 'Q01', text: payload, url: 'javascript:alert(1)', platform: payload, author: payload, date: '2026-12-27', context: payload }],
+        quoteRefs: [], answerKeys: [],
+        explore: [{ text: payload, quoteRefs: ['bj-05 Q01'] }],
+        blocks: [
+          { type: 'text', heading: payload, text: payload, flag: '' },
+          { type: 'fields', heading: payload, items: [{ label: payload, text: payload, flag: '', quoteRefs: ['bj-05 Q01'] }] },
+          { type: 'list', heading: payload, items: [{ text: payload, tag: payload, flag: '', quoteRefs: ['bj-05 Q01'] }] },
+          { type: 'cards', heading: payload, items: [{ title: payload, tag: payload, body: payload, meta: payload, flag: '', quoteRefs: ['bj-05 Q01'], links: [{ label: payload, url: 'javascript:alert(1)' }] }] },
+          { type: 'steps', heading: payload, items: [{ label: payload, text: payload, url: 'javascript:alert(1)', flag: '', quoteRefs: ['bj-05 Q01'] }] },
+          { type: 'table', heading: payload, columns: [payload], rows: [[payload]] }
+        ],
+        notes: [payload]
+      })});`,
+      `EmpathyMap.page(${JSON.stringify({
+        id: 'mc-landing', built: '2026-12-27', source: 'derived',
+        statement: { text: payload, flag: '' },
+        quotes: [], quoteRefs: ['bj-05 Q01'], answerKeys: [],
+        explore: [{ text: payload, quoteRefs: [] }], blocks: [], notes: [payload],
+        landing: {
+          headline: payload, subhead: payload, story: [payload], proof: ['bj-05 Q01'],
+          objections: [{ stage: 'Problem Aware', objection: payload, answer: payload, quoteRefs: ['bj-05 Q01'], flag: '' }],
+          offer: { heading: payload, text: payload },
+          cta: { heading: payload, steps: [payload, payload, payload], button: payload },
+          form: { fields: [{ name: 'email', label: payload, type: 'email' }], button: payload },
+          connectNote: `${payload} --> <script>alert(2)</script>`
+        }
+      })});`
+    ].join('\n');
+
+    const ctx = new SiteRenderer(this.repo.path(t)).load(fixture);
+    const siteHtml = new SiteRenderer('').pages(ctx).map((x) => x.html).join('');
+    const landingHtml = new ctx.EmpathySiteKit.LandingPage(ctx.EmpathyMap).render().replace(/<!--[\s\S]*?-->/g, '');
+    const combined = siteHtml + landingHtml;
+    this.report.check(!/<img|<script|<b>x|href="javascript:/i.test(combined), 'template: all page, block, quote and landing HTML must be escaped and javascript: URLs dropped');
   }
 }
 
 class LandingPageChecks {
   constructor(repo, report) { this.repo = repo; this.report = report; }
 
-  escapeHtml(value) {
-    return String(value == null ? '' : value)
-      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-  }
-
-  collapse(value) {
-    return String(value == null ? '' : value).replace(/\s+/g, ' ').trim();
+  findPos(haystack, needle, from = 0) {
+    const raw = HtmlUtils.collapse(needle);
+    const esc = HtmlUtils.collapse(HtmlUtils.escape(needle));
+    const p1 = haystack.indexOf(esc, from);
+    if (p1 !== -1) return p1;
+    return haystack.indexOf(raw, from);
   }
 
   run(siteRel, label, ctx, landingData) {
@@ -308,24 +711,83 @@ class LandingPageChecks {
     const extSrcs = srcs.filter((u) => /^(https?:)?\/\//i.test(u));
     const extHrefs = hrefs.filter((u) => /^(https?:)?\/\//i.test(u));
 
-    r.check(extSrcs.length === 0, `${label}: landing.html must have no http(s) src (found ${extSrcs.join(', ')})`);
-    r.check(
-      extHrefs.every((u) => u === SiteChecks.CTA_URL),
-      `${label}: landing.html may only link the footer credit URL externally (found ${extHrefs.filter((u) => u !== SiteChecks.CTA_URL).join(', ')})`
-    );
+    r.check(extSrcs.length === 0, `${label}: landing.html must have zero http(s) src (found ${extSrcs.join(', ')})`);
+    r.check(extHrefs.length === 0, `${label}: landing.html must have zero http(s) href (found ${extHrefs.join(', ')})`);
     r.check(!/@import|@font-face|<iframe|<object|<embed|url\(\s*['"]?(?:https?:)?\/\//i.test(html), `${label}: landing.html must not load external fonts, styles or embeds`);
-    r.check(/<form\b/i.test(html), `${label}: landing.html must contain a <form>`);
     r.check(!/<script\b/i.test(html), `${label}: landing.html must not contain <script>`);
+    r.check(!/<nav\b/i.test(html), `${label}: landing.html must not contain site <nav>`);
+    r.check(/<style\b/i.test(html), `${label}: landing.html must use inline <style>`);
     r.check(/<meta\b[^>]*name=["']viewport["']/i.test(html), `${label}: landing.html needs a viewport meta tag`);
-    r.check(html.split(SiteChecks.CTA).length - 1 === 1, `${label}: landing.html must show the footer credit text exactly once`);
-    r.check(html.split(SiteChecks.CTA_URL).length - 1 === 1, `${label}: landing.html must link the footer credit URL exactly once`);
-    r.check(!/\b(testimonials?|our customers)\b/i.test(html), `${label}: landing.html must not use "testimonial" or "our customers" wording`);
 
-    if (landingData && typeof landingData.connectNote === 'string' && landingData.connectNote.trim()) {
-      const flatHtml = this.collapse(html);
-      const rawNote = this.collapse(landingData.connectNote);
-      const escNote = this.collapse(this.escapeHtml(landingData.connectNote));
-      r.check(flatHtml.includes(rawNote) || flatHtml.includes(escNote), `${label}: landing.html must include the connectNote`);
+    r.check(!html.includes(Spec.CREDIT_TEXT) && !html.includes(Spec.CREDIT_URL), `${label}: landing.html must NOT include the footer credit`);
+    const bannedBrand = TextAuditor.BANNED.exec(html);
+    r.check(!bannedBrand, `${label}: landing.html contains banned term "${bannedBrand && bannedBrand[0]}"`);
+    const bannedWord = /\b(testimonials?|our customers|reviews)\b/i.exec(html);
+    r.check(!bannedWord, `${label}: landing.html must not use "${bannedWord && bannedWord[0]}"`);
+
+    const formMatch = /<form\b([^>]*)>/i.exec(html);
+    r.check(Boolean(formMatch), `${label}: landing.html must contain a <form>`);
+    if (formMatch) {
+      r.check(!/\baction\s*=/i.test(formMatch[1]), `${label}: landing.html <form> must not set an action attribute`);
+    }
+
+    const bodyMatch = /<body\b[^>]*>([\s\S]*)<\/body>/i.exec(html);
+    const bodyHtml = bodyMatch ? bodyMatch[1] : html;
+    const flatBody = HtmlUtils.collapse(bodyHtml);
+    const visibleBody = HtmlUtils.collapse(bodyHtml.replace(/<!--[\s\S]*?-->/g, ' '));
+
+    if (landingData && typeof landingData === 'object') {
+      const hasProof = Array.isArray(landingData.proof) && landingData.proof.length > 0;
+      if (hasProof) {
+        r.check(visibleBody.includes('In their own words'), `${label}: landing.html must show proof heading "In their own words"`);
+      }
+
+      const checkpoints = [];
+      if (landingData.headline) checkpoints.push({ name: 'headline', text: landingData.headline });
+      if (landingData.subhead) checkpoints.push({ name: 'subhead', text: landingData.subhead });
+      const firstStory = Array.isArray(landingData.story) ? landingData.story.find((s) => typeof s === 'string' && s.trim()) : '';
+      if (firstStory) checkpoints.push({ name: 'story', text: firstStory });
+      if (hasProof) checkpoints.push({ name: 'proof ("In their own words")', text: 'In their own words' });
+      const firstObj = Array.isArray(landingData.objections) && landingData.objections[0];
+      if (firstObj && firstObj.objection) checkpoints.push({ name: 'objections', text: firstObj.objection });
+      if (landingData.offer && landingData.offer.heading) checkpoints.push({ name: 'offer', text: landingData.offer.heading });
+      if (landingData.cta && landingData.cta.heading) checkpoints.push({ name: 'cta', text: landingData.cta.heading });
+      checkpoints.push({ name: 'form', literal: '<form' });
+      checkpoints.push({ name: 'Before you publish note', literal: 'Before you publish' });
+
+      let cursor = -1;
+      for (const cp of checkpoints) {
+        const pos = cp.literal
+          ? visibleBody.toLowerCase().indexOf(cp.literal.toLowerCase(), cursor + 1)
+          : this.findPos(visibleBody, cp.text, cursor + 1);
+        r.check(pos !== -1, `${label}: landing.html section "${cp.name}" missing or out of order`);
+        if (pos !== -1) cursor = pos;
+      }
+
+      if (landingData.form && Array.isArray(landingData.form.fields)) {
+        for (const f of landingData.form.fields) {
+          if (f && f.name) {
+            r.check(new RegExp(`name=["']${f.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}["']`, 'i').test(html), `${label}: landing.html form missing field "${f.name}"`);
+          }
+        }
+      }
+
+      if (typeof landingData.connectNote === 'string' && landingData.connectNote.trim()) {
+        const comments = [...flatBody.matchAll(/<!--([\s\S]*?)-->/g)].map((m) => HtmlUtils.collapse(m[1]));
+        const noteSafe = HtmlUtils.collapse(HtmlUtils.escape(landingData.connectNote).replace(/-{2,}/g, ' - ').replace(/^-|-$/g, ''));
+        const noteRaw = HtmlUtils.collapse(landingData.connectNote);
+        const noteEsc = HtmlUtils.collapse(HtmlUtils.escape(landingData.connectNote));
+        r.check(
+          comments.some((c) => c.includes(noteSafe) || c.includes(noteRaw) || c.includes(noteEsc)),
+          `${label}: landing.html must include connectNote inside an HTML comment`
+        );
+        r.check(
+          visibleBody.includes(noteRaw) || visibleBody.includes(noteEsc),
+          `${label}: landing.html must include connectNote in the visible "Before you publish" note`
+        );
+      }
+    } else {
+      r.check(visibleBody.toLowerCase().includes('before you publish'), `${label}: landing.html must include a visible "Before you publish" note`);
     }
 
     if (ctx.EmpathySiteKit && typeof ctx.EmpathySiteKit.LandingPage === 'function') {
@@ -342,440 +804,638 @@ class LandingPageChecks {
   }
 }
 
-class MarketingChecks {
-  static IDS = MarketingTemplateChecks.IDS;
-  static STAGES = MarketingTemplateChecks.STAGES;
-  static VALID_FLAGS = new Set(['', 'inference', 'from your answers', 'estimate', 'unproven']);
-  static SLOTS = {
-    mission: ['PROBLEM', 'AUDIENCE', 'DESIRE', 'EMPATHY'],
-    pitch: ['AUDIENCE', 'DESIRE', 'PROBLEM', 'SOLUTION'],
-    story: ['COMPANY', 'DESIRE', 'SOLUTION_NEED', 'PROBLEM', 'PAIN', 'FEAR', 'BELIEF', 'AUTHORITY_SOLUTION'],
-    cta: ['RESULT', 'CONTACT', 'ACTION', 'DESIRE', 'PAIN'],
-    icp: ['NAME', 'GEO', 'AGE', 'INCOME', 'JOB', 'EXPERIENCE', 'SITUATION', 'PROBLEM', 'CONVERSION_INFO'],
-    ad: ['PROBLEM', 'LOSS', 'PAIN', 'BELIEF', 'SOLUTION']
-  };
-  static JOURNEY_FIELDS = ['mindset', 'info', 'create', 'test', 'terms', 'where'];
-  static BANNED = /(praxeic|\bsulla\b|ai\s+employee|utm_|free-ai-employee)/i;
-  static STATS = [
-    { name: 'percentage (%)', re: /%/ },
-    { name: 'multiplier (Nx/N×)', re: /\b\d+(?:\.\d+)?[x×]\b/i },
-    { name: 'dollar amount ($N)', re: /\$\s*\d/ },
-    { name: 'customer/user count', re: /\b\d[\d,.]*\+?\s+(?:customers?|clients?|people|users?)\b/i }
-  ];
+class PageDataChecks {
+  constructor(report, scanner) {
+    this.report = report;
+    this.scanner = scanner;
+    this.auditor = new TextAuditor(report, scanner);
+  }
 
+  nonEmpty(v) { return typeof v === 'string' && v.trim().length > 0; }
+  isHttpUrl(v) { return typeof v === 'string' && /^https?:\/\/\S+$/i.test(v.trim()); }
+
+  exactArray(got, want) {
+    return Array.isArray(got) && got.length === want.length && want.every((w, i) => got[i] === w);
+  }
+
+  checkFlag(itemLabel, flag) {
+    const val = flag == null ? '' : flag;
+    this.report.check(typeof val === 'string' && Spec.VALID_FLAGS.has(val), `${itemLabel}: invalid flag "${val}"`);
+    return val;
+  }
+
+  checkRefs(itemLabel, refs, quoteIndex) {
+    const r = this.report;
+    if (refs == null) return [];
+    if (!r.check(Array.isArray(refs), `${itemLabel}: quoteRefs must be an array`)) return [];
+    const valid = [];
+    for (const ref of refs) {
+      const ok = typeof ref === 'string' && quoteIndex.has(ref.trim());
+      r.check(ok, `${itemLabel}: quoteRef "${ref}" does not resolve to any quote`);
+      if (ok) valid.push(ref.trim());
+    }
+    return valid;
+  }
+
+  buildQuoteIndex(pages, label) {
+    const r = this.report;
+    const index = new Map();
+    for (const [pageId, d] of Object.entries(pages || {})) {
+      if (!d || typeof d !== 'object') continue;
+      if (d.quotes == null) continue;
+      if (!r.check(Array.isArray(d.quotes), `${label}: ${pageId} quotes must be an array`)) continue;
+      const seenLocal = new Set();
+      for (const q of d.quotes) {
+        const qLabel = `${label}: ${pageId} quote ${q && q.id || '?'}`;
+        if (!r.check(Boolean(q && typeof q === 'object'), `${qLabel}: must be an object`)) continue;
+        r.check(typeof q.id === 'string' && /^Q\d{2,}$/.test(q.id), `${qLabel}: id must match Q01..`);
+        r.check(!seenLocal.has(q.id), `${qLabel}: duplicate quote id "${q.id}" on page ${pageId}`);
+        seenLocal.add(q.id);
+        r.check(this.nonEmpty(q.text), `${qLabel}: text must be non-empty`);
+        r.check(this.isHttpUrl(q.url), `${qLabel}: url must be http(s)`);
+        r.check(this.nonEmpty(q.platform), `${qLabel}: platform must be non-empty`);
+        r.check(this.nonEmpty(q.date), `${qLabel}: date must be non-empty`);
+        index.set(`${pageId} ${q.id}`, Object.assign({ pageId }, q));
+      }
+    }
+    return index;
+  }
+
+  checkOverview(label, data) {
+    const r = this.report;
+    if (!r.check(Boolean(data && typeof data === 'object'), `${label}: data/map.js did not register overviewData`)) return;
+    for (const k of ['audience', 'business', 'industry', 'offer', 'created', 'intro', 'method']) {
+      r.check(this.nonEmpty(data[k]), `${label}: data/map.js "${k}" must be non-empty`);
+    }
+    r.check(Boolean(data.areas && this.nonEmpty(data.areas.bj) && this.nonEmpty(data.areas.ca)), `${label}: data/map.js areas.bj and areas.ca must be non-empty`);
+    if (data.gaps != null) {
+      r.check(Array.isArray(data.gaps) && data.gaps.every((g) => this.nonEmpty(g)), `${label}: data/map.js gaps must be an array of non-empty strings`);
+    }
+  }
+
+  checkMarketingOverview(label, data, quoteIndex) {
+    const r = this.report;
+    if (!r.check(Boolean(data && typeof data === 'object'), `${label}: data/marketing.js did not register marketingData`)) return { answerKeys: new Set(), answerTexts: [] };
+    r.check(data.source === 'map' || data.source === 'answers', `${label}: data/marketing.js source must be "map" or "answers"`);
+    for (const k of ['business', 'audience', 'industry', 'offer', 'contact', 'created']) {
+      r.check(this.nonEmpty(data[k]), `${label}: data/marketing.js "${k}" must be non-empty`);
+    }
+    r.check(Boolean(data.areas && this.nonEmpty(data.areas.offer) && this.nonEmpty(data.areas.copy)), `${label}: data/marketing.js areas.offer and areas.copy must be non-empty`);
+
+    const answerKeys = new Set();
+    const answerTexts = [];
+    if (data.source === 'answers') {
+      r.check(Array.isArray(data.answers) && data.answers.length > 0, `${label}: data/marketing.js answers must be non-empty in interview mode`);
+    }
+    if (Array.isArray(data.answers)) {
+      for (const a of data.answers) {
+        if (!a || typeof a !== 'object') continue;
+        if (this.nonEmpty(a.key)) answerKeys.add(a.key);
+        if (this.nonEmpty(a.answer)) answerTexts.push(this.scanner.normalize(a.answer));
+      }
+    }
+
+    const allRefs = [...quoteIndex.keys()];
+    const auditOpts = { quoteIndex, citedRefs: allRefs, fallbackSources: answerTexts, checkBannedAndStats: true };
+    for (const k of ['business', 'audience', 'industry', 'offer', 'contact']) {
+      if (this.nonEmpty(data[k])) this.auditor.audit(`${label}: marketing.${k}`, data[k], auditOpts);
+    }
+    if (data.areas) {
+      if (this.nonEmpty(data.areas.offer)) this.auditor.audit(`${label}: marketing.areas.offer`, data.areas.offer, auditOpts);
+      if (this.nonEmpty(data.areas.copy)) this.auditor.audit(`${label}: marketing.areas.copy`, data.areas.copy, auditOpts);
+    }
+    return { answerKeys, answerTexts };
+  }
+
+  checkPage(pageMeta, d, ctx) {
+    const r = this.report;
+    const { label, quoteIndex, answerKeys: validAnswerKeys, answerTexts, renderedHtml } = ctx;
+    const id = pageMeta.id;
+    const prefix = `${label}: ${id}`;
+    const isMarketingArea = pageMeta.area === 'offer' || pageMeta.area === 'copy';
+
+    if (!r.check(Boolean(d && d.id === id), `${prefix}: data/${id}.js did not register id "${id}"`)) return;
+    r.check(this.nonEmpty(d.built) && /^\d{4}-\d{2}-\d{2}$/.test(d.built), `${prefix}: built must be YYYY-MM-DD (found "${d.built}")`);
+    r.check(Spec.VALID_SOURCES.has(d.source), `${prefix}: source must be research | answers | derived (found "${d.source}")`);
+
+    const stmt = d.statement;
+    const stmtOk = r.check(Boolean(stmt && typeof stmt === 'object' && this.nonEmpty(stmt.text)), `${prefix}: statement.text must be non-empty`);
+    const stmtFlag = stmt && typeof stmt === 'object' ? this.checkFlag(`${prefix}.statement`, stmt.flag) : '';
+
+    const ownQuotes = Array.isArray(d.quotes) ? d.quotes : [];
+    const ownRefs = ownQuotes.filter((q) => q && q.id).map((q) => `${id} ${q.id}`);
+    const pageQuoteRefs = this.checkRefs(prefix, d.quoteRefs, quoteIndex);
+    const pagePool = [...new Set([...ownRefs, ...pageQuoteRefs])];
+
+    const answerKeys = Array.isArray(d.answerKeys) ? d.answerKeys : [];
+    if (d.answerKeys != null) {
+      r.check(Array.isArray(d.answerKeys), `${prefix}: answerKeys must be an array`);
+      for (const k of answerKeys) {
+        r.check(this.nonEmpty(k), `${prefix}: answerKeys entries must be non-empty strings`);
+        if (validAnswerKeys && validAnswerKeys.size > 0) {
+          r.check(validAnswerKeys.has(k), `${prefix}: answerKey "${k}" not found in data/marketing.js answers`);
+        }
+      }
+    }
+
+    if (d.source === 'answers') {
+      r.check(answerKeys.length >= 1 || stmtFlag === 'unproven', `${prefix}: source "answers" requires >=1 answerKey or statement.flag "unproven"`);
+    } else {
+      r.check(ownQuotes.length + pageQuoteRefs.length >= 1 || stmtFlag === 'unproven', `${prefix}: requires quotes.length + quoteRefs.length >= 1 unless statement.flag is "unproven"`);
+    }
+
+    const fallbackSources = d.source === 'answers' ? answerTexts : [];
+    if (stmtOk) {
+      this.auditor.audit(`${prefix}.statement`, stmt.text, {
+        quoteIndex, citedRefs: pagePool, fallbackSources, checkBannedAndStats: isMarketingArea
+      });
+    }
+
+    // Explore: 1-3 items
+    const explore = d.explore;
+    if (r.check(Array.isArray(explore) && explore.length >= 1 && explore.length <= 3, `${prefix}: explore must have 1 to 3 items (found ${Array.isArray(explore) ? explore.length : 'none'})`)) {
+      explore.forEach((item, i) => {
+        const eLabel = `${prefix}.explore[${i}]`;
+        if (!r.check(Boolean(item && typeof item === 'object' && this.nonEmpty(item.text)), `${eLabel}: text must be non-empty`)) return;
+        const itemRefs = this.checkRefs(eLabel, item.quoteRefs, quoteIndex);
+        this.auditor.audit(eLabel, item.text, {
+          quoteIndex, citedRefs: [...pagePool, ...itemRefs], fallbackSources, checkBannedAndStats: isMarketingArea
+        });
+      });
+    }
+
+    // Blocks
+    const blocks = d.blocks == null ? [] : d.blocks;
+    if (r.check(Array.isArray(blocks), `${prefix}: blocks must be an array`)) {
+      blocks.forEach((b, i) => this.checkBlock(`${prefix}.blocks[${i}]`, b, {
+        quoteIndex, pagePool, fallbackSources, checkBannedAndStats: isMarketingArea
+      }));
+    }
+
+    // Notes
+    if (d.notes != null && r.check(Array.isArray(d.notes), `${prefix}: notes must be an array`)) {
+      d.notes.forEach((n, i) => {
+        const nLabel = `${prefix}.notes[${i}]`;
+        if (r.check(this.nonEmpty(n), `${nLabel}: must be a non-empty string`)) {
+          this.auditor.audit(nLabel, n, {
+            quoteIndex, citedRefs: pagePool, fallbackSources, checkBannedAndStats: isMarketingArea
+          });
+        }
+      });
+    }
+
+    // Section 4 per-page required structures
+    this.checkRequiredStructure(id, d, {
+      prefix, blocks, ownQuotes, quoteIndex, pagePool, fallbackSources, isMarketingArea
+    });
+
+    // Rendered page checks (A3)
+    if (renderedHtml) {
+      r.check(!renderedHtml.includes('Not built yet'), `${prefix}: built page still renders "Not built yet"`);
+      r.check(renderedHtml.includes('Worth exploring'), `${prefix}: rendered page must show "Worth exploring"`);
+      r.check(renderedHtml.includes('Exploratory: not proven yet'), `${prefix}: rendered page must label explore section "Exploratory: not proven yet"`);
+      const flat = HtmlUtils.collapse(renderedHtml);
+      const qPos = flat.indexOf(HtmlUtils.collapse(HtmlUtils.escape(pageMeta.question)));
+      const sPos = stmtOk ? flat.indexOf(HtmlUtils.collapse(HtmlUtils.escape(stmt.text))) : -1;
+      const evPos = flat.indexOf('The evidence') !== -1 ? flat.indexOf('The evidence') : flat.indexOf('From your answers');
+      const exPos = flat.indexOf('Worth exploring');
+      if (qPos !== -1 && sPos !== -1 && exPos !== -1) {
+        r.check(qPos < sPos && sPos < exPos, `${prefix}: render order must be question -> statement -> Worth exploring`);
+        if (evPos !== -1) {
+          r.check(sPos < evPos && evPos < exPos, `${prefix}: render order must place evidence between statement and Worth exploring`);
+        }
+      }
+      if (id === 'mc-landing') {
+        r.check(renderedHtml.includes('href="landing.html"'), `${prefix}: rendered page must link to landing.html`);
+      }
+    }
+  }
+
+  checkBlock(bLabel, b, ctx) {
+    const r = this.report;
+    const { quoteIndex, pagePool, fallbackSources, checkBannedAndStats } = ctx;
+    if (!r.check(Boolean(b && typeof b === 'object'), `${bLabel}: block must be an object`)) return;
+    if (!r.check(Spec.VALID_BLOCK_TYPES.has(b.type), `${bLabel}: invalid block type "${b.type}"`)) return;
+    this.checkFlag(bLabel, b.flag);
+
+    const audit = (lbl, txt, itemRefs) => this.auditor.audit(lbl, txt, {
+      quoteIndex, citedRefs: [...pagePool, ...(itemRefs || [])], fallbackSources, checkBannedAndStats
+    });
+
+    if (b.heading != null && b.heading !== '') {
+      r.check(this.nonEmpty(b.heading), `${bLabel}: heading must be a string`);
+    }
+
+    if (b.type === 'text') {
+      if (r.check(this.nonEmpty(b.text), `${bLabel}: text block must have non-empty text`)) {
+        audit(bLabel, b.text, []);
+      }
+    } else if (b.type === 'fields') {
+      if (!r.check(Array.isArray(b.items) && b.items.length > 0, `${bLabel}: fields block needs non-empty items`)) return;
+      b.items.forEach((it, i) => {
+        const iLabel = `${bLabel}.items[${i}]`;
+        if (!r.check(Boolean(it && typeof it === 'object'), `${iLabel}: must be an object`)) return;
+        r.check(this.nonEmpty(it.label), `${iLabel}: label must be non-empty`);
+        this.checkFlag(iLabel, it.flag);
+        const refs = this.checkRefs(iLabel, it.quoteRefs, quoteIndex);
+        if (r.check(this.nonEmpty(it.text), `${iLabel}: text must be non-empty`)) audit(iLabel, it.text, refs);
+      });
+    } else if (b.type === 'list') {
+      if (!r.check(Array.isArray(b.items) && b.items.length > 0, `${bLabel}: list block needs non-empty items`)) return;
+      b.items.forEach((it, i) => {
+        const iLabel = `${bLabel}.items[${i}]`;
+        if (!r.check(Boolean(it && typeof it === 'object'), `${iLabel}: must be an object`)) return;
+        this.checkFlag(iLabel, it.flag);
+        const refs = this.checkRefs(iLabel, it.quoteRefs, quoteIndex);
+        if (r.check(this.nonEmpty(it.text), `${iLabel}: text must be non-empty`)) audit(iLabel, it.text, refs);
+      });
+    } else if (b.type === 'cards') {
+      if (!r.check(Array.isArray(b.items) && b.items.length > 0, `${bLabel}: cards block needs non-empty items`)) return;
+      b.items.forEach((it, i) => {
+        const iLabel = `${bLabel}.items[${i}]`;
+        if (!r.check(Boolean(it && typeof it === 'object'), `${iLabel}: must be an object`)) return;
+        r.check(this.nonEmpty(it.title), `${iLabel}: title must be non-empty`);
+        this.checkFlag(iLabel, it.flag);
+        const refs = this.checkRefs(iLabel, it.quoteRefs, quoteIndex);
+        if (r.check(this.nonEmpty(it.body), `${iLabel}: body must be non-empty`)) audit(`${iLabel}.body`, it.body, refs);
+        if (this.nonEmpty(it.title)) audit(`${iLabel}.title`, it.title, refs);
+        if (this.nonEmpty(it.meta)) audit(`${iLabel}.meta`, it.meta, refs);
+        if (it.links != null && r.check(Array.isArray(it.links), `${iLabel}: links must be an array`)) {
+          it.links.forEach((lnk, j) => {
+            const lLabel = `${iLabel}.links[${j}]`;
+            r.check(Boolean(lnk && this.nonEmpty(lnk.label) && this.isHttpUrl(lnk.url)), `${lLabel}: link needs non-empty label and http(s) url`);
+          });
+        }
+      });
+    } else if (b.type === 'steps') {
+      if (!r.check(Array.isArray(b.items) && b.items.length > 0, `${bLabel}: steps block needs non-empty items`)) return;
+      b.items.forEach((it, i) => {
+        const iLabel = `${bLabel}.items[${i}]`;
+        if (!r.check(Boolean(it && typeof it === 'object'), `${iLabel}: must be an object`)) return;
+        r.check(this.nonEmpty(it.label), `${iLabel}: label must be non-empty`);
+        this.checkFlag(iLabel, it.flag);
+        const refs = this.checkRefs(iLabel, it.quoteRefs, quoteIndex);
+        if (it.url != null && it.url !== '') {
+          r.check(this.isHttpUrl(it.url), `${iLabel}: step url must be http(s)`);
+        }
+        if (r.check(this.nonEmpty(it.text), `${iLabel}: text must be non-empty`)) audit(iLabel, it.text, refs);
+      });
+    } else if (b.type === 'table') {
+      const colsOk = r.check(Array.isArray(b.columns) && b.columns.length > 0 && b.columns.every((c) => this.nonEmpty(c)), `${bLabel}: table needs non-empty columns`);
+      if (!r.check(Array.isArray(b.rows) && b.rows.length > 0, `${bLabel}: table needs non-empty rows`)) return;
+      b.rows.forEach((row, ri) => {
+        const rLabel = `${bLabel}.rows[${ri}]`;
+        if (!r.check(Array.isArray(row) && (!colsOk || row.length === b.columns.length), `${rLabel}: row length must match columns`)) return;
+        row.forEach((cell, ci) => {
+          const cLabel = `${rLabel}[${ci}]`;
+          if (r.check(this.nonEmpty(cell), `${cLabel}: table cell must be non-empty`)) audit(cLabel, cell, []);
+        });
+      });
+    }
+  }
+
+  findBlock(blocks, type, heading) {
+    return blocks.find((b) => b && b.type === type && (heading === undefined || b.heading === heading)) || null;
+  }
+
+  checkRequiredStructure(id, d, ctx) {
+    const r = this.report;
+    const { prefix, blocks, ownQuotes, quoteIndex, pagePool, fallbackSources } = ctx;
+
+    if (id === 'bj-01') {
+      const fb = blocks.find((b) => b.type === 'fields' && this.exactArray((b.items || []).map((i) => i && i.label), ['Demographic', 'Geographic', 'Psychographic', 'Financial']));
+      r.check(Boolean(fb), `${prefix}: requires fields block with exact labels [Demographic, Geographic, Psychographic, Financial]`);
+    } else if (id === 'bj-06') {
+      const fb = blocks.find((b) => b.type === 'fields' && this.exactArray((b.items || []).map((i) => i && i.label), ['How it feels', 'How long stuck']));
+      r.check(Boolean(fb), `${prefix}: requires fields block with exact labels ["How it feels", "How long stuck"]`);
+    } else if (id === 'bj-07') {
+      r.check(ownQuotes.length >= 1, `${prefix}: requires >=1 own quote (urgency in their words)`);
+    } else if (id === 'bj-08') {
+      const fb = blocks.find((b) => b.type === 'fields' && this.exactArray((b.items || []).map((i) => i && i.label), ['In 6 months', 'In 6 years']));
+      r.check(Boolean(fb), `${prefix}: requires fields block with exact labels ["In 6 months", "In 6 years"]`);
+    } else if (id === 'ca-01') {
+      const cb = this.findBlock(blocks, 'cards', 'Competitors');
+      if (r.check(Boolean(cb && Array.isArray(cb.items) && cb.items.length >= 2), `${prefix}: requires cards block heading "Competitors" with >=2 real competitors`)) {
+        cb.items.forEach((c, i) => {
+          r.check(Array.isArray(c.links) && c.links.length >= 1 && c.links.every((l) => l && this.isHttpUrl(l.url)), `${prefix}.Competitors[${i}]: needs >=1 http(s) link`);
+        });
+      }
+    } else if (id === 'ca-02') {
+      const tb = blocks.find((b) => b.type === 'table' && this.exactArray(b.columns, ['Competitor', 'Stage', 'What they post', 'Source']));
+      r.check(Boolean(tb), `${prefix}: requires table block with exact columns [Competitor, Stage, What they post, Source]`);
+    } else if (id === 'ca-04') {
+      const listBlocks = blocks.filter((b) => b.type === 'list');
+      const hasNoAdsNote = Array.isArray(d.notes) && d.notes.some((n) => /No active ads found on \d{4}-\d{2}-\d{2}/i.test(n) && /https?:\/\//i.test(n));
+      r.check(listBlocks.length > 0 || hasNoAdsNote, `${prefix}: requires a STAGES-tagged list block (or "No active ads found on YYYY-MM-DD" + library URL in notes)`);
+      for (const lb of listBlocks) {
+        (lb.items || []).forEach((it, i) => {
+          r.check(Spec.STAGES.includes(it && it.tag), `${prefix}.list[${i}]: tag "${it && it.tag}" must be one of STAGES`);
+        });
+      }
+    } else if (id === 'ca-06') {
+      const stepBlocks = blocks.filter((b) => b.type === 'steps');
+      r.check(stepBlocks.length >= 1, `${prefix}: requires at least one steps block per competitor`);
+      stepBlocks.forEach((sb, idx) => {
+        r.check(this.nonEmpty(sb.heading), `${prefix}.steps[${idx}]: heading must be competitor name`);
+        const labels = (sb.items || []).map((i) => i && i.label);
+        r.check(this.exactArray(labels, ['Ad', 'Page', 'Opt-in', 'Follow-up', 'Offer']), `${prefix}.steps[${idx}](${sb.heading || '?'}): labels must be exact [Ad, Page, Opt-in, Follow-up, Offer]`);
+        (sb.items || []).forEach((it, j) => {
+          if (it && typeof it.text === 'string' && /^Not found:/i.test(it.text.trim())) {
+            r.check(/^Not found:\s*\S/i.test(it.text.trim()), `${prefix}.steps[${idx}].items[${j}]: "Not found:" step must state why`);
+            r.check(it.flag === 'unproven', `${prefix}.steps[${idx}].items[${j}]: "Not found:" step must have flag "unproven"`);
+          }
+        });
+      });
+    } else if (id === 'ca-07') {
+      const cb = this.findBlock(blocks, 'cards');
+      if (r.check(Boolean(cb && Array.isArray(cb.items) && cb.items.length >= 1), `${prefix}: requires a cards block with >=1 media item`)) {
+        cb.items.forEach((c, i) => {
+          r.check(Array.isArray(c.links) && c.links.length >= 1 && c.links.every((l) => l && this.isHttpUrl(l.url)), `${prefix}.media[${i}]: needs >=1 http(s) link`);
+          r.check(this.nonEmpty(c.body), `${prefix}.media[${i}]: needs a non-empty description`);
+        });
+      }
+    } else if (id === 'of-01') {
+      const fb = blocks.find((b) => b.type === 'fields' && this.exactArray((b.items || []).map((i) => i && i.label), ['Offer', 'Mechanism', 'How it works']));
+      r.check(Boolean(fb), `${prefix}: requires fields block with exact labels [Offer, Mechanism, How it works]`);
+      const domino = this.findBlock(blocks, 'text', 'Big Domino');
+      r.check(Boolean(domino && this.nonEmpty(domino.text)), `${prefix}: requires text block heading "Big Domino"`);
+    } else if (id === 'of-02') {
+      const vars = this.findBlock(blocks, 'fields', 'Headline variables');
+      r.check(Boolean(vars && this.exactArray((vars.items || []).map((i) => i && i.label), Spec.HEADLINE_VARS)), `${prefix}: requires fields block "Headline variables" with all 12 exact labels`);
+
+      const hl = this.findBlock(blocks, 'list', 'Headlines');
+      if (r.check(Boolean(hl && Array.isArray(hl.items) && hl.items.length >= 8 && hl.items.length <= 10), `${prefix}: requires list block "Headlines" with 8-10 items`)) {
+        const tags = hl.items.map((i) => String((i && i.tag) || '').toLowerCase());
+        r.check(tags.every((t) => t === 'hot' || t === 'warm' || t === 'cold'), `${prefix}: every headline tag must be hot | warm | cold`);
+        r.check(tags.includes('hot') && tags.includes('warm') && tags.includes('cold'), `${prefix}: Headlines must include all three tags (hot, warm, cold)`);
+      }
+
+      const ben = this.findBlock(blocks, 'list', 'Benefits');
+      r.check(Boolean(ben && Array.isArray(ben.items) && ben.items.length >= 3), `${prefix}: requires list block "Benefits" with >=3 items`);
+
+      const ctas = this.findBlock(blocks, 'list', 'Calls to action');
+      r.check(Boolean(ctas && Array.isArray(ctas.items) && ctas.items.length >= 3), `${prefix}: requires list block "Calls to action" with >=3 items`);
+    } else if (id === 'of-03') {
+      const cb = this.findBlock(blocks, 'cards');
+      const titles = cb && Array.isArray(cb.items) ? cb.items.map((i) => i && i.title) : [];
+      r.check(
+        this.exactArray(titles, ['1. Offer drop', '2. Value drop', '3. Qualification question']),
+        `${prefix}: requires cards block with exact 3 titles ["1. Offer drop", "2. Value drop", "3. Qualification question"]`
+      );
+    } else if (Spec.SLOTS[id]) {
+      const slotsBlock = this.findBlock(blocks, 'fields', 'Slots');
+      const want = Spec.SLOTS[id];
+      const got = slotsBlock && Array.isArray(slotsBlock.items) ? slotsBlock.items.map((i) => i && i.label) : [];
+      const sameSet = got.length === want.length && new Set(got).size === want.length && want.every((w) => got.includes(w));
+      r.check(Boolean(slotsBlock && sameSet), `${prefix}: requires fields block "Slots" with exact labels [${want.join(', ')}]`);
+      if (id === 'mc-cta') {
+        const sb = this.findBlock(blocks, 'steps');
+        r.check(Boolean(sb && Array.isArray(sb.items) && sb.items.length === 3), `${prefix}: requires a steps block with exact 3 steps`);
+      }
+    } else if (id === 'mc-journey') {
+      const fieldBlocks = blocks.filter((b) => b.type === 'fields');
+      const headings = fieldBlocks.map((b) => b.heading);
+      r.check(this.exactArray(headings, Spec.STAGES), `${prefix}: requires 5 fields blocks with headings = STAGES in exact order (found [${headings.join(', ')}])`);
+      fieldBlocks.forEach((fb, idx) => {
+        const labels = (fb.items || []).map((i) => i && i.label);
+        r.check(this.exactArray(labels, Spec.JOURNEY_LABELS), `${prefix}.stage[${idx}](${fb.heading || '?'}): labels must be exact [${Spec.JOURNEY_LABELS.join(', ')}]`);
+      });
+    } else if (id === 'mc-story-ads') {
+      const slice = this.findBlock(blocks, 'fields', 'The slice');
+      r.check(
+        Boolean(slice && this.exactArray((slice.items || []).map((i) => i && i.label), ['Focused slice', 'Low-risk ask', 'Honest exchange'])),
+        `${prefix}: requires fields block "The slice" with exact labels [Focused slice, Low-risk ask, Honest exchange]`
+      );
+      const cardBlocks = blocks.filter((b) => b.type === 'cards');
+      const headings = cardBlocks.map((b) => b.heading);
+      r.check(this.exactArray(headings, Spec.STORY_AD_STAGES), `${prefix}: requires 3 cards blocks with exact headings [${Spec.STORY_AD_STAGES.join(', ')}]`);
+      cardBlocks.forEach((cb, idx) => {
+        const items = Array.isArray(cb.items) ? cb.items : [];
+        const scripts = items.filter((i) => i && i.tag === 'Script');
+        const shorts = items.filter((i) => i && i.tag === 'Short copy');
+        r.check(scripts.length >= 1 && scripts.length <= 2, `${prefix}.${cb.heading || idx}: needs 1-2 cards tagged "Script" (found ${scripts.length})`);
+        r.check(shorts.length === 1, `${prefix}.${cb.heading || idx}: needs exactly 1 card tagged "Short copy" (found ${shorts.length})`);
+        r.check(scripts.length + shorts.length === items.length, `${prefix}.${cb.heading || idx}: every card must be tagged "Script" or "Short copy"`);
+        if (d.source !== 'answers') {
+          items.forEach((it, j) => {
+            r.check(Array.isArray(it && it.quoteRefs) && it.quoteRefs.length >= 1, `${prefix}.${cb.heading || idx}[${j}]: map-mode story ad card must cite quoteRefs`);
+          });
+        }
+      });
+    } else if (id === 'mc-landing') {
+      this.checkLandingObject(prefix, d, quoteIndex, pagePool, fallbackSources);
+    } else if (id === 'mc-posts') {
+      const cb = this.findBlock(blocks, 'cards');
+      const wantTitles = ['Day 1', 'Day 2', 'Day 3', 'Day 4', 'Day 5', 'Day 6', 'Day 7'];
+      const items = cb && Array.isArray(cb.items) ? cb.items : [];
+      r.check(this.exactArray(items.map((i) => i && i.title), wantTitles), `${prefix}: requires cards block with exact 7 titles "Day 1".."Day 7"`);
+      items.forEach((it, i) => {
+        r.check(Spec.STAGES.includes(it && it.tag), `${prefix}.posts[${i}]: tag "${it && it.tag}" must be one of STAGES`);
+        if (d.source !== 'answers') {
+          r.check(Array.isArray(it && it.quoteRefs) && it.quoteRefs.length >= 1, `${prefix}.posts[${i}]: map-mode post must have non-empty quoteRefs`);
+        }
+      });
+    } else if (id === 'mc-emails') {
+      const cb = this.findBlock(blocks, 'cards');
+      const items = cb && Array.isArray(cb.items) ? cb.items : [];
+      if (r.check(items.length >= 3 && items.length <= 5, `${prefix}: requires cards block with 3 to 5 emails (found ${items.length})`)) {
+        let prevStageIdx = -1;
+        items.forEach((it, i) => {
+          const eLabel = `${prefix}.emails[${i}]`;
+          const titleRe = new RegExp(`^Email\\s+${i + 1}:\\s+\\S`);
+          r.check(Boolean(it && typeof it.title === 'string' && titleRe.test(it.title)), `${eLabel}: title must match "Email ${i + 1}: <subject>" (found "${it && it.title}")`);
+          const stageIdx = Spec.STAGES.indexOf(it && it.tag);
+          r.check(stageIdx !== -1, `${eLabel}: tag "${it && it.tag}" must be one of STAGES`);
+          if (i === 0) r.check(it && it.tag === 'Problem Aware', `${eLabel}: first email tag must be "Problem Aware" (found "${it && it.tag}")`);
+          if (i === items.length - 1) r.check(it && it.tag === 'Offer Aware', `${eLabel}: last email tag must be "Offer Aware" (found "${it && it.tag}")`);
+          if (stageIdx !== -1 && prevStageIdx !== -1) {
+            r.check(stageIdx >= prevStageIdx, `${eLabel}: stage "${it.tag}" goes backwards after "${items[i - 1].tag}"`);
+          }
+          if (stageIdx !== -1) prevStageIdx = stageIdx;
+          r.check(this.nonEmpty(it && it.meta) && !it.meta.trim().includes('\n'), `${eLabel}: meta must be a single non-empty CTA line`);
+        });
+      }
+    }
+  }
+
+  checkLandingObject(prefix, d, quoteIndex, pagePool, fallbackSources) {
+    const r = this.report;
+    const L = d.landing;
+    const lp = `${prefix}.landing`;
+    if (!r.check(Boolean(L && typeof L === 'object'), `${prefix}: requires top-level "landing" object`)) return;
+
+    const audit = (lbl, txt, refs) => this.auditor.audit(lbl, txt, {
+      quoteIndex, citedRefs: [...pagePool, ...(refs || [])], fallbackSources, checkBannedAndStats: true
+    });
+
+    r.check(this.nonEmpty(L.headline), `${lp}: headline must be non-empty`);
+    r.check(this.nonEmpty(L.subhead), `${lp}: subhead must be non-empty`);
+    const storyOk = r.check(Array.isArray(L.story) && L.story.length > 0 && L.story.every((p) => this.nonEmpty(p)), `${lp}: story must be non-empty array of paragraphs`);
+
+    const proofRefs = this.checkRefs(`${lp}.proof`, L.proof, quoteIndex);
+    r.check(Array.isArray(L.proof), `${lp}: proof must be an array`);
+    if (d.source !== 'answers') {
+      r.check(proofRefs.length > 0, `${lp}: map-mode proof must cite at least one quoteRef`);
+    }
+    const landingPool = [...new Set([...pagePool, ...proofRefs])];
+
+    if (r.check(Array.isArray(L.objections) && L.objections.length > 0, `${lp}: objections must be a non-empty array`)) {
+      L.objections.forEach((o, i) => {
+        const oLabel = `${lp}.objections[${i}]`;
+        if (!r.check(Boolean(o && typeof o === 'object'), `${oLabel}: must be an object`)) return;
+        r.check(Spec.STAGES.includes(o.stage), `${oLabel}: stage "${o.stage}" must be one of STAGES`);
+        r.check(this.nonEmpty(o.objection), `${oLabel}: objection must be non-empty`);
+        r.check(this.nonEmpty(o.answer), `${oLabel}: answer must be non-empty`);
+        const oFlag = this.checkFlag(oLabel, o.flag);
+        const oRefs = this.checkRefs(oLabel, o.quoteRefs, quoteIndex);
+        r.check(oRefs.length > 0 || oFlag !== '', `${oLabel}: must cite quoteRefs or set a non-empty flag`);
+        if (this.nonEmpty(o.objection)) audit(`${oLabel}.objection`, o.objection, [...landingPool, ...oRefs]);
+        if (this.nonEmpty(o.answer)) audit(`${oLabel}.answer`, o.answer, [...landingPool, ...oRefs]);
+      });
+    }
+
+    const offer = L.offer || {};
+    r.check(this.nonEmpty(offer.heading), `${lp}.offer: heading must be non-empty`);
+    r.check(this.nonEmpty(offer.text), `${lp}.offer: text must be non-empty`);
+
+    const cta = L.cta || {};
+    r.check(this.nonEmpty(cta.heading), `${lp}.cta: heading must be non-empty`);
+    r.check(Array.isArray(cta.steps) && cta.steps.length === 3 && cta.steps.every((s) => this.nonEmpty(s)), `${lp}.cta: steps must be 3 non-empty strings`);
+    r.check(this.nonEmpty(cta.button), `${lp}.cta: button must be non-empty`);
+
+    const form = L.form || {};
+    if (r.check(Array.isArray(form.fields) && form.fields.length > 0, `${lp}.form: fields must be non-empty array`)) {
+      form.fields.forEach((f, i) => {
+        const fLabel = `${lp}.form.fields[${i}]`;
+        r.check(Boolean(f && this.nonEmpty(f.name) && this.nonEmpty(f.label) && this.nonEmpty(f.type)), `${fLabel}: needs non-empty name, label, type`);
+        if (f && this.nonEmpty(f.label)) audit(`${fLabel}.label`, f.label, landingPool);
+      });
+    }
+    r.check(this.nonEmpty(form.button), `${lp}.form: button must be non-empty`);
+    r.check(this.nonEmpty(L.connectNote), `${lp}: connectNote must be non-empty`);
+
+    if (this.nonEmpty(L.headline)) audit(`${lp}.headline`, L.headline, landingPool);
+    if (this.nonEmpty(L.subhead)) audit(`${lp}.subhead`, L.subhead, landingPool);
+    if (storyOk) L.story.forEach((p, i) => audit(`${lp}.story[${i}]`, p, landingPool));
+    if (this.nonEmpty(offer.heading)) audit(`${lp}.offer.heading`, offer.heading, landingPool);
+    if (this.nonEmpty(offer.text)) audit(`${lp}.offer.text`, offer.text, landingPool);
+    if (this.nonEmpty(cta.heading)) audit(`${lp}.cta.heading`, cta.heading, landingPool);
+    if (Array.isArray(cta.steps)) cta.steps.forEach((s, i) => { if (this.nonEmpty(s)) audit(`${lp}.cta.steps[${i}]`, s, landingPool); });
+    if (this.nonEmpty(cta.button)) audit(`${lp}.cta.button`, cta.button, landingPool);
+    if (this.nonEmpty(form.button)) audit(`${lp}.form.button`, form.button, landingPool);
+    if (this.nonEmpty(L.connectNote)) audit(`${lp}.connectNote`, L.connectNote, landingPool);
+  }
+}
+
+class ExampleSiteChecks {
   constructor(repo, report) {
     this.repo = repo;
     this.report = report;
     this.scanner = new QuotePhraseScanner();
+    this.pageChecks = new SitePageChecks(repo, report);
+    this.dataChecks = new PageDataChecks(report, this.scanner);
+    this.landingChecks = new LandingPageChecks(repo, report);
   }
-
-  run(siteRel, label, ctx, quoteMap) {
-    const r = this.report, store = ctx.EmpathyMap;
-    if (!r.check(Boolean(ctx.EmpathySiteKit && ctx.EmpathySiteKit.MARKETING), `${label}: has data/marketing.js but site.js lacks EmpathySiteKit.MARKETING`)) return;
-
-    const overview = store.marketingData || {};
-    const pages = store.marketingPages || {};
-    const source = overview.source;
-    const isInterview = source === 'answers';
-
-    r.check(source === 'map' || source === 'answers', `${label}: data/marketing.js source must be "map" or "answers"`);
-    for (const k of ['business', 'audience', 'offer', 'contact', 'created']) {
-      r.check(this.nonEmpty(overview[k]), `${label}: data/marketing.js ${k} must be non-empty`);
-    }
-    const answerTexts = isInterview && Array.isArray(overview.answers)
-      ? overview.answers.map((a) => this.scanner.normalize(a && a.answer)).filter(Boolean)
-      : [];
-
-    const allMapNormQuotes = [...quoteMap.values()].map((t) => this.scanner.normalize(t));
-    for (const k of ['business', 'audience', 'offer', 'contact']) {
-      if (typeof overview[k] === 'string') this.auditText(`${label}: marketing.${k}`, overview[k], null, quoteMap, isInterview ? answerTexts : allMapNormQuotes);
-    }
-
-    const site = new ctx.EmpathySiteKit.EmpathySite(store, {});
-    for (const id of MarketingChecks.IDS) {
-      r.check(this.repo.exists(join(siteRel, `data/mk-${id}.js`)), `${label}: data/mk-${id}.js is missing`);
-      const d = pages[id];
-      if (!r.check(Boolean(d && d.id === id), `${label}: data/mk-${id}.js did not register id "${id}"`)) continue;
-      r.check(this.nonEmpty(d.built), `${label}: mk-${id} needs non-empty "built" date`);
-      const html = site.render(`mk-${id}`);
-      r.check(!html.includes('Not built yet'), `${label}: mk-${id} still renders "Not built yet"`);
-      if (id === 'mission') {
-        r.check(html.includes('This is for you, the owner, not for customers.'), `${label}: mk-mission must show the owner-facing note`);
-      }
-      if (id === 'landing') {
-        r.check(html.includes('href="landing.html"'), `${label}: mk-landing must link to landing.html`);
-        r.check(!/\b(testimonials?|our customers)\b/i.test(html), `${label}: mk-landing must not use "testimonial" or "our customers" wording`);
-      }
-      this.checkPage(id, d, label, quoteMap, isInterview, answerTexts);
-    }
-
-    new LandingPageChecks(this.repo, this.report).run(siteRel, label, ctx, pages.landing);
-  }
-
-  nonEmpty(v) { return typeof v === 'string' && v.trim().length > 0; }
-
-  checkPage(id, d, label, quoteMap, isInterview, answerTexts) {
-    const r = this.report;
-    const itemPrefix = `${label}: mk-${id}`;
-    const pageQuotes = new Set();
-
-    if (MarketingChecks.SLOTS[id]) {
-      this.checkSlots(itemPrefix, d.slots, MarketingChecks.SLOTS[id], quoteMap, isInterview, answerTexts, pageQuotes);
-      r.check(this.nonEmpty(d.statement), `${itemPrefix}: statement must be non-empty`);
-      if (this.nonEmpty(d.statement)) this.auditText(`${itemPrefix}.statement`, d.statement, [...pageQuotes], quoteMap, isInterview ? answerTexts : null);
-      if (id === 'cta') {
-        const okSteps = Array.isArray(d.steps) && d.steps.length === 3 && d.steps.every((s) => this.nonEmpty(s));
-        r.check(okSteps, `${itemPrefix}: steps must be 3 non-empty strings`);
-        if (Array.isArray(d.steps)) d.steps.forEach((s, i) => this.auditText(`${itemPrefix}.steps[${i}]`, s, [...pageQuotes], quoteMap, isInterview ? answerTexts : null));
-      }
-      if (id === 'ad') {
-        r.check(this.nonEmpty(d.script), `${itemPrefix}: script must be non-empty`);
-        if (this.nonEmpty(d.script)) this.auditText(`${itemPrefix}.script`, d.script, [...pageQuotes], quoteMap, isInterview ? answerTexts : null);
-      }
-    } else if (id === 'journey') {
-      this.checkJourney(itemPrefix, d, quoteMap, isInterview, answerTexts, pageQuotes);
-    } else if (id === 'landing') {
-      this.checkLandingData(itemPrefix, d, quoteMap, isInterview, answerTexts, pageQuotes);
-    } else if (id === 'social') {
-      this.checkSocial(itemPrefix, d, quoteMap, isInterview, answerTexts, pageQuotes);
-    } else if (id === 'emails') {
-      this.checkEmails(itemPrefix, d, quoteMap, isInterview, answerTexts, pageQuotes);
-    }
-
-    if (typeof d.intro === 'string' && d.intro.trim()) {
-      this.auditText(`${itemPrefix}.intro`, d.intro, [...pageQuotes], quoteMap, isInterview ? answerTexts : null);
-    }
-    if (Array.isArray(d.notes)) {
-      d.notes.forEach((n, i) => {
-        if (typeof n === 'string' && n.trim()) this.auditText(`${itemPrefix}.notes[${i}]`, n, [...pageQuotes], quoteMap, isInterview ? answerTexts : null);
-      });
-    }
-  }
-
-  checkEvidence(itemLabel, item, quoteMap, requireQuotes, pageQuotes) {
-    const r = this.report;
-    const flag = item.flag == null ? '' : item.flag;
-    r.check(typeof flag === 'string' && MarketingChecks.VALID_FLAGS.has(flag), `${itemLabel}: invalid flag "${flag}"`);
-    const quotes = Array.isArray(item.quotes) ? item.quotes : null;
-    if (!r.check(Boolean(quotes), `${itemLabel}: quotes must be an array`)) return [];
-    for (const qid of quotes) {
-      r.check(typeof qid === 'string' && quoteMap.has(qid), `${itemLabel}: cited quote "${qid}" does not exist in the map`);
-      if (pageQuotes && quoteMap.has(qid)) pageQuotes.add(qid);
-    }
-    if (requireQuotes) {
-      r.check(quotes.length > 0, `${itemLabel}: must cite at least one quote`);
-    } else {
-      r.check(quotes.length > 0 || flag !== '', `${itemLabel}: must cite quotes or set a non-empty flag`);
-    }
-    return quotes;
-  }
-
-  checkSlots(itemPrefix, slots, expectedNames, quoteMap, isInterview, answerTexts, pageQuotes) {
-    const r = this.report;
-    if (!r.check(Array.isArray(slots), `${itemPrefix}: slots must be an array`)) return;
-    const gotNames = slots.map((s) => s && s.slot);
-    const sameSet = gotNames.length === expectedNames.length &&
-      new Set(gotNames).size === expectedNames.length &&
-      expectedNames.every((n) => gotNames.includes(n));
-    r.check(sameSet, `${itemPrefix}: slots must be exactly [${expectedNames.join(', ')}] (found [${gotNames.join(', ')}])`);
-    for (const s of slots) {
-      if (!s || typeof s !== 'object') continue;
-      const slotLabel = `${itemPrefix}.slots.${s.slot || '?'}`;
-      r.check(this.nonEmpty(s.text), `${slotLabel}: text must be non-empty`);
-      const quotes = this.checkEvidence(slotLabel, s, quoteMap, false, pageQuotes);
-      if (this.nonEmpty(s.text)) this.auditText(slotLabel, s.text, quotes, quoteMap, isInterview ? answerTexts : null);
-    }
-  }
-
-  checkJourney(itemPrefix, d, quoteMap, isInterview, answerTexts, pageQuotes) {
-    const r = this.report;
-    const stages = d.stages;
-    if (!r.check(Array.isArray(stages) && stages.length === 5, `${itemPrefix}: stages must have exactly 5 entries`)) return;
-    stages.forEach((st, idx) => {
-      const want = MarketingChecks.STAGES[idx];
-      r.check(Boolean(st && st.stage === want), `${itemPrefix}.stages[${idx}]: expected stage "${want}" (found "${st && st.stage}")`);
-      if (!st || typeof st !== 'object') return;
-      for (const field of MarketingChecks.JOURNEY_FIELDS) {
-        const fLabel = `${itemPrefix}.stages[${idx}](${want}).${field}`;
-        const entry = st[field];
-        if (!r.check(Boolean(entry && typeof entry === 'object'), `${fLabel}: field object missing`)) continue;
-        r.check(this.nonEmpty(entry.text), `${fLabel}: text must be non-empty`);
-        const quotes = this.checkEvidence(fLabel, entry, quoteMap, false, pageQuotes);
-        if (this.nonEmpty(entry.text)) this.auditText(fLabel, entry.text, quotes, quoteMap, isInterview ? answerTexts : null);
-      }
-    });
-  }
-
-  checkLandingData(itemPrefix, d, quoteMap, isInterview, answerTexts, pageQuotes) {
-    const r = this.report;
-    r.check(this.nonEmpty(d.headline), `${itemPrefix}: headline must be non-empty`);
-    r.check(this.nonEmpty(d.subhead), `${itemPrefix}: subhead must be non-empty`);
-    const storyParas = Array.isArray(d.story) ? d.story : (typeof d.story === 'string' ? [d.story] : []);
-    r.check(storyParas.length > 0 && storyParas.every((p) => this.nonEmpty(p)), `${itemPrefix}: story must have non-empty paragraph(s)`);
-
-    const proof = Array.isArray(d.proof) ? d.proof : null;
-    if (r.check(Boolean(proof), `${itemPrefix}: proof must be an array of quote IDs`)) {
-      if (!isInterview) r.check(proof.length > 0, `${itemPrefix}: proof must cite at least one quote ID`);
-      for (const qid of proof) {
-        r.check(typeof qid === 'string' && quoteMap.has(qid), `${itemPrefix}.proof: cited quote "${qid}" does not exist in the map`);
-        if (quoteMap.has(qid)) pageQuotes.add(qid);
-      }
-    }
-
-    const objs = d.objections;
-    if (r.check(Array.isArray(objs) && objs.length > 0, `${itemPrefix}: objections must be a non-empty array`)) {
-      objs.forEach((o, i) => {
-        const oLabel = `${itemPrefix}.objections[${i}]`;
-        if (!r.check(Boolean(o && typeof o === 'object'), `${oLabel}: must be an object`)) return;
-        r.check(MarketingChecks.STAGES.includes(o.stage), `${oLabel}: stage "${o.stage}" must be one of the 5 stages`);
-        r.check(this.nonEmpty(o.objection), `${oLabel}: objection must be non-empty`);
-        r.check(this.nonEmpty(o.answer), `${oLabel}: answer must be non-empty`);
-        const quotes = this.checkEvidence(oLabel, o, quoteMap, false, pageQuotes);
-        if (this.nonEmpty(o.objection)) this.auditText(`${oLabel}.objection`, o.objection, quotes, quoteMap, isInterview ? answerTexts : null);
-        if (this.nonEmpty(o.answer)) this.auditText(`${oLabel}.answer`, o.answer, quotes, quoteMap, isInterview ? answerTexts : null);
-      });
-    }
-
-    const cta = d.cta || {};
-    r.check(this.nonEmpty(cta.heading), `${itemPrefix}.cta: heading must be non-empty`);
-    r.check(Array.isArray(cta.steps) && cta.steps.length === 3 && cta.steps.every((s) => this.nonEmpty(s)), `${itemPrefix}.cta: steps must be 3 non-empty strings`);
-    r.check(this.nonEmpty(cta.button), `${itemPrefix}.cta: button must be non-empty`);
-
-    const form = d.form || {};
-    const fields = form.fields;
-    r.check(Array.isArray(fields) && fields.length > 0, `${itemPrefix}.form: fields must be a non-empty array`);
-    if (Array.isArray(fields)) {
-      fields.forEach((f, i) => {
-        const fLabel = `${itemPrefix}.form.fields[${i}]`;
-        r.check(Boolean(f && this.nonEmpty(f.name) && this.nonEmpty(f.label) && this.nonEmpty(f.type)), `${fLabel}: needs non-empty name, label and type`);
-        if (f && this.nonEmpty(f.label)) this.auditText(`${fLabel}.label`, f.label, [...pageQuotes], quoteMap, isInterview ? answerTexts : null);
-      });
-    }
-    r.check(this.nonEmpty(form.button), `${itemPrefix}.form: button must be non-empty`);
-    r.check(this.nonEmpty(d.connectNote), `${itemPrefix}: connectNote must be non-empty`);
-
-    const pool = [...pageQuotes];
-    const fallback = isInterview ? answerTexts : null;
-    if (this.nonEmpty(d.headline)) this.auditText(`${itemPrefix}.headline`, d.headline, pool, quoteMap, fallback);
-    if (this.nonEmpty(d.subhead)) this.auditText(`${itemPrefix}.subhead`, d.subhead, pool, quoteMap, fallback);
-    storyParas.forEach((p, i) => { if (this.nonEmpty(p)) this.auditText(`${itemPrefix}.story[${i}]`, p, pool, quoteMap, fallback); });
-    if (this.nonEmpty(cta.heading)) this.auditText(`${itemPrefix}.cta.heading`, cta.heading, pool, quoteMap, fallback);
-    if (Array.isArray(cta.steps)) cta.steps.forEach((s, i) => { if (this.nonEmpty(s)) this.auditText(`${itemPrefix}.cta.steps[${i}]`, s, pool, quoteMap, fallback); });
-    if (this.nonEmpty(cta.button)) this.auditText(`${itemPrefix}.cta.button`, cta.button, pool, quoteMap, fallback);
-    if (this.nonEmpty(form.button)) this.auditText(`${itemPrefix}.form.button`, form.button, pool, quoteMap, fallback);
-    if (this.nonEmpty(d.connectNote)) this.auditText(`${itemPrefix}.connectNote`, d.connectNote, pool, quoteMap, fallback);
-  }
-
-  checkSocial(itemPrefix, d, quoteMap, isInterview, answerTexts, pageQuotes) {
-    const r = this.report;
-    const posts = d.posts;
-    if (!r.check(Array.isArray(posts) && posts.length === 7, `${itemPrefix}: posts must have exactly 7 entries`)) return;
-    posts.forEach((p, i) => {
-      const pLabel = `${itemPrefix}.posts[${i}]`;
-      if (!r.check(Boolean(p && typeof p === 'object'), `${pLabel}: must be an object`)) return;
-      r.check(p.day === i + 1, `${pLabel}: expected day ${i + 1} (found ${p.day})`);
-      r.check(MarketingChecks.STAGES.includes(p.stage), `${pLabel}: stage "${p.stage}" must be one of the 5 stages`);
-      r.check(this.nonEmpty(p.text), `${pLabel}: text must be non-empty`);
-      const quotes = this.checkEvidence(pLabel, p, quoteMap, !isInterview, pageQuotes);
-      if (this.nonEmpty(p.text)) this.auditText(pLabel, p.text, quotes, quoteMap, isInterview ? answerTexts : null);
-    });
-  }
-
-  checkEmails(itemPrefix, d, quoteMap, isInterview, answerTexts, pageQuotes) {
-    const r = this.report;
-    const emails = d.emails;
-    if (!r.check(Array.isArray(emails) && emails.length >= 3 && emails.length <= 5, `${itemPrefix}: emails must have 3 to 5 entries`)) return;
-    let prevStageIdx = -1;
-    emails.forEach((e, i) => {
-      const eLabel = `${itemPrefix}.emails[${i}]`;
-      if (!r.check(Boolean(e && typeof e === 'object'), `${eLabel}: must be an object`)) return;
-      r.check(e.n === i + 1, `${eLabel}: expected n=${i + 1} (found ${e.n})`);
-      const stageIdx = MarketingChecks.STAGES.indexOf(e.stage);
-      r.check(stageIdx !== -1, `${eLabel}: stage "${e.stage}" must be one of the 5 stages`);
-      if (i === 0) r.check(e.stage === 'Problem Aware', `${eLabel}: first email must be "Problem Aware" (found "${e.stage}")`);
-      if (i === emails.length - 1) r.check(e.stage === 'Offer Aware', `${eLabel}: last email must be "Offer Aware" (found "${e.stage}")`);
-      if (stageIdx !== -1 && prevStageIdx !== -1) {
-        r.check(stageIdx >= prevStageIdx, `${eLabel}: stage "${e.stage}" goes backwards after "${emails[i - 1].stage}"`);
-      }
-      if (stageIdx !== -1) prevStageIdx = stageIdx;
-      r.check(this.nonEmpty(e.subject), `${eLabel}: subject must be non-empty`);
-      r.check(this.nonEmpty(e.body), `${eLabel}: body must be non-empty`);
-      r.check(this.nonEmpty(e.cta) && !e.cta.trim().includes('\n'), `${eLabel}: cta must be a single non-empty line`);
-      const quotes = this.checkEvidence(eLabel, e, quoteMap, false, pageQuotes);
-      if (this.nonEmpty(e.subject)) this.auditText(`${eLabel}.subject`, e.subject, quotes, quoteMap, isInterview ? answerTexts : null);
-      if (this.nonEmpty(e.body)) this.auditText(`${eLabel}.body`, e.body, quotes, quoteMap, isInterview ? answerTexts : null);
-      if (this.nonEmpty(e.cta)) this.auditText(`${eLabel}.cta`, e.cta, quotes, quoteMap, isInterview ? answerTexts : null);
-    });
-  }
-
-  auditText(itemLabel, text, citedIds, quoteMap, fallbackSources) {
-    const r = this.report;
-    const bannedMatch = MarketingChecks.BANNED.exec(text);
-    r.check(!bannedMatch, `${itemLabel}: contains banned term "${bannedMatch && bannedMatch[0]}"`);
-
-    const scanned = this.scanner.scan(text);
-    r.check(!scanned.oddStraightQuotes, `${itemLabel}: odd count of straight double quotes`);
-
-    for (const stat of MarketingChecks.STATS) {
-      const m = stat.re.exec(scanned.outside);
-      r.check(!m, `${itemLabel}: contains unquoted ${stat.name} "${m && m[0]}"`);
-    }
-
-    if (scanned.phrases.length > 0) {
-      const citedTexts = citedIds
-        ? citedIds.filter((id) => quoteMap.has(id)).map((id) => this.scanner.normalize(quoteMap.get(id)))
-        : [];
-      const sources = citedTexts.length > 0 ? citedTexts : (fallbackSources || []);
-      for (const rawPhrase of scanned.phrases) {
-        const normPhrase = this.scanner.normalize(rawPhrase);
-        r.check(
-          normPhrase.length > 0 && sources.some((src) => src.includes(normPhrase)),
-          `${itemLabel}: quoted phrase "${rawPhrase}" does not appear verbatim in any cited quote`
-        );
-      }
-    }
-  }
-}
-
-class SiteChecks {
-  static TEMPLATE = 'skills/empathy-map/site-template';
-  static CTA = 'Want an AI employee to act on this map? Praxeic sets one up free.';
-  static CTA_URL = 'https://free-ai-employee.praxeic.com/?utm_source=empathy_map_site';
-  constructor(repo, report) { this.repo = repo; this.report = report; }
 
   run() {
-    const t = SiteChecks.TEMPLATE, r = this.report;
-    if (!r.check(this.repo.exists(`${t}/assets/site.js`), 'site template assets/site.js missing')) return;
-    this.offline(t);
-    const templateCtx = this.renderAll(this.repo.path(t), 'template', false);
-    const hasMarketing = Boolean(templateCtx && templateCtx.EmpathySiteKit && Array.isArray(templateCtx.EmpathySiteKit.MARKETING));
-    if (hasMarketing) {
-      new MarketingTemplateChecks(this.repo, this.report).run(t, templateCtx);
-    } else {
-      r.warn('marketing site support not present yet');
-    }
-    this.escaping(hasMarketing);
-    const samples = this.repo.files('examples').filter((f) => f.endsWith('/site/assets/site.js')).map((f) => dirname(dirname(f)));
-    for (const site of samples) this.sample(site);
+    const samples = this.repo.files('examples')
+      .filter((f) => f.endsWith('/site/assets/site.js'))
+      .map((f) => dirname(dirname(f)));
+    for (const siteRel of samples) this.checkSample(siteRel);
   }
 
-  isUnshippedMarketingData(ref) {
-    return ref === 'data/marketing.js' || MarketingTemplateChecks.IDS.some((id) => ref === `data/mk-${id}.js`);
+  isV2Site(siteRel, ctx) {
+    const hasV2Kit = Boolean(ctx && ctx.EmpathySiteKit && Array.isArray(ctx.EmpathySiteKit.AREAS));
+    const hasV2MapAreas = Boolean(ctx && ctx.EmpathyMap && ctx.EmpathyMap.overviewData && ctx.EmpathyMap.overviewData.areas);
+    const hasV2MktAreas = Boolean(ctx && ctx.EmpathyMap && ctx.EmpathyMap.marketingData && ctx.EmpathyMap.marketingData.areas);
+    const hasV2Data = this.repo.exists(join(siteRel, 'data/bj-01.js')) ||
+      this.repo.exists(join(siteRel, 'data/ca-01.js')) ||
+      this.repo.exists(join(siteRel, 'data/of-01.js')) ||
+      this.repo.exists(join(siteRel, 'data/mc-mission.js'));
+    return hasV2MapAreas || (hasV2Kit && (hasV2Data || hasV2MktAreas));
   }
 
-  offline(t) {
+  checkSample(siteRel) {
     const r = this.report;
-    for (const f of this.repo.files(t).filter((x) => x.endsWith('.html'))) {
-      const html = this.repo.read(f);
-      const refs = [...html.matchAll(/\b(?:src|href)="([^"]*)"/g)].map((x) => x[1]);
-      r.check(refs.every((u) => !/^(https?:)?\/\//i.test(u)), `${f} loads something from the network`);
-      r.check(
-        refs.filter((u) => !u.startsWith('data:') && !this.isUnshippedMarketingData(u)).every((u) => this.repo.exists(join(dirname(f), u))),
-        `${f} references a file that is not in the template`
-      );
-      r.check(!/@import|<iframe|<object|<embed/i.test(html), `${f} has embedded external content`);
-    }
-    const js = this.repo.read(`${t}/assets/site.js`), css = this.repo.read(`${t}/assets/site.css`);
-    r.check(!/\b(fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon|importScripts)\b|import\(/.test(js), 'site.js must make no network requests');
-    r.check(!/url\(|@import|@font-face/i.test(css), 'site.css must load no fonts or images');
-    const urls = [...js.matchAll(/https?:\/\/[^\s'"`)]+/g)].map((x) => x[0]);
-    r.check(urls.length === 1 && urls[0] === SiteChecks.CTA_URL, `site.js must contain exactly one URL, the footer credit (found ${urls.length})`);
-  }
+    const mapDir = dirname(siteRel);
+    const label = `sample ${basename(mapDir)}`;
 
-  renderAll(siteDir, label, strict) {
-    const r = this.report;
     let ctx;
-    try { ctx = new SiteRenderer(siteDir).load(); r.check(true, ''); }
-    catch (e) { r.error(`${label}: site data or script failed to load: ${e.message}`); return null; }
-    let rendered;
-    try { rendered = new SiteRenderer(siteDir).pages(ctx); }
-    catch (e) { r.error(`${label}: render threw: ${e.message}`); return null; }
-    const files = rendered.map((x) => x.page.file);
-    for (const { page, html } of rendered) {
-      r.check(this.repo.exists(relative(this.repo.root, join(siteDir, page.file))), `${label}: ${page.file} is missing`);
-      r.check(html.split(SiteChecks.CTA).length - 1 === 1, `${label}: ${page.file} must show the footer CTA exactly once`);
-      r.check(html.split(SiteChecks.CTA_URL).length - 1 === 1, `${label}: ${page.file} must link the credit URL exactly once`);
-      r.check(files.every((f) => html.includes(`href="${f}"`)), `${label}: ${page.file} does not link every page`);
-      const links = [...html.matchAll(/href="([^"#]+)(#[^"]*)?"/g)].map((x) => x[1]).filter((u) => !/^https?:/.test(u));
-      r.check(links.every((u) => files.includes(u) || u === 'landing.html'), `${label}: ${page.file} has a broken local link`);
-      if (strict) r.check(!html.includes("hasn't been written yet"), `${label}: ${page.file} is still empty`);
+    try { ctx = new SiteRenderer(this.repo.path(siteRel)).load(); }
+    catch (e) { r.error(`${label}: site data or script failed to load: ${e.message}`); return; }
+
+    if (!this.isV2Site(siteRel, ctx)) {
+      r.warn(`${label}: legacy v1 example site (pending v2 refresh)`);
+      return;
     }
-    return ctx;
-  }
 
-  escaping(hasMarketing) {
-    const parts = [
-      'EmpathyMap.step({"id":"03","themes":[{"title":"<b>x</b>","quotes":[{"id":"H99","text":"<img src=x onerror=alert(1)>","url":"javascript:alert(1)","platform":"<script>"}]}]});'
-    ];
-    if (hasMarketing) {
-      const payload = '<img src=x onerror=alert(1)><script>alert(1)</script><b>x</b>';
-      parts.push(
-        `EmpathyMap.marketing(${JSON.stringify({ business: payload, audience: payload, offer: payload, contact: payload, source: 'map', created: '2026-12-27' })});`,
-        `EmpathyMap.marketingPage(${JSON.stringify({ id: 'mission', built: '2026-12-27', intro: payload, notes: [payload], statement: payload, slots: [{ slot: 'PROBLEM', text: payload, quotes: ['H99'], flag: '' }] })});`,
-        `EmpathyMap.marketingPage(${JSON.stringify({ id: 'journey', built: '2026-12-27', stages: [{ stage: 'Problem Aware', mindset: { text: payload, quotes: ['H99'], flag: '' }, info: { text: payload, quotes: ['H99'], flag: '' }, create: { text: payload, quotes: ['H99'], flag: '' }, test: { text: payload, quotes: ['H99'], flag: '' }, terms: { text: payload, quotes: ['H99'], flag: '' }, where: { text: payload, quotes: ['H99'], flag: '' } }] })});`,
-        `EmpathyMap.marketingPage(${JSON.stringify({ id: 'landing', built: '2026-12-27', headline: payload, subhead: payload, story: [payload], proof: ['H99'], objections: [{ stage: 'Problem Aware', objection: payload, answer: payload, quotes: ['H99'], flag: '' }], cta: { heading: payload, steps: [payload, payload, payload], button: payload }, form: { fields: [{ name: 'email', label: payload, type: 'email' }], button: payload }, connectNote: payload })});`,
-        `EmpathyMap.marketingPage(${JSON.stringify({ id: 'social', built: '2026-12-27', posts: [{ day: 1, stage: 'Problem Aware', text: payload, quotes: ['H99'], flag: '' }] })});`,
-        `EmpathyMap.marketingPage(${JSON.stringify({ id: 'emails', built: '2026-12-27', emails: [{ n: 1, stage: 'Problem Aware', subject: payload, body: payload, cta: payload, quotes: ['H99'], flag: '' }] })});`
-      );
+    // No old v0.2 files in example sites
+    for (const f of this.repo.listDir(siteRel)) {
+      r.check(!Spec.OLD_V02_HTML.test(f), `${label}: contains old v0.2 HTML file ${f}`);
     }
-    const ctx = new SiteRenderer(this.repo.path(SiteChecks.TEMPLATE)).load(parts.join('\n'));
-    let html = new SiteRenderer('').pages(ctx).map((x) => x.html).join('');
-    if (hasMarketing && typeof ctx.EmpathySiteKit.LandingPage === 'function') {
-      html += new ctx.EmpathySiteKit.LandingPage(ctx.EmpathyMap).render().replace(/<!--[\s\S]*?-->/g, '');
+    for (const f of this.repo.listDir(join(siteRel, 'data'))) {
+      r.check(!Spec.OLD_V02_DATA.test(f), `${label}: contains old v0.2 data file data/${f}`);
     }
-    this.report.check(!/<img|<script|<b>x|href="javascript:/i.test(html), 'quote text, marketing text and URLs must be escaped and javascript: links dropped');
-  }
-
-  emotional(ctx, label, ids) { new EmotionalLayer(this.report).check(ctx.EmpathyMap, label, ids); }
-
-  sample(siteRel) {
-    const r = this.report, mapDir = dirname(siteRel), label = `sample ${basename(mapDir)}`;
-    const ctx = this.renderAll(this.repo.path(siteRel), label, true);
-    if (!ctx) return;
-    const quotes = ctx.EmpathyMap.allQuotes();
-    r.check(quotes.length >= 40, `${label}: needs >=40 quotes (has ${quotes.length})`);
-    r.check(new Set(quotes.map((q) => q.id)).size === quotes.length, `${label}: quote IDs must be unique`);
-    r.check(quotes.every((q) => /^https?:\/\//.test(q.url || '') && q.platform && q.date && q.text), `${label}: every quote needs text, https URL, platform and date`);
-    const md = this.repo.files(mapDir).filter((f) => /\/0\db?-[^/]+\.md$/.test(f)).map((f) => this.repo.read(f)).join('\n');
-    const mdIds = new Set([...md.matchAll(/^\*\*([SLHWOT]\d{1,3})\*\*/gm)].map((x) => x[1]));
-    r.check(mdIds.size === quotes.length && quotes.every((q) => mdIds.has(q.id)), `${label}: Markdown quote IDs (${mdIds.size}) must match website data (${quotes.length})`);
-    const missingText = quotes.filter((q) => !md.includes(q.text.slice(0, 60)));
-    r.check(missingText.length === 0, `${label}: ${missingText.length} website quotes differ from the Markdown text (${missingText.slice(0, 3).map((q) => q.id).join(', ')})`);
-    const quoteMap = new Map(quotes.map((q) => [q.id, q.text]));
-    this.emotional(ctx, label, new Set(quoteMap.keys()));
-    for (const f of ['README.md', '00-ICP.md', '01-category-spend.md', '02-loves.md', '03-hates.md', '04-wants.md', '05-obstacle.md', '05b-transformation.md', '07-market-gap.md', '08-USP.md', '09-content-topics.md'])
-      r.check(this.repo.exists(join(mapDir, f)), `${label}: ${f} missing`);
-    if (this.repo.exists(join(siteRel, 'data/marketing.js'))) {
-      new MarketingChecks(this.repo, this.report).run(siteRel, label, ctx, quoteMap);
+    for (const f of this.repo.listDir(mapDir)) {
+      r.check(!Spec.OLD_V02_MD.test(f), `${label}: contains old v0.2 Markdown file ${f}`);
     }
-  }
-}
 
-class EmotionalLayer {
-  /** E8: emotional pain for every obstacle, meaning for every desire, one FROM -> TO transformation, all quote-backed. */
-  constructor(report) { this.report = report; }
+    // Shells & rendered site pages
+    for (const page of Spec.PAGES) {
+      this.pageChecks.checkShell(siteRel, page, label, true);
+    }
+    const renderedById = this.pageChecks.checkRendered(siteRel, label, ctx);
 
-  check(store, label, ids) {
-    const r = this.report;
-    const backed = (e) => Array.isArray(e.quotes) && e.quotes.length > 0 && e.quotes.every((id) => ids.has(id));
-    const cover = (stepId, field, key, what) => {
-      const step = store.get(stepId);
-      const themes = (step.themes || []).filter((t) => (t.quotes || []).length).map((t) => t.title);
-      const entries = step[field] || [];
-      r.check(themes.length > 0, `${label}: step ${stepId} has no themes`);
-      for (const title of themes) {
-        const e = entries.find((x) => x[key] === title);
-        if (r.check(Boolean(e), `${label}: step ${stepId} ${what} missing for "${title}"`)) r.check(backed(e), `${label}: step ${stepId} ${what} for "${title}" must cite quotes that exist in the map`);
+    // Example strictness
+    const hasBj = this.repo.exists(join(siteRel, 'data/bj-01.js'));
+    const hasMkt = this.repo.exists(join(siteRel, 'data/marketing.js'));
+
+    if (hasBj) {
+      r.check(this.repo.exists(join(siteRel, 'data/map.js')), `${label}: has data/bj-01.js so data/map.js is required`);
+      for (const p of [...Spec.pagesInArea('bj'), ...Spec.pagesInArea('ca')]) {
+        r.check(this.repo.exists(join(siteRel, p.dataFile)), `${label}: has data/bj-01.js so ${p.dataFile} is required`);
       }
-    };
-    cover('05', 'pains', 'obstacle', 'emotional pain');
-    cover('04', 'meanings', 'desire', 'meaning');
-    const t = store.get('05b').transformation;
-    if (r.check(Boolean(t && t.from && t.to), `${label}: 05b needs a FROM -> TO transformation`)) {
-      for (const side of ['from', 'to']) {
-        r.check(Boolean(t[side].situation && t[side].feeling), `${label}: transformation ${side} needs situation and feeling`);
-        r.check(backed(t[side]), `${label}: transformation ${side} must cite quotes that exist in the map`);
+      for (const md of ['README.md', 'BUYERS-JOURNEY.md', 'COMPETITIVE-ANALYSIS.md']) {
+        r.check(this.repo.exists(join(mapDir, md)), `${label}: ${md} is missing`);
       }
+    }
+
+    if (hasMkt) {
+      for (const p of [...Spec.pagesInArea('offer'), ...Spec.pagesInArea('copy')]) {
+        r.check(this.repo.exists(join(siteRel, p.dataFile)), `${label}: has data/marketing.js so ${p.dataFile} is required`);
+      }
+      r.check(this.repo.exists(join(siteRel, 'landing.html')), `${label}: has data/marketing.js so landing.html is required`);
+      for (const md of ['OFFER.md', 'MARKETING-COPY.md']) {
+        r.check(this.repo.exists(join(mapDir, md)), `${label}: ${md} is missing`);
+      }
+    }
+
+    // Data validation across every present data/<id>.js
+    const pages = (ctx.EmpathyMap && ctx.EmpathyMap.pages) || {};
+    const quoteIndex = this.dataChecks.buildQuoteIndex(pages, label);
+
+    if (this.repo.exists(join(siteRel, 'data/map.js'))) {
+      this.dataChecks.checkOverview(label, ctx.EmpathyMap.overviewData);
+    }
+    let mktInfo = { answerKeys: new Set(), answerTexts: [] };
+    if (hasMkt) {
+      mktInfo = this.dataChecks.checkMarketingOverview(label, ctx.EmpathyMap.marketingData, quoteIndex);
+    }
+
+    for (const pageMeta of Spec.contentPages()) {
+      if (!this.repo.exists(join(siteRel, pageMeta.dataFile))) continue;
+      this.dataChecks.checkPage(pageMeta, pages[pageMeta.id], {
+        label,
+        quoteIndex,
+        answerKeys: mktInfo.answerKeys,
+        answerTexts: mktInfo.answerTexts,
+        renderedHtml: renderedById ? renderedById.get(pageMeta.id) : null
+      });
+    }
+
+    if (hasMkt || this.repo.exists(join(siteRel, 'landing.html'))) {
+      const landingData = pages['mc-landing'] && pages['mc-landing'].landing;
+      this.landingChecks.run(siteRel, label, ctx, landingData);
     }
   }
 }
@@ -785,10 +1445,11 @@ class Validator {
   run() {
     new ManifestChecks(this.repo, this.report).run();
     new SkillChecks(this.repo, this.report).run();
-    new SiteChecks(this.repo, this.report).run();
+    new TemplateChecks(this.repo, this.report).run();
+    new ExampleSiteChecks(this.repo, this.report).run();
     return this.report.print();
   }
 }
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const root = process.argv[2] ? resolve(process.argv[2]) : join(dirname(fileURLToPath(import.meta.url)), '..');
 process.exit(new Validator(root).run() ? 0 : 1);
