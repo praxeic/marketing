@@ -47,9 +47,9 @@ claude plugin marketplace add praxeic/marketing
 claude plugin install praxeic-marketing@praxeic
 ```
 
-#### Sites that block plain fetching
+#### Community, review, and ad-library sites
 
-For human-facing community, review, and ad-library sites (such as Reddit, Meta Ad Library, Trustpilot, G2, Capterra, and public social feeds) that block plain web fetching, research uses your host's real browser or visual browsing capability like a human reader—signed out and read-only—instead of programmatic fetching or requiring a browser extension. The same guardrails apply in the browser: public pages only, no sign-in, never solving CAPTCHAs, never submitting forms or posting. If no browser capability is available, blocked sites are skipped and listed in the map's gaps, and you can open the public page yourself and paste quotes.
+For human-facing community, review, and ad-library sites (such as Reddit, Meta Ad Library, Trustpilot, G2, Capterra, and public social feeds), which often block plain web fetching, research uses your host's real browser or visual browsing capability like a human reader—signed out and read-only—instead of programmatic fetching or requiring a browser extension. The same guardrails apply in the browser: public pages only, no sign-in, never solving CAPTCHAs, never submitting forms or posting. If no browser capability is available, blocked sites are skipped and listed in the map's gaps, and you can open the public page yourself and paste quotes (kept verbatim and marked as user-pasted).
 
 ### ChatGPT / Codex
 
