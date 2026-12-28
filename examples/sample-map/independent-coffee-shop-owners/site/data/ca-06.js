@@ -61,7 +61,7 @@ EmpathyMap.page({
       ]
     },
     {
-      "text": "The Fork CPAs uses a practical QuickBooks template top-of-funnel to earn trust before pitching a $950+/month retainer, proving practical financial templates work as a natural bridge (ca-06 Q04, ca-05 Q04).",
+      "text": "The Fork CPAs uses a practical QuickBooks template top-of-funnel to earn trust before pitching a monthly retainer (\"STARTING AT $950/MONTH\"), proving practical financial templates work as a natural bridge (ca-06 Q04, ca-05 Q04).",
       "quoteRefs": [
         "ca-06 Q04",
         "ca-05 Q04"
@@ -84,7 +84,7 @@ EmpathyMap.page({
         },
         {
           "label": "Page",
-          "text": "Sends visitors to marginedge.com product/pricing pages highlighting invoice automation, Ask Tom AI, and flat $350/location pricing (ca-06 Q01, ca-05 Q01).",
+          "text": "Sends visitors to marginedge.com product/pricing pages highlighting invoice automation, Ask Tom AI, and flat \"$350 per month, per location\" pricing (ca-06 Q01, ca-05 Q01).",
           "url": "https://www.marginedge.com/pricing/",
           "flag": "",
           "quoteRefs": [
@@ -109,7 +109,7 @@ EmpathyMap.page({
         },
         {
           "label": "Offer",
-          "text": "Core platform subscription at $350/month per location ($315 billed annually) plus optional SmartPrep and Smart Scale add-ons (ca-05 Q01).",
+          "text": "Core platform subscription at \"$350 per month, per location\" (with an annual billing option) plus optional SmartPrep and Smart Scale add-ons (ca-05 Q01).",
           "url": "https://www.marginedge.com/pricing/",
           "flag": "",
           "quoteRefs": [
@@ -124,7 +124,7 @@ EmpathyMap.page({
       "items": [
         {
           "label": "Ad",
-          "text": "Active Meta ads targeting P&L lag, AP sync errors, and a holiday $100 Visa gift card demo offer (ca-04 Q08).",
+          "text": "Active Meta ads targeting P&L lag, AP sync errors, and a holiday \"$100 Visa gift card\" demo offer (ca-04 Q08).",
           "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&id=1720911156390360&is_targeted_country=false&media_type=all&search_type=page&sort_data[mode]=total_impressions&sort_data[direction]=desc&view_all_page_id=303650489667435",
           "flag": "",
           "quoteRefs": [
@@ -242,7 +242,7 @@ EmpathyMap.page({
         },
         {
           "label": "Offer",
-          "text": "Monthly restaurant bookkeeping starting at $950/month and controller packages starting at $1,800/month (ca-05 Q04).",
+          "text": "Monthly restaurant bookkeeping (\"STARTING AT $950/MONTH\") plus a higher controller tier (ca-05 Q04).",
           "url": "https://theforkcpas.com/pricing/",
           "flag": "",
           "quoteRefs": [

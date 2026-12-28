@@ -154,7 +154,7 @@ _What headlines, benefits and calls to action sell it?_
 - **warm:** The pay-yourself line: see a slow season coming while you can still fix it [inference] (cites bj-05 Q06, ca-04 Q05)
 - **warm:** Make real-time decisions about staffing and spending without becoming your own bookkeeper [inference] (cites bj-02 Q01, bj-01 Q01)
 - **hot:** Independent coffee shop owners: know by Monday morning that your shop is OK and can pay you [inference] (cites bj-05 Q08)
-- **hot:** Four weeks of Monday notes for your one shop: free setup, read-only, walk away anytime [inference] (cites bj-11 Q06)
+- **hot:** Know your shop can pay you by your first Monday: four weeks free, read-only, walk away anytime [inference] (cites bj-11 Q06)
 - **hot:** Pay yourself with confidence from the POS and payroll you already use, starting your first Monday [inference] (cites bj-10 Q01)
 
 ### Benefits

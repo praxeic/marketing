@@ -11,17 +11,26 @@ This skill's folder is the directory that contains this `SKILL.md`. It is not th
 
 ## Step 1: Detect what already exists
 
-Look inside `empathy-map/*/` in the current project folder and check in this exact order:
+Look inside `empathy-map/*/` in the current project folder.
 
-1. **Unfinished interview.** A folder whose `site/data/marketing.js` exists, has `"source": "answers"`, and has fewer than 10 entries in `answers` (counting both answered and skipped questions).
+**First, parse-check every existing `site/data/*.js` file** in any folder found before classifying it (`node --check` on each file if Node is available; otherwise read each file carefully and confirm it is a single valid function call with valid JSON inside):
+
+- **Corrupt research data (`site/data/map.js`, `site/data/bj-01.js`..`bj-14.js`, `site/data/ca-01.js`..`ca-08.js`):** report the exact file that failed and **stop** for that folder. Offer to rebuild the map website first using the `empathy-map` skill. Never guess or patch around corrupt research data.
+- **Corrupt offer or copy data (`site/data/marketing.js`, `site/data/of-01.js`..`of-03.js`, `site/data/mc-*.js`):** report that exact file as `"corrupt, not touched"`, do **not** overwrite it automatically, and offer to refresh it (saving a `.bak` backup first only after the user says yes). Never treat a folder with a corrupt `site/data/marketing.js` as "no map": if the folder has a valid real map, continue at **Step 3** for missing deliverables that do not depend on the broken file; if there is no real map and `site/data/marketing.js` is corrupt, stop and ask whether the user wants to back up and refresh it.
+
+Then classify the folder in this exact order:
+
+1. **Unfinished interview.** A folder whose `site/data/marketing.js` exists, parses cleanly, has `"source": "answers"`, and has fewer than 10 entries in `answers` (counting both answered and skipped questions).
    - Tell the user you found an unfinished interview for that folder and how many questions are saved.
    - Offer two choices: **Resume** from the next unanswered question, or **Restart** from question 1.
    - On **Restart**, keep the folder and site skeleton, rewrite only `answers` back to `[]` in `site/data/marketing.js`, and start at question 1.
-2. **Real empathy map found.** A folder containing `site/data/map.js` with real collected quotes in `site/data/bj-01.js` through `site/data/bj-14.js` (and optionally `site/data/ca-01.js` through `site/data/ca-08.js`), not an empty placeholder with zero quotes.
+2. **Completed interview.** A folder whose `site/data/marketing.js` exists, parses cleanly, has `"source": "answers"` and 10 entries in `answers` (counting both answered and skipped questions), and has no real empathy map (`site/data/map.js` with real collected quotes in `site/data/bj-01.js`..`bj-14.js`).
+   - Continue at **Step 3a–3c in interview mode**: skip every existing `of-*`, `mc-*`, `OFFER.md`, `MARKETING-COPY.md`, and `site/landing.html` untouched, build only missing ones from `answers` (`"source": "answers"`, `answerKeys`, and flags as in Step 2), then report built vs skipped (**Step 5**). A second run writes nothing.
+3. **Real empathy map found.** A folder containing `site/data/map.js` with real collected quotes in `site/data/bj-01.js` through `site/data/bj-14.js` (and optionally `site/data/ca-01.js` through `site/data/ca-08.js`), not an empty placeholder with zero quotes.
    - If more than one map or marketing folder exists, list them and ask the user which one to work on before writing anything.
    - If a folder only has older-format step files (`site/data/00.js`..`09.js`) and no `site/data/bj-01.js`, tell the user that folder uses the older layout and offer to run `/empathy-map` first to convert it into the four-area site (preserving old files in `site/_v0.2/`), or run the 10-question interview instead.
    - Continue at **Step 3: Map-found path**.
-3. **No map and no unfinished interview found.**
+4. **No map and no saved interview found.**
    - Say clearly that no empathy map was found in `empathy-map/`.
    - Offer two paths and wait for the user's choice:
      - **(a) Run the `empathy-map` skill first (recommended)** so every offer angle, headline, story ad, objection, and email is backed by real public customer quotes and competitive research.
@@ -76,7 +85,7 @@ Before generating or editing anything, verify every existing `.js` file in `site
 
 ### 3b. Refresh template assets and copy missing shells only
 
-- Refresh code assets from the empathy-map template (never user data): copy `../empathy-map/site-template/assets/site.js` and `site.css` into `site/assets/`.
+- Check `site/assets/site.js` and `site/assets/site.css` against `../empathy-map/site-template/assets/`: copy each file **only** when it is missing or differs from the template. If the file already matches the template, skip it so repeat runs write nothing. If it differs from the template, save a backup to `site/assets/<name>.bak` first (for example `site/assets/site.js.bak` or `site/assets/site.css.bak`) before copying the template version. Never touch user data files.
 - Copy only **missing** `.html` shells from `../empathy-map/site-template/` into `site/` (check each filename before copying, or use `cp -n`). Never overwrite an existing `.html` file so user edits survive.
 
 ### 3c. Never-overwrite logic (idempotent on repeat runs)
@@ -86,7 +95,7 @@ Before generating or editing anything, verify every existing `.js` file in `site
   - **OFFER:** `of-01`, `of-02`, `of-03` (`site/data/of-01.js` through `site/data/of-03.js`)
   - **MARKETING COPY:** `mc-mission`, `mc-pitch`, `mc-story`, `mc-cta`, `mc-journey`, `mc-story-ads`, `mc-landing`, `mc-posts`, `mc-emails` (`site/data/mc-*.js`)
   - If `site/data/<id>.js` already exists, **skip** it completely (leave it byte-identical) and record it in your skipped list.
-  - If `site/data/<id>.js` is missing, read the map's `site/data/map.js`, `bj-*.js`, `ca-*.js` (and Markdown files) and build that file following `method.md` and `../empathy-map/data-format.md`.
+  - If `site/data/<id>.js` is missing, build that file following `method.md` and `../empathy-map/data-format.md` — in map mode from `site/data/map.js`, `bj-*.js`, `ca-*.js` (and Markdown files), or in completed-interview mode from `answers` in `site/data/marketing.js` (`"source": "answers"`, `answerKeys`, and flags as in Step 2).
 - Write `empathy-map/<slug>/OFFER.md` and `empathy-map/<slug>/MARKETING-COPY.md` **only if each file does not exist** (skip any existing Markdown mirror completely, byte-identical).
 - For `site/landing.html`:
   - If `site/landing.html` already exists, **skip** it completely (leave it byte-identical).

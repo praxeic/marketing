@@ -1,8 +1,20 @@
 # Sample run notes: independent coffee shop owners
 
-Acceptance evidence for the empathy-map skill (E3). The map is in `independent-coffee-shop-owners/`. Open `independent-coffee-shop-owners/site/index.html` to browse it.
+Acceptance evidence for the Empathy Map plugin sample (`independent-coffee-shop-owners/`). Open `independent-coffee-shop-owners/site/index.html` to browse all four areas, or `independent-coffee-shop-owners/site/landing.html` for the standalone sales page.
 
-## How it was run (V1, 2026-12-26)
+## v0.3.0 run (2026-12-27)
+
+- **Four-area site built:** Buyer's Journey (`bj-01`..`bj-14` + `BUYERS-JOURNEY.md`), Competitive Analysis (`ca-01`..`ca-08` + `COMPETITIVE-ANALYSIS.md`), Offer (`of-01`..`of-03` + `OFFER.md`), and Marketing Copy (`mc-mission`..`mc-emails` + `MARKETING-COPY.md` + standalone `site/landing.html`). Weekly Shop Check is explicitly labelled a fictional sample business.
+- **Research quote counts:** **123 verbatim quotes** verified live on 2026-12-27 — **83 Buyer's Journey quotes** across 38 live URLs (`bj-01`..`bj-14`) and **40 Competitive Analysis quotes** across 20 live URLs (`ca-01`..`ca-08`).
+- **Competitors checked (4):** MarginEdge (~73 active US Meta ads), Restaurant365 (~19 active US Meta ads), RASI (Restaurant Accounting Services, Inc.), and The Fork CPAs.
+- **No active ads (2 of 4):** RASI (Restaurant Accounting Services, Inc.) and The Fork CPAs had no active US Meta ads on 2026-12-27 (recorded with Meta Ad Library URLs in `site/data/ca-04.js` and `site/data/map.js`).
+- **Blocked or login-walled sources (from `site/data/map.js` `gaps`):** `https://www.restaurant365.com/pricing/` returned HTTP 403 Forbidden (nginx) on both plain fetch and hidden browser tab on 2026-12-27; Instagram post feeds/comments, Facebook post timelines, and LinkedIn company post feeds required login and were not bypassed; BBB and Square/QuickBooks/Toast seller communities blocked raw fetch (403/502); private Facebook groups were excluded.
+- **Guardrails held:** public pages only, no logins, no CAPTCHA solving, no form submissions, no downloaded or re-hosted media, hidden browser tabs closed after reading.
+- **`node scripts/validate.mjs`:** 10630 checks passed, 0 failed, 5 TODO (the 5 TODOs are the existing manifest icon and URL placeholders).
+
+## Historical (v0.1/v0.2 layout)
+
+### How it was run (V1, 2026-12-26)
 
 - **Path: worker-as-host.** A Claude Code worker (Claude Opus 5.5) acted as the host AI and followed `skills/empathy-map/SKILL.md`, `method.md` and `data-format.md` as written, as if the user had typed: *"Build an empathy map. I sell a bookkeeping and cash-flow service to independent coffee shop owners in the US. Just go with your assumptions."*
 - **Headless CLI path tried first and failed:** `claude -p "say pong"` returned `Not logged in · Please run /login`, both with a fresh `CLAUDE_CONFIG_DIR` and with the inherited one. I did not try to find or inject credentials.
@@ -10,25 +22,25 @@ Acceptance evidence for the empathy-map skill (E3). The map is in `independent-c
 - **Skill files were not edited.** The site is `cp -R` of `site-template/` with only `site/data/` replaced.
 - **Start:** 2026-12-26 21:16 UTC. **End:** 2026-12-26 21:41 UTC.
 
-## Result (V1)
+### Result (V1)
 
 - **69 verbatim excerpts from 30 speakers.** By step: 01: 11, 02: 10, 03: 12, 04: 15, 05: 19, 05b: 2.
 - **Source breakdown:** 32 from Owner essays and owner statements quoted in news; 29 from Apple App Store reviews (public review feeds); 8 from Hacker News comments (Algolia API, cited by item permalink).
 - **Emotional layer (E8):** 04 has a Why-it-matters entry for all 5 want themes (1 labelled inference); 05 has an Emotional-pain entry for all 5 obstacle themes; 05b has one FROM → TO transformation with situation and feeling on each side, each side quote-backed.
 - **`node scripts/validate.mjs`:** 1146 checks passed, 0 failed, 5 TODO. The TODOs are the existing manifest icon and URL placeholders, not the sample.
 
-## Browser fallback re-run (2026-12-27, skill v0.2.0)
+### Browser fallback re-run (2026-12-27, skill v0.2.0)
 
 The research step was re-run for the sites that blocked V1 (Reddit, Trustpilot, G2, Capterra), following the new "When a site blocks you: the browser fallback" section of `skills/empathy-map/SKILL.md`.
 
-- **Host and browser:** a Claude Code worker (Claude Opus 5.5) acting as the host AI, using the Sulla browser through `sulla browser/background_browse` in one hidden tab (public pages, not signed in to any site). Quotes were pulled from the rendered page with in-page JavaScript and sliced from the saved page text by start and end markers; no quote was retyped by hand.
+- **Host and browser:** a Claude Code worker (Claude Opus 5.5) acting as the host AI, using the host's browser tool in one hidden tab (public pages, not signed in to any site). Quotes were pulled from the rendered page with in-page JavaScript and sliced from the saved page text by start and end markers; no quote was retyped by hand.
 - **Fetch first:** V1 had already recorded the plain-fetch result for each site (Reddit 403 then a JavaScript bot challenge; Trustpilot, G2 and Capterra 403 or 502). Those blocks are what triggered the fallback.
 - **Pace:** one page at a time, 4 to 6 seconds of load time plus a 3 to 5 second pause between pages; about 30 page loads in total.
 - **Guardrails held:** no CAPTCHA, bot check or login wall appeared in the browser, so nothing had to be skipped or handed to the user, and nothing was bypassed. Nothing was posted, voted, liked or messaged. The tab was closed at the end.
 - **Tool quirk (not a site block):** the browser tool's plain text "read" output masks some character runs as `[hidden]` (its own redaction filter). Quotes were therefore taken only from the page through in-page JavaScript, never from that masked text, and verified in-page.
 - **Start:** 2026-12-27 01:29 UTC. **End:** 2026-12-27 01:39 UTC.
 
-### What each site did
+#### What each site did
 
 | Site | Plain fetch (V1) | In the browser | Quotes kept |
 |---|---|---|---|
@@ -39,13 +51,13 @@ The research step was re-run for the sites that blocked V1 (Reddit, Trustpilot, 
 
 No site still refused a normal browser visit in this run. G2 and Capterra were reachable but supplied no on-ICP quote; deeper paging or reviewer-industry filters were not tried.
 
-### Result
+#### Result
 
 - **10 new verbatim excerpts, 8 new speakers.** The map now has **79 excerpts from 38 speakers**. Added by step: 01 +2 (S12, S13), 02 +2 (L11, L12), 03 +2 (H13, H14), 04 +1 (W16), 05 +3 (O20, O21, O22). Each new quote's context ends "via browser, accessed 2026-12-27".
 - Excluded while reading: a commenter offering their own automation service (vendor), a commenter describing their sister's shop (second-hand), and Trustpilot reviewers who aren't coffee shop owners. Two Reddit quotes (O20, O21) come from a former owner in London, flagged as not US.
 - **`node scripts/validate.mjs`:** 1188 checks passed, 0 failed, 5 TODO (the existing manifest icon and URL placeholders). `node --check` passes on every `site/data/*.js` file.
 
-### Browser re-check: 10 of 10 found
+#### Browser re-check: 10 of 10 found
 
 Each new quote's URL was re-opened in the browser and the quote matched as an exact substring of the rendered page text (whitespace collapsed). Control: the same check on a deliberately altered copy of O21 returned not found.
 
@@ -62,13 +74,13 @@ Each new quote's URL was re-opened in the browser and the quote matched as an ex
 | O21 | Reddit r/smallbusiness | https://www.reddit.com/r/smallbusiness/comments/1ynvvlj/comment/19ugacpwte55w/ | yes |
 | O22 | Reddit r/smallbusiness | https://www.reddit.com/r/smallbusiness/comments/1ynvvlj/comment/19ubvjnj9k5nk/ | yes |
 
-## Sources not reached (V1, 2026-12-26)
+### Sources not reached (V1, 2026-12-26)
 
 - **Reddit:** curl got 403 from www and old.reddit and from the `.json` and `.rss` endpoints, then a JavaScript bot challenge, which I did not try to solve. The web-fetch tool refuses reddit.com. The only browser available was the human's own signed-in session, and it redacts page text, so I closed it without using it.
 - **Trustpilot, Capterra, G2, BBB, and the Square, QuickBooks and Toast communities:** 403 or 502 to raw fetches. The summarizing fetch tool returned 9 one-sentence Trustpilot excerpts from coffee shop owners. They could not be confirmed against raw page text, so per the manager's rule they were **dropped**, not kept as unverified.
 - Reddit archive APIs (Arctic Shift, PullPush) were down (500/503).
 
-## V1 URL re-check: 69 of 69 found
+### V1 URL re-check: 69 of 69 found
 
 Every quote URL was re-fetched live and the excerpt matched as an exact substring of the page text, after collapsing whitespace and decoding HTML entities. Apple quotes are checked against the feed page's review bodies.
 

@@ -8,10 +8,12 @@ import vm from 'node:vm';
 
 class LandingBuilder {
   static PRIORITY_FILES = ['map.js', 'marketing.js'];
+  static REQUIRED_FILES = new Set(['map.js', 'marketing.js', 'mc-landing.js']);
 
   constructor(siteDir, options = {}) {
     this.siteDir = resolve(siteDir);
     this.force = Boolean(options.force);
+    this.warnings = [];
   }
 
   dataFiles(dataDir) {
@@ -24,6 +26,22 @@ class LandingBuilder {
       if (!LandingBuilder.PRIORITY_FILES.includes(name)) ordered.push(name);
     }
     return ordered;
+  }
+
+  loadDataFile(ctx, dataDir, fileName) {
+    const fullPath = join(dataDir, fileName);
+    const label = `data/${fileName}`;
+    if (LandingBuilder.REQUIRED_FILES.has(fileName)) {
+      vm.runInContext(readFileSync(fullPath, 'utf8'), ctx, { filename: label });
+      return;
+    }
+    try {
+      vm.runInContext(readFileSync(fullPath, 'utf8'), ctx, { filename: label });
+    } catch (err) {
+      const warning = `Warning: skipped corrupt ${label} (${err.message})`;
+      this.warnings.push(warning);
+      console.warn(warning);
+    }
   }
 
   loadContext() {
@@ -39,7 +57,7 @@ class LandingBuilder {
     vm.createContext(ctx);
     vm.runInContext(readFileSync(siteJs, 'utf8'), ctx, { filename: 'assets/site.js' });
     for (const f of this.dataFiles(dataDir)) {
-      vm.runInContext(readFileSync(join(dataDir, f), 'utf8'), ctx, { filename: `data/${f}` });
+      this.loadDataFile(ctx, dataDir, f);
     }
     return ctx;
   }
