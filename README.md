@@ -1,142 +1,39 @@
-# Read Your Customers' Minds
-
-by Praxeic · installs as `marketing@praxeic`
+# Read Your Customers' Minds (`marketing@praxeic`)
 
 **Know exactly what to say to get your customers to want to buy your stuff.**
 
-Read Your Customers' Minds (plugin name `marketing`) is a plugin for Claude and for ChatGPT / Codex. Tell it who you sell to and what you offer. It builds one local website across four areas—**Buyer's Journey**, **Competitive Analysis**, **Offer**, and **Marketing Copy**—grounded in verbatim public quotes with a link and date on every source, plus plain-text Markdown mirrors and a publishable standalone sales landing page.
-
-Every content page follows the same rule:
-- **One main statement first:** a single clear sentence answering that page's question, tailored to your industry and offer.
-- **Verbatim quotes underneath:** real words copied from public pages, with platform, date, and source link.
-- **Worth exploring:** 1–3 focused adjacent angles the evidence hints at, clearly marked as exploratory.
-
-No account, no sign-in, no server, no tracking. Everything stays in your project folder and opens straight from disk.
-
-## The four areas
-
-| Area | Built by | What you get |
-|---|---|---|
-| **Overview** | Both commands | One-line takeaway for each area and links to every page (`index.html`). |
-| **BUYER'S JOURNEY** (14 pages) | `/empathy-map` | Audience profile (demographic, geographic, psychographic, financial), surface desire, who they want to become, the transformation, the obstacle, how it feels and how long stuck, why now, cost of inaction (6 months and 6 years), current spend, what they love, what they hate, market gap, what they actually want, and our USP. |
-| **COMPETITIVE ANALYSIS** (8 pages) | `/empathy-map` | Real competitors and how they answer the Buyer's Journey, social posts by awareness stage, hooks and angles, verbatim paid ad words by stage, competitor offers, step-by-step mapped funnels (Ad → Page → Opt-in → Follow-up → Offer), scroll-stopping media (described and linked, never re-hosted), and distribution channels. |
-| **OFFER** (3 pages) | `/marketing` | Core offer statement (offer, mechanism, how it works) + Big Domino belief statement; Headline Generator variables, 8–10 headlines across hot/warm/cold audiences, benefits, and friend-text CTAs; and a 3-message offer drop (offer drop, under-5-minute value drop, and yes/no qualification question). |
-| **MARKETING COPY** (10 pages + `landing.html`) | `/marketing` | Mission statement, elevator pitch, marketing story, 3-step call to action, 5-stage buyer's journey messaging, 3-stage story ads funnel (cold value → warm lead magnet → hot offer), sales landing page preview + standalone `landing.html` (laid out section by section on the Perfect Product Descriptions framework), a review of your existing sales page against that framework, a week of 7 social posts in six proven post formats (7-Question, I had it backwards, Problem / Solution / Story, tactical how-I-do-it, If you had to..., life-update proof), and 3–5 welcome emails (Problem Aware → Offer Aware). |
+This repository holds the Read Your Customers' Minds plugin for Claude and for ChatGPT / Codex. The installable plugin is the [`plugin/`](plugin/) folder; its full README is [`plugin/README.md`](plugin/README.md).
 
 ## Install
 
-### Claude Code
-
-In Claude Code, type:
+In Claude Code:
 
 ```
 /plugin marketplace add praxeic/marketing
 /plugin install marketing@praxeic
 ```
 
-On Claude Code 2.1.275 or later you can do it in one step:
-
-```
-/plugin install marketing --marketplace praxeic/marketing
-```
-
-Or from a terminal:
-
-```
-claude plugin marketplace add praxeic/marketing
-claude plugin install marketing@praxeic
-```
-
-#### Let it read sites that block plain fetching
-
-Reddit, Meta Ad Library, and many review sites refuse plain web fetching (HTTP 403), and Claude Code has no browser of its own. Start Claude Code with the Claude in Chrome extension so research can read those public pages through your own browser:
-
-```
-claude --chrome
-```
-
-The same guardrails apply in the browser: public pages only, no logins, never solving CAPTCHAs, never submitting forms or posting. Without it, blocked sites are skipped and listed in the map's gaps.
-
-### ChatGPT / Codex
-
-In a terminal with the Codex CLI:
+With the Codex CLI:
 
 ```
 codex plugin marketplace add praxeic/marketing
 codex plugin add marketing@praxeic
 ```
 
-Then start Codex in your project folder. In ChatGPT, the plugin will appear in the plugin directory once it's listed there.
+## What's in this repository
 
-> While the repository is private you need access to it. After it goes public, anyone can install it with the lines above.
+| Path | What it is |
+|---|---|
+| `plugin/` | The plugin itself: three skills, manifests, listing icons, README, CHANGELOG, LICENSE, TRADEMARK. Only Markdown, JSON and images. |
+| `.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json` | The `praxeic` marketplace for Claude Code and Codex, pointing at `./plugin`. |
+| `template-src/` | Editable sources of the local website template and the two map tools. `node scripts/pack-templates.mjs` packs them into Markdown inside `plugin/skills/empathy-map/`. |
+| `examples/sample-map/` | A complete sample map and website for a fictional business. |
+| `scripts/` | Zero-dependency repo tooling: `validate.mjs` (all content and layout checks), `pack-templates.mjs`, and `audit-plugin-files.mjs` (the directory's allowed file types). |
+| `brand/` | Icon source. |
+| `docs/` | Listing notes. |
 
-## The two commands
-
-### 1. `/empathy-map` — Buyer's Journey + Competitive Analysis
-
-Go from guessing what your market thinks to seeing their exact words—and how competitors talk to them—on one browsable site.
-
-- **Claude Code:** run **`/marketing:empathy-map`** (short: `/empathy-map`).
-- **ChatGPT / Codex:** invoke the **`marketing:empathy-map`** skill, or ask *"Build an empathy map for my business. I sell to independent coffee shop owners."*
-
-It researches all 14 Buyer's Journey questions from public discussions and reviews, re-checks every source URL, and writes the Buyer's Journey pages plus `BUYERS-JOURNEY.md`. Then it runs (or offers) the 8-question Competitive Analysis across public ad libraries (such as Meta Ad Library), competitors' public social profiles, websites, and landing pages, writing the Competitive Analysis pages plus `COMPETITIVE-ANALYSIS.md`.
-
-**Upgrading an older map?** If `/empathy-map` finds an existing v0.2 map (`data/00.js` without `data/bj-01.js`), it offers a non-destructive upgrade: it moves the old files into `site/_v0.2/` (never deletes them) and rebuilds into the four-area site while reusing your verified quotes.
-
-### 2. `/marketing` — Offer + Marketing Copy + standalone `landing.html`
-
-Turn your research into a sharp offer, story ads, emails, social posts, and a publishable landing page written in your customers' words.
-
-- **Claude Code:** run **`/marketing:marketing`** (short: `/marketing`).
-- **ChatGPT / Codex:** invoke the **`marketing:marketing`** skill, or ask *"Write my offer and marketing copy from my empathy map."*
-
-It builds the **Offer** area first (`of-01` through `of-03`) so every downstream piece pulls from one consistent focused-slice offer, then builds all 10 **Marketing Copy** pages (`mc-mission` through `mc-emails`) and generates a standalone **`site/landing.html`** with inline CSS, zero external requests, lead-form markup, and a "Before you publish" connect note.
-
-**No map yet?** `/marketing` tells you and offers two paths: run `/empathy-map` first (recommended so every claim cites real public quotes), or walk through a short one-question-at-a-time interview. It saves after every answer so you can stop and resume later, lets you type `skip`, builds the site plus your Offer and Marketing Copy pages, and labels answer-sourced copy clearly as *"from your answers"*.
-
-**Never overwrites your work.** If some pages already exist—including pages you edited—`/marketing` builds only what's missing, leaves existing files untouched, and reports what it built versus skipped.
-
-### Ask questions or check copy anytime (`/marketing:empathy-map-ask`, short: `/empathy-map-ask`)
-
-Once your map is saved, ask for one-off copy or a copy audit in plain language: *"Write three cold video hooks from my empathy map"* or *"Check my homepage against my empathy map."* It reads your four-area map and cites the exact quotes behind every suggestion.
-
-## What you get
-
-```
-empathy-map/independent-coffee-shop-owners/
-  README.md                 overview of the map, business, offer, and honesty notes
-  BUYERS-JOURNEY.md         plain-text mirror of all 14 Buyer's Journey pages
-  COMPETITIVE-ANALYSIS.md   plain-text mirror of all 8 Competitive Analysis pages
-  OFFER.md                  plain-text mirror of all 3 Offer pages (written by /marketing)
-  MARKETING-COPY.md         plain-text mirror of all 10 Marketing Copy pages (written by /marketing)
-  site/index.html           local four-area website (double-click to open; no server needed)
-  site/landing.html         standalone publishable sales landing page (created by /marketing)
-```
-
-## The rules it follows
-
-- **Category first:** Buyer's Journey research studies what buyers say about the category—not your own product—so your product can't steer the evidence.
-- **Verbatim quotes with receipts:** every quote is copied word for word from a page actually opened, keeping its source URL, platform, and date. Every quoted phrase inside your Offer and Marketing Copy must appear verbatim in a cited quote.
-- **The buyer's own words:** Buyer's Journey quotes and the evidence behind your Offer and Marketing Copy are first-person words of buyers or prospects (reviews, forum posts, comments, interview lines quoting the buyer directly). Journalist narration, editorials, and vendor or consultant blog advice don't count. Every quote is tagged `buyer`, `prospect`, or (on Competitive Analysis pages only) `competitor`, and the checker drops any quote that fails the verbatim or voice check. Thin pages stay thin and are flagged, never padded.
-- **Sales page framework:** `landing.html` follows the Perfect Product Descriptions order (Byrdziak Media), from headline through value stacks, guarantee, FAQ and closing letter; give `/marketing` your current sales page URL and it also marks each section of that page present, weak or missing.
-- **No invented promises:** any guarantee, trial, price, timeframe, contract term, feature, or policy you didn't state shows up as a highlighted **Confirm before publishing** suggestion on the site, in `OFFER.md` / `MARKETING-COPY.md`, and in `landing.html`, never as fact.
-- **Counts that match:** quote counts in page notes are written after the live re-check, from what survived it.
-- **Public-only browser guardrails:** when a public site blocks plain fetching, it opens the public page with your AI's browser tool under strict rules—public pages only, no logins, no CAPTCHA solving, never submitting forms or opt-ins, no posting or messaging, slow pace, and competitor media described and linked (never downloaded or re-hosted).
-- **Honest gaps and flags:** inferences, estimates, interview answers, and missing/blocked steps are explicitly flagged; zero-ad competitors and login walls are recorded honestly; no stats, testimonials, or results are ever invented.
-
-## What's inside
-
-- `skills/empathy-map/`: Buyer's Journey method, Competitive Analysis guide, data format, and the 35-page local site template.
-- `skills/empathy-map-ask/`: answers questions and writes or checks copy from a saved four-area map.
-- `skills/marketing/`: builds the Offer and Marketing Copy areas and generates standalone `landing.html`.
-- `scripts/validate.mjs`: zero-dependency local checker (`node scripts/validate.mjs`).
-- Skills only: no hooks, no MCP servers, no background services, no tracking.
-- Network use: the plugin sends nothing anywhere on its own. `/empathy-map` reads public web pages only through your AI app's own browsing or fetch tools while you run it. The local website's footer shows one Praxeic credit link (not on `landing.html`); nothing loads from it unless you click it, and you can ask the assistant to remove it.
-
-## Made by Praxeic
-
-Read Your Customers' Minds is made by [Praxeic](https://free-ai-employee.praxeic.com/?utm_source=claude_plugin). Praxeic sets up AI employees for small businesses.
+Run `node scripts/validate.mjs` from the repository root before releasing.
 
 ## License
 
-Free to use, including for your business. Not open source: you may not redistribute, resell or rebrand it. See [LICENSE](LICENSE) and [TRADEMARK.md](TRADEMARK.md).
+Free to use, including for your business. Not open source. See [LICENSE](LICENSE) and [`plugin/TRADEMARK.md`](plugin/TRADEMARK.md).
