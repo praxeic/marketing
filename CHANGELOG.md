@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.0 — 2026-12-27
+
+- New `/marketing` skill (`skills/marketing/`, invoked as `/empathy-map:marketing` in Claude Code or `marketing` in Codex): go from knowing your customers to having your whole marketing written in their words.
+- Adds 10 marketing pages to the local website under a new **Marketing** nav group: mission statement (owner-facing), elevator pitch, marketing story, call to action, ICP description, 5-stage buyer's journey messaging, problem-aware ad, sales landing page, a week of 7 social posts, and a 3–5 email welcome sequence (Problem Aware to Offer Aware).
+- Generates a standalone publishable `landing.html` with a transformation-first headline, story, audience-language proof, objections, CTA, lead-form markup with connect instructions, and zero external requests.
+- No-map interview path: offers `/empathy-map` first, or walks through a resumable one-question-at-a-time interview and labels answer-sourced copy as "from your answers".
+- Never-overwrite behaviour: builds only missing marketing pages, preserves existing and user-edited files, and refreshes only when explicitly asked.
+- Every marketing claim cites verbatim map quotes or carries a visible flag; no invented stats, testimonials or prices.
+- Extended `scripts/validate.mjs` to enforce the 3-skill layout, 0.3.0 manifest parity, marketing template/data structure, verbatim quoted-phrase verification, email stage ordering, standalone `landing.html` checks, and banned-term/no-stats rules.
+
 ## 0.2.1 — 2026-12-27
 
 - Listing copy now leads with what you get: every plugin and marketplace description, and the README headline, open with "Know exactly what to say to get your customers to want to buy your stuff." The Codex short description (30-character limit) reads "Know exactly what to say". No skill, method or sample changes.
