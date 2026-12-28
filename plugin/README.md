@@ -1,10 +1,10 @@
 # Read Your Customers' Minds
 
-by Praxeic · installs as `marketing@praxeic`
+by Praxeic · installs as `praxeic-marketing@praxeic`
 
 **Know exactly what to say to get your customers to want to buy your stuff.**
 
-Read Your Customers' Minds (plugin name `marketing`) is a plugin for Claude and for ChatGPT / Codex. Tell it who you sell to and what you offer. It builds one local website across four areas—**Buyer's Journey**, **Competitive Analysis**, **Offer**, and **Marketing Copy**—grounded in verbatim public quotes with a link and date on every source, plus plain-text Markdown mirrors and a publishable standalone sales landing page.
+Read Your Customers' Minds (plugin name `praxeic-marketing`) is a plugin for Claude and for ChatGPT / Codex. Tell it who you sell to and what you offer. It builds one local website across four areas—**Buyer's Journey**, **Competitive Analysis**, **Offer**, and **Marketing Copy**—grounded in verbatim public quotes with a link and date on every source, plus plain-text Markdown mirrors and a publishable standalone sales landing page.
 
 Every content page follows the same rule:
 - **One main statement first:** a single clear sentence answering that page's question, tailored to your industry and offer.
@@ -31,25 +31,25 @@ In Claude Code, type:
 
 ```
 /plugin marketplace add praxeic/marketing
-/plugin install marketing@praxeic
+/plugin install praxeic-marketing@praxeic
 ```
 
 On Claude Code 2.1.275 or later you can do it in one step:
 
 ```
-/plugin install marketing --marketplace praxeic/marketing
+/plugin install praxeic-marketing --marketplace praxeic/marketing
 ```
 
 Or from a terminal:
 
 ```
 claude plugin marketplace add praxeic/marketing
-claude plugin install marketing@praxeic
+claude plugin install praxeic-marketing@praxeic
 ```
 
-#### Sites that block plain fetching
+#### Community, review, and ad-library sites
 
-Reddit, Meta Ad Library, and many review sites refuse plain web fetching (HTTP 403). If your host provides a browser tool (for example Claude in Chrome in Claude Code), research uses it for those public pages, signed out. The same guardrails apply in the browser: public pages only, no sign-in, never solving CAPTCHAs, never submitting forms or posting. Without a browser tool, blocked sites are skipped and listed in the map's gaps.
+For human-facing community, review, and ad-library sites (such as Reddit, Meta Ad Library, Trustpilot, G2, Capterra, and public social feeds), which often block plain web fetching, research uses your host's real browser or visual browsing capability like a human reader—signed out and read-only—instead of programmatic fetching or requiring a browser extension. The same guardrails apply in the browser: public pages only, no sign-in, never solving CAPTCHAs, never submitting forms or posting. If no browser capability is available, blocked sites are skipped and listed in the map's gaps, and you can open the public page yourself and paste quotes (kept verbatim and marked as user-pasted).
 
 ### ChatGPT / Codex
 
@@ -57,7 +57,7 @@ In a terminal with the Codex CLI:
 
 ```
 codex plugin marketplace add praxeic/marketing
-codex plugin add marketing@praxeic
+codex plugin add praxeic-marketing@praxeic
 ```
 
 Then start Codex in your project folder. In ChatGPT, the plugin will appear in the plugin directory once it's listed there.
@@ -70,8 +70,8 @@ Then start Codex in your project folder. In ChatGPT, the plugin will appear in t
 
 Go from guessing what your market thinks to seeing their exact words—and how competitors talk to them—on one browsable site.
 
-- **Claude Code:** run **`/marketing:empathy-map`** (short: `/empathy-map`).
-- **ChatGPT / Codex:** invoke the **`marketing:empathy-map`** skill, or ask *"Build an empathy map for my business. I sell to independent coffee shop owners."*
+- **Claude Code:** run **`/praxeic-marketing:empathy-map`** (short: `/empathy-map`).
+- **ChatGPT / Codex:** invoke the **`praxeic-marketing:empathy-map`** skill, or ask *"Build an empathy map for my business. I sell to independent coffee shop owners."*
 
 It researches all 14 Buyer's Journey questions from public discussions and reviews, re-checks every source URL, and writes the Buyer's Journey pages plus `BUYERS-JOURNEY.md`. Then it runs (or offers) the 8-question Competitive Analysis across public ad libraries (such as Meta Ad Library), competitors' public social profiles, websites, and landing pages, writing the Competitive Analysis pages plus `COMPETITIVE-ANALYSIS.md`.
 
@@ -81,8 +81,8 @@ It researches all 14 Buyer's Journey questions from public discussions and revie
 
 Turn your research into a sharp offer, story ads, emails, social posts, and a publishable landing page written in your customers' words.
 
-- **Claude Code:** run **`/marketing:marketing`** (short: `/marketing`).
-- **ChatGPT / Codex:** invoke the **`marketing:marketing`** skill, or ask *"Write my offer and marketing copy from my empathy map."*
+- **Claude Code:** run **`/praxeic-marketing:marketing`** (short: `/marketing`).
+- **ChatGPT / Codex:** invoke the **`praxeic-marketing:marketing`** skill, or ask *"Write my offer and marketing copy from my empathy map."*
 
 It builds the **Offer** area first (`of-01` through `of-03`) so every downstream piece pulls from one consistent focused-slice offer, then builds all 9 **Marketing Copy** pages (`mc-mission` through `mc-emails`) and generates a standalone **`site/landing.html`** with inline CSS, zero external requests, lead-form markup, and a "Before you publish" connect note.
 
@@ -90,7 +90,7 @@ It builds the **Offer** area first (`of-01` through `of-03`) so every downstream
 
 **Never overwrites your work.** If some pages already exist—including pages you edited—`/marketing` builds only what's missing, leaves existing files untouched, and reports what it built versus skipped.
 
-### Ask questions or check copy anytime (`/marketing:empathy-map-ask`, short: `/empathy-map-ask`)
+### Ask questions or check copy anytime (`/praxeic-marketing:empathy-map-ask`, short: `/empathy-map-ask`)
 
 Once your map is saved, ask for one-off copy or a copy audit in plain language: *"Write three cold video hooks from my empathy map"* or *"Check my homepage against my empathy map."* It reads your four-area map and cites the exact quotes behind every suggestion.
 
@@ -116,7 +116,7 @@ empathy-map/independent-coffee-shop-owners/
 - **Sales page framework:** `landing.html` follows the Perfect Product Descriptions order (Byrdziak Media), from headline through value stacks, guarantee, FAQ and closing letter.
 - **No invented promises:** any guarantee, trial, price, timeframe, contract term, feature, or policy you didn't state shows up as a highlighted **Confirm before publishing** suggestion on the site, in `OFFER.md` / `MARKETING-COPY.md`, and in `landing.html`, never as fact.
 - **Counts that match:** quote counts in page notes are written after the live re-check, from what survived it.
-- **Public-only browser guardrails:** when a public site blocks plain fetching, it opens the public page with your AI's browser tool under strict rules—public pages only, no logins, no CAPTCHA solving, never submitting forms or opt-ins, no posting or messaging, slow pace, and competitor media described and linked (never downloaded or re-hosted).
+- **Public-only browser guardrails:** for public community, review, and ad-library sites that block plain fetching, research uses your host's real browser or visual browsing capability like a human reader under strict rules—public pages only, no logins, no CAPTCHA solving, never submitting forms or opt-ins, no posting or messaging, slow pace, and competitor media described and linked (never downloaded or re-hosted).
 - **Honest gaps and flags:** inferences, estimates, interview answers, and missing/blocked steps are explicitly flagged; zero-ad competitors and login walls are recorded honestly; no stats, testimonials, or results are ever invented.
 
 ## What's inside
@@ -130,7 +130,7 @@ empathy-map/independent-coffee-shop-owners/
 
 ## Made by Praxeic
 
-Read Your Customers' Minds is made by [Praxeic](https://free-ai-employee.praxeic.com/?utm_source=claude_plugin). Praxeic sets up AI employees for small businesses.
+Read Your Customers' Minds is made by [Praxeic](https://praxeic.com/).
 
 ## License
 

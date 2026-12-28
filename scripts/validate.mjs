@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Local checks for the Read Your Customers' Minds plugin (marketing@praxeic) (SPEC v2). No dependencies, zero network.
+// Local checks for the Read Your Customers' Minds plugin (praxeic-marketing@praxeic) (SPEC v2). No dependencies, zero network.
 // Run from the repo root: node scripts/validate.mjs [optional-root-dir]
 // The plugin is plugin/; the website template and map tools are edited in template-src/ and packed into plugin/ as Markdown.
 // Exit code 1 on any failure. Placeholders and pending v1 samples are reported as TODO.
@@ -15,8 +15,8 @@ import { PluginFileAudit } from './audit-plugin-files.mjs';
 import { TemplatePackSet } from './pack-templates.mjs';
 
 class Spec {
-  static CREDIT_TEXT = 'Want an AI employee to act on this map? Praxeic sets one up free.';
-  static CREDIT_URL = 'https://free-ai-employee.praxeic.com/?utm_source=empathy_map_site';
+  static CREDIT_TEXT = "Made with Read Your Customers' Minds by Praxeic";
+  static CREDIT_URL = 'https://praxeic.com/';
 
   static STAGES = [
     'Totally Unaware',
@@ -243,10 +243,11 @@ class Layout {
 }
 
 class ManifestChecks {
-  static PLUGIN_NAME = 'marketing';
+  static PLUGIN_NAME = 'praxeic-marketing';
   static MARKETPLACE_NAME = 'praxeic';
   static PLACEHOLDER = 'placeholder.invalid';
-  static LEAD_HOST = 'https://free-ai-employee.praxeic.com/';
+  static SITE_URL = 'https://praxeic.com/';
+  static SUPPORT_URL = 'https://github.com/praxeic/marketing/issues';
   static PROMO = /\b(free|pricing|price|trial|discount|upgrade|sulla)\b/i;
   static CODEX_PROMO = /\b(free|pricing|price|trial|discount|upgrade|sign up|sulla)\b/i;
   static DISPLAY_NAME = "Read Your Customers' Minds";
@@ -265,8 +266,8 @@ class ManifestChecks {
     this.report.check(!this.repo.exists('plugin.json') && !this.repo.exists(Layout.inPlugin('plugin.json')), 'no agent-plugins root plugin.json (Claude ignores it; Codex reads .codex-plugin/plugin.json)');
     this.report.check(!this.repo.exists('.claude-plugin/plugin.json') && !this.repo.exists('.codex-plugin'), 'plugin manifests live only in plugin/, not at the repo root');
     if (claude && codex) this.identity(claude, codex);
-    if (claude) { this.leads(claude, 'claude_plugin', Layout.CLAUDE); this.claudeListing(claude); }
-    if (codex) { this.leads(codex, 'chatgpt_plugin', Layout.CODEX); this.codex(codex); }
+    if (claude) { this.siteUrls(claude, Layout.CLAUDE); this.claudeListing(claude); }
+    if (codex) { this.siteUrls(codex, Layout.CODEX); this.codex(codex); }
     if (m[Layout.CLAUDE_MARKET] && claude) this.claudeMarketplace(m[Layout.CLAUDE_MARKET], claude);
     if (m[Layout.CODEX_MARKET] && claude) this.codexMarketplace(m[Layout.CODEX_MARKET], claude);
     if (claude) this.changelog(claude.version);
@@ -285,8 +286,8 @@ class ManifestChecks {
     this.report.check(!ManifestChecks.PROMO.test(manifests[0].description || ''), 'description must not mention pricing, promotions or Sulla');
   }
 
-  leads(manifest, source, file) {
-    const want = `${ManifestChecks.LEAD_HOST}?utm_source=${source}`;
+  siteUrls(manifest, file) {
+    const want = ManifestChecks.SITE_URL;
     this.report.check(manifest.homepage === want, `${file} homepage must be ${want}`);
     this.report.check(manifest.author && manifest.author.url === want, `${file} author.url must be ${want}`);
   }
@@ -298,6 +299,7 @@ class ManifestChecks {
     r.check(c.icon === Layout.CLAUDE_ICON, `${Layout.CLAUDE} icon must be "${Layout.CLAUDE_ICON}"`);
     r.check(this.repo.exists(Layout.inPlugin(Layout.CLAUDE_ICON)), `${Layout.CLAUDE_ICON} not found in plugin/`);
     for (const k of ManifestChecks.CLAUDE_LISTING_FIELDS) r.check(typeof c[k] === 'string' && c[k].startsWith('https://'), `${Layout.CLAUDE} ${k} must be HTTPS`);
+    r.check(c.supportUrl === ManifestChecks.SUPPORT_URL, `${Layout.CLAUDE} supportUrl must be ${ManifestChecks.SUPPORT_URL}`);
   }
 
   codex(c) {
@@ -315,6 +317,8 @@ class ManifestChecks {
     const prompts = Array.isArray(i.defaultPrompt) ? i.defaultPrompt : [];
     r.check(prompts.length <= 3 && prompts.every((s) => s.length <= 128), 'interface.defaultPrompt: <=3, <=128 chars');
     for (const k of ['websiteURL', 'supportURL', 'privacyPolicyURL', 'termsOfServiceURL']) r.check(typeof i[k] === 'string' && i[k].startsWith('https://'), `interface.${k} must be HTTPS`);
+    r.check(i.websiteURL === ManifestChecks.SITE_URL, `${Layout.CODEX} interface.websiteURL must be ${ManifestChecks.SITE_URL}`);
+    r.check(i.supportURL === ManifestChecks.SUPPORT_URL, `${Layout.CODEX} interface.supportURL must be ${ManifestChecks.SUPPORT_URL}`);
     for (const k of ['composerIcon', 'logo']) {
       if (!i[k]) this.report.warn(`${Layout.CODEX} interface.${k} not set (icon pending, see docs/LISTING-PLACEHOLDERS.md)`);
       else r.check(this.repo.exists(Layout.inPlugin(i[k])), `interface.${k} file not found in plugin/`);
@@ -323,6 +327,7 @@ class ManifestChecks {
 
   claudeMarketplace(mk, plugin) {
     this.report.check(mk.name === ManifestChecks.MARKETPLACE_NAME, `${Layout.CLAUDE_MARKET} name must be "${ManifestChecks.MARKETPLACE_NAME}"`);
+    this.report.check(Boolean(mk.owner && mk.owner.url === ManifestChecks.SITE_URL), `${Layout.CLAUDE_MARKET} owner.url must be ${ManifestChecks.SITE_URL}`);
     const entry = (mk.plugins || []).find((p) => p.name === plugin.name);
     if (!this.report.check(Boolean(entry), `${Layout.CLAUDE_MARKET} does not list the plugin`)) return;
     this.report.check(entry.source === Layout.MARKET_SOURCE, `Claude marketplace source must be "${Layout.MARKET_SOURCE}"`);
@@ -757,8 +762,9 @@ class SitePageChecks {
     const expectedHeadings = Spec.AREAS.map((a) => a.navHeading);
     let baselineNav = null;
 
+    const creditTextHtml = HtmlUtils.escape(Spec.CREDIT_TEXT);
     for (const { page, html } of rendered) {
-      r.check(html.split(Spec.CREDIT_TEXT).length - 1 === 1, `${label}: ${page.file} must show the footer credit text exactly once`);
+      r.check(html.split(creditTextHtml).length - 1 === 1, `${label}: ${page.file} must show the footer credit text exactly once`);
       r.check(html.split(Spec.CREDIT_URL).length - 1 === 1, `${label}: ${page.file} must link the footer credit URL exactly once`);
 
       const navMatch = /<nav\b[^>]*>[\s\S]*?<\/nav>/i.exec(html);
@@ -1154,7 +1160,7 @@ class LandingPageChecks {
     r.check(/<style\b/i.test(html), `${label}: landing.html must use inline <style>`);
     r.check(/<meta\b[^>]*name=["']viewport["']/i.test(html), `${label}: landing.html needs a viewport meta tag`);
 
-    r.check(!html.includes(Spec.CREDIT_TEXT) && !html.includes(Spec.CREDIT_URL), `${label}: landing.html must NOT include the footer credit`);
+    r.check(!html.includes(Spec.CREDIT_TEXT) && !html.includes(HtmlUtils.escape(Spec.CREDIT_TEXT)) && !html.includes(Spec.CREDIT_URL), `${label}: landing.html must NOT include the footer credit`);
     const bannedBrand = TextAuditor.BANNED.exec(html);
     r.check(!bannedBrand, `${label}: landing.html contains banned term "${bannedBrand && bannedBrand[0]}"`);
     const bannedWord = /\b(testimonials?|our customers|reviews)\b/i.exec(HtmlUtils.stripTags(LandingMarkerCheck.stripPlaceholders(html)));

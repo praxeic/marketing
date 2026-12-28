@@ -5,8 +5,8 @@
   },
   "plugins": [
     {
-      "name": "marketing",
-      "version": "0.3.7",
+      "name": "praxeic-marketing",
+      "version": "0.3.8",
       "source": {
         "source": "local",
         "path": "./plugin"
