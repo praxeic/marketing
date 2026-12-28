@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Local checks for the Marketing by Praxeic plugin (SPEC v2). No dependencies, zero network.
+// Local checks for the Read Your Customers' Minds plugin (marketing@praxeic) (SPEC v2). No dependencies, zero network.
 // Run from the repo root: node scripts/validate.mjs [optional-root-dir]
 // Exit code 1 on any failure. Placeholders and pending v1 samples are reported as TODO.
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';

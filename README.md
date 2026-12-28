@@ -1,8 +1,10 @@
-# Marketing by Praxeic
+# Read Your Customers' Minds
+
+by Praxeic · installs as `marketing@praxeic`
 
 **Know exactly what to say to get your customers to want to buy your stuff.**
 
-Marketing by Praxeic (plugin name `marketing`) is a plugin for Claude and for ChatGPT / Codex. Tell it who you sell to and what you offer. It builds one local website across four areas—**Buyer's Journey**, **Competitive Analysis**, **Offer**, and **Marketing Copy**—grounded in verbatim public quotes with a link and date on every source, plus plain-text Markdown mirrors and a publishable standalone sales landing page.
+Read Your Customers' Minds (plugin name `marketing`) is a plugin for Claude and for ChatGPT / Codex. Tell it who you sell to and what you offer. It builds one local website across four areas—**Buyer's Journey**, **Competitive Analysis**, **Offer**, and **Marketing Copy**—grounded in verbatim public quotes with a link and date on every source, plus plain-text Markdown mirrors and a publishable standalone sales landing page.
 
 Every content page follows the same rule:
 - **One main statement first:** a single clear sentence answering that page's question, tailored to your industry and offer.
@@ -118,7 +120,7 @@ empathy-map/independent-coffee-shop-owners/
 
 ## Made by Praxeic
 
-Marketing by Praxeic is made by [Praxeic](https://free-ai-employee.praxeic.com/?utm_source=claude_plugin). Praxeic sets up AI employees for small businesses.
+Read Your Customers' Minds is made by [Praxeic](https://free-ai-employee.praxeic.com/?utm_source=claude_plugin). Praxeic sets up AI employees for small businesses.
 
 ## License
 
