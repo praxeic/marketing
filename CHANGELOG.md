@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.3 — 2026-12-27
+
+- Filled the five listing placeholders for directory submission: added the Praxeic dotless-i icon (`assets/icon.svg` source, `assets/icon.png` 512×512, `assets/logo.png` 1024×1024) and set Codex `interface.composerIcon` and `interface.logo`; set `interface.supportURL` to https://praxeic.com/support/, `interface.privacyPolicyURL` to https://praxeic.com/privacy/ and `interface.termsOfServiceURL` to https://praxeic.com/terms/.
+- `claude plugin validate` no longer warns ICON_MISSING; `scripts/validate.mjs` reports 0 TODO.
+
 ## 0.3.2 — 2026-12-27
 
 - Set the display title to "Read Your Customers' Minds" in the Codex `displayName` (`.codex-plugin/plugin.json`, `.agents/plugins/marketplace.json`), README, marketplace descriptions, LICENSE and TRADEMARK.md. Install name stays `marketing@praxeic`.
