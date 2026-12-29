@@ -112,6 +112,17 @@ class Spec {
       household: { type: 'text' } }
   ];
 
+  // The owner interview (data/owner.js) and the three perspectives on every av-01 and bj-* page.
+  static DATA_FILES = ['data/map.js', 'data/marketing.js', 'data/owner.js'];
+  static OWNER_KEYS = ['audience', 'know', 'target', 'websites', 'offer', 'obstacle', 'desire'];
+  static PERSPECTIVE_AREAS = ['av', 'bj'];
+  static VERDICTS = {
+    competitors: { confirm: 'Competitors confirm it', contradict: 'Competitors contradict it', mixed: 'Mixed', silent: 'Competitors are silent' },
+    owner: { match: 'Your view matches', partial: 'Your view partly matches', miss: 'Your view misses', 'not-said': 'You did not say' }
+  };
+  static PERSPECTIVE_HEADINGS = ['What you said', 'What your audience says', 'What your competitors say', 'Confirmation read'];
+  static perspectivePages() { return Spec.PAGES.filter((p) => Spec.PERSPECTIVE_AREAS.includes(p.area)); }
+
   static CONFIRM_LABEL = 'Confirm before publishing';
   static CONFIRM_CLASS = 'confirm-before-publishing';
 
@@ -181,9 +192,9 @@ class Spec {
   static contentPages() { return Spec.PAGES.filter((p) => p.area !== ''); }
   static pagesInArea(area) { return Spec.PAGES.filter((p) => p.area === area); }
   static pageById(id) { return Spec.PAGES.find((p) => p.id === id) || null; }
-  static expectedScripts() {
-    return ['assets/site.js', 'data/map.js', 'data/marketing.js', ...Spec.contentPages().map((p) => p.dataFile)];
-  }
+  // Shells load only the shared script; site.js adds Spec.DATA_FILES and every page's data file itself.
+  static expectedScripts() { return ['assets/site.js']; }
+  static allDataFiles() { return [...Spec.DATA_FILES, ...Spec.contentPages().map((p) => p.dataFile)]; }
   static commandFor(area) { return (area === 'av' || area === 'bj' || area === 'ca') ? '/empathy-map' : '/marketing'; }
 }
 
@@ -795,7 +806,7 @@ class SitePageChecks {
     const scripts = [...html.matchAll(/<script\b[^>]*\bsrc="([^"]*)"[^>]*>/gi)].map((m) => m[1]);
     const expected = Spec.expectedScripts();
     const sameOrder = scripts.length === expected.length && expected.every((s, i) => scripts[i] === s);
-    r.check(sameOrder, `${label}: ${page.file} script order must match SPEC v2 (${expected.length} scripts; found ${scripts.length})`);
+    r.check(sameOrder, `${label}: ${page.file} must load only assets/site.js, which adds the data files itself (found ${scripts.length} scripts)`);
 
     const refs = [...html.matchAll(/\b(?:src|href)="([^"]*)"/gi)].map((x) => x[1]);
     r.check(refs.every((u) => !/^(https?:)?\/\//i.test(u)), `${label}: ${page.file} loads something from the network`);
@@ -937,7 +948,7 @@ class TemplateChecks {
     const hasCore = r.check(Boolean(kit && store), 'site.js must expose EmpathySiteKit and EmpathyMap');
     if (!hasCore) return false;
 
-    for (const fn of ['overview', 'marketing', 'page']) {
+    for (const fn of ['overview', 'marketing', 'owner', 'page']) {
       r.check(typeof store[fn] === 'function', `EmpathyMap.${fn} must be a function`);
     }
     for (const cls of ['MapStore', 'EmpathySite', 'LandingPage', 'Html']) {
@@ -970,6 +981,9 @@ class TemplateChecks {
       Spec.POST_FORMATS.every((f, i) => kit.POST_FORMATS[i] && kit.POST_FORMATS[i].id === f.id && String(kit.POST_FORMATS[i].title || '').trim() &&
         Array.isArray(kit.POST_FORMATS[i].parts) && kit.POST_FORMATS[i].parts.join() === f.parts.join()),
       `EmpathySiteKit.POST_FORMATS must list the ${Spec.POST_FORMATS.length} post formats with their parts in order`);
+    r.check(JSON.stringify(kit.DATA_FILES) === JSON.stringify(Spec.DATA_FILES) && JSON.stringify(kit.OWNER_KEYS) === JSON.stringify(Spec.OWNER_KEYS) &&
+      JSON.stringify(kit.PERSPECTIVE_AREAS) === JSON.stringify(Spec.PERSPECTIVE_AREAS) && JSON.stringify(kit.VERDICTS) === JSON.stringify(Spec.VERDICTS),
+      'EmpathySiteKit.DATA_FILES, OWNER_KEYS, PERSPECTIVE_AREAS and VERDICTS must match the owner interview spec in scripts/validate.mjs');
     return pagesOk;
   }
 
@@ -1166,16 +1180,28 @@ class AvatarTemplateChecks {
     this.report.check(errs.some((e) => e.includes(expect)), `template avatar check: ${label} must be refused with "${expect}" (got ${errs.length ? errs.join(' | ') : 'no failure'})`);
   }
 
-  /** A shell from before the avatar (no data/av-01.js script) must still load the avatar data and show its link once site.js is refreshed. */
+  /** A shell from before the avatar (no data/av-01.js or data/owner.js script) must still load the avatar data and show its link once site.js is refreshed;
+      a current shell lists only assets/site.js and must get every data file added. */
   checkOlderShell(t) {
+    const older = ['assets/site.js', 'data/map.js', 'data/marketing.js', ...Spec.contentPages().filter((p) => p.id !== Spec.AVATAR_ID).map((p) => p.dataFile)];
+    const want = ['data/owner.js', 'data/av-01.js'];
+    const got = this.shellLoad(t, older);
+    this.report.check(JSON.stringify(got.added) === JSON.stringify(want), `template: on an older shell site.js must add exactly [${want.join(', ')}] (added [${got.added.join(', ')}])`);
+    this.report.check(got.html.includes('href="avatar.html"') && got.hasAvatar, 'template: an older shell must render the Customer avatar link and load its data');
+    const current = this.shellLoad(t, ['assets/site.js']);
+    this.report.check(JSON.stringify(current.added) === JSON.stringify(Spec.allDataFiles()) && current.ordered,
+      `template: a shell that loads only assets/site.js must get all ${Spec.allDataFiles().length} data files added in order, not async (added ${current.added.length})`);
+  }
+
+  shellLoad(t, listed) {
     const avatar = JSON.stringify(this.avatar());
-    const listed = ['assets/site.js', 'data/map.js', 'data/marketing.js', ...Spec.contentPages().filter((p) => p.id !== Spec.AVATAR_ID).map((p) => p.dataFile)];
     const added = [];
+    let ordered = true;
     let ready = null;
     const app = { innerHTML: '' };
     const doc = {
       title: '',
-      body: { getAttribute: () => 'bj-05', appendChild: (el) => { added.push(el.src); if (el.src === 'data/av-01.js') vm.runInContext(`EmpathyMap.page(${avatar});`, ctx); el.onload(); } },
+      body: { getAttribute: () => 'bj-05', appendChild: (el) => { added.push(el.src); if (el.async !== false) ordered = false; if (el.src === 'data/av-01.js') vm.runInContext(`EmpathyMap.page(${avatar});`, ctx); el.onload(); } },
       addEventListener: (name, fn) => { if (name === 'DOMContentLoaded') ready = fn; },
       querySelectorAll: (sel) => (sel === 'script[src]' ? listed.map((src) => ({ getAttribute: () => src })) : []),
       querySelector: () => null,
@@ -1187,8 +1213,7 @@ class AvatarTemplateChecks {
     vm.createContext(ctx);
     vm.runInContext(this.repo.read(`${t}/assets/site.js`), ctx, { filename: 'assets/site.js' });
     if (ready) ready();
-    this.report.check(added.length === 1 && added[0] === 'data/av-01.js', `template: on an older shell site.js must add exactly the missing data/av-01.js script (added [${added.join(', ')}])`);
-    this.report.check(app.innerHTML.includes('href="avatar.html"') && Boolean(ctx.EmpathyMap.getPage(Spec.AVATAR_ID)), 'template: an older shell must render the Customer avatar link and load its data');
+    return { added, ordered, html: app.innerHTML, hasAvatar: Boolean(ctx.EmpathyMap.getPage(Spec.AVATAR_ID)) };
   }
 
   run(t) {

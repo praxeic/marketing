@@ -254,13 +254,26 @@ table.data-table { width: 100%; border-collapse: collapse; font-size: 15px; }
 .overview-avatar { border-left: 4px solid var(--lime); }
 .overview-avatar h2 a { text-decoration-thickness: 3px; }
 .overview-avatar .area-summary { margin-bottom: 12px; }
+
+/* Three perspectives on research pages: what the owner said, what the audience says, what competitors say, then the confirmation read */
+.perspective { margin: 22px 0; }
+.perspective > .section-head h2 { font-family: var(--display); }
+.perspective-owner { border-left: 4px solid #0ea5e9; }
+.perspective-competitors { border-left: 4px solid #a855f7; }
+.confirmation-read { border-left: 4px solid var(--ink); }
+.badge-owner { background: #e0f2fe; color: #075985; }
+.owner-answers { margin-top: 10px; }
+.owner-answers summary { cursor: pointer; font-weight: 700; font-size: 14px; }
+.verdict { display: inline-block; margin-left: 8px; border-radius: 6px; padding: 1px 8px; font-size: 12px; font-weight: 700; background: var(--bg); border: 1px solid var(--line); }
+.verdict-confirm, .verdict-match { background: var(--lime-soft); border-color: #dcef9c; }
+.verdict-contradict, .verdict-miss { background: #ffedd5; color: #9a3412; border-color: #fed7aa; }
 ````
 
 File: assets/site.js
 
 ````
 /* Empathy Map local website. Works from file:// with no server, no network and no dependencies.
-   Load order on every page: assets/site.js, data/map.js, data/marketing.js, then data/<id>.js in table order (data/av-01.js first). */
+   Every page shell loads only assets/site.js; site.js then adds data/map.js, data/marketing.js, data/owner.js and every data/<id>.js itself. */
 (function (root) {
   'use strict';
 
@@ -337,6 +350,18 @@ File: assets/site.js
     { id: 'mc-posts', area: 'copy', file: 'copy-posts.html', dataFile: 'data/mc-posts.js', title: 'A week of posts', question: 'What seven posts, one per format, speak to them?' },
     { id: 'mc-emails', area: 'copy', file: 'copy-emails.html', dataFile: 'data/mc-emails.js', title: 'Welcome emails', question: 'How do we move a new contact from Problem Aware to Offer Aware?' }
   ];
+
+  // Shared data files every shell gets (besides each page's data/<id>.js). data/owner.js holds the owner interview.
+  const DATA_FILES = ['data/map.js', 'data/marketing.js', 'data/owner.js'];
+
+  // The owner interview, in order. Each answer is the owner's own view: shown on research pages, never used as evidence.
+  const OWNER_KEYS = ['audience', 'know', 'target', 'websites', 'offer', 'obstacle', 'desire'];
+  // Pages with the three perspectives (What you said, What your audience says, What your competitors say) and the confirmation read.
+  const PERSPECTIVE_AREAS = ['av', 'bj'];
+  const VERDICTS = {
+    competitors: { confirm: 'Competitors confirm it', contradict: 'Competitors contradict it', mixed: 'Mixed', silent: 'Competitors are silent' },
+    owner: { match: 'Your view matches', partial: 'Your view partly matches', miss: 'Your view misses', 'not-said': 'You did not say' }
+  };
 
   // The Customer avatar's required sections, in page order. Lists carry a "likelihood" (high, medium, low) on every item.
   // "tags" are the exact item tags a list must hold, one item each; "labels" are the exact field labels in order.
@@ -431,6 +456,12 @@ File: assets/site.js
       return `<span class="likelihood likelihood-${v}">Likely: ${v}</span>`;
     }
 
+    static verdict(kind, value) {
+      const v = String(value || '').trim();
+      const label = VERDICTS[kind] && VERDICTS[kind][v];
+      return label ? `<span class="verdict verdict-${v}">${label}</span>` : '';
+    }
+
     static badge(flag) {
       const value = String(flag || '').trim();
       if (!value) return '';
@@ -443,7 +474,17 @@ File: assets/site.js
     constructor() {
       this.overviewData = {};
       this.marketingData = {};
+      this.ownerData = {};
       this.pages = {};
+    }
+
+    owner(data) {
+      this.ownerData = data && typeof data === 'object' ? data : {};
+    }
+
+    ownerAnswer(key) {
+      const list = Array.isArray(this.ownerData.answers) ? this.ownerData.answers : [];
+      return list.find((a) => a && a.key === String(key)) || null;
     }
 
     overview(data) {
@@ -1080,8 +1121,15 @@ ${gaps}`;
       // The avatar is read section by section, so its sections come before the evidence they cite.
       if (page.area === 'av') {
         return `${head}
-${this.avatarBody(data, page.id)}
-${this.quotes.renderEvidence(page.id, data)}
+${this.perspectives(data, page.id, `${this.avatarBody(data, page.id)}
+${this.quotes.renderEvidence(page.id, data)}`)}
+${exploreHtml}
+${notesHtml}`;
+      }
+      if (PERSPECTIVE_AREAS.includes(page.area)) {
+        return `${head}
+${this.perspectives(data, page.id, `${this.quotes.renderEvidence(page.id, data)}
+${this.blocks.renderAll(data.blocks, page.id)}`)}
 ${exploreHtml}
 ${notesHtml}`;
       }
@@ -1095,6 +1143,50 @@ ${this.blocks.renderAll(data.blocks, page.id)}
 ${page.id === 'mc-posts' ? this.postsSection(data.posts, page.id) : ''}
 ${exploreHtml}
 ${notesHtml}`;
+    }
+
+    /** Wraps a research page's audience content in the three perspectives and the confirmation read. Older pages without them render as before. */
+    perspectives(data, pageId, audienceHtml) {
+      if (!data.ownerView && !data.competitorView && !data.confirmation) return audienceHtml;
+      const notYet = (what) => `<p class="muted">Not added yet. Run <code>/empathy-map</code> to add ${what}.</p>`;
+      const ov = data.ownerView && typeof data.ownerView === 'object' ? data.ownerView : null;
+      const keys = ov && Array.isArray(ov.answerKeys) ? ov.answerKeys : [];
+      const answers = keys.map((k) => this.store.ownerAnswer(k)).filter(Boolean).map((a) => {
+        const said = a.skipped || !String(a.answer || '').trim() ? '<span class="muted">[Skipped]</span>' : Html.esc(a.answer);
+        return `<div class="field-row"><div class="field-label"><span class="label">${Html.esc(a.question || a.key)}</span></div><div class="field-value"><p>${said}</p></div></div>`;
+      }).join('');
+      const owner = ov
+        ? `${this.text.paragraphs(ov.text)}${answers ? `<details class="owner-answers"><summary>Your interview answers</summary><div class="fields-list">${answers}</div></details>` : ''}`
+        : notYet('the owner interview');
+      const cv = data.competitorView && typeof data.competitorView === 'object' ? data.competitorView : null;
+      const cards = (cv && Array.isArray(cv.quoteRefs) ? cv.quoteRefs : []).map((ref) => {
+        const hit = this.store.resolveQuote(ref, pageId);
+        return hit
+          ? this.quotes.card(hit.quote, { fromPageId: hit.pageId, fromPageFile: hit.pageFile, fromPageTitle: hit.pageTitle })
+          : this.quotes.missingRefCard(ref);
+      });
+      const comp = cv ? `<p>${this.text.inline(cv.text)}</p>${Html.badge(cv.flag)}${cards.join('\n')}` : notYet('competitor research');
+      const c = data.confirmation && typeof data.confirmation === 'object' ? data.confirmation : {};
+      const row = (kind, title) => {
+        const v = c[kind] && typeof c[kind] === 'object' ? c[kind] : {};
+        return `<div class="field-row"><div class="field-label"><span class="label">${title}</span>${Html.verdict(kind, v.verdict)}</div><div class="field-value"><p>${this.text.inline(v.text || '')}</p></div></div>`;
+      };
+      return `<section class="card perspective perspective-owner" id="what-you-said">
+  <div class="section-head"><h2>1 · What you said</h2><span class="badge badge-owner">Your view, not evidence</span></div>
+  ${owner}
+</section>
+<section class="perspective perspective-audience" id="what-your-audience-says">
+  <div class="section-head"><h2>2 · What your audience says</h2><span class="muted">Their own words</span></div>
+  ${audienceHtml}
+</section>
+<section class="card perspective perspective-competitors" id="what-your-competitors-say">
+  <div class="section-head"><h2>3 · What your competitors say</h2><span class="muted">${Html.plural(cards.length, 'competitor quote')}</span></div>
+  ${comp}
+</section>
+<section class="card confirmation-read" id="confirmation-read">
+  <div class="section-head"><h2>Confirmation read</h2><span class="muted">The gaps are the insight</span></div>
+  <div class="fields-list">${row('competitors', 'Competitors vs your audience')}${row('owner', 'Your view vs your audience')}</div>
+</section>`;
     }
 
     /** The week of posts: one card per post with its format, the 7-Question outline when present, and the ready-to-publish text. */
@@ -1690,13 +1782,13 @@ ${this.bodyFlow(data)}
     }
   }
 
-  /** Older page shells list fewer data files (for example none for the Customer avatar). Adds the missing local data/<id>.js scripts, then calls back once they have loaded or failed. */
+  /** Page shells load only assets/site.js (older shells list some data files too). Adds every missing local data script, then calls back once all have loaded or failed; a file not written yet just fails quietly. */
   class ShellScripts {
     constructor(doc) { this.doc = doc; }
 
     missing() {
       const have = new Set(Array.from(this.doc.querySelectorAll('script[src]')).map((el) => el.getAttribute('src')));
-      const wanted = ['data/map.js', 'data/marketing.js', ...PAGES.filter((p) => p.area).map((p) => p.dataFile)];
+      const wanted = [...DATA_FILES, ...PAGES.filter((p) => p.area).map((p) => p.dataFile)];
       return wanted.filter((src) => !have.has(src));
     }
 
@@ -1708,6 +1800,7 @@ ${this.bodyFlow(data)}
       for (const src of list) {
         const el = this.doc.createElement('script');
         el.src = src;
+        el.async = false;
         el.onload = settle;
         el.onerror = settle;
         this.doc.body.appendChild(el);
@@ -1717,7 +1810,7 @@ ${this.bodyFlow(data)}
 
   const store = new MapStore();
   root.EmpathyMap = store;
-  root.EmpathySiteKit = { AREAS, TOP_AREAS, PAGES, STAGES, VOICES, LIKELIHOODS, AVATAR_SECTIONS, POST_FORMATS, CREDIT, MapStore, EmpathySite, LandingPage, Html };
+  root.EmpathySiteKit = { AREAS, TOP_AREAS, PAGES, STAGES, VOICES, LIKELIHOODS, AVATAR_SECTIONS, POST_FORMATS, DATA_FILES, OWNER_KEYS, PERSPECTIVE_AREAS, VERDICTS, CREDIT, MapStore, EmpathySite, LandingPage, Html };
   if (root.document && root.document.addEventListener) {
     root.document.addEventListener('DOMContentLoaded', () => new ShellScripts(root.document).load(() => new EmpathySite(store, root.document).mount()));
   }

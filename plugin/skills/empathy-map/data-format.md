@@ -47,7 +47,7 @@ Overview is `index.html` (`id: "overview"`), backed by `data/map.js` and `data/m
 | Marketing Copy | `mc-posts` | `copy-posts.html` | `data/mc-posts.js` | `/marketing` |
 | Marketing Copy | `mc-emails` | `copy-emails.html` | `data/mc-emails.js` | `/marketing` |
 
-There is no separate All quotes page. Every shell loads `assets/site.js`, `data/map.js`, `data/marketing.js`, and then all 35 `data/<id>.js` scripts in the exact table order above (`data/av-01.js` first). A shell from an older map that lists fewer data files still works: `site.js` adds any missing local `data/<id>.js` script before it renders, so the avatar shows up on every page once `assets/site.js` is refreshed.
+There is no separate All quotes page. Every shell loads only `assets/site.js`; `site.js` then adds `data/map.js`, `data/marketing.js`, `data/owner.js` and all 35 `data/<id>.js` scripts in table order before it renders, and a file not written yet just shows as "Not built yet". An older shell that still lists data files works the same way: `site.js` adds only the missing ones.
 
 ## General text, quote, and flag rules
 
