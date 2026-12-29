@@ -1,6 +1,6 @@
 ---
 name: practice
-description: "Practice talking to your customer before you talk to a real one. Three modes built from the saved empathy map: a mock interview (ask your customer persona about their pains and desires to absorb the research; no report), a mock cold call (a busy, impatient owner; your goal is a booked appointment they will show up to), and a mock sales call (a prospect who booked an hour). For cold and sales calls it generates a fresh hidden prospect every session (DISC personality, real money situation, who else decides, trust walls, hidden objections), tracks trust, guard, and the buyer's emotional state turn by turn without showing it, and ends with a scoring report: the outcome, every step of the call, covertness, trust by layer, objections handled or ambushed, talk ratio, and better versions of your own lines. Persona turns are short spoken sentences. Use when someone wants to role-play a customer, rehearse a cold call or sales call, practice objections, or interview their customer persona."
+description: "Practice talking to your customer before you talk to a real one. Three modes from the saved empathy map: a mock interview (ask your customer persona about their pains and desires; no report), a mock cold call (a busy, impatient owner; the goal is a booked appointment they will show up to), and a mock sales call (a prospect who booked an hour; the goal is a yes and payment on the call). Cold and sales calls generate a fresh hidden prospect each session (DISC type, real money situation, who else decides, trust walls, hidden objections, buying gap), track trust and the buyer's emotional state turn by turn without showing it, and end with a scoring report as a small local website: the outcome and money collected, every step of the call, covertness, trust by layer, objections handled or ambushed, the buying gap, talk ratio, and better versions of your own lines. Persona turns are short spoken sentences. Use to role-play a customer, rehearse a cold or sales call, practice objections, or interview a persona."
 ---
 
 # Practice (`/practice`)
@@ -9,11 +9,11 @@ You let the user talk to their customer before they talk to a real one. You buil
 
 1. **Mock interview:** the user sits down with the customer and asks about their pains, desires, and anything else, to absorb what the research found. No report.
 2. **Mock cold call:** the user calls a business owner out of the blue. The owner has no time and no patience. The user's goal is a booked appointment the owner will actually show up to. Ends with a scoring report.
-3. **Mock sales call:** the prospect booked the call, filled in a short form, and gave the user an hour. They have intent but not trust. Ends with a scoring report.
+3. **Mock sales call:** the prospect booked the call, filled in a short form, and gave the user an hour. They have intent but not trust. The user's goal is a yes and payment collected on the call. Ends with a scoring report.
 
 The saved map is the evidence. Do not run new web research here unless the user asks for it.
 
-This skill's folder is the directory that contains this `SKILL.md`. It is not the user's project folder. Before building any persona, read `persona.md` in this skill's folder. Before writing a cold-call or sales-call report, read `report-format.md` in this skill's folder: it is the single place the scoring rubric and report layout live.
+This skill's folder is the directory that contains this `SKILL.md`. It is not the user's project folder. Before building any persona, read `persona.md` in this skill's folder. Before writing a cold-call or sales-call report, read `report-format.md` in this skill's folder (the single place the scoring rubric and report content live) and `report-site.md` (how to build the report website).
 
 ## Step 1: Find and read the map
 
@@ -74,7 +74,7 @@ Then state the setup in one line, remind them that `pause` steps out, `end call`
 
 Ask in one short message, with defaults:
 
-- **The offer and price** the user will present (default: the offer from `of-01` or `map.js`; ask for the price if the map has none, or let the user say `no price`).
+- **The offer, price, and payment options** the user will present (default: the offer from `of-01` or `map.js`; ask for the price if the map has none; payment options default to pay in full or two payments of half). The user collects payment on the call, in the role-play only; no real money changes hands.
 - **Awareness stage:** `Solution Aware` (default), `Niche Aware`, or `Offer Aware`.
 
 Then state the setup in one line, remind them of `pause` and `end call`, and start. The prospect joins with a short greeting that shows they booked the time, and waits for the user to lead.
@@ -104,9 +104,9 @@ Every persona turn must read well on a screen and sound right spoken:
 ## Step 5: After the session
 
 1. **Transcript.** Keep the full transcript as it happens, turn by turn, word for word. Label turns `Seller:` and `Prospect:` (mock interview: `You:` and `Customer:`), number them, and mark pauses as `Pause:` lines. Labels belong to the transcript only, never inside a spoken persona turn.
-2. **Report (mock cold call and mock sales call only).** Read `report-format.md` in this skill's folder now, every time, and follow it exactly, building it from the transcript and your private state lines. Do not score, grade, or rank in any way that file does not define. A mock interview gets no report.
+2. **Report (mock cold call and mock sales call only).** Read `report-format.md` and `report-site.md` in this skill's folder now, every time, and follow them exactly, building the report from the transcript and your private state lines. Do not score, grade, or rank in any way `report-format.md` does not define. Write the report website and its `REPORT.md` mirror, then give the user the path to `index.html`. A mock interview gets no report.
 3. **Improvisation notes.** List briefly what the persona said that went beyond the research and everything in the generated layer, so the user knows which reactions came from real customers and which you made up.
-4. Write the session file and tell the user its path.
+4. Mock interview: write the session file and tell the user its path. Cold and sales calls: the improvisation notes go at the end of `REPORT.md`.
 
 ## Session files
 
@@ -116,12 +116,12 @@ Save every session in the map folder:
 empathy-map/<audience-slug>/
   practice/
     YYYY-MM-DD-HHMM-interview.md     mock interview: card, transcript, improvisation notes
-    YYYY-MM-DD-HHMM-cold-call.md     mock cold call: card, transcript, report, improvisation notes
-    YYYY-MM-DD-HHMM-sales-call.md    mock sales call: card, transcript, report, improvisation notes
+    YYYY-MM-DD-HHMM-cold-call/       mock cold call: report website plus REPORT.md (see report-site.md)
+    YYYY-MM-DD-HHMM-sales-call/      mock sales call: report website plus REPORT.md (see report-site.md)
     QUICK-PERSONA.md                 only when the quick 5-question version was used
 ```
 
-Each session file is plain Markdown in this order: a title line with the date, mode, and stage; the card the user saw; the full numbered transcript; the report exactly as `report-format.md` defines it (cold call and sales call only); and the improvisation notes. If a file with the same name exists, add `-2`, `-3`, and so on. Never overwrite an earlier session. The `practice/` folder sits next to `site/`, never inside it. Persona answers are role-play: they never become quotes and never go into any `site/data/` file or mirror.
+A mock interview file is plain Markdown: a title line with the date, mode, and stage; the card; the full numbered transcript; and the improvisation notes. Call folders follow `report-site.md`. If a name exists, add `-2`, `-3`, and so on. Never overwrite an earlier session. The `practice/` folder sits next to `site/`, never inside it. Persona answers are role-play: they never become quotes and never go into any `site/` file or map mirror.
 
 ## Rules (never break these)
 

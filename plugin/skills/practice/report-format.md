@@ -1,11 +1,11 @@
 # End-of-call report format
 
-This file is the only place the practice report is defined. `SKILL.md` reads it at the end of every mock cold call and mock sales call. A mock interview has no report. To change how calls are scored or how the report looks, edit this file only.
+This file is the only place the practice report's content is defined: what is graded, how it is scored, and what each report section says. `SKILL.md` reads it at the end of every mock cold call and mock sales call. A mock interview has no report. The report is delivered as a small local website (how to build it is in `report-site.md`) plus a plain-text Markdown mirror with the same sections in the same order. To change how calls are scored or what the report says, edit this file only.
 
 ## Rules for every report
 
 - **One report, whatever the method.** Sellers sell in different ways (asking questions, telling stories, solution-first demos). Grade every call on the same scorecard below, fairly: a demo can sell. The report never changes shape because of the seller's style, and it always reports every metric below, even the ones the seller never tried (score `0, not attempted`).
-- **Say the outcome first and plainly.** Sales call: whether they got the sale. Cold call: whether they booked an appointment and how likely the prospect is to show up.
+- **Say the outcome first and plainly.** Sales call: whether they got the sale, how they were paid, and how much was collected. Cold call: whether they booked an appointment and how likely the prospect is to show up.
 - **Evidence by turn.** Every score, rise, and drop cites the transcript turn like `(turn 7)` and quotes the seller's exact words. Persona traits that came from the map cite it like `(bj-11 Q02)`.
 - **Chemicals are labels.** Cortisol, dopamine, oxytocin, and urgency are this framework's labels for the simulated buyer's felt state. They are not measured biochemistry. Say so once in the report, in the chemicals section.
 - **Four objections only.** Track time, finance, decision power, and trust (with its trust walls). Fold anything else into those four ("no real need" is problem and relevance; "too complicated, my team won't use it" is a time objection the seller created by over-demoing; "we already have something" is trust and relevance). No micro-objections.
@@ -50,6 +50,16 @@ Buyers do not open up to someone they do not trust. Trust is tracked in nine lay
    - **Q2, the big one:** "Is this something you want to do?"
    - **Isolation:** when Q2 brings out time, money, or decision power, the seller sets it aside and returns to commitment ("If you had all the time and money, is this something you'd want to do?") instead of getting scrambled and chasing the objection.
 
+6. **Get paid on the call.** After the yes, the seller collects money on the call. The real skill is finding where their money actually is (cash, money earmarked for something else, a credit card, a 401(k), a home equity line, a loan they never considered) and getting them to use it. It is far more likely after strong pain, meaningful pain, urgency, and relevance. Outcomes: paid in full, two-pay (split), promise to pay, or nothing, with the amount collected. A promise is not money collected.
+
+### The buying gap
+
+The buyer is who they are (A) and wants to become someone else (B). When the gap looks small, they feel they can close it alone, or they trust another option as well, and they say "let me think about it": not low trust in the seller, but trust spread across other ways across. Buyers with little money and time to spare have usually tried many options and trust their own abilities most. The seller makes the gap bigger by chunking DOWN on who they are now (the gross becomes take-home after payroll and bills: "I can't even cover my own bills") and chunking UP on who they want to become (what they would really need), for money, time, and comfort alike. For example, a buyer says they make twenty thousand a month and want twenty-two: a tiny gap. Chunked down, they cannot cover their bills, and what they actually need is a much higher number. The gap then closes through relevance and trust: the seller shares results they have really gotten and gets the buyer to doubt, in their own words, their ability to get there alone, so the seller becomes the only way across, with high trust and the urgency to act now. Other solutions count as ruled out only when the buyer rules them out. Grade the gap size at the start and at the end, whether the seller chunked down and chunked up (with the buyer saying it), whether the buyer's confidence in their own ability went down while trust in the seller went up, whether the buyer ruled out their alternatives themselves, and whether they came to see the seller's offer as the only or best bridge.
+
+### Personality
+
+Each buyer has a DISC type (`persona.md`, Roll 1). Grade how well the seller handled it: a **D** wants the bottom line, brevity, and to feel in charge; an **I** wants rapport and stories but needs keeping on track and a firm commitment, because they say yes easily and wobble later; an **S** needs patience, safety, a clear plan, no pressure, and checking for a "no" hidden behind politeness; a **C** needs specifics, proof, process, and honest limits. Credit moments where the seller matched the type; flag moments where they clashed with it.
+
 ### Cold call steps
 
 The goal of a cold call is a booked appointment the prospect will actually show up to, with a busy owner who has no time and no patience.
@@ -74,58 +84,74 @@ Score each item 0 to 10, with one line of reason and the turns:
 
 `Covertness` starts at 10 and loses 3 for every overt emotional question and 2 for every time the seller said the pain, desire, or consequence for the buyer. Never below 0. `Talk ratio` is reported as a percentage, not scored: the method wants the buyer doing most of the talking.
 
-## Report layout
+## Report sections
 
-Write the report as plain Markdown in exactly this order. Leave nothing out; write `not attempted` or `none` rather than dropping a section.
+Write these sections in exactly this order. They are the pages of the report website (`report-site.md`) and the headings of the Markdown mirror. A sales call has all twelve. A cold call has every section except **Finance** and **Buying gap**, and its **Commitment** section is about the appointment. Leave nothing out of a section that applies; write `not attempted` or `none` rather than dropping a line.
 
-### 1. Outcome
+### 1. Overview
 
-One line first, then one or two more.
+- The outcome, first and plain:
+  - Sales call: `Sale: yes, paid in full, <amount> collected.`, `Sale: yes, two-pay, <amount> collected today, <amount> due <when>.`, `No sale: promise to pay, nothing collected.`, or `No sale.` Then how it ended in the buyer's words with the turn, for example `"I need to think about it" (turn 24), caused by the past burn wall.`
+  - Cold call: `Appointment booked: yes, <day and time as agreed>. Likely to show: high | medium | low, because <reason>.` or `Appointment booked: no. <how it ended, with the turn>.`
+- Turns, the seller's selling style in a few words (for example question-led, story-led, demo-first), and one sentence on the single biggest reason it went the way it did.
+- **Scorecard:** a table `Item | Score | Evidence`. Sales call rows, in order: `P1 surface problem`, `P2 emotional pain`, `P3 duration`, `D1 surface desire`, `D2 emotional desire`, `D3 duration of wanting`, `Take-away (they said it)`, `Buying gap`, `Offer relevance`, `Trust while presenting`, `Clarity (x of 4)`, `Decision authority locked before the ask`, `Objections handled before the ask`, `Q1 soft commitment`, `Q2 big commitment`, `Objection isolation`, `Getting paid`, `Personality handling`, `Covertness`, `They said it`. Cold call rows, in order: `Opener`, `Problem found`, `Relevance of the meeting`, `Trust`, `The ask`, `Show-up proofing`, `Objection isolation`, `Personality handling`, `Covertness`, `They said it`. Add `Talk ratio` as the last row with the percentage instead of a score.
+- **Talk ratio:** seller words, buyer words, the seller's share as a percentage, and the longest seller turn (turn and word count). Count the words from the transcript (with a command when you can run one); if you estimate, say `estimated`.
+- **Keep doing:** one to three lines the seller said that worked, verbatim with turns, and what each did.
+- **Practise next:** three short, specific things for the next call, most important first.
 
-- Sales call: `Sale: yes.` or `Sale: no.` then how it ended in the buyer's words with the turn, for example `Sale: no. "I need to think about it" (turn 24), caused by the past burn wall.`
-- Cold call: `Appointment booked: yes, <day and time as agreed>. Likely to show: high | medium | low, because <reason>.` or `Appointment booked: no. <how it ended, with the turn>.`
-- Then: turns, the seller's selling style in a few words (for example question-led, story-led, demo-first), and one sentence on the single biggest reason it went the way it did.
+### 2. Persona
 
-### 2. Who you were talking to
+Who they were dealing with: the generated layer, revealed and marked `invented for this role-play`. Name, DISC type, money situation with the three numbers (gross quoted, left after payroll, left after bills), the hidden money sources with amounts, time situation, who decides and their real authority, awareness stage, the trust walls, and the hidden objections with their real causes. Sales call: also the booking form as the seller saw it. Then the map-grounded core in a few lines with citations like `(bj-06 Q03)`.
 
-The generated layer, revealed: name (invented), DISC type, money situation with the three numbers (gross quoted, left after payroll, left after bills), where money could have come from, time situation, who decides and their real authority, awareness stage, the trust walls, and the hidden objections with their real causes. Mark it `invented for this role-play`.
+### 3. Solution presented
 
-### 3. Scorecard
+Sales call: the offer as the seller presented it, with turns. **Relevance** (score and the lines that tied, or failed to tie, the offer to what this buyer said). **Clarity:** a table of the four buyer questions (What is it? How does it work? Does it get results? Will it get ME results?), each `answered` with the turn and line, or `not answered`. Note any demo before trust and urgency, and any time objection the seller created by over-demoing. Cold call: what the meeting was pitched as and how it was tied to the problem the buyer named.
 
-A table: `Item | Score | Evidence`. Sales call rows, in order: `P1 surface problem`, `P2 emotional pain`, `P3 duration`, `D1 surface desire`, `D2 emotional desire`, `D3 duration of wanting`, `Take-away (they said it)`, `Offer relevance`, `Trust while presenting`, `Clarity (x of 4)`, `Decision authority locked before the ask`, `Objections handled before the ask`, `Q1 soft commitment`, `Q2 big commitment`, `Objection isolation`, `Covertness`, `They said it`. Cold call rows, in order: `Opener`, `Problem found`, `Relevance of the meeting`, `Trust`, `The ask`, `Show-up proofing`, `Objection isolation`, `Covertness`, `They said it`. Add `Talk ratio` as the last row with the percentage instead of a score.
+### 4. Objections
 
-### 4. The emotional journey
+One line per hidden objection (time, finance, decision power, trust): its real cause, then `found and handled before the ask (turn N)`, `surfaced but not handled (turn N)`, `ambushed at the ask (turn N, "the buyer's words")`, or, for a cold call, `not reached`. For each one that came up at the ask: whether the seller isolated it and went back to commitment, or chased it, with the turn. Then **decision authority:** locked in before the ask (turn and line) or not. Add any objection the seller created during the call, marked `created in the call`.
 
-One row per step the method defines, whether or not the seller did it. Sales call: `P1`, `P2`, `P3`, `D1`, `D2`, `D3`, `Take-away`. Cold call: `P1`, `P2`. Columns: `Step | Seller's line (turn) | Covert or overt | Buyer said it? | Chemical aimed at | Triggered? | Enough to feel meaningful?`. Use `not attempted` for steps the seller skipped.
+### 5. Personality
 
-### 5. Chemicals
+The buyer's DISC type, the score for how well the seller handled it, and two to four moments with turns where the seller matched or clashed with the type (see **Personality** above).
 
-Start with this line: `These are the framework's labels for the simulated buyer's felt state, not measured biochemistry.` Then one line each for cortisol (pain), dopamine (desire), oxytocin (trust and bonding), and urgency (the take-away): the peak level out of 10, `sufficient` (6 or more) or `not sufficient`, and the seller's lines that moved it, with turns.
+### 6. Emotions and chemicals
 
-### 6. Trust by layer
+Start with this line: `These are the framework's labels for the simulated buyer's felt state, not measured biochemistry.`
 
-A table of every layer that was a wall or that moved: `Layer | Start | End | Knocked down?`. Then the trajectory: one line per change, in turn order, `turn N · layer · up or down by X · "the seller's exact line" · why`. Then one plain-text line tracing seller trust across the call, for example `Seller trust: t1 4 · t3 5 · t7 3 · t12 6 · t20 7`. Name any story that set off the BS meter.
+- **The emotional journey:** one row per step the method defines, whether or not the seller did it. Sales call: `P1`, `P2`, `P3`, `D1`, `D2`, `D3`, `Take-away`. Cold call: `P1`, `P2`. Columns: `Step | Seller's line (turn) | Covert or overt | Buyer said it? | Chemical aimed at | Triggered? | Enough to feel meaningful?`. Use `not attempted` for steps the seller skipped.
+- **Chemicals:** one line each for cortisol (pain), dopamine (desire), oxytocin (trust and bonding), and urgency (the take-away): the peak level out of 10, `sufficient` (6 or more) or `not sufficient`, and the seller's lines that moved it, with turns.
+- **Covertness:** the score, and every overt emotional question and every time the seller said the pain, desire, or consequence for the buyer, with turns.
 
-### 7. Trust walls
+### 7. Trust
 
-For each wall the persona had: `knocked down` (turn and the line that did it) or `still standing`. Then say which standing wall caused "I need to think about it" or "It's too expensive", or `none` if neither came up.
+- A table of every layer that was a wall or that moved: `Layer | Start | End | Knocked down?`.
+- The trajectory: one line per change, in turn order, `turn N · layer · up or down by X · "the seller's exact line" · why`.
+- One plain-text line tracing seller trust across the call, for example `Seller trust: t1 4 · t3 5 · t7 3 · t12 6 · t20 7`.
+- **Trust walls:** for each wall the persona had, `knocked down` (turn and the line that did it), `still standing`, or, for a cold call, `not reached`. Then which standing wall caused "I need to think about it" or "It's too expensive", or `none`.
+- Any story that set off the BS meter, with the turn.
 
-### 8. Hidden objections
+### 8. Commitment
 
-One line per hidden objection (time, finance, decision power, trust): its real cause, then `found and handled before the ask (turn N)`, `surfaced but not handled (turn N)`, or `ambushed at the ask (turn N, "the buyer's words")`. For each one that came up at the ask: whether the seller isolated it and went back to commitment, or chased it, with the turn. Add any objection the seller created during the call (for example a time objection from over-demoing), marked `created in the call`.
+Sales call: Q1 (asked? the line and turn, the buyer's answer, and whether the seller worked on the buyer's questions before moving on), Q2 (the same), and isolation at the ask. Cold call: the appointment ask (the line and turn, specific day and time or not), the show-up proofing (reason in the buyer's words, day and time agreed, everyone who decides invited), and isolation at the ask.
 
-### 9. Talk ratio
+### 9. Finance (sales call only)
 
-Seller words, buyer words, and the seller's share as a percentage, plus the longest seller turn (turn and word count). Count the words from the transcript (with a command when you can run one); if you estimate, say `estimated`.
+The payment outcome (`paid in full`, `two-pay`, `promise to pay`, or `nothing`) and the amount collected. Whether and how the seller asked for payment (line and turn). The hidden money sources, each `found` (turn and line) or `not found`, and which one was used. Whether the seller chunked down the gross (line and turn). Why the outcome landed where it did, in terms of pain, urgency, relevance, and the gap.
 
-### 10. Your lines, done better
+### 10. Buying gap (sales call only)
+
+- A and B as the buyer first described them (with turns), and as they ended (with turns), for money, time, and comfort where the call touched them.
+- Gap at the start and at the end (the meter out of 10), and whether the buyer felt it was big enough to need help.
+- Chunk down on A: done or not, the line and turn, and whether the buyer said it. Chunk up on B: the same.
+- Confidence in their own ability: start and end, and the lines (with turns) where the buyer doubted it in their own words. Trust in the seller: start and end.
+- Other solutions they believed in: each `ruled out by the buyer` (turn and the buyer's words), `knocked by the seller` (turn; this does not count), or `still trusted`.
+- Only bridge at the end, and whether the seller became the only or best way across.
+
+### 11. Your lines, done better
 
 Three to six of the seller's own lines that cost them the most, each as: the line verbatim with its turn, what it did to the buyer (the meter that moved), and a better covert alternative that fits this seller's business and this buyer's situation. Mark every suggested personal story `only if it's true for you`.
 
-### 11. Keep doing
+### 12. Transcript
 
-One to three lines the seller said that worked, verbatim with turns, and what each did.
-
-### 12. Practise next
-
-Three short, specific things to practise in the next call, most important first.
+The full numbered transcript, word for word, with `Pause:` lines.

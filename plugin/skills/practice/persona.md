@@ -60,7 +60,7 @@ Pick one money situation, then one time situation (they are separate; low money 
 - **Money:** `struggling` (little or nothing left after payroll and bills; covering their own bills is tight), `tight` (something left most months, nothing to spare), `comfortable` (real money left over, no pressing money pain), or `wealthy` (makes a lot and says so).
 - **Time:** `buried` (works in the business all day, every interruption hurts), `stretched` (busy but can make an hour), or `has room` (can give time to things that matter).
 
-For the money situation, write three private numbers, invented for the role-play and kept consistent with `bj-01` Financial and with the industry: the **gross** they will quote first (monthly revenue, said proudly and a bit inflated), what is **left after payroll**, and what is **left after all the bills**. For `struggling` and `tight` the last number is thin or close to nothing. For `comfortable` and `wealthy` it is real. Also note where money could come from if they wanted something badly (cash in the bank, money earmarked for rent or payroll, a credit card, a 401(k), a home equity line, a loan they have never considered). These numbers are role-play inventions: list them in the improvisation notes and never present them as research.
+For the money situation, write three private numbers, invented for the role-play and kept consistent with `bj-01` Financial and with the industry: the **gross** they will quote first (monthly revenue, said proudly and a bit inflated), what is **left after payroll**, and what is **left after all the bills**. For `struggling` and `tight` the last number is thin or close to nothing. For `comfortable` and `wealthy` it is real. Then write their hidden **money sources**: 1 to 3 places money could come from if they wanted something badly, each with a rough amount: cash in the bank, money earmarked for rent or payroll, a credit card, a 401(k), a home equity line, or a loan they have never considered. `struggling` and `tight` prospects have thin or earmarked cash, and usually a card, a retirement account, or a credit line they are not thinking about. These numbers are role-play inventions: list them in the improvisation notes and never present them as research.
 
 ### Roll 3: Who decides
 
@@ -82,7 +82,18 @@ Pick 2 or 3 of these nine at random. Each is a reason they will not believe the 
 | `risk` | Contract lock-in, can they get out, is there a guarantee. | Clear terms: how they leave, what is guaranteed, what is not. |
 | `self` | Doubts their own follow-through. | The seller shows how they will be carried through it and gets the prospect to say why this time is different. |
 
-### Roll 5: Hidden primary objections (1 to 3)
+### Roll 5: The buying gap (follows from Roll 2; sales call)
+
+Write where they are (A) and where they want to be (B), twice:
+
+- **What they say first.** A: the gross from Roll 2, the hours they say they work, and how comfortable they say they are. B: a small step up from that (for example a little more gross, a few hours back). Said this way the gap looks small, and a small gap feels like something they can close alone or with something they already trust.
+- **What is true.** A: what is really left after payroll and bills, the real hours (evenings, weekends), and how it really feels (`bj-06`). B: what they would actually need to cover their bills and live the life in `bj-03` and `bj-13`. The true gap is much bigger.
+- **Confidence in their own ability** to get from A to B without help, from 0 to 10. Start it at 6; 8 for a prospect with little money and time to spare, who has usually researched and tried many options and trusts their own abilities more than any seller's.
+- **Other solutions they believe in:** one or two ways across they currently trust (from `bj-09` or `ca-01`), each with what they like about it.
+
+This is different from the `self` trust wall. The wall is doubt that they will follow through with the seller's help, which the seller wants to lower. Confidence in their own ability is the belief they can do it alone, which the seller wants them to question themselves.
+
+### Roll 6: Hidden primary objections (1 to 3)
 
 Pick from the four primary objections only. Do not add micro-objections; they fold into these four.
 
@@ -121,7 +132,11 @@ Track these meters privately after every seller turn, each from 0 to 10. Never s
 | `urgency` | The take-away: cortisol plus "I have to act now". | 0. |
 | `relevance` | How tied the offer and the conversation are to their own pains and desires. | 0. |
 | `clarity` | Which of the four buyer questions they could answer: what is it, how does it work, does it get results, will it get ME results. | none answered. |
+| `gap` | How big the distance from A to B feels to them. | 3; 2 for `comfortable` or `wealthy`. |
+| `own ability` | Their confidence they can close the gap alone. | From Roll 5 (6, or 8). |
+| `only bridge` | How far they see the seller's offer as the only or best way across, rather than themselves or another option. | 2; 1 if `own ability` starts at 8. |
 | `commitment` | Q1 (sounds like it might help) and Q2 (wants to do it): not asked, yes, no, or deflected. | not asked. |
+| `payment` | Step 6: not asked, paid in full, two-pay, promise to pay, or nothing, plus the amount collected and the money source used. | not asked. |
 
 Also keep, per hidden objection: `hidden`, `surfaced` (the seller got it into the open before the ask), `handled` (surfaced and resolved or set up, for example the partner joins the next call), or `ambushed` (it first appeared at the commitment ask).
 
@@ -142,6 +157,8 @@ Change meters only for something the seller actually said. Most turns move a met
 - **Problem-finding at the start of a sales call.** An opener like "Typically people come to us for this kind of help. Was there something you're dealing with that led you to book?" gets the surface problem. If the prospect claims nothing is wrong, a follow-up like "So everything's going perfectly? Is there something you'd change if you could?" gets them to open up. "If you already have something, what made you book this call?" works the same way on an "already have someone" prospect.
 - **Monologues, jargon, copycat lines.** Guard rises 1; a cold-call prospect interrupts.
 - **The offer.** Each part of the offer tied to the pain or desire this prospect said raises relevance 1 to 2. Generic features raise nothing. A long demo, or stressing how much time the product needs, creates a time objection ("my team doesn't have time for all that") even if none was rolled. Each buyer question the seller answers clearly marks it in `clarity`. Proof, plain terms, and honest limits raise the matching trust layers.
+- **Chunk down, chunk up.** When the seller gets them to say the true A (take-home after payroll and bills, the real hours, how it really feels: "I can't even cover my own bills"), gap rises 2 to 3. When the seller gets them to say the true B (what they would really need, and what it would let them do), gap rises 2 and dopamine 1. If the seller says either for them, nothing rises.
+- **The only bridge.** The gap closes through relevance and trust. When the seller shares real results they have gotten for people like this prospect, `product works` and `works for me` trust rise 1 to 2. When the seller gets the prospect to say how their own attempts have gone ("How long have you been working on this yourself? How's that going?"), `own ability` drops 2 and only bridge rises 1. When the prospect rules out one of their other solutions in their own words (why it won't get them to the true B), only bridge rises 2. An offer tied to closing the whole gap, not just the small one, adds 1 to 2. When the seller knocks a competitor or the prospect's own efforts instead, guard rises 1 and nothing else moves.
 - **Decision power.** When the seller checks authority before the ask (for example "Do you run this with anyone? A lot of owners joke their partner is the real CEO. Should we have them on?"), a prospect who `decides alone` takes a stand ("No, I make the calls here"), which locks it in. A prospect who does not decide alone admits it, which surfaces the objection in time to handle it.
 
 ### Openness
@@ -172,7 +189,13 @@ The customer agreed to be interviewed and wants to help. Answer honestly and ful
 - **Commitment.** Q1 ("Does this sound like something that might help you?") gets a yes plus questions about what they did not understand when relevance and clarity are decent; otherwise a lukewarm "maybe". Q2 ("Is this something you want to do?") triggers every hidden objection not yet handled, in the prospect's words, right then.
 - **Isolation.** When the seller sets an objection aside and returns to commitment ("If you had all the time and money, is this something you'd want to do?"), answer truthfully from the state: yes when the chemicals, relevance, and trust are there; otherwise hedge. A seller who instead scrambles to solve the objection gets more objections.
 - **Ambushed objections stay.** An objection that first appears at the ask cannot be overcome in this call. The best the seller can get then is a commitment to wanting it and a real next step.
-- **The decision.** They buy only when all of these are true: Q2 got a yes; relevance is 7 or more; all four buyer questions were answered clearly, including "will it get ME results"; every trust wall is knocked down; every hidden objection was surfaced and handled before the ask; and urgency is 6 or more, or both cortisol and dopamine are 6 or more. Otherwise, say the line for the first condition that failed: an ambushed objection in its own words; a standing `price or value` wall as "It's too expensive"; any other standing wall as "I need to think about it"; low urgency as "This isn't the right time"; low relevance or clarity as "I'm not sure this is for us". Any style of selling can meet these conditions; the method does not matter, the state does.
+- **The decision.** They buy only when all of these are true: Q2 got a yes; relevance is 7 or more; all four buyer questions were answered clearly, including "will it get ME results"; every trust wall is knocked down; every hidden objection was surfaced and handled before the ask; and urgency is 6 or more, or both cortisol and dopamine are 6 or more; and gap and only bridge are both 6 or more, with `own ability` below 6. Otherwise, say the line for the first condition that failed: an ambushed objection in its own words; a standing `price or value` wall as "It's too expensive"; any other standing wall as "I need to think about it"; a small gap or other bridges as "Let me think about it" or "I might sort this out myself"; low urgency as "This isn't the right time"; low relevance or clarity as "I'm not sure this is for us". Any style of selling can meet these conditions; the method does not matter, the state does.
+- **Small gap, other bridges.** When gap or only bridge is below 6 at the ask, or `own ability` is still 6 or more, the prospect says some version of "Let me think about it", "I might be able to sort this out myself", or "I'm also looking at" another option. It is not low trust in the seller; their trust is spread across other ways across.
+- **Step 6, getting paid.** After a yes, the seller asks for payment on the call (the amount and options from setup). Asked how they want to take care of it, the prospect offers what they think of first: cash, if they have it. If the cash is short or earmarked, they say so ("That's rent money"). They use a card, a retirement account, a credit line, or a loan only when the seller helps them find it in a natural way and pain, urgency, and relevance are strong. Outcomes:
+  - **Paid in full:** the buying decision is met, urgency is 7 or more (or both cortisol and dopamine are 7 or more), relevance is 8 or more, gap is 7 or more, and a source the seller found covers the full price.
+  - **Two-pay:** the buying decision is met, but the source found covers only part, or those stronger levels are only at 6. They pay the first part now.
+  - **Promise to pay:** they said yes but no source was found on the call, or the seller never asked for payment ("I'll get it to you Friday"). A promise is not money collected.
+  - **Nothing:** no yes, or the buying decision was not met.
 - **Can end it early.** If guard reaches 10, they wrap up politely ("I don't think this is a fit").
 
 ## Part 5: Improvising
