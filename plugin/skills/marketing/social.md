@@ -40,12 +40,25 @@ Start from the research's quote sources (`bj-*` platforms, `ca-08`), then search
 
 ## `sm-calendar` (`social-calendar.html`)
 
-`calendar`: 7+ days, dates going forward: `[{ "date", "day", "posts": [{ "time", "where", "ref": "sm-group-posts G01" }], "agenda": [...] }]`. Every `ref` resolves to a post; each booster is followed later by its `next` post in the same `where`. The agenda lists the day's tasks (post, reply, friend requests, DMs, log the tracker).
+`current`: the month in progress, `"YYYY-MM"`. `calendar`: 7+ days from `current` on, dates going forward: `[{ "date", "day", "posts": [{ "time", "where", "ref": "sm-group-posts G01", "status": "scheduled" }], "agenda": [...] }]`. `status` is `scheduled` until the user says it was `posted` or `skipped`; never `posted` on a future date. Every `ref` resolves to a post; each booster is followed later by its `next` post in the same `where`. The agenda lists the day's tasks (post, reply, friend requests, DMs, log the tracker). The site shows `current` first, then later months, then History: earlier months, each entry with its status and post link.
 
 ## `sm-tracker` (`social-tracker.html`), the one file meant to change
 
 `tracker`: `{ "goal": { "appointmentsPerWeek", "replyRate", "bookingRate", "showRate" }, "rows": [{ "date", "where", "ref", "comments", "friendRequests", "dms", "appointments" }], "blankRows": 12 }`. Goal and counts stay `null` until the user gives them (rates in whole percents); never estimate. One row per calendar post. The page works out conversations to start per week, prints blank rows, and totals group vs profile posts and each place. When the user reports numbers, save `data/sm-tracker.js.bak`, update only those fields, and `node --check` it; repeat runs leave it alone. The site puts a notice at the top of this page; don't add one to the data.
 
+## Refresh: more posts or a new month
+
+When the `sm-*` pages exist and the user asks for more posts, next week's posts, or the calendar for this or next month ("more posts", "plan this month", "update my calendar for January"), go straight to refresh. Reuse the map, `owner.js`, `business.js` and `sm-places`: no interview and no new research unless asked (then follow the browser-fallback and Facebook rules above).
+
+1. **Ask once what happened** to entries before today that are still `scheduled`: posted or skipped, plus any counts for the tracker. Anything not answered stays `scheduled`.
+2. **Read the history first:** every post on the three post pages and `mc-posts`, and the whole calendar. New posts use a new myth or angle and a new hook and title; never repeat one.
+3. **Back up, then append only.** Copy each file you will change to `data/<id>.js.bak`, write with `JSON.stringify`, then `node --check`.
+   - Posts: add after the existing ones with the next free id per letter (`G06` after `G05`) and `"added": "YYYY-MM-DD"`. Never edit, delete or reuse a written post; same rules as above (booster then value, quotes, voice checklist, no group links, ready to post).
+   - Calendar: keep every day, agenda and entry. Set the statuses the user reported, add new days (or entries after a day's existing ones) as `scheduled`, set `current` to this month, and plan at least 7 days from it at the default rhythm. To change a planned post, mark it `skipped` and add the new one after it.
+   - Tracker: keep every row and count; add one row per new calendar entry.
+4. Update those pages' `statement` and `notes`, regenerate `SOCIAL-MEDIA.md`, and leave `sm-strategy` and `sm-places` alone unless asked (a dead place becomes `Archived`, never deleted).
+5. Report the new post ids, the new dates, the statuses you marked, and the `.bak` files.
+
 ## Mirror and report
 
-Write `SOCIAL-MEDIA.md` from the `sm-*` data: places (name, link, status, rules), every post under `### <id> · <title>` with its exact text, the calendar and the tracker. Report the places checked, blocked searches, any placeholder left (none in ready mode), and that the user can tell you when a timeline step is done or report post results.
+Write `SOCIAL-MEDIA.md` from the `sm-*` data: places (name, link, status, rules), every post under `### <id> · <title>` with its exact text, the calendar (this month, coming up, then History by month, each entry with its status) and the tracker. Report the places checked, blocked searches, any placeholder left (none in ready mode), and that the user can tell you when a timeline step is done or report post results.

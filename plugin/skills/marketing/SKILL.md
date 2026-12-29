@@ -1,6 +1,6 @@
 ---
 name: marketing
-description: "Turn a saved empathy map into two complete website areas inside the local site: OFFER (core offer statement and Big Domino, Headline Generator variables with 8–10 hot/warm/cold headlines, benefits and friend-text calls to action, and a 3-message offer drop) and MARKETING COPY (mission statement, elevator pitch, marketing story, call to action, 5-stage buyer's journey messaging, 3-stage story ads funnel, standalone publishable sales page written as one continuous persuasive letter, a week of 7 social posts in six post formats, and 3–5 welcome emails), plus SOCIAL MEDIA (where to post, group and profile posts, DM scripts, posting calendar, appointment tracker). Cites verbatim map quotes on every claim and flags unproven or answer-sourced items. With no map yet, it interviews the business owner first, then runs the full research before writing any copy. Use when someone runs /marketing or asks to build their offer, headlines, story ads, landing page, social posts, or welcome emails from an empathy map."
+description: "Turn a saved empathy map into two complete website areas inside the local site: OFFER (core offer statement and Big Domino, Headline Generator variables with 8–10 hot/warm/cold headlines, benefits and friend-text calls to action, and a 3-message offer drop) and MARKETING COPY (mission statement, elevator pitch, marketing story, call to action, 5-stage buyer's journey messaging, 3-stage story ads funnel, standalone sales page written as one persuasive letter, 7 social posts in six formats, and 3–5 welcome emails), plus SOCIAL MEDIA (where to post, group and profile posts, DM scripts, posting calendar, appointment tracker). Cites verbatim map quotes on every claim and flags unproven items. With no map yet, it interviews the owner, then runs the full research first. Use when someone runs /marketing, asks to build their offer, headlines, story ads, landing page, social posts, or welcome emails from an empathy map, or asks for more posts or next month's posting calendar (history kept)."
 ---
 
 # Offer and Marketing Copy (`/marketing`)
@@ -19,6 +19,8 @@ Look inside `empathy-map/*/` in the current project folder.
 
 - **Corrupt research data (`site/data/map.js`, `site/data/bj-01.js`..`bj-14.js`, `site/data/ca-01.js`..`ca-08.js`):** report the exact file that failed and **stop** for that folder. Offer to rebuild the map website first using the `empathy-map` skill. Never guess or patch around corrupt research data.
 - **Corrupt offer or copy data (`site/data/marketing.js`, `site/data/of-01.js`..`of-03.js`, `site/data/mc-*.js`):** report that exact file as `"corrupt, not touched"`, do **not** overwrite it automatically, and offer to refresh it (saving a `.bak` backup first only after the user says yes). Never treat a folder with a corrupt `site/data/marketing.js` as "no map": if the folder has a valid real map, continue at **Step 3** for missing deliverables that do not depend on the broken file; if there is no real map and `site/data/marketing.js` is corrupt, stop and ask whether the user wants to back up and refresh it.
+
+**Social refresh first.** If the folder already has its `site/data/sm-*.js` pages and the user asks for more posts or a new or updated posting calendar ("more posts", "new posts for next week", "plan this month", "update my calendar for January"), do only that: run the parse check above, then follow "Refresh: more posts or a new month" in `social.md`. No interview, no new research, and no other deliverable unless asked.
 
 Then classify the folder in this exact order:
 
@@ -75,6 +77,7 @@ Follow "The business details" in `../empathy-map/owner-interview.md`. If `site/d
   - If `site/landing.html` already exists, **skip** it completely (leave it byte-identical).
   - If `site/landing.html` is missing and `site/data/mc-landing.js` exists, generate `site/landing.html` (Step 4).
 - **Running `/marketing` twice in a row** must write nothing on the second run, leave every file byte-identical, produce no duplicate nav links, and report every existing deliverable as skipped.
+- **More posts or a new month (Social Media):** append only, never overwrite, following "Refresh: more posts or a new month" in `social.md` (`.bak` first, then `node --check`).
 - **User-requested refreshes (or refreshing a corrupt file):** never refresh silently. Only after the user explicitly says yes to refreshing a specific file, copy the existing file to `<filename>.bak` first (for example `data/of-01.js.bak`, `data/mc-mission.js.bak`, `landing.html.bak`, or `OFFER.md.bak`), and then write the refreshed file.
 
 ## Step 4: Build OFFER, MARKETING COPY, Markdown mirrors, and `landing.html`
@@ -117,5 +120,5 @@ End with a concise, plain report listing:
 3. **Where to open:** `empathy-map/<slug>/site/index.html` (browse all four areas including Offer and Marketing Copy), `empathy-map/<slug>/OFFER.md`, `empathy-map/<slug>/MARKETING-COPY.md`, and `empathy-map/<slug>/site/landing.html` (standalone publishable sales page).
 4. **Business details:** which details the sales page and copy used from `data/business.js`, and which the owner skipped (the copy reads without them).
 5. **Confirm before publishing:** list every `[Confirm before publishing: ...]` suggestion you wrote (trial, setup, contract, timeframe, guarantee, and similar terms) and ask the user to confirm, change, or remove each one before publishing.
-6. **Social Media:** the places checked (and any blocked searches), any placeholder still to replace (none when `data/business.js` is saved), and that the user can say when a cover-timeline step is done or report post results, so you tick the step or update the tracker.
+6. **Social Media:** the places checked (and any blocked searches), any placeholder still to replace (none when `data/business.js` is saved), and that the user can say when a cover-timeline step is done, report what was posted or skipped and its results, or ask for more posts or next month's calendar.
 7. **Refresh offer:** if any files were skipped or flagged corrupt, tell the user you can refresh any specific file on request (saving a `.bak` backup before overwriting).

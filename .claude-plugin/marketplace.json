@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Know exactly what to say to get your customers to want to buy your stuff. Read Your Customers' Minds turns public customer words and competitor research into one four-area local site covering Buyer's Journey, Competitive Analysis, Offer, and Marketing Copy.",
-    "version": "0.6.1"
+    "version": "0.6.2"
   },
   "plugins": [
     {
       "name": "praxeic-marketing",
       "source": "./plugin",
       "description": "Know exactly what to say to get your customers to want to buy your stuff. Researches your Buyer's Journey and Competitive Analysis from public pages, then writes your Offer, Marketing Copy, and standalone sales landing page citing the quotes behind every point.",
-      "version": "0.6.1",
+      "version": "0.6.2",
       "category": "marketing",
       "keywords": [
         "empathy map",
