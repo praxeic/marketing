@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0 — 2026-12-29
+
+- **Owner interview first, no quick mode.** `/marketing` and `/empathy-map` open a new map with "Awesome. I'm going to do a deep dive on your target audience and your industry..." and interview the owner in seven questions, one at a time: ideal audience, what they know about them, who they target, business name and web addresses, offer, the audience's big obstacle, and their desires. Answers are saved after each reply to `site/data/owner.js` and mirrored in `OWNER.md`, then reused by every research page, `/practice` and `/empathy-map-ask`. The 10-question copy-only interview is retired: `/marketing` now runs the full research before writing copy, and older quick-interview folders have their answers reused as the owner interview. The one shared rule is `skills/empathy-map/owner-interview.md`.
+- **Three perspectives on every research page.** Each Buyer's Journey page and the Customer avatar show "What you said" (the owner's view, labelled "Your view, not evidence"), "What your audience says" (verbatim quotes, as before), and "What your competitors say" (competitor-voice quotes from the Competitive Analysis, each with its source and date), then a Confirmation read: whether competitors confirm, contradict, are mixed or silent, and whether the owner's view matches, partly matches, misses or was not said. Competitive Analysis is now part of every new map. `BUYERS-JOURNEY.md` carries the same sections.
+- Page shells load only `assets/site.js`, which adds every data file itself (in order), cutting about 49 KB from the plugin.
+- `scripts/validate.mjs` enforces `owner.js` (seven keys in order), `OWNER.md`, the perspective fields on every `av-01` and `bj-*` page, competitor refs that resolve only to `ca-*` competitor quotes, verdict values, the rendered section order, and the shared owner-interview rule, with fixtures that broken pages are refused. The sample map has a fictional owner interview and the three perspectives on all 14 Buyer's Journey pages.
+
 ## 0.4.3 — 2026-12-29
 
 - `/practice` sales-call rules close the gaps a winning-call test found: when Q2 is a yes, repeatable `own ability` drops, what counts as handled (Finance, Trust), a partner joining the call, money sources rolled by money situation, earmarked money release, and exact paid-in-full, two-pay and promise bands. Reports score `Getting paid` on a rubric and mark isolation `n/a` after a clean ask.
