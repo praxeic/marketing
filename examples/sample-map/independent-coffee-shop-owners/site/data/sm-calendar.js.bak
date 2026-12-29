@@ -120,7 +120,7 @@ EmpathyMap.page({
       ],
       "agenda": [
         "Post the call offer O02.",
-        "Reply to booking messages with D03.",
+        "When someone tells you what's hard, suggest a call time with D03 and put it in your calendar yourself.",
         "Send D04 to everyone who booked."
       ]
     },

@@ -92,12 +92,12 @@ class Spec {
     methodPages: ['sm-strategy', 'sm-calendar', 'sm-tracker'],
     plan: [
       ['S1', 'Join groups that have your audience', 'sm-places'],
-      ['S2', 'Post in each group daily: a booster, then a value post', 'sm-group-posts'],
+      ['S2', 'Post in each group daily: value and booster posts', 'sm-group-posts'],
       ['S3', 'Make connections: friend requests and follows, up to 100 a day', 'sm-scripts', 'friend-request'],
-      ['S4', 'Post on your personal profile 1 to 2 times a day', 'sm-profile-posts'],
+      ['S4', 'Post on your personal profile 1 to 2 times a day: solution, results and offer posts', 'sm-profile-posts'],
       ['S5', 'Start 10 to 20 new Messenger conversations a day, only with people you have friended', 'sm-scripts', 'dm-opener'],
-      ['S6', 'In those conversations, book the appointment', 'sm-scripts', 'booking'],
-      ['S7', 'After booking, send them to your sales page video before the call', 'sm-scripts', 'pre-call']
+      ['S6', 'In those conversations, find what they are dealing with, suggest a time to talk, and book the call yourself', 'sm-scripts', 'booking'],
+      ['S7', 'After booking, send them your landing page video before the call', 'sm-scripts', 'pre-call']
     ]
   };
 
@@ -2675,13 +2675,82 @@ class PostChecks {
 }
 
 /**
+ * Jonathon's social method as plain checks: the cover timeline's 7 steps by meaning, solution-first profile posts,
+ * and no booking or scheduling links anywhere in the Social area (calls are suggested in the chat and booked by hand).
+ */
+class SocialRules {
+  // Per step: words its how-to must use (all), and words it must not (S4 is never about pain; S6 is never about the profile or a booking page).
+  static STEP_MEANING = {
+    S1: { must: [/\b(?:join|groups?|communit\w*|forums?|subreddits?)\b/i] },
+    S2: { must: [/\bposts?\b/i, /\b(?:groups?|daily|each day|every day)\b/i, /\bvalue\b/i, /\bboosters?\b/i] },
+    S3: { must: [/\b(?:friend|follow\w*|connect\w*)\b/i] },
+    S4: { must: [/\bprofile\b/i, /\b(?:solution|results?|offers?)\b/i], not: /\b(?:trigger\w*|emotions?|pains?)\b/i },
+    S5: { must: [/\b(?:messages?|messenger|conversations?|DMs?)\b/i, /\bfriend\w*\b/i] },
+    S6: { must: [/\b(?:call|phone)\b/i, /\b(?:time|day|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b/i], not: /\bprofile\b|booking (?:page|link)|scheduling|https?:\/\//i },
+    S7: { must: [/\bbook\w*\b/i, /\b(?:landing|sales page|video)\b/i] }
+  };
+  static EMOTION_STEP = /\btrigger\w*\s+(?:\w+\s+){0,2}emotions?\b/i;
+  // A negated clause ("never lead with pain", "don't send a booking link") rejects the old way, so it is not checked against the bans.
+  static NEGATED = /\b(?:never|not|no|don'?t|do not|without|instead of)\b[^.;:!?\n]*/gi;
+  static affirmative(text) { return String(text || '').replace(SocialRules.NEGATED, ' '); }
+  // A profile post's first line leads with the solution, a result or the offer, never the pain.
+  static PAIN_LEAD = /\b(?:struggl\w*|stress\w*|tired|sick of|frustrat\w*|overwhelm\w*|pains?|painful|problems?|worr\w*|afraid|scared|hate|losing|broke|burn(?:ed|t|ing)? out|burnout|exhaust\w*|bottleneck|drowning|nightmare|headache|panic\w*|fear\w*|wears? (?:\w+ )?down|slow weeks?|can'?t afford)\b/i;
+  static BOOKING_URL = /calendly\.com|(?:^|[/.])cal\.com|acuityscheduling|savvycal|tidycal|youcanbook|zcal\.co|hubspot\.com\/meetings|\/(?:book|booking|schedule|appointments?)(?:[/?#.]|$)/i;
+  static OFFER_CTA = /\b(?:comment|message me|send me a (?:message|note)|DM me|reply)\b/i;
+  // A specific time = a day AND a clock time ("Thursday at 2", "tomorrow at 10:30am").
+  static SUGGESTED_DAY = /\b(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|tomorrow|today)\b/i;
+  static SUGGESTED_CLOCK = /\bat\s+\d{1,2}(?::\d{2})?\b|\b\d{1,2}(?::\d{2})?\s*(?:am|pm)\b|\bnoon\b/i;
+  static suggestsTime(text) { return SocialRules.SUGGESTED_DAY.test(text) && SocialRules.SUGGESTED_CLOCK.test(text); }
+
+  /** The problems with one timeline step's text (empty when it means its step). */
+  static stepProblems(id, text) {
+    const m = SocialRules.STEP_MEANING[id], t = String(text || '');
+    if (!m) return [];
+    const out = m.must.filter((re) => !re.test(t)).map((re) => `must say ${re.source.replace(/\\b|\(\?:|\)|\\w\*|\\/g, '')}`);
+    const said = SocialRules.affirmative(t);
+    const bad = m.not && m.not.exec(said);
+    if (bad) out.push(`must not say "${bad[0]}"`);
+    if (SocialRules.EMOTION_STEP.test(said)) out.push('"trigger emotions" is not a step');
+    return out;
+  }
+
+  static firstLine(text) { return String(text || '').split('\n').map((l) => l.trim()).find(Boolean) || ''; }
+  static painLead(text) { const m = SocialRules.PAIN_LEAD.exec(SocialRules.firstLine(text)); return m ? m[0] : ''; }
+
+  /** Every booking or scheduling link or placeholder in a page's data. */
+  static bookingLinks(d) {
+    const json = JSON.stringify(d || {});
+    // Full URLs, bare domains with a path (calendly.com/name) and relative routes (/book), not just http(s) links.
+    const links = json.match(/(?:https?:\/\/)?(?:[a-z0-9-]+\.)+[a-z]{2,}(?:\/[^\s"\\)]*)?|(?:^|[\s"(])\/[a-z][\w/-]*/gi) || [];
+    const urls = links.map((u) => u.trim().replace(/^["(]/, '')).filter((u) => SocialRules.BOOKING_URL.test(u.replace(/^(?:https?:\/\/)?((?:[a-z0-9-]+\.)+[a-z]{2,})/i, '/$1')));
+    if (/bookingUrl/.test(json)) urls.push('bookingUrl');
+    if (/\[Your booking link\]/i.test(json)) urls.push('[Your booking link]');
+    return urls;
+  }
+
+  /** Proves the rules catch what they are for. */
+  static selfTest(report) {
+    report.check(SocialRules.stepProblems('S4', 'Trigger emotions with their own pains on your profile').length > 0, 'social self-test: an emotion-trigger step 4 fails');
+    report.check(SocialRules.stepProblems('S4', 'Post 1 to 2 times a day on your profile: what you solved, results and offers.').length === 0, 'social self-test: a solution-focused step 4 passes');
+    report.check(SocialRules.stepProblems('S6', 'Post an offer on your profile with your booking link').length > 0, 'social self-test: a step 6 about the profile or a booking link fails');
+    report.check(SocialRules.stepProblems('S4', 'Post 1 to 2 times a day on your profile: the solution, results and offers. Never lead with pain, and do not trigger emotions.').length === 0, 'social self-test: a step 4 that rejects pain-led posts passes');
+    report.check(SocialRules.stepProblems('S6', 'Ask until they tell you the pain, then suggest a call Thursday at 2 and book it yourself. Never send a booking page.').length === 0, 'social self-test: a step 6 that rejects booking pages passes');
+    report.check(SocialRules.stepProblems('S2', 'Post daily in groups.').length > 0 && SocialRules.stepProblems('S2', 'Post daily in each group: a booster one day, its value post the next.').length === 0, 'social self-test: step 2 must name value and booster posts');
+    report.check(SocialRules.suggestsTime('Could we hop on a quick call Thursday at 2?') && !SocialRules.suggestsTime('Could we talk Thursday?') && !SocialRules.suggestsTime('Could we talk at 2 pm?'), 'social self-test: a booking reply needs a day and a clock time');
+    report.check(SocialRules.bookingLinks({ t: 'grab a slot at calendly.com/x' }).length === 1 && SocialRules.bookingLinks({ t: 'cal.com/shop' }).length === 1 && SocialRules.bookingLinks({ t: 'Go to /book to pick a time' }).length === 1 && SocialRules.bookingLinks({ t: 'See example.com/menu or reddit.com/r/smallbusiness' }).length === 0, 'social self-test: bare and relative booking links fail, other links pass');
+    report.check(SocialRules.painLead('Tired of guessing whether the week paid you?') !== '' && SocialRules.painLead("Here's what I'm working on this month.") === '', 'social self-test: a pain-first profile post fails, a solution-first one passes');
+    report.check(SocialRules.bookingLinks({ t: 'Book here: https://calendly.com/x' }).length === 1 && SocialRules.bookingLinks({ t: 'https://example.com/shop/book' }).length === 1 && SocialRules.bookingLinks({ t: 'https://www.reddit.com/r/smallbusiness/' }).length === 0, 'social self-test: booking links fail, other links pass');
+  }
+}
+
+/**
  * The Social Media area (sm-*): verified places, ready-to-post group, profile and message posts with anchors,
  * a posting calendar whose entries link to real posts (booster before its value post), and a tracker of user-reported counts.
  */
 class SocialChecks {
   static ID = /^[A-Z]\d{2}$/;
   static DATE = /^\d{4}-\d{2}-\d{2}$/;
-  static LINK = /\[Your (?:booking|sales page) link\]|https?:\/\/\S+/;
+  static LINK = /\[Your sales page link\]|https?:\/\/\S+/;
 
   constructor(report, scanner) { this.report = report; this.scanner = scanner; this.voice = new PostChecks(report, null, scanner); }
 
@@ -2692,6 +2761,8 @@ class SocialChecks {
     const r = this.report;
     const method = Spec.SOCIAL.methodPages.includes(id);
     r.check(d.source === (method ? 'method' : 'derived'), `${prefix}: source must be "${method ? 'method' : 'derived'}" (the strategy, calendar and tracker are the method; places and posts are derived from the research)`);
+    const booking = SocialRules.bookingLinks(d);
+    r.check(booking.length === 0, `${prefix}: no booking or scheduling links in the Social area (found ${booking.join(', ')}); suggest a time in the conversation and book the call yourself`);
     if (id === 'sm-strategy') this.plan(prefix, d);
     if (id === 'sm-places') this.places(prefix, d, ctx);
     else if (Spec.SOCIAL.kinds[id]) this.posts(prefix, id, d, ctx);
@@ -2712,7 +2783,14 @@ class SocialChecks {
       r.check(this.nonEmpty(x.text), `${sl}: text (the step's how-to for this audience) must be non-empty`);
       r.check(typeof x.done === 'boolean', `${sl}: done must be true or false (the user's tick, never guessed)`);
       r.check(x.done ? SocialChecks.DATE.test(String(x.doneOn || '')) : !x.doneOn, `${sl}: doneOn is the YYYY-MM-DD the user reported it done, and empty until then`);
+      if (x && ids[i]) for (const msg of SocialRules.stepProblems(ids[i], x.text)) r.check(false, `${sl} (${ids[i]}, ${Spec.SOCIAL.plan[i][1]}): ${msg}`);
     });
+    // The method block on the cover is the same 7 steps, in the same order.
+    for (const b of this.list(d.blocks).filter((x) => x && x.type === 'steps')) {
+      const items = this.list(b.items);
+      if (!r.check(items.length === ids.length, `${prefix}: the "${b.heading}" steps block is the ${ids.length}-step timeline (found ${items.length} items)`)) continue;
+      items.forEach((it, i) => { for (const msg of SocialRules.stepProblems(ids[i], `${it && it.label || ''} ${it && it.text || ''}`)) r.check(false, `${prefix} "${b.heading}" item ${i + 1} (${ids[i]}): ${msg}`); });
+    }
   }
 
   /** With data/business.js saved, social text is ready to post: no [ ... ] placeholders, only the owner's own links, and their booking and sales page links where given. */
@@ -2725,7 +2803,7 @@ class SocialChecks {
     const text = String(p.text || ''), own = facts.urls();
     const links = text.match(/https?:\/\/[^\s)]+/g) || [];
     r.check(links.every((u) => own.has(u.replace(/[.,!?]+$/, ''))), `${pl}: links must be the owner's own pages from data/business.js (found ${links.join(', ')})`);
-    const want = { offer: 'bookingUrl', booking: 'bookingUrl', 'pre-call': 'landingUrl' }[p.kind];
+    const want = { 'pre-call': 'landingUrl' }[p.kind];
     if (want && facts.url(want)) r.check(text.includes(facts.url(want)), `${pl}: a ${p.kind} carries the ${want} from data/business.js`);
     if (p.kind === 'results') r.check(p.flag === 'from your answers', `${pl}: with no placeholder left, a results post states only what the owner gave ("flag": "from your answers")`);
   }
@@ -2783,6 +2861,13 @@ class SocialChecks {
       const text = String(p.text || '');
       if (['booster', 'value', 'solution'].includes(p.kind)) r.check(refs.length >= 1, `${pl}: a ${p.kind} post is built from the research, so it cites buyer or prospect quotes in quoteRefs`);
       if (id !== 'sm-scripts') this.voice.checkVoice(pl, text);
+      if (id === 'sm-profile-posts') {
+        const pain = SocialRules.painLead(text);
+        r.check(!pain, `${pl}: profile posts are solution-focused: lead with what you're working on, a result or the offer, not the pain (first line says "${pain}")`);
+      }
+      if (p.kind === 'offer') r.check(SocialRules.OFFER_CTA.test(text), `${pl}: an offer asks them to comment or message you (no booking link)`);
+      if (p.kind === 'dm-opener') r.check(text.includes('?'), `${pl}: a DM opener asks a question to find what they are dealing with`);
+      if (p.kind === 'booking') r.check(text.includes('?') && SocialRules.suggestsTime(text), `${pl}: the booking reply suggests a specific time to talk, such as "Could we hop on a quick call Thursday at 2?"`);
       for (const k of ['title', 'text', 'image']) if (this.nonEmpty(p[k])) ctx.audit(`${pl}.${k}`, p[k], refs);
       if (id === 'sm-group-posts') {
         r.check(!/https?:\/\//.test(text), `${pl}: group posts carry no links (groups ban promotion and the platform buries link posts)`);
@@ -2795,7 +2880,7 @@ class SocialChecks {
       }
       if (ctx.business && ctx.business.ready()) { this.ready(pl, p, ctx.business); return; }
       if (p.kind === 'results') r.check(ConfirmMarker.extract(text).length > 0 || p.flag === 'from your answers', `${pl}: your results are yours to state: use a [${Spec.CONFIRM_LABEL}: ...] marker unless you gave them`);
-      if (['offer', 'booking', 'pre-call'].includes(p.kind)) r.check(SocialChecks.LINK.test(text), `${pl}: ${p.kind} needs the real link or the [Your booking link] / [Your sales page link] placeholder`);
+      if (p.kind === 'pre-call') r.check(SocialChecks.LINK.test(text), `${pl}: ${p.kind} needs the real link or the [Your sales page link] placeholder`);
     });
   }
 
@@ -2836,6 +2921,11 @@ class SocialChecks {
         if (post) placed.push({ ref: p.ref.trim(), post, where: p.where, order: placed.length });
       });
     });
+    const ahead = days.filter((day) => day && String(day.date || '').slice(0, 7) >= cur).slice(0, 7);
+    for (const day of ahead) {
+      const n = this.list(day.posts).filter((p) => String(p && p.ref || '').trim().startsWith('sm-profile-posts ')).length;
+      r.check(n >= 1 && n <= 2, `${prefix} ${day.date}: plan 1 to 2 personal profile posts a day (found ${n})`);
+    }
     for (const b of placed.filter((x) => x.post.kind === 'booster')) {
       const ref = `sm-group-posts ${b.post.next}`;
       const v = placed.find((x) => x.ref === ref && x.where === b.where && x.order > b.order);
@@ -4315,6 +4405,7 @@ class ExampleSiteChecks {
     this.checkSocialMirror(siteRel, mapDir, label, pages);
     new SocialHistoryChecks(this.report).run(label, this.repo.path(siteRel), pages);
     SocialHistoryChecks.selfTest(this.report, pages);
+    SocialRules.selfTest(this.report);
     this.voiceChecks.run(label, pages, quoteIndex);
     this.noteCountChecks.run(label, pages, ctx.EmpathyMap.overviewData);
     const landingRel = join(siteRel, 'landing.html');

@@ -198,6 +198,24 @@ EmpathyMap.page({
         "friendRequests": null,
         "dms": null,
         "appointments": null
+      },
+      {
+        "date": "2027-02-06",
+        "where": "Your personal Facebook profile",
+        "ref": "sm-profile-posts S06",
+        "comments": null,
+        "friendRequests": null,
+        "dms": null,
+        "appointments": null
+      },
+      {
+        "date": "2027-02-07",
+        "where": "Your personal Facebook profile",
+        "ref": "sm-profile-posts S07",
+        "comments": null,
+        "friendRequests": null,
+        "dms": null,
+        "appointments": null
       }
     ],
     "blankRows": 12

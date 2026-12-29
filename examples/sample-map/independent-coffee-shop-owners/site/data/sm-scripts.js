@@ -3,7 +3,7 @@ EmpathyMap.page({
   "built": "2026-12-29",
   "source": "derived",
   "statement": {
-    "text": "Four short messages take a coffee shop owner from a comment on your post to a friend request, a conversation about whether last week paid them, a booked call, and a pre-call video so the call is about their shop.",
+    "text": "Four short messages take a coffee shop owner from a comment on your post to a friend request, a conversation that finds what is hard for them, a call time you suggest and book yourself, and a pre-call video so the call is about their shop.",
     "flag": ""
   },
   "quotes": [],
@@ -19,7 +19,7 @@ EmpathyMap.page({
   ],
   "blocks": [],
   "notes": [
-    "Fill {first name} and {what they said} for each person. The booking link is from data/business.js. No sales page link was given, so D04 says you'll send it; add landingUrl on the Business page once landing.html is published."
+    "Fill {first name} and {what they said} for each person. D03 suggests a time; when they say yes, put the call in your calendar yourself. No booking page or scheduling link. No sales page link was given, so D04 says you'll send it; add landingUrl on the Business page once landing.html is published."
   ],
   "posts": [
     {
@@ -36,7 +36,7 @@ EmpathyMap.page({
       "kind": "dm-opener",
       "title": "Start the conversation",
       "where": "Messenger",
-      "text": "Hey {first name}, saw your comment about {what they said}.\n\nCurious, is knowing whether the week paid you something you're working on right now, or more of a someday thing?",
+      "text": "Hey {first name}, saw your comment about {what they said}.\n\nCurious, what's the hardest part of knowing whether the week paid you?",
       "quoteRefs": [
         "bj-05 Q08"
       ],
@@ -45,9 +45,9 @@ EmpathyMap.page({
     {
       "id": "D03",
       "kind": "booking",
-      "title": "When they say right now",
+      "title": "Suggest a time to talk",
       "where": "Messenger",
-      "text": "Makes sense, a lot of owners say the same.\n\nWant to grab a short call? We'll look at your last few weeks together.\n\nPick a time here: https://example.com/weekly-shop-check/book",
+      "text": "That sounds like a lot to carry on your own, {first name}.\n\nIt's exactly what I help shop owners sort out.\n\nCould we hop on a quick call Thursday at 2? 15 minutes, and we'll look at your last few weeks together.",
       "quoteRefs": [],
       "flag": ""
     },

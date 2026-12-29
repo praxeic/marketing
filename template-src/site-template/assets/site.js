@@ -99,12 +99,12 @@
     // The sm-strategy cover timeline, in order; data/sm-strategy.js plan.steps holds each step's how-to and tick.
     plan: [
       ['S1', 'Join groups that have your audience', 'sm-places'],
-      ['S2', 'Post in each group daily: a booster, then a value post', 'sm-group-posts'],
+      ['S2', 'Post in each group daily: value and booster posts', 'sm-group-posts'],
       ['S3', 'Make connections: friend requests and follows, up to 100 a day', 'sm-scripts', 'friend-request'],
-      ['S4', 'Post on your personal profile 1 to 2 times a day', 'sm-profile-posts'],
+      ['S4', 'Post on your personal profile 1 to 2 times a day: solution, results and offer posts', 'sm-profile-posts'],
       ['S5', 'Start 10 to 20 new Messenger conversations a day, only with people you have friended', 'sm-scripts', 'dm-opener'],
-      ['S6', 'In those conversations, book the appointment', 'sm-scripts', 'booking'],
-      ['S7', 'After booking, send them to your sales page video before the call', 'sm-scripts', 'pre-call']
+      ['S6', 'In those conversations, find what they are dealing with, suggest a time to talk, and book the call yourself', 'sm-scripts', 'booking'],
+      ['S7', 'After booking, send them your landing page video before the call', 'sm-scripts', 'pre-call']
     ]
   };
 

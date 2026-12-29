@@ -30,7 +30,7 @@ EmpathyMap.page({
       "title": "What I'm building this month",
       "where": "Your personal Facebook profile",
       "image": "A screenshot of a sample Monday note with the shop name blurred.",
-      "text": "Here's what I'm working on this month.\n\nA plain-words note for coffee shop owners, every Monday.\n\nIt reads your POS and payroll, read-only, and says three things. Is the shop OK, did last week cover your pay, and what to watch.\n\nNo new app to learn. No spreadsheet.\n\nBecause I keep hearing the same thing: some months swarmed, others struggling to pay yourself.\n\nWould a note like that help you?",
+      "text": "Here's what I'm working on this month.\n\nA plain-words note for coffee shop owners, every Monday.\n\nIt reads your POS and payroll, read-only, and says three things. Is the shop OK, did last week cover your pay, and what to watch.\n\nNo new app to learn. No spreadsheet.\n\nWould a note like that help you?",
       "quoteRefs": [
         "bj-05 Q08",
         "bj-02 Q02"
@@ -68,7 +68,7 @@ EmpathyMap.page({
       "title": "Free slow-season worksheet",
       "where": "Your personal Facebook profile",
       "image": "A photo of the printed worksheet on a counter.",
-      "text": "I turned the slow-season check into a one-page worksheet.\n\nYou fill in last winter's weeks and see which ones won't cover your pay.\n\nWant it? Comment WINTER and I'll send it to you.\n\nWant to go through yours together? Book 15 minutes here: https://example.com/weekly-shop-check/book",
+      "text": "I turned the slow-season check into a one-page worksheet.\n\nYou fill in last winter's weeks and see which ones won't cover your pay.\n\nWant it? Comment WINTER and I'll send it to you.\n\nWant to go through yours together? Send me a message and we'll find a time.",
       "quoteRefs": [
         "bj-05 Q06"
       ],
@@ -80,7 +80,7 @@ EmpathyMap.page({
       "title": "Book a Monday check call",
       "where": "Your personal Facebook profile",
       "image": "A photo of you, smiling, holding a coffee.",
-      "text": "I'm opening a few calls this month for owners of one or two coffee shops.\n\nWe look at your last few weeks together and see if they paid you.\n\nIf a Monday note would help, I'll show you how it works.\n\nBook a 15-minute setup call here: https://example.com/weekly-shop-check/book",
+      "text": "I'm opening a few calls this month for owners of one or two coffee shops.\n\nWe look at your last few weeks together and see if they paid you.\n\nIf a Monday note would help, I'll show you how it works.\n\nWant one? Comment CALL or send me a message and we'll pick a time.",
       "quoteRefs": [
         "bj-05 Q08",
         "bj-05 Q07"
