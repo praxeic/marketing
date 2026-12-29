@@ -2,9 +2,40 @@
 
 Acceptance evidence for the Empathy Map plugin sample (`independent-coffee-shop-owners/`). Open `independent-coffee-shop-owners/site/index.html` to browse all four areas, or `independent-coffee-shop-owners/site/landing.html` for the standalone sales page.
 
+## v0.6.2 Social refresh dry run (simulated 2027-02-01)
+
+Sample data only: no web or Facebook browsing. The simulated owner ran `/marketing` again and said "plan February, and here's what I posted in January".
+
+- **Straight to refresh:** no interview, no research; the map, `owner.js`, `business.js` and `sm-places` were reused as they were.
+- **Backups:** `site/data/sm-calendar.js.bak`, `sm-group-posts.js.bak`, `sm-profile-posts.js.bak` and `sm-tracker.js.bak` hold the files as they stood before the refresh (the 0.6.2 first build: every entry `scheduled`, `current` 2027-01). `scripts/validate.mjs` checks the new files are append-only against them.
+- **January kept, with what the owner reported:** G01, S01, G02, G05, S02, O01 and G03 posted; R01 and O02 skipped; G04 not reported, so it stays `scheduled`. The page shows it under History, "January 2027 · 7 posted, 2 skipped, 1 not reported", every entry still linked to its post.
+- **February added** (`current` 2027-02, 2027-02-01 to 2027-02-07): new group posts G06 (booster: working every shift saves the shop) and its value post G07, G08 (waste, in the r/smallbusiness thread) and G09 (how many weeks your reserve covers); new profile posts S03, S04, S05, O03 and O04, all with `"added": "2027-02-01"`. Each uses a myth or hook not used before; `validate.mjs` rejects a repeated hook or title.
+- **Tracker:** all 10 January rows kept; G01 and G02 carry the counts the owner reported; 9 February rows appended with blank counts.
+
+## v0.6.1 Social cover and ready-to-post dry run (2026-12-29)
+
+No new browsing: this run reused the 0.6.0 sample's places and quotes, and only rewrote social text against the saved `data/business.js`.
+
+- **Cover timeline** (`social-strategy.html`, `data/sm-strategy.js` `plan.steps`): 7 steps; the simulated owner reported step 1 (joined the 3 places) done, so `S1` is ticked with `doneOn` 2026-12-29 and the page reads "1 of 7 steps done". Steps 3, 5, 6 and 7 link straight to the friend-request, DM opener, booking and pre-call scripts; step 7 also links `landing.html`.
+- **Placeholders removed (business.js saved):** `D03`, `O01`, `O02` carry the booking link `https://example.com/weekly-shop-check/book`; `O02` drops the "how many calls" confirm marker; `D04` has no sales page link (`landingUrl` skipped), so it now says "I'll send you a short page with a video"; `R01` became a results post built only on the owner's guarantee (`from your answers`). `grep '\[Your\|Confirm before' site/data/sm-*.js SOCIAL-MEDIA.md` finds nothing.
+- **Tracker notice and footer:** `social-tracker.html` opens with the free AI employee note; every page's footer has the credit, Get your free AI employee, Support, Contact and Privacy Policy.
+
+## v0.5.1 Business page dry run (2026-12-29)
+
+A dry run of the business-details step on the fictional Weekly Shop Check (every detail invented; `example.com` and 555-01xx numbers are reserved for examples).
+
+- **From the owner interview, not asked again:** business name `Weekly Shop Check` and "no website" (question 4); the offer (question 5).
+- **The one batch** `/marketing` asked before writing copy:
+
+  > Before I write your sales page, a few business details so it's ready to publish. Answer any you like in one reply, or say skip: phone, email, booking or appointment page, other ways to reach you, address, your city or service area, hours, license or qualifications, your name and title, offer name and price, any guarantee, the one thing a reader should do (call, book, buy), landing page, social profiles, logo or photo file in the site folder.
+
+  Simulated reply: phone (555) 010-0142, email monday@example.com, booking page https://example.com/weekly-shop-check/book, city Portland, Oregon, service area "Independent coffee shops anywhere in the US, set up remotely", hours "Weekdays, 7am to 3pm Pacific", Sam Ortiz, Founder, offer "The Monday note" at $49 a month, a first-month refund guarantee, call to action "Book a 15-minute setup call"; skip the rest. Saved to `site/data/business.js` and `BUSINESS.md` with `skipped`: website, contact, address, license, landingUrl, social, logo, photo.
+- **Copy updated to read without the skipped facts:** `mc-landing` dropped `[Your stat]`, `[Your experience]`, `[Your scope]`, `[Your connection process]`, `[What others charge]`, `[Total value]` and the Why now beat (no true reason given); `mc-cta` `CONTACT` and `marketing.js` `contact` use the booking page and phone. `landing.html` was rebuilt with `--force`: 0 bracket placeholders, all three YES! buttons go to the booking page, the price line reads $49 a month, the guarantee is the owner's, the letter is from Sam Ortiz, Portland, Oregon, and the final block lists the booking link, phone (`tel:`), email (`mailto:`), hours and service area.
+
 ## v0.3.0 run (2026-12-27)
 
 - **Four-area site built:** Buyer's Journey (`bj-01`..`bj-14` + `BUYERS-JOURNEY.md`), Competitive Analysis (`ca-01`..`ca-08` + `COMPETITIVE-ANALYSIS.md`), Offer (`of-01`..`of-03` + `OFFER.md`), and Marketing Copy (`mc-mission`..`mc-emails` + `MARKETING-COPY.md` + standalone `site/landing.html`). Weekly Shop Check is explicitly labelled a fictional sample business.
+- **Customer avatar (`av-01`) not built for this sample:** the page needs its own gap research (DISC language, who else decides, money sources, public industry data) with every new quote re-checked live, and that research has not been run for this sample, so `data/av-01.js` is left out on purpose. The shells and `assets/` are refreshed, so `avatar.html` and the sidebar link render as "Not built yet".
 - **Research quote counts:** **123 verbatim quotes** verified live on 2026-12-27 — **83 Buyer's Journey quotes** across 38 live URLs (`bj-01`..`bj-14`) and **40 Competitive Analysis quotes** across 20 live URLs (`ca-01`..`ca-08`).
 - **Competitors checked (4):** MarginEdge (~73 active US Meta ads), Restaurant365 (~19 active US Meta ads), RASI (Restaurant Accounting Services, Inc.), and The Fork CPAs.
 - **No active ads (2 of 4):** RASI (Restaurant Accounting Services, Inc.) and The Fork CPAs had no active US Meta ads on 2026-12-27 (recorded with Meta Ad Library URLs in `site/data/ca-04.js` and `site/data/map.js`).

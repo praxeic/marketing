@@ -8,11 +8,11 @@ Every file in `site/data/of-*.js` and `site/data/mc-*.js` makes one `EmpathyMap.
 
 - `id`: exact page ID (`of-01`..`of-03`, `mc-mission`..`mc-emails`)
 - `built`: `"YYYY-MM-DD"`
-- `source`: `"derived"` in map mode; `"answers"` in interview mode
-- `statement`: `{ "text": "ONE clear sentence answering the page question, tailored to this business's industry and offer.", "flag": "" }` (in interview mode, set `flag` to `"from your answers"` or `"inference"`, or `"unproven"` if required answers were skipped)
+- `source`: `"derived"` (`"answers"` survives only on pages from older quick-interview folders)
+- `statement`: `{ "text": "ONE clear sentence answering the page question, tailored to this business's industry and offer.", "flag": "" }`
 - `quotes`: `[]` (own quotes; Offer and Marketing Copy pages cite quotes from research pages via `quoteRefs` instead of copying them)
 - `quoteRefs`: cross-page quote references formatted `"<pageId> Q01"` (for example `["bj-05 Q01", "bj-14 Q02"]`). Required to have at least one valid reference in map mode (unless `statement.flag` is `"unproven"`). Set to `[]` in interview mode.
-- `answerKeys`: `[]` in map mode. In interview mode, list every question key from `data/marketing.js` `answers` that fed this page (at least 1 key).
+- `answerKeys`: `[]`.
 - `explore`: **1 to 3 items**, each `{ "text": "Focused adjacent angle hinted at by the evidence", "quoteRefs": [] }`. Rendered automatically under `"Worth exploring"` with the label `"Exploratory: not proven yet"`. Keep them sharp and relevant — never a rabbit hole.
 - `blocks`: structured content using **only** the 6 block types (`text`, `fields`, `list`, `cards`, `steps`, `table`).
 - `notes`: plain-language notes on evidence limits, missing research pages (for instance when `ca-*` pages have not been built yet), or assumptions.
@@ -39,7 +39,7 @@ EmpathyMap.marketing({
 ### Evidence, flag, and honesty rules
 
 - **Allowed `flag` values anywhere:** `""`, `"inference"`, `"from your answers"`, `"estimate"`, `"unproven"`.
-- **Never-empty rule:** never leave any statement, field, card, step, or item text empty. When an interview question was skipped, write `"[Not answered yet: <missing detail in plain words>]"` with `"flag": "unproven"`.
+- **Never-empty rule:** never leave any statement, field, card, step, or item text empty. When a detail the owner never gave is needed, write `"[Not answered yet: <missing detail in plain words>]"` with `"flag": "unproven"`.
 - **Inline citations:** write `(bj-05 Q01)` or `(ca-04 Q02)` in prose to link directly to that quote.
 - **Verbatim quoted phrases:** any phrase wrapped in `"..."`, `“...”`, `„…“`, `«…»`, or `「…」` in any text field MUST appear verbatim inside a quote cited by that item or page (own `quotes`, page `quoteRefs`, or item `quoteRefs`), compared after Unicode NFC normalization, whitespace collapsing, and converting curly apostrophes to straight apostrophes. Never leave an odd count of straight double quotes (`"`) in any text field. Keep non-English quotes in their original language.
 - **Evidence is buyer voice.** Every quote you cite as evidence (page `quoteRefs`, sales-page paragraph/pull-quote/benefit/FAQ `quoteRefs`, post `quoteRefs`) must be a `buyer` or `prospect` quote: first-person words of someone in the audience. Never use a `competitor` quote, a journalist's narration, an editorial line, or vendor, consultant, or blog advice as proof of what buyers think. A `competitor` quote may be cited only in an item's own `quoteRefs` (or an `explore` item) as competitor context, for example where competitors advertise. If too few buyer-voice quotes back a page, cite fewer and flag the statement rather than padding it.
@@ -110,18 +110,18 @@ Apply these principles generically to whatever business and industry the user ru
 - **`statement.text`:** ONE sentence naming the primary transformation promise and angle that ties the headlines, benefits, and CTAs together.
 - **Required blocks:**
   1. `fields` block with **exact heading** `"Headline variables"`, containing all 12 items with **exact labels**:
-     - `Audience` — who the buyer calls themselves (`bj-01` / Q2)
+     - `Audience` — who the buyer calls themselves (`bj-01`)
      - `#1 keyword` — top phrase they use for their goal or category (`bj-02`, `bj-04`, `ca-04`)
      - `#2 keyword` — second high-signal phrase from their vocabulary (`bj-02`, `bj-05`, `bj-13`)
-     - `What you sell` — plain-language name of the focused offer (`of-01`, Q8)
-     - `What it is` — simple category/format of the deliverable (`of-01`, Q8/Q9)
+     - `What you sell` — plain-language name of the focused offer (`of-01`)
+     - `What it is` — simple category/format of the deliverable (`of-01`)
      - `Curiosity word` — a fresh, grounded label for the mechanism that sparks interest without hype (`bj-14`, `of-01`, `ca-03`)
-     - `#1 result` — primary concrete transformation they want (`bj-04`, `bj-13`, Q3)
-     - `#2 result` — secondary payoff they care about (`bj-03`, `bj-04`, Q3)
-     - `Magic-wand payoff` — who they become and how it feels once solved (`bj-03`, `bj-04`, Q3)
-     - `Pain to avoid` — the daily drain, annoyance, or waste they want gone (`bj-05`, `bj-06`, `bj-11`, Q4/Q5)
-     - `Roadblock (even if...)` — the constraint they think stops them, written as `"even if..."` (`bj-05`, `bj-06`, `bj-11`, Q4)
-     - `Timeframe` — honest qualitative horizon for the first win (`bj-07`, `bj-08`, Q3/Q9; never invent numeric guarantees; flag `"estimate"` or `"inference"` when inferred)
+     - `#1 result` — primary concrete transformation they want (`bj-04`, `bj-13`)
+     - `#2 result` — secondary payoff they care about (`bj-03`, `bj-04`)
+     - `Magic-wand payoff` — who they become and how it feels once solved (`bj-03`, `bj-04`)
+     - `Pain to avoid` — the daily drain, annoyance, or waste they want gone (`bj-05`, `bj-06`, `bj-11`)
+     - `Roadblock (even if...)` — the constraint they think stops them, written as `"even if..."` (`bj-05`, `bj-06`, `bj-11`)
+     - `Timeframe` — honest qualitative horizon for the first win (`bj-07`, `bj-08`; never invent numeric guarantees; flag `"estimate"` or `"inference"` when inferred)
   2. `list` block with **exact heading** `"Headlines"`: **8 to 10 items**, each with `tag` set to `"hot"`, `"warm"`, or `"cold"`. **All three tags MUST be present.** Compose headlines from the 12 variables above, always transformation-first:
      - `cold` (2–4 headlines): lead with `Pain to avoid`, `Magic-wand payoff`, `#1 result`, or `Curiosity word` + `Roadblock (even if...)` — zero product jargon.
      - `warm` (2–4 headlines): pair `#1 result` with `Curiosity word` or `What it is` plus `Roadblock (even if...)` to contrast the new mechanism against old frustrations.
@@ -245,6 +245,8 @@ Apply these principles generically to whatever business and industry the user ru
 17. **`[TESTIMONIAL SECTION]`** placeholder.
 18. **Final offer and CTA button three.** Repeat the offer and `Your price`, then end with a lead `<form method="post">` with no `action` and the `YES! I want my [offer]` submit button.
 
+**Ready to use (when `data/business.js` exists).** The beats above describe the page without business details. With them saved, write the same beats with no placeholder the details cannot fill (SKILL.md rule 9a): beats 3, 13's proof and 17 disappear, beat 9 shows the owner photo or logo when given and drops `What others charge` and `Total value` when no prices were given, beat 13 uses the owner's `guarantee` or is left out, beat 14 is left out (`urgency: null`) without a true reason, beat 16 signs with `ownerName`, `city` and `ownerTitle` (or the business name), and beat 18 becomes the owner's `cta` with the booking link, phone, email, hours and area instead of the form. Every button goes to the booking page, else the landing page.
+
 **Evidence and honesty rules:** Use only exact buyer/prospect quotes from this map. Every quoted phrase must appear verbatim in its own `quoteRefs`, and every cited quote must be buyer/prospect voice. List each paragraph, pull-quote, Imagine line, benefit, feature, plan step, and FAQ item on `copy-landing.html` and in `MARKETING-COPY.md`; show quote refs there, or mark a line with no buyer quote as `No buyer quote: your claim, confirm it`. Never present 8+ consecutive words from a map quote as unquoted prose. Keep source IDs, citations, and source tags off `landing.html`. A sentence introducing a quote (`put it`, `said`, `said it plainly`, `named this ... in N words`, `summed up`, `wrote`, or a trailing quote-introducing colon) must be followed immediately by that quote, inline or in the next pull-quote figure; never leave a lead-in hanging before ordinary prose. In the letter, do not name source sites or domains, publications, companies, platforms, competitors, or authors. Attribute only with a generic role (`a shop owner`, `an operator`, `an industry observer`). No em-dashes or en-dashes as dashes, no AI tells, no made-up proof, and no promises hidden in parentheticals. Do not state lock-in, contract, cancel-anytime, guarantee, refund, money-back, risk-free, within-N-days/weeks, first-week/month delivery, credit-meter, walk-away, or keep-what-is-yours terms unless the owner explicitly stated them. Otherwise use short inline placeholders such as `[Your terms]`, `[Your timeline]`, `[Your price]`, or `[Your guarantee]` and list them in `landing.beforePublish`. Never put `Confirm before publishing` sentences or a visible `Before you publish` checklist on `landing.html`; `connectNote` belongs inside an HTML comment only.
 
 **`data/mc-landing.js` shape:** Keep all customer-facing copy generic to the current map; the builder must not contain any one business's copy. The existing `landing` schema already supports this flow:
@@ -345,7 +347,7 @@ Apply these principles generically to whatever business and industry the user ru
 ```
 
 - `copy-landing.html` is the working copy and traceability view. It renders the one `Before you publish` checklist from `landing.beforePublish`, plus paragraph/quote traceability. Keep those checklists and source IDs off the standalone `landing.html`.
-- Standalone `landing.html` must use one inline `<style>`, zero `<script>` tags, zero external `src` or `href`, no footer credit, no nav, no framework-label headings, no quote IDs/source tags, and invisible `data-beat` markers in the order `headline`, `opener`, `cost`, `market-gap`, `better-way`, `clarity`, `benefits`, `offer-1`, `features`, `plan`, `offer-2`, `guarantee`, `urgency`, `faq`, `letter`, `offer-final`. Render at least three `YES! I want my ...` buttons and keep the no-action `method="post"` form inside `offer-final`. It must stay a continuous single-column letter, responsive from 390px to 1440px with no horizontal scroll, no fake urgency, and no invented promises.
+- Standalone `landing.html` must use one inline `<style>`, zero `<script>` tags, zero external `src` or `href` (with `data/business.js` saved, the only links out are the owner's own booking, landing, website and social pages from it, plus `tel:` and `mailto:`; nothing loads from the network), no footer credit, no nav, no framework-label headings, no quote IDs/source tags, and invisible `data-beat` markers in the order `headline`, `opener`, `cost`, `market-gap`, `better-way`, `clarity`, `benefits`, `offer-1`, `features`, `plan`, `offer-2`, `guarantee`, `urgency`, `faq`, `letter`, `offer-final`. Render at least three `YES! I want my ...` buttons and keep the no-action `method="post"` form inside `offer-final`. It must stay a continuous single-column letter, responsive from 390px to 1440px with no horizontal scroll, no fake urgency, and no invented promises.
 
 ### 11. A week of posts (`data/mc-posts.js`, `copy-posts.html`)
 
@@ -375,83 +377,83 @@ Apply these principles generically to whatever business and industry the user ru
 - **Required block:** `cards` block with **3 to 5 items**:
   - `title`: `"Email N: <subject>"` (for example `"Email 1: ..."`, `"Email 2: ..."`, ...)
   - `tag`: one of the 5 awareness stages (`STAGES`). The **first email MUST be `"Problem Aware"`**, the **last email MUST be `"Offer Aware"`**, and **stages MUST NEVER move backwards**.
-  - `body`: helpful plain-text email grounded in the map or answers, leading with recognition and practical help before presenting the focused offer.
+  - `body`: helpful plain-text email grounded in the map, leading with recognition and practical help before presenting the focused offer.
   - `meta`: **the one CTA line** (single line, no newline; conversational tone from `of-02`).
-  - `quoteRefs` / `flag`: cited `<pageId> Qnn` references in map mode, or an explicit flag in interview mode.
+  - `quoteRefs` / `flag`: cited `<pageId> Qnn` references, or an explicit flag.
 
 ---
 
 ## Slot-to-source mapping table (every `of-*` and `mc-*` page)
 
-Trace every slot, block, and field to its evidence in map mode (`quoteRefs`) or interview mode (`answerKeys`).
+Trace every slot, block, and field to its evidence (`quoteRefs`). Older folders built by the retired quick interview keep their `"source": "answers"` pages as they are; every new page is built from the map. The owner's own facts (offer wording, business name) come from `data/owner.js` and `data/marketing.js`.
 
-| Page | Slot / Block / Field | Map mode source (`bj-*` / `ca-*` pages; cite `quoteRefs`) | Interview mode source (Q1–Q10; set `answerKeys`) | Default flag when indirect |
-|---|---|---|---|---|
-| **`of-01`** | `Offer` | `bj-12` (market gap), `bj-14` (USP), `ca-05` (competitor offers), `map.js` offer | Q8 (`offer`), Q1 (`business`) | `inference` (map proposal), `from your answers` |
-| | `Mechanism` | `bj-12` (market gap), `bj-14` (USP), `bj-10` (loves), `bj-11` (hates) | Q9 (`mechanism`), Q6 (`belief`) | `inference` (map), `from your answers` |
-| | `How it works` | `bj-14` (USP), `ca-06` (competitor friction to avoid), `map.js` offer | Q9 (`mechanism`), Q8 (`offer`), Q10 (`contact`) | `inference` (map), `from your answers` |
-| | `Big Domino` | `bj-01` (audience), `bj-04`/`bj-13` (result), `bj-12`/`bj-14` (new method) | Q2 (`audience`), Q3 (`desire`), Q6 (`belief`), Q8 (`offer`), Q9 (`mechanism`) | `inference` |
-| **`of-02`** | `Audience` | `bj-01` (audience profile), `map.js` audience | Q2 (`audience`) | `from your answers` |
-| | `#1 keyword`, `#2 keyword` | `bj-02` (surface desire), `bj-04` (transformation), `bj-05` (obstacle), `ca-04` (ad words) | Q3 (`desire`), Q4 (`problem`), Q1 (`business`) | `inference` |
-| | `What you sell`, `What it is` | `of-01` (`Offer`, `Mechanism`), `bj-14` (USP) | Q8 (`offer`), Q9 (`mechanism`) | `from your answers` |
-| | `Curiosity word` | `bj-14` (USP), `ca-03` (hooks), `of-01` (`Mechanism`) | Q9 (`mechanism`), Q6 (`belief`) | `inference` |
-| | `#1 result`, `#2 result` | `bj-04` (transformation), `bj-13` (actually want), `bj-02` (surface desire) | Q3 (`desire`) | `from your answers` |
-| | `Magic-wand payoff` | `bj-03` (who they become), `bj-04` (transformation) | Q3 (`desire`) | `from your answers` |
-| | `Pain to avoid` | `bj-05` (obstacle), `bj-06` (how it feels), `bj-11` (hates) | Q4 (`problem`), Q5 (`pain`) | `from your answers` |
-| | `Roadblock (even if...)` | `bj-05` (obstacle), `bj-06` (stuck), `bj-11` (hates), `ca-05` (offer friction) | Q4 (`problem`), Q5 (`pain`) | `from your answers` |
-| | `Timeframe` | `bj-07` (urgency), `bj-08` (cost of inaction) | Q3 (`desire`), Q9 (`mechanism`) | `estimate` or `inference` |
-| | `Headlines` (8–10, `hot`/`warm`/`cold`) | Built from the 12 variables + `bj-03`..`bj-07`, `bj-13`, `bj-14`, `ca-03`, `ca-04` | Built from Q2–Q9 variables | `inference` / `from your answers` |
-| | `Benefits` (>=3) | `bj-03`, `bj-04`, `bj-10` (loves), `bj-13`, `bj-14` | Q3 (`desire`), Q8 (`offer`), Q9 (`mechanism`) | `from your answers` / `inference` |
-| | `Calls to action` (>=3) | `bj-07` (urgency), `of-01` (low-risk ask), `marketing.js` contact | Q10 (`contact`), Q8 (`offer`) | `from your answers` / `inference` |
-| **`of-03`** | `1. Offer drop` | `bj-05`, `bj-06`, `bj-13`, `bj-14`, `of-01`, `of-02` | Q1, Q2, Q3, Q4, Q8, Q9, Q10 | `inference` / `from your answers` |
-| | `2. Value drop` | `bj-05` (obstacle), `bj-12` (market gap), `of-01` (`Mechanism`) | Q4 (`problem`), Q9 (`mechanism`), Q7 (`authority`) | `inference` |
-| | `3. Qualification question` | `bj-05`, `bj-07` (urgency), `bj-11` (dislike of pressure) | Q4 (`problem`), Q5 (`pain`), Q10 (`contact`) | `inference` |
-| **`mc-mission`** | `PROBLEM` | `bj-05` (obstacle), `bj-11` (hates) | Q4 (`problem`) | `from your answers` |
-| | `AUDIENCE` | `bj-01` (audience), `map.js` audience | Q2 (`audience`) | `inference` (map if no quote), `from your answers` |
-| | `DESIRE` | `bj-03` (who they become), `bj-04` (transformation), `bj-13` (actually want) | Q3 (`desire`) | `from your answers` |
-| | `EMPATHY` | `bj-06` (how it feels), `bj-03`, `bj-12`, `bj-14` | Q5 (`pain`) + Q6 (`belief`) | `inference` |
-| **`mc-pitch`** | `AUDIENCE` | `bj-01`, `map.js` audience | Q2 (`audience`) | `from your answers` |
-| | `DESIRE` | `bj-04`, `bj-13` | Q3 (`desire`) | `from your answers` |
-| | `PROBLEM` | `bj-05`, `bj-11` | Q4 (`problem`) | `from your answers` |
-| | `SOLUTION` | `bj-12`, `bj-14`, `of-01` | Q8 (`offer`) + Q9 (`mechanism`) | `inference` (map proposal), `from your answers` |
-| **`mc-story`** | `COMPANY` | `map.js` business / user input | Q1 (`business`) | `from your answers` |
-| | `DESIRE` | `bj-03`, `bj-04`, `bj-13` | Q3 (`desire`) | `from your answers` |
-| | `SOLUTION_NEED` | `bj-12` (market gap), `bj-13` (actually want), `of-01` (`Mechanism`) | Q3 (`desire`) + Q4 (`problem`) + Q9 (`mechanism`) | `inference` |
-| | `PROBLEM` | `bj-05`, `bj-11` | Q4 (`problem`) | `from your answers` |
-| | `PAIN` | `bj-06` (how it feels, how long) | Q5 (`pain`) | `from your answers` |
-| | `FEAR` | `bj-08` (cost of inaction), `bj-06`, `bj-07` | Q5 (`pain` / fear) | `inference` (if no explicit fear quote), `from your answers` |
-| | `BELIEF` | `bj-12` (market gap), `bj-14` (USP) | Q6 (`belief`) | `inference` (map), `from your answers` |
-| | `AUTHORITY_SOLUTION` | `bj-14` (USP), `bj-10` (loves), `of-01` | Q7 (`authority`) + Q8 (`offer`) + Q9 (`mechanism`) | `inference` (map proposal), `from your answers` |
-| **`mc-cta`** | `RESULT` | `bj-04`, `bj-13`, `bj-14` | Q3 (`desire`) + Q8 (`offer`) | `from your answers` |
-| | `CONTACT` | `marketing.js` contact / user input | Q10 (`contact`) | `from your answers` or `unproven` |
-| | `ACTION` | `of-01` (`How it works`), `bj-14` | Q9 (`mechanism`) + Q10 (`contact`) | `inference` / `from your answers` |
-| | `DESIRE` | `bj-03`, `bj-04`, `bj-13` | Q3 (`desire`) | `from your answers` |
-| | `PAIN` | `bj-06`, `bj-05` | Q5 (`pain`) | `from your answers` |
-| | 3 `steps` | `of-01` (`How it works`) + `CONTACT` + `DESIRE` | Q10 (`contact`) + Q9 (`mechanism`) + Q3 (`desire`) | `from your answers` / `inference` |
-| **`mc-journey`** | `Mindset` | `bj-05`, `bj-06`, `bj-09`, `bj-11` (doubts/objections by stage), `ca-01` | Q4 (`problem`), Q5 (`pain`) | `inference` |
-| | `Info they need` | `bj-07`, `bj-08`, `bj-12`, `bj-13`, `bj-14` | Q3 (`desire`), Q6 (`belief`), Q7 (`authority`) | `inference` |
-| | `Content to create` | `bj-02`..`bj-08`, `ca-02` (social by stage), `ca-07` (media) | Q3, Q4, Q6, Q9 | `inference` |
-| | `Content to test` | `of-02` (headlines), `ca-03` (hooks), `ca-04` (ad words), `ca-06` (funnels) | Q3, Q8, Q9 | `inference` |
-| | `Key terms` | Verbatim phrasing from `bj-02`..`bj-13`, `ca-04` | Q2, Q3, Q4 | `inference` |
-| | `Where to advertise` | `bj-01`, quote platforms across `bj-*`, `ca-08` (distribution channels) | Q2 (`audience`), Q1 (`business`) | `inference` |
-| **`mc-story-ads`** | `Focused slice`, `Low-risk ask`, `Honest exchange` | `of-01`, `bj-11` (lock-in hates), `bj-12`, `bj-14`, `ca-05` | Q8 (`offer`), Q9 (`mechanism`), Q6 (`belief`) | `inference` / `from your answers` |
-| | `Stage 1 · Cold: value` (scripts + short copy) | Vivid moments & enemy from `bj-05`, `bj-06`, `bj-07`, `bj-08`, `bj-03`, `bj-04`; hooks from `ca-03`, `ca-04`, `ca-07` | Q2, Q3, Q4, Q5, Q6 | `inference` / `from your answers` |
-| | `Stage 2 · Warm: lead magnet` (scripts + short copy) | Old-way pain from `bj-09`, `bj-11`, `bj-12`; mechanism & quick win from `bj-14`, `of-01`, `of-03` | Q3, Q4, Q6, Q9 | `inference` / `from your answers` |
-| | `Stage 3 · Hot: offer` (scripts + short copy) | Offer & low-risk slice from `of-01`, `of-02`, `bj-13`, `bj-14`, `ca-05` | Q3, Q7, Q8, Q9, Q10 | `inference` / `from your answers` |
-| **`mc-landing`** | `headline`, `subhead` | `bj-03`, `bj-04`, `bj-13`, `bj-14`, `of-02` | Q3 (`desire`), Q4 (`problem`), Q8 (`offer`) | `from your answers` |
-| | `opener` (results + painful situation + inline words + pull-quotes) | `bj-02`..`bj-06`, `mc-story` | Q3 (`desire`), Q4 (`problem`), Q5 (`pain`) | `from your answers` |
-| | `cost` | `bj-07`, `bj-08` | Q5 (`pain`) | `from your answers` / `inference` |
-| | `marketGap` (belief, prevailing knowledge, gap, agitation) | `bj-09`, `bj-11`, `bj-12`, `bj-14`, `ca-01`, `ca-05`, `mc-mission` | Q4 (`problem`), Q6 (`belief`), Q7 (`authority`) | `inference` |
-| | `betterWay`, `clarity`, `benefits`, `features` | `bj-13`, `bj-14`, `of-01`, `of-02` | Q2, Q3, Q8 (`offer`), Q9 (`mechanism`) | `from your answers` / `inference` |
-| | `faq` | Doubts/frustrations from `bj-09`, `bj-11`, `bj-12`, `ca-05`, `mc-journey` | Q4 (`problem`), Q5 (`pain`), Q7 (`authority`), Q9 (`mechanism`) | `inference` |
-| | `valueStack` prices, `guarantee`, `urgency`, `letter.from` / `signoff`, `[Owner result]` | the user's own words only | Q7, Q8, Q10 when stated | Short inline bracket placeholders (`[Your price]`, `[Your guarantee]`, etc.) + `beforePublish` checklist |
-| | `plan` (3-step plan), `cta.button`, `form`, `connectNote`, `beforePublish` | `mc-cta`, `of-01` (`How it works`), `of-02` CTAs, `marketing.js` contact | Q10 (`contact`), Q8 (`offer`), Q9 (`mechanism`) | `from your answers` |
-| **`mc-posts`** | `outline`, myths (`prevailing`, `problem`), objections (`Yea but`) | `bj-09`, `bj-11`, `bj-12`, `ca-01`, `ca-03`, `ca-04` | Q4 (`problem`), Q6 (`belief`) | `inference` |
-| | pain, `questions`, `perfect-for` | `bj-05`..`bj-08`, `bj-01` | Q2 (`audience`), Q5 (`pain`) | `from your answers` / `inference` |
-| | `fix`, `switch`, `process`, `benefits` | `bj-13`, `bj-14`, `of-01`, `of-02` | Q3 (`desire`), Q8 (`offer`), Q9 (`mechanism`) | `from your answers` / `inference` |
-| | `credibility`, `authority`, `struggle`, `moment`, `headline`, `story` | the user's own words only | Q7 (`authority`) when stated | `[Confirm before publishing: ...]` otherwise |
-| | `close`, `cta`, `ask` | `mc-cta`, `of-02` CTAs | Q10 (`contact`) | `inference` |
-| **`mc-emails`** | `Email 1`..`Email N` (`Problem Aware` → `Offer Aware`) | `bj-05`..`bj-14`, `of-01`..`of-03`, `mc-cta`, `mc-journey` | Q3–Q10 moving `Problem Aware` → `Offer Aware` | `inference` / `from your answers` |
+| Page | Slot / Block / Field | Map mode source (`bj-*` / `ca-*` pages; cite `quoteRefs`) | Default flag when indirect |
+|---|---|---|---|
+| **`of-01`** | `Offer` | `bj-12` (market gap), `bj-14` (USP), `ca-05` (competitor offers), `map.js` offer | `inference` (map proposal), `from your answers` |
+| | `Mechanism` | `bj-12` (market gap), `bj-14` (USP), `bj-10` (loves), `bj-11` (hates) | `inference` (map), `from your answers` |
+| | `How it works` | `bj-14` (USP), `ca-06` (competitor friction to avoid), `map.js` offer | `inference` (map), `from your answers` |
+| | `Big Domino` | `bj-01` (audience), `bj-04`/`bj-13` (result), `bj-12`/`bj-14` (new method) | `inference` |
+| **`of-02`** | `Audience` | `bj-01` (audience profile), `map.js` audience | `from your answers` |
+| | `#1 keyword`, `#2 keyword` | `bj-02` (surface desire), `bj-04` (transformation), `bj-05` (obstacle), `ca-04` (ad words) | `inference` |
+| | `What you sell`, `What it is` | `of-01` (`Offer`, `Mechanism`), `bj-14` (USP) | `from your answers` |
+| | `Curiosity word` | `bj-14` (USP), `ca-03` (hooks), `of-01` (`Mechanism`) | `inference` |
+| | `#1 result`, `#2 result` | `bj-04` (transformation), `bj-13` (actually want), `bj-02` (surface desire) | `from your answers` |
+| | `Magic-wand payoff` | `bj-03` (who they become), `bj-04` (transformation) | `from your answers` |
+| | `Pain to avoid` | `bj-05` (obstacle), `bj-06` (how it feels), `bj-11` (hates) | `from your answers` |
+| | `Roadblock (even if...)` | `bj-05` (obstacle), `bj-06` (stuck), `bj-11` (hates), `ca-05` (offer friction) | `from your answers` |
+| | `Timeframe` | `bj-07` (urgency), `bj-08` (cost of inaction) | `estimate` or `inference` |
+| | `Headlines` (8–10, `hot`/`warm`/`cold`) | Built from the 12 variables + `bj-03`..`bj-07`, `bj-13`, `bj-14`, `ca-03`, `ca-04` | `inference` / `from your answers` |
+| | `Benefits` (>=3) | `bj-03`, `bj-04`, `bj-10` (loves), `bj-13`, `bj-14` | `from your answers` / `inference` |
+| | `Calls to action` (>=3) | `bj-07` (urgency), `of-01` (low-risk ask), `marketing.js` contact | `from your answers` / `inference` |
+| **`of-03`** | `1. Offer drop` | `bj-05`, `bj-06`, `bj-13`, `bj-14`, `of-01`, `of-02` | `inference` / `from your answers` |
+| | `2. Value drop` | `bj-05` (obstacle), `bj-12` (market gap), `of-01` (`Mechanism`) | `inference` |
+| | `3. Qualification question` | `bj-05`, `bj-07` (urgency), `bj-11` (dislike of pressure) | `inference` |
+| **`mc-mission`** | `PROBLEM` | `bj-05` (obstacle), `bj-11` (hates) | `from your answers` |
+| | `AUDIENCE` | `bj-01` (audience), `map.js` audience | `inference` (map if no quote), `from your answers` |
+| | `DESIRE` | `bj-03` (who they become), `bj-04` (transformation), `bj-13` (actually want) | `from your answers` |
+| | `EMPATHY` | `bj-06` (how it feels), `bj-03`, `bj-12`, `bj-14` | `inference` |
+| **`mc-pitch`** | `AUDIENCE` | `bj-01`, `map.js` audience | `from your answers` |
+| | `DESIRE` | `bj-04`, `bj-13` | `from your answers` |
+| | `PROBLEM` | `bj-05`, `bj-11` | `from your answers` |
+| | `SOLUTION` | `bj-12`, `bj-14`, `of-01` | `inference` (map proposal), `from your answers` |
+| **`mc-story`** | `COMPANY` | `map.js` business / user input | `from your answers` |
+| | `DESIRE` | `bj-03`, `bj-04`, `bj-13` | `from your answers` |
+| | `SOLUTION_NEED` | `bj-12` (market gap), `bj-13` (actually want), `of-01` (`Mechanism`) | `inference` |
+| | `PROBLEM` | `bj-05`, `bj-11` | `from your answers` |
+| | `PAIN` | `bj-06` (how it feels, how long) | `from your answers` |
+| | `FEAR` | `bj-08` (cost of inaction), `bj-06`, `bj-07` | `inference` (if no explicit fear quote), `from your answers` |
+| | `BELIEF` | `bj-12` (market gap), `bj-14` (USP) | `inference` (map), `from your answers` |
+| | `AUTHORITY_SOLUTION` | `bj-14` (USP), `bj-10` (loves), `of-01` | `inference` (map proposal), `from your answers` |
+| **`mc-cta`** | `RESULT` | `bj-04`, `bj-13`, `bj-14` | `from your answers` |
+| | `CONTACT` | `marketing.js` contact / user input | `from your answers` or `unproven` |
+| | `ACTION` | `of-01` (`How it works`), `bj-14` | `inference` / `from your answers` |
+| | `DESIRE` | `bj-03`, `bj-04`, `bj-13` | `from your answers` |
+| | `PAIN` | `bj-06`, `bj-05` | `from your answers` |
+| | 3 `steps` | `of-01` (`How it works`) + `CONTACT` + `DESIRE` | `from your answers` / `inference` |
+| **`mc-journey`** | `Mindset` | `bj-05`, `bj-06`, `bj-09`, `bj-11` (doubts/objections by stage), `ca-01` | `inference` |
+| | `Info they need` | `bj-07`, `bj-08`, `bj-12`, `bj-13`, `bj-14` | `inference` |
+| | `Content to create` | `bj-02`..`bj-08`, `ca-02` (social by stage), `ca-07` (media) | `inference` |
+| | `Content to test` | `of-02` (headlines), `ca-03` (hooks), `ca-04` (ad words), `ca-06` (funnels) | `inference` |
+| | `Key terms` | Verbatim phrasing from `bj-02`..`bj-13`, `ca-04` | `inference` |
+| | `Where to advertise` | `bj-01`, quote platforms across `bj-*`, `ca-08` (distribution channels) | `inference` |
+| **`mc-story-ads`** | `Focused slice`, `Low-risk ask`, `Honest exchange` | `of-01`, `bj-11` (lock-in hates), `bj-12`, `bj-14`, `ca-05` | `inference` / `from your answers` |
+| | `Stage 1 · Cold: value` (scripts + short copy) | Vivid moments & enemy from `bj-05`, `bj-06`, `bj-07`, `bj-08`, `bj-03`, `bj-04`; hooks from `ca-03`, `ca-04`, `ca-07` | `inference` / `from your answers` |
+| | `Stage 2 · Warm: lead magnet` (scripts + short copy) | Old-way pain from `bj-09`, `bj-11`, `bj-12`; mechanism & quick win from `bj-14`, `of-01`, `of-03` | `inference` / `from your answers` |
+| | `Stage 3 · Hot: offer` (scripts + short copy) | Offer & low-risk slice from `of-01`, `of-02`, `bj-13`, `bj-14`, `ca-05` | `inference` / `from your answers` |
+| **`mc-landing`** | `headline`, `subhead` | `bj-03`, `bj-04`, `bj-13`, `bj-14`, `of-02` | `from your answers` |
+| | `opener` (results + painful situation + inline words + pull-quotes) | `bj-02`..`bj-06`, `mc-story` | `from your answers` |
+| | `cost` | `bj-07`, `bj-08` | `from your answers` / `inference` |
+| | `marketGap` (belief, prevailing knowledge, gap, agitation) | `bj-09`, `bj-11`, `bj-12`, `bj-14`, `ca-01`, `ca-05`, `mc-mission` | `inference` |
+| | `betterWay`, `clarity`, `benefits`, `features` | `bj-13`, `bj-14`, `of-01`, `of-02` | `from your answers` / `inference` |
+| | `faq` | Doubts/frustrations from `bj-09`, `bj-11`, `bj-12`, `ca-05`, `mc-journey` | `inference` |
+| | `valueStack` prices, `guarantee`, `urgency`, `letter.from` / `signoff`, `[Owner result]` | the user's own words only (`data/business.js` when saved) | Filled from `data/business.js`; otherwise short inline bracket placeholders (`[Your price]`, `[Your guarantee]`, etc.) + `beforePublish` checklist |
+| | `plan` (3-step plan), `cta.button`, `form`, `connectNote`, `beforePublish` | `mc-cta`, `of-01` (`How it works`), `of-02` CTAs, `marketing.js` contact | `from your answers` |
+| **`mc-posts`** | `outline`, myths (`prevailing`, `problem`), objections (`Yea but`) | `bj-09`, `bj-11`, `bj-12`, `ca-01`, `ca-03`, `ca-04` | `inference` |
+| | pain, `questions`, `perfect-for` | `bj-05`..`bj-08`, `bj-01` | `from your answers` / `inference` |
+| | `fix`, `switch`, `process`, `benefits` | `bj-13`, `bj-14`, `of-01`, `of-02` | `from your answers` / `inference` |
+| | `credibility`, `authority`, `struggle`, `moment`, `headline`, `story` | the user's own words only | `[Confirm before publishing: ...]` otherwise |
+| | `close`, `cta`, `ask` | `mc-cta`, `of-02` CTAs | `inference` |
+| **`mc-emails`** | `Email 1`..`Email N` (`Problem Aware` → `Offer Aware`) | `bj-05`..`bj-14`, `of-01`..`of-03`, `mc-cta`, `mc-journey` | `inference` / `from your answers` |
 
 ---
 
@@ -465,7 +467,7 @@ Write plain-text Markdown mirrors in `empathy-map/<slug>/` (skipping either file
 For each page section, include in this exact order:
 1. Heading (`## <Page title>`) and the page question.
 2. **Main statement** (with any non-empty flag noted in brackets).
-3. **The evidence:** in map mode, each cited quote from `quoteRefs` with verbatim quote text, source link, date, and platform; in interview mode, the relevant answers under `"From your answers"`.
+3. **The evidence:** each cited quote from `quoteRefs` with verbatim quote text, source link, date, and platform.
 4. **Deliverable content:** the blocks in clean plain Markdown (fields, lists, cards, steps, Big Domino, scripts, posts, emails, or landing summary). Keep every `[Confirm before publishing: ...]` marker word for word; the validator checks the mirror carries each one.
 5. **Worth exploring (Exploratory: not proven yet):** the 1–3 `explore` items.
 6. **Notes** (when present).

@@ -173,5 +173,31 @@ EmpathyMap.page({
   "notes": [
     "9 verbatim excerpts from 7 distinct speakers across WUGA, KROC, Hacker News, Green Joe Coffee School, InForum, Reddit r/smallbusiness, and Apple App Store.",
     "Vincent LaVolpa supplies 3 of 9 quotes here; his essay covers his own closed shop."
-  ]
+  ],
+    "ownerView": {
+      "text": "You said the big obstacle is no time to do the books, and software built for restaurants with an office manager.",
+      "answerKeys": [
+        "obstacle",
+        "know"
+      ]
+    },
+    "competitorView": {
+      "text": "Competitors say the problem is late numbers: by the time the P&L shows where the margin went, it is gone (ca-04 Q05), and waiting on the numbers costs margin (ca-03 Q02). One calls it a visibility problem, not a sales problem (ca-07 Q04).",
+      "quoteRefs": [
+        "ca-04 Q05",
+        "ca-03 Q02",
+        "ca-07 Q04"
+      ],
+      "flag": ""
+    },
+    "confirmation": {
+      "competitors": {
+        "verdict": "mixed",
+        "text": "Competitors confirm the late warning the audience describes (bj-05 Q05), but none speaks to the thin cushion or the owner covering the gap with unpaid hours and savings (bj-05 Q04)."
+      },
+      "owner": {
+        "verdict": "partial",
+        "text": "You named time and the wrong software; the audience names thin margins and finding out too late. Time is real, but the obstacle they talk about is money."
+      }
+    }
 });

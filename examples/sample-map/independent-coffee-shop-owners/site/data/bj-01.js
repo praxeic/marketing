@@ -143,5 +143,32 @@ EmpathyMap.page({
     "Built from 6 own verbatim quotes by owners across Yahoo News, Green Joe Coffee School, Slate, Apple App Store, and Reddit r/smallbusiness; verified live on 2026-12-27.",
     "Geographic and broader financial ranges are marked estimate because App Store and Hacker News commenters rarely state full revenue or location.",
     "Fictional sample business context: Weekly Shop Check is a fictional weekly plain-words bookkeeping and cash-flow service built from existing POS and payroll data."
-  ]
+  ],
+    "ownerView": {
+      "text": "You said your ideal audience is independent coffee shop owners with one or two shops who do their own books, and that today you go after newer shops in their first two years.",
+      "answerKeys": [
+        "audience",
+        "target",
+        "know"
+      ]
+    },
+    "competitorView": {
+      "text": "Competitor marketing mostly speaks to restaurant operators and multi-location groups, such as a 15-location group in a MarginEdge ad (ca-04 Q04). Restaurant365 is the one that names coffee shops, cafés, and bakeries (ca-01 Q03), and RASI pitches weekly financial reporting to operators (ca-01 Q04).",
+      "quoteRefs": [
+        "ca-04 Q04",
+        "ca-01 Q03",
+        "ca-01 Q04"
+      ],
+      "flag": ""
+    },
+    "confirmation": {
+      "competitors": {
+        "verdict": "contradict",
+        "text": "The audience is hands-on owner-operators of a single neighborhood shop, often couples with a small staff; most competitors picture a restaurant group with an office behind it, so they talk past this buyer."
+      },
+      "owner": {
+        "verdict": "partial",
+        "text": "You match the audience on one-shop owners who keep their own books. The research also finds owners stuck after more than a decade open (bj-06), which a focus on shops in their first two years would miss."
+      }
+    }
 });
