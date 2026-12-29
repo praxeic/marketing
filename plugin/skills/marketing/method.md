@@ -229,9 +229,9 @@ Apply these principles generically to whatever business and industry the user ru
 1. **Headline and subhead.** Headline: `Now you can [desire], even if [obstacle]`. Follow it with a `So that...` subhead naming the result and the pain the offer removes. Do not lead with the product name.
 2. **Open in the middle of a scene.** Start with a time/place moment grounded in the buyer's words. Move into the day-to-day pain in the buyer's language. Use one to three short, verbatim pull-quotes in `<figure class="pull-quote"><blockquote>...</blockquote><figcaption>[generic role]</figcaption></figure>`. Captions name a role only, such as `A shop owner`; never put a source, platform, company, author, or handle there. Every quote lead-in must be immediately followed by the quote, either in that same paragraph or in the next pull-quote figure. Close the opener with the reframe: `The problem is not you...` or equivalent.
 3. **`[TESTIMONIAL]`** placeholder.
-4. **Cost of inaction.** Use a persuasive line such as `You shouldn't have to choose between [this] and [that]`. Give the six-month and six-year cost separately and honestly. If the owner has no sourced stat, leave `[Your stat]`; do not invent amounts or outcomes.
-5. **Belief and market gap.** Start with `At [Company], we believe...` and `[Your experience]`. Explain what people usually tell the buyer to do, why that advice or those options fail to solve the real problem, and reassure them: `It is not your fault.`
-6. **Better way.** Use the natural subhead `There's a better way.` Explain the distinct mechanism and contrast it with generic competitor categories, not named brands. Follow with exactly three `Imagine...` lines.
+4. **Cost of inaction.** Use a persuasive line such as `You shouldn't have to choose between [this] and [that]`. Write exactly two paragraphs: one for the honest six-month cost and one for the honest six-year cost, separately. If the owner has no sourced stat, leave `[Your stat]`; do not invent amounts or outcomes.
+5. **Belief and market gap.** Write exactly three paragraphs in this order: start with `At [Company], we believe...` and `[Your experience]`; explain what people usually tell the buyer to do and why that advice or those options fail to solve the real problem; then include `It is not your fault.` as the reframe (it may appear anywhere in that third paragraph).
+6. **Better way.** Use the natural subhead `There's a better way.` The first paragraph starts with `Unlike...` and explains the distinct mechanism in contrast with generic competitor categories, not named brands. Follow with exactly three `Imagine...` lines.
 7. **Offer clarity.** Name the offer, give one plain clarity line, then `Perfect for` three specific buyer situations.
 8. **Benefits.** Use `You'll be able to:` and three to five concrete bullets. Pair every benefit with a parenthetical: `(so you can ...)` or `(without ...)`.
 9. **Image and first full value stack.** Put `[IMAGE]` before one table with `Included` and `What others charge` columns. Add `Total value`, `Your price`, and CTA button one: `YES! I want my [offer]`.
@@ -545,10 +545,10 @@ form{display:grid;gap:14px;margin-top:12px}
     <div class="beat" data-beat="opener">
       <p>[Time and place from the buyer's words, opening in the middle of the scene.]</p>
       <p>[The buyer's pain, in their words.]</p>
-      <p>[The problem is not you. Reframe the obstacle without blaming the buyer.]</p>
       <p>[What the buyer wants.]</p>
       <p>[Short quote lead-in, immediately followed by the pull quote below.]</p>
       <figure class="pull-quote"><blockquote>[Verbatim buyer quote]</blockquote><figcaption>[Generic buyer role]</figcaption></figure>
+      <p>[The problem is not you. Reframe the obstacle without blaming the buyer.]</p>
     </div>
     <p class="placeholder" data-placeholder="TESTIMONIAL">[TESTIMONIAL]</p>
     <div class="beat" data-beat="cost">
