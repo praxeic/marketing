@@ -1078,6 +1078,8 @@ class LandingBeatOrderCheck {
 /** Builds a dynamic platform/author blocklist from map quotes plus generic platform names (zero sample-specific hardcoded outlets). */
 class SourceTagChecker {
   static GENERIC_PLATFORMS = /\b(?:Reddit|Facebook|Yelp|YouTube|Instagram|TikTok|Twitter|LinkedIn|G2|Capterra|Amazon|Trustpilot|App Store|Hacker News|Quora|Substack|Public post)\b|\br\/[A-Za-z0-9_]+\b/i;
+  static DOMAIN = /\b(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}\b/i;
+  static NAMED_SOURCE = /\b[Qq]uoted by\s+[A-Z][A-Za-z0-9&'’.-]*(?:\s+(?:[A-Z][A-Za-z0-9&'’.-]*|of|the|and|for)){0,6}|\b(?:[Aa]|[Tt]he)\s+(?:[a-z][a-z-]*\s+){0,2}(?:warning|post|article|report|study)\s+from\s+[A-Z][A-Za-z0-9&'’.-]*(?:\s+(?:[A-Z][A-Za-z0-9&'’.-]*|of|the|and|for)){0,6}/;
   static CONTEXTUAL_PLATFORMS = [
     /\b(?:on|via|from|in)\s+Google\b|\bGoogle\s+(?:reviews?|maps?|ratings?|business|profile|listing|post)\b/i,
     /\b(?:on|via|from|posted on|wrote on)\s+X\b|\bX\s+(?:post|thread|comment|reply|bio)\b/,
@@ -1146,6 +1148,20 @@ class SourceTagChecker {
     return out;
   }
 
+  extractUrlHosts(raw) {
+    const out = [];
+    const text = String(raw || '').trim();
+    if (!text) return out;
+    try {
+      const withScheme = /^[a-z][a-z0-9+.-]*:\/\//i.test(text) ? text : `https://${text}`;
+      const hostname = new URL(withScheme).hostname.toLowerCase();
+      if (hostname) out.push(hostname);
+      const withoutWww = hostname.replace(/^www\./, '');
+      if (withoutWww && withoutWww !== hostname) out.push(withoutWww);
+    } catch {}
+    return out;
+  }
+
   buildPatterns(quoteIndex) {
     if (!quoteIndex || typeof quoteIndex.values !== 'function') return [];
     const terms = new Set();
@@ -1153,6 +1169,7 @@ class SourceTagChecker {
       if (!q) continue;
       for (const t of this.extractPlatformTerms(q.platform)) terms.add(t);
       for (const t of this.extractAuthorTerms(q.author)) terms.add(t);
+      for (const t of this.extractUrlHosts(q.url)) terms.add(t);
     }
     const patterns = [];
     for (const rawTerm of terms) {
@@ -1171,6 +1188,10 @@ class SourceTagChecker {
     const s = String(text || '');
     const gen = SourceTagChecker.GENERIC_PLATFORMS.exec(s);
     if (gen) return gen[0];
+    const named = SourceTagChecker.NAMED_SOURCE.exec(s);
+    if (named) return named[0];
+    const domain = SourceTagChecker.DOMAIN.exec(s);
+    if (domain) return domain[0];
     for (const re of SourceTagChecker.CONTEXTUAL_PLATFORMS) {
       const m = re.exec(s);
       if (m) return m[0];
@@ -1266,6 +1287,89 @@ class UnquotedQuoteSpanChecker {
   }
 }
 
+/** A quote-introducing sentence must lead directly into the quote it promises. */
+class LandingQuoteLeadInCheck {
+  static LEAD_IN = /\b(?:put it(?: this way)?|said(?: it plainly)?|named this(?:\s+[\w’'-]+){0,7}|summed(?: it)? up|wrote|in\s+(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty)\s+words?)\s*([.!?:])/gi;
+  static QUOTE_START = /^(?:["“„«「]|&quot;|&ldquo;|&bdquo;|&#34;|&#x22;|&#8220;|&#x201c;)/i;
+  static LAYOUT_TAG = /^(?:<\/(?:div|section|main|article|aside|header|footer|body)\s*>|<(?:div|section|main|article|aside|header|footer)\b[^>]*>)/i;
+
+  constructor(report) { this.report = report; }
+
+  startsWithQuote(value) {
+    return LandingQuoteLeadInCheck.QUOTE_START.test(HtmlUtils.stripTags(value));
+  }
+
+  isInsideQuote(text, position) {
+    let closers = null;
+    for (let i = 0; i < position; i += 1) {
+      const ch = text[i];
+      if (!closers) {
+        if (QuotePhraseScanner.CLOSERS[ch]) closers = QuotePhraseScanner.CLOSERS[ch];
+      } else if (closers.includes(ch)) {
+        closers = null;
+      }
+    }
+    return Boolean(closers);
+  }
+
+  stripLeadingLayoutTags(value) {
+    let remaining = String(value || '');
+    for (let i = 0; i < 30; i += 1) {
+      remaining = remaining.replace(/^\s+/, '');
+      const comment = /^<!--[\s\S]*?-->/.exec(remaining);
+      if (comment) { remaining = remaining.slice(comment[0].length); continue; }
+      const layout = LandingQuoteLeadInCheck.LAYOUT_TAG.exec(remaining);
+      if (layout) { remaining = remaining.slice(layout[0].length); continue; }
+      break;
+    }
+    return remaining;
+  }
+
+  nextContentIsQuote(value) {
+    const next = this.stripLeadingLayoutTags(value);
+    if (/^<figure\b[^>]*\bclass=["'][^"']*\bpull-quote\b/i.test(next) || /^<blockquote\b/i.test(next)) return true;
+    const element = /^<(p|h[1-6]|li)\b[^>]*>([\s\S]*?)<\/\1\s*>/i.exec(next);
+    if (element) return this.startsWithQuote(element[2]);
+    return this.startsWithQuote(next);
+  }
+
+  nextContentIsList(value) {
+    return /^<(?:ul|ol|li)\b/i.test(this.stripLeadingLayoutTags(value));
+  }
+
+  run(label, bodyHtml) {
+    const cleanedHtml = LandingFlowQualityCheck.stripPlaceholders(
+      LandingFlowQualityCheck.stripCommentsAndStyle(bodyHtml)
+    );
+    const pullQuotes = [...cleanedHtml.matchAll(LandingFlowQualityCheck.PULL_QUOTE_EL)]
+      .map((m) => ({ start: m.index, end: m.index + m[0].length }));
+
+    for (const paragraph of cleanedHtml.matchAll(/<(p|li|h[1-6])\b[^>]*>([\s\S]*?)<\/\1\s*>/gi)) {
+      if (pullQuotes.some((range) => paragraph.index >= range.start && paragraph.index < range.end)) continue;
+      const text = HtmlUtils.stripTags(paragraph[2]);
+      if (!text) continue;
+      const markers = [...text.matchAll(LandingQuoteLeadInCheck.LEAD_IN)];
+      if (text.endsWith(':') && !markers.some((m) => m.index + m[0].length === text.length)) {
+        markers.push({ 0: ':', index: text.length - 1, length: 1 });
+      }
+      for (const marker of markers) {
+        if (this.isInsideQuote(text, marker.index)) continue;
+        const afterLeadIn = text.slice(marker.index + marker[0].length).trimStart();
+        if (this.startsWithQuote(afterLeadIn)) continue;
+        const leadText = text.slice(0, marker.index + marker[0].length).trim();
+        const remainingHtml = cleanedHtml.slice(paragraph.index + paragraph[0].length);
+        const isStepLabel = /^step\s+[\w-]+\s*:/i.test(leadText);
+        const listAfterColon = marker[0].endsWith(':') && this.nextContentIsList(remainingHtml);
+        if (isStepLabel || listAfterColon) continue;
+        if (!afterLeadIn && this.nextContentIsQuote(remainingHtml)) continue;
+        this.report.check(false,
+          `${label}: landing.html has dangling quote lead-in "${leadText}"; follow it immediately with the quote (inline quotation or a <figure class="pull-quote">/<blockquote>)`);
+        break;
+      }
+    }
+  }
+}
+
 /** Flow, voice, CTA, placeholder, anti-framework-label and anti-leak checks for landing.html. */
 class LandingFlowQualityCheck {
   static PLACEHOLDER_EL = /<(?:p|div)\b[^>]*\bdata-placeholder="[^"]*"[^>]*>[\s\S]*?<\/(?:p|div)>/gi;
@@ -1313,6 +1417,8 @@ class LandingFlowQualityCheck {
     const visibleOriginalCopy = HtmlUtils.stripTags(
       LandingFlowQualityCheck.stripPlaceholders(cleanedHtml).replace(LandingFlowQualityCheck.PULL_QUOTE_EL, ' ')
     );
+
+    new LandingQuoteLeadInCheck(r).run(label, cleanedHtml);
 
     // At least 3 "YES! I want my ..." buttons
     const buttons = [...cleanedHtml.matchAll(/<(?:a|button)\b[^>]*\bclass="[^"]*\bbtn\b[^"]*"[^>]*>([\s\S]*?)<\/(?:a|button)>/gi)]
@@ -1368,8 +1474,8 @@ class LandingFlowQualityCheck {
     r.check(!/<cite\b|class="[^"]*\bproof-grid\b/i.test(cleanedHtml), `${label}: landing.html must not render <cite> tags or a .proof-grid box`);
     const qidHit = LandingFlowQualityCheck.QUOTE_ID.exec(visibleAll);
     r.check(!qidHit, `${label}: landing.html must not show quote ID "${qidHit && qidHit[0]}" (keep traceability off-page)`);
-    const srcHit = this.sourceChecker.findHit(visibleNoPlaceholders);
-    r.check(!srcHit, `${label}: landing.html must not show platform/source/author tag "${srcHit}"`);
+    const srcHit = this.sourceChecker.findHit(visibleOriginalCopy);
+    r.check(!srcHit, `${label}: landing.html must not name a source in prose (use a generic role only, and keep source details on the research site and in MARKETING-COPY.md; found "${srcHit}")`);
 
     // Voice rules on landing.html: no em-dashes or en-dashes used as dashes, no AI tells
     const dashHit = LandingFlowQualityCheck.DASH.exec(visibleAll);
@@ -1532,7 +1638,7 @@ class LandingPageChecks {
       const term = this.scanner.normalize(m[0]).toLowerCase();
       r.check(
         stated.some((t) => t.includes(term)),
-        `${label}: landing.html visible text contains unstated commitment "${m[0]}" (use a bracket placeholder or remove it)`
+        `${label}: landing.html visible text contains unstated commitment "${m[0]}" (replace it with a short bracket placeholder and add it to copy-landing.html's Before-you-publish checklist, or remove it)`
       );
     }
 
@@ -2580,7 +2686,7 @@ class NoteCountChecks {
  * must stay visible on the rendered page and in landing.html.
  */
 class CommitmentChecks {
-  static TERMS = /\b(?:guarantee[ds]?|money[- ]back|refunds?|risk[- ]free|no[- ]risk|free (?:setup|set-up|trial|consult\w*|call|audit|onboarding|month|week|session)|setup is free|trials?|(?:days?|weeks?|months?) free|weeks? to try|no (?:contracts?|lock-?in|commitment|obligation|setup fees?)|nothing to lock in|lock-?in|(?:cancel|disconnect|leave|stop) (?:at )?any ?time|disconnect|walk away|keep everything|(?:from|on) your phone|within \d+ (?:hours?|days?|weeks?|months?)|by (?:the|your) (?:first|second|third|fourth) (?:day|week|month|monday))\b/gi;
+  static TERMS = /\b(?:guarantee[ds]?|money[- ]back|refunds?|risk[- ]free|no[- ]risk|free (?:setup|set-up|trial|consult\w*|call|audit|onboarding|month|week|session)|setup is free|trials?|(?:days?|weeks?|months?) free|weeks? to try|no (?:contracts?|lock-?in|commitment|obligation|setup fees?)|contracts?|nothing to lock in|lock-?in|(?:no\s+)?credit meters?|(?:cancel|disconnect|leave|stop) (?:at )?any ?time|disconnect|walk away|keep everything|keep what(?: is|'s)\s+(?:still\s+)?yours|(?:from|on) your phone|within (?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty) (?:hours?|days?|weeks?|months?)|(?:inside|in)(?:\s+the)?\s+(?:first|second|third|fourth|fifth|\d+)\s+(?:day|week|month|hour)s?|by (?:the|your) (?:first|second|third|fourth) (?:day|week|month|monday))\b/gi;
   static SKIP_KEYS = new Set(['id', 'built', 'source', 'quoteRefs', 'quoteRef', 'answerKeys', 'notes', 'connectNote', 'beforePublish', 'url', 'links', 'type', 'flag', 'proof', 'name', 'stage', 'part', 'format']);
 
   constructor(report, scanner) { this.report = report; this.scanner = scanner; }
@@ -2615,7 +2721,7 @@ class CommitmentChecks {
       for (const m of stripped.matchAll(CommitmentChecks.TERMS)) {
         const term = this.scanner.normalize(m[0]).toLowerCase();
         this.report.check(stated.includes(term),
-          `${label}: ${id}.${path}: "${m[0]}" is a commitment the user never stated; write it as ${id === 'mc-landing' && path.startsWith('landing.') ? 'a short bracket placeholder like [Your guarantee]' : `[${Spec.CONFIRM_LABEL}: ...]`} or remove it`);
+          `${label}: ${id}.${path}: "${m[0]}" is a commitment the user never stated; write it as ${id === 'mc-landing' && path.startsWith('landing.') ? 'a short bracket placeholder and add it to landing.beforePublish for the copy-landing.html checklist' : `[${Spec.CONFIRM_LABEL}: ...]`} or remove it`);
       }
     }
   }
