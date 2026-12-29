@@ -19,6 +19,7 @@ No account, no sign-in, no server, no tracking. Everything stays in your project
 |---|---|---|
 | **Overview** | Both commands | One-line takeaway for each area and links to every page (`index.html`). |
 | **Customer avatar** (1 page, right under Overview) | `/empathy-map` | The full buyer portrait (`avatar.html`): demographics, geographics, psychographics, likely DISC personality and how they talk and decide, the money picture (gross, after payroll or tax, after bills, where the money sits, typical budget), who else decides, likely objections and trust walls, A to B, buying behaviour, trusted alternatives, media and channels, a day in the life, and an industry avatar for business buyers. Every trait cites quotes or public data, or is marked as an estimate or inference. `/practice` draws its personas from it. |
+| **Business** (1 page, under the Customer avatar) | Both commands | Your own details (`business.html`, `BUSINESS.md`): name, website, phone, email, area, hours, credentials, offer and price, guarantee, landing and booking pages, social links, logo and photo, and your call to action. Taken from the interview, plus one short skippable question before any copy. The sales page, copy and posts use them, so `landing.html` comes out with no placeholders. |
 | **BUYER'S JOURNEY** (14 pages) | `/empathy-map` | Audience profile (demographic, geographic, psychographic, financial), surface desire, who they want to become, the transformation, the obstacle, how it feels and how long stuck, why now, cost of inaction (6 months and 6 years), current spend, what they love, what they hate, market gap, what they actually want, and our USP. |
 | **COMPETITIVE ANALYSIS** (8 pages) | `/empathy-map` | Real competitors and how they answer the Buyer's Journey, social posts by awareness stage, hooks and angles, verbatim paid ad words by stage, competitor offers, step-by-step mapped funnels (Ad → Page → Opt-in → Follow-up → Offer), scroll-stopping media (described and linked, never re-hosted), and distribution channels. |
 | **OFFER** (3 pages) | `/marketing` | Core offer statement (offer, mechanism, how it works) + Big Domino belief statement; Headline Generator variables, 8–10 headlines across hot/warm/cold audiences, benefits, and friend-text CTAs; and a 3-message offer drop (offer drop, under-5-minute value drop, and yes/no qualification question). |
@@ -120,6 +121,7 @@ Every persona is built from your saved map: their own phrases, what they want an
 empathy-map/independent-coffee-shop-owners/
   README.md                 overview of the map, business, offer, and honesty notes
   OWNER.md                  your interview answers: your view, shown next to the research, never counted as evidence
+  BUSINESS.md               your business details (phone, booking page, call to action...): your statements, used in the copy
   BUYERS-JOURNEY.md         plain-text mirror of the Customer avatar and all 14 Buyer's Journey pages
   COMPETITIVE-ANALYSIS.md   plain-text mirror of all 8 Competitive Analysis pages
   OFFER.md                  plain-text mirror of all 3 Offer pages (written by /marketing)
@@ -144,7 +146,7 @@ empathy-map/independent-coffee-shop-owners/
 
 ## What's inside
 
-- `skills/empathy-map/`: the owner interview and three-perspectives rule, Buyer's Journey method, Competitive Analysis guide, data format, the 34-page local site template and two small map tools, all packed as Markdown that the skill writes into your project folder.
+- `skills/empathy-map/`: the owner interview and three-perspectives rule, Buyer's Journey method, Competitive Analysis guide, data format, the 37-page local site template and two small map tools, all packed as Markdown that the skill writes into your project folder.
 - `skills/empathy-map-ask/`: answers questions and writes or checks copy from a saved four-area map.
 - `skills/marketing/`: builds the Offer and Marketing Copy areas and generates standalone `landing.html`.
 - `skills/practice/`: builds a customer persona from a saved map for mock interviews, cold calls and sales calls, and scores the calls.

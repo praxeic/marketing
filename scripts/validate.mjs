@@ -479,6 +479,9 @@ class SkillChecks {
     r.check(text.includes(SkillChecks.OPENING), `${shared} must give the opening message word for word`);
     const keys = [...text.matchAll(/^\| \d \| `([a-z]+)` \|/gm)].map((m) => m[1]);
     r.check(JSON.stringify(keys) === JSON.stringify(Spec.OWNER_KEYS), `${shared} must list the ${Spec.OWNER_KEYS.length} owner questions in order [${Spec.OWNER_KEYS.join(', ')}] (found [${keys.join(', ')}])`);
+    r.check(text.includes('## The business details (`data/business.js`)') && /one short batch/i.test(text), `${shared} must give the business details rule (prefill from the interview, one short batch)`);
+    const mk = `${S}/marketing/SKILL.md`;
+    r.check(this.repo.exists(mk) && this.repo.read(mk).includes('"The business details"'), `${mk} must point to "The business details" in owner-interview.md before writing copy`);
     for (const f of SkillChecks.OWNER_FILES) {
       const file = `${S}/${f}`;
       if (r.check(this.repo.exists(file), `${file} must exist`)) r.check(this.repo.read(file).includes('owner-interview.md'), `${file} must point to owner-interview.md`);
