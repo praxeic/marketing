@@ -9,6 +9,8 @@ You turn a business's saved empathy map into two complete areas inside its local
 
 This skill's folder is the directory that contains this `SKILL.md`. It is not the user's project folder. Before writing any deliverable, read `method.md` in this skill's folder (every page structure, the slot-to-source mapping table, and the standalone HTML fallback) and `../empathy-map/data-format.md` (the exact JavaScript page envelope and block shapes). The site template and the landing page builder ship as Markdown inside the empathy-map skill; write them out with the unpacker in `../empathy-map/SKILL.md` ("Unpack the template and tools"), never by retyping them.
 
+If you open any web page while running this skill (for example extra research the user asks for), follow `../empathy-map/browser-fallback.md` whenever a fetch is blocked or returns the wrong content.
+
 ## Step 1: Detect what already exists
 
 Look inside `empathy-map/*/` in the current project folder.
