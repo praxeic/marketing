@@ -72,5 +72,30 @@ EmpathyMap.page({
   "notes": [
     "Weekly Shop Check is explicitly a fictional sample business used to demonstrate the Empathy Map v0.3 workflow; no client results, guarantees, or prices are claimed.",
     "Grounded in 8 cross-page references to verified quotes from bj-01, bj-02, bj-05, bj-10, and bj-11."
-  ]
+  ],
+    "ownerView": {
+      "text": "You offer Weekly Shop Check: a plain-words Monday note saying whether the shop is OK and whether last week paid the owner.",
+      "answerKeys": [
+        "offer",
+        "websites"
+      ]
+    },
+    "competitorView": {
+      "text": "Competitors claim finance-team depth (ca-08 Q04) and roots as restaurant operators (ca-08 Q02).",
+      "quoteRefs": [
+        "ca-08 Q04",
+        "ca-08 Q02"
+      ],
+      "flag": ""
+    },
+    "confirmation": {
+      "competitors": {
+        "verdict": "confirm",
+        "text": "No competitor claims a plain weekly answer a one-shop owner can read in minutes, so the space the USP takes is open."
+      },
+      "owner": {
+        "verdict": "match",
+        "text": "Your offer is the USP the research points to."
+      }
+    }
 });

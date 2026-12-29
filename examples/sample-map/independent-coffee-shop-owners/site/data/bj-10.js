@@ -187,5 +187,30 @@ EmpathyMap.page({
   "notes": [
     "10 own verbatim quotes plus 1 cross-page reference across Apple App Store (Square, QuickBooks GoPayment, Homebase, 7shifts, When I Work) and Trustpilot (Square US).",
     "Trustpilot quotes were verified in a hidden browser tab on 2026-12-27."
-  ]
+  ],
+    "ownerView": {
+      "text": "You said they talk about being busy, not about margins, and you offer a note built from the tools they already use.",
+      "answerKeys": [
+        "know",
+        "offer"
+      ]
+    },
+    "competitorView": {
+      "text": "Competitors lead with time saved, such as a day of payables cut to about an hour and a half (ca-04 Q04), and with simple steps like snapping a photo of an invoice (ca-04 Q03).",
+      "quoteRefs": [
+        "ca-04 Q04",
+        "ca-04 Q03"
+      ],
+      "flag": ""
+    },
+    "confirmation": {
+      "competitors": {
+        "verdict": "confirm",
+        "text": "Competitors confirm that saved time sells; the audience also loves tools that hold up during a rush and let them check numbers from anywhere."
+      },
+      "owner": {
+        "verdict": "partial",
+        "text": "Your read that they are busy fits; you did not name what they love about the tools they use now."
+      }
+    }
 });

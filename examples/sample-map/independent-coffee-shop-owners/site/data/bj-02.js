@@ -170,5 +170,29 @@ EmpathyMap.page({
   "notes": [
     "9 verbatim excerpts from 8 speakers across Apple App Store, InForum, Hacker News, Green Joe Coffee School, and Reddit r/smallbusiness.",
     "Q07 is from a coffee shop manager rather than an owner (kept and labelled in context)."
-  ]
+  ],
+    "ownerView": {
+      "text": "You said what they want most is to stop worrying about money and know they can pay themselves.",
+      "answerKeys": [
+        "desire"
+      ]
+    },
+    "competitorView": {
+      "text": "Competitors promise real-time numbers and instant answers about what drives them (ca-01 Q01, ca-04 Q02).",
+      "quoteRefs": [
+        "ca-01 Q01",
+        "ca-04 Q02"
+      ],
+      "flag": ""
+    },
+    "confirmation": {
+      "competitors": {
+        "verdict": "confirm",
+        "text": "Out loud the audience asks for sales and labor numbers they can act on today, and competitors sell exactly that, so the surface desire is confirmed and crowded."
+      },
+      "owner": {
+        "verdict": "partial",
+        "text": "Your answer is the deeper want (bj-13), not the surface ask: out loud they ask for real-time numbers and enough cash to cover rent and payroll."
+      }
+    }
 });

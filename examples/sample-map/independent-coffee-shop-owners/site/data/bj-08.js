@@ -91,5 +91,28 @@ EmpathyMap.page({
   "notes": [
     "2 own verbatim quotes plus 7 cross-page references from bj-05, bj-06, and bj-07.",
     "The 6-year horizon is flagged inference because most public closure stories report outcomes after 10 months to 2 years rather than tracking one owner for 6 full years."
-  ]
+  ],
+    "ownerView": {
+      "text": "You said the obstacle is no time for the books and software built for restaurants; you did not say what happens if nothing changes.",
+      "answerKeys": [
+        "obstacle"
+      ]
+    },
+    "competitorView": {
+      "text": "Competitors frame the cost as lost margin that is gone before the P&L arrives (ca-04 Q05).",
+      "quoteRefs": [
+        "ca-04 Q05"
+      ],
+      "flag": ""
+    },
+    "confirmation": {
+      "competitors": {
+        "verdict": "mixed",
+        "text": "Competitors stop at lost margin; the audience talks about stopping their own pay, emergency debt and, over years, closing the shop."
+      },
+      "owner": {
+        "verdict": "miss",
+        "text": "The interview did not cover the stakes, and the audience puts them high: savings, health and marriage, not only margin."
+      }
+    }
 });

@@ -245,3 +245,16 @@ table.data-table { width: 100%; border-collapse: collapse; font-size: 15px; }
 .overview-avatar { border-left: 4px solid var(--lime); }
 .overview-avatar h2 a { text-decoration-thickness: 3px; }
 .overview-avatar .area-summary { margin-bottom: 12px; }
+
+/* Three perspectives on research pages: what the owner said, what the audience says, what competitors say, then the confirmation read */
+.perspective { margin: 22px 0; }
+.perspective > .section-head h2 { font-family: var(--display); }
+.perspective-owner { border-left: 4px solid #0ea5e9; }
+.perspective-competitors { border-left: 4px solid #a855f7; }
+.confirmation-read { border-left: 4px solid var(--ink); }
+.badge-owner { background: #e0f2fe; color: #075985; }
+.owner-answers { margin-top: 10px; }
+.owner-answers summary { cursor: pointer; font-weight: 700; font-size: 14px; }
+.verdict { display: inline-block; margin-left: 8px; border-radius: 6px; padding: 1px 8px; font-size: 12px; font-weight: 700; background: var(--bg); border: 1px solid var(--line); }
+.verdict-confirm, .verdict-match { background: var(--lime-soft); border-color: #dcef9c; }
+.verdict-contradict, .verdict-miss { background: #ffedd5; color: #9a3412; border-color: #fed7aa; }

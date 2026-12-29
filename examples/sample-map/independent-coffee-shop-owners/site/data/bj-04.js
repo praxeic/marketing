@@ -122,5 +122,29 @@ EmpathyMap.page({
   "notes": [
     "Combines 5 own verbatim quotes with 6 cross-page quote references from bj-03, bj-06, and bj-10.",
     "Tailored to the fictional sample business Weekly Shop Check."
-  ]
+  ],
+    "ownerView": {
+      "text": "You said what they want most is to stop worrying about money and know they can pay themselves.",
+      "answerKeys": [
+        "desire"
+      ]
+    },
+    "competitorView": {
+      "text": "Competitors describe the same before state, an owner buried in the grunt work of the books (ca-01 Q05), and say a business tied entirely to the owner is just a stressful job (ca-03 Q05).",
+      "quoteRefs": [
+        "ca-01 Q05",
+        "ca-03 Q05"
+      ],
+      "flag": ""
+    },
+    "confirmation": {
+      "competitors": {
+        "verdict": "confirm",
+        "text": "Competitors confirm the shape of the transformation the audience describes: from a shop that swallowed the owner to one they can steer."
+      },
+      "owner": {
+        "verdict": "match",
+        "text": "Knowing they can pay themselves matches the after state the audience describes: numbers they can trust in minutes, from anywhere."
+      }
+    }
 });

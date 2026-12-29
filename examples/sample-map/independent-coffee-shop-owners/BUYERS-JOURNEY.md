@@ -25,6 +25,19 @@ Tailored to: Weekly Shop Check (fictional sample business) — Fictional sample 
 - **Psychographic:** Craft- and community-minded founders who opened to build a neighborhood gathering place rather than run spreadsheets, yet feel personally responsible for every shift, bill, and boundary between work and home (bj-01 Q01, bj-01 Q05, bj-01 Q06).
 - **Financial:** Tight unit economics where fixed rent, payroll, and ingredients leave little room for error—one owner cited needing "$4k a month to keep our doors open" plus "$3k to pay my bills at home" (bj-01 Q02), while another noted industry rules of thumb of 25 percent rent, 25 percent payroll, and 35 percent cost of goods (bj-01 Q03); exact revenue bands across the broader market are estimated. [estimate]
 
+### What you said
+
+You said your ideal audience is independent coffee shop owners with one or two shops who do their own books, and that today you go after newer shops in their first two years. (owner's view, from: audience, target, know)
+
+### What your competitors say
+
+Competitor marketing mostly speaks to restaurant operators and multi-location groups, such as a 15-location group in a MarginEdge ad (ca-04 Q04). Restaurant365 is the one that names coffee shops, cafés, and bakeries (ca-01 Q03), and RASI pitches weekly financial reporting to operators (ca-01 Q04).
+
+### Confirmation read
+
+- **Competitors vs audience:** Competitors contradict it · The audience is hands-on owner-operators of a single neighborhood shop, often couples with a small staff; most competitors picture a restaurant group with an office behind it, so they talk past this buyer.
+- **Your view vs audience:** Your view partly matches · You match the audience on one-shop owners who keep their own books. The research also finds owners stuck after more than a decade open (bj-06), which a focus on shops in their first two years would miss.
+
 ### Worth exploring *(Exploratory: not proven yet)*
 
 - Husband-and-wife teams share both the shifts and the financial stress, so Weekly Shop Check (fictional) may resonate strongest when its weekly summary is easy for both partners to read in five minutes (bj-01 Q05, bj-01 Q06).
@@ -62,6 +75,19 @@ Tailored to: Weekly Shop Check (fictional sample business) — Fictional sample 
 - **Safety buffer:** At least a month of cash cushion to cover staff and rent when slow stretches hit (bj-02 Q04).
 - **Practical help:** Clarity on whether to pay for basic bookkeeping or a finance partner who improves margins, alongside simpler weekly scheduling workflows (bj-02 Q05, bj-02 Q06, bj-02 Q07).
 
+### What you said
+
+You said what they want most is to stop worrying about money and know they can pay themselves. (owner's view, from: desire)
+
+### What your competitors say
+
+Competitors promise real-time numbers and instant answers about what drives them (ca-01 Q01, ca-04 Q02).
+
+### Confirmation read
+
+- **Competitors vs audience:** Competitors confirm it · Out loud the audience asks for sales and labor numbers they can act on today, and competitors sell exactly that, so the surface desire is confirmed and crowded.
+- **Your view vs audience:** Your view partly matches · Your answer is the deeper want (bj-13), not the surface ask: out loud they ask for real-time numbers and enough cash to cover rent and payroll.
+
 ### Worth exploring *(Exploratory: not proven yet)*
 
 - Owners weighing basic bookkeeping coverage against a freelance finance partner show an active appetite for weekly decision support rather than tax-only compliance (bj-02 Q06).
@@ -96,6 +122,19 @@ Cross-page references: bj-10 Q01
 - **Who they want to become:** A proud neighborhood host and maker—someone who builds a "gathering place" on Main Street, keeps "creating fun little drinks" (bj-03 Q01, bj-03 Q06), and operates as an owner who works 10 to 20 hours a week overseeing schedule, emergencies, and bills instead of covering every open-to-close bar shift (bj-03 Q07).
 - **How that would feel:** Proud, joyful, grateful, and free—having the calm confidence to check numbers from a hockey rink (bj-10 Q01) while feeling "proud of what I built" and bringing "joy, happiness, and positivity" to regulars (bj-03 Q01, bj-03 Q03, bj-03 Q05).
 
+### What you said
+
+You said what they want most is to stop worrying about money and know they can pay themselves. You did not describe who they want to become. (owner's view, from: desire)
+
+### What your competitors say
+
+Competitors sell the owner who gets back to the craft: focus on food, not finances (ca-03 Q04), and let the software run the numbers while you run the restaurant (ca-03 Q01).
+
+### Confirmation read
+
+- **Competitors vs audience:** Competitors confirm it · Competitors confirm the identity the audience wants, an owner free to run the shop instead of the books, though they say it to restaurants, not neighborhood cafes.
+- **Your view vs audience:** Your view partly matches · Your view covers the money worry; the audience also wants to be the proud host of a neighborhood gathering place who makes it to family dinners, which the interview did not touch.
+
 ### Worth exploring *(Exploratory: not proven yet)*
 
 - Even owners who closed describe deep pride in building a neighborhood gathering place, showing that identity and dignity matter more than chasing restaurant-group scale (bj-03 Q01, bj-03 Q02).
@@ -127,6 +166,19 @@ Cross-page references: bj-03 Q01, bj-03 Q06, bj-03 Q07, bj-06 Q01, bj-06 Q02, bj
 
 - **From:** Working more hours than the whole staff combined (bj-06 Q01), splitting shifts with a spouse until "When is family time?" becomes a daily wound (bj-04 Q03), and feeling the "special type of purgatory to come to loathe your dream because it has taken your life" (bj-06 Q02, bj-04 Q01).
 - **To:** Running a shop with real boundaries—"No phones at dinner" (bj-04 Q04)—where daily numbers can be checked in minutes from a hockey rink (bj-10 Q01), weekly hours drop to manageable oversight (bj-03 Q07), and the owner stays proud of the craft they love (bj-03 Q01, bj-03 Q06).
+
+### What you said
+
+You said what they want most is to stop worrying about money and know they can pay themselves. (owner's view, from: desire)
+
+### What your competitors say
+
+Competitors describe the same before state, an owner buried in the grunt work of the books (ca-01 Q05), and say a business tied entirely to the owner is just a stressful job (ca-03 Q05).
+
+### Confirmation read
+
+- **Competitors vs audience:** Competitors confirm it · Competitors confirm the shape of the transformation the audience describes: from a shop that swallowed the owner to one they can steer.
+- **Your view vs audience:** Your view matches · Knowing they can pay themselves matches the after state the audience describes: numbers they can trust in minutes, from anywhere.
 
 ### Worth exploring *(Exploratory: not proven yet)*
 
@@ -164,6 +216,19 @@ Cross-page references: bj-03 Q01, bj-03 Q06, bj-03 Q07, bj-06 Q01, bj-06 Q02, bj
 - **Owner as cushion:** The owner acts as the unpaid shock absorber: cutting their own payroll, wiping out personal savings, or taking a loan just to survive a slow season (bj-05 Q04, bj-05 Q07, bj-05 Q08).
 - **Cash shocks:** Unexpected cash freezes—like a payment processor holding funds needed to buy goods—turn tight weeks into immediate crises (bj-05 Q09).
 
+### What you said
+
+You said the big obstacle is no time to do the books, and software built for restaurants with an office manager. (owner's view, from: obstacle, know)
+
+### What your competitors say
+
+Competitors say the problem is late numbers: by the time the P&L shows where the margin went, it is gone (ca-04 Q05), and waiting on the numbers costs margin (ca-03 Q02). One calls it a visibility problem, not a sales problem (ca-07 Q04).
+
+### Confirmation read
+
+- **Competitors vs audience:** Mixed · Competitors confirm the late warning the audience describes (bj-05 Q05), but none speaks to the thin cushion or the owner covering the gap with unpaid hours and savings (bj-05 Q04).
+- **Your view vs audience:** Your view partly matches · You named time and the wrong software; the audience names thin margins and finding out too late. Time is real, but the obstacle they talk about is money.
+
 ### Worth exploring *(Exploratory: not proven yet)*
 
 - Winter slowdowns blindside owners who judge health only by peak-month cash in the bank, pointing straight to a seasonal runway warning inside Weekly Shop Check (fictional) (bj-05 Q06, bj-05 Q08).
@@ -199,6 +264,19 @@ Cross-page references: bj-05 Q01, bj-05 Q05, bj-07 Q01
 - **How it feels:** All-consuming exhaustion, dread, humiliation, and marital strain: owners describe getting up before the sun "309 of the last 314 days" (bj-06 Q01), eating expired soup in January because they could not afford to throw it away (bj-06 Q04), feeling "a special type of purgatory to come to loathe your dream because it has taken your life" (bj-06 Q02), and watching the shop push a marriage "at each other’s throats" (bj-06 Q05, bj-06 Q06).
 - **How long stuck:** Quotes show owners staying stuck through brutal stretches lasting from 10 months before pulling the plug (bj-05 Q05) and "309 of the last 314 days" (bj-06 Q01), to "these past two years" barely keeping their head above water (bj-05 Q01), and even veteran owners more stressed than ever after 11 years in business (per the article) (bj-07 Q01).
 
+### What you said
+
+You said they hate bookkeeping and only look at their numbers when the accountant calls at tax time. (owner's view, from: obstacle, know)
+
+### What your competitors say
+
+Competitors touch the feeling only lightly: a business tied entirely to the owner is just a stressful job (ca-03 Q05).
+
+### Confirmation read
+
+- **Competitors vs audience:** Mixed · Competitors name the stress but never the strain on a marriage or the months and years stuck that the audience describes.
+- **Your view vs audience:** Your view partly matches · You described owners avoiding the books; the audience describes exhaustion that strains their marriage and lasts from 10 months to two years.
+
 ### Worth exploring *(Exploratory: not proven yet)*
 
 - Early-morning exhaustion ("those early mornings even 6, will kill you") leaves owners with zero mental energy for spreadsheets at night, reinforcing why weekly bookkeeping must require almost zero owner effort (bj-06 Q01, bj-06 Q08).
@@ -233,6 +311,19 @@ Cross-page references: bj-05 Q09
 - **Owner paycheck crisis:** Owners are cutting their own pay right now and "scraping the bottom of the barrel financially" just to keep doors open and cover personal rent (bj-07 Q01, bj-07 Q02).
 - **Payroll & survival:** Immediate payroll and cash-flow deadlines leave no buffer when revenue dips or a tool glitch hurts daily numbers (bj-07 Q05, bj-07 Q06, bj-05 Q09).
 
+### What you said
+
+You did not name a trigger. You said most owners only look at their numbers when the accountant calls at tax time. (owner's view, from: obstacle, know)
+
+### What your competitors say
+
+Competitors build urgency on margin: be proactive and protect the bottom line (ca-04 Q02), close the books faster and see the numbers sooner (ca-04 Q07).
+
+### Confirmation read
+
+- **Competitors vs audience:** Mixed · Competitors push general margin urgency; the audience feels it right now through tariffs on beans and packaging and the cash squeeze, which no competitor names.
+- **Your view vs audience:** Your view misses · Tax time is the trigger you named; the audience talks about rising bean and packaging costs and a quarter that could push the owner off payroll.
+
 ### Worth exploring *(Exploratory: not proven yet)*
 
 - Owners feel trapped between rising bean/cup costs and fear of pricing out regulars, so a weekly margin check that shows exact menu-price impact answers an immediate 2025-2026 headache (bj-07 Q03, bj-07 Q04).
@@ -261,6 +352,19 @@ Cross-page references: bj-05 Q01, bj-05 Q04, bj-05 Q05, bj-05 Q07, bj-06 Q02, bj
 
 - **In 6 months:** Another slow season arrives without warning: owners come off payroll (bj-05 Q07), work full-time themselves to save wages (bj-08 Q02), wipe out personal savings or borrow "$9k in hopes of getting us through the winter" (bj-08 Q01, bj-05 Q04), and consider a second job just to pay personal rent (bj-07 Q02).
 - **In 6 years:** Compounding blind spots end in forced closure after years of barely keeping their head above water (bj-05 Q01, bj-05 Q05), lingering debt, severe burnout where they "loathe your dream because it has taken your life" (bj-06 Q02), and lasting strain on a marriage (bj-06 Q05). Multi-year trajectories beyond the two-year closures in the sample are inferred from these recurring failure patterns. [inference]
+
+### What you said
+
+You said the obstacle is no time for the books and software built for restaurants; you did not say what happens if nothing changes. (owner's view, from: obstacle)
+
+### What your competitors say
+
+Competitors frame the cost as lost margin that is gone before the P&L arrives (ca-04 Q05).
+
+### Confirmation read
+
+- **Competitors vs audience:** Mixed · Competitors stop at lost margin; the audience talks about stopping their own pay, emergency debt and, over years, closing the shop.
+- **Your view vs audience:** Your view misses · The interview did not cover the stakes, and the audience puts them high: savings, health and marriage, not only margin.
 
 ### Worth exploring *(Exploratory: not proven yet)*
 
@@ -297,6 +401,19 @@ Cross-page references: bj-01 Q01, bj-01 Q02, bj-02 Q06, bj-08 Q01, bj-08 Q02
 - **Accounting & taxes:** Year-end accountants, late tax penalties when payroll filings fail, and occasional consideration of freelance finance help (bj-09 Q04, bj-02 Q06).
 - **Supplies, rent & loans:** Core shop inputs—locally roasted beans, milk, rent, and cheaper bulk drinks from Restaurant Depot—plus short-term loans to survive winter or road construction (bj-09 Q05, bj-09 Q06, bj-09 Q07, bj-08 Q01).
 - **Unpaid time:** Unpaid owner labor acting as the default bookkeeper and shift cover (bj-01 Q01, bj-08 Q02).
+
+### What you said
+
+You said most of them only see their numbers when the accountant calls at tax time, and you offer a Monday note built read-only from the POS and payroll they already use. (owner's view, from: know, offer)
+
+### What your competitors say
+
+Competitors sell monthly software and accounting plans priced per location or by plan (ca-05 Q01, ca-05 Q03, ca-05 Q04).
+
+### Confirmation read
+
+- **Competitors vs audience:** Competitors confirm it · Competitors confirm the audience already pays for software and accountants; their plans are built and priced per restaurant location.
+- **Your view vs audience:** Your view matches · You and the audience agree: they already pay for POS, payroll apps and a year-end accountant, and carry the bookkeeping on their own time.
 
 ### Worth exploring *(Exploratory: not proven yet)*
 
@@ -336,6 +453,19 @@ Cross-page references: bj-01 Q04
 - **Reliability & time saved:** Dependable, fast operation and payouts that save time for owners "who have little time" (bj-10 Q05, bj-10 Q09, bj-10 Q10).
 - **Team fit:** Simple fit for small barista teams with shifting student schedules and clear communication (bj-10 Q03, bj-10 Q06, bj-10 Q07, bj-10 Q08, bj-01 Q04).
 - **Low friction:** Automatic receipt tracking and smooth card acceptance that fits right into the counter flow (bj-10 Q02, bj-10 Q04).
+
+### What you said
+
+You said they talk about being busy, not about margins, and you offer a note built from the tools they already use. (owner's view, from: know, offer)
+
+### What your competitors say
+
+Competitors lead with time saved, such as a day of payables cut to about an hour and a half (ca-04 Q04), and with simple steps like snapping a photo of an invoice (ca-04 Q03).
+
+### Confirmation read
+
+- **Competitors vs audience:** Competitors confirm it · Competitors confirm that saved time sells; the audience also loves tools that hold up during a rush and let them check numbers from anywhere.
+- **Your view vs audience:** Your view partly matches · Your read that they are busy fits; you did not name what they love about the tools they use now.
 
 ### Worth exploring *(Exploratory: not proven yet)*
 
@@ -378,6 +508,19 @@ Cross-page references: bj-01 Q04
 - **Tax & accountant failures:** Payroll taxes left unpaid and expensive, unreliable accountants who leave the owner holding late fees (bj-11 Q03, bj-11 Q13).
 - **Poor cafe fit:** Slow, tacked-on, or cafe-unfriendly tools—extra checkout screens during a line, faulty card readers, weak inventory, and $1 minimums that hurt small-ticket coffee sales (bj-11 Q08, bj-11 Q09, bj-11 Q10, bj-11 Q11, bj-11 Q12).
 
+### What you said
+
+You said they hate bookkeeping, and that the software they have is built for restaurants with an office manager. (owner's view, from: know, obstacle, offer)
+
+### What your competitors say
+
+Competitors attack errors and separate systems: miscoded invoices and duplicates (ca-04 Q07), accounting tools that have to sync (ca-04 Q06), and an accountant who cannot keep up (ca-01 Q05).
+
+### Confirmation read
+
+- **Competitors vs audience:** Mixed · Competitors confirm the audience hates accountants who fail to deliver and tools that make errors, but none mentions frozen funds or updates that break the counter in a rush.
+- **Your view vs audience:** Your view partly matches · Software built for someone else matches the audience; the hate they voice most is broken tools during a rush and no human to call, not bookkeeping itself.
+
 ### Worth exploring *(Exploratory: not proven yet)*
 
 - Because owners have been burned by faceless support ("I can’t even get ahold of a real person"), promising a named human who replies when a number looks off directly counters their sharpest trust scar (bj-11 Q01, bj-11 Q02, bj-11 Q04).
@@ -406,6 +549,19 @@ Cross-page references: bj-05 Q05, bj-05 Q06, bj-09 Q04, bj-11 Q03, bj-11 Q05, bj
 - **Hospitality back-office platforms and CPA firms:** Target multi-unit restaurants with complex invoice/ERP suites or controller retainers starting at $950/month (ca-05 Q01, ca-05 Q04), leaving a 1-location coffee shop owner to remain their own unpaid bookkeeper. [inference]
 - **The missing middle:** A human-backed weekly money check that reads existing POS and payroll data and tells an independent cafe owner early, in plain words, whether the shop is healthy and whether they can pay themselves before winter hits (bj-05 Q05, bj-05 Q06). [inference]
 
+### What you said
+
+You offer Weekly Shop Check: a plain-words Monday note for one-shop owners, built read-only from the POS and payroll they already use. (owner's view, from: offer, websites)
+
+### What your competitors say
+
+Competitors offer all-in-one platforms and weekly financial packages for restaurant operators (ca-06 Q03, ca-01 Q04), priced per location (ca-05 Q01).
+
+### Confirmation read
+
+- **Competitors vs audience:** Competitors confirm it · Competitors confirm the gap: their offers are built for restaurants with a back office, which leaves the one-shop coffee owner unserved.
+- **Your view vs audience:** Your view matches · Your offer sits in the gap the audience describes: a plain weekly answer rather than a platform or a year-end accountant.
+
 ### Worth exploring *(Exploratory: not proven yet)*
 
 - Hospitality CPA firms like The Fork CPAs start at $950 to $1,800 a month for full-service restaurants, while software like MarginEdge ($350/month) still leaves the owner or another bookkeeper to interpret the books—leaving single-unit cafes underserved in the middle (ca-05 Q01, ca-05 Q04).
@@ -431,6 +587,19 @@ Cross-page references: bj-02 Q01, bj-02 Q02, bj-02 Q04, bj-03 Q01, bj-03 Q06, bj
 
 - **Core outcome:** Clear, timely truth about cash, labor, and owner pay so they can make confident calls in real time (bj-02 Q01, bj-02 Q02, bj-05 Q07), keep a buffer for staff and rent (bj-02 Q04), and stay proud of the drinks and gathering place they built (bj-03 Q01, bj-03 Q06).
 - **Non-negotiable conditions:** No second shift of bookkeeping at night (bj-03 Q07, bj-04 Q04), readable numbers on a phone from anywhere (bj-10 Q01), and a real human to talk to when something looks wrong (bj-11 Q01).
+
+### What you said
+
+You said what they want most is to stop worrying about money and know they can pay themselves. (owner's view, from: desire)
+
+### What your competitors say
+
+Competitors sell profit and visibility: a case study claiming double-digit profitability (ca-07 Q02) and the line that most restaurants have a visibility problem, not a sales problem (ca-07 Q04).
+
+### Confirmation read
+
+- **Competitors vs audience:** Mixed · Competitors sell profit; the audience actually wants weekly certainty that the shop is healthy and can pay them, without losing their evenings.
+- **Your view vs audience:** Your view matches · Knowing they can pay themselves is what the audience actually wants under the requests for dashboards.
 
 ### Worth exploring *(Exploratory: not proven yet)*
 
@@ -458,6 +627,19 @@ Cross-page references: bj-01 Q01, bj-02 Q02, bj-05 Q05, bj-05 Q06, bj-05 Q07, bj
 - **The gap we close:** Stops independent cafe owners from wearing the unpaid bookkeeper hat (bj-01 Q01) and finding out 10 months too late that "we are continuing to sink" (bj-05 Q05) or discovering missed payroll taxes only after late fees arrive (bj-11 Q03).
 - **How our offer delivers it:** Fictional sample offer: connects to the shop’s existing POS and payroll data (no new counter hardware), keeps the books clean in the background, and sends one plain-words weekly summary readable from anywhere (bj-10 Q01) answering whether the shop is OK, whether the owner can pay themselves (bj-05 Q07), and what seasonal or tax crunch is coming (bj-05 Q06), backed by a real human contact (bj-11 Q01). [inference]
 - **What still needs proof:** Weekly Shop Check is a fictional sample business for this plugin: real coffee shop client results, turnaround guarantees, and verified pricing would need live customer proof before launch. [unproven]
+
+### What you said
+
+You offer Weekly Shop Check: a plain-words Monday note saying whether the shop is OK and whether last week paid the owner. (owner's view, from: offer, websites)
+
+### What your competitors say
+
+Competitors claim finance-team depth (ca-08 Q04) and roots as restaurant operators (ca-08 Q02).
+
+### Confirmation read
+
+- **Competitors vs audience:** Competitors confirm it · No competitor claims a plain weekly answer a one-shop owner can read in minutes, so the space the USP takes is open.
+- **Your view vs audience:** Your view matches · Your offer is the USP the research points to.
 
 ### Worth exploring *(Exploratory: not proven yet)*
 
