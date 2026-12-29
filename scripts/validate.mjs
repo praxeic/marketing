@@ -485,6 +485,8 @@ class SkillChecks {
   static OWNER_INTERVIEW = 'marketing-research/owner-interview.md';
   static OWNER_FILES = ['marketing-research/SKILL.md', 'marketing/SKILL.md', 'marketing-copy/SKILL.md', 'practice/session.md'];
   static OPENING = "Awesome. I'm going to do a deep dive on your target audience and your industry to find out exactly what drives your customers. But first I need to interview you as the business owner so I know my research is accurate. Ready for a quick interview?";
+  static PRACTICE_MODES = { 'practice-customer': ['session.md', 'persona.md'], 'practice-cold-call': ['session.md', 'persona.md', 'report-format.md', 'report-site.md'], 'practice-sales-call': ['session.md', 'persona.md', 'report-format.md', 'report-site.md'] };
+  static PRACTICE_TURN_RULE = /Spoken words only\. One to three short sentences/;
   static RESEARCH_FILES = ['marketing-research/SKILL.md', 'marketing-research/method.md', 'marketing-research/competitive.md', 'marketing-copy/SKILL.md', 'marketing/SKILL.md', 'marketing/social.md'];
   constructor(repo, report) { this.repo = repo; this.report = report; }
 
@@ -506,6 +508,21 @@ class SkillChecks {
     for (const f of this.repo.files(SkillChecks.SKILLS).filter((x) => x.endsWith('.md') && !packed.has(x))) this.instructions(f);
     this.browserFallback();
     this.ownerInterview();
+    this.practiceShared();
+  }
+
+  /** The three practice modes share one persona, session and report rule set in practice/; no mode keeps its own copy of the turn rules. */
+  practiceShared() {
+    const r = this.report, S = SkillChecks.SKILLS, shared = `${S}/practice/session.md`;
+    for (const [mode, files] of Object.entries(SkillChecks.PRACTICE_MODES)) {
+      const file = `${S}/${mode}/SKILL.md`;
+      if (!r.check(this.repo.exists(file), `${file} must exist`)) continue;
+      const text = this.repo.read(file);
+      for (const f of files) r.check(text.includes(`../practice/${f}`), `${file} must point to ../practice/${f}`);
+    }
+    for (const f of this.repo.files(S).filter((x) => x.endsWith('.md') && x !== shared)) {
+      r.check(!SkillChecks.PRACTICE_TURN_RULE.test(this.repo.read(f)), `${f} copies the shared practice turn rules; point to ../practice/session.md instead`);
+    }
   }
 
   /** One shared owner-interview rule: the exact opening, the 7 questions in order, every map-reading skill or persona rule points to it, and no quick interview mode survives. */

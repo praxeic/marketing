@@ -114,7 +114,7 @@ Once your map is saved, ask for one-off marketing copy for any channel—ads, em
 
 For both calls, the prospect is generated from your saved research, and the report covers the call steps, trust, objections, and better versions of your own lines. Type `pause` to step out and `end call` to finish. Reports (with the transcript) are saved under `practice/` in your map folder; open the report's `index.html` straight from disk.
 
-**No map yet?** Each practice command offers `/marketing-research` first or explains when a quick answer-based persona is available.
+**No map yet?** Each practice command suggests running `/marketing-research` first, or offers a quick 5-question version built from your own answers and labelled that way.
 
 ## What you get
 
