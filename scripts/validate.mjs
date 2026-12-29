@@ -126,7 +126,7 @@ class Spec {
     { key: 'city', label: 'Town or city' },
     { key: 'serviceArea', label: 'Service area' },
     { key: 'hours', label: 'Hours' },
-    { key: 'credentials', label: 'License or credentials' },
+    { key: 'license', label: 'License or qualifications' },
     { key: 'ownerName', label: 'Your name' },
     { key: 'ownerTitle', label: 'Your title' },
     { key: 'offerName', label: 'Offer name' },
@@ -1407,7 +1407,7 @@ class BusinessFacts {
   static FILLS = {
     'company': 'name', 'your business': 'name', 'your business name': 'name', 'your name': 'ownerName', 'your title': 'ownerTitle',
     'your city': 'city', 'your price': 'offerPrice', 'your guarantee': 'guarantee', 'your phone': 'phone', 'your email': 'email',
-    'your website': 'website', 'your hours': 'hours', 'your service area': 'serviceArea', 'your credentials': 'credentials',
+    'your website': 'website', 'your hours': 'hours', 'your service area': 'serviceArea', 'your qualifications': 'license',
     'your offer': 'offerName', 'your booking link': 'bookingUrl'
   };
   static PHONE = /^\+?[0-9(][0-9 ().-]{5,22}[0-9](?:\s*(?:ext\.?|x)\s*\d{1,6})?$/i;
@@ -1593,6 +1593,11 @@ class BusinessTemplateChecks {
     const full = this.landing(this.load(t, Object.assign({}, minimal, { offerPrice: '$49 a month', guarantee: 'Full refund in 30 days.', cta: 'Book a call' })));
     r.check(full.includes('<span>$49 a month</span>') && full.includes('data-beat="guarantee"') && full.includes('Full refund in 30 days.') && full.includes('<strong>Book a call</strong>'),
       'business template: the owner\'s price, guarantee and call to action fill the sales page');
+
+    // risk: data accuracy. A buyer's verbatim pull-quote keeps its own brackets; only the letter's own text is filled.
+    const lp = new ready.EmpathySiteKit.LandingPage(ready.EmpathyMap);
+    const pq = lp.prepare({ intro: 'At [Company]:', text: 'It [the till] was late.', quoteRef: 'bj-05 Q01' });
+    r.check(pq.text === 'It [the till] was late.' && pq.intro === 'At Corner Books <b>x</b>:', 'business template: ready mode must never change a pull-quote\'s verbatim text');
 
     // The Business page and the copy-page strip.
     const site = new ready.EmpathySiteKit.EmpathySite(ready.EmpathyMap, {});
@@ -2440,7 +2445,7 @@ class LandingPageChecks {
     this.auditVisibleHtml(label, html, { quoteIndex, statedTexts, business });
 
     if (landingData && typeof landingData === 'object') {
-      if (landingData.headline && !ready) r.check(this.findPos(visibleBody, landingData.headline, 0) !== -1, `${label}: landing.html must show the headline`);
+      if (landingData.headline && (!ready || !/\[/.test(landingData.headline))) r.check(this.findPos(visibleBody, landingData.headline, 0) !== -1, `${label}: landing.html must show the headline`);
 
       if (landingData.form && Array.isArray(landingData.form.fields) && !contactOnly) {
         for (const f of landingData.form.fields) {

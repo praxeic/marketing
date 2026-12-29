@@ -366,7 +366,7 @@ File: assets/site.js
     { key: 'city', label: 'Town or city' },
     { key: 'serviceArea', label: 'Service area' },
     { key: 'hours', label: 'Hours' },
-    { key: 'credentials', label: 'License or credentials' },
+    { key: 'license', label: 'License or qualifications' },
     { key: 'ownerName', label: 'Your name' },
     { key: 'ownerTitle', label: 'Your title' },
     { key: 'offerName', label: 'Offer name' },
@@ -502,7 +502,7 @@ File: assets/site.js
     static FILLS = {
       'company': 'name', 'your business': 'name', 'your business name': 'name', 'your name': 'ownerName', 'your title': 'ownerTitle',
       'your city': 'city', 'your price': 'offerPrice', 'your guarantee': 'guarantee', 'your phone': 'phone', 'your email': 'email',
-      'your website': 'website', 'your hours': 'hours', 'your service area': 'serviceArea', 'your credentials': 'credentials',
+      'your website': 'website', 'your hours': 'hours', 'your service area': 'serviceArea', 'your qualifications': 'license',
       'your offer': 'offerName', 'your booking link': 'bookingUrl'
     };
 
@@ -1564,7 +1564,8 @@ form{display:grid;gap:14px;margin-top:12px}
       if (Array.isArray(value)) return value.map((v) => this.prepare(v));
       if (value && typeof value === 'object') {
         const out = {};
-        for (const [k, v] of Object.entries(value)) out[k] = this.prepare(v, k);
+        // A pull-quote's text is the buyer's verbatim words: never filled or trimmed.
+        for (const [k, v] of Object.entries(value)) out[k] = k === 'text' && 'quoteRef' in value ? v : this.prepare(v, k);
         return out;
       }
       return value;

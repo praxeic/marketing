@@ -81,23 +81,23 @@ Add each page's three perspectives to its section in `BUYERS-JOURNEY.md` under `
 
 ## The business details (`data/business.js`)
 
-The Business page (`business.html`) holds the owner's own facts so the sales page, the copy and the posts come out ready to use: name, website, phone, email, address, city or service area, hours, credentials, offer name and price, guarantee, landing and booking page links, social profiles, logo and photo paths, and the primary call to action. They are the owner's statements, shown as such, never evidence. There is no second interview.
+The Business page (`business.html`) holds the owner's own facts so the sales page, the copy and the posts come out ready to use: name, website, phone, email, address, city or service area, hours, license or qualifications, offer name and price, guarantee, landing and booking page links, social profiles, logo and photo paths, and the primary call to action. They are the owner's statements, shown as such, never evidence. There is no second interview.
 
 - **From the interview, never asked again.** When the interview ends, write `site/data/business.js` and `BUSINESS.md`: `name` from question 4, the addresses from question 4 sorted into `website`, `bookingUrl`, `landingUrl` and `social` (a booking or scheduling link is `bookingUrl`; a social profile or listing goes in `social`), and `offerName` from question 5 only if the owner named the offer.
 - **One short batch, once, before any copy.** Before `/marketing` writes Offer or Marketing Copy, list only the fields that are still missing and not in `skipped`, in ONE message, and say they can answer any of them or say skip:
 
-> Before I write your sales page, a few business details so it's ready to publish. Answer any you like in one reply, or say skip: [only the missing ones, for example: phone, email, booking or appointment page, hours, your city or service area, license or credentials, your name and title, offer name and price, any guarantee, the one thing a reader should do (call, book, buy), logo or photo file in the site folder].
+> Before I write your sales page, a few business details so it's ready to publish. Answer any you like in one reply, or say skip: [only the missing ones, for example: phone, email, booking or appointment page, hours, your city or service area, license or qualifications, your name and title, offer name and price, any guarantee, the one thing a reader should do (call, book, buy), logo or photo file in the site folder].
 
   Save what they give in their words; every field they skip or leave out is `""` and listed in `skipped`. Set `asked` to today. Once `asked` is set, never ask again; update a field only when the user gives it.
-- **Never invent a detail.** No made-up phone, address, price, guarantee, credential or link. Images are file paths inside the site folder (for example a file the owner put in `site/assets/`), never a web address.
+- **Never invent a detail.** No made-up phone, address, price, guarantee, qualification or link. Images are file paths inside the site folder (for example a file the owner put in `site/assets/`), never a web address.
 - `site/data/business.js` (exact shape; strings verbatim with `JSON.stringify`; every field a string except `social`):
 
 ```js
 EmpathyMap.business({
   "name": "", "website": "", "phone": "", "email": "", "contact": "", "address": "", "city": "", "serviceArea": "", "hours": "",
-  "credentials": "", "ownerName": "", "ownerTitle": "", "offerName": "", "offerPrice": "", "guarantee": "", "cta": "",
+  "license": "", "ownerName": "", "ownerTitle": "", "offerName": "", "offerPrice": "", "guarantee": "", "cta": "",
   "landingUrl": "", "bookingUrl": "", "social": [{ "label": "Instagram", "url": "the profile link" }], "logo": "", "photo": "",
-  "skipped": ["credentials"], "asked": "YYYY-MM-DD", "updated": "YYYY-MM-DD", "note": ""
+  "skipped": ["license"], "asked": "YYYY-MM-DD", "updated": "YYYY-MM-DD", "note": ""
 });
 ```
 

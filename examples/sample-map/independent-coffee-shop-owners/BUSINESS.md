@@ -38,7 +38,7 @@ Independent coffee shops anywhere in the US, set up remotely
 
 Weekdays, 7am to 3pm Pacific
 
-## License or credentials
+## License or qualifications
 
 Skipped
 
