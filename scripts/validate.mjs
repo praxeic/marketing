@@ -87,6 +87,8 @@ class Spec {
     labels: { booster: 'Booster', value: 'Value', solution: 'Solution', results: 'Results', offer: 'Offer', 'friend-request': 'Friend request', 'dm-opener': 'DM opener', booking: 'Booking reply', 'pre-call': 'Pre-call message', replies: 'Helpful replies' },
     statuses: ['Active posting', 'Active commenting', 'Watch only', 'Archived'],
     counts: [['comments', 'Comments'], ['friendRequests', 'Friend requests'], ['dms', 'DMs'], ['appointments', 'Appointments']],
+    // A calendar entry's status: scheduled until the user reports it posted or skipped. Entries are never deleted.
+    postStatus: { scheduled: 'Scheduled', posted: 'Posted', skipped: 'Skipped' },
     methodPages: ['sm-strategy', 'sm-calendar', 'sm-tracker'],
     plan: [
       ['S1', 'Join groups that have your audience', 'sm-places'],
