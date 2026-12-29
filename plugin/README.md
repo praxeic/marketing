@@ -105,9 +105,9 @@ Every persona is built from your saved map: their own phrases, what they want an
 
 - **Mock interview:** ask your customer about their pains, desires, or anything else, to absorb what the research found. No report.
 - **Mock cold call:** a busy owner with no time and no patience. Your goal is a booked appointment they'll actually show up to.
-- **Mock sales call:** a prospect who booked an hour with you. They have intent, not trust.
-- For both calls it generates a different prospect every time (personality, real money situation, who else decides, hidden trust walls and objections) and tracks trust and the buyer's emotional state turn by turn without showing you. Afterwards you get a scoring report: whether you got the sale or the appointment, every step of the call, where trust rose and dropped and why, which objections you handled and which ambushed you, and better versions of your own lines.
-- Type `pause` to step out and `end call` to finish. Transcripts and reports are saved under `practice/` in your map folder.
+- **Mock sales call:** a prospect who booked an hour with you. They have intent, not trust. Your goal is a yes and payment collected on the call (in the role-play).
+- For both calls it generates a different prospect every time (personality, real money situation, who else decides, hidden trust walls and objections) and tracks trust and the buyer's emotional state turn by turn without showing you. Afterwards you get a scoring report as a small local website with a menu of sections: whether you got the sale (and how much was collected) or the appointment, every step of the call, where trust rose and dropped and why, which objections you handled and which ambushed you, how well you handled their personality, the buying gap, and better versions of your own lines.
+- Type `pause` to step out and `end call` to finish. Reports (with the transcript) are saved under `practice/` in your map folder; open the report's `index.html` straight from disk.
 
 **No map yet?** `/practice` suggests running `/empathy-map` first, or offers a quick 5-question version built from your own answers and labelled that way.
 
