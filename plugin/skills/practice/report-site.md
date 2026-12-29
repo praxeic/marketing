@@ -1,6 +1,6 @@
 # Building the report website
 
-Every `/practice-cold-call` and `/practice-sales-call` session ends with a small local website: one page per report section, with a left-hand menu, in the same look as the user's empathy-map site. What goes on each page is defined in `report-format.md`; this file only says how to build the pages. You write the pages at the end of the session, in the user's project folder. Nothing here is a file to copy: the plugin ships no HTML, CSS, or scripts.
+Every `/practice-cold-call` and `/practice-sales-call` session ends with a small local website: one page per report section, with a left-hand menu, in the same look as the user's research site. What goes on each page is defined in `report-format.md`; this file only says how to build the pages. You write the pages at the end of the session, in the user's project folder. Nothing here is a file to copy: the plugin ships no HTML, CSS, or scripts.
 
 ## Where it goes
 
