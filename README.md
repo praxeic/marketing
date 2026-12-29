@@ -2,7 +2,7 @@
 
 **Know exactly what to say to get your customers to want to buy your stuff.**
 
-This repository holds the Read Your Customers' Minds plugin for Claude and for ChatGPT / Codex. The installable plugin is the [`plugin/`](plugin/) folder; its full README is [`plugin/README.md`](plugin/README.md).
+This repository holds the Read Your Customers' Minds plugin for Claude and for ChatGPT / Codex. The installable plugin is the [`plugin/`](plugin/) folder; its README is [`plugin/README.md`](plugin/README.md) and the full guide is [`docs/GUIDE.md`](docs/GUIDE.md).
 
 ## Install
 
@@ -30,7 +30,7 @@ codex plugin add praxeic-marketing@praxeic
 | `examples/sample-map/` | A complete sample map and website for a fictional business. |
 | `scripts/` | Zero-dependency repo tooling: `validate.mjs` (all content and layout checks), `pack-templates.mjs`, and `audit-plugin-files.mjs` (the directory's allowed file types). |
 | `brand/` | Icon source. |
-| `docs/` | Listing notes. |
+| `docs/` | The full guide (`GUIDE.md`), listing notes and the older changelog. |
 
 Run `node scripts/validate.mjs` from the repository root before releasing.
 
