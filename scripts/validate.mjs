@@ -2173,7 +2173,8 @@ class PageDataChecks {
 
     // Section 4 per-page required structures
     this.checkRequiredStructure(id, d, {
-      prefix, blocks, ownQuotes, quoteIndex, pagePool, fallbackSources, isMarketingArea, statedTexts: ctx.statedTexts || []
+      prefix, blocks, ownQuotes, quoteIndex, pagePool, fallbackSources, isMarketingArea,
+      statedTexts: ctx.statedTexts || [], marketing
     });
 
     // Rendered page checks (A3)
@@ -2287,7 +2288,7 @@ class PageDataChecks {
 
   checkRequiredStructure(id, d, ctx) {
     const r = this.report;
-    const { prefix, blocks, ownQuotes, quoteIndex, pagePool, fallbackSources, statedTexts } = ctx;
+    const { prefix, blocks, ownQuotes, quoteIndex, pagePool, fallbackSources, statedTexts, marketing } = ctx;
 
     if (id === 'bj-01') {
       const fb = blocks.find((b) => b.type === 'fields' && this.exactArray((b.items || []).map((i) => i && i.label), ['Demographic', 'Geographic', 'Psychographic', 'Financial']));
