@@ -289,6 +289,7 @@ EmpathyMap.page({
     },
     "connectNote": "Connect this form before publishing: set the form action attribute to your form handler or email tool, then send one test submission.",
     "beforePublish": [
+      "Replace [Company] with your business name.",
       "Replace [Your stat] with a sourced figure, or remove it.",
       "Replace [Your experience] with the owner's own background, or remove it.",
       "Replace [What others charge], [Total value], and [Your price] with real amounts.",

@@ -450,6 +450,7 @@ _How does the page turn a visitor into a lead?_
 
 ### Before you publish
 
+- Replace [Company] with your business name.
 - Replace [Your stat] with a sourced figure, or remove it.
 - Replace [Your experience] with the owner's own background, or remove it.
 - Replace [What others charge], [Total value], and [Your price] with real amounts.

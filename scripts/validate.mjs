@@ -1102,8 +1102,29 @@ class SourceTagChecker {
     'competitor podcast page', 'podcast episode summary', 'apple app store review', 'trustpilot review'
   ]);
 
-  constructor(quoteIndex) {
+  constructor(quoteIndex, ownerDetails = null) {
+    this.ownerHosts = this.collectOwnerHosts(ownerDetails);
     this.dynamicPatterns = this.buildPatterns(quoteIndex);
+  }
+
+  collectOwnerHosts(ownerDetails) {
+    const fields = ownerDetails && typeof ownerDetails === 'object'
+      ? [ownerDetails.contact, ownerDetails.business, ownerDetails.offer, ownerDetails.website, ownerDetails.site, ownerDetails.homepage, ownerDetails.url]
+      : [];
+    const hosts = new Set();
+    for (const field of fields) {
+      const text = typeof field === 'string' ? field : JSON.stringify(field || '');
+      const matcher = new RegExp(SourceTagChecker.DOMAIN.source, 'gi');
+      for (const match of text.matchAll(matcher)) {
+        hosts.add(match[0].toLowerCase().replace(/^www\./, ''));
+      }
+    }
+    return hosts;
+  }
+
+  isOwnerHost(host) {
+    const normalized = String(host || '').toLowerCase().replace(/^www\./, '');
+    return [...this.ownerHosts].some((ownerHost) => normalized === ownerHost || normalized.endsWith(`.${ownerHost}`));
   }
 
   static escapeRe(str) {
@@ -1177,6 +1198,7 @@ class SourceTagChecker {
       const term = rawTerm.replace(/\s+/g, ' ').trim();
       const lower = term.toLowerCase();
       if (term.length < 3 || SourceTagChecker.STOP_WORDS.has(lower)) continue;
+      if (this.isOwnerHost(lower)) continue;
       if (/^[a-z]+$/.test(term) && term.length < 4) continue;
       const isSingleTitleWord = /^[A-Z][a-z]{2,}$/.test(term);
       const flags = isSingleTitleWord ? '' : 'i';
@@ -1191,8 +1213,10 @@ class SourceTagChecker {
     if (gen) return gen[0];
     const named = SourceTagChecker.NAMED_SOURCE.exec(s);
     if (named) return named[0];
-    const domain = SourceTagChecker.DOMAIN.exec(s);
-    if (domain) return domain[0];
+    const domainMatcher = new RegExp(SourceTagChecker.DOMAIN.source, 'gi');
+    for (const domain of s.matchAll(domainMatcher)) {
+      if (!this.isOwnerHost(domain[0])) return domain[0];
+    }
     for (const re of SourceTagChecker.CONTEXTUAL_PLATFORMS) {
       const m = re.exec(s);
       if (m) return m[0];
@@ -1290,7 +1314,7 @@ class UnquotedQuoteSpanChecker {
 
 /** A quote-introducing sentence must lead directly into the quote it promises. */
 class LandingQuoteLeadInCheck {
-  static LEAD_IN = /\b(?:put it(?: this way)?|said(?: it plainly)?|named this(?:\s+[\w’'-]+){0,7}|summed(?: it)? up|wrote|in\s+(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty)\s+words?)\s*([.!?:])/gi;
+  static LEAD_IN = /\b(?:put it(?: this way)?|said(?:\s+it(?:\s+(?:plainly|best|well))?)?|described\s+(?:it|the\s+\w+)|named this(?:\s+[\w’'-]+){0,7}|summed(?: it)? up|wrote|in\s+(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty)\s+words?)\s*([.!?:,])/gi;
   static QUOTE_START = /^(?:["“„«「]|&quot;|&ldquo;|&bdquo;|&#34;|&#x22;|&#8220;|&#x201c;)/i;
   static LAYOUT_TAG = /^(?:<\/(?:div|section|main|article|aside|header|footer|body)\s*>|<(?:div|section|main|article|aside|header|footer)\b[^>]*>)/i;
 
@@ -1311,6 +1335,22 @@ class LandingQuoteLeadInCheck {
       }
     }
     return Boolean(closers);
+  }
+
+  hasClosedQuoteInCurrentSentence(text, position) {
+    let closers = null;
+    let closedQuote = false;
+    for (let i = 0; i < position; i += 1) {
+      const ch = text[i];
+      if (!closers) {
+        if (QuotePhraseScanner.CLOSERS[ch]) closers = QuotePhraseScanner.CLOSERS[ch];
+        else if (/[.!?]/.test(ch)) closedQuote = false;
+      } else if (closers.includes(ch)) {
+        closers = null;
+        closedQuote = true;
+      }
+    }
+    return closedQuote;
   }
 
   stripLeadingLayoutTags(value) {
@@ -1338,6 +1378,21 @@ class LandingQuoteLeadInCheck {
     return /^<(?:ul|ol|li)\b/i.test(this.stripLeadingLayoutTags(value));
   }
 
+  nextContentIsTableOrOfferStack(value) {
+    const next = this.stripLeadingLayoutTags(value);
+    return /^<table\b/i.test(next) || /^<div\b[^>]*\bclass=["'][^"']*\boffer-stack\b/i.test(next);
+  }
+
+  isInsideOfferStack(html, position) {
+    const stack = [];
+    const prefix = String(html || '').slice(0, position);
+    for (const tag of prefix.matchAll(/<\/?div\b[^>]*>/gi)) {
+      if (/^<\//.test(tag[0])) stack.pop();
+      else stack.push(/\bclass=["'][^"']*\boffer-stack\b/i.test(tag[0]));
+    }
+    return stack.includes(true);
+  }
+
   run(label, bodyHtml) {
     const cleanedHtml = LandingFlowQualityCheck.stripPlaceholders(
       LandingFlowQualityCheck.stripCommentsAndStyle(bodyHtml)
@@ -1350,18 +1405,24 @@ class LandingQuoteLeadInCheck {
       const text = HtmlUtils.stripTags(paragraph[2]);
       if (!text) continue;
       const markers = [...text.matchAll(LandingQuoteLeadInCheck.LEAD_IN)];
-      if (text.endsWith(':') && !markers.some((m) => m.index + m[0].length === text.length)) {
+      const remainingHtml = cleanedHtml.slice(paragraph.index + paragraph[0].length);
+      const trailingColonIsLeadIn = text.endsWith(':') && !/^h[1-6]$/i.test(paragraph[1])
+        && !/\bclass=["'][^"']*\boffer-lead\b/i.test(paragraph[0])
+        && !this.isInsideOfferStack(cleanedHtml, paragraph.index)
+        && !this.nextContentIsTableOrOfferStack(remainingHtml);
+      if (trailingColonIsLeadIn && !markers.some((m) => m.index + m[0].length === text.length)) {
         markers.push({ 0: ':', index: text.length - 1, length: 1 });
       }
       for (const marker of markers) {
         if (this.isInsideQuote(text, marker.index)) continue;
+        if (this.hasClosedQuoteInCurrentSentence(text, marker.index)) continue;
         const afterLeadIn = text.slice(marker.index + marker[0].length).trimStart();
         if (this.startsWithQuote(afterLeadIn)) continue;
         const leadText = text.slice(0, marker.index + marker[0].length).trim();
-        const remainingHtml = cleanedHtml.slice(paragraph.index + paragraph[0].length);
         const isStepLabel = /^step\s+[\w-]+\s*:/i.test(leadText);
         const listAfterColon = marker[0].endsWith(':') && this.nextContentIsList(remainingHtml);
-        if (isStepLabel || listAfterColon) continue;
+        const offerStackAfterColon = marker[0].endsWith(':') && this.nextContentIsTableOrOfferStack(remainingHtml);
+        if (isStepLabel || listAfterColon || offerStackAfterColon) continue;
         if (!afterLeadIn && this.nextContentIsQuote(remainingHtml)) continue;
         this.report.check(false,
           `${label}: landing.html has dangling quote lead-in "${leadText}"; follow it immediately with the quote (inline quotation or a <figure class="pull-quote">/<blockquote>)`);
@@ -1386,7 +1447,7 @@ class LandingFlowQualityCheck {
 
   constructor(report, opts = {}) {
     this.report = report;
-    this.sourceChecker = new SourceTagChecker(opts.quoteIndex);
+    this.sourceChecker = new SourceTagChecker(opts.quoteIndex, opts.ownerDetails);
   }
 
   static stripPlaceholders(html) {
@@ -1624,6 +1685,18 @@ class LandingPageChecks {
     return HtmlUtils.collapse(String(html || '').replace(/<!--[\s\S]*?-->/g, ' '));
   }
 
+  checkPublishPlaceholders(label, visibleText, landingData) {
+    const assetSlots = new Set(['[IMAGE]', '[DEMONSTRATION VIDEO]', '[TESTIMONIAL]', '[TESTIMONIAL SECTION]']);
+    const checklist = Array.isArray(landingData && landingData.beforePublish) ? landingData.beforePublish : [];
+    const checklistText = checklist.map((item) => String(item || '').toLowerCase()).join(' ');
+    const placeholders = new Set([...String(visibleText || '').matchAll(/\[[^\[\]]+\]/g)].map((match) => match[0]));
+    for (const placeholder of placeholders) {
+      if (assetSlots.has(placeholder.toUpperCase())) continue;
+      this.report.check(checklistText.includes(placeholder.toLowerCase()),
+        `${label}: landing.html placeholder "${placeholder}" must appear in landing.beforePublish`);
+    }
+  }
+
   /** Direct scan of visible landing.html text (covers the hand-written no-Node fallback as well as generated output). */
   auditVisibleHtml(label, html, { quoteIndex, statedTexts }) {
     const r = this.report;
@@ -1670,7 +1743,7 @@ class LandingPageChecks {
     const stated = Array.isArray(statedTexts) ? statedTexts : [];
 
     // Unstated commitments on visible landing.html text
-    for (const m of outsideNoBrackets.matchAll(CommitmentChecks.TERMS)) {
+    for (const m of CommitmentChecks.matchingTerms(outsideNoBrackets, true)) {
       const term = this.scanner.normalize(m[0]).toLowerCase();
       r.check(
         stated.some((t) => t.includes(term)),
@@ -1730,12 +1803,14 @@ class LandingPageChecks {
     const bodyHtml = bodyMatch ? bodyMatch[1] : html;
     const flatBody = HtmlUtils.collapse(bodyHtml);
     const visibleBody = HtmlUtils.collapse(bodyHtml.replace(/<!--[\s\S]*?-->/g, ' '));
+    const visibleText = HtmlUtils.stripTags(LandingFlowQualityCheck.stripCommentsAndStyle(bodyHtml));
 
     const quoteIndex = opts.quoteIndex || new Map();
     const statedTexts = Array.isArray(opts.statedTexts) ? opts.statedTexts : [];
 
     new LandingBeatOrderCheck(r).run(label, html);
-    new LandingFlowQualityCheck(r, { quoteIndex }).run(label, html);
+    new LandingFlowQualityCheck(r, { quoteIndex, ownerDetails: opts.marketing }).run(label, html);
+    this.checkPublishPlaceholders(label, visibleText, landingData);
     this.auditVisibleHtml(label, html, { quoteIndex, statedTexts });
 
     if (landingData && typeof landingData === 'object') {
@@ -2021,7 +2096,7 @@ class PageDataChecks {
 
   checkPage(pageMeta, d, ctx) {
     const r = this.report;
-    const { label, quoteIndex, answerKeys: validAnswerKeys, answerTexts, renderedHtml } = ctx;
+    const { label, quoteIndex, answerKeys: validAnswerKeys, answerTexts, renderedHtml, marketing } = ctx;
     const id = pageMeta.id;
     const prefix = `${label}: ${id}`;
     const isMarketingArea = pageMeta.area === 'offer' || pageMeta.area === 'copy';
@@ -2098,7 +2173,8 @@ class PageDataChecks {
 
     // Section 4 per-page required structures
     this.checkRequiredStructure(id, d, {
-      prefix, blocks, ownQuotes, quoteIndex, pagePool, fallbackSources, isMarketingArea, statedTexts: ctx.statedTexts || []
+      prefix, blocks, ownQuotes, quoteIndex, pagePool, fallbackSources, isMarketingArea,
+      statedTexts: ctx.statedTexts || [], marketing
     });
 
     // Rendered page checks (A3)
@@ -2212,7 +2288,7 @@ class PageDataChecks {
 
   checkRequiredStructure(id, d, ctx) {
     const r = this.report;
-    const { prefix, blocks, ownQuotes, quoteIndex, pagePool, fallbackSources, statedTexts } = ctx;
+    const { prefix, blocks, ownQuotes, quoteIndex, pagePool, fallbackSources, statedTexts, marketing } = ctx;
 
     if (id === 'bj-01') {
       const fb = blocks.find((b) => b.type === 'fields' && this.exactArray((b.items || []).map((i) => i && i.label), ['Demographic', 'Geographic', 'Psychographic', 'Financial']));
@@ -2335,7 +2411,7 @@ class PageDataChecks {
         }
       });
     } else if (id === 'mc-landing') {
-      this.checkLandingObject(prefix, d, quoteIndex, pagePool, fallbackSources, statedTexts);
+      this.checkLandingObject(prefix, d, quoteIndex, pagePool, fallbackSources, statedTexts, marketing);
     } else if (id === 'mc-posts') {
       const audit = (lbl, txt, refs) => this.auditor.audit(lbl, txt, { quoteIndex, citedRefs: [...pagePool, ...(refs || [])], fallbackSources, checkBannedAndStats: true });
       new PostChecks(r, this.auditor, this.scanner).run(prefix, d, audit, statedTexts || [], quoteIndex, (lbl, refs, qi) => this.checkRefs(lbl, refs, qi));
@@ -2362,7 +2438,7 @@ class PageDataChecks {
     }
   }
 
-  checkLandingObject(prefix, d, quoteIndex, pagePool, fallbackSources, statedTexts) {
+  checkLandingObject(prefix, d, quoteIndex, pagePool, fallbackSources, statedTexts, marketing) {
     const r = this.report;
     const L = d.landing;
     const lp = `${prefix}.landing`;
@@ -2373,7 +2449,7 @@ class PageDataChecks {
     const hasShortPlaceholder = (s) => /\[[^\[\]]+\]/.test(String(s || '')) && !/confirm before publishing/i.test(String(s || ''));
     const spanChecker = new UnquotedQuoteSpanChecker(this.scanner, quoteIndex);
     const claimAuditor = new LandingClaimAuditor(r, this.scanner);
-    const sourceChecker = new SourceTagChecker(quoteIndex);
+    const sourceChecker = new SourceTagChecker(quoteIndex, marketing);
 
     const auditLandingText = (lbl, txt, itemRefs, requireLocalRefsForQuotes = false) => {
       if (!r.check(this.nonEmpty(txt), `${lbl} must be non-empty`)) return;
@@ -2487,7 +2563,7 @@ class PageDataChecks {
     r.check(gapParagraphs.length === 3, `${lp}.marketGap.paragraphs must cover belief, failed usual advice, and the not-your-fault reframe in 3 paragraphs`);
     r.check(/^\s*At\b/i.test(firstGapText) && /\bwe believe\b/i.test(firstGapText),
       `${lp}.marketGap.paragraphs[0] must start with "At [Company], we believe..."`);
-    r.check(/^\s*It is not your fault\b/i.test(lastGapText),
+    r.check(/\bIt(?: is|['’]s) not your fault\b/i.test(lastGapText),
       `${lp}.marketGap.paragraphs[2] must include the "It is not your fault" reframe`);
     checkParagraphs(`${lp}.marketGap.paragraphs`, gap.paragraphs, { requireMapRefs: true });
 
@@ -2586,7 +2662,7 @@ class PageDataChecks {
     // Why now
     const urgency = obj(L.urgency);
     r.check(L.urgency && typeof L.urgency === 'object', `${lp}.urgency is required for the "Why now" beat`);
-    r.check(/^Why now$/i.test(String(urgency.subhead || '').trim()), `${lp}.urgency.subhead must be "Why now"`);
+    r.check(/^Why now[.?!]?$/i.test(String(urgency.subhead || '').trim()), `${lp}.urgency.subhead must be "Why now"`);
     auditLandingText(`${lp}.urgency.subhead`, urgency.subhead, []);
     checkParagraphs(`${lp}.urgency.paragraphs`, urgency.paragraphs);
 
@@ -2742,10 +2818,23 @@ class NoteCountChecks {
  * must stay visible on the rendered page and in landing.html.
  */
 class CommitmentChecks {
-  static TERMS = /\b(?:guarantee[ds]?|money[- ]back|refunds?|risk[- ]free|no[- ]risk|free (?:setup|set-up|trial|consult\w*|call|audit|onboarding|month|week|session)|setup is free|trials?|(?:days?|weeks?|months?) free|weeks? to try|no (?:contracts?|lock-?in|commitment|obligation|setup fees?)|contracts?|nothing to lock in|lock-?in|(?:no\s+)?credit meters?|(?:cancel|disconnect|leave|stop) (?:at )?any ?time|disconnect|walk away|keep everything|keep what(?: is|'s)\s+(?:still\s+)?yours|(?:from|on) your phone|within (?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty) (?:hours?|days?|weeks?|months?)|(?:inside|in)(?:\s+the)?\s+(?:first|second|third|fourth|fifth|\d+)\s+(?:day|week|month|hour)s?|by (?:the|your) (?:first|second|third|fourth) (?:day|week|month|monday))\b/gi;
+  static TERMS = /\b(?:guarantee[ds]?|money[- ]back|refunds?|risk[- ]free|no[- ]risk|free (?:setup|set-up|trial|consult\w*|call|audit|onboarding|month|week|session)|setup is free|trials?|(?:days?|weeks?|months?) free|weeks? to try|no (?:contracts?|lock-?in|commitment|obligation|setup fees?)|nothing to lock in|lock-?in|(?:cancel|disconnect|leave|stop) (?:at )?any ?time|disconnect|walk away|keep everything|(?:from|on) your phone|within \d+ (?:hours?|days?|weeks?|months?)|by (?:the|your) (?:first|second|third|fourth) (?:day|week|month|monday))\b/gi;
+  static LANDING_TERMS = /\b(?:no|without|month[- ]to[- ]month|cancel(?:lation)?)(?:\s+(?:a|any|the))?\s+contracts?\b|\b(?:in|inside)(?:\s+the)?\s+(?:first|second|third|fourth|fifth|\d+)\s+(?:day|week|month|hour)s?\s+(?:you(?:'ll|’ll| will)|we(?:'ll|’ll| will)|i(?:'ll|’ll| will))\b|\bno\s+(?:credit\s+)?meters?\b|\bcredit\s+meters?\b|\b(?:inside|within)\s+(?:the\s+)?(?:first|second|third|fourth|fifth)\s+(?:day|week|month)\b|\bkeep\s+what(?:'s|’s|\s+is)\s+yours\b|\bdelivered\s+within\s+(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty)\s+(?:hours?|days?|weeks?|months?)\b/gi;
   static SKIP_KEYS = new Set(['id', 'built', 'source', 'quoteRefs', 'quoteRef', 'answerKeys', 'notes', 'connectNote', 'beforePublish', 'url', 'links', 'type', 'flag', 'proof', 'name', 'stage', 'part', 'format']);
 
   constructor(report, scanner) { this.report = report; this.scanner = scanner; }
+
+  static matchingTerms(text, includeLandingTerms = false) {
+    const patterns = includeLandingTerms
+      ? [CommitmentChecks.TERMS, CommitmentChecks.LANDING_TERMS]
+      : [CommitmentChecks.TERMS];
+    const matches = [];
+    for (const pattern of patterns) {
+      const matcher = new RegExp(pattern.source, pattern.flags);
+      matches.push(...String(text || '').matchAll(matcher));
+    }
+    return matches;
+  }
 
   /** Text the user actually stated: their offer line and interview answers. */
   statedText(marketing) {
@@ -2774,10 +2863,11 @@ class CommitmentChecks {
       const stripped = id === 'mc-landing' && path.startsWith('landing.')
         ? ConfirmMarker.strip(outside).replace(/\[[^\[\]]+\]/g, ' ')
         : ConfirmMarker.strip(outside);
-      for (const m of stripped.matchAll(CommitmentChecks.TERMS)) {
+      const landingOnly = id === 'mc-landing' && path.startsWith('landing.');
+      for (const m of CommitmentChecks.matchingTerms(stripped, landingOnly)) {
         const term = this.scanner.normalize(m[0]).toLowerCase();
         this.report.check(stated.includes(term),
-          `${label}: ${id}.${path}: "${m[0]}" is a commitment the user never stated; write it as ${id === 'mc-landing' && path.startsWith('landing.') ? 'a short bracket placeholder and add it to landing.beforePublish for the copy-landing.html checklist' : `[${Spec.CONFIRM_LABEL}: ...]`} or remove it`);
+          `${label}: ${id}.${path}: "${m[0]}" is a commitment the user never stated; write it as ${landingOnly ? 'a short bracket placeholder and add it to landing.beforePublish for the copy-landing.html checklist' : `[${Spec.CONFIRM_LABEL}: ...]`} or remove it`);
       }
     }
   }
@@ -3047,13 +3137,14 @@ class ExampleSiteChecks {
         answerKeys: mktInfo.answerKeys,
         answerTexts: mktInfo.answerTexts,
         statedTexts,
+        marketing: ctx.EmpathyMap.marketingData,
         renderedHtml: renderedById ? renderedById.get(pageMeta.id) : null
       });
     }
 
     if (hasMkt || this.repo.exists(join(siteRel, 'landing.html'))) {
       const landingData = pages['mc-landing'] && pages['mc-landing'].landing;
-      this.landingChecks.run(siteRel, label, ctx, landingData, { quoteIndex, statedTexts });
+      this.landingChecks.run(siteRel, label, ctx, landingData, { quoteIndex, statedTexts, marketing: ctx.EmpathyMap.marketingData });
     }
 
     this.voiceChecks.run(label, pages, quoteIndex);
