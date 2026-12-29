@@ -165,7 +165,7 @@ _What are the three simple steps to get started?_
 ### Slots
 
 - **RESULT:** know every week that your shop can pay you (cites bj-05 Q08)
-- **CONTACT:** Tell us about your shop in the short form (this fictional sample has no real contact details yet) [unproven]
+- **CONTACT:** Book a 15-minute setup call on the booking page, or call (555) 010-0142 [from your answers]
 - **ACTION:** Connect your POS and payroll read-only in one short setup call [inference] (cites bj-10 Q01)
 - **DESIRE:** run the shop you are proud of (cites bj-03 Q01)
 - **PAIN:** the late-night bookkeeping shift (cites bj-06 Q03, bj-04 Q04)
@@ -446,21 +446,13 @@ _How does the page turn a visitor into a lead?_
 
   > Wife works in the evening. Husband in the morning. When is family time?
 
-**Offer used:** One plain-words note every Monday, built read-only from the POS and payroll the shop already uses. It answers whether the shop is OK, whether last week covered the owner’s pay, and the one thing to watch. Setup, price, timing, scope, and any guarantee remain placeholders unless the owner confirms them.
+**Offer used:** One plain-words note every Monday, built read-only from the POS and payroll the shop already uses. It answers whether the shop is OK, whether last week covered the owner’s pay, and the one thing to watch. Price, guarantee, sign-off and contact details come from the owner's Business page (`BUSINESS.md`); scope and timing stay as the offer states them.
 
 ### Before you publish
 
-- Replace [Company] with your business name.
-- Replace [Your stat] with a sourced figure, or remove it.
-- Replace [Your experience] with the owner's own background, or remove it.
-- Replace [What others charge], [Total value], and [Your price] with real amounts.
-- Replace [Your setup process], [Your scope], [Your connection process], and [Your timeline] with owner-confirmed details.
-- Replace [Your price and setup terms] with owner-confirmed terms.
-- Replace [Your guarantee] with an owner-confirmed promise, or remove it.
-- Replace [Your reason to act now] with a true seasonal or capacity reason; leave the placeholder if none is stated.
-- Replace [Your name], [Your city], and [Your title] in the closing letter.
-- Replace [TESTIMONIAL], [IMAGE], [DEMONSTRATION VIDEO], and [TESTIMONIAL SECTION] with real assets, or remove any you do not have yet.
-- Form connection: connect the form to its handler and send one test submission.
+- Check that every paragraph marked No buyer quote below is true for your business, or remove it.
+
+The business details (name, price, guarantee, sign-off, phone, email and booking page) come from `BUSINESS.md` (`site/data/business.js`), so `landing.html` has no placeholders left.
 
 ### Paragraph-to-quote traceability (landing.html)
 
@@ -472,9 +464,9 @@ _How does the page turn a visitor into a lead?_
 - **Pull-quote 1:** “Some months I’d be swarmed, others I’d be struggling to pay myself.” — A coffee shop owner (bj-05 Q08)
 - **Pull-quote 2 intro:** Another owner described what the late numbers meant: (No buyer quote: copy lead-in)
 - **Pull-quote 2:** “By the fall I could see the numbers weren’t picking up where they needed to. So, my wife and I got off our payroll.” — A coffee shop owner (bj-05 Q07)
-- **Cost of inaction (Paragraph 1):** Six months from now, if the same blind spots are still there, you may still be sorting through late numbers after close to work out whether the shop covered your pay. [Your stat] (bj-05 Q07, bj-05 Q08)
-- **Cost of inaction (Paragraph 2):** At the six-year mark, the same question could still be waiting for an answer unless the way you see the numbers changes. [Your stat] (bj-05 Q06, bj-08 Q01)
-- **Belief (Paragraph 1):** At [Company], we believe a shop owner should be able to see a plain weekly picture without taking on a second shift of bookkeeping. [Your experience] (bj-01 Q01, bj-05 Q08)
+- **Cost of inaction (Paragraph 1):** Six months from now, if the same blind spots are still there, you may still be sorting through late numbers after close to work out whether the shop covered your pay. (bj-05 Q07, bj-05 Q08)
+- **Cost of inaction (Paragraph 2):** At the six-year mark, the same question could still be waiting for an answer unless the way you see the numbers changes. (bj-05 Q06, bj-08 Q01)
+- **Belief (Paragraph 1):** At [Company], we believe a shop owner should be able to see a plain weekly picture without taking on a second shift of bookkeeping. (bj-01 Q01, bj-05 Q08)
 - **Usual advice (Paragraph 2):** A POS report can still leave you guessing. One owner reviewing a dashboard wrote: “They just updated it and now the chart no longer has the dollar amounts in $100s along the y axis. It just labels the biggest hour of the day and you are supposed to infer or intuit what the smaller lines are.” (bj-11 Q05)
 - **Reframe (Paragraph 3):** It is not your fault. If a chart leaves you trying to infer what the smaller lines mean, the missing explanation is not a personal failure. (bj-11 Q05)
 - **Better way:** Unlike reports you have to decode or a year-end summary that arrives after a slow stretch, the Monday note is built read-only from the POS and payroll you already use. It gives one plain-words note each Monday with three answers: is the shop OK, did last week cover your pay, and what is the one thing to watch? (bj-05 Q07, bj-11 Q05)
@@ -485,22 +477,21 @@ _How does the page turn a visitor into a lead?_
 - **Benefit 1:** See one plain-words note every Monday (so you can start with the weekly picture) (No buyer quote: offer feature)
 - **Benefit 2:** Use a read-only view of the POS and payroll you already use (so the weekly note draws from tools already in use) (No buyer quote: offer feature)
 - **Benefit 3:** See whether last week covered your pay and what to watch (so the key questions are in one note) (bj-05 Q08, bj-11 Q05)
-- **Value stack items:** One plain-words note every Monday; a read-only view of the POS and payroll you already use; three answers: shop status, whether last week covered your pay, and one thing to watch. Prices remain `[What others charge]`, `[Total value]`, and `[Your price]`.
+- **Value stack items:** One plain-words note every Monday; a read-only view of the POS and payroll you already use; three answers: shop status, whether last week covered your pay, and one thing to watch. Your price comes from the Business page; no outside prices were given, so the table lists what is included only.
 - **Feature 1 (A read-only source):** The note is built from the POS and payroll you already use. (No buyer quote: offer feature)
 - **Feature 2 (A weekly rhythm):** One plain-words note every Monday. (No buyer quote: offer feature)
 - **Feature 3 (Three clear answers):** Whether the shop is OK, whether last week covered your pay, and one thing to watch. (No buyer quote: offer feature)
 - **Step 1:** Tell us which POS and payroll your shop uses. (No buyer quote: intake detail)
-- **Step 2:** `[Your setup process]` connects those tools read-only for the Monday note. (No buyer quote: placeholder)
+- **Step 2:** One short setup call connects those tools read-only for the Monday note. (No buyer quote: from your answers)
 - **Step 3:** Read the Monday note and use its three answers to see where the shop stands. (No buyer quote: offer feature)
-- **Guarantee:** `[Your guarantee]` (No buyer quote: owner confirmation needed)
-- **Why now:** `[Your reason to act now]` (No buyer quote: owner confirmation needed)
-- **FAQ 1:** Does the Monday note replace my accountant? The stated offer is one plain-words note from the POS and payroll you already use. `[Your scope]` (bj-11 Q03)
+- **Guarantee:** `[Your guarantee]`, filled from the Business page (No buyer quote: the owner's statement)
+- **FAQ 1:** Does the Monday note replace my accountant? The stated offer is one plain-words note from the POS and payroll you already use. (bj-11 Q03)
 - **FAQ 2:** What does the note tell me? It is described as three answers: whether the shop is OK, whether last week covered your pay, and the one thing to watch. (bj-05 Q08, bj-11 Q05)
-- **FAQ 3:** How are my POS and payroll used? The offer describes a read-only connection to the POS and payroll you already use. `[Your connection process]` (No buyer quote: inference)
-- **FAQ 4:** What does it cost, and when can it start? `[Your price and setup terms]` `[Your timeline]` (No buyer quote: unproven)
+- **FAQ 3:** How are my POS and payroll used? The offer describes a read-only connection to the POS and payroll you already use. (No buyer quote: inference)
+- **FAQ 4:** What does it cost, and when can it start? It is `[Your price]`. It starts once one short setup call connects your POS and payroll read-only. (No buyer quote: from your answers)
 - **Closing letter (Paragraph 1):** You opened a coffee shop for the coffee, the people, and the work you care about, not to spend every evening translating reports. (bj-03 Q06, bj-04 Q03)
-- **Closing letter (Paragraph 2):** Owners have described wondering whether the shop could pay them and seeing the numbers too late. `[Your experience]` (bj-05 Q07, bj-05 Q08)
-- **Closing letter (Paragraph 3):** If a plain weekly note would help, tell us which POS and payroll your shop uses below. (No buyer quote: CTA)
+- **Closing letter (Paragraph 2):** Owners have described wondering whether the shop could pay them and seeing the numbers too late. (bj-05 Q07, bj-05 Q08)
+- **Closing letter (Paragraph 3):** If a plain weekly note would help, book the setup call below and tell us which POS and payroll your shop uses. (No buyer quote: CTA)
 
 ### Worth exploring (Exploratory: not proven yet)
 

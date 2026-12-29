@@ -2,9 +2,22 @@
 
 Acceptance evidence for the Empathy Map plugin sample (`independent-coffee-shop-owners/`). Open `independent-coffee-shop-owners/site/index.html` to browse all four areas, or `independent-coffee-shop-owners/site/landing.html` for the standalone sales page.
 
+## v0.5.1 Business page dry run (2026-12-29)
+
+A dry run of the business-details step on the fictional Weekly Shop Check (every detail invented; `example.com` and 555-01xx numbers are reserved for examples).
+
+- **From the owner interview, not asked again:** business name `Weekly Shop Check` and "no website" (question 4); the offer (question 5).
+- **The one batch** `/marketing` asked before writing copy:
+
+  > Before I write your sales page, a few business details so it's ready to publish. Answer any you like in one reply, or say skip: phone, email, booking or appointment page, other ways to reach you, address, your city or service area, hours, license or qualifications, your name and title, offer name and price, any guarantee, the one thing a reader should do (call, book, buy), landing page, social profiles, logo or photo file in the site folder.
+
+  Simulated reply: phone (555) 010-0142, email monday@example.com, booking page https://example.com/weekly-shop-check/book, city Portland, Oregon, service area "Independent coffee shops anywhere in the US, set up remotely", hours "Weekdays, 7am to 3pm Pacific", Sam Ortiz, Founder, offer "The Monday note" at $49 a month, a first-month refund guarantee, call to action "Book a 15-minute setup call"; skip the rest. Saved to `site/data/business.js` and `BUSINESS.md` with `skipped`: website, contact, address, license, landingUrl, social, logo, photo.
+- **Copy updated to read without the skipped facts:** `mc-landing` dropped `[Your stat]`, `[Your experience]`, `[Your scope]`, `[Your connection process]`, `[What others charge]`, `[Total value]` and the Why now beat (no true reason given); `mc-cta` `CONTACT` and `marketing.js` `contact` use the booking page and phone. `landing.html` was rebuilt with `--force`: 0 bracket placeholders, all three YES! buttons go to the booking page, the price line reads $49 a month, the guarantee is the owner's, the letter is from Sam Ortiz, Portland, Oregon, and the final block lists the booking link, phone (`tel:`), email (`mailto:`), hours and service area.
+
 ## v0.3.0 run (2026-12-27)
 
 - **Four-area site built:** Buyer's Journey (`bj-01`..`bj-14` + `BUYERS-JOURNEY.md`), Competitive Analysis (`ca-01`..`ca-08` + `COMPETITIVE-ANALYSIS.md`), Offer (`of-01`..`of-03` + `OFFER.md`), and Marketing Copy (`mc-mission`..`mc-emails` + `MARKETING-COPY.md` + standalone `site/landing.html`). Weekly Shop Check is explicitly labelled a fictional sample business.
+- **Customer avatar (`av-01`) not built for this sample:** the page needs its own gap research (DISC language, who else decides, money sources, public industry data) with every new quote re-checked live, and that research has not been run for this sample, so `data/av-01.js` is left out on purpose. The shells and `assets/` are refreshed, so `avatar.html` and the sidebar link render as "Not built yet".
 - **Research quote counts:** **123 verbatim quotes** verified live on 2026-12-27 — **83 Buyer's Journey quotes** across 38 live URLs (`bj-01`..`bj-14`) and **40 Competitive Analysis quotes** across 20 live URLs (`ca-01`..`ca-08`).
 - **Competitors checked (4):** MarginEdge (~73 active US Meta ads), Restaurant365 (~19 active US Meta ads), RASI (Restaurant Accounting Services, Inc.), and The Fork CPAs.
 - **No active ads (2 of 4):** RASI (Restaurant Accounting Services, Inc.) and The Fork CPAs had no active US Meta ads on 2026-12-27 (recorded with Meta Ad Library URLs in `site/data/ca-04.js` and `site/data/map.js`).

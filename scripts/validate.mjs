@@ -35,6 +35,8 @@ class Spec {
 
   static PAGES = [
     { id: 'overview', area: '', file: 'index.html', dataFile: 'data/map.js', title: 'Overview', question: '' },
+    { id: 'av-01', area: 'av', file: 'avatar.html', dataFile: 'data/av-01.js', title: 'Customer avatar', question: 'Who exactly is this buyer: profile, personality, money, who else decides, and what stops them buying?' },
+    { id: 'business', area: '', file: 'business.html', dataFile: 'data/business.js', title: 'Business', question: 'Who you are, how people reach you, and what you ask them to do.' },
     { id: 'bj-01', area: 'bj', file: 'bj-01-audience.html', dataFile: 'data/bj-01.js', title: 'Audience profile', question: 'Who are they: demographic, geographic, psychographic and financial?' },
     { id: 'bj-02', area: 'bj', file: 'bj-02-surface-desire.html', dataFile: 'data/bj-02.js', title: 'Surface desire', question: 'What do they say they want?' },
     { id: 'bj-03', area: 'bj', file: 'bj-03-who-they-become.html', dataFile: 'data/bj-03.js', title: 'Who they want to become', question: 'Who do they want to become, and how would that feel?' },
@@ -73,9 +75,78 @@ class Spec {
 
   // Who is speaking in a quote. bj-* and the Offer / Marketing Copy evidence must be buyer or prospect
   // (first-person words of someone in the audience); ca-* may also quote competitor marketing.
-  static VOICES = ['buyer', 'prospect', 'competitor'];
+  // The Customer avatar (av-01) may also quote "data": a verbatim line from a cited public source (official statistics, a trade or licensing body).
+  static VOICES = ['buyer', 'prospect', 'competitor', 'data'];
   static AUDIENCE_VOICES = new Set(['buyer', 'prospect']);
-  static voicesForArea(area) { return area === 'ca' ? new Set(Spec.VOICES) : Spec.AUDIENCE_VOICES; }
+  static voicesForArea(area) {
+    if (area === 'ca') return new Set(['buyer', 'prospect', 'competitor']);
+    if (area === 'av') return new Set(['buyer', 'prospect', 'data']);
+    return Spec.AUDIENCE_VOICES;
+  }
+
+  // The Customer avatar sits outside the four area groups, as its own sidebar link right under Overview.
+  static TOP_AREAS = [{ id: 'av', title: 'Customer avatar' }];
+  static AVATAR_ID = 'av-01';
+  static AUDIENCE_TYPES = new Set(['business', 'household']);
+  static LIKELIHOODS = ['high', 'medium', 'low'];
+  // A likelihood or a number nobody quoted is a judgment, never an observed fact.
+  static JUDGMENT_FLAGS = new Set(['estimate', 'inference', 'unproven']);
+  static AVATAR_SECTIONS = [
+    { heading: 'Demographics', type: 'fields', labels: ['Age', 'Gender', 'Household', 'Education', 'Role'] },
+    { heading: 'Geographics', type: 'fields', labels: ['Where', 'Setting', 'Local factors'] },
+    { heading: 'Psychographics', type: 'fields', labels: ['Values', 'Beliefs', 'Fears', 'Identity', 'Confidence doing it alone'] },
+    { heading: 'Personality (DISC)', type: 'list', tags: ['D', 'I', 'S', 'C'] },
+    { heading: 'How they talk and decide', type: 'fields', labels: ['How they talk', 'How they decide'] },
+    { heading: 'Financial picture', type: 'fields', labels: ['Gross', 'After payroll or tax', 'After bills', 'Typical budget for this purchase', 'How they pay'] },
+    { heading: 'Money situation', type: 'list', tags: ['struggling', 'tight', 'comfortable', 'wealthy'] },
+    { heading: 'Time situation', type: 'list', tags: ['buried', 'stretched', 'has room'] },
+    { heading: 'Where the money sits', type: 'list', tags: ['cash', 'earmarked', 'credit card', '401k', 'HELOC', 'loan'] },
+    { heading: 'Who else decides', type: 'list', tags: ['solo', 'spouse or partner', 'co-founder or business partner', 'exec team or board', 'finance controller'] },
+    { heading: 'Likely objections', type: 'list', tags: ['Time', 'Finance', 'Decision power', 'Trust'] },
+    { heading: 'Likely trust walls', type: 'list', tags: ['seller', 'company', 'product works', 'works for me', 'price or value', 'past burn', 'support', 'risk', 'self'] },
+    { heading: 'A to B', type: 'fields', labels: ['A: where they are now', 'B: where they want to be', 'The gap as they say it', 'The gap as it really is'] },
+    { heading: 'Buying behaviour', type: 'fields', labels: ['How they research', 'Buying cycle', 'What triggers a purchase', 'What makes them walk away'] },
+    { heading: 'Current alternatives they trust', type: 'list', minItems: 1 },
+    { heading: 'Media and channels', type: 'fields', labels: ['Where they talk', 'What they read, watch or listen to', 'Who they trust for advice'] },
+    { heading: 'Day in the life', type: 'steps', minItems: 3 },
+    { heading: 'Industry avatar', type: 'fields', labels: ['Industry size', 'Typical revenue', 'Typical margins', 'Seasonality', 'Regulation and licensing', 'Tech adoption', 'Trends and threats', 'Typical team size', 'Buying cycle'],
+      household: { type: 'text' } }
+  ];
+
+  // The owner interview (data/owner.js) and the three perspectives on every av-01 and bj-* page.
+  static DATA_FILES = ['data/map.js', 'data/marketing.js', 'data/owner.js', 'data/business.js'];
+  // The Business page (data/business.js): the owner's own facts. They fill the sales page and the copy and never count as evidence.
+  static BUSINESS_FIELDS = [
+    { key: 'name', label: 'Business name' },
+    { key: 'website', label: 'Website', type: 'url' },
+    { key: 'phone', label: 'Phone', type: 'tel' },
+    { key: 'email', label: 'Email', type: 'email' },
+    { key: 'contact', label: 'Other ways to reach you' },
+    { key: 'address', label: 'Address' },
+    { key: 'city', label: 'Town or city' },
+    { key: 'serviceArea', label: 'Service area' },
+    { key: 'hours', label: 'Hours' },
+    { key: 'license', label: 'License or qualifications' },
+    { key: 'ownerName', label: 'Your name' },
+    { key: 'ownerTitle', label: 'Your title' },
+    { key: 'offerName', label: 'Offer name' },
+    { key: 'offerPrice', label: 'Offer price' },
+    { key: 'guarantee', label: 'Guarantee' },
+    { key: 'cta', label: 'Primary call to action' },
+    { key: 'landingUrl', label: 'Landing page', type: 'url' },
+    { key: 'bookingUrl', label: 'Appointment or booking page', type: 'url' },
+    { key: 'social', label: 'Social profiles', type: 'links' },
+    { key: 'logo', label: 'Logo', type: 'path' },
+    { key: 'photo', label: 'Photo of you', type: 'path' }
+  ];
+  static OWNER_KEYS = ['audience', 'know', 'target', 'websites', 'offer', 'obstacle', 'desire'];
+  static PERSPECTIVE_AREAS = ['av', 'bj'];
+  static VERDICTS = {
+    competitors: { confirm: 'Competitors confirm it', contradict: 'Competitors contradict it', mixed: 'Mixed', silent: 'Competitors are silent' },
+    owner: { match: 'Your view matches', partial: 'Your view partly matches', miss: 'Your view misses', 'not-said': 'You did not say' }
+  };
+  static PERSPECTIVE_HEADINGS = ['What you said', 'What your audience says', 'What your competitors say', 'Confirmation read'];
+  static perspectivePages() { return Spec.PAGES.filter((p) => Spec.PERSPECTIVE_AREAS.includes(p.area)); }
 
   static CONFIRM_LABEL = 'Confirm before publishing';
   static CONFIRM_CLASS = 'confirm-before-publishing';
@@ -146,10 +217,10 @@ class Spec {
   static contentPages() { return Spec.PAGES.filter((p) => p.area !== ''); }
   static pagesInArea(area) { return Spec.PAGES.filter((p) => p.area === area); }
   static pageById(id) { return Spec.PAGES.find((p) => p.id === id) || null; }
-  static expectedScripts() {
-    return ['assets/site.js', 'data/map.js', 'data/marketing.js', ...Spec.contentPages().map((p) => p.dataFile)];
-  }
-  static commandFor(area) { return (area === 'bj' || area === 'ca') ? '/empathy-map' : '/marketing'; }
+  // Shells load only the shared script; site.js adds Spec.DATA_FILES and every page's data file itself.
+  static expectedScripts() { return ['assets/site.js']; }
+  static allDataFiles() { return [...Spec.DATA_FILES, ...Spec.contentPages().map((p) => p.dataFile)]; }
+  static commandFor(area) { return (area === 'av' || area === 'bj' || area === 'ca') ? '/empathy-map' : '/marketing'; }
 }
 
 class Report {
@@ -369,11 +440,14 @@ class ManifestChecks {
 }
 
 class SkillChecks {
-  static EXPECTED = ['empathy-map', 'empathy-map-ask', 'marketing'];
+  static EXPECTED = ['empathy-map', 'empathy-map-ask', 'marketing', 'practice'];
   static URL = /(https?:\/\/|\bwww\.|\b[a-z0-9-]+\.(com|io|net|org|ai|app|dev)\b)/i;
   static PROMO = /(praxeic|free-ai-employee|utm_|ai employee|sign up|subscribe|discount|pricing plan|upgrade|\bsulla\b)/i;
   static SKILLS = 'plugin/skills';
   static BROWSER_FALLBACK = 'empathy-map/browser-fallback.md';
+  static OWNER_INTERVIEW = 'empathy-map/owner-interview.md';
+  static OWNER_FILES = ['empathy-map/SKILL.md', 'marketing/SKILL.md', 'practice/SKILL.md', 'empathy-map-ask/SKILL.md'];
+  static OPENING = "Awesome. I'm going to do a deep dive on your target audience and your industry to find out exactly what drives your customers. But first I need to interview you as the business owner so I know my research is accurate. Ready for a quick interview?";
   static RESEARCH_FILES = ['empathy-map/SKILL.md', 'empathy-map/method.md', 'empathy-map/competitive.md', 'empathy-map-ask/SKILL.md', 'marketing/SKILL.md'];
   constructor(repo, report) { this.repo = repo; this.report = report; }
 
@@ -394,6 +468,27 @@ class SkillChecks {
     const packed = this.packedOutputs();
     for (const f of this.repo.files(SkillChecks.SKILLS).filter((x) => x.endsWith('.md') && !packed.has(x))) this.instructions(f);
     this.browserFallback();
+    this.ownerInterview();
+  }
+
+  /** One shared owner-interview rule: the exact opening, the 7 questions in order, every skill that starts or reads a map points to it, and no quick mode survives. */
+  ownerInterview() {
+    const r = this.report, S = SkillChecks.SKILLS, shared = `${S}/${SkillChecks.OWNER_INTERVIEW}`;
+    if (!r.check(this.repo.exists(shared), `${shared} must exist (the shared owner-interview rule)`)) return;
+    const text = this.repo.read(shared);
+    r.check(text.includes(SkillChecks.OPENING), `${shared} must give the opening message word for word`);
+    const keys = [...text.matchAll(/^\| \d \| `([a-z]+)` \|/gm)].map((m) => m[1]);
+    r.check(JSON.stringify(keys) === JSON.stringify(Spec.OWNER_KEYS), `${shared} must list the ${Spec.OWNER_KEYS.length} owner questions in order [${Spec.OWNER_KEYS.join(', ')}] (found [${keys.join(', ')}])`);
+    r.check(text.includes('## The business details (`data/business.js`)') && /one short batch/i.test(text), `${shared} must give the business details rule (prefill from the interview, one short batch)`);
+    const mk = `${S}/marketing/SKILL.md`;
+    r.check(this.repo.exists(mk) && this.repo.read(mk).includes('"The business details"'), `${mk} must point to "The business details" in owner-interview.md before writing copy`);
+    for (const f of SkillChecks.OWNER_FILES) {
+      const file = `${S}/${f}`;
+      if (r.check(this.repo.exists(file), `${file} must exist`)) r.check(this.repo.read(file).includes('owner-interview.md'), `${file} must point to owner-interview.md`);
+    }
+    for (const f of this.repo.files(S).filter((x) => x.endsWith('.md') && x !== shared)) {
+      r.check(!/10-question interview right now|short 10-question|Ready for a quick interview/i.test(this.repo.read(f)), `${f} keeps its own interview path or opening; there is no quick mode, point to owner-interview.md instead`);
+    }
   }
 
   /** Every research skill points at the one shared browser-fallback rule, and no other skill file keeps its own copy. */
@@ -540,7 +635,7 @@ class PackRoundTripChecks {
 }
 
 class SiteRenderer {
-  static PRIORITY_DATA = ['map.js', 'marketing.js'];
+  static PRIORITY_DATA = ['map.js', 'marketing.js', 'owner.js', 'business.js'];
   constructor(siteDir) { this.siteDir = siteDir; }
 
   orderedDataFiles(dataDir) {
@@ -674,7 +769,8 @@ class TextAuditor {
     r.check(!scanned.oddStraightQuotes, `${itemLabel}: odd count of straight double quotes`);
 
     if (checkBannedAndStats) {
-      const unmarked = ConfirmMarker.strip(scanned.outside);
+      // The owner's own business facts (a stated price, say) are their statements, not invented stats.
+      const unmarked = ConfirmMarker.strip(this.business ? this.business.strip(scanned.outside) : scanned.outside);
       for (const stat of TextAuditor.STATS) {
         const m = stat.re.exec(unmarked);
         r.check(!m, `${itemLabel}: contains unquoted ${stat.name} "${m && m[0]}"`);
@@ -714,6 +810,9 @@ class SidebarChecks {
       `${where}: needs ${Spec.AREAS.length} <details> groups labelled ${Spec.AREAS.map((a) => a.navHeading).join(', ')} in order`);
     const beforeGroups = navHtml.split(/<details\b/i)[0];
     r.check(/href="index\.html"/.test(beforeGroups), `${where}: Overview link must come before the area groups`);
+    const topFiles = [...beforeGroups.matchAll(/<a\b[^>]*\bhref="([^"#]+)"/g)].map((m) => m[1]);
+    const wantTop = ['index.html', ...Spec.PAGES.filter((p) => p.id === 'business' || Spec.TOP_AREAS.some((a) => a.id === p.area)).map((p) => p.file)];
+    r.check(topFiles.join() === wantTop.join(), `${where}: top links before the area groups must be exactly [${wantTop.join(', ')}] (Customer avatar right under Overview, then Business; found [${topFiles.join(', ')}])`);
     const current = [...navHtml.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*\baria-current="page"/g)].map((m) => m[1]);
     r.check(current.length === 1 && current[0] === page.file, `${where}: exactly one link, to ${page.file}, must have aria-current="page"`);
     groups.forEach((g, i) => {
@@ -757,7 +856,7 @@ class SitePageChecks {
     const scripts = [...html.matchAll(/<script\b[^>]*\bsrc="([^"]*)"[^>]*>/gi)].map((m) => m[1]);
     const expected = Spec.expectedScripts();
     const sameOrder = scripts.length === expected.length && expected.every((s, i) => scripts[i] === s);
-    r.check(sameOrder, `${label}: ${page.file} script order must match SPEC v2 (${expected.length} scripts; found ${scripts.length})`);
+    r.check(sameOrder, `${label}: ${page.file} must load only assets/site.js, which adds the data files itself (found ${scripts.length} scripts)`);
 
     const refs = [...html.matchAll(/\b(?:src|href)="([^"]*)"/gi)].map((x) => x[1]);
     r.check(refs.every((u) => !/^(https?:)?\/\//i.test(u)), `${label}: ${page.file} loads something from the network`);
@@ -822,7 +921,7 @@ class SitePageChecks {
 
       const localLinks = [...html.matchAll(/href="([^"#]+)(?:#[^"]*)?"/gi)]
         .map((x) => x[1])
-        .filter((u) => !/^https?:\/\//i.test(u) && !u.startsWith('data:'));
+        .filter((u) => !/^(?:https?:\/\/|tel:|mailto:)/i.test(u) && !u.startsWith('data:'));
       r.check(
         localLinks.every((u) => expectedFiles.includes(u) || u === 'landing.html'),
         `${label}: ${page.file} has a broken local link (${localLinks.filter((u) => !expectedFiles.includes(u) && u !== 'landing.html').join(', ')})`
@@ -835,6 +934,43 @@ class SitePageChecks {
 
 class TemplateChecks {
   static TEMPLATE = 'template-src/site-template';
+  static MARKER = `[${Spec.CONFIRM_LABEL}: four-week trial <b>x</b>]`;
+
+  /** A small bj-05 + mc-landing fixture with every short placeholder a sales page can hold. */
+  static landingFixture() {
+    const marker = TemplateChecks.MARKER;
+    return [
+      `EmpathyMap.page(${JSON.stringify({
+        id: 'bj-05', built: '2026-12-27', source: 'research', statement: { text: 'Owners find out late.', flag: '' },
+        quotes: [{ id: 'Q01', text: 'I found out in the fall.', url: 'https://example.com/a', platform: 'Forum', author: 'owner', voice: 'prospect', date: '2026-12-27' }],
+        quoteRefs: [], answerKeys: [], explore: [{ text: 'Angle.', quoteRefs: [] }], blocks: [], notes: []
+      })});`,
+      `EmpathyMap.page(${JSON.stringify({
+        id: 'mc-landing', built: '2026-12-28', source: 'derived', statement: { text: `Offer. ${marker}`, flag: 'inference' },
+        quotes: [], quoteRefs: ['bj-05 Q01'], answerKeys: [], explore: [{ text: 'Angle.', quoteRefs: [] }], blocks: [], notes: [],
+        landing: {
+          headline: 'Now you can know every Monday even if books happen late',
+          subhead: 'So that you can rest without guessing.',
+          opener: { paragraphs: [{ text: 'One owner said "I found out in the fall."', quoteRefs: ['bj-05 Q01'] }, { text: 'You want calm Mondays.', quoteRefs: [] }], pullQuotes: [{ intro: 'As one owner put it:', text: 'I found out in the fall.', who: 'A coffee shop owner', quoteRef: 'bj-05 Q01' }] },
+          cost: { subhead: 'You should not have to choose between the shop and your pay', paragraphs: [{ text: 'Waiting hurts.', quoteRefs: ['bj-05 Q01'] }] },
+          marketGap: { paragraphs: [{ text: 'Reports look back.', quoteRefs: ['bj-05 Q01'] }] },
+          betterWay: { subhead: "There's a better way.", paragraphs: [{ text: 'One plain note.', quoteRefs: [] }], imagine: [{ text: 'Imagine calm Mondays.', quoteRefs: [] }] },
+          clarity: { name: 'The Monday note', tagline: 'Plain words every Monday.', paragraphs: [{ text: 'Built for one shop.', quoteRefs: [] }], perfectFor: ['one-shop owners'] },
+          benefits: [{ text: 'Know where you stand', aside: 'without spreadsheets', quoteRefs: ['bj-05 Q01'], flag: '' }],
+          valueStack: { title: 'Everything inside', recapLead: 'Ready for the Monday note?', finalLead: 'Start below.', items: [{ item: 'Weekly note', elsewhere: '[What others charge]' }], elsewhereTotal: '[Total value]', yourPrice: '[Your price]' },
+          features: { subhead: 'What arrives each week', items: [{ name: 'Plain summary', description: 'Three clear lines.' }], result: 'At the end of the week you know.' },
+          plan: { subhead: 'How it works', steps: [{ text: 'Tell us about your shop.' }, { text: 'Connect read-only.' }, { text: 'Read Monday morning.' }] },
+          guarantee: { paragraphs: [{ text: '[Your guarantee]' }] },
+          faq: [{ stage: 'Problem Aware', question: 'Do I need a new app?', answer: 'No.', quoteRefs: ['bj-05 Q01'], flag: '' }],
+          letter: { from: '[Your name], [Your city]', paragraphs: [{ text: 'Ready to start?' }], signoff: '[Your name], [Your title]' },
+          cta: { button: 'YES! I want my Monday note' },
+          form: { fields: [{ name: 'email', label: 'Email', type: 'email' }], button: 'YES! I want my Monday note' },
+          connectNote: 'Connect it.',
+          beforePublish: ['Replace [Your price] with your real price.']
+        }
+      })});`
+    ].join('\n');
+  }
   constructor(repo, report) {
     this.repo = repo;
     this.report = report;
@@ -858,6 +994,9 @@ class TemplateChecks {
     if (htmlByPage) this.checkUnbuiltPages(htmlByPage);
     this.checkEscaping(t);
     this.checkVoiceAndConfirm(t, ctx);
+    new AvatarTemplateChecks(this.repo, this.report).run(t);
+    new PerspectiveTemplateChecks(this.repo, this.report).run(t);
+    new BusinessTemplateChecks(this.repo, this.report).run(t);
   }
 
   checkOfflineAssets(t) {
@@ -898,10 +1037,10 @@ class TemplateChecks {
     const hasCore = r.check(Boolean(kit && store), 'site.js must expose EmpathySiteKit and EmpathyMap');
     if (!hasCore) return false;
 
-    for (const fn of ['overview', 'marketing', 'page']) {
+    for (const fn of ['overview', 'marketing', 'owner', 'business', 'page']) {
       r.check(typeof store[fn] === 'function', `EmpathyMap.${fn} must be a function`);
     }
-    for (const cls of ['MapStore', 'EmpathySite', 'LandingPage', 'Html']) {
+    for (const cls of ['MapStore', 'EmpathySite', 'LandingPage', 'Html', 'BusinessInfo']) {
       r.check(typeof kit[cls] === 'function', `EmpathySiteKit.${cls} must be exported`);
     }
     r.check(
@@ -924,10 +1063,18 @@ class TemplateChecks {
         return g && g.id === p.id && g.area === p.area && g.file === p.file && g.title === p.title && g.question === p.question && (!p.area || g.dataFile === p.dataFile);
       });
     r.check(pagesOk, `EmpathySiteKit.PAGES must match overview + ${Spec.contentPages().length} SPEC v2 pages in table order`);
+    r.check(JSON.stringify(kit.AVATAR_SECTIONS) === JSON.stringify(Spec.AVATAR_SECTIONS) && JSON.stringify(kit.LIKELIHOODS) === JSON.stringify(Spec.LIKELIHOODS) &&
+      JSON.stringify(kit.TOP_AREAS) === JSON.stringify(Spec.TOP_AREAS),
+      'EmpathySiteKit.AVATAR_SECTIONS, LIKELIHOODS and TOP_AREAS must match the Customer avatar spec in scripts/validate.mjs');
     r.check(Array.isArray(kit.POST_FORMATS) && kit.POST_FORMATS.length === Spec.POST_FORMATS.length &&
       Spec.POST_FORMATS.every((f, i) => kit.POST_FORMATS[i] && kit.POST_FORMATS[i].id === f.id && String(kit.POST_FORMATS[i].title || '').trim() &&
         Array.isArray(kit.POST_FORMATS[i].parts) && kit.POST_FORMATS[i].parts.join() === f.parts.join()),
       `EmpathySiteKit.POST_FORMATS must list the ${Spec.POST_FORMATS.length} post formats with their parts in order`);
+    r.check(JSON.stringify(kit.DATA_FILES) === JSON.stringify(Spec.DATA_FILES) && JSON.stringify(kit.OWNER_KEYS) === JSON.stringify(Spec.OWNER_KEYS) &&
+      JSON.stringify(kit.PERSPECTIVE_AREAS) === JSON.stringify(Spec.PERSPECTIVE_AREAS) && JSON.stringify(kit.VERDICTS) === JSON.stringify(Spec.VERDICTS),
+      'EmpathySiteKit.DATA_FILES, OWNER_KEYS, PERSPECTIVE_AREAS and VERDICTS must match the owner interview spec in scripts/validate.mjs');
+    r.check(JSON.stringify(kit.BUSINESS_FIELDS) === JSON.stringify(Spec.BUSINESS_FIELDS) && kit.BusinessInfo && JSON.stringify(kit.BusinessInfo.FILLS) === JSON.stringify(BusinessFacts.FILLS),
+      'EmpathySiteKit.BUSINESS_FIELDS and BusinessInfo.FILLS must match the Business page spec in scripts/validate.mjs');
     return pagesOk;
   }
 
@@ -947,38 +1094,8 @@ class TemplateChecks {
     const kit = ctx.EmpathySiteKit;
     r.check(Array.isArray(kit.VOICES) && kit.VOICES.length === Spec.VOICES.length && Spec.VOICES.every((v, i) => kit.VOICES[i] === v),
       `EmpathySiteKit.VOICES must be [${Spec.VOICES.join(', ')}]`);
-    const marker = `[${Spec.CONFIRM_LABEL}: four-week trial <b>x</b>]`;
-    const fixture = [
-      `EmpathyMap.page(${JSON.stringify({
-        id: 'bj-05', built: '2026-12-27', source: 'research', statement: { text: 'Owners find out late.', flag: '' },
-        quotes: [{ id: 'Q01', text: 'I found out in the fall.', url: 'https://example.com/a', platform: 'Forum', author: 'owner', voice: 'prospect', date: '2026-12-27' }],
-        quoteRefs: [], answerKeys: [], explore: [{ text: 'Angle.', quoteRefs: [] }], blocks: [], notes: []
-      })});`,
-      `EmpathyMap.page(${JSON.stringify({
-        id: 'mc-landing', built: '2026-12-28', source: 'derived', statement: { text: `Offer. ${marker}`, flag: 'inference' },
-        quotes: [], quoteRefs: ['bj-05 Q01'], answerKeys: [], explore: [{ text: 'Angle.', quoteRefs: [] }], blocks: [], notes: [],
-        landing: {
-          headline: 'Now you can know every Monday even if books happen late',
-          subhead: 'So that you can rest without guessing.',
-          opener: { paragraphs: [{ text: 'One owner said "I found out in the fall."', quoteRefs: ['bj-05 Q01'] }, { text: 'You want calm Mondays.', quoteRefs: [] }], pullQuotes: [{ intro: 'As one owner put it:', text: 'I found out in the fall.', who: 'A coffee shop owner', quoteRef: 'bj-05 Q01' }] },
-          cost: { subhead: 'You should not have to choose between the shop and your pay', paragraphs: [{ text: 'Waiting hurts.', quoteRefs: ['bj-05 Q01'] }] },
-          marketGap: { paragraphs: [{ text: 'Reports look back.', quoteRefs: ['bj-05 Q01'] }] },
-          betterWay: { subhead: "There's a better way.", paragraphs: [{ text: 'One plain note.', quoteRefs: [] }], imagine: [{ text: 'Imagine calm Mondays.', quoteRefs: [] }] },
-          clarity: { name: 'The Monday note', tagline: 'Plain words every Monday.', paragraphs: [{ text: 'Built for one shop.', quoteRefs: [] }], perfectFor: ['one-shop owners'] },
-          benefits: [{ text: 'Know where you stand', aside: 'without spreadsheets', quoteRefs: ['bj-05 Q01'], flag: '' }],
-          valueStack: { title: 'Everything inside', recapLead: 'Ready for the Monday note?', finalLead: 'Start below.', items: [{ item: 'Weekly note', elsewhere: '[What others charge]' }], elsewhereTotal: '[Total value]', yourPrice: '[Your price]' },
-          features: { subhead: 'What arrives each week', items: [{ name: 'Plain summary', description: 'Three clear lines.' }], result: 'At the end of the week you know.' },
-          plan: { subhead: 'How it works', steps: [{ text: 'Tell us about your shop.' }, { text: 'Connect read-only.' }, { text: 'Read Monday morning.' }] },
-          guarantee: { paragraphs: [{ text: '[Your guarantee]' }] },
-          faq: [{ stage: 'Problem Aware', question: 'Do I need a new app?', answer: 'No.', quoteRefs: ['bj-05 Q01'], flag: '' }],
-          letter: { from: '[Your name], [Your city]', paragraphs: [{ text: 'Ready to start?' }], signoff: '[Your name], [Your title]' },
-          cta: { button: 'YES! I want my Monday note' },
-          form: { fields: [{ name: 'email', label: 'Email', type: 'email' }], button: 'YES! I want my Monday note' },
-          connectNote: 'Connect it.',
-          beforePublish: ['Replace [Your price] with your real price.']
-        }
-      })});`
-    ].join('\n');
+    const marker = TemplateChecks.MARKER;
+    const fixture = TemplateChecks.landingFixture();
     const fx = new SiteRenderer(this.repo.path(t)).load(fixture);
     const site = new fx.EmpathySiteKit.EmpathySite(fx.EmpathyMap, {});
     const span = `class="${Spec.CONFIRM_CLASS}"`;
@@ -1061,19 +1178,475 @@ class TemplateChecks {
   }
 }
 
+/**
+ * Functional checks for the Customer avatar: a complete fixture renders every section (likelihood chips, Public data voice,
+ * at-a-glance summary, anchors, Overview card) and passes the data checks, and each broken variant is refused.
+ */
+class AvatarTemplateChecks {
+  constructor(repo, report) { this.repo = repo; this.report = report; }
+
+  quote(id, text, url, voice, context) {
+    return { id, text, url, platform: voice === 'data' ? 'Public statistics' : 'Forum', author: voice === 'data' ? '' : 'owner', voice, date: '2026-12-27', context, fingerprint: QuoteFingerprint.compute(text, url) };
+  }
+
+  bjPage() {
+    return {
+      id: 'bj-05', built: '2026-12-27', source: 'research', statement: { text: 'Owners find out late.', flag: '' },
+      quotes: [this.quote('Q01', 'I found out in the fall that I had been losing money all summer.', 'https://example.com/a', 'prospect', '')],
+      quoteRefs: [], answerKeys: [], explore: [{ text: 'Angle.', quoteRefs: [] }], blocks: [], notes: []
+    };
+  }
+
+  /** A complete, valid avatar built from the spec. Likelihoods rotate so every chip style renders. */
+  avatar(type = 'business') {
+    const refs = ['bj-05 Q01'];
+    const blocks = Spec.AVATAR_SECTIONS.map((sec) => {
+      if (type === 'household' && sec.household) return { type: 'text', heading: sec.heading, text: 'Skipped: the buyers are households, not businesses, so there is no industry to profile.', flag: '' };
+      if (sec.type === 'fields') return { type: 'fields', heading: sec.heading, items: sec.labels.map((label) => ({ label, text: `${label} for this buyer.`, flag: 'estimate', quoteRefs: [] })) };
+      if (sec.type === 'steps') return { type: 'steps', heading: sec.heading, items: ['Morning', 'Midday', 'Evening'].map((label) => ({ label, text: `${label} on shift.`, flag: 'inference', quoteRefs: refs })) };
+      const tags = sec.tags || ['A tool they already pay for'];
+      return { type: 'list', heading: sec.heading, items: tags.map((tag, i) => ({ tag, text: `Why ${tag} fits.`, likelihood: sec.tags ? Spec.LIKELIHOODS[i % 3] : undefined, flag: 'inference', quoteRefs: refs })) };
+    });
+    const fin = blocks.find((b) => b.heading === 'Financial picture');
+    fin.items[0] = { label: 'Gross', text: 'Typical sales are "$1.2 million" a year for the category.', flag: '', quoteRefs: ['av-01 Q01'] };
+    return {
+      id: Spec.AVATAR_ID, built: '2026-12-27', source: 'research', audienceType: type,
+      statement: { text: 'A one-shop owner who finds out late and decides with a spouse.', flag: 'inference' },
+      quotes: [this.quote('Q01', 'Median annual sales were $1.2 million in the latest survey.', 'https://example.org/survey', 'data', 'Annual industry survey, 2025 edition')],
+      quoteRefs: refs, answerKeys: [], explore: [{ text: 'Second-shop owners.', quoteRefs: [] }], blocks, notes: []
+    };
+  }
+
+  load(t, pages) {
+    return new SiteRenderer(this.repo.path(t)).load(pages.map((d) => `EmpathyMap.page(${JSON.stringify(d)});`).join('\n'));
+  }
+
+  /** Runs the page data checks on one avatar fixture and returns the failure messages. */
+  failures(t, avatar, extraPages = []) {
+    const sub = new Report();
+    const checks = new PageDataChecks(sub, new QuotePhraseScanner());
+    const ctx = this.load(t, [this.bjPage(), avatar, ...extraPages]);
+    const pages = ctx.EmpathyMap.pages;
+    const quoteIndex = checks.buildQuoteIndex(pages, 'fixture');
+    const html = new ctx.EmpathySiteKit.EmpathySite(ctx.EmpathyMap, {}).render(Spec.AVATAR_ID);
+    checks.checkPage(Spec.pageById(Spec.AVATAR_ID), pages[Spec.AVATAR_ID], { label: 'fixture', quoteIndex, renderedHtml: html });
+    for (const extra of extraPages) checks.checkPage(Spec.pageById(extra.id), pages[extra.id], { label: 'fixture', quoteIndex });
+    return sub.errors;
+  }
+
+  refuses(t, label, mutate, expect) {
+    const d = this.avatar();
+    mutate(d);
+    const errs = this.failures(t, d);
+    this.report.check(errs.some((e) => e.includes(expect)), `template avatar check: ${label} must be refused with "${expect}" (got ${errs.length ? errs.join(' | ') : 'no failure'})`);
+  }
+
+  /** A shell from before the avatar (no data/av-01.js, data/owner.js or data/business.js script) must still load the avatar data and show its link once site.js is refreshed;
+      a current shell lists only assets/site.js and must get every data file added. */
+  checkOlderShell(t) {
+    const older = ['assets/site.js', 'data/map.js', 'data/marketing.js', ...Spec.contentPages().filter((p) => p.id !== Spec.AVATAR_ID).map((p) => p.dataFile)];
+    const want = ['data/owner.js', 'data/business.js', 'data/av-01.js'];
+    const got = this.shellLoad(t, older);
+    this.report.check(JSON.stringify(got.added) === JSON.stringify(want), `template: on an older shell site.js must add exactly [${want.join(', ')}] (added [${got.added.join(', ')}])`);
+    this.report.check(got.html.includes('href="avatar.html"') && got.hasAvatar, 'template: an older shell must render the Customer avatar link and load its data');
+    this.report.check(got.html.includes('href="business.html"'), 'template: an older shell must render the Business link once site.js is refreshed');
+    const current = this.shellLoad(t, ['assets/site.js']);
+    this.report.check(JSON.stringify(current.added) === JSON.stringify(Spec.allDataFiles()) && current.ordered,
+      `template: a shell that loads only assets/site.js must get all ${Spec.allDataFiles().length} data files added in order, not async (added ${current.added.length})`);
+  }
+
+  shellLoad(t, listed) {
+    const avatar = JSON.stringify(this.avatar());
+    const added = [];
+    let ordered = true;
+    let ready = null;
+    const app = { innerHTML: '' };
+    const doc = {
+      title: '',
+      body: { getAttribute: () => 'bj-05', appendChild: (el) => { added.push(el.src); if (el.async !== false) ordered = false; if (el.src === 'data/av-01.js') vm.runInContext(`EmpathyMap.page(${avatar});`, ctx); el.onload(); } },
+      addEventListener: (name, fn) => { if (name === 'DOMContentLoaded') ready = fn; },
+      querySelectorAll: (sel) => (sel === 'script[src]' ? listed.map((src) => ({ getAttribute: () => src })) : []),
+      querySelector: () => null,
+      createElement: () => ({}),
+      getElementById: (id) => (id === 'app' ? app : null)
+    };
+    const ctx = { console, document: doc, location: { hash: '' } };
+    ctx.globalThis = ctx;
+    vm.createContext(ctx);
+    vm.runInContext(this.repo.read(`${t}/assets/site.js`), ctx, { filename: 'assets/site.js' });
+    if (ready) ready();
+    return { added, ordered, html: app.innerHTML, hasAvatar: Boolean(ctx.EmpathyMap.getPage(Spec.AVATAR_ID)) };
+  }
+
+  run(t) {
+    const r = this.report;
+    const good = this.avatar();
+    const ctx = this.load(t, [this.bjPage(), good]);
+    const site = new ctx.EmpathySiteKit.EmpathySite(ctx.EmpathyMap, {});
+    const html = site.render(Spec.AVATAR_ID);
+    for (const sec of Spec.AVATAR_SECTIONS) {
+      r.check(html.includes(`id="av-${sec.heading.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}"`) && html.includes(HtmlUtils.escape(sec.heading)),
+        `template: avatar page must render section "${sec.heading}" with its own anchor`);
+    }
+    for (const lvl of Spec.LIKELIHOODS) r.check(html.includes(`likelihood-${lvl}">Likely: ${lvl}`), `template: avatar list items must show a "Likely: ${lvl}" chip`);
+    r.check(html.includes('voice-data">Public data'), 'template: a data quote must be labelled "Public data"');
+    r.check(html.includes('Most likely, at a glance') && html.includes('Audience: businesses'), 'template: avatar page must open with the at-a-glance summary and the audience type');
+    const flat = HtmlUtils.collapse(html);
+    r.check(flat.indexOf('Personality (DISC)') !== -1 && flat.indexOf('Personality (DISC)') < flat.indexOf('The evidence'), 'template: avatar sections must come before the evidence they cite');
+    const overview = site.render('overview');
+    r.check(/class="card overview-area overview-avatar"[\s\S]*href="avatar\.html"/.test(overview) && overview.includes('decides with a spouse'), 'template: Overview must show the Customer avatar card with its statement and link');
+    r.check(overview.indexOf('overview-avatar') < overview.indexOf('id="area-bj"'), 'template: the Customer avatar card must sit above the four area summaries on the Overview');
+
+    const okErrs = this.failures(t, good);
+    r.check(okErrs.length === 0, `template avatar check: a complete business avatar must pass (got ${okErrs.join(' | ')})`);
+    const homeErrs = this.failures(t, this.avatar('household'));
+    r.check(homeErrs.length === 0, `template avatar check: a complete household avatar must pass (got ${homeErrs.join(' | ')})`);
+
+    const sec = (d, heading) => d.blocks.find((b) => b.heading === heading);
+    this.refuses(t, 'a missing DISC style', (d) => { sec(d, 'Personality (DISC)').items.pop(); }, 'needs one item per tag [D, I, S, C]');
+    this.refuses(t, 'a made-up likelihood', (d) => { sec(d, 'Likely objections').items[0].likelihood = 'maybe'; }, 'likelihood must be one of');
+    this.refuses(t, 'an unflagged likelihood', (d) => { sec(d, 'Likely trust walls').items[0].flag = ''; }, 'a likelihood is a judgment');
+    this.refuses(t, 'an unquoted dollar figure stated as fact', (d) => { sec(d, 'Financial picture').items[1] = { label: 'After payroll or tax', text: 'About $4,000 a month.', flag: '', quoteRefs: ['bj-05 Q01'] }; }, 'unquoted dollar amount');
+    this.refuses(t, 'a guess with no quote and no flag', (d) => { sec(d, 'Demographics').items[0].flag = ''; }, 'never present a guess as fact');
+    this.refuses(t, 'a business avatar without the industry section', (d) => { d.blocks = d.blocks.filter((b) => b.heading !== 'Industry avatar'); }, 'heading exactly "Industry avatar"');
+    this.refuses(t, 'a household avatar that keeps industry fields', (d) => { d.audienceType = 'household'; }, 'requires a text block with heading exactly "Industry avatar"');
+    this.refuses(t, 'sections out of order', (d) => { d.blocks.reverse(); }, 'must come after the sections before it');
+    this.refuses(t, 'wrong field labels', (d) => { sec(d, 'Geographics').items[0].label = 'Country'; }, 'fields labels must be exactly [Where, Setting, Local factors]');
+    this.refuses(t, 'an avatar that ignores the Buyer\'s Journey', (d) => { d.quoteRefs = []; d.blocks.forEach((b) => (b.items || []).forEach((i) => { i.quoteRefs = (i.quoteRefs || []).filter((x) => !x.startsWith('bj-')); if (!i.quoteRefs.length && !i.flag) i.flag = 'estimate'; })); }, 'must cite existing Buyer\'s Journey quotes');
+    this.refuses(t, 'a missing audience type', (d) => { delete d.audienceType; }, 'audienceType must be "business" or "household"');
+    this.refuses(t, 'a data quote without its publication', (d) => { d.quotes[0].context = ''; }, 'needs context naming the publication');
+    this.checkOlderShell(t);
+    const bjData = this.bjPage();
+    bjData.id = 'bj-06';
+    bjData.quotes = [this.quote('Q01', 'Median annual sales were $1.2 million in the latest survey.', 'https://example.org/survey', 'data', 'Survey')];
+    const bjErrs = this.failures(t, good, [bjData]);
+    r.check(bjErrs.some((e) => e.includes('bj-06 quote Q01: voice must be one of [buyer, prospect]')), 'template avatar check: "data" voice must be refused outside the Customer avatar');
+  }
+}
+
+/** Template fixtures for the owner interview and the three perspectives: a complete page passes, and each broken rule is refused. */
+class PerspectiveTemplateChecks {
+  constructor(repo, report) { this.repo = repo; this.report = report; this.avatar = new AvatarTemplateChecks(repo, report); }
+
+  owner() {
+    const answers = Spec.OWNER_KEYS.map((key) => ({ key, question: `Owner question about ${key}?`, answer: `Owner answer about ${key}.`, skipped: false }));
+    answers.find((a) => a.key === 'obstacle').answer = 'They hate bookkeeping and never know if they made money.';
+    return { business: 'Sample Shop Check', created: '2026-12-29', answers };
+  }
+
+  caPage() {
+    const q = (id, text, voice) => Object.assign(this.avatar.quote(id, text, `https://example.com/${id}`, voice, ''), { platform: 'Competitor website' });
+    return { id: 'ca-03', built: '2026-12-29', source: 'research', statement: { text: 'Competitors sell speed.', flag: '' },
+      quotes: [q('Q01', 'Waiting on the numbers is costing you margin', 'competitor'), q('Q02', 'I switched because the reports were late.', 'buyer')],
+      quoteRefs: [], answerKeys: [], explore: [{ text: 'Angle.', quoteRefs: [] }], blocks: [], notes: [] };
+  }
+
+  bjPage() {
+    return Object.assign(this.avatar.bjPage(), {
+      ownerView: { text: 'You said they "hate bookkeeping" and never know if they made money.', answerKeys: ['obstacle'] },
+      competitorView: { text: 'Competitors frame it as slow numbers (ca-03 Q01).', quoteRefs: ['ca-03 Q01'], flag: '' },
+      confirmation: {
+        competitors: { verdict: 'confirm', text: 'Competitors and owners agree the numbers come too late (bj-05 Q01).' },
+        owner: { verdict: 'partial', text: 'You named the bookkeeping chore; the audience talks about finding out late.' }
+      }
+    });
+  }
+
+  failures(t, bj, owner = this.owner(), withRender = false) {
+    const sub = new Report();
+    const ctx = new SiteRenderer(this.repo.path(t)).load([`EmpathyMap.owner(${JSON.stringify(owner)});`, ...[this.caPage(), bj].map((d) => `EmpathyMap.page(${JSON.stringify(d)});`)].join('\n'));
+    const pc = new PerspectiveChecks(sub, new QuotePhraseScanner());
+    const info = pc.checkOwner('fixture', ctx.EmpathyMap.ownerData);
+    const checks = new PageDataChecks(sub, new QuotePhraseScanner());
+    const quoteIndex = checks.buildQuoteIndex(ctx.EmpathyMap.pages, 'fixture');
+    const html = withRender ? new ctx.EmpathySiteKit.EmpathySite(ctx.EmpathyMap, {}).render('bj-05') : null;
+    checks.checkPage(Spec.pageById('bj-05'), ctx.EmpathyMap.pages['bj-05'], { label: 'fixture', quoteIndex, owner: info, renderedHtml: html });
+    return { errors: sub.errors, html };
+  }
+
+  refuses(t, label, mutate, expect, mutateOwner) {
+    const bj = this.bjPage();
+    const owner = this.owner();
+    if (mutate) mutate(bj);
+    if (mutateOwner) mutateOwner(owner);
+    const errs = this.failures(t, bj, owner).errors;
+    this.report.check(errs.some((e) => e.includes(expect)), `template perspective check: ${label} must be refused with "${expect}" (got ${errs.length ? errs.join(' | ') : 'no failure'})`);
+  }
+
+  run(t) {
+    const r = this.report;
+    const good = this.failures(t, this.bjPage(), this.owner(), true);
+    r.check(good.errors.length === 0, `template perspective check: a complete page must pass (got ${good.errors.join(' | ')})`);
+    const flat = HtmlUtils.collapse(good.html || '');
+    r.check(flat.includes('Owner answer about') === false && flat.includes('They hate bookkeeping'), 'template: What you said must show the owner answers behind the page');
+    r.check(flat.includes('From Hooks and angles') && flat.includes('voice-competitor'), 'template: What your competitors say must render the cited competitor quote cards with their source');
+    const old = new SiteRenderer(this.repo.path(t)).load(`EmpathyMap.page(${JSON.stringify(this.avatar.bjPage())});`);
+    const oldHtml = new old.EmpathySiteKit.EmpathySite(old.EmpathyMap, {}).render('bj-05');
+    r.check(!oldHtml.includes('What you said') && oldHtml.includes('The evidence'), 'template: an older page without the perspectives must render as before');
+
+    this.refuses(t, 'a page with no owner view', (d) => { delete d.ownerView; }, 'ownerView.text must be non-empty');
+    this.refuses(t, 'an owner view that cites a quote as evidence', (d) => { d.ownerView.text += ' (bj-05 Q01)'; }, "owner's view, never evidence");
+    this.refuses(t, 'an owner view from an unknown answer', (d) => { d.ownerView.answerKeys = ['budget']; }, 'answerKey "budget" is not in data/owner.js');
+    this.refuses(t, 'owner words the owner never said', (d) => { d.ownerView.text = 'You said they "love spreadsheets".'; }, 'quoted phrase "love spreadsheets"');
+    this.refuses(t, 'a buyer quote passed off as a competitor line', (d) => { d.competitorView.quoteRefs = ['ca-03 Q02']; }, 'must be a competitor-voice quote on a ca-* page');
+    this.refuses(t, 'an audience quote passed off as a competitor line', (d) => { d.competitorView.quoteRefs = ['bj-05 Q01']; }, 'must be a competitor-voice quote on a ca-* page');
+    this.refuses(t, 'a competitor view with no competitor quote', (d) => { d.competitorView.quoteRefs = []; d.competitorView.text = 'Competitors frame it as slow numbers.'; }, 'needs at least one ca-* competitor quote');
+    this.refuses(t, 'a "silent" verdict that still cites competitors', (d) => { d.confirmation.competitors.verdict = 'silent'; }, 'competitorView.quoteRefs must be empty');
+    this.refuses(t, 'competitor words not in the cited quote', (d) => { d.competitorView.text = 'Competitors promise "instant books".'; }, 'quoted phrase "instant books"');
+    this.refuses(t, 'a made-up verdict', (d) => { d.confirmation.owner.verdict = 'maybe'; }, 'confirmation.owner.verdict must be one of');
+    this.refuses(t, 'a missing confirmation line', (d) => { d.confirmation.competitors.text = ''; }, 'confirmation.competitors.text must be non-empty');
+    this.refuses(t, 'a match verdict on a skipped answer', null, 'verdict must be "not-said"', (o) => { const a = o.answers.find((x) => x.key === 'obstacle'); a.answer = ''; a.skipped = true; });
+    this.refuses(t, 'owner answers out of order', null, 'answers must be the 7 interview keys in order', (o) => { o.answers.reverse(); });
+  }
+}
+
 /** landing.html flows through the major sales-letter beats in top-to-bottom order without per-step card chrome or data-ppd markers. */
+/** The owner's business facts (data/business.js) as the validator reads them, independent of site.js: values, safe links, and which short placeholders they fill. */
+class BusinessFacts {
+  static META_KEYS = ['skipped', 'asked', 'updated', 'note'];
+  static FILLS = {
+    'company': 'name', 'your business': 'name', 'your business name': 'name', 'your name': 'ownerName', 'your title': 'ownerTitle',
+    'your city': 'city', 'your price': 'offerPrice', 'your guarantee': 'guarantee', 'your phone': 'phone', 'your email': 'email',
+    'your website': 'website', 'your hours': 'hours', 'your service area': 'serviceArea', 'your qualifications': 'license',
+    'your offer': 'offerName', 'your booking link': 'bookingUrl'
+  };
+  static PHONE = /^\+?[0-9(][0-9 ().-]{5,22}[0-9](?:\s*(?:ext\.?|x)\s*\d{1,6})?$/i;
+  static EMAIL = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/;
+
+  constructor(data) { this.data = data && typeof data === 'object' && !Array.isArray(data) ? data : {}; }
+  ready() { return Boolean(this.get('name')); }
+  get(key) { return typeof this.data[key] === 'string' ? this.data[key].trim() : ''; }
+  url(key) { return /^https?:\/\/\S+$/i.test(this.get(key)) ? this.get(key) : ''; }
+  social() { return (Array.isArray(this.data.social) ? this.data.social : []).filter((x) => x && typeof x === 'object' && /^https?:\/\/\S+$/i.test(String(x.url || '').trim())); }
+  urls() { return new Set([this.url('website'), this.url('landingUrl'), this.url('bookingUrl'), ...this.social().map((x) => String(x.url).trim())].filter(Boolean)); }
+  tel() {
+    const digits = this.get('phone').replace(/[^0-9+]/g, '');
+    return digits.replace(/\D/g, '').length >= 3 ? `tel:${digits}` : '';
+  }
+  mailto() { return BusinessFacts.EMAIL.test(this.get('email')) ? `mailto:${this.get('email')}` : ''; }
+  actionHref() { return this.url('bookingUrl') || this.url('landingUrl') || '#get-started'; }
+  hasChannel() { return Boolean(this.url('bookingUrl') || this.url('landingUrl') || this.tel() || this.mailto()); }
+  path(key) {
+    const v = this.get(key);
+    return v && !/^[a-z][a-z0-9+.-]*:|^\/|(?:^|\/)\.\.(?:\/|$)/i.test(v) ? v : '';
+  }
+  /** A short placeholder this business can fill (the field is known and given). */
+  fills(token) {
+    const key = BusinessFacts.FILLS[String(token || '').replace(/^\[|\]$/g, '').trim().toLowerCase()];
+    return Boolean(key && this.get(key));
+  }
+  /** Every fact the owner gave, as plain strings: these are owner statements, so the sales page may state them. */
+  values() {
+    const out = Spec.BUSINESS_FIELDS.filter((f) => f.type !== 'links').map((f) => this.get(f.key)).filter(Boolean);
+    for (const x of this.social()) out.push(String(x.label || '').trim(), String(x.url).trim());
+    return out.filter(Boolean).sort((a, b) => b.length - a.length);
+  }
+  /** Removes the owner's own facts from text before claim, price and commitment scans. */
+  strip(text) {
+    let out = String(text == null ? '' : text);
+    for (const v of this.values()) out = out.split(v).join(' ');
+    return out;
+  }
+
+  /** The same for rendered HTML, where the facts appear escaped. */
+  stripHtml(html) {
+    let out = String(html == null ? '' : html);
+    for (const v of this.values()) out = out.split(HtmlUtils.escape(v)).join(' ').split(v).join(' ');
+    return out;
+  }
+}
+
+/** data/business.js shape, its BUSINESS.md mirror, the rendered Business page, and the business details on every copy page. */
+class BusinessChecks {
+  constructor(report, scanner) { this.report = report; this.scanner = scanner; }
+
+  checkData(label, d) {
+    const r = this.report, where = `${label}: data/business.js`;
+    if (!r.check(Boolean(d && typeof d === 'object' && !Array.isArray(d)), `${where} must call EmpathyMap.business({...})`)) return new BusinessFacts({});
+    const facts = new BusinessFacts(d);
+    const keys = Spec.BUSINESS_FIELDS.map((f) => f.key);
+    r.check(facts.ready(), `${where}: name (the business name) must be non-empty`);
+    for (const k of Object.keys(d)) r.check(keys.includes(k) || BusinessFacts.META_KEYS.includes(k), `${where}: unknown field "${k}"`);
+    for (const k of ['updated', 'asked']) {
+      if (d[k] != null && d[k] !== '') r.check(/^\d{4}-\d{2}-\d{2}$/.test(String(d[k])), `${where}: ${k} must be YYYY-MM-DD`);
+    }
+    if (d.asked) {
+      const missing = keys.filter((k) => !(k in d));
+      r.check(missing.length === 0, `${where}: the missing details were asked on ${d.asked}, so every field must be saved (given, or "" and skipped); missing [${missing.join(', ')}]`);
+    }
+    const skipped = Array.isArray(d.skipped) ? d.skipped : [];
+    r.check(d.skipped == null || Array.isArray(d.skipped), `${where}: skipped must be an array of field keys`);
+    for (const k of skipped) r.check(keys.includes(k) && !facts.get(k) && !(k === 'social' && facts.social().length), `${where}: skipped "${k}" must be a known field with no value`);
+    for (const f of Spec.BUSINESS_FIELDS) {
+      const v = d[f.key];
+      if (v == null) continue;
+      if (f.type === 'links') {
+        if (!r.check(Array.isArray(v), `${where}: social must be an array of { label, url }`)) continue;
+        v.forEach((x, i) => r.check(Boolean(x && typeof x === 'object' && String(x.label || '').trim() && /^https?:\/\/\S+$/i.test(String(x.url || '').trim())),
+          `${where}: social[${i}] needs a label and an http(s) url`));
+        continue;
+      }
+      if (!r.check(typeof v === 'string', `${where}: ${f.key} must be a string`)) continue;
+      const t = v.trim();
+      r.check(!/[<>]/.test(t) && !/\[[^\[\]]*\]/.test(t), `${where}: ${f.key} must be plain text in the owner's words, with no HTML or [placeholder]`);
+      if (!t) continue;
+      if (f.type === 'url') r.check(Boolean(facts.url(f.key)), `${where}: ${f.key} must be an http(s) address`);
+      if (f.type === 'tel') r.check(BusinessFacts.PHONE.test(t), `${where}: phone "${t}" must be a phone number`);
+      if (f.type === 'email') r.check(BusinessFacts.EMAIL.test(t), `${where}: email "${t}" must be an email address`);
+      if (f.type === 'path') r.check(Boolean(facts.path(f.key)), `${where}: ${f.key} must be a local file path inside the site (no http, no leading slash, no ..)`);
+    }
+    return facts;
+  }
+
+  checkMirror(label, md, facts) {
+    const r = this.report;
+    if (!r.check(md != null, `${label}: BUSINESS.md (the plain-text mirror of data/business.js) is missing`)) return;
+    r.check(md.startsWith(`# Business · ${facts.get('name')}`), `${label}: BUSINESS.md must start with "# Business · ${facts.get('name')}"`);
+    r.check(md.includes("These are the owner's statements, not evidence."), `${label}: BUSINESS.md must say "These are the owner's statements, not evidence."`);
+    for (const v of facts.values()) r.check(md.includes(v), `${label}: BUSINESS.md is missing "${v}" from data/business.js`);
+  }
+
+  checkRendered(label, renderedById, facts) {
+    const r = this.report;
+    if (!renderedById) return;
+    const page = renderedById.get('business') || '';
+    r.check(page.includes('Your statements, not evidence'), `${label}: business.html must label the details as the owner's statements, not evidence`);
+    for (const v of facts.values()) r.check(page.includes(HtmlUtils.escape(v)), `${label}: business.html must show "${v}"`);
+    for (const meta of Spec.pagesInArea('copy')) {
+      const html = renderedById.get(meta.id) || '';
+      r.check(html.includes('business-strip') && html.includes('href="business.html"'), `${label}: ${meta.file} must show the business details it uses, linked to business.html`);
+      if (facts.tel()) r.check(html.includes(`href="${facts.tel()}"`), `${label}: ${meta.file} must link the phone from data/business.js`);
+      if (facts.url('bookingUrl')) r.check(html.includes(`href="${HtmlUtils.escape(facts.url('bookingUrl'))}"`), `${label}: ${meta.file} must link the booking page from data/business.js`);
+    }
+  }
+
+  /** With business details saved, Offer and Marketing Copy data never keep a placeholder those details answer. */
+  checkCopyData(label, pages, facts) {
+    const r = this.report;
+    for (const meta of [...Spec.pagesInArea('offer'), ...Spec.pagesInArea('copy')]) {
+      const d = pages[meta.id];
+      if (!d) continue;
+      const strings = new CommitmentChecks(r, this.scanner).strings(Object.assign({}, d, { landing: null }), '', []);
+      for (const { path, text } of strings) {
+        r.check(!/\[Not answered yet: how people contact you\]/i.test(text) || !facts.hasChannel(),
+          `${label}: ${meta.id}.${path} still says how people contact you is not answered; use the contact details in data/business.js`);
+        for (const m of text.matchAll(/\[([^\[\]:]+)\]/g)) {
+          r.check(!facts.fills(m[1]), `${label}: ${meta.id}.${path} keeps the placeholder [${m[1]}]; data/business.js already answers it, so write the owner's detail`);
+        }
+      }
+    }
+  }
+}
+
+/** Business page and ready-mode sales page behaviour, proved on fixtures against the template's site.js. */
+class BusinessTemplateChecks {
+  constructor(repo, report) { this.repo = repo; this.report = report; }
+
+  load(t, business) {
+    const extra = business ? `\nEmpathyMap.business(${JSON.stringify(business)});` : '';
+    return new SiteRenderer(this.repo.path(t)).load(TemplateChecks.landingFixture() + extra);
+  }
+
+  landing(ctx) { return new ctx.EmpathySiteKit.LandingPage(ctx.EmpathyMap).render(); }
+
+  /** Runs one validator check on a throwaway report and returns its failures, so a refusal can be proved. */
+  failures(fn) {
+    const rep = new Report();
+    fn(rep);
+    return rep.errors;
+  }
+
+  run(t) {
+    const r = this.report;
+    const BOOK = 'https://example.com/book';
+    const minimal = { name: 'Corner Books <b>x</b>', phone: '(555) 010-0199', bookingUrl: BOOK, ownerName: 'Sam' };
+
+    // risk: data accuracy. With no business.js the sales page keeps its placeholders exactly as before.
+    const plain = this.landing(this.load(t));
+    r.check(plain.includes('data-placeholder="TESTIMONIAL"') && plain.includes('[Your price]') && /<form\b/.test(plain),
+      'business template: without data/business.js landing.html keeps its placeholders and form');
+
+    // risk: irreversible side effect (a published page with brackets). Ready mode fills what it can and drops the rest.
+    const ready = this.load(t, minimal);
+    const html = this.landing(ready);
+    const body = html.replace(/<style\b[\s\S]*?<\/style>/i, '');
+    r.check(!/\[[^\[\]]+\]/.test(HtmlUtils.stripTags(body)) && !/data-placeholder=/.test(body),
+      'business template: with data/business.js landing.html must have no bracket placeholders or placeholder blocks');
+    const btns = [...body.matchAll(/<a class="btn" href="([^"]*)"/g)].map((m) => m[1]);
+    r.check(btns.length >= 3 && btns.every((h) => h === BOOK), 'business template: every YES! button must go to the booking page from data/business.js');
+    r.check(body.includes('href="tel:5550100199"') && body.includes('(555) 010-0199'), 'business template: landing.html must show and link the phone');
+    r.check(!body.includes('data-beat="guarantee"') && !/<form\b/.test(body) && body.includes('id="get-started"'),
+      'business template: a skipped guarantee leaves no guarantee beat, and a booking page replaces the unconnected form');
+    r.check(body.includes('From the desk of Sam</p>') && body.includes('<p class="signoff">Sam</p>'), 'business template: the closing letter reads naturally with only a name given');
+    r.check(!body.includes('What others charge') && !body.includes('Total value') && !body.includes('Your price'),
+      'business template: no prices given means no price column, total or price line');
+    r.check(body.includes('Corner Books &lt;b&gt;x&lt;/b&gt;') && !body.includes('<b>x'), 'business template: business details must be escaped');
+
+    // risk: wrong link. A javascript: booking link, an unsafe image path and no channel fall back safely.
+    const unsafe = this.landing(this.load(t, { name: 'Corner Books', bookingUrl: 'javascript:alert(1)', logo: '../secret.png', photo: '/etc/x.png' }));
+    r.check(!unsafe.includes('javascript:') && !/<img\b/.test(unsafe) && /<form\b/.test(unsafe) && unsafe.includes('href="#get-started"'),
+      'business template: unsafe links and image paths are dropped, and with no way to reach the owner the form stays');
+    const pic = this.landing(this.load(t, Object.assign({}, minimal, { photo: 'assets/owner.jpg' })));
+    r.check(pic.includes('<img class="owner-photo" src="assets/owner.jpg"'), 'business template: a local owner photo path renders in place of [IMAGE]');
+
+    // risk: data accuracy. A stated price and guarantee are filled in.
+    const full = this.landing(this.load(t, Object.assign({}, minimal, { offerPrice: '$49 a month', guarantee: 'Full refund in 30 days.', cta: 'Book a call' })));
+    r.check(full.includes('<span>$49 a month</span>') && full.includes('data-beat="guarantee"') && full.includes('Full refund in 30 days.') && full.includes('<strong>Book a call</strong>'),
+      'business template: the owner\'s price, guarantee and call to action fill the sales page');
+
+    // risk: data accuracy. A buyer's verbatim pull-quote keeps its own brackets; only the letter's own text is filled.
+    const lp = new ready.EmpathySiteKit.LandingPage(ready.EmpathyMap);
+    const pq = lp.prepare({ intro: 'At [Company]:', text: 'It [the till] was late.', quoteRef: 'bj-05 Q01' });
+    r.check(pq.text === 'It [the till] was late.' && pq.intro === 'At Corner Books <b>x</b>:', 'business template: ready mode must never change a pull-quote\'s verbatim text');
+
+    // The Business page and the copy-page strip.
+    const site = new ready.EmpathySiteKit.EmpathySite(ready.EmpathyMap, {});
+    const biz = site.render('business');
+    r.check(biz.includes('Your statements, not evidence') && biz.includes('href="tel:5550100199"') && biz.includes(`href="${BOOK}"`) && biz.includes('Not given yet'),
+      'business template: business.html lists every field, links phone and booking page, and marks missing fields');
+    const copy = site.render('mc-landing');
+    r.check(copy.includes('business-strip') && copy.includes('href="tel:5550100199"') && copy.includes('href="business.html"'), 'business template: copy pages show the business details they use');
+    const empty = new (this.load(t).EmpathySiteKit.EmpathySite)(this.load(t).EmpathyMap, {});
+    r.check(empty.render('business').includes('Not built yet'), 'business template: business.html renders "Not built yet" without data/business.js');
+
+    // The validator refuses bad business data and a ready page that still has a placeholder.
+    const bc = (rep) => new BusinessChecks(rep, new QuotePhraseScanner());
+    const refusals = [
+      ['a bad phone', { name: 'A', phone: 'call me' }],
+      ['a booking page without http(s)', { name: 'A', bookingUrl: 'example.com/book' }],
+      ['a [placeholder] in a fact', { name: 'A', guarantee: '[Your guarantee]' }],
+      ['an unknown field', { name: 'A', fax: '1' }],
+      ['a skipped field with a value', { name: 'A', phone: '555 010 0199', skipped: ['phone'] }],
+      ['asked but fields missing', { name: 'A', asked: '2026-12-29' }],
+      ['a remote logo', { name: 'A', logo: 'https://example.com/logo.png' }],
+      ['no business name', { phone: '555 010 0199' }]
+    ];
+    for (const [what, data] of refusals) {
+      r.check(this.failures((rep) => bc(rep).checkData('fixture', data)).length > 0, `business template: validator must refuse business.js with ${what}`);
+    }
+    r.check(this.failures((rep) => bc(rep).checkData('fixture', Object.assign({}, minimal, { name: 'Corner Books' }))).length === 0, 'business template: validator must accept a minimal valid business.js');
+    const facts = new BusinessFacts(minimal);
+    const flow = (rep, page) => new LandingFlowQualityCheck(rep, { business: facts }).checkReady('fixture', page, HtmlUtils.stripTags(page));
+    r.check(this.failures((rep) => flow(rep, body)).length === 0, 'business template: the ready fixture passes the ready-mode checks');
+    r.check(this.failures((rep) => flow(rep, body.replace('<p class="signoff">Sam</p>', '<p>[Your stat]</p>'))).length > 0,
+      'business template: validator must refuse a ready landing.html that still shows a [placeholder]');
+    r.check(this.failures((rep) => flow(rep, body.replace(`href="${BOOK}"`, 'href="#get-started"'))).length > 0,
+      'business template: validator must refuse a YES! button that skips the booking page');
+  }
+}
+
 class LandingBeatOrderCheck {
   constructor(report) { this.report = report; }
 
-  run(label, html) {
+  run(label, html, optional = []) {
     const r = this.report;
     const raw = String(html || '');
     r.check(!/\bdata-ppd=/.test(raw), `${label}: landing.html must not use old data-ppd framework wrappers`);
     r.check(!/<section\b[^>]*\bclass="[^"]*\bsection\b/.test(raw), `${label}: landing.html must read as one flowing letter, not per-step .section cards`);
 
     const found = [...raw.matchAll(/\bdata-beat="([^"]*)"/g)].map((m) => m[1]);
-    const required = Spec.LANDING_BEATS;
-    const allowed = new Set([...required, ...Spec.LANDING_OPTIONAL_BEATS]);
+    const required = Spec.LANDING_BEATS.filter((id) => !optional.includes(id) || found.includes(id));
+    const allowed = new Set([...Spec.LANDING_BEATS, ...Spec.LANDING_OPTIONAL_BEATS]);
     const missing = required.filter((id) => !found.includes(id));
     const unknown = found.filter((id) => !allowed.has(id));
     r.check(missing.length === 0, `${label}: landing.html is missing major sales-letter beats [${missing.join(', ')}]`);
@@ -1088,7 +1661,7 @@ class LandingBeatOrderCheck {
       const u = found.indexOf('urgency');
       const g = found.indexOf('guarantee');
       const f = found.indexOf('faq');
-      r.check(g !== -1 && f !== -1 && u > g && u < f, `${label}: optional urgency beat must sit between guarantee and faq`);
+      r.check(f !== -1 && u > g && u < f, `${label}: optional urgency beat must sit between guarantee and faq`);
     }
   }
 }
@@ -1465,6 +2038,24 @@ class LandingFlowQualityCheck {
   constructor(report, opts = {}) {
     this.report = report;
     this.sourceChecker = new SourceTagChecker(opts.quoteIndex, opts.ownerDetails);
+    this.business = opts.business || new BusinessFacts({});
+  }
+
+  /** Ready mode (data/business.js saved): no placeholder of any kind, and every button goes where the owner said. */
+  checkReady(label, cleanedHtml, visibleAll) {
+    const r = this.report, b = this.business;
+    r.check(!/\bdata-placeholder=/.test(cleanedHtml), `${label}: with business details saved, landing.html must render no [TESTIMONIAL], [IMAGE] or other placeholder blocks`);
+    const token = /\[[^\[\]]+\]/.exec(visibleAll);
+    r.check(!token, `${label}: with business details saved, landing.html must have no bracket placeholders (found "${token && token[0]}"); write the copy without it or add the detail on the Business page`);
+    const hrefs = [...cleanedHtml.matchAll(/<a\b[^>]*\bclass="[^"]*\bbtn\b[^"]*"[^>]*\bhref="([^"]*)"/gi)].map((m) => HtmlUtils.decodeEntities(m[1]));
+    const want = b.hasChannel() ? new Set([b.actionHref(), b.url('bookingUrl') || b.url('landingUrl') || b.tel() || b.mailto()]) : new Set(['#get-started']);
+    r.check(hrefs.length >= 3 && hrefs.every((h) => want.has(h)), `${label}: every "YES!" button must go to ${[...want].join(' or ')} from data/business.js (found ${[...new Set(hrefs)].join(', ')})`);
+    if (b.tel()) r.check(cleanedHtml.includes(`href="${b.tel()}"`) && visibleAll.includes(b.get('phone')), `${label}: landing.html must show and link the phone from data/business.js`);
+    if (b.mailto()) r.check(cleanedHtml.includes(`href="${HtmlUtils.escape(b.mailto())}"`), `${label}: landing.html must link the email from data/business.js`);
+    if (b.url('bookingUrl')) r.check(cleanedHtml.includes(`href="${HtmlUtils.escape(b.url('bookingUrl'))}"`), `${label}: landing.html must link the booking page from data/business.js`);
+    if (b.get('cta')) r.check(HtmlUtils.collapse(visibleAll).includes(HtmlUtils.collapse(b.get('cta'))), `${label}: landing.html must show the primary call to action "${b.get('cta')}" from data/business.js`);
+    if (b.get('offerPrice')) r.check(visibleAll.includes(b.get('offerPrice')), `${label}: landing.html must show the offer price from data/business.js`);
+    if (b.get('guarantee')) r.check(cleanedHtml.includes('data-beat="guarantee"'), `${label}: landing.html must include the guarantee the owner gave`);
   }
 
   static stripPlaceholders(html) {
@@ -1498,6 +2089,8 @@ class LandingFlowQualityCheck {
     );
 
     new LandingQuoteLeadInCheck(r).run(label, cleanedHtml);
+    const ready = this.business.ready();
+    if (ready) this.checkReady(label, cleanedHtml, visibleAll);
 
     // At least 3 "YES! I want my ..." buttons
     const buttons = [...cleanedHtml.matchAll(/<(?:a|button)\b[^>]*\bclass="[^"]*\bbtn\b[^"]*"[^>]*>([\s\S]*?)<\/(?:a|button)>/gi)]
@@ -1552,21 +2145,25 @@ class LandingFlowQualityCheck {
     r.check(stackTables.length === 1, `${label}: landing.html must render the full value-stack table once, using shorter recaps for the other offer blocks (found ${stackTables.length})`);
     if (stackTables[0]) {
       const headers = [...stackTables[0][1].matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>/gi)].map((m) => HtmlUtils.stripTags(m[1]).trim());
-      r.check(headers.length === 2 && headers[0] === 'Included' && headers[1] === 'What others charge',
-        `${label}: value-stack table needs the "Included" and "What others charge" columns`);
+      r.check((headers.length === 2 && headers[0] === 'Included' && headers[1] === 'What others charge') || (ready && headers.join() === 'Included'),
+        `${label}: value-stack table needs the "Included" and "What others charge" columns${ready ? ' (or only "Included" when no prices were given)' : ''}`);
     }
+    const twoColumns = Boolean(stackTables[0] && /What others charge/.test(stackTables[0][1]));
     const offerOnePosition = cleanedHtml.indexOf('data-beat="offer-1"');
     const offerOneEnd = cleanedHtml.indexOf('data-beat="features"', offerOnePosition);
     const imagePosition = cleanedHtml.indexOf('data-placeholder="IMAGE"', offerOnePosition);
     const offerTwoPosition = cleanedHtml.indexOf('data-beat="offer-2"');
+    const afterOfferTwo = ['guarantee', 'urgency', 'faq'].map((id) => cleanedHtml.indexOf(`data-beat="${id}"`, offerTwoPosition)).find((pos) => pos !== -1);
     const guaranteePosition = cleanedHtml.indexOf('data-beat="guarantee"', offerTwoPosition);
-    r.check(offerOnePosition !== -1 && imagePosition > offerOnePosition && stackTables[0] && stackTables[0].index > imagePosition && stackTables[0].index < offerOneEnd,
-      `${label}: [IMAGE] must appear before the first value-stack table inside offer-1`);
-    r.check(offerTwoPosition !== -1 && guaranteePosition > offerTwoPosition && /\bYES!\s+I want my\b/i.test(cleanedHtml.slice(offerTwoPosition, guaranteePosition)),
+    if (!ready) {
+      r.check(offerOnePosition !== -1 && imagePosition > offerOnePosition && stackTables[0] && stackTables[0].index > imagePosition && stackTables[0].index < offerOneEnd,
+        `${label}: [IMAGE] must appear before the first value-stack table inside offer-1`);
+    }
+    r.check(offerTwoPosition !== -1 && afterOfferTwo > offerTwoPosition && /\bYES!\s+I want my\b/i.test(cleanedHtml.slice(offerTwoPosition, afterOfferTwo)),
       `${label}: offer-2 recap must repeat the CTA before the guarantee`);
     const stackLines = [...cleanedHtml.matchAll(/<p\b[^>]*\bclass="[^"]*\bstack-line\b[^"]*"[^>]*>([\s\S]*?)<\/p>/gi)].map((m) => HtmlUtils.stripTags(m[1]));
-    r.check(stackLines.some((line) => /\bTotal value\b/i.test(line)), `${label}: value stack needs a "Total value" line`);
-    r.check(stackLines.some((line) => /\bYour price\b/i.test(line)), `${label}: value stack needs a "Your price" line`);
+    if (!ready || twoColumns) r.check(stackLines.some((line) => /\bTotal value\b/i.test(line)), `${label}: value stack needs a "Total value" line`);
+    if (!ready || this.business.get('offerPrice')) r.check(stackLines.some((line) => /\bYour price\b/i.test(line)), `${label}: value stack needs a "Your price" line`);
     r.check(
       !stackLines.some((line) => /^What others charge\b/i.test(line)),
       `${label}: value-stack total row must say "Total value", not repeat "What others charge"`
@@ -1594,7 +2191,16 @@ class LandingFlowQualityCheck {
     const bannedWord = /\b(testimonials?|our customers|reviews)\b/i.exec(visibleNoPlaceholders);
     r.check(!bannedWord, `${label}: landing.html must not use "${bannedWord && bannedWord[0]}" outside asset placeholders`);
 
-    // Required placeholders for unprovided media / real customer proof
+    // Required placeholders for unprovided media / real customer proof (ready mode has none: checkReady)
+    if (!ready) this.checkPlaceholderSlots(label, cleanedHtml, guaranteePosition);
+
+    // From-the-desk closing letter
+    const letterMatch = /<div\b[^>]*data-beat="letter"[^>]*>([\s\S]*?)<\/div>/i.exec(cleanedHtml);
+    r.check(Boolean(letterMatch && /From the desk of\s+\S/i.test(HtmlUtils.stripTags(letterMatch[1]))), `${label}: landing.html closing letter must start with "From the desk of ..."`);
+  }
+
+  checkPlaceholderSlots(label, cleanedHtml, guaranteePosition) {
+    const r = this.report;
     for (const kind of ['TESTIMONIAL', 'IMAGE', 'TESTIMONIAL SECTION']) {
       r.check(cleanedHtml.includes(`data-placeholder="${kind}"`), `${label}: landing.html needs a [${kind}] placeholder`);
     }
@@ -1612,10 +2218,6 @@ class LandingFlowQualityCheck {
       Boolean(featuresMatch && (/data-placeholder="DEMONSTRATION VIDEO"/.test(featuresMatch[1]) || /data-placeholder="IMAGE"/.test(featuresMatch[1]))),
       `${label}: landing.html features beat needs a [DEMONSTRATION VIDEO] or [IMAGE] placeholder`
     );
-
-    // From-the-desk closing letter
-    const letterMatch = /<div\b[^>]*data-beat="letter"[^>]*>([\s\S]*?)<\/div>/i.exec(cleanedHtml);
-    r.check(Boolean(letterMatch && /From the desk of\s+\S/i.test(HtmlUtils.stripTags(letterMatch[1]))), `${label}: landing.html closing letter must start with "From the desk of ..."`);
   }
 }
 
@@ -1715,10 +2317,12 @@ class LandingPageChecks {
   }
 
   /** Direct scan of visible landing.html text (covers the hand-written no-Node fallback as well as generated output). */
-  auditVisibleHtml(label, html, { quoteIndex, statedTexts }) {
+  auditVisibleHtml(label, html, { quoteIndex, statedTexts, business }) {
     const r = this.report;
     const bodyMatch = /<body\b[^>]*>([\s\S]*)<\/body>/i.exec(html);
-    const bodyHtml = bodyMatch ? bodyMatch[1] : html;
+    const facts = business || new BusinessFacts({});
+    // The owner's own business facts (phone, price, guarantee, links) are their statements: leave them out of the claim scans.
+    const bodyHtml = facts.stripHtml(bodyMatch ? bodyMatch[1] : html);
     const cleanedHtml = LandingFlowQualityCheck.stripCommentsAndStyle(bodyHtml);
     const noPlaceholders = LandingFlowQualityCheck.stripPlaceholders(cleanedHtml);
 
@@ -1791,13 +2395,21 @@ class LandingPageChecks {
     if (!r.check(this.repo.exists(landingRel), `${label}: landing.html is missing`)) return;
 
     const html = this.repo.read(landingRel);
-    const srcs = [...html.matchAll(/\bsrc\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)].map((m) => m[1] ?? m[2]);
-    const hrefs = [...html.matchAll(/\bhref\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)].map((m) => m[1] ?? m[2]);
+    const business = opts.business || new BusinessFacts({});
+    const ready = business.ready();
+    const srcs = [...html.matchAll(/\bsrc\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)].map((m) => HtmlUtils.decodeEntities(m[1] ?? m[2]));
+    const hrefs = [...html.matchAll(/\bhref\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)].map((m) => HtmlUtils.decodeEntities(m[1] ?? m[2]));
     const extSrcs = srcs.filter((u) => /^(https?:)?\/\//i.test(u));
-    const extHrefs = hrefs.filter((u) => /^(https?:)?\/\//i.test(u));
+    // Ready mode: links may go only to the owner's own pages, phone and email from data/business.js (clicks, never loads).
+    const ownLinks = ready ? new Set([...business.urls(), business.tel(), business.mailto()].filter(Boolean)) : new Set();
+    const extHrefs = hrefs.filter((u) => /^(?:(https?:)?\/\/|tel:|mailto:)/i.test(u) && !ownLinks.has(u));
 
     r.check(extSrcs.length === 0, `${label}: landing.html must have zero http(s) src (found ${extSrcs.join(', ')})`);
-    r.check(extHrefs.length === 0, `${label}: landing.html must have zero http(s) href (found ${extHrefs.join(', ')})`);
+    r.check(extHrefs.length === 0, `${label}: landing.html must have zero http(s) href${ready ? ' other than the owner\'s own links in data/business.js' : ''} (found ${extHrefs.join(', ')})`);
+    if (ready) {
+      const images = new Set([business.path('logo'), business.path('photo')].filter(Boolean));
+      r.check(srcs.every((u) => images.has(u)), `${label}: landing.html images must be the logo or photo path from data/business.js (found ${srcs.join(', ')})`);
+    }
     r.check(!/@import|@font-face|<iframe|<object|<embed|url\(\s*['"]?(?:https?:)?\/\//i.test(html), `${label}: landing.html must not load external fonts, styles or embeds`);
     r.check(!/<script\b/i.test(html), `${label}: landing.html must not contain <script>`);
     r.check(!/<nav\b/i.test(html), `${label}: landing.html must not contain site <nav>`);
@@ -1810,7 +2422,9 @@ class LandingPageChecks {
     r.check(!bannedBrand, `${label}: landing.html contains banned term "${bannedBrand && bannedBrand[0]}"`);
 
     const formMatch = /<form\b([^>]*)>/i.exec(html);
-    r.check(Boolean(formMatch), `${label}: landing.html must contain a <form>`);
+    const contactOnly = ready && business.hasChannel();
+    if (contactOnly) r.check(/id="get-started"/.test(html), `${label}: landing.html needs the #get-started contact block with the owner's booking page, phone or email`);
+    else r.check(Boolean(formMatch), `${label}: landing.html must contain a <form>`);
     if (formMatch) {
       r.check(/\bmethod\s*=\s*["']post["']/i.test(formMatch[1]), `${label}: landing.html lead form must use method="post"`);
       r.check(!/\baction\s*=/i.test(formMatch[1]), `${label}: landing.html <form> must not set an action attribute`);
@@ -1825,15 +2439,15 @@ class LandingPageChecks {
     const quoteIndex = opts.quoteIndex || new Map();
     const statedTexts = Array.isArray(opts.statedTexts) ? opts.statedTexts : [];
 
-    new LandingBeatOrderCheck(r).run(label, html);
-    new LandingFlowQualityCheck(r, { quoteIndex, ownerDetails: opts.marketing }).run(label, html);
+    new LandingBeatOrderCheck(r).run(label, html, ready ? ['guarantee', 'urgency'] : []);
+    new LandingFlowQualityCheck(r, { quoteIndex, ownerDetails: opts.marketing, business }).run(label, html);
     this.checkPublishPlaceholders(label, visibleText, landingData);
-    this.auditVisibleHtml(label, html, { quoteIndex, statedTexts });
+    this.auditVisibleHtml(label, html, { quoteIndex, statedTexts, business });
 
     if (landingData && typeof landingData === 'object') {
-      if (landingData.headline) r.check(this.findPos(visibleBody, landingData.headline, 0) !== -1, `${label}: landing.html must show the headline`);
+      if (landingData.headline && (!ready || !/\[/.test(landingData.headline))) r.check(this.findPos(visibleBody, landingData.headline, 0) !== -1, `${label}: landing.html must show the headline`);
 
-      if (landingData.form && Array.isArray(landingData.form.fields)) {
+      if (landingData.form && Array.isArray(landingData.form.fields) && !contactOnly) {
         for (const f of landingData.form.fields) {
           if (f && f.name) {
             r.check(new RegExp(`name=["']${f.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}["']`, 'i').test(html), `${label}: landing.html form missing field "${f.name}"`);
@@ -1841,7 +2455,7 @@ class LandingPageChecks {
         }
       }
 
-      if (typeof landingData.connectNote === 'string' && landingData.connectNote.trim()) {
+      if (typeof landingData.connectNote === 'string' && landingData.connectNote.trim() && !contactOnly) {
         const comments = [...flatBody.matchAll(/<!--([\s\S]*?)-->/g)].map((m) => HtmlUtils.collapse(m[1]));
         const noteSafe = HtmlUtils.collapse(HtmlUtils.escape(landingData.connectNote).replace(/-{2,}/g, ' - ').replace(/^-|-$/g, ''));
         const noteRaw = HtmlUtils.collapse(landingData.connectNote);
@@ -1996,6 +2610,133 @@ class PostChecks {
       this.checkVoice(pl, this.text(post));
       this.checkShape(pl, post, format.id);
     });
+  }
+}
+
+/**
+ * The owner interview (data/owner.js) and the three perspectives on every av-01 and bj-* page.
+ * The owner's view is shown, never used as evidence; competitor lines are ca-* competitor quotes with a source URL and date.
+ */
+class PerspectiveChecks {
+  constructor(report, scanner) {
+    this.report = report;
+    this.scanner = scanner;
+    this.auditor = new TextAuditor(report, scanner);
+  }
+
+  nonEmpty(v) { return typeof v === 'string' && v.trim().length > 0; }
+
+  /** Checks data/owner.js and returns { keys: Map(key -> answer), texts: [normalized answers] }. */
+  checkOwner(label, o) {
+    const r = this.report;
+    const info = { keys: new Map(), texts: [] };
+    if (!r.check(Boolean(o && typeof o === 'object' && Array.isArray(o.answers)), `${label}: data/owner.js must call EmpathyMap.owner({...}) with an answers array`)) return info;
+    r.check(this.nonEmpty(o.created) && /^\d{4}-\d{2}-\d{2}$/.test(o.created), `${label}: data/owner.js created must be YYYY-MM-DD`);
+    const got = o.answers.map((a) => a && a.key);
+    r.check(JSON.stringify(got) === JSON.stringify(Spec.OWNER_KEYS), `${label}: data/owner.js answers must be the ${Spec.OWNER_KEYS.length} interview keys in order [${Spec.OWNER_KEYS.join(', ')}] (found [${got.join(', ')}])`);
+    for (const a of o.answers) {
+      if (!a || typeof a !== 'object') continue;
+      const where = `${label}: data/owner.js answer "${a.key}"`;
+      r.check(this.nonEmpty(a.question), `${where}: question must be non-empty`);
+      r.check(a.skipped === true || this.nonEmpty(a.answer), `${where}: answer must be non-empty unless skipped is true`);
+      r.check(!(a.skipped === true && this.nonEmpty(a.answer)), `${where}: a skipped answer must be empty`);
+      info.keys.set(a.key, a);
+      if (this.nonEmpty(a.answer)) info.texts.push(this.scanner.normalize(a.answer));
+    }
+    return info;
+  }
+
+  /** OWNER.md mirrors every saved answer, labelled as the owner's view. */
+  checkOwnerMirror(label, md, info) {
+    const r = this.report;
+    if (!r.check(md != null, `${label}: OWNER.md is missing (the plain-text mirror of data/owner.js)`)) return;
+    const flat = QuoteFingerprint.normalizeText(md);
+    r.check(/owner's view, not evidence/i.test(md), `${label}: OWNER.md must say the answers are the owner's view, not evidence`);
+    for (const [key, a] of info.keys) {
+      if (this.nonEmpty(a.answer)) r.check(flat.includes(QuoteFingerprint.normalizeText(a.answer)), `${label}: OWNER.md is stale: it does not contain the "${key}" answer (regenerate it from data/owner.js)`);
+    }
+  }
+
+  isCompetitorQuote(ref, quoteIndex) {
+    const q = quoteIndex.get(String(ref || '').trim());
+    const meta = q && Spec.pageById(q.pageId);
+    return Boolean(q && meta && meta.area === 'ca' && q.voice === 'competitor' && /^https?:\/\//.test(String(q.url || '')) && this.nonEmpty(q.date));
+  }
+
+  /** Checks ownerView, competitorView and confirmation on one av-01 or bj-* page. */
+  checkPage(prefix, d, ctx) {
+    const r = this.report;
+    const { quoteIndex, owner, pagePool } = ctx;
+    const ownerTexts = owner ? owner.texts : [];
+
+    const ov = d.ownerView;
+    let ownerSaid = false;
+    if (r.check(Boolean(ov && typeof ov === 'object' && this.nonEmpty(ov.text)), `${prefix}: ownerView.text must be non-empty (What you said, from data/owner.js)`)) {
+      const keys = Array.isArray(ov.answerKeys) ? ov.answerKeys : [];
+      r.check(keys.length >= 1, `${prefix}: ownerView.answerKeys must list at least one owner interview key`);
+      for (const k of keys) {
+        const ok = Boolean(owner && owner.keys.has(k));
+        r.check(ok, `${prefix}: ownerView answerKey "${k}" is not in data/owner.js`);
+        if (ok && this.nonEmpty(owner.keys.get(k).answer)) ownerSaid = true;
+      }
+      r.check(ov.quoteRefs == null && !new RegExp(TextAuditor.INLINE_REF.source).test(ov.text), `${prefix}: ownerView is the owner's view, never evidence: it must not cite quotes`);
+      this.auditor.audit(`${prefix}.ownerView`, ov.text, { quoteIndex, citedRefs: [], fallbackSources: ownerTexts, checkBannedAndStats: false });
+    }
+
+    const conf = d.confirmation && typeof d.confirmation === 'object' ? d.confirmation : {};
+    const cv = d.competitorView;
+    const compVerdict = conf.competitors && conf.competitors.verdict;
+    let compRefs = [];
+    if (r.check(Boolean(cv && typeof cv === 'object' && this.nonEmpty(cv.text)), `${prefix}: competitorView.text must be non-empty (What your competitors say)`)) {
+      if (r.check(Array.isArray(cv.quoteRefs), `${prefix}: competitorView.quoteRefs must be an array`)) {
+        for (const ref of cv.quoteRefs) {
+          r.check(this.isCompetitorQuote(ref, quoteIndex), `${prefix}: competitorView quoteRef "${ref}" must be a competitor-voice quote on a ca-* page with a source URL and date`);
+        }
+        compRefs = cv.quoteRefs.filter((ref) => quoteIndex.has(String(ref).trim()));
+        r.check(cv.quoteRefs.length >= 1 || compVerdict === 'silent', `${prefix}: competitorView needs at least one ca-* competitor quote unless confirmation.competitors.verdict is "silent"`);
+        r.check(!(compVerdict === 'silent' && cv.quoteRefs.length), `${prefix}: confirmation.competitors.verdict "silent" means no competitor quote addresses this page, so competitorView.quoteRefs must be empty`);
+      }
+      const inline = [...String(cv.text).matchAll(TextAuditor.INLINE_REF)].map((m) => `${m[1]} ${m[2]}`);
+      for (const ref of inline) r.check(this.isCompetitorQuote(ref, quoteIndex), `${prefix}: competitorView cites "(${ref})", which is not a ca-* competitor quote`);
+      this.checkFlagValue(`${prefix}.competitorView`, cv.flag);
+      this.auditor.audit(`${prefix}.competitorView`, cv.text, { quoteIndex, citedRefs: compRefs, fallbackSources: [], checkBannedAndStats: false });
+    }
+
+    for (const kind of ['competitors', 'owner']) {
+      const v = conf[kind];
+      const where = `${prefix}: confirmation.${kind}`;
+      if (!r.check(Boolean(v && typeof v === 'object'), `${where} must be an object with verdict and text`)) continue;
+      r.check(Object.prototype.hasOwnProperty.call(Spec.VERDICTS[kind], v.verdict), `${where}.verdict must be one of [${Object.keys(Spec.VERDICTS[kind]).join(', ')}] (found "${v.verdict}")`);
+      if (r.check(this.nonEmpty(v.text), `${where}.text must be non-empty`)) {
+        this.auditor.audit(`${where}`, v.text, { quoteIndex, citedRefs: [...pagePool, ...compRefs], fallbackSources: ownerTexts, checkBannedAndStats: false });
+      }
+    }
+    const ownVerdict = conf.owner && conf.owner.verdict;
+    if (ov && typeof ov === 'object') {
+      r.check(ownerSaid || ownVerdict === 'not-said', `${prefix}: every owner answer behind ownerView was skipped, so confirmation.owner.verdict must be "not-said"`);
+      r.check(!(ownerSaid && ownVerdict === 'not-said'), `${prefix}: the owner answered ${JSON.stringify(ov.answerKeys)}, so confirmation.owner.verdict cannot be "not-said"`);
+    }
+  }
+
+  checkFlagValue(where, flag) {
+    const v = flag == null ? '' : flag;
+    this.report.check(Spec.VALID_FLAGS.has(v), `${where}: invalid flag "${v}"`);
+  }
+
+  /** The rendered page shows the three perspectives and the confirmation read in order, with the owner's view labelled as such. */
+  checkRendered(prefix, html, d) {
+    const r = this.report;
+    const flat = HtmlUtils.collapse(html);
+    const pos = Spec.PERSPECTIVE_HEADINGS.map((h) => flat.indexOf(h));
+    r.check(pos.every((p, i) => p !== -1 && (i === 0 || p > pos[i - 1])), `${prefix}: rendered page must show ${Spec.PERSPECTIVE_HEADINGS.map((h) => `"${h}"`).join(', ')} in that order`);
+    r.check(flat.includes('Your view, not evidence'), `${prefix}: rendered page must label What you said as "Your view, not evidence"`);
+    const ev = flat.indexOf('The evidence');
+    r.check(ev === -1 || (ev > pos[1] && (pos[2] === -1 || ev < pos[2])), `${prefix}: the audience evidence must sit inside What your audience says`);
+    const c = d.confirmation || {};
+    for (const kind of ['competitors', 'owner']) {
+      const label = c[kind] && Spec.VERDICTS[kind][c[kind].verdict];
+      if (label) r.check(flat.includes(label), `${prefix}: rendered confirmation read must show "${label}"`);
+    }
   }
 }
 
@@ -2188,10 +2929,17 @@ class PageDataChecks {
       });
     }
 
+    // The three perspectives on av-01 and bj-* pages, whenever the map has an owner interview (or the page carries any of them).
+    if (Spec.PERSPECTIVE_AREAS.includes(pageMeta.area) && (ctx.owner || d.ownerView || d.competitorView || d.confirmation)) {
+      const pc = new PerspectiveChecks(r, this.scanner);
+      pc.checkPage(prefix, d, { quoteIndex, owner: ctx.owner, pagePool });
+      if (renderedHtml) pc.checkRendered(prefix, renderedHtml, d);
+    }
+
     // Section 4 per-page required structures
     this.checkRequiredStructure(id, d, {
       prefix, blocks, ownQuotes, quoteIndex, pagePool, fallbackSources, isMarketingArea,
-      statedTexts: ctx.statedTexts || [], marketing
+      statedTexts: ctx.statedTexts || [], marketing, business: ctx.business
     });
 
     // Rendered page checks (A3)
@@ -2305,9 +3053,11 @@ class PageDataChecks {
 
   checkRequiredStructure(id, d, ctx) {
     const r = this.report;
-    const { prefix, blocks, ownQuotes, quoteIndex, pagePool, fallbackSources, statedTexts, marketing } = ctx;
+    const { prefix, blocks, ownQuotes, quoteIndex, pagePool, fallbackSources, statedTexts, marketing, business } = ctx;
 
-    if (id === 'bj-01') {
+    if (id === Spec.AVATAR_ID) {
+      new AvatarChecks(r, this.scanner).run(prefix, d, blocks, quoteIndex);
+    } else if (id === 'bj-01') {
       const fb = blocks.find((b) => b.type === 'fields' && this.exactArray((b.items || []).map((i) => i && i.label), ['Demographic', 'Geographic', 'Psychographic', 'Financial']));
       r.check(Boolean(fb), `${prefix}: requires fields block with exact labels [Demographic, Geographic, Psychographic, Financial]`);
     } else if (id === 'bj-06') {
@@ -2428,7 +3178,7 @@ class PageDataChecks {
         }
       });
     } else if (id === 'mc-landing') {
-      this.checkLandingObject(prefix, d, quoteIndex, pagePool, fallbackSources, statedTexts, marketing);
+      this.checkLandingObject(prefix, d, quoteIndex, pagePool, fallbackSources, statedTexts, marketing, business);
     } else if (id === 'mc-posts') {
       const audit = (lbl, txt, refs) => this.auditor.audit(lbl, txt, { quoteIndex, citedRefs: [...pagePool, ...(refs || [])], fallbackSources, checkBannedAndStats: true });
       new PostChecks(r, this.auditor, this.scanner).run(prefix, d, audit, statedTexts || [], quoteIndex, (lbl, refs, qi) => this.checkRefs(lbl, refs, qi));
@@ -2455,12 +3205,16 @@ class PageDataChecks {
     }
   }
 
-  checkLandingObject(prefix, d, quoteIndex, pagePool, fallbackSources, statedTexts, marketing) {
+  checkLandingObject(prefix, d, quoteIndex, pagePool, fallbackSources, statedTexts, marketing, business) {
     const r = this.report;
     const L = d.landing;
     const lp = `${prefix}.landing`;
     if (!r.check(Boolean(L && typeof L === 'object'), `${prefix}: requires top-level "landing" object`)) return;
     const mapMode = d.source !== 'answers';
+    // Ready mode (data/business.js saved): only placeholders the business details fill may stay; write everything else without one.
+    const facts = business || new BusinessFacts({});
+    const ready = facts.ready();
+    const unfillable = (txt) => [...String(txt || '').matchAll(/\[([^\[\]]+)\]/g)].map((m) => m[0]).filter((t) => !facts.fills(t));
     const obj = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
     const stated = statedTexts || [];
     const hasShortPlaceholder = (s) => /\[[^\[\]]+\]/.test(String(s || '')) && !/confirm before publishing/i.test(String(s || ''));
@@ -2468,8 +3222,13 @@ class PageDataChecks {
     const claimAuditor = new LandingClaimAuditor(r, this.scanner);
     const sourceChecker = new SourceTagChecker(quoteIndex, marketing);
 
-    const auditLandingText = (lbl, txt, itemRefs, requireLocalRefsForQuotes = false) => {
-      if (!r.check(this.nonEmpty(txt), `${lbl} must be non-empty`)) return;
+    const auditLandingText = (lbl, rawTxt, itemRefs, requireLocalRefsForQuotes = false) => {
+      if (!r.check(this.nonEmpty(rawTxt), `${lbl} must be non-empty`)) return;
+      if (ready) {
+        const left = unfillable(rawTxt);
+        r.check(left.length === 0, `${lbl}: business details are saved, so write this without ${left.join(', ')} (it reads naturally without it, or add the detail on the Business page)`);
+      }
+      const txt = ready ? facts.strip(rawTxt) : rawTxt;
       r.check(!/confirm before publishing/i.test(txt), `${lbl}: landing copy must use short bracket placeholders, not "Confirm before publishing"`);
       r.check(!LandingFlowQualityCheck.QUOTE_ID.test(txt), `${lbl}: landing copy must not contain quote IDs (cite them in quoteRefs instead)`);
       const refs = Array.isArray(itemRefs) ? itemRefs : [];
@@ -2512,12 +3271,13 @@ class PageDataChecks {
       return allRefs;
     };
 
-    const checkOwnerField = (lbl, value) => {
+    const checkOwnerField = (lbl, value, optionalWhenReady = true) => {
+      if (ready && optionalWhenReady && !this.nonEmpty(value)) return;
       if (!r.check(this.nonEmpty(value), `${lbl} must be non-empty`)) return;
       auditLandingText(lbl, value, []);
       const plain = this.scanner.normalize(String(value).replace(/\[[^\[\]]+\]/g, ' ')).toLowerCase().replace(/[.\s]+$/, '');
       const fromOwner = plain.length > 0 && stated.some((t) => t.includes(plain));
-      r.check(hasShortPlaceholder(value) || fromOwner,
+      r.check(hasShortPlaceholder(value) || fromOwner || (ready && facts.fills(String(value).trim())),
         `${lbl}: owner-only fact not stated by the owner; use a short bracket placeholder like [Your price] or [Your guarantee]`);
     };
 
@@ -2671,17 +3431,21 @@ class PageDataChecks {
     // Guarantee
     const guarantee = obj(L.guarantee);
     if (guarantee.subhead) auditLandingText(`${lp}.guarantee.subhead`, guarantee.subhead, []);
-    checkParagraphs(`${lp}.guarantee.paragraphs`, guarantee.paragraphs);
     const gJoined = (Array.isArray(guarantee.paragraphs) ? guarantee.paragraphs : [])
       .map((p) => (typeof p === 'string' ? p : (p && p.text) || '')).join(' ');
-    checkOwnerField(`${lp}.guarantee`, gJoined);
+    if (!ready || this.nonEmpty(gJoined)) {
+      checkParagraphs(`${lp}.guarantee.paragraphs`, guarantee.paragraphs);
+      checkOwnerField(`${lp}.guarantee`, gJoined);
+    }
 
-    // Why now
+    // Why now (optional in ready mode: no true reason to act now means no urgency beat)
     const urgency = obj(L.urgency);
-    r.check(L.urgency && typeof L.urgency === 'object', `${lp}.urgency is required for the "Why now" beat`);
-    r.check(/^Why now[.?!]?$/i.test(String(urgency.subhead || '').trim()), `${lp}.urgency.subhead must be "Why now"`);
-    auditLandingText(`${lp}.urgency.subhead`, urgency.subhead, []);
-    checkParagraphs(`${lp}.urgency.paragraphs`, urgency.paragraphs);
+    if (!ready || L.urgency != null) {
+      r.check(L.urgency && typeof L.urgency === 'object', `${lp}.urgency is required for the "Why now" beat`);
+      r.check(/^Why now[.?!]?$/i.test(String(urgency.subhead || '').trim()), `${lp}.urgency.subhead must be "Why now"`);
+      auditLandingText(`${lp}.urgency.subhead`, urgency.subhead, []);
+      checkParagraphs(`${lp}.urgency.paragraphs`, urgency.paragraphs);
+    }
 
     // FAQ
     if (r.check(Array.isArray(L.faq) && L.faq.length >= 3 && L.faq.length <= 5, `${lp}.faq must contain 3 to 5 objection-based questions`)) {
@@ -2715,13 +3479,101 @@ class PageDataChecks {
     if (form.button) auditLandingText(`${lp}.form.button`, form.button, []);
     r.check(this.nonEmpty(L.connectNote), `${lp}.connectNote must be non-empty`);
     r.check(
-      Array.isArray(L.beforePublish) && L.beforePublish.length > 0 && L.beforePublish.every((x) => this.nonEmpty(x)),
+      Array.isArray(L.beforePublish) && (L.beforePublish.length > 0 || ready) && L.beforePublish.every((x) => this.nonEmpty(x)),
       `${lp}.beforePublish must be a non-empty checklist of items to confirm before publishing`
     );
   }
 }
 
 /** Offer and Marketing Copy evidence (page quoteRefs, landing proof, objection quoteRefs) must be buyer or prospect voice. */
+/**
+ * The Customer avatar (av-01): every required section in order with its exact labels or tags, a likelihood on every list item,
+ * and no observed-looking claim without a quote. Unquoted likelihoods and numbers must be flagged estimate, inference or unproven.
+ */
+class AvatarChecks {
+  constructor(report, scanner) { this.report = report; this.scanner = scanner; }
+
+  flagOf(item) { return typeof (item && item.flag) === 'string' ? item.flag : ''; }
+  refsOf(item) { return Array.isArray(item && item.quoteRefs) ? item.quoteRefs.filter((x) => typeof x === 'string' && x.trim()) : []; }
+
+  /** True when the text has a percentage, dollar figure, multiplier or count outside its quoted phrases. */
+  unquotedStat(text) {
+    const outside = this.scanner.scan(text).outside;
+    const hit = TextAuditor.STATS.find((s) => s.re.test(outside));
+    return hit ? hit.name : '';
+  }
+
+  checkItem(where, item, opts) {
+    const r = this.report;
+    const flag = this.flagOf(item);
+    const refs = this.refsOf(item);
+    r.check(refs.length > 0 || Spec.JUDGMENT_FLAGS.has(flag),
+      `${where}: needs quoteRefs (observed) or a flag of estimate, inference or unproven; never present a guess as fact`);
+    if (opts.likelihood) {
+      r.check(Spec.LIKELIHOODS.includes(item.likelihood), `${where}: likelihood must be one of [${Spec.LIKELIHOODS.join(', ')}] (found "${item.likelihood}")`);
+      r.check(Spec.JUDGMENT_FLAGS.has(flag), `${where}: a likelihood is a judgment, so flag it estimate, inference or unproven (found "${flag}")`);
+    }
+    const stat = this.unquotedStat(item.text || item.body || '');
+    r.check(!stat || Spec.JUDGMENT_FLAGS.has(flag), `${where}: has an unquoted ${stat}; quote it verbatim from a cited source or flag the item estimate`);
+  }
+
+  run(prefix, d, blocks, quoteIndex) {
+    const r = this.report;
+    const type = d.audienceType;
+    r.check(Spec.AUDIENCE_TYPES.has(type), `${prefix}: audienceType must be "business" or "household" (found "${type}")`);
+    r.check(d.source === 'research', `${prefix}: source must be "research"`);
+    const stmt = d.statement && typeof d.statement === 'object' ? d.statement : {};
+    const stmtStat = this.unquotedStat(stmt.text || '');
+    r.check(!stmtStat || Spec.JUDGMENT_FLAGS.has(stmt.flag), `${prefix}.statement: has an unquoted ${stmtStat}; quote it or flag the statement estimate`);
+
+    let last = -1;
+    for (const sec of Spec.AVATAR_SECTIONS) {
+      const want = type === 'household' && sec.household ? sec.household.type : sec.type;
+      const at = blocks.findIndex((b) => b && b.type === want && b.heading === sec.heading);
+      const where = `${prefix}: section "${sec.heading}"`;
+      if (!r.check(at !== -1, `${where}: requires a ${want} block with heading exactly "${sec.heading}"`)) continue;
+      r.check(at > last, `${where}: must come after the sections before it (order: ${Spec.AVATAR_SECTIONS.map((x) => x.heading).join(', ')})`);
+      last = Math.max(last, at);
+      const b = blocks[at];
+      if (want === 'text') {
+        r.check(/\S/.test(String(b.text || '')), `${where}: for households, say in the text why the industry section is skipped`);
+        continue;
+      }
+      if (type === 'household' && sec.household) continue;
+      const items = Array.isArray(b.items) ? b.items.filter((i) => i && typeof i === 'object') : [];
+      if (sec.labels) {
+        const labels = items.map((i) => i.label);
+        r.check(labels.length === sec.labels.length && sec.labels.every((l, i) => labels[i] === l),
+          `${where}: fields labels must be exactly [${sec.labels.join(', ')}] in order`);
+      }
+      if (sec.tags) {
+        const tags = items.map((i) => i.tag);
+        const missing = sec.tags.filter((t) => !tags.includes(t));
+        const extra = tags.filter((t) => !sec.tags.includes(t));
+        r.check(missing.length === 0 && extra.length === 0 && tags.length === sec.tags.length,
+          `${where}: needs one item per tag [${sec.tags.join(', ')}] (missing [${missing.join(', ')}], unknown [${extra.join(', ')}])`);
+      }
+      if (sec.minItems) r.check(items.length >= sec.minItems, `${where}: needs at least ${sec.minItems} items`);
+      items.forEach((it, i) => this.checkItem(`${where} item ${i + 1} (${it.label || it.tag || it.title || '?'})`, it, { likelihood: Boolean(sec.tags) }));
+    }
+    if (type === 'household') {
+      r.check(!blocks.some((b) => b && b.type === 'fields' && b.heading === 'Industry avatar'),
+        `${prefix}: a household audience skips the industry fields; keep only the text block saying why`);
+    }
+
+    // Reuse the Buyer's Journey research instead of duplicating it.
+    const cited = [...(Array.isArray(d.quoteRefs) ? d.quoteRefs : []), ...blocks.flatMap((b) => (b && Array.isArray(b.items) ? b.items : []).flatMap((i) => this.refsOf(i)))];
+    if ([...quoteIndex.keys()].some((k) => k.startsWith('bj-'))) {
+      r.check(cited.some((ref) => String(ref).startsWith('bj-')), `${prefix}: must cite existing Buyer's Journey quotes (bj-01, bj-05, bj-09, bj-11 ...) through quoteRefs rather than re-collecting them`);
+    }
+    for (const q of Array.isArray(d.quotes) ? d.quotes : []) {
+      if (q && q.voice === 'data') {
+        r.check(typeof q.context === 'string' && q.context.trim().length > 0, `${prefix} quote ${q.id}: a "data" quote needs context naming the publication, table or year it comes from`);
+      }
+    }
+  }
+}
+
 class EvidenceVoiceChecks {
   constructor(report) { this.report = report; }
 
@@ -2779,6 +3631,7 @@ class NoteCountChecks {
   static REFS = /\b(\d+) cross-page (?:quote )?references?\b/gi;
   static RECHECK = /URL re-check: (\d+) of (\d+)/i;
   static AREA_RECHECK = [
+    { area: 'av', re: /\b(\d+) of (\d+) Customer avatar quotes\b/i },
     { area: 'bj', re: /\b(\d+) of (\d+) Buyer's Journey quotes\b/i },
     { area: 'ca', re: /\b(\d+) of (\d+) Competitive Analysis quotes\b/i }
   ];
@@ -2804,7 +3657,7 @@ class NoteCountChecks {
 
   checkOverview(label, overview, pages) {
     const gaps = overview && Array.isArray(overview.gaps) ? overview.gaps : [];
-    const total = this.countIn(pages, 'bj') + this.countIn(pages, 'ca');
+    const total = this.countIn(pages, 'av') + this.countIn(pages, 'bj') + this.countIn(pages, 'ca');
     for (const g of gaps) {
       const m = NoteCountChecks.RECHECK.exec(String(g));
       if (m) {
@@ -2853,10 +3706,10 @@ class CommitmentChecks {
     return matches;
   }
 
-  /** Text the user actually stated: their offer line and interview answers. */
-  statedText(marketing) {
+  /** Text the user actually stated: their offer line, interview answers and the business details in data/business.js. */
+  statedText(marketing, business) {
     const m = marketing && typeof marketing === 'object' ? marketing : {};
-    const parts = [m.business, m.offer, m.contact];
+    const parts = [m.business, m.offer, m.contact, ...(business ? business.values() : [])];
     for (const a of Array.isArray(m.answers) ? m.answers : []) if (a && typeof a.answer === 'string') parts.push(a.answer);
     return this.scanner.normalize(parts.filter((x) => typeof x === 'string').join(' \n ')).toLowerCase();
   }
@@ -2893,8 +3746,8 @@ class CommitmentChecks {
     return String(html || '').split(`class="${Spec.CONFIRM_CLASS}"`).length - 1;
   }
 
-  run(label, pages, marketing, renderedById, landingHtml) {
-    const stated = this.statedText(marketing);
+  run(label, pages, marketing, renderedById, landingHtml, business) {
+    const stated = this.statedText(marketing, business);
     if (marketing && marketing.areas && typeof marketing.areas === 'object') this.checkPage(label, 'marketing', { areas: marketing.areas }, stated);
     for (const meta of [...Spec.pagesInArea('offer'), ...Spec.pagesInArea('copy')]) {
       const d = pages[meta.id];
@@ -2921,6 +3774,7 @@ class CommitmentChecks {
 /** Cross-checks the plain-text Markdown mirrors against the site data they mirror. */
 class MirrorChecks {
   static RESEARCH_MIRRORS = [
+    { area: 'av', file: 'BUYERS-JOURNEY.md' },
     { area: 'bj', file: 'BUYERS-JOURNEY.md' },
     { area: 'ca', file: 'COMPETITIVE-ANALYSIS.md' }
   ];
@@ -2993,6 +3847,23 @@ class MirrorChecks {
     }
   }
 
+  /** BUYERS-JOURNEY.md carries each page's three perspectives too: the owner's view, the competitor read and both confirmation lines. */
+  checkPerspectives(label, file, md, area, pages) {
+    if (!Spec.PERSPECTIVE_AREAS.includes(area)) return;
+    const flat = QuoteFingerprint.normalizeText(md);
+    for (const p of Spec.pagesInArea(area)) {
+      const d = pages[p.id];
+      if (!d) continue;
+      const c = d.confirmation || {};
+      const parts = { ownerView: d.ownerView && d.ownerView.text, competitorView: d.competitorView && d.competitorView.text,
+        'confirmation.competitors': c.competitors && c.competitors.text, 'confirmation.owner': c.owner && c.owner.text };
+      for (const [name, text] of Object.entries(parts)) {
+        if (typeof text !== 'string' || !text.trim()) continue;
+        this.report.check(flat.includes(QuoteFingerprint.normalizeText(text)), `${label}: ${file} is stale: it does not contain the current ${p.id} ${name} (regenerate ${file} from site/data)`);
+      }
+    }
+  }
+
   /** Every "[Confirm before publishing: ...]" suggestion in the area's data shows up the same way in the mirror. */
   checkConfirmMarkers(label, file, md, area, pages) {
     const flat = HtmlUtils.collapse(QuoteFingerprint.normalizeText(md));
@@ -3022,6 +3893,7 @@ class MirrorChecks {
         }
       }
       this.checkStatements(label, m.file, md, m.area, pages);
+      this.checkPerspectives(label, m.file, md, m.area, pages);
     }
     for (const m of MirrorChecks.MARKETING_MIRRORS) {
       if (!Spec.pagesInArea(m.area).some((p) => pages[p.id])) continue;
@@ -3113,9 +3985,10 @@ class ExampleSiteChecks {
       for (const p of [...Spec.pagesInArea('bj'), ...Spec.pagesInArea('ca')]) {
         r.check(this.repo.exists(join(siteRel, p.dataFile)), `${label}: has data/bj-01.js so ${p.dataFile} is required`);
       }
-      for (const md of ['README.md', 'BUYERS-JOURNEY.md', 'COMPETITIVE-ANALYSIS.md']) {
+      for (const md of ['README.md', 'BUYERS-JOURNEY.md', 'COMPETITIVE-ANALYSIS.md', 'OWNER.md']) {
         r.check(this.repo.exists(join(mapDir, md)), `${label}: ${md} is missing`);
       }
+      r.check(this.repo.exists(join(siteRel, 'data/owner.js')), `${label}: has data/bj-01.js so data/owner.js (the owner interview) is required`);
     }
 
     if (hasMkt) {
@@ -3137,14 +4010,33 @@ class ExampleSiteChecks {
     if (this.repo.exists(join(siteRel, 'data/map.js'))) {
       this.dataChecks.checkOverview(label, ctx.EmpathyMap.overviewData);
     }
+    let owner = null;
+    if (this.repo.exists(join(siteRel, 'data/owner.js'))) {
+      const pc = new PerspectiveChecks(r, this.scanner);
+      owner = pc.checkOwner(label, ctx.EmpathyMap.ownerData);
+      pc.checkOwnerMirror(label, this.mirrorChecks.read(mapDir, 'OWNER.md'), owner);
+    }
     let mktInfo = { answerKeys: new Set(), answerTexts: [] };
     if (hasMkt) {
       mktInfo = this.dataChecks.checkMarketingOverview(label, ctx.EmpathyMap.marketingData, quoteIndex);
     }
 
-    const statedTexts = this.commitmentChecks.statedText(ctx.EmpathyMap.marketingData)
-      ? [this.commitmentChecks.statedText(ctx.EmpathyMap.marketingData)]
-      : [];
+    // The Business page: required once a map has both the owner interview and marketing copy.
+    let business = new BusinessFacts({});
+    if (this.repo.exists(join(siteRel, 'data/owner.js')) && hasMkt) {
+      r.check(this.repo.exists(join(siteRel, 'data/business.js')), `${label}: has the owner interview and marketing copy, so data/business.js (the Business page) is required`);
+    }
+    if (this.repo.exists(join(siteRel, 'data/business.js'))) {
+      const bc = new BusinessChecks(r, this.scanner);
+      business = bc.checkData(label, ctx.EmpathyMap.businessData);
+      bc.checkMirror(label, this.mirrorChecks.read(mapDir, 'BUSINESS.md'), business);
+      bc.checkRendered(label, renderedById, business);
+      bc.checkCopyData(label, pages, business);
+    }
+    this.dataChecks.auditor.business = business.ready() ? business : null;
+
+    const statedText = this.commitmentChecks.statedText(ctx.EmpathyMap.marketingData, business);
+    const statedTexts = statedText ? [statedText] : [];
 
     for (const pageMeta of Spec.contentPages()) {
       if (!this.repo.exists(join(siteRel, pageMeta.dataFile))) continue;
@@ -3155,20 +4047,22 @@ class ExampleSiteChecks {
         answerTexts: mktInfo.answerTexts,
         statedTexts,
         marketing: ctx.EmpathyMap.marketingData,
+        owner,
+        business,
         renderedHtml: renderedById ? renderedById.get(pageMeta.id) : null
       });
     }
 
     if (hasMkt || this.repo.exists(join(siteRel, 'landing.html'))) {
       const landingData = pages['mc-landing'] && pages['mc-landing'].landing;
-      this.landingChecks.run(siteRel, label, ctx, landingData, { quoteIndex, statedTexts, marketing: ctx.EmpathyMap.marketingData });
+      this.landingChecks.run(siteRel, label, ctx, landingData, { quoteIndex, statedTexts, marketing: ctx.EmpathyMap.marketingData, business });
     }
 
     this.voiceChecks.run(label, pages, quoteIndex);
     this.noteCountChecks.run(label, pages, ctx.EmpathyMap.overviewData);
     const landingRel = join(siteRel, 'landing.html');
     this.commitmentChecks.run(label, pages, ctx.EmpathyMap.marketingData, renderedById,
-      this.repo.exists(landingRel) ? this.repo.read(landingRel) : null);
+      this.repo.exists(landingRel) ? this.repo.read(landingRel) : null, business);
   }
 }
 
