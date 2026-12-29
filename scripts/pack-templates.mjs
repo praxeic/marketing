@@ -1,7 +1,7 @@
 // Packs the editable template sources (template-src/) into Markdown reference files inside the plugin.
 // The plugin directory only accepts Markdown, text, JSON, YAML and images from unverified
 // organizations, so the site template and the user-time tools ship as fenced blocks that the
-// unpacker in plugin/skills/empathy-map/SKILL.md writes out byte for byte.
+// unpacker in plugin/skills/marketing-research/SKILL.md writes out byte for byte.
 // Zero dependencies, zero network calls.
 //
 // Usage (from the repo root):
@@ -56,7 +56,7 @@ export class MarkdownPacker {
 export class TemplatePackSet {
   static TEMPLATE_DIR = 'template-src/site-template';
   static TOOLS_DIR = 'template-src';
-  static SKILL_DIR = 'plugin/skills/empathy-map';
+  static SKILL_DIR = 'plugin/skills/marketing-research';
   static TOOL_FILES = ['build-landing.mjs', 'fingerprint.mjs'];
 
   static UNPACK_NOTE = 'Each `File:` line names a path relative to the folder the unpacker writes into, and the fenced block under it is that file\'s exact content. Write every block out verbatim with the unpacker described in `../SKILL.md` (section "Unpack the template and tools"); never edit, reformat, summarize or retype the content. If you have neither Node nor Python, create each file with your file-write tool using the block content exactly, ending with one newline. This file is generated from the plugin repository\'s template sources; do not edit it by hand.';

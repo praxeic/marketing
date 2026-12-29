@@ -26,7 +26,7 @@ codex plugin add praxeic-marketing@praxeic
 |---|---|
 | `plugin/` | The plugin itself: four skills, manifests, listing icons, README, CHANGELOG, LICENSE, TRADEMARK. Only Markdown, JSON and images. |
 | `.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json` | The `praxeic` marketplace for Claude Code and Codex, pointing at `./plugin`. |
-| `template-src/` | Editable sources of the local website template and the two map tools. `node scripts/pack-templates.mjs` packs them into Markdown inside `plugin/skills/empathy-map/`. |
+| `template-src/` | Editable sources of the local website template and the two map tools. `node scripts/pack-templates.mjs` packs them into Markdown inside `plugin/skills/marketing-research/`. |
 | `examples/sample-map/` | A complete sample map and website for a fictional business. |
 | `scripts/` | Zero-dependency repo tooling: `validate.mjs` (all content and layout checks), `pack-templates.mjs`, and `audit-plugin-files.mjs` (the directory's allowed file types). |
 | `brand/` | Icon source. |

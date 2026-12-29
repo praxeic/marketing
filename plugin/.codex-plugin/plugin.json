@@ -1,7 +1,7 @@
 {
   "name": "praxeic-marketing",
-  "version": "0.6.3",
-  "description": "Know exactly what to say to get your customers to want to buy your stuff. It builds one local website across four areas—Buyer's Journey, Competitive Analysis, Offer, and Marketing Copy—from verbatim public quotes with source links and dates, plus a publishable standalone sales landing page. Then practice your pitch on a customer persona built from the same research.",
+  "version": "0.7.0",
+  "description": "Start with /marketing for your offer, marketing copy, social content, and sales page. It routes customer research to /marketing-research, one-off copy and checks to /marketing-copy, and rehearsals to /practice or its customer, cold-call, and sales-call modes.",
   "license": "SEE LICENSE IN LICENSE",
   "repository": "https://github.com/praxeic/marketing",
   "keywords": [
@@ -23,7 +23,7 @@
   "interface": {
     "displayName": "Read Your Customers' Minds",
     "shortDescription": "Know exactly what to say",
-    "longDescription": "Know exactly what to say to get your customers to want to buy your stuff. Read Your Customers' Minds builds one local website across four areas—Buyer's Journey, Competitive Analysis, Offer, and Marketing Copy—so you can see what buyers actually say, how competitors position and advertise, and how to turn that proof into copy that sells. Run /empathy-map to research 14 Buyer's Journey questions from public pages and 8 Competitive Analysis questions across public ad libraries, social feeds, websites and funnels. Every page opens with one tailored main statement, verbatim quotes with source links and dates underneath, and 1–3 focused Worth exploring angles. Then run /marketing to build your Offer (core offer and Big Domino belief statement, Headline Generator variables, 8–10 headlines across hot, warm and cold audiences, benefits, friend-text CTAs, and a 3-message offer drop) and Marketing Copy (mission, elevator pitch, story, CTA, 5-stage buyer's journey messaging, a 3-stage story ads funnel from cold value to warm lead magnet to hot offer, a standalone sales landing page with zero external requests, a week of 7 social posts, and 3–5 welcome emails). Every research page shows three perspectives: what you said in a short owner interview, what your audience says in their own words, and what your competitors say, with where they match or miss. You can also ask it to write or check any piece of copy against your saved map, or run /practice to interview a customer persona built from your map, or rehearse a cold call or a sales call with a freshly generated, skeptical prospect and get a scoring report on every step of the call. Everything stays local in your project folder with no account, no server and no tracking.",
+    "longDescription": "Know exactly what to say to get your customers to want to buy your stuff. Read Your Customers' Minds builds one local website across Buyer's Journey, Competitive Analysis, Offer, Marketing Copy, and Social Media, grounded in public customer words and competitor research. Start with /marketing for the Offer, Marketing Copy, social content, and standalone sales landing page. It routes customer research to /marketing-research, one-off copy or copy checks to /marketing-copy, and practice to /practice or a specific mode. /marketing-research interviews you, then researches 14 Buyer's Journey questions, builds a Customer avatar and runs 8 Competitive Analysis questions. /marketing-copy writes or checks marketing copy for ads, emails, headlines, posts, page sections, and more, citing saved research. /practice routes to /practice-customer for an open customer conversation, /practice-cold-call for a cold-call rehearsal, or /practice-sales-call for a sales-call rehearsal. The call modes provide scoring reports; the customer conversation does not. Everything stays local in your project folder with no account, no server, and no tracking.",
     "developerName": "Praxeic",
     "category": "Productivity",
     "capabilities": [
@@ -51,7 +51,7 @@
   },
   "extensions": {
     "com.openai": {
-      "onboardingSkill": "./skills/empathy-map/SKILL.md"
+      "onboardingSkill": "./skills/marketing-research/SKILL.md"
     }
   }
 }

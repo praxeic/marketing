@@ -334,7 +334,7 @@ The three perspective headings appear once the map has an owner interview (`owne
 
 - **Customer avatar** (`site/avatar.html`, first section of `BUYERS-JOURNEY.md`): <the av-01 statement>
 - **Buyer's Journey** (`BUYERS-JOURNEY.md`): <areas.bj>
-- **Competitive Analysis** (`COMPETITIVE-ANALYSIS.md`): <areas.ca or "Not built yet — run competitive research via /empathy-map">
+- **Competitive Analysis** (`COMPETITIVE-ANALYSIS.md`): <areas.ca or "Not built yet — run competitive research via /marketing-research">
 - **Offer & Marketing Copy** (`OFFER.md`, `MARKETING-COPY.md`): built with `/marketing`
 
 ## Buyer's Journey at a glance

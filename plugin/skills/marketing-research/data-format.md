@@ -2,7 +2,7 @@
 
 The local website in `site/` reads its content from plain JavaScript files in `site/data/`. Browsers load these files straight from disk, so the site works offline with no server and no network requests.
 
-The site template ships only the HTML shells and `assets/` (`site.js` and `site.css`). It ships no `data/` files. A missing data file simply does not register and the page renders a clean `"Not built yet"` notice naming the command that builds it (`/empathy-map` or `/marketing`).
+The site template ships only the HTML shells and `assets/` (`site.js` and `site.css`). It ships no `data/` files. A missing data file simply does not register and the page renders a clean `"Not built yet"` notice naming the command that builds it (`/marketing-research` or `/marketing`).
 
 ## Site map and files
 
@@ -13,29 +13,29 @@ Overview is `index.html` (`id: "overview"`), backed by `data/map.js` and `data/m
 | Overview | `overview` | `index.html` | `data/map.js`, `data/marketing.js` | Both commands |
 | (every page) | owner interview | none | `data/owner.js` | Both commands (`owner-interview.md`) |
 | Business | `business` | `business.html` | `data/business.js` | Both commands (`owner-interview.md`, "The business details") |
-| Customer avatar | `av-01` | `avatar.html` | `data/av-01.js` | `/empathy-map` |
-| Buyer's Journey | `bj-01` | `bj-01-audience.html` | `data/bj-01.js` | `/empathy-map` |
-| Buyer's Journey | `bj-02` | `bj-02-surface-desire.html` | `data/bj-02.js` | `/empathy-map` |
-| Buyer's Journey | `bj-03` | `bj-03-who-they-become.html` | `data/bj-03.js` | `/empathy-map` |
-| Buyer's Journey | `bj-04` | `bj-04-transformation.html` | `data/bj-04.js` | `/empathy-map` |
-| Buyer's Journey | `bj-05` | `bj-05-obstacle.html` | `data/bj-05.js` | `/empathy-map` |
-| Buyer's Journey | `bj-06` | `bj-06-stuck.html` | `data/bj-06.js` | `/empathy-map` |
-| Buyer's Journey | `bj-07` | `bj-07-urgency.html` | `data/bj-07.js` | `/empathy-map` |
-| Buyer's Journey | `bj-08` | `bj-08-cost-of-inaction.html` | `data/bj-08.js` | `/empathy-map` |
-| Buyer's Journey | `bj-09` | `bj-09-spend.html` | `data/bj-09.js` | `/empathy-map` |
-| Buyer's Journey | `bj-10` | `bj-10-loves.html` | `data/bj-10.js` | `/empathy-map` |
-| Buyer's Journey | `bj-11` | `bj-11-hates.html` | `data/bj-11.js` | `/empathy-map` |
-| Buyer's Journey | `bj-12` | `bj-12-market-gap.html` | `data/bj-12.js` | `/empathy-map` |
-| Buyer's Journey | `bj-13` | `bj-13-actually-want.html` | `data/bj-13.js` | `/empathy-map` |
-| Buyer's Journey | `bj-14` | `bj-14-usp.html` | `data/bj-14.js` | `/empathy-map` |
-| Competitive Analysis | `ca-01` | `ca-01-competitors.html` | `data/ca-01.js` | `/empathy-map` |
-| Competitive Analysis | `ca-02` | `ca-02-social.html` | `data/ca-02.js` | `/empathy-map` |
-| Competitive Analysis | `ca-03` | `ca-03-hooks.html` | `data/ca-03.js` | `/empathy-map` |
-| Competitive Analysis | `ca-04` | `ca-04-ad-words.html` | `data/ca-04.js` | `/empathy-map` |
-| Competitive Analysis | `ca-05` | `ca-05-offers.html` | `data/ca-05.js` | `/empathy-map` |
-| Competitive Analysis | `ca-06` | `ca-06-funnels.html` | `data/ca-06.js` | `/empathy-map` |
-| Competitive Analysis | `ca-07` | `ca-07-media.html` | `data/ca-07.js` | `/empathy-map` |
-| Competitive Analysis | `ca-08` | `ca-08-channels.html` | `data/ca-08.js` | `/empathy-map` |
+| Customer avatar | `av-01` | `avatar.html` | `data/av-01.js` | `/marketing-research` |
+| Buyer's Journey | `bj-01` | `bj-01-audience.html` | `data/bj-01.js` | `/marketing-research` |
+| Buyer's Journey | `bj-02` | `bj-02-surface-desire.html` | `data/bj-02.js` | `/marketing-research` |
+| Buyer's Journey | `bj-03` | `bj-03-who-they-become.html` | `data/bj-03.js` | `/marketing-research` |
+| Buyer's Journey | `bj-04` | `bj-04-transformation.html` | `data/bj-04.js` | `/marketing-research` |
+| Buyer's Journey | `bj-05` | `bj-05-obstacle.html` | `data/bj-05.js` | `/marketing-research` |
+| Buyer's Journey | `bj-06` | `bj-06-stuck.html` | `data/bj-06.js` | `/marketing-research` |
+| Buyer's Journey | `bj-07` | `bj-07-urgency.html` | `data/bj-07.js` | `/marketing-research` |
+| Buyer's Journey | `bj-08` | `bj-08-cost-of-inaction.html` | `data/bj-08.js` | `/marketing-research` |
+| Buyer's Journey | `bj-09` | `bj-09-spend.html` | `data/bj-09.js` | `/marketing-research` |
+| Buyer's Journey | `bj-10` | `bj-10-loves.html` | `data/bj-10.js` | `/marketing-research` |
+| Buyer's Journey | `bj-11` | `bj-11-hates.html` | `data/bj-11.js` | `/marketing-research` |
+| Buyer's Journey | `bj-12` | `bj-12-market-gap.html` | `data/bj-12.js` | `/marketing-research` |
+| Buyer's Journey | `bj-13` | `bj-13-actually-want.html` | `data/bj-13.js` | `/marketing-research` |
+| Buyer's Journey | `bj-14` | `bj-14-usp.html` | `data/bj-14.js` | `/marketing-research` |
+| Competitive Analysis | `ca-01` | `ca-01-competitors.html` | `data/ca-01.js` | `/marketing-research` |
+| Competitive Analysis | `ca-02` | `ca-02-social.html` | `data/ca-02.js` | `/marketing-research` |
+| Competitive Analysis | `ca-03` | `ca-03-hooks.html` | `data/ca-03.js` | `/marketing-research` |
+| Competitive Analysis | `ca-04` | `ca-04-ad-words.html` | `data/ca-04.js` | `/marketing-research` |
+| Competitive Analysis | `ca-05` | `ca-05-offers.html` | `data/ca-05.js` | `/marketing-research` |
+| Competitive Analysis | `ca-06` | `ca-06-funnels.html` | `data/ca-06.js` | `/marketing-research` |
+| Competitive Analysis | `ca-07` | `ca-07-media.html` | `data/ca-07.js` | `/marketing-research` |
+| Competitive Analysis | `ca-08` | `ca-08-channels.html` | `data/ca-08.js` | `/marketing-research` |
 | Offer | `of-01` | `offer-01-statement.html` | `data/of-01.js` | `/marketing` |
 | Offer | `of-02` | `offer-02-building-blocks.html` | `data/of-02.js` | `/marketing` |
 | Offer | `of-03` | `offer-03-offer-drop.html` | `data/of-03.js` | `/marketing` |
@@ -70,7 +70,7 @@ There is no separate All quotes page. Every shell loads only `assets/site.js`; `
 
 ### `data/map.js`
 
-Written by `/empathy-map`. Registers map-level metadata and one-line summaries for the research areas.
+Written by `/marketing-research`. Registers map-level metadata and one-line summaries for the research areas.
 
 ```js
 EmpathyMap.overview({
@@ -121,7 +121,7 @@ The owner's business facts: `EmpathyMap.business({ ... })` with the 21 fields `n
 
 ### `data/owner.js`
 
-The owner interview, written by `/empathy-map` or `/marketing` before any research: `EmpathyMap.owner({ "business", "websites", "created", "answers" })`, with `answers` holding the 7 keys `audience`, `know`, `target`, `websites`, `offer`, `obstacle`, `desire` in that order, each `{ "key", "question", "answer", "skipped" }`. The exact shape, the questions and the `OWNER.md` mirror are in `owner-interview.md`. The answers are the owner's view: they show on research pages under "What you said" and never count as evidence.
+The owner interview, written by `/marketing-research` or `/marketing` before any research: `EmpathyMap.owner({ "business", "websites", "created", "answers" })`, with `answers` holding the 7 keys `audience`, `know`, `target`, `websites`, `offer`, `obstacle`, `desire` in that order, each `{ "key", "question", "answer", "skipped" }`. The exact shape, the questions and the `OWNER.md` mirror are in `owner-interview.md`. The answers are the owner's view: they show on research pages under "What you said" and never count as evidence.
 
 On the Overview page (`index.html`), the site renders one block per area showing the area's one-line summary and, for each page in that area, its title and main statement linked to the page (or `"Not built yet"` with the command that builds it).
 
@@ -201,7 +201,7 @@ The page then renders, after the main statement: "1 · What you said" (labelled 
 
 On `av-01` the order is question, main statement, a "Most likely, at a glance" summary (the `high` likelihood tags of every tagged list), an "On this page" jump list, the `blocks` (each section with its own anchor), then the evidence, Worth exploring and notes: the avatar is read section by section, so its sections come before the quotes they cite.
 
-An unbuilt page renders the exact text `"Not built yet"` along with the command that builds it (`/empathy-map` for `av-01`, `bj-*` and `ca-*`, `/marketing` for `of-*` and `mc-*`).
+An unbuilt page renders the exact text `"Not built yet"` along with the command that builds it (`/marketing-research` for `av-01`, `bj-*` and `ca-*`, `/marketing` for `of-*` and `mc-*`).
 
 ## The six block types
 
