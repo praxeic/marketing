@@ -1,6 +1,6 @@
 # End-of-call report format
 
-This file is the only place the practice report's content is defined: what is graded, how it is scored, and what each report section says. `SKILL.md` reads it at the end of every mock cold call and mock sales call. A mock interview has no report. The report is delivered as a small local website (how to build it is in `report-site.md`) plus a plain-text Markdown mirror with the same sections in the same order. To change how calls are scored or what the report says, edit this file only.
+This file is the only place the practice report's content is defined: what is graded, how it is scored, and what each report section says. `../practice-cold-call/SKILL.md` and `../practice-sales-call/SKILL.md` read it after each call. `/practice-customer` has no report. The report is delivered as a small local website (how to build it is in `report-site.md`) plus a plain-text Markdown mirror with the same sections in the same order. To change how calls are scored or what the report says, edit this file only.
 
 ## Rules for every report
 
