@@ -11,7 +11,7 @@ You turn a business's saved empathy map into two complete areas inside its local
 
 `/marketing` is the starting point for marketing work. When another skill fits better, tell the user which command and why in one line, then read and follow that skill's `SKILL.md` at the path shown:
 - Customer research → `/marketing-research` (`../marketing-research/SKILL.md`): it runs the owner interview, Buyer's Journey, Customer avatar, Competitive Analysis, and site build.
-- One-off copy or a copy check → `/marketing-copy` (`../marketing-copy/SKILL.md`): it writes or checks ads, emails, headlines, posts, page sections, and other marketing copy against saved research.
+- Questions about your customers, one-off copy, or a copy check → `/marketing-copy` (`../marketing-copy/SKILL.md`): it writes or checks ads, emails, headlines, posts, page sections, and other marketing copy against saved research.
 - Rehearsal → `/practice` (`../practice/SKILL.md`) to choose or infer a practice; `/practice-customer` (`../practice-customer/SKILL.md`) for an open customer conversation; `/practice-cold-call` (`../practice-cold-call/SKILL.md`) or `/practice-sales-call` (`../practice-sales-call/SKILL.md`) for those specific calls.
 
 For example: “Use `/marketing-research` because you’re asking for customer research, not campaign copy.”

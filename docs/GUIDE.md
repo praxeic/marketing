@@ -114,7 +114,7 @@ Once your map is saved, ask for one-off marketing copy for any channel—ads, em
 
 For both calls, the prospect is generated from your saved research, and the report covers the call steps, trust, objections, and better versions of your own lines. Type `pause` to step out and `end call` to finish. Reports (with the transcript) are saved under `practice/` in your map folder; open the report's `index.html` straight from disk.
 
-**No map yet?** The practice router offers the research command first or explains when a quick answer-based persona is available.
+**No map yet?** Each practice command suggests running `/marketing-research` first, or offers a quick 5-question version built from your own answers and labelled that way.
 
 ## What you get
 
@@ -150,8 +150,9 @@ empathy-map/independent-coffee-shop-owners/
 
 - `skills/marketing-research/`: the owner interview and three-perspectives rule, Buyer's Journey method, Competitive Analysis guide, data format, the 37-page local site template and two small map tools, all packed as Markdown that the skill writes into your project folder.
 - `skills/marketing-copy/`: answers questions and writes or checks copy from a saved four-area map.
-- `skills/marketing/`: builds the Offer and Marketing Copy areas and generates standalone `landing.html`.
-- `skills/practice/`: builds a customer persona from a saved map for mock interviews, cold calls and sales calls, and scores the calls.
+- `skills/marketing/`: the general entry point. Builds the Offer and Marketing Copy areas, generates standalone `landing.html`, and routes requests that fit another command better.
+- `skills/practice/`: the practice router, plus the shared persona, session and report files the three practice skills use.
+- `skills/practice-customer/`, `skills/practice-cold-call/`, `skills/practice-sales-call/`: an open customer conversation, a scored cold call and a scored sales call, each built from a saved map.
 - The GitHub repository also holds the editable template sources, the sample map and a zero-dependency checker; they are not part of the installed plugin.
 - Skills only: no hooks, no MCP servers, no background services, no tracking.
 - Network use: the plugin sends nothing anywhere on its own. `/marketing-research` reads public web pages only through your AI app's own browsing or fetch tools while you run it. The local website's footer shows Praxeic links (the credit, a free AI employee setup, Support, Contact and Privacy Policy), and the Prospecting tracker page repeats the setup link in a one-line note; none are on `landing.html`, nothing loads from them unless you click, and you can ask the assistant to remove them.

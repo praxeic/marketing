@@ -1,6 +1,6 @@
 ---
 name: practice-customer
-description: "Explore a synthetic customer's pains, desires, and language in an open conversation; finish with the transcript and improvisation notes, not a scorecard."
+description: "Explore a synthetic customer's pains, desires, and language in an open conversation; finish with the transcript and improvisation notes, not a scorecard. Use to interview or role-play a customer persona built from your research."
 ---
 
 # Customer practice (`/practice-customer`)
@@ -16,7 +16,7 @@ Build the persona core from the map (Part 1 of `persona.md`); do not create a ge
 - 5 to 8 of their own phrases, verbatim, with citations.
 - Any trait flagged `inference`, `estimate`, `unproven`, or `from your answers`, labelled as such.
 
-Then tell the user in one short paragraph that they are talking to the customer now, who agreed to the interview and will answer honestly; invite questions about pains, desires, or anything else; say `pause` steps out and `done` finishes. Wait for the first question.
+Then follow the `/practice-customer` setup in `../practice/session.md` and wait for the first question.
 
 Follow `persona.md`, Part 4, for customer-practice behavior. Answer honestly and fully from the research in the customer's voice. For a question the map cannot answer, give a short, plausible human answer such as `Honestly, I haven't thought about it` and add it to the private improvisation notes. When the user tries a marketing statement, respond as the customer would; do not switch into a scoring or coaching role.
 
