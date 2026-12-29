@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.3 — 2026-12-29
+
+- `/practice` sales-call rules close the gaps a winning-call test found: when Q2 is a yes, repeatable `own ability` drops, what counts as handled (Finance, Trust), a partner joining the call, money sources rolled by money situation, earmarked money release, and exact paid-in-full, two-pay and promise bands. Reports score `Getting paid` on a rubric and mark isolation `n/a` after a clean ask.
+
 ## 0.4.2 — 2026-12-29
 
 - New **Customer avatar** page (`av-01`, `avatar.html`), its own sidebar link right under Overview and a card at the top of the Overview. It covers demographics, geographics, psychographics, likely DISC personality with how they talk and decide, the financial picture (gross, after payroll or tax, after bills, typical budget, how they pay), money and time situation, where the money sits (cash, earmarked, credit card, 401k, HELOC, loan), who else decides, likely objections (time, finance, decision power, trust) and trust walls (all nine), A to B, buying behaviour, trusted alternatives, media and channels, a day in the life, and an industry avatar for business buyers (skipped, with the reason, for households). Each tagged item carries a `high`, `medium`, or `low` likelihood, shown as a chip and summed up in a "Most likely, at a glance" box.
