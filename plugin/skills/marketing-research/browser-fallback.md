@@ -1,6 +1,6 @@
 # Browser fallback: read blocked pages in the user's real browser
 
-This is the single rule for what to do when a website rejects automated collection. It applies to every page you open for research in this plugin: every Buyer's Journey page (`bj-01` through `bj-14`), every Competitive Analysis page (`ca-01` through `ca-08`), the URL re-check steps, any web research `/marketing` or `empathy-map-ask` does when the user asks for it, and any other skill in this plugin that opens web pages. Helpers you hand page reading to follow it too.
+This is the single rule for what to do when a website rejects automated collection. It applies to every page you open for research in this plugin: every Buyer's Journey page (`bj-01` through `bj-14`), every Competitive Analysis page (`ca-01` through `ca-08`), the URL re-check steps, any web research `/marketing` or `marketing-copy` does when the user asks for it, and any other skill in this plugin that opens web pages. Helpers you hand page reading to follow it too.
 
 ## 1. When to switch to the browser
 

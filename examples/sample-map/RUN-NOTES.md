@@ -47,7 +47,7 @@ A dry run of the business-details step on the fictional Weekly Shop Check (every
 
 ### How it was run (V1, 2026-12-26)
 
-- **Path: worker-as-host.** A Claude Code worker (Claude Opus 5.5) acted as the host AI and followed `skills/empathy-map/SKILL.md`, `method.md` and `data-format.md` as written, as if the user had typed: *"Build an empathy map. I sell a bookkeeping and cash-flow service to independent coffee shop owners in the US. Just go with your assumptions."*
+- **Path: worker-as-host.** A Claude Code worker (Claude Opus 5.5) acted as the host AI and followed `skills/marketing-research/SKILL.md`, `method.md` and `data-format.md` as written, as if the user had typed: *"Build an empathy map. I sell a bookkeeping and cash-flow service to independent coffee shop owners in the US. Just go with your assumptions."*
 - **Headless CLI path tried first and failed:** `claude -p "say pong"` returned `Not logged in · Please run /login`, both with a fresh `CLAUDE_CONFIG_DIR` and with the inherited one. I did not try to find or inject credentials.
 - **Tools:** web search; raw HTTP fetches (curl and Python urllib) for every quote source; the Hacker News Algolia API; Apple's public App Store review feeds; a summarizing web-fetch tool, used only to find Trustpilot candidates (all dropped, see below); Python to slice each excerpt out of the saved raw text by start and end markers (no quote was retyped by hand) and to generate the Markdown and `site/data/*.js` with `json.dumps`; `node --check` on every data file; `node scripts/validate.mjs`.
 - **Skill files were not edited.** The site is `cp -R` of `site-template/` with only `site/data/` replaced.
@@ -62,7 +62,7 @@ A dry run of the business-details step on the fictional Weekly Shop Check (every
 
 ### Browser fallback re-run (2026-12-27, skill v0.2.0)
 
-The research step was re-run for the sites that blocked V1 (Reddit, Trustpilot, G2, Capterra), following the new "When a site blocks you: the browser fallback" section of `skills/empathy-map/SKILL.md`.
+The research step was re-run for the sites that blocked V1 (Reddit, Trustpilot, G2, Capterra), following the new "When a site blocks you: the browser fallback" section of `skills/marketing-research/SKILL.md`.
 
 - **Host and browser:** a Claude Code worker (Claude Opus 5.5) acting as the host AI, using the host's browser tool in one hidden tab (public pages, not signed in to any site). Quotes were pulled from the rendered page with in-page JavaScript and sliced from the saved page text by start and end markers; no quote was retyped by hand.
 - **Fetch first:** V1 had already recorded the plain-fetch result for each site (Reddit 403 then a JavaScript bot challenge; Trustpilot, G2 and Capterra 403 or 502). Those blocks are what triggered the fallback.

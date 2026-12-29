@@ -24,7 +24,7 @@ Default rhythm: two weeks written ahead; one profile post per weekday; about thr
 
 ## `sm-places` (`social-places.html`)
 
-Start from the research's quote sources (`bj-*` platforms, `ca-08`), then search for more. When any fetch or site is blocked (Facebook group search included), follow `../empathy-map/browser-fallback.md`: read it in the user's real browser, never a fetch or script workaround. **Read only: never join, post, comment, request membership or message for the user**, and never open private groups. List only links you opened; note blocked searches in `notes`.
+Start from the research's quote sources (`bj-*` platforms, `ca-08`), then search for more. When any fetch or site is blocked (Facebook group search included), follow `../marketing-research/browser-fallback.md`: read it in the user's real browser, never a fetch or script workaround. **Read only: never join, post, comment, request membership or message for the user**, and never open private groups. List only links you opened; note blocked searches in `notes`.
 
 `places`: `[{ "id": "P01", "name", "platform", "url", "status", "size", "activity", "rules", "fits", "move", "checked": "YYYY-MM-DD", "quoteRefs", "flag" }]`. `status`: `Active posting`, `Active commenting`, `Watch only` or `Archived`. `size` and `activity` only as shown publicly. `rules`: its self-promotion rules. `fits`: `booster`, `value` and/or `replies`.
 

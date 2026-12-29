@@ -663,7 +663,7 @@ File: assets/site.js
     }
 
     commandFor(areaId) {
-      return (areaId === 'av' || areaId === 'bj' || areaId === 'ca') ? '/empathy-map' : '/marketing';
+      return (areaId === 'av' || areaId === 'bj' || areaId === 'ca') ? '/marketing-research' : '/marketing';
     }
 
     ownQuotes(pageId) {
@@ -1365,7 +1365,7 @@ ${notesHtml}`;
     /** Wraps a research page's audience content in the three perspectives and the confirmation read. Older pages without them render as before. */
     perspectives(data, pageId, audienceHtml) {
       if (!data.ownerView && !data.competitorView && !data.confirmation) return audienceHtml;
-      const notYet = (what) => `<p class="muted">Not added yet. Run <code>/empathy-map</code> to add ${what}.</p>`;
+      const notYet = (what) => `<p class="muted">Not added yet. Run <code>/marketing-research</code> to add ${what}.</p>`;
       const ov = data.ownerView && typeof data.ownerView === 'object' ? data.ownerView : null;
       const keys = ov && Array.isArray(ov.answerKeys) ? ov.answerKeys : [];
       const answers = keys.map((k) => this.store.ownerAnswer(k)).filter(Boolean).map((a) => {

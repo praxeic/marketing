@@ -5,15 +5,15 @@
     "url": "https://praxeic.com/"
   },
   "metadata": {
-    "description": "Know exactly what to say to get your customers to want to buy your stuff. Read Your Customers' Minds turns public customer words and competitor research into one four-area local site covering Buyer's Journey, Competitive Analysis, Offer, and Marketing Copy.",
-    "version": "0.6.2"
+    "description": "Read Your Customers' Minds starts with /marketing, a router for research, copy, and practice, and builds a local site covering Buyer's Journey, Competitive Analysis, Offer, Marketing Copy, and Social Media.",
+    "version": "0.7.0"
   },
   "plugins": [
     {
       "name": "praxeic-marketing",
       "source": "./plugin",
-      "description": "Know exactly what to say to get your customers to want to buy your stuff. Researches your Buyer's Journey and Competitive Analysis from public pages, then writes your Offer, Marketing Copy, and standalone sales landing page citing the quotes behind every point.",
-      "version": "0.6.2",
+      "description": "Start with /marketing to build your Offer, Marketing Copy, Social Media, and sales page, or route to /marketing-research, /marketing-copy, or /practice for the best-fit task.",
+      "version": "0.7.0",
       "category": "marketing",
       "keywords": [
         "empathy map",
