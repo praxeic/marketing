@@ -227,3 +227,21 @@ table.data-table { width: 100%; border-collapse: collapse; font-size: 15px; }
 .voice { display: inline-block; border-radius: 6px; padding: 1px 7px; font-size: 11px; font-weight: 700; background: #ecfdf5; color: #065f46; }
 .voice-competitor { background: #f1f5f9; color: #334155; }
 .confirm-before-publishing { background: #fffbeb; border-bottom: 2px dashed #f59e0b; padding: 0 3px; border-radius: 3px; }
+.voice-data { background: #eff6ff; color: #1e3a8a; }
+
+/* Customer avatar (av-01): likelihood chips, at-a-glance summary, jump list, overview card */
+.likelihood { display: inline-block; border-radius: 6px; padding: 1px 8px; font-size: 12px; font-weight: 700; line-height: 1.5; border: 1px solid var(--line); }
+.likelihood-high { background: var(--ink); color: var(--lime); border-color: var(--ink); }
+.likelihood-medium { background: var(--lime-soft); color: var(--ink); border-color: #dcef9c; }
+.likelihood-low { background: var(--bg); color: var(--muted); }
+.avatar-glance { border-left: 4px solid var(--lime); }
+.glance-tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.avatar-glance .field-label a.label { text-decoration: none; }
+.avatar-toc { margin: 16px 0 4px; }
+.avatar-toc-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.avatar-toc-links a { font-size: 13px; font-weight: 600; text-decoration: none; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 3px 11px; color: var(--ink-2); }
+.avatar-toc-links a:hover { border-color: var(--ink); background: var(--lime-soft); color: var(--ink); }
+.avatar-section { scroll-margin-top: 16px; }
+.overview-avatar { border-left: 4px solid var(--lime); }
+.overview-avatar h2 a { text-decoration-thickness: 3px; }
+.overview-avatar .area-summary { margin-bottom: 12px; }

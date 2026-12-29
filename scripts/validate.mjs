@@ -35,6 +35,7 @@ class Spec {
 
   static PAGES = [
     { id: 'overview', area: '', file: 'index.html', dataFile: 'data/map.js', title: 'Overview', question: '' },
+    { id: 'av-01', area: 'av', file: 'avatar.html', dataFile: 'data/av-01.js', title: 'Customer avatar', question: 'Who exactly is this buyer: profile, personality, money, who else decides, and what stops them buying?' },
     { id: 'bj-01', area: 'bj', file: 'bj-01-audience.html', dataFile: 'data/bj-01.js', title: 'Audience profile', question: 'Who are they: demographic, geographic, psychographic and financial?' },
     { id: 'bj-02', area: 'bj', file: 'bj-02-surface-desire.html', dataFile: 'data/bj-02.js', title: 'Surface desire', question: 'What do they say they want?' },
     { id: 'bj-03', area: 'bj', file: 'bj-03-who-they-become.html', dataFile: 'data/bj-03.js', title: 'Who they want to become', question: 'Who do they want to become, and how would that feel?' },
@@ -73,9 +74,43 @@ class Spec {
 
   // Who is speaking in a quote. bj-* and the Offer / Marketing Copy evidence must be buyer or prospect
   // (first-person words of someone in the audience); ca-* may also quote competitor marketing.
-  static VOICES = ['buyer', 'prospect', 'competitor'];
+  // The Customer avatar (av-01) may also quote "data": a verbatim line from a cited public source (official statistics, a trade or licensing body).
+  static VOICES = ['buyer', 'prospect', 'competitor', 'data'];
   static AUDIENCE_VOICES = new Set(['buyer', 'prospect']);
-  static voicesForArea(area) { return area === 'ca' ? new Set(Spec.VOICES) : Spec.AUDIENCE_VOICES; }
+  static voicesForArea(area) {
+    if (area === 'ca') return new Set(['buyer', 'prospect', 'competitor']);
+    if (area === 'av') return new Set(['buyer', 'prospect', 'data']);
+    return Spec.AUDIENCE_VOICES;
+  }
+
+  // The Customer avatar sits outside the four area groups, as its own sidebar link right under Overview.
+  static TOP_AREAS = [{ id: 'av', title: 'Customer avatar' }];
+  static AVATAR_ID = 'av-01';
+  static AUDIENCE_TYPES = new Set(['business', 'household']);
+  static LIKELIHOODS = ['high', 'medium', 'low'];
+  // A likelihood or a number nobody quoted is a judgment, never an observed fact.
+  static JUDGMENT_FLAGS = new Set(['estimate', 'inference', 'unproven']);
+  static AVATAR_SECTIONS = [
+    { heading: 'Demographics', type: 'fields', labels: ['Age', 'Gender', 'Household', 'Education', 'Role'] },
+    { heading: 'Geographics', type: 'fields', labels: ['Where', 'Setting', 'Local factors'] },
+    { heading: 'Psychographics', type: 'fields', labels: ['Values', 'Beliefs', 'Fears', 'Identity', 'Confidence doing it alone'] },
+    { heading: 'Personality (DISC)', type: 'list', tags: ['D', 'I', 'S', 'C'] },
+    { heading: 'How they talk and decide', type: 'fields', labels: ['How they talk', 'How they decide'] },
+    { heading: 'Financial picture', type: 'fields', labels: ['Gross', 'After payroll or tax', 'After bills', 'Typical budget for this purchase', 'How they pay'] },
+    { heading: 'Money situation', type: 'list', tags: ['struggling', 'tight', 'comfortable', 'wealthy'] },
+    { heading: 'Time situation', type: 'list', tags: ['buried', 'stretched', 'has room'] },
+    { heading: 'Where the money sits', type: 'list', tags: ['cash', 'earmarked', 'credit card', '401k', 'HELOC', 'loan'] },
+    { heading: 'Who else decides', type: 'list', tags: ['solo', 'spouse or partner', 'co-founder or business partner', 'exec team or board', 'finance controller'] },
+    { heading: 'Likely objections', type: 'list', tags: ['Time', 'Finance', 'Decision power', 'Trust'] },
+    { heading: 'Likely trust walls', type: 'list', tags: ['seller', 'company', 'product works', 'works for me', 'price or value', 'past burn', 'support', 'risk', 'self'] },
+    { heading: 'A to B', type: 'fields', labels: ['A: where they are now', 'B: where they want to be', 'The gap as they say it', 'The gap as it really is'] },
+    { heading: 'Buying behaviour', type: 'fields', labels: ['How they research', 'Buying cycle', 'What triggers a purchase', 'What makes them walk away'] },
+    { heading: 'Current alternatives they trust', type: 'list', minItems: 1 },
+    { heading: 'Media and channels', type: 'fields', labels: ['Where they talk', 'What they read, watch or listen to', 'Who they trust for advice'] },
+    { heading: 'Day in the life', type: 'steps', minItems: 3 },
+    { heading: 'Industry avatar', type: 'fields', labels: ['Industry size', 'Typical revenue', 'Typical margins', 'Seasonality', 'Regulation and licensing', 'Tech adoption', 'Trends and threats', 'Typical team size', 'Buying cycle'],
+      household: { type: 'text' } }
+  ];
 
   static CONFIRM_LABEL = 'Confirm before publishing';
   static CONFIRM_CLASS = 'confirm-before-publishing';
@@ -149,7 +184,7 @@ class Spec {
   static expectedScripts() {
     return ['assets/site.js', 'data/map.js', 'data/marketing.js', ...Spec.contentPages().map((p) => p.dataFile)];
   }
-  static commandFor(area) { return (area === 'bj' || area === 'ca') ? '/empathy-map' : '/marketing'; }
+  static commandFor(area) { return (area === 'av' || area === 'bj' || area === 'ca') ? '/empathy-map' : '/marketing'; }
 }
 
 class Report {
@@ -697,6 +732,9 @@ class SidebarChecks {
       `${where}: needs ${Spec.AREAS.length} <details> groups labelled ${Spec.AREAS.map((a) => a.navHeading).join(', ')} in order`);
     const beforeGroups = navHtml.split(/<details\b/i)[0];
     r.check(/href="index\.html"/.test(beforeGroups), `${where}: Overview link must come before the area groups`);
+    const topFiles = [...beforeGroups.matchAll(/<a\b[^>]*\bhref="([^"#]+)"/g)].map((m) => m[1]);
+    const wantTop = ['index.html', ...Spec.PAGES.filter((p) => Spec.TOP_AREAS.some((a) => a.id === p.area)).map((p) => p.file)];
+    r.check(topFiles.join() === wantTop.join(), `${where}: top links before the area groups must be exactly [${wantTop.join(', ')}] (Customer avatar right under Overview; found [${topFiles.join(', ')}])`);
     const current = [...navHtml.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*\baria-current="page"/g)].map((m) => m[1]);
     r.check(current.length === 1 && current[0] === page.file, `${where}: exactly one link, to ${page.file}, must have aria-current="page"`);
     groups.forEach((g, i) => {
@@ -841,6 +879,7 @@ class TemplateChecks {
     if (htmlByPage) this.checkUnbuiltPages(htmlByPage);
     this.checkEscaping(t);
     this.checkVoiceAndConfirm(t, ctx);
+    new AvatarTemplateChecks(this.repo, this.report).run(t);
   }
 
   checkOfflineAssets(t) {
@@ -907,6 +946,9 @@ class TemplateChecks {
         return g && g.id === p.id && g.area === p.area && g.file === p.file && g.title === p.title && g.question === p.question && (!p.area || g.dataFile === p.dataFile);
       });
     r.check(pagesOk, `EmpathySiteKit.PAGES must match overview + ${Spec.contentPages().length} SPEC v2 pages in table order`);
+    r.check(JSON.stringify(kit.AVATAR_SECTIONS) === JSON.stringify(Spec.AVATAR_SECTIONS) && JSON.stringify(kit.LIKELIHOODS) === JSON.stringify(Spec.LIKELIHOODS) &&
+      JSON.stringify(kit.TOP_AREAS) === JSON.stringify(Spec.TOP_AREAS),
+      'EmpathySiteKit.AVATAR_SECTIONS, LIKELIHOODS and TOP_AREAS must match the Customer avatar spec in scripts/validate.mjs');
     r.check(Array.isArray(kit.POST_FORMATS) && kit.POST_FORMATS.length === Spec.POST_FORMATS.length &&
       Spec.POST_FORMATS.every((f, i) => kit.POST_FORMATS[i] && kit.POST_FORMATS[i].id === f.id && String(kit.POST_FORMATS[i].title || '').trim() &&
         Array.isArray(kit.POST_FORMATS[i].parts) && kit.POST_FORMATS[i].parts.join() === f.parts.join()),
@@ -1041,6 +1083,114 @@ class TemplateChecks {
     const landingHtml = new ctx.EmpathySiteKit.LandingPage(ctx.EmpathyMap).render().replace(/<!--[\s\S]*?-->/g, '');
     const combined = siteHtml + landingHtml;
     this.report.check(!/<img|<script|<b>x|href="javascript:/i.test(combined), 'template: all page, block, quote and landing HTML must be escaped and javascript: URLs dropped');
+  }
+}
+
+/**
+ * Functional checks for the Customer avatar: a complete fixture renders every section (likelihood chips, Public data voice,
+ * at-a-glance summary, anchors, Overview card) and passes the data checks, and each broken variant is refused.
+ */
+class AvatarTemplateChecks {
+  constructor(repo, report) { this.repo = repo; this.report = report; }
+
+  quote(id, text, url, voice, context) {
+    return { id, text, url, platform: voice === 'data' ? 'Public statistics' : 'Forum', author: voice === 'data' ? '' : 'owner', voice, date: '2026-12-27', context, fingerprint: QuoteFingerprint.compute(text, url) };
+  }
+
+  bjPage() {
+    return {
+      id: 'bj-05', built: '2026-12-27', source: 'research', statement: { text: 'Owners find out late.', flag: '' },
+      quotes: [this.quote('Q01', 'I found out in the fall that I had been losing money all summer.', 'https://example.com/a', 'prospect', '')],
+      quoteRefs: [], answerKeys: [], explore: [{ text: 'Angle.', quoteRefs: [] }], blocks: [], notes: []
+    };
+  }
+
+  /** A complete, valid avatar built from the spec. Likelihoods rotate so every chip style renders. */
+  avatar(type = 'business') {
+    const refs = ['bj-05 Q01'];
+    const blocks = Spec.AVATAR_SECTIONS.map((sec) => {
+      if (type === 'household' && sec.household) return { type: 'text', heading: sec.heading, text: 'Skipped: the buyers are households, not businesses, so there is no industry to profile.', flag: '' };
+      if (sec.type === 'fields') return { type: 'fields', heading: sec.heading, items: sec.labels.map((label) => ({ label, text: `${label} for this buyer.`, flag: 'estimate', quoteRefs: [] })) };
+      if (sec.type === 'steps') return { type: 'steps', heading: sec.heading, items: ['Morning', 'Midday', 'Evening'].map((label) => ({ label, text: `${label} on shift.`, flag: 'inference', quoteRefs: refs })) };
+      const tags = sec.tags || ['A tool they already pay for'];
+      return { type: 'list', heading: sec.heading, items: tags.map((tag, i) => ({ tag, text: `Why ${tag} fits.`, likelihood: sec.tags ? Spec.LIKELIHOODS[i % 3] : undefined, flag: 'inference', quoteRefs: refs })) };
+    });
+    const fin = blocks.find((b) => b.heading === 'Financial picture');
+    fin.items[0] = { label: 'Gross', text: 'Typical sales are "$1.2 million" a year for the category.', flag: '', quoteRefs: ['av-01 Q01'] };
+    return {
+      id: Spec.AVATAR_ID, built: '2026-12-27', source: 'research', audienceType: type,
+      statement: { text: 'A one-shop owner who finds out late and decides with a spouse.', flag: 'inference' },
+      quotes: [this.quote('Q01', 'Median annual sales were $1.2 million in the latest survey.', 'https://example.org/survey', 'data', 'Annual industry survey, 2025 edition')],
+      quoteRefs: refs, answerKeys: [], explore: [{ text: 'Second-shop owners.', quoteRefs: [] }], blocks, notes: []
+    };
+  }
+
+  load(t, pages) {
+    return new SiteRenderer(this.repo.path(t)).load(pages.map((d) => `EmpathyMap.page(${JSON.stringify(d)});`).join('\n'));
+  }
+
+  /** Runs the page data checks on one avatar fixture and returns the failure messages. */
+  failures(t, avatar, extraPages = []) {
+    const sub = new Report();
+    const checks = new PageDataChecks(sub, new QuotePhraseScanner());
+    const ctx = this.load(t, [this.bjPage(), avatar, ...extraPages]);
+    const pages = ctx.EmpathyMap.pages;
+    const quoteIndex = checks.buildQuoteIndex(pages, 'fixture');
+    const html = new ctx.EmpathySiteKit.EmpathySite(ctx.EmpathyMap, {}).render(Spec.AVATAR_ID);
+    checks.checkPage(Spec.pageById(Spec.AVATAR_ID), pages[Spec.AVATAR_ID], { label: 'fixture', quoteIndex, renderedHtml: html });
+    for (const extra of extraPages) checks.checkPage(Spec.pageById(extra.id), pages[extra.id], { label: 'fixture', quoteIndex });
+    return sub.errors;
+  }
+
+  refuses(t, label, mutate, expect) {
+    const d = this.avatar();
+    mutate(d);
+    const errs = this.failures(t, d);
+    this.report.check(errs.some((e) => e.includes(expect)), `template avatar check: ${label} must be refused with "${expect}" (got ${errs.length ? errs.join(' | ') : 'no failure'})`);
+  }
+
+  run(t) {
+    const r = this.report;
+    const good = this.avatar();
+    const ctx = this.load(t, [this.bjPage(), good]);
+    const site = new ctx.EmpathySiteKit.EmpathySite(ctx.EmpathyMap, {});
+    const html = site.render(Spec.AVATAR_ID);
+    for (const sec of Spec.AVATAR_SECTIONS) {
+      r.check(html.includes(`id="av-${sec.heading.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}"`) && html.includes(HtmlUtils.escape(sec.heading)),
+        `template: avatar page must render section "${sec.heading}" with its own anchor`);
+    }
+    for (const lvl of Spec.LIKELIHOODS) r.check(html.includes(`likelihood-${lvl}">Likely: ${lvl}`), `template: avatar list items must show a "Likely: ${lvl}" chip`);
+    r.check(html.includes('voice-data">Public data'), 'template: a data quote must be labelled "Public data"');
+    r.check(html.includes('Most likely, at a glance') && html.includes('Audience: businesses'), 'template: avatar page must open with the at-a-glance summary and the audience type');
+    const flat = HtmlUtils.collapse(html);
+    r.check(flat.indexOf('Personality (DISC)') !== -1 && flat.indexOf('Personality (DISC)') < flat.indexOf('The evidence'), 'template: avatar sections must come before the evidence they cite');
+    const overview = site.render('overview');
+    r.check(/class="card overview-area overview-avatar"[\s\S]*href="avatar\.html"/.test(overview) && overview.includes('decides with a spouse'), 'template: Overview must show the Customer avatar card with its statement and link');
+    r.check(overview.indexOf('overview-avatar') < overview.indexOf('id="area-bj"'), 'template: the Customer avatar card must sit above the four area summaries on the Overview');
+
+    const okErrs = this.failures(t, good);
+    r.check(okErrs.length === 0, `template avatar check: a complete business avatar must pass (got ${okErrs.join(' | ')})`);
+    const homeErrs = this.failures(t, this.avatar('household'));
+    r.check(homeErrs.length === 0, `template avatar check: a complete household avatar must pass (got ${homeErrs.join(' | ')})`);
+
+    const sec = (d, heading) => d.blocks.find((b) => b.heading === heading);
+    this.refuses(t, 'a missing DISC style', (d) => { sec(d, 'Personality (DISC)').items.pop(); }, 'needs one item per tag [D, I, S, C]');
+    this.refuses(t, 'a made-up likelihood', (d) => { sec(d, 'Likely objections').items[0].likelihood = 'maybe'; }, 'likelihood must be one of');
+    this.refuses(t, 'an unflagged likelihood', (d) => { sec(d, 'Likely trust walls').items[0].flag = ''; }, 'a likelihood is a judgment');
+    this.refuses(t, 'an unquoted dollar figure stated as fact', (d) => { sec(d, 'Financial picture').items[1] = { label: 'After payroll or tax', text: 'About $4,000 a month.', flag: '', quoteRefs: ['bj-05 Q01'] }; }, 'unquoted dollar amount');
+    this.refuses(t, 'a guess with no quote and no flag', (d) => { sec(d, 'Demographics').items[0].flag = ''; }, 'never present a guess as fact');
+    this.refuses(t, 'a business avatar without the industry section', (d) => { d.blocks = d.blocks.filter((b) => b.heading !== 'Industry avatar'); }, 'heading exactly "Industry avatar"');
+    this.refuses(t, 'a household avatar that keeps industry fields', (d) => { d.audienceType = 'household'; }, 'requires a text block with heading exactly "Industry avatar"');
+    this.refuses(t, 'sections out of order', (d) => { d.blocks.reverse(); }, 'must come after the sections before it');
+    this.refuses(t, 'wrong field labels', (d) => { sec(d, 'Geographics').items[0].label = 'Country'; }, 'fields labels must be exactly [Where, Setting, Local factors]');
+    this.refuses(t, 'an avatar that ignores the Buyer\'s Journey', (d) => { d.quoteRefs = []; d.blocks.forEach((b) => (b.items || []).forEach((i) => { i.quoteRefs = (i.quoteRefs || []).filter((x) => !x.startsWith('bj-')); if (!i.quoteRefs.length && !i.flag) i.flag = 'estimate'; })); }, 'must cite existing Buyer\'s Journey quotes');
+    this.refuses(t, 'a missing audience type', (d) => { delete d.audienceType; }, 'audienceType must be "business" or "household"');
+    this.refuses(t, 'a data quote without its publication', (d) => { d.quotes[0].context = ''; }, 'needs context naming the publication');
+    const bjData = this.bjPage();
+    bjData.id = 'bj-06';
+    bjData.quotes = [this.quote('Q01', 'Median annual sales were $1.2 million in the latest survey.', 'https://example.org/survey', 'data', 'Survey')];
+    const bjErrs = this.failures(t, good, [bjData]);
+    r.check(bjErrs.some((e) => e.includes('bj-06 quote Q01: voice must be one of [buyer, prospect]')), 'template avatar check: "data" voice must be refused outside the Customer avatar');
   }
 }
 
@@ -2290,7 +2440,9 @@ class PageDataChecks {
     const r = this.report;
     const { prefix, blocks, ownQuotes, quoteIndex, pagePool, fallbackSources, statedTexts, marketing } = ctx;
 
-    if (id === 'bj-01') {
+    if (id === Spec.AVATAR_ID) {
+      new AvatarChecks(r, this.scanner).run(prefix, d, blocks, quoteIndex);
+    } else if (id === 'bj-01') {
       const fb = blocks.find((b) => b.type === 'fields' && this.exactArray((b.items || []).map((i) => i && i.label), ['Demographic', 'Geographic', 'Psychographic', 'Financial']));
       r.check(Boolean(fb), `${prefix}: requires fields block with exact labels [Demographic, Geographic, Psychographic, Financial]`);
     } else if (id === 'bj-06') {
@@ -2705,6 +2857,94 @@ class PageDataChecks {
 }
 
 /** Offer and Marketing Copy evidence (page quoteRefs, landing proof, objection quoteRefs) must be buyer or prospect voice. */
+/**
+ * The Customer avatar (av-01): every required section in order with its exact labels or tags, a likelihood on every list item,
+ * and no observed-looking claim without a quote. Unquoted likelihoods and numbers must be flagged estimate, inference or unproven.
+ */
+class AvatarChecks {
+  constructor(report, scanner) { this.report = report; this.scanner = scanner; }
+
+  flagOf(item) { return typeof (item && item.flag) === 'string' ? item.flag : ''; }
+  refsOf(item) { return Array.isArray(item && item.quoteRefs) ? item.quoteRefs.filter((x) => typeof x === 'string' && x.trim()) : []; }
+
+  /** True when the text has a percentage, dollar figure, multiplier or count outside its quoted phrases. */
+  unquotedStat(text) {
+    const outside = this.scanner.scan(text).outside;
+    const hit = TextAuditor.STATS.find((s) => s.re.test(outside));
+    return hit ? hit.name : '';
+  }
+
+  checkItem(where, item, opts) {
+    const r = this.report;
+    const flag = this.flagOf(item);
+    const refs = this.refsOf(item);
+    r.check(refs.length > 0 || Spec.JUDGMENT_FLAGS.has(flag),
+      `${where}: needs quoteRefs (observed) or a flag of estimate, inference or unproven; never present a guess as fact`);
+    if (opts.likelihood) {
+      r.check(Spec.LIKELIHOODS.includes(item.likelihood), `${where}: likelihood must be one of [${Spec.LIKELIHOODS.join(', ')}] (found "${item.likelihood}")`);
+      r.check(Spec.JUDGMENT_FLAGS.has(flag), `${where}: a likelihood is a judgment, so flag it estimate, inference or unproven (found "${flag}")`);
+    }
+    const stat = this.unquotedStat(item.text || item.body || '');
+    r.check(!stat || Spec.JUDGMENT_FLAGS.has(flag), `${where}: has an unquoted ${stat}; quote it verbatim from a cited source or flag the item estimate`);
+  }
+
+  run(prefix, d, blocks, quoteIndex) {
+    const r = this.report;
+    const type = d.audienceType;
+    r.check(Spec.AUDIENCE_TYPES.has(type), `${prefix}: audienceType must be "business" or "household" (found "${type}")`);
+    r.check(d.source === 'research', `${prefix}: source must be "research"`);
+    const stmt = d.statement && typeof d.statement === 'object' ? d.statement : {};
+    const stmtStat = this.unquotedStat(stmt.text || '');
+    r.check(!stmtStat || Spec.JUDGMENT_FLAGS.has(stmt.flag), `${prefix}.statement: has an unquoted ${stmtStat}; quote it or flag the statement estimate`);
+
+    let last = -1;
+    for (const sec of Spec.AVATAR_SECTIONS) {
+      const want = type === 'household' && sec.household ? sec.household.type : sec.type;
+      const at = blocks.findIndex((b) => b && b.type === want && b.heading === sec.heading);
+      const where = `${prefix}: section "${sec.heading}"`;
+      if (!r.check(at !== -1, `${where}: requires a ${want} block with heading exactly "${sec.heading}"`)) continue;
+      r.check(at > last, `${where}: must come after the sections before it (order: ${Spec.AVATAR_SECTIONS.map((x) => x.heading).join(', ')})`);
+      last = Math.max(last, at);
+      const b = blocks[at];
+      if (want === 'text') {
+        r.check(/\S/.test(String(b.text || '')), `${where}: for households, say in the text why the industry section is skipped`);
+        continue;
+      }
+      if (type === 'household' && sec.household) continue;
+      const items = Array.isArray(b.items) ? b.items.filter((i) => i && typeof i === 'object') : [];
+      if (sec.labels) {
+        const labels = items.map((i) => i.label);
+        r.check(labels.length === sec.labels.length && sec.labels.every((l, i) => labels[i] === l),
+          `${where}: fields labels must be exactly [${sec.labels.join(', ')}] in order`);
+      }
+      if (sec.tags) {
+        const tags = items.map((i) => i.tag);
+        const missing = sec.tags.filter((t) => !tags.includes(t));
+        const extra = tags.filter((t) => !sec.tags.includes(t));
+        r.check(missing.length === 0 && extra.length === 0 && tags.length === sec.tags.length,
+          `${where}: needs one item per tag [${sec.tags.join(', ')}] (missing [${missing.join(', ')}], unknown [${extra.join(', ')}])`);
+      }
+      if (sec.minItems) r.check(items.length >= sec.minItems, `${where}: needs at least ${sec.minItems} items`);
+      items.forEach((it, i) => this.checkItem(`${where} item ${i + 1} (${it.label || it.tag || it.title || '?'})`, it, { likelihood: Boolean(sec.tags) }));
+    }
+    if (type === 'household') {
+      r.check(!blocks.some((b) => b && b.type === 'fields' && b.heading === 'Industry avatar'),
+        `${prefix}: a household audience skips the industry fields; keep only the text block saying why`);
+    }
+
+    // Reuse the Buyer's Journey research instead of duplicating it.
+    const cited = [...(Array.isArray(d.quoteRefs) ? d.quoteRefs : []), ...blocks.flatMap((b) => (b && Array.isArray(b.items) ? b.items : []).flatMap((i) => this.refsOf(i)))];
+    if ([...quoteIndex.keys()].some((k) => k.startsWith('bj-'))) {
+      r.check(cited.some((ref) => String(ref).startsWith('bj-')), `${prefix}: must cite existing Buyer's Journey quotes (bj-01, bj-05, bj-09, bj-11 ...) through quoteRefs rather than re-collecting them`);
+    }
+    for (const q of Array.isArray(d.quotes) ? d.quotes : []) {
+      if (q && q.voice === 'data') {
+        r.check(typeof q.context === 'string' && q.context.trim().length > 0, `${prefix} quote ${q.id}: a "data" quote needs context naming the publication, table or year it comes from`);
+      }
+    }
+  }
+}
+
 class EvidenceVoiceChecks {
   constructor(report) { this.report = report; }
 
@@ -2762,6 +3002,7 @@ class NoteCountChecks {
   static REFS = /\b(\d+) cross-page (?:quote )?references?\b/gi;
   static RECHECK = /URL re-check: (\d+) of (\d+)/i;
   static AREA_RECHECK = [
+    { area: 'av', re: /\b(\d+) of (\d+) Customer avatar quotes\b/i },
     { area: 'bj', re: /\b(\d+) of (\d+) Buyer's Journey quotes\b/i },
     { area: 'ca', re: /\b(\d+) of (\d+) Competitive Analysis quotes\b/i }
   ];
@@ -2787,7 +3028,7 @@ class NoteCountChecks {
 
   checkOverview(label, overview, pages) {
     const gaps = overview && Array.isArray(overview.gaps) ? overview.gaps : [];
-    const total = this.countIn(pages, 'bj') + this.countIn(pages, 'ca');
+    const total = this.countIn(pages, 'av') + this.countIn(pages, 'bj') + this.countIn(pages, 'ca');
     for (const g of gaps) {
       const m = NoteCountChecks.RECHECK.exec(String(g));
       if (m) {
@@ -2904,6 +3145,7 @@ class CommitmentChecks {
 /** Cross-checks the plain-text Markdown mirrors against the site data they mirror. */
 class MirrorChecks {
   static RESEARCH_MIRRORS = [
+    { area: 'av', file: 'BUYERS-JOURNEY.md' },
     { area: 'bj', file: 'BUYERS-JOURNEY.md' },
     { area: 'ca', file: 'COMPETITIVE-ANALYSIS.md' }
   ];

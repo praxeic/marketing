@@ -4,6 +4,62 @@ This file holds the page shells of the local four-area website, packed as text. 
 
 Each `File:` line names a path relative to the folder the unpacker writes into, and the fenced block under it is that file's exact content. Write every block out verbatim with the unpacker described in `../SKILL.md` (section "Unpack the template and tools"); never edit, reformat, summarize or retype the content. If you have neither Node nor Python, create each file with your file-write tool using the block content exactly, ending with one newline. This file is generated from the plugin repository's template sources; do not edit it by hand.
 
+File: avatar.html
+
+````
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Empathy map</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="av-01">
+  <div id="app"><noscript>Turn on JavaScript to read this map, or open the Markdown files in the folder above.</noscript></div>
+  <script src="assets/site.js"></script>
+  <script src="data/map.js"></script>
+  <script src="data/marketing.js"></script>
+  <script src="data/av-01.js"></script>
+  <script src="data/bj-01.js"></script>
+  <script src="data/bj-02.js"></script>
+  <script src="data/bj-03.js"></script>
+  <script src="data/bj-04.js"></script>
+  <script src="data/bj-05.js"></script>
+  <script src="data/bj-06.js"></script>
+  <script src="data/bj-07.js"></script>
+  <script src="data/bj-08.js"></script>
+  <script src="data/bj-09.js"></script>
+  <script src="data/bj-10.js"></script>
+  <script src="data/bj-11.js"></script>
+  <script src="data/bj-12.js"></script>
+  <script src="data/bj-13.js"></script>
+  <script src="data/bj-14.js"></script>
+  <script src="data/ca-01.js"></script>
+  <script src="data/ca-02.js"></script>
+  <script src="data/ca-03.js"></script>
+  <script src="data/ca-04.js"></script>
+  <script src="data/ca-05.js"></script>
+  <script src="data/ca-06.js"></script>
+  <script src="data/ca-07.js"></script>
+  <script src="data/ca-08.js"></script>
+  <script src="data/of-01.js"></script>
+  <script src="data/of-02.js"></script>
+  <script src="data/of-03.js"></script>
+  <script src="data/mc-mission.js"></script>
+  <script src="data/mc-pitch.js"></script>
+  <script src="data/mc-story.js"></script>
+  <script src="data/mc-cta.js"></script>
+  <script src="data/mc-journey.js"></script>
+  <script src="data/mc-story-ads.js"></script>
+  <script src="data/mc-landing.js"></script>
+  <script src="data/mc-posts.js"></script>
+  <script src="data/mc-emails.js"></script>
+</body>
+</html>
+````
+
 File: bj-01-audience.html
 
 ````
@@ -21,6 +77,7 @@ File: bj-01-audience.html
   <script src="assets/site.js"></script>
   <script src="data/map.js"></script>
   <script src="data/marketing.js"></script>
+  <script src="data/av-01.js"></script>
   <script src="data/bj-01.js"></script>
   <script src="data/bj-02.js"></script>
   <script src="data/bj-03.js"></script>
@@ -76,6 +133,7 @@ File: bj-02-surface-desire.html
   <script src="assets/site.js"></script>
   <script src="data/map.js"></script>
   <script src="data/marketing.js"></script>
+  <script src="data/av-01.js"></script>
   <script src="data/bj-01.js"></script>
   <script src="data/bj-02.js"></script>
   <script src="data/bj-03.js"></script>
@@ -131,6 +189,7 @@ File: bj-03-who-they-become.html
   <script src="assets/site.js"></script>
   <script src="data/map.js"></script>
   <script src="data/marketing.js"></script>
+  <script src="data/av-01.js"></script>
   <script src="data/bj-01.js"></script>
   <script src="data/bj-02.js"></script>
   <script src="data/bj-03.js"></script>
@@ -186,6 +245,7 @@ File: bj-04-transformation.html
   <script src="assets/site.js"></script>
   <script src="data/map.js"></script>
   <script src="data/marketing.js"></script>
+  <script src="data/av-01.js"></script>
   <script src="data/bj-01.js"></script>
   <script src="data/bj-02.js"></script>
   <script src="data/bj-03.js"></script>
@@ -241,6 +301,7 @@ File: bj-05-obstacle.html
   <script src="assets/site.js"></script>
   <script src="data/map.js"></script>
   <script src="data/marketing.js"></script>
+  <script src="data/av-01.js"></script>
   <script src="data/bj-01.js"></script>
   <script src="data/bj-02.js"></script>
   <script src="data/bj-03.js"></script>
@@ -296,6 +357,7 @@ File: bj-06-stuck.html
   <script src="assets/site.js"></script>
   <script src="data/map.js"></script>
   <script src="data/marketing.js"></script>
+  <script src="data/av-01.js"></script>
   <script src="data/bj-01.js"></script>
   <script src="data/bj-02.js"></script>
   <script src="data/bj-03.js"></script>
@@ -351,6 +413,7 @@ File: bj-07-urgency.html
   <script src="assets/site.js"></script>
   <script src="data/map.js"></script>
   <script src="data/marketing.js"></script>
+  <script src="data/av-01.js"></script>
   <script src="data/bj-01.js"></script>
   <script src="data/bj-02.js"></script>
   <script src="data/bj-03.js"></script>
@@ -406,6 +469,7 @@ File: bj-08-cost-of-inaction.html
   <script src="assets/site.js"></script>
   <script src="data/map.js"></script>
   <script src="data/marketing.js"></script>
+  <script src="data/av-01.js"></script>
   <script src="data/bj-01.js"></script>
   <script src="data/bj-02.js"></script>
   <script src="data/bj-03.js"></script>
@@ -461,6 +525,7 @@ File: bj-09-spend.html
   <script src="assets/site.js"></script>
   <script src="data/map.js"></script>
   <script src="data/marketing.js"></script>
+  <script src="data/av-01.js"></script>
   <script src="data/bj-01.js"></script>
   <script src="data/bj-02.js"></script>
   <script src="data/bj-03.js"></script>
@@ -516,6 +581,7 @@ File: bj-10-loves.html
   <script src="assets/site.js"></script>
   <script src="data/map.js"></script>
   <script src="data/marketing.js"></script>
+  <script src="data/av-01.js"></script>
   <script src="data/bj-01.js"></script>
   <script src="data/bj-02.js"></script>
   <script src="data/bj-03.js"></script>
@@ -571,6 +637,7 @@ File: bj-11-hates.html
   <script src="assets/site.js"></script>
   <script src="data/map.js"></script>
   <script src="data/marketing.js"></script>
+  <script src="data/av-01.js"></script>
   <script src="data/bj-01.js"></script>
   <script src="data/bj-02.js"></script>
   <script src="data/bj-03.js"></script>
@@ -626,6 +693,7 @@ File: bj-12-market-gap.html
   <script src="assets/site.js"></script>
   <script src="data/map.js"></script>
   <script src="data/marketing.js"></script>
+  <script src="data/av-01.js"></script>
   <script src="data/bj-01.js"></script>
   <script src="data/bj-02.js"></script>
   <script src="data/bj-03.js"></script>
@@ -681,6 +749,7 @@ File: bj-13-actually-want.html
   <script src="assets/site.js"></script>
   <script src="data/map.js"></script>
   <script src="data/marketing.js"></script>
+  <script src="data/av-01.js"></script>
   <script src="data/bj-01.js"></script>
   <script src="data/bj-02.js"></script>
   <script src="data/bj-03.js"></script>
@@ -736,6 +805,7 @@ File: bj-14-usp.html
   <script src="assets/site.js"></script>
   <script src="data/map.js"></script>
   <script src="data/marketing.js"></script>
+  <script src="data/av-01.js"></script>
   <script src="data/bj-01.js"></script>
   <script src="data/bj-02.js"></script>
   <script src="data/bj-03.js"></script>
@@ -791,6 +861,7 @@ File: ca-01-competitors.html
   <script src="assets/site.js"></script>
   <script src="data/map.js"></script>
   <script src="data/marketing.js"></script>
+  <script src="data/av-01.js"></script>
   <script src="data/bj-01.js"></script>
   <script src="data/bj-02.js"></script>
   <script src="data/bj-03.js"></script>
@@ -846,6 +917,7 @@ File: ca-02-social.html
   <script src="assets/site.js"></script>
   <script src="data/map.js"></script>
   <script src="data/marketing.js"></script>
+  <script src="data/av-01.js"></script>
   <script src="data/bj-01.js"></script>
   <script src="data/bj-02.js"></script>
   <script src="data/bj-03.js"></script>
@@ -901,6 +973,7 @@ File: ca-03-hooks.html
   <script src="assets/site.js"></script>
   <script src="data/map.js"></script>
   <script src="data/marketing.js"></script>
+  <script src="data/av-01.js"></script>
   <script src="data/bj-01.js"></script>
   <script src="data/bj-02.js"></script>
   <script src="data/bj-03.js"></script>
@@ -956,6 +1029,7 @@ File: ca-04-ad-words.html
   <script src="assets/site.js"></script>
   <script src="data/map.js"></script>
   <script src="data/marketing.js"></script>
+  <script src="data/av-01.js"></script>
   <script src="data/bj-01.js"></script>
   <script src="data/bj-02.js"></script>
   <script src="data/bj-03.js"></script>
@@ -1011,6 +1085,7 @@ File: ca-05-offers.html
   <script src="assets/site.js"></script>
   <script src="data/map.js"></script>
   <script src="data/marketing.js"></script>
+  <script src="data/av-01.js"></script>
   <script src="data/bj-01.js"></script>
   <script src="data/bj-02.js"></script>
   <script src="data/bj-03.js"></script>
@@ -1066,6 +1141,7 @@ File: ca-06-funnels.html
   <script src="assets/site.js"></script>
   <script src="data/map.js"></script>
   <script src="data/marketing.js"></script>
+  <script src="data/av-01.js"></script>
   <script src="data/bj-01.js"></script>
   <script src="data/bj-02.js"></script>
   <script src="data/bj-03.js"></script>
@@ -1121,6 +1197,7 @@ File: ca-07-media.html
   <script src="assets/site.js"></script>
   <script src="data/map.js"></script>
   <script src="data/marketing.js"></script>
+  <script src="data/av-01.js"></script>
   <script src="data/bj-01.js"></script>
   <script src="data/bj-02.js"></script>
   <script src="data/bj-03.js"></script>
@@ -1176,6 +1253,7 @@ File: ca-08-channels.html
   <script src="assets/site.js"></script>
   <script src="data/map.js"></script>
   <script src="data/marketing.js"></script>
+  <script src="data/av-01.js"></script>
   <script src="data/bj-01.js"></script>
   <script src="data/bj-02.js"></script>
   <script src="data/bj-03.js"></script>
@@ -1231,6 +1309,7 @@ File: copy-cta.html
   <script src="assets/site.js"></script>
   <script src="data/map.js"></script>
   <script src="data/marketing.js"></script>
+  <script src="data/av-01.js"></script>
   <script src="data/bj-01.js"></script>
   <script src="data/bj-02.js"></script>
   <script src="data/bj-03.js"></script>
@@ -1286,6 +1365,7 @@ File: copy-emails.html
   <script src="assets/site.js"></script>
   <script src="data/map.js"></script>
   <script src="data/marketing.js"></script>
+  <script src="data/av-01.js"></script>
   <script src="data/bj-01.js"></script>
   <script src="data/bj-02.js"></script>
   <script src="data/bj-03.js"></script>
@@ -1341,6 +1421,7 @@ File: copy-journey.html
   <script src="assets/site.js"></script>
   <script src="data/map.js"></script>
   <script src="data/marketing.js"></script>
+  <script src="data/av-01.js"></script>
   <script src="data/bj-01.js"></script>
   <script src="data/bj-02.js"></script>
   <script src="data/bj-03.js"></script>
@@ -1396,6 +1477,7 @@ File: copy-landing.html
   <script src="assets/site.js"></script>
   <script src="data/map.js"></script>
   <script src="data/marketing.js"></script>
+  <script src="data/av-01.js"></script>
   <script src="data/bj-01.js"></script>
   <script src="data/bj-02.js"></script>
   <script src="data/bj-03.js"></script>
@@ -1451,6 +1533,7 @@ File: copy-mission.html
   <script src="assets/site.js"></script>
   <script src="data/map.js"></script>
   <script src="data/marketing.js"></script>
+  <script src="data/av-01.js"></script>
   <script src="data/bj-01.js"></script>
   <script src="data/bj-02.js"></script>
   <script src="data/bj-03.js"></script>
@@ -1506,6 +1589,7 @@ File: copy-pitch.html
   <script src="assets/site.js"></script>
   <script src="data/map.js"></script>
   <script src="data/marketing.js"></script>
+  <script src="data/av-01.js"></script>
   <script src="data/bj-01.js"></script>
   <script src="data/bj-02.js"></script>
   <script src="data/bj-03.js"></script>
@@ -1561,6 +1645,7 @@ File: copy-posts.html
   <script src="assets/site.js"></script>
   <script src="data/map.js"></script>
   <script src="data/marketing.js"></script>
+  <script src="data/av-01.js"></script>
   <script src="data/bj-01.js"></script>
   <script src="data/bj-02.js"></script>
   <script src="data/bj-03.js"></script>
@@ -1616,6 +1701,7 @@ File: copy-story-ads.html
   <script src="assets/site.js"></script>
   <script src="data/map.js"></script>
   <script src="data/marketing.js"></script>
+  <script src="data/av-01.js"></script>
   <script src="data/bj-01.js"></script>
   <script src="data/bj-02.js"></script>
   <script src="data/bj-03.js"></script>
@@ -1671,6 +1757,7 @@ File: copy-story.html
   <script src="assets/site.js"></script>
   <script src="data/map.js"></script>
   <script src="data/marketing.js"></script>
+  <script src="data/av-01.js"></script>
   <script src="data/bj-01.js"></script>
   <script src="data/bj-02.js"></script>
   <script src="data/bj-03.js"></script>
@@ -1726,6 +1813,7 @@ File: index.html
   <script src="assets/site.js"></script>
   <script src="data/map.js"></script>
   <script src="data/marketing.js"></script>
+  <script src="data/av-01.js"></script>
   <script src="data/bj-01.js"></script>
   <script src="data/bj-02.js"></script>
   <script src="data/bj-03.js"></script>
@@ -1781,6 +1869,7 @@ File: offer-01-statement.html
   <script src="assets/site.js"></script>
   <script src="data/map.js"></script>
   <script src="data/marketing.js"></script>
+  <script src="data/av-01.js"></script>
   <script src="data/bj-01.js"></script>
   <script src="data/bj-02.js"></script>
   <script src="data/bj-03.js"></script>
@@ -1836,6 +1925,7 @@ File: offer-02-building-blocks.html
   <script src="assets/site.js"></script>
   <script src="data/map.js"></script>
   <script src="data/marketing.js"></script>
+  <script src="data/av-01.js"></script>
   <script src="data/bj-01.js"></script>
   <script src="data/bj-02.js"></script>
   <script src="data/bj-03.js"></script>
@@ -1891,6 +1981,7 @@ File: offer-03-offer-drop.html
   <script src="assets/site.js"></script>
   <script src="data/map.js"></script>
   <script src="data/marketing.js"></script>
+  <script src="data/av-01.js"></script>
   <script src="data/bj-01.js"></script>
   <script src="data/bj-02.js"></script>
   <script src="data/bj-03.js"></script>
