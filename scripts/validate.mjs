@@ -1166,6 +1166,31 @@ class AvatarTemplateChecks {
     this.report.check(errs.some((e) => e.includes(expect)), `template avatar check: ${label} must be refused with "${expect}" (got ${errs.length ? errs.join(' | ') : 'no failure'})`);
   }
 
+  /** A shell from before the avatar (no data/av-01.js script) must still load the avatar data and show its link once site.js is refreshed. */
+  checkOlderShell(t) {
+    const avatar = JSON.stringify(this.avatar());
+    const listed = ['assets/site.js', 'data/map.js', 'data/marketing.js', ...Spec.contentPages().filter((p) => p.id !== Spec.AVATAR_ID).map((p) => p.dataFile)];
+    const added = [];
+    let ready = null;
+    const app = { innerHTML: '' };
+    const doc = {
+      title: '',
+      body: { getAttribute: () => 'bj-05', appendChild: (el) => { added.push(el.src); if (el.src === 'data/av-01.js') vm.runInContext(`EmpathyMap.page(${avatar});`, ctx); el.onload(); } },
+      addEventListener: (name, fn) => { if (name === 'DOMContentLoaded') ready = fn; },
+      querySelectorAll: (sel) => (sel === 'script[src]' ? listed.map((src) => ({ getAttribute: () => src })) : []),
+      querySelector: () => null,
+      createElement: () => ({}),
+      getElementById: (id) => (id === 'app' ? app : null)
+    };
+    const ctx = { console, document: doc, location: { hash: '' } };
+    ctx.globalThis = ctx;
+    vm.createContext(ctx);
+    vm.runInContext(this.repo.read(`${t}/assets/site.js`), ctx, { filename: 'assets/site.js' });
+    if (ready) ready();
+    this.report.check(added.length === 1 && added[0] === 'data/av-01.js', `template: on an older shell site.js must add exactly the missing data/av-01.js script (added [${added.join(', ')}])`);
+    this.report.check(app.innerHTML.includes('href="avatar.html"') && Boolean(ctx.EmpathyMap.getPage(Spec.AVATAR_ID)), 'template: an older shell must render the Customer avatar link and load its data');
+  }
+
   run(t) {
     const r = this.report;
     const good = this.avatar();
@@ -1203,6 +1228,7 @@ class AvatarTemplateChecks {
     this.refuses(t, 'an avatar that ignores the Buyer\'s Journey', (d) => { d.quoteRefs = []; d.blocks.forEach((b) => (b.items || []).forEach((i) => { i.quoteRefs = (i.quoteRefs || []).filter((x) => !x.startsWith('bj-')); if (!i.quoteRefs.length && !i.flag) i.flag = 'estimate'; })); }, 'must cite existing Buyer\'s Journey quotes');
     this.refuses(t, 'a missing audience type', (d) => { delete d.audienceType; }, 'audienceType must be "business" or "household"');
     this.refuses(t, 'a data quote without its publication', (d) => { d.quotes[0].context = ''; }, 'needs context naming the publication');
+    this.checkOlderShell(t);
     const bjData = this.bjPage();
     bjData.id = 'bj-06';
     bjData.quotes = [this.quote('Q01', 'Median annual sales were $1.2 million in the latest survey.', 'https://example.org/survey', 'data', 'Survey')];
