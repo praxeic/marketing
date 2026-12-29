@@ -136,11 +136,12 @@ class Spec {
     'plan',
     'offer-2',
     'guarantee',
+    'urgency',
     'faq',
     'letter',
     'offer-final'
   ];
-  static LANDING_OPTIONAL_BEATS = new Set(['urgency']);
+  static LANDING_OPTIONAL_BEATS = new Set();
 
   static contentPages() { return Spec.PAGES.filter((p) => p.area !== ''); }
   static pagesInArea(area) { return Spec.PAGES.filter((p) => p.area === area); }
@@ -1078,6 +1079,8 @@ class LandingBeatOrderCheck {
 /** Builds a dynamic platform/author blocklist from map quotes plus generic platform names (zero sample-specific hardcoded outlets). */
 class SourceTagChecker {
   static GENERIC_PLATFORMS = /\b(?:Reddit|Facebook|Yelp|YouTube|Instagram|TikTok|Twitter|LinkedIn|G2|Capterra|Amazon|Trustpilot|App Store|Hacker News|Quora|Substack|Public post)\b|\br\/[A-Za-z0-9_]+\b/i;
+  static DOMAIN = /\b(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}\b/i;
+  static NAMED_SOURCE = /\b[Qq]uoted by\s+[A-Z][A-Za-z0-9&'’.-]*(?:\s+(?:[A-Z][A-Za-z0-9&'’.-]*|of|the|and|for)){0,6}|\b(?:[Aa]|[Tt]he)\s+(?:[a-z][a-z-]*\s+){0,2}(?:warning|post|article|report|study)\s+from\s+[A-Z][A-Za-z0-9&'’.-]*(?:\s+(?:[A-Z][A-Za-z0-9&'’.-]*|of|the|and|for)){0,6}/;
   static CONTEXTUAL_PLATFORMS = [
     /\b(?:on|via|from|in)\s+Google\b|\bGoogle\s+(?:reviews?|maps?|ratings?|business|profile|listing|post)\b/i,
     /\b(?:on|via|from|posted on|wrote on)\s+X\b|\bX\s+(?:post|thread|comment|reply|bio)\b/,
@@ -1099,8 +1102,29 @@ class SourceTagChecker {
     'competitor podcast page', 'podcast episode summary', 'apple app store review', 'trustpilot review'
   ]);
 
-  constructor(quoteIndex) {
+  constructor(quoteIndex, ownerDetails = null) {
+    this.ownerHosts = this.collectOwnerHosts(ownerDetails);
     this.dynamicPatterns = this.buildPatterns(quoteIndex);
+  }
+
+  collectOwnerHosts(ownerDetails) {
+    const fields = ownerDetails && typeof ownerDetails === 'object'
+      ? [ownerDetails.contact, ownerDetails.business, ownerDetails.offer, ownerDetails.website, ownerDetails.site, ownerDetails.homepage, ownerDetails.url]
+      : [];
+    const hosts = new Set();
+    for (const field of fields) {
+      const text = typeof field === 'string' ? field : JSON.stringify(field || '');
+      const matcher = new RegExp(SourceTagChecker.DOMAIN.source, 'gi');
+      for (const match of text.matchAll(matcher)) {
+        hosts.add(match[0].toLowerCase().replace(/^www\./, ''));
+      }
+    }
+    return hosts;
+  }
+
+  isOwnerHost(host) {
+    const normalized = String(host || '').toLowerCase().replace(/^www\./, '');
+    return [...this.ownerHosts].some((ownerHost) => normalized === ownerHost || normalized.endsWith(`.${ownerHost}`));
   }
 
   static escapeRe(str) {
@@ -1146,6 +1170,20 @@ class SourceTagChecker {
     return out;
   }
 
+  extractUrlHosts(raw) {
+    const out = [];
+    const text = String(raw || '').trim();
+    if (!text) return out;
+    try {
+      const withScheme = /^[a-z][a-z0-9+.-]*:\/\//i.test(text) ? text : `https://${text}`;
+      const hostname = new URL(withScheme).hostname.toLowerCase();
+      if (hostname) out.push(hostname);
+      const withoutWww = hostname.replace(/^www\./, '');
+      if (withoutWww && withoutWww !== hostname) out.push(withoutWww);
+    } catch {}
+    return out;
+  }
+
   buildPatterns(quoteIndex) {
     if (!quoteIndex || typeof quoteIndex.values !== 'function') return [];
     const terms = new Set();
@@ -1153,12 +1191,14 @@ class SourceTagChecker {
       if (!q) continue;
       for (const t of this.extractPlatformTerms(q.platform)) terms.add(t);
       for (const t of this.extractAuthorTerms(q.author)) terms.add(t);
+      for (const t of this.extractUrlHosts(q.url)) terms.add(t);
     }
     const patterns = [];
     for (const rawTerm of terms) {
       const term = rawTerm.replace(/\s+/g, ' ').trim();
       const lower = term.toLowerCase();
       if (term.length < 3 || SourceTagChecker.STOP_WORDS.has(lower)) continue;
+      if (this.isOwnerHost(lower)) continue;
       if (/^[a-z]+$/.test(term) && term.length < 4) continue;
       const isSingleTitleWord = /^[A-Z][a-z]{2,}$/.test(term);
       const flags = isSingleTitleWord ? '' : 'i';
@@ -1171,6 +1211,12 @@ class SourceTagChecker {
     const s = String(text || '');
     const gen = SourceTagChecker.GENERIC_PLATFORMS.exec(s);
     if (gen) return gen[0];
+    const named = SourceTagChecker.NAMED_SOURCE.exec(s);
+    if (named) return named[0];
+    const domainMatcher = new RegExp(SourceTagChecker.DOMAIN.source, 'gi');
+    for (const domain of s.matchAll(domainMatcher)) {
+      if (!this.isOwnerHost(domain[0])) return domain[0];
+    }
     for (const re of SourceTagChecker.CONTEXTUAL_PLATFORMS) {
       const m = re.exec(s);
       if (m) return m[0];
@@ -1266,6 +1312,126 @@ class UnquotedQuoteSpanChecker {
   }
 }
 
+/** A quote-introducing sentence must lead directly into the quote it promises. */
+class LandingQuoteLeadInCheck {
+  static LEAD_IN = /\b(?:put it(?: this way)?|said(?:\s+it(?:\s+(?:plainly|best|well))?)?|described\s+(?:it|the\s+\w+)|named this(?:\s+[\w’'-]+){0,7}|summed(?: it)? up|wrote|in\s+(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty)\s+words?)\s*([.!?:,])/gi;
+  static QUOTE_START = /^(?:["“„«「]|&quot;|&ldquo;|&bdquo;|&#34;|&#x22;|&#8220;|&#x201c;)/i;
+  static LAYOUT_TAG = /^(?:<\/(?:div|section|main|article|aside|header|footer|body)\s*>|<(?:div|section|main|article|aside|header|footer)\b[^>]*>)/i;
+
+  constructor(report) { this.report = report; }
+
+  startsWithQuote(value) {
+    return LandingQuoteLeadInCheck.QUOTE_START.test(HtmlUtils.stripTags(value));
+  }
+
+  isInsideQuote(text, position) {
+    let closers = null;
+    for (let i = 0; i < position; i += 1) {
+      const ch = text[i];
+      if (!closers) {
+        if (QuotePhraseScanner.CLOSERS[ch]) closers = QuotePhraseScanner.CLOSERS[ch];
+      } else if (closers.includes(ch)) {
+        closers = null;
+      }
+    }
+    return Boolean(closers);
+  }
+
+  hasClosedQuoteInCurrentSentence(text, position) {
+    let closers = null;
+    let closedQuote = false;
+    for (let i = 0; i < position; i += 1) {
+      const ch = text[i];
+      if (!closers) {
+        if (QuotePhraseScanner.CLOSERS[ch]) closers = QuotePhraseScanner.CLOSERS[ch];
+        else if (/[.!?]/.test(ch)) closedQuote = false;
+      } else if (closers.includes(ch)) {
+        closers = null;
+        closedQuote = true;
+      }
+    }
+    return closedQuote;
+  }
+
+  stripLeadingLayoutTags(value) {
+    let remaining = String(value || '');
+    for (let i = 0; i < 30; i += 1) {
+      remaining = remaining.replace(/^\s+/, '');
+      const comment = /^<!--[\s\S]*?-->/.exec(remaining);
+      if (comment) { remaining = remaining.slice(comment[0].length); continue; }
+      const layout = LandingQuoteLeadInCheck.LAYOUT_TAG.exec(remaining);
+      if (layout) { remaining = remaining.slice(layout[0].length); continue; }
+      break;
+    }
+    return remaining;
+  }
+
+  nextContentIsQuote(value) {
+    const next = this.stripLeadingLayoutTags(value);
+    if (/^<figure\b[^>]*\bclass=["'][^"']*\bpull-quote\b/i.test(next) || /^<blockquote\b/i.test(next)) return true;
+    const element = /^<(p|h[1-6]|li)\b[^>]*>([\s\S]*?)<\/\1\s*>/i.exec(next);
+    if (element) return this.startsWithQuote(element[2]);
+    return this.startsWithQuote(next);
+  }
+
+  nextContentIsList(value) {
+    return /^<(?:ul|ol|li)\b/i.test(this.stripLeadingLayoutTags(value));
+  }
+
+  nextContentIsTableOrOfferStack(value) {
+    const next = this.stripLeadingLayoutTags(value);
+    return /^<table\b/i.test(next) || /^<div\b[^>]*\bclass=["'][^"']*\boffer-stack\b/i.test(next);
+  }
+
+  isInsideOfferStack(html, position) {
+    const stack = [];
+    const prefix = String(html || '').slice(0, position);
+    for (const tag of prefix.matchAll(/<\/?div\b[^>]*>/gi)) {
+      if (/^<\//.test(tag[0])) stack.pop();
+      else stack.push(/\bclass=["'][^"']*\boffer-stack\b/i.test(tag[0]));
+    }
+    return stack.includes(true);
+  }
+
+  run(label, bodyHtml) {
+    const cleanedHtml = LandingFlowQualityCheck.stripPlaceholders(
+      LandingFlowQualityCheck.stripCommentsAndStyle(bodyHtml)
+    );
+    const pullQuotes = [...cleanedHtml.matchAll(LandingFlowQualityCheck.PULL_QUOTE_EL)]
+      .map((m) => ({ start: m.index, end: m.index + m[0].length }));
+
+    for (const paragraph of cleanedHtml.matchAll(/<(p|li|h[1-6])\b[^>]*>([\s\S]*?)<\/\1\s*>/gi)) {
+      if (pullQuotes.some((range) => paragraph.index >= range.start && paragraph.index < range.end)) continue;
+      const text = HtmlUtils.stripTags(paragraph[2]);
+      if (!text) continue;
+      const markers = [...text.matchAll(LandingQuoteLeadInCheck.LEAD_IN)];
+      const remainingHtml = cleanedHtml.slice(paragraph.index + paragraph[0].length);
+      const trailingColonIsLeadIn = text.endsWith(':') && !/^h[1-6]$/i.test(paragraph[1])
+        && !/\bclass=["'][^"']*\boffer-lead\b/i.test(paragraph[0])
+        && !this.isInsideOfferStack(cleanedHtml, paragraph.index)
+        && !this.nextContentIsTableOrOfferStack(remainingHtml);
+      if (trailingColonIsLeadIn && !markers.some((m) => m.index + m[0].length === text.length)) {
+        markers.push({ 0: ':', index: text.length - 1, length: 1 });
+      }
+      for (const marker of markers) {
+        if (this.isInsideQuote(text, marker.index)) continue;
+        if (this.hasClosedQuoteInCurrentSentence(text, marker.index)) continue;
+        const afterLeadIn = text.slice(marker.index + marker[0].length).trimStart();
+        if (this.startsWithQuote(afterLeadIn)) continue;
+        const leadText = text.slice(0, marker.index + marker[0].length).trim();
+        const isStepLabel = /^step\s+[\w-]+\s*:/i.test(leadText);
+        const listAfterColon = marker[0].endsWith(':') && this.nextContentIsList(remainingHtml);
+        const offerStackAfterColon = marker[0].endsWith(':') && this.nextContentIsTableOrOfferStack(remainingHtml);
+        if (isStepLabel || listAfterColon || offerStackAfterColon) continue;
+        if (!afterLeadIn && this.nextContentIsQuote(remainingHtml)) continue;
+        this.report.check(false,
+          `${label}: landing.html has dangling quote lead-in "${leadText}"; follow it immediately with the quote (inline quotation or a <figure class="pull-quote">/<blockquote>)`);
+        break;
+      }
+    }
+  }
+}
+
 /** Flow, voice, CTA, placeholder, anti-framework-label and anti-leak checks for landing.html. */
 class LandingFlowQualityCheck {
   static PLACEHOLDER_EL = /<(?:p|div)\b[^>]*\bdata-placeholder="[^"]*"[^>]*>[\s\S]*?<\/(?:p|div)>/gi;
@@ -1281,7 +1447,7 @@ class LandingFlowQualityCheck {
 
   constructor(report, opts = {}) {
     this.report = report;
-    this.sourceChecker = new SourceTagChecker(opts.quoteIndex);
+    this.sourceChecker = new SourceTagChecker(opts.quoteIndex, opts.ownerDetails);
   }
 
   static stripPlaceholders(html) {
@@ -1313,6 +1479,8 @@ class LandingFlowQualityCheck {
     const visibleOriginalCopy = HtmlUtils.stripTags(
       LandingFlowQualityCheck.stripPlaceholders(cleanedHtml).replace(LandingFlowQualityCheck.PULL_QUOTE_EL, ' ')
     );
+
+    new LandingQuoteLeadInCheck(r).run(label, cleanedHtml);
 
     // At least 3 "YES! I want my ..." buttons
     const buttons = [...cleanedHtml.matchAll(/<(?:a|button)\b[^>]*\bclass="[^"]*\bbtn\b[^"]*"[^>]*>([\s\S]*?)<\/(?:a|button)>/gi)]
@@ -1347,15 +1515,41 @@ class LandingFlowQualityCheck {
         r.check(!capSrc, `${label}: pull-quote <figcaption> "${capText}" must be a generic role only (found platform/author "${capSrc}")`);
       }
     }
+    r.check(figures.length >= 1 && figures.length <= 3,
+      `${label}: opener must include 1-3 role-only buyer pull-quotes (found ${figures.length})`);
     r.check(
       !/<\/(?:figure|blockquote)>\s*(?:<\/div>\s*)*<p\b[^>]*\bdata-placeholder="TESTIMONIAL"/i.test(cleanedHtml),
       `${label}: landing.html must not place a pull-quote directly before [TESTIMONIAL]`
     );
 
+    const imagineLines = [...cleanedHtml.matchAll(/<p\b[^>]*\bclass="[^"]*\bimagine-line\b[^"]*"[^>]*>([\s\S]*?)<\/p>/gi)];
+    r.check(imagineLines.length === 3,
+      `${label}: better-way beat must contain exactly 3 Imagine lines (found ${imagineLines.length})`);
+    for (const line of imagineLines) {
+      r.check(/^\s*Imagine\b/i.test(HtmlUtils.stripTags(line[1])),
+        `${label}: each better-way Imagine line must start with "Imagine"`);
+    }
+
     // Value stack appears full once with "Total value" label (not repeating "What others charge" on the total line)
-    const stackTables = [...cleanedHtml.matchAll(/<table\b[^>]*\bclass="[^"]*\bstack\b[^"]*"[^>]*>/gi)];
-    r.check(stackTables.length <= 1, `${label}: landing.html should render the full value-stack table once, using shorter recaps for the other offer blocks (found ${stackTables.length})`);
+    const stackTables = [...cleanedHtml.matchAll(/<table\b[^>]*\bclass="[^"]*\bstack\b[^"]*"[^>]*>([\s\S]*?)<\/table>/gi)];
+    r.check(stackTables.length === 1, `${label}: landing.html must render the full value-stack table once, using shorter recaps for the other offer blocks (found ${stackTables.length})`);
+    if (stackTables[0]) {
+      const headers = [...stackTables[0][1].matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>/gi)].map((m) => HtmlUtils.stripTags(m[1]).trim());
+      r.check(headers.length === 2 && headers[0] === 'Included' && headers[1] === 'What others charge',
+        `${label}: value-stack table needs the "Included" and "What others charge" columns`);
+    }
+    const offerOnePosition = cleanedHtml.indexOf('data-beat="offer-1"');
+    const offerOneEnd = cleanedHtml.indexOf('data-beat="features"', offerOnePosition);
+    const imagePosition = cleanedHtml.indexOf('data-placeholder="IMAGE"', offerOnePosition);
+    const offerTwoPosition = cleanedHtml.indexOf('data-beat="offer-2"');
+    const guaranteePosition = cleanedHtml.indexOf('data-beat="guarantee"', offerTwoPosition);
+    r.check(offerOnePosition !== -1 && imagePosition > offerOnePosition && stackTables[0] && stackTables[0].index > imagePosition && stackTables[0].index < offerOneEnd,
+      `${label}: [IMAGE] must appear before the first value-stack table inside offer-1`);
+    r.check(offerTwoPosition !== -1 && guaranteePosition > offerTwoPosition && /\bYES!\s+I want my\b/i.test(cleanedHtml.slice(offerTwoPosition, guaranteePosition)),
+      `${label}: offer-2 recap must repeat the CTA before the guarantee`);
     const stackLines = [...cleanedHtml.matchAll(/<p\b[^>]*\bclass="[^"]*\bstack-line\b[^"]*"[^>]*>([\s\S]*?)<\/p>/gi)].map((m) => HtmlUtils.stripTags(m[1]));
+    r.check(stackLines.some((line) => /\bTotal value\b/i.test(line)), `${label}: value stack needs a "Total value" line`);
+    r.check(stackLines.some((line) => /\bYour price\b/i.test(line)), `${label}: value stack needs a "Your price" line`);
     r.check(
       !stackLines.some((line) => /^What others charge\b/i.test(line)),
       `${label}: value-stack total row must say "Total value", not repeat "What others charge"`
@@ -1368,8 +1562,8 @@ class LandingFlowQualityCheck {
     r.check(!/<cite\b|class="[^"]*\bproof-grid\b/i.test(cleanedHtml), `${label}: landing.html must not render <cite> tags or a .proof-grid box`);
     const qidHit = LandingFlowQualityCheck.QUOTE_ID.exec(visibleAll);
     r.check(!qidHit, `${label}: landing.html must not show quote ID "${qidHit && qidHit[0]}" (keep traceability off-page)`);
-    const srcHit = this.sourceChecker.findHit(visibleNoPlaceholders);
-    r.check(!srcHit, `${label}: landing.html must not show platform/source/author tag "${srcHit}"`);
+    const srcHit = this.sourceChecker.findHit(visibleOriginalCopy);
+    r.check(!srcHit, `${label}: landing.html must not name a source in prose (use a generic role only, and keep source details on the research site and in MARKETING-COPY.md; found "${srcHit}")`);
 
     // Voice rules on landing.html: no em-dashes or en-dashes used as dashes, no AI tells
     const dashHit = LandingFlowQualityCheck.DASH.exec(visibleAll);
@@ -1378,7 +1572,7 @@ class LandingFlowQualityCheck {
     r.check(!tellHit, `${label}: landing.html contains AI-tell wording "${tellHit && tellHit[0]}"`);
 
     // Fake urgency and invented testimonial/review wording guards
-    const fake = LandingFlowQualityCheck.FAKE_URGENCY.exec(visibleNoPlaceholders);
+    const fake = LandingFlowQualityCheck.FAKE_URGENCY.exec(visibleNoPlaceholders.replace(/\[[^\[\]]+\]/g, ' '));
     r.check(!fake, `${label}: landing.html has manufactured urgency "${fake && fake[0]}"`);
     const bannedWord = /\b(testimonials?|our customers|reviews)\b/i.exec(visibleNoPlaceholders);
     r.check(!bannedWord, `${label}: landing.html must not use "${bannedWord && bannedWord[0]}" outside asset placeholders`);
@@ -1387,6 +1581,15 @@ class LandingFlowQualityCheck {
     for (const kind of ['TESTIMONIAL', 'IMAGE', 'TESTIMONIAL SECTION']) {
       r.check(cleanedHtml.includes(`data-placeholder="${kind}"`), `${label}: landing.html needs a [${kind}] placeholder`);
     }
+    const testimonialCount = [...cleanedHtml.matchAll(/\bdata-placeholder="TESTIMONIAL"/g)].length;
+    r.check(testimonialCount === 2, `${label}: landing.html needs [TESTIMONIAL] after the opener and guarantee (found ${testimonialCount})`);
+    const testimonialPositions = [...cleanedHtml.matchAll(/\bdata-placeholder="TESTIMONIAL"/g)].map((m) => m.index);
+    const openerPosition = cleanedHtml.indexOf('data-beat="opener"');
+    const costPosition = cleanedHtml.indexOf('data-beat="cost"');
+    const urgencyPosition = cleanedHtml.indexOf('data-beat="urgency"');
+    r.check(testimonialPositions.length === 2 && testimonialPositions[0] > openerPosition && testimonialPositions[0] < costPosition
+      && testimonialPositions[1] > guaranteePosition && testimonialPositions[1] < urgencyPosition,
+    `${label}: testimonial placeholders must follow the opener and guarantee in the sales-letter flow`);
     const featuresMatch = /<div\b[^>]*data-beat="features"[^>]*>([\s\S]*?)<\/div>/i.exec(cleanedHtml);
     r.check(
       Boolean(featuresMatch && (/data-placeholder="DEMONSTRATION VIDEO"/.test(featuresMatch[1]) || /data-placeholder="IMAGE"/.test(featuresMatch[1]))),
@@ -1482,6 +1685,18 @@ class LandingPageChecks {
     return HtmlUtils.collapse(String(html || '').replace(/<!--[\s\S]*?-->/g, ' '));
   }
 
+  checkPublishPlaceholders(label, visibleText, landingData) {
+    const assetSlots = new Set(['[IMAGE]', '[DEMONSTRATION VIDEO]', '[TESTIMONIAL]', '[TESTIMONIAL SECTION]']);
+    const checklist = Array.isArray(landingData && landingData.beforePublish) ? landingData.beforePublish : [];
+    const checklistText = checklist.map((item) => String(item || '').toLowerCase()).join(' ');
+    const placeholders = new Set([...String(visibleText || '').matchAll(/\[[^\[\]]+\]/g)].map((match) => match[0]));
+    for (const placeholder of placeholders) {
+      if (assetSlots.has(placeholder.toUpperCase())) continue;
+      this.report.check(checklistText.includes(placeholder.toLowerCase()),
+        `${label}: landing.html placeholder "${placeholder}" must appear in landing.beforePublish`);
+    }
+  }
+
   /** Direct scan of visible landing.html text (covers the hand-written no-Node fallback as well as generated output). */
   auditVisibleHtml(label, html, { quoteIndex, statedTexts }) {
     const r = this.report;
@@ -1528,11 +1743,11 @@ class LandingPageChecks {
     const stated = Array.isArray(statedTexts) ? statedTexts : [];
 
     // Unstated commitments on visible landing.html text
-    for (const m of outsideNoBrackets.matchAll(CommitmentChecks.TERMS)) {
+    for (const m of CommitmentChecks.matchingTerms(outsideNoBrackets, true)) {
       const term = this.scanner.normalize(m[0]).toLowerCase();
       r.check(
         stated.some((t) => t.includes(term)),
-        `${label}: landing.html visible text contains unstated commitment "${m[0]}" (use a bracket placeholder or remove it)`
+        `${label}: landing.html visible text contains unstated commitment "${m[0]}" (replace it with a short bracket placeholder and add it to copy-landing.html's Before-you-publish checklist, or remove it)`
       );
     }
 
@@ -1580,6 +1795,7 @@ class LandingPageChecks {
     const formMatch = /<form\b([^>]*)>/i.exec(html);
     r.check(Boolean(formMatch), `${label}: landing.html must contain a <form>`);
     if (formMatch) {
+      r.check(/\bmethod\s*=\s*["']post["']/i.test(formMatch[1]), `${label}: landing.html lead form must use method="post"`);
       r.check(!/\baction\s*=/i.test(formMatch[1]), `${label}: landing.html <form> must not set an action attribute`);
     }
 
@@ -1587,12 +1803,14 @@ class LandingPageChecks {
     const bodyHtml = bodyMatch ? bodyMatch[1] : html;
     const flatBody = HtmlUtils.collapse(bodyHtml);
     const visibleBody = HtmlUtils.collapse(bodyHtml.replace(/<!--[\s\S]*?-->/g, ' '));
+    const visibleText = HtmlUtils.stripTags(LandingFlowQualityCheck.stripCommentsAndStyle(bodyHtml));
 
     const quoteIndex = opts.quoteIndex || new Map();
     const statedTexts = Array.isArray(opts.statedTexts) ? opts.statedTexts : [];
 
     new LandingBeatOrderCheck(r).run(label, html);
-    new LandingFlowQualityCheck(r, { quoteIndex }).run(label, html);
+    new LandingFlowQualityCheck(r, { quoteIndex, ownerDetails: opts.marketing }).run(label, html);
+    this.checkPublishPlaceholders(label, visibleText, landingData);
     this.auditVisibleHtml(label, html, { quoteIndex, statedTexts });
 
     if (landingData && typeof landingData === 'object') {
@@ -1878,7 +2096,7 @@ class PageDataChecks {
 
   checkPage(pageMeta, d, ctx) {
     const r = this.report;
-    const { label, quoteIndex, answerKeys: validAnswerKeys, answerTexts, renderedHtml } = ctx;
+    const { label, quoteIndex, answerKeys: validAnswerKeys, answerTexts, renderedHtml, marketing } = ctx;
     const id = pageMeta.id;
     const prefix = `${label}: ${id}`;
     const isMarketingArea = pageMeta.area === 'offer' || pageMeta.area === 'copy';
@@ -1955,7 +2173,8 @@ class PageDataChecks {
 
     // Section 4 per-page required structures
     this.checkRequiredStructure(id, d, {
-      prefix, blocks, ownQuotes, quoteIndex, pagePool, fallbackSources, isMarketingArea, statedTexts: ctx.statedTexts || []
+      prefix, blocks, ownQuotes, quoteIndex, pagePool, fallbackSources, isMarketingArea,
+      statedTexts: ctx.statedTexts || [], marketing
     });
 
     // Rendered page checks (A3)
@@ -2069,7 +2288,7 @@ class PageDataChecks {
 
   checkRequiredStructure(id, d, ctx) {
     const r = this.report;
-    const { prefix, blocks, ownQuotes, quoteIndex, pagePool, fallbackSources, statedTexts } = ctx;
+    const { prefix, blocks, ownQuotes, quoteIndex, pagePool, fallbackSources, statedTexts, marketing } = ctx;
 
     if (id === 'bj-01') {
       const fb = blocks.find((b) => b.type === 'fields' && this.exactArray((b.items || []).map((i) => i && i.label), ['Demographic', 'Geographic', 'Psychographic', 'Financial']));
@@ -2192,7 +2411,7 @@ class PageDataChecks {
         }
       });
     } else if (id === 'mc-landing') {
-      this.checkLandingObject(prefix, d, quoteIndex, pagePool, fallbackSources, statedTexts);
+      this.checkLandingObject(prefix, d, quoteIndex, pagePool, fallbackSources, statedTexts, marketing);
     } else if (id === 'mc-posts') {
       const audit = (lbl, txt, refs) => this.auditor.audit(lbl, txt, { quoteIndex, citedRefs: [...pagePool, ...(refs || [])], fallbackSources, checkBannedAndStats: true });
       new PostChecks(r, this.auditor, this.scanner).run(prefix, d, audit, statedTexts || [], quoteIndex, (lbl, refs, qi) => this.checkRefs(lbl, refs, qi));
@@ -2219,7 +2438,7 @@ class PageDataChecks {
     }
   }
 
-  checkLandingObject(prefix, d, quoteIndex, pagePool, fallbackSources, statedTexts) {
+  checkLandingObject(prefix, d, quoteIndex, pagePool, fallbackSources, statedTexts, marketing) {
     const r = this.report;
     const L = d.landing;
     const lp = `${prefix}.landing`;
@@ -2230,7 +2449,7 @@ class PageDataChecks {
     const hasShortPlaceholder = (s) => /\[[^\[\]]+\]/.test(String(s || '')) && !/confirm before publishing/i.test(String(s || ''));
     const spanChecker = new UnquotedQuoteSpanChecker(this.scanner, quoteIndex);
     const claimAuditor = new LandingClaimAuditor(r, this.scanner);
-    const sourceChecker = new SourceTagChecker(quoteIndex);
+    const sourceChecker = new SourceTagChecker(quoteIndex, marketing);
 
     const auditLandingText = (lbl, txt, itemRefs, requireLocalRefsForQuotes = false) => {
       if (!r.check(this.nonEmpty(txt), `${lbl} must be non-empty`)) return;
@@ -2316,6 +2535,9 @@ class PageDataChecks {
         }
       });
     }
+    const pullQuoteCount = Array.isArray(opener.pullQuotes) ? opener.pullQuotes.length : 0;
+    r.check(pullQuoteCount >= 1 && pullQuoteCount <= 3,
+      `${lp}.opener.pullQuotes must contain 1 to 3 role-only buyer quotes (found ${pullQuoteCount})`);
     if (mapMode) {
       r.check(openerRefs.length + pullRefs.length > 0, `${lp}.opener: map-mode opener must cite buyer-voice quoteRefs`);
     }
@@ -2323,18 +2545,36 @@ class PageDataChecks {
     // Cost of inaction
     const cost = obj(L.cost);
     if (cost.subhead) auditLandingText(`${lp}.cost.subhead`, cost.subhead, []);
+    const costParagraphs = Array.isArray(cost.paragraphs) ? cost.paragraphs : [];
+    const costText = costParagraphs.map((p) => typeof p === 'string' ? p : (p && p.text) || '').join(' ');
+    r.check(costParagraphs.length === 2, `${lp}.cost.paragraphs must have exactly 2 separate six-month and six-year cost paragraphs`);
+    r.check(/\b(?:six|6)[ -]months?\b/i.test(costText) && /\b(?:six|6)[ -]years?\b/i.test(costText),
+      `${lp}.cost.paragraphs must name both the six-month and six-year cost of inaction`);
     checkParagraphs(`${lp}.cost.paragraphs`, cost.paragraphs, { requireMapRefs: true });
 
     // Prevailing knowledge / market gap / agitation
     const gap = obj(L.marketGap);
     if (gap.subhead) auditLandingText(`${lp}.marketGap.subhead`, gap.subhead, []);
+    const gapParagraphs = Array.isArray(gap.paragraphs) ? gap.paragraphs : [];
+    const firstGapText = typeof gapParagraphs[0] === 'string' ? gapParagraphs[0] : (gapParagraphs[0] && gapParagraphs[0].text) || '';
+    const lastGapText = typeof gapParagraphs[gapParagraphs.length - 1] === 'string'
+      ? gapParagraphs[gapParagraphs.length - 1]
+      : (gapParagraphs[gapParagraphs.length - 1] && gapParagraphs[gapParagraphs.length - 1].text) || '';
+    r.check(gapParagraphs.length === 3, `${lp}.marketGap.paragraphs must cover belief, failed usual advice, and the not-your-fault reframe in 3 paragraphs`);
+    r.check(/^\s*At\b/i.test(firstGapText) && /\bwe believe\b/i.test(firstGapText),
+      `${lp}.marketGap.paragraphs[0] must start with "At [Company], we believe..."`);
+    r.check(/\bIt(?: is|['’]s) not your fault\b/i.test(lastGapText),
+      `${lp}.marketGap.paragraphs[2] must include the "It is not your fault" reframe`);
     checkParagraphs(`${lp}.marketGap.paragraphs`, gap.paragraphs, { requireMapRefs: true });
 
     // Better way (USP + Imagine lines)
     const better = obj(L.betterWay);
     if (better.subhead) auditLandingText(`${lp}.betterWay.subhead`, better.subhead, []);
+    const betterParagraphs = Array.isArray(better.paragraphs) ? better.paragraphs : [];
+    const unlikeText = typeof betterParagraphs[0] === 'string' ? betterParagraphs[0] : (betterParagraphs[0] && betterParagraphs[0].text) || '';
+    r.check(/^\s*Unlike\b/i.test(unlikeText), `${lp}.betterWay.paragraphs[0] must introduce a generic competitor contrast with "Unlike ..."`);
     checkParagraphs(`${lp}.betterWay.paragraphs`, better.paragraphs);
-    if (r.check(Array.isArray(better.imagine) && better.imagine.length >= 1, `${lp}.betterWay.imagine must be a non-empty array`)) {
+    if (r.check(Array.isArray(better.imagine) && better.imagine.length === 3, `${lp}.betterWay.imagine must contain exactly 3 lines`)) {
       better.imagine.forEach((im, i) => {
         const il = `${lp}.betterWay.imagine[${i}]`;
         const txt = typeof im === 'string' ? im : (im && im.text);
@@ -2349,12 +2589,12 @@ class PageDataChecks {
     auditLandingText(`${lp}.clarity.name`, clarity.name, []);
     auditLandingText(`${lp}.clarity.tagline`, clarity.tagline, []);
     checkParagraphs(`${lp}.clarity.paragraphs`, clarity.paragraphs);
-    if (r.check(Array.isArray(clarity.perfectFor) && clarity.perfectFor.length >= 1 && clarity.perfectFor.every((x) => this.nonEmpty(x)), `${lp}.clarity.perfectFor must be a non-empty array of strings`)) {
+    if (r.check(Array.isArray(clarity.perfectFor) && clarity.perfectFor.length === 3 && clarity.perfectFor.every((x) => this.nonEmpty(x)), `${lp}.clarity.perfectFor must have exactly 3 non-empty buyer situations`)) {
       clarity.perfectFor.forEach((x, i) => auditLandingText(`${lp}.clarity.perfectFor[${i}]`, x, []));
     }
 
     // Benefits ("You'll be able to:")
-    if (r.check(Array.isArray(L.benefits) && L.benefits.length >= 1, `${lp}.benefits must be a non-empty array`)) {
+    if (r.check(Array.isArray(L.benefits) && L.benefits.length >= 3 && L.benefits.length <= 5, `${lp}.benefits must contain 3 to 5 items`)) {
       L.benefits.forEach((b, i) => {
         const bl = `${lp}.benefits[${i}]`;
         if (!r.check(Boolean(b && typeof b === 'object'), `${bl}: must be an object`)) return;
@@ -2419,17 +2659,15 @@ class PageDataChecks {
       .map((p) => (typeof p === 'string' ? p : (p && p.text) || '')).join(' ');
     checkOwnerField(`${lp}.guarantee`, gJoined);
 
-    // Optional urgency
-    if (L.urgency != null) {
-      const urgency = obj(L.urgency);
-      if (urgency.subhead) auditLandingText(`${lp}.urgency.subhead`, urgency.subhead, []);
-      if (Array.isArray(urgency.paragraphs) && urgency.paragraphs.length > 0) {
-        checkParagraphs(`${lp}.urgency.paragraphs`, urgency.paragraphs);
-      }
-    }
+    // Why now
+    const urgency = obj(L.urgency);
+    r.check(L.urgency && typeof L.urgency === 'object', `${lp}.urgency is required for the "Why now" beat`);
+    r.check(/^Why now[.?!]?$/i.test(String(urgency.subhead || '').trim()), `${lp}.urgency.subhead must be "Why now"`);
+    auditLandingText(`${lp}.urgency.subhead`, urgency.subhead, []);
+    checkParagraphs(`${lp}.urgency.paragraphs`, urgency.paragraphs);
 
     // FAQ
-    if (r.check(Array.isArray(L.faq) && L.faq.length > 0, `${lp}.faq must be a non-empty array`)) {
+    if (r.check(Array.isArray(L.faq) && L.faq.length >= 3 && L.faq.length <= 5, `${lp}.faq must contain 3 to 5 objection-based questions`)) {
       L.faq.forEach((o, i) => {
         const oLabel = `${lp}.faq[${i}]`;
         if (!r.check(Boolean(o && typeof o === 'object'), `${oLabel}: must be an object`)) return;
@@ -2581,9 +2819,22 @@ class NoteCountChecks {
  */
 class CommitmentChecks {
   static TERMS = /\b(?:guarantee[ds]?|money[- ]back|refunds?|risk[- ]free|no[- ]risk|free (?:setup|set-up|trial|consult\w*|call|audit|onboarding|month|week|session)|setup is free|trials?|(?:days?|weeks?|months?) free|weeks? to try|no (?:contracts?|lock-?in|commitment|obligation|setup fees?)|nothing to lock in|lock-?in|(?:cancel|disconnect|leave|stop) (?:at )?any ?time|disconnect|walk away|keep everything|(?:from|on) your phone|within \d+ (?:hours?|days?|weeks?|months?)|by (?:the|your) (?:first|second|third|fourth) (?:day|week|month|monday))\b/gi;
+  static LANDING_TERMS = /\b(?:no|without|month[- ]to[- ]month|cancel(?:lation)?)(?:\s+(?:a|any|the))?\s+contracts?\b|\b(?:in|inside)(?:\s+the)?\s+(?:first|second|third|fourth|fifth|\d+)\s+(?:day|week|month|hour)s?\s+(?:you(?:'ll|’ll| will)|we(?:'ll|’ll| will)|i(?:'ll|’ll| will))\b|\bno\s+(?:credit\s+)?meters?\b|\bcredit\s+meters?\b|\b(?:inside|within)\s+(?:the\s+)?(?:first|second|third|fourth|fifth)\s+(?:day|week|month)\b|\bkeep\s+what(?:'s|’s|\s+is)\s+yours\b|\bdelivered\s+within\s+(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty)\s+(?:hours?|days?|weeks?|months?)\b/gi;
   static SKIP_KEYS = new Set(['id', 'built', 'source', 'quoteRefs', 'quoteRef', 'answerKeys', 'notes', 'connectNote', 'beforePublish', 'url', 'links', 'type', 'flag', 'proof', 'name', 'stage', 'part', 'format']);
 
   constructor(report, scanner) { this.report = report; this.scanner = scanner; }
+
+  static matchingTerms(text, includeLandingTerms = false) {
+    const patterns = includeLandingTerms
+      ? [CommitmentChecks.TERMS, CommitmentChecks.LANDING_TERMS]
+      : [CommitmentChecks.TERMS];
+    const matches = [];
+    for (const pattern of patterns) {
+      const matcher = new RegExp(pattern.source, pattern.flags);
+      matches.push(...String(text || '').matchAll(matcher));
+    }
+    return matches;
+  }
 
   /** Text the user actually stated: their offer line and interview answers. */
   statedText(marketing) {
@@ -2612,10 +2863,11 @@ class CommitmentChecks {
       const stripped = id === 'mc-landing' && path.startsWith('landing.')
         ? ConfirmMarker.strip(outside).replace(/\[[^\[\]]+\]/g, ' ')
         : ConfirmMarker.strip(outside);
-      for (const m of stripped.matchAll(CommitmentChecks.TERMS)) {
+      const landingOnly = id === 'mc-landing' && path.startsWith('landing.');
+      for (const m of CommitmentChecks.matchingTerms(stripped, landingOnly)) {
         const term = this.scanner.normalize(m[0]).toLowerCase();
         this.report.check(stated.includes(term),
-          `${label}: ${id}.${path}: "${m[0]}" is a commitment the user never stated; write it as ${id === 'mc-landing' && path.startsWith('landing.') ? 'a short bracket placeholder like [Your guarantee]' : `[${Spec.CONFIRM_LABEL}: ...]`} or remove it`);
+          `${label}: ${id}.${path}: "${m[0]}" is a commitment the user never stated; write it as ${landingOnly ? 'a short bracket placeholder and add it to landing.beforePublish for the copy-landing.html checklist' : `[${Spec.CONFIRM_LABEL}: ...]`} or remove it`);
       }
     }
   }
@@ -2885,13 +3137,14 @@ class ExampleSiteChecks {
         answerKeys: mktInfo.answerKeys,
         answerTexts: mktInfo.answerTexts,
         statedTexts,
+        marketing: ctx.EmpathyMap.marketingData,
         renderedHtml: renderedById ? renderedById.get(pageMeta.id) : null
       });
     }
 
     if (hasMkt || this.repo.exists(join(siteRel, 'landing.html'))) {
       const landingData = pages['mc-landing'] && pages['mc-landing'].landing;
-      this.landingChecks.run(siteRel, label, ctx, landingData, { quoteIndex, statedTexts });
+      this.landingChecks.run(siteRel, label, ctx, landingData, { quoteIndex, statedTexts, marketing: ctx.EmpathyMap.marketingData });
     }
 
     this.voiceChecks.run(label, pages, quoteIndex);

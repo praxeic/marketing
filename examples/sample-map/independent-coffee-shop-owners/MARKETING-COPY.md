@@ -241,7 +241,7 @@ _What do they think and need at each of the five stages?_
 
 ### Offer Aware
 
-- **Mindset:** They like the idea but worry about another app breaking the counter, handing over access, or getting locked into a contract. [inference] (cites bj-11 Q06, bj-11 Q14, bj-11 Q01)
+- **Mindset:** They like the idea but worry about another app breaking the counter, handing over access, or getting stuck with terms they did not choose. [inference] (cites bj-11 Q06, bj-11 Q14, bj-11 Q01)
 - **Info they need:** Read-only, nothing changes at the counter. [Confirm before publishing: free setup, a four-week trial, and they can walk away anytime.] [inference] (cites bj-11 Q07)
 - **Content to create:** What happens after you say yes: the setup call, the first Monday note, and how to stop it. [inference] (cites bj-11 Q04)
 - **Content to test:** Friend-text CTA: Want me to send you this Monday's note for your shop? Just reply yes. [inference]
@@ -422,140 +422,94 @@ Cites: bj-03 Q06, bj-05 Q06
 
 _How does the page turn a visitor into a lead?_
 
-**Main statement:** The sales page reads as one continuous letter for independent coffee shop owners: opening on the gap between loving the craft and struggling to pay themselves, moving through why POS reports and year-end accounting arrive too late, introducing the Monday note with one full value stack, two short recaps, and a three-step plan, and closing with a personal letter, with all unstated facts kept as short inline placeholders and listed in the off-page checklist. [inference]
+**Main statement:** The sales page opens in an owner’s real scene, names the cost of late financial visibility at six months and six years, then explains the Monday note with an honest value stack, three setup steps, real objections, and a closing letter while leaving unstated terms as placeholders. [inference]
 
 **The evidence:**
 
-- **bj-01 Q01** · Owner interview, Yahoo News · 2025-10-27 · https://www.yahoo.com/news/articles/made-coffee-brings-faith-purpose-235200861.html
+- **bj-10 Q01** · A coffee shop owner
 
-  > "You'll wear every hat — owner, janitor, bookkeeper, marketer, barista,"
+  > I can access time cards, review punches, and generate a payroll report all for free, anywhere in the world. I was reviewing daily numbers just now while at a hockey rink waiting for a game to start, when I started this review!
 
-- **bj-03 Q06** · Owner Facebook post quoted by KROC (Rochester MN) · 2026-08-04 · https://kroc.com/chatfield-peddle-tea-coffee-closing/
-
-  > I love the coffee shop. I love creating fun little drinks. I love baking sweet treats. I love hosting.
-
-- **bj-04 Q03** · Owner essay, Green Joe Coffee School blog · 2019-08-19 · https://greenjoecoffeeschool.com/news/why-i-closed-my-coffee-shop/
-
-  > Wife works in the evening. Husband in the morning. When is family time?
-
-- **bj-05 Q06** · Owner essay, Green Joe Coffee School blog · 2019-08-19 · https://greenjoecoffeeschool.com/news/why-i-closed-my-coffee-shop/
-
-  > I knew the winter months would be slow, but I didn’t realize how slow.
-
-- **bj-05 Q07** · Owner essay, Green Joe Coffee School blog · 2019-08-19 · https://greenjoecoffeeschool.com/news/why-i-closed-my-coffee-shop/
-
-  > By the fall I could see the numbers weren’t picking up where they needed to. So, my wife and I got off our payroll.
-
-- **bj-05 Q08** · Reddit r/smallbusiness · 2026-12-21 · https://www.reddit.com/r/smallbusiness/comments/1ynvvlj/comment/19ugacpwte55w/
+- **bj-05 Q08** · A coffee shop owner
 
   > Some months I’d be swarmed, others I’d be struggling to pay myself.
 
-- **bj-06 Q01** · Owner Facebook post quoted by KROC (Rochester MN) · 2026-08-04 · https://kroc.com/chatfield-peddle-tea-coffee-closing/
+- **bj-05 Q07** · A coffee shop owner
 
-  > I have worked more hours than the rest of the staff combined. I have gotten up before the sun 309 of the last 314 days.
+  > By the fall I could see the numbers weren’t picking up where they needed to. So, my wife and I got off our payroll.
 
-- **bj-06 Q02** · Owner Facebook post quoted by KROC (Rochester MN) · 2026-08-04 · https://kroc.com/chatfield-peddle-tea-coffee-closing/
+- **bj-11 Q05** · A coffee shop owner
 
-  > It’s a special type of purgatory to come to loathe your dream because it has taken your life.
+  > They just updated it and now the chart no longer has the dollar amounts in $100s along the y axis. It just labels the biggest hour of the day and you are supposed to infer or intuit what the smaller lines are.
 
-- **bj-06 Q03** · Owner essay, Green Joe Coffee School blog · 2019-08-19 · https://greenjoecoffeeschool.com/news/why-i-closed-my-coffee-shop/
+- **bj-04 Q03** · A coffee shop owner
 
-  > It wasn’t just the shear hours. It was the constant energy of getting ready for the next event. The inventory. The employee schedule. Roasting. All of it was just tiring.
+  > Wife works in the evening. Husband in the morning. When is family time?
 
-- **bj-08 Q01** · Owner essay, Green Joe Coffee School blog · 2019-08-19 · https://greenjoecoffeeschool.com/news/why-i-closed-my-coffee-shop/
-
-  > I borrowed $9k in hopes of getting us through the winter and into the summer.
-
-- **bj-10 Q09** · Trustpilot review, Square US · 2020-03-27 · https://www.trustpilot.com/reviews/5e7e450f3c93ae031454b586
-
-  > I believe Square charges a fair rate for the time-saving services it offers to small business owners, like me, who have little time and can't afford hire staff to help resolve even small issues.
-
-- **bj-11 Q03** · Apple App Store review, Square Point of Sale (POS) app · 2022-03-08 · https://itunes.apple.com/us/rss/customerreviews/page=5/id=335393788/sortBy=mostHelpful/json
-
-  > Was told they would pay all taxes including state taxes. However, come to found out my 4th quarter taxes were not paid and after talking to numerous payroll folks and several hours of calls they never fixed so I had to pay late fees as well as pay my old accountant to file for me.
-
-- **bj-11 Q05** · Apple App Store review, Square Dashboard app · 2022-12-11 · https://itunes.apple.com/us/rss/customerreviews/page=5/id=992958748/sortBy=mostHelpful/json
-
-  > They just updated it and now the chart no longer has the dollar amounts in $100s along the y axis.  It just labels the biggest hour of the day and you are supposed to infer or intuit what the smaller lines are.
-
-- **bj-11 Q07** · Apple App Store review, Shopify POS app · 2020-10-29 · https://itunes.apple.com/us/rss/customerreviews/page=4/id=686830644/sortBy=mostHelpful/json
-
-  > This format is slowing down our Coffee shop. Not good for quick-service
-
-- **bj-11 Q08** · Apple App Store review, QuickBooks GoPayment POS app · 2013-04-24 · https://itunes.apple.com/us/rss/customerreviews/page=6/id=324389392/sortBy=mostHelpful/json
-
-  > I run a cafe a when you have a line of people you don't have time to plug in all the necessary info ie: address , or email you have to keep the line moving.
-
-- **bj-11 Q14** · Trustpilot review, Toast · 2023-04-20 · https://www.trustpilot.com/reviews/6441720c746ca7dfea0d649b
-
-  > The limiting and crippling factor with that POS system was that it was iPad based. Whenever Apple would release an update, our staff was prompted to update the iPad, even though the POS system wasn’t ready to operate on the updated version.
+**Offer used:** One plain-words note every Monday, built read-only from the POS and payroll the shop already uses. It answers whether the shop is OK, whether last week covered the owner’s pay, and the one thing to watch. Setup, price, timing, scope, and any guarantee remain placeholders unless the owner confirms them.
 
 ### Before you publish
 
-- Replace [Owner result] at the top with a real customer result (result, method, timeframe), or remove that opening line until you have one.
-- Replace [Your stat] with one real, sourced figure about how late owners spot a slow season, or remove it.
-- Replace [Your experience] with your own true background running or advising coffee shops.
-- Replace [What others charge], [Total value], and [Your price] in the value stack with real comparable prices and your actual price.
-- Replace [Your setup step] in the 3-step plan with how you actually connect a shop's POS and payroll.
-- Replace [Your onboarding process] in the FAQ with how a new shop actually gets started, or remove it.
-- Replace [Your guarantee] with the risk reversal you will actually honour (for example a first-month trial with nothing owed), or remove it.
-- Replace [Your contract terms] in the FAQ with your real cancellation and contract terms.
-- Replace [Your real limit, if any] with any true capacity or seasonal limit, or remove the urgency line if none applies.
+- Replace [Company] with your business name.
+- Replace [Your stat] with a sourced figure, or remove it.
+- Replace [Your experience] with the owner's own background, or remove it.
+- Replace [What others charge], [Total value], and [Your price] with real amounts.
+- Replace [Your setup process], [Your scope], [Your connection process], and [Your timeline] with owner-confirmed details.
+- Replace [Your price and setup terms] with owner-confirmed terms.
+- Replace [Your guarantee] with an owner-confirmed promise, or remove it.
+- Replace [Your reason to act now] with a true seasonal or capacity reason; leave the placeholder if none is stated.
 - Replace [Your name], [Your city], and [Your title] in the closing letter.
-- Replace [TESTIMONIAL], [IMAGE], [DEMONSTRATION VIDEO], and [TESTIMONIAL SECTION] with real customer words, photos, and video, or remove any you do not have yet.
-- Connect this form before publishing: set the form action attribute to your form handler or email tool, send one test submission, and replace the fictional business name.
+- Replace [TESTIMONIAL], [IMAGE], [DEMONSTRATION VIDEO], and [TESTIMONIAL SECTION] with real assets, or remove any you do not have yet.
+- Form connection: connect the form to its handler and send one test submission.
 
 ### Paragraph-to-quote traceability (landing.html)
 
-- **Opening (Paragraph 1):** [Owner result] (No buyer quote: your claim, confirm it)
-- **Opening (Paragraph 2):** You did not open a coffee shop to spend your evenings hunched over spreadsheets after close. You opened it for the regulars and the craft. As one shop owner put it: "I love creating fun little drinks. I love baking sweet treats. I love hosting." (bj-03 Q06)
-- **Opening (Paragraph 3):** Then the week gets away from you. Suddenly you wear every hat in the building: "owner, janitor, bookkeeper, marketer, barista". By Friday night, "The inventory. The employee schedule. Roasting. All of it was just tiring." And the heaviest part is not knowing where the money really stands. Another owner said it plainly: "Some months I'd be swarmed, others I'd be struggling to pay myself." (bj-01 Q01, bj-06 Q03, bj-05 Q08)
-- **Opening (Paragraph 4):** What you really want is simple. You want to open the front door knowing the shop is healthy, make the drinks you love, and go home to an evening that actually belongs to your family. (bj-03 Q06, bj-04 Q03)
-- **Pull-quote 1 intro:** Other shop owners describe the moment they finally saw the numbers had fallen behind: (No buyer quote: your claim, confirm it)
-- **Pull-quote 1:** "By the fall I could see the numbers weren't picking up where they needed to. So, my wife and I got off our payroll." — A coffee shop owner (bj-05 Q07)
-- **Pull-quote 2 intro:** And even when the shop stays open, the schedule splits the people who built it: (No buyer quote: your claim, confirm it)
-- **Pull-quote 2:** "Wife works in the evening. Husband in the morning. When is family time?" — A coffee shop owner (bj-04 Q03)
-- **Cost of inaction (Paragraph 1):** [Your stat] (No buyer quote: your claim, confirm it)
-- **Cost of inaction (Paragraph 2):** When the real picture arrives late, the cost lands on you first. Owners tell the same story over and over. They "worked more hours than the rest of the staff combined." They "borrowed $9k in hopes of getting us through the winter and into the summer." One owner summed up how fast a dream can sour: "It's a special type of purgatory to come to loathe your dream because it has taken your life." (bj-06 Q01, bj-08 Q01, bj-06 Q02)
-- **Cost of inaction (Paragraph 3):** Every month you wait for a straight answer is another month the shop can quietly stop covering your own pay. (bj-05 Q07)
-- **Why usual fixes miss (Paragraph 1):** At Weekly Shop Check, we believe the owner who opened for the coffee deserves one plain answer every week, not a second shift of bookkeeping. [Your experience] (No buyer quote: your claim, confirm it)
-- **Why usual fixes miss (Paragraph 2):** Ask most people how to stay on top of your numbers and they will tell you to read your POS reports, or wait for your accountant at year end. (No buyer quote: your claim, confirm it)
-- **Why usual fixes miss (Paragraph 3):** That advice sounds reasonable until you live it. Your POS is built to ring up cups, not to tell you whether last week covered your own pay after payroll and bills. One cafe owner reviewing their dashboard wrote that "you are supposed to infer or intuit what the smaller lines are." Another relied on their payroll tool only to get stuck having to "pay late fees as well as pay my old accountant to file for me." And most back-office tools that promise more were built for multi-location restaurant groups, not one independent shop. (bj-11 Q05, bj-11 Q03)
-- **Why usual fixes miss (Paragraph 4):** If you have been doing the books after close and still feel like you are guessing, it is not your fault. You were handed tools built for someone else. (bj-11 Q05)
-- **There's a better way (Paragraph 1):** Unlike reports you have to decode or year-end summaries that show up months after a slow stretch began, the Monday note reads the POS and payroll you already use, read-only, and sends you one plain-words note every Monday morning. Three clear answers: is the shop OK, did last week cover your own pay, and the one thing to watch this week. (bj-05 Q07, bj-11 Q05)
-- **Imagine 1:** Imagine closing the shop and actually going home, with no spreadsheets waiting on the kitchen table. (bj-04 Q03)
-- **Imagine 2:** Imagine seeing a slow stretch early enough to adjust hours and orders, instead of saying "I knew the winter months would be slow, but I didn't realize how slow." (bj-05 Q06)
-- **Imagine 3:** Imagine opening the door on Monday morning knowing the shop covered payroll, the bills, and you. (bj-05 Q07, bj-05 Q08)
-- **Clarity (Paragraph 1):** The Monday note is a plain-words weekly check built for independent coffee shop owners who want to know the shop is paying them without becoming the bookkeeper. (bj-01 Q01, bj-05 Q08)
-- **Benefit 1:** See every Monday whether last week covered your own pay (so you can stop finding out months too late) (bj-05 Q07)
-- **Benefit 2:** Spot the one thing to watch this week (without decoding a chart) (bj-11 Q05)
-- **Benefit 3:** Catch a slow stretch early (so you can adjust hours and orders while it still helps) (bj-05 Q06)
-- **Benefit 4:** Keep your counter untouched during a rush (without another app slowing down the line) (bj-11 Q07, bj-11 Q08)
-- **Benefit 5:** Get your evenings back (so family time is actually family time) (bj-04 Q03)
-- **Feature 1 (Read-only connection):** Connects read-only to the POS and payroll you already use, so nothing changes at the counter while "you have to keep the line moving." (bj-11 Q08)
-- **Feature 2 (Three plain answers):** Is the shop OK, did last week cover your own pay, and the one thing to watch this week. (bj-05 Q08)
-- **Feature 3 (Monday morning rhythm):** Arrives before the week starts, built for owners "who have little time and can't afford hire staff to help resolve even small issues." (bj-10 Q09)
-- **Step 1:** Fill out the short form below and tell us which POS and payroll you use. (No buyer quote: your claim, confirm it)
-- **Step 2:** Connect your tools read-only ([Your setup step]), with nothing new for your baristas to touch. (bj-11 Q07)
-- **Step 3:** Read your first Monday note with your morning coffee. (No buyer quote: your claim, confirm it)
-- **Guarantee (Paragraph 1):** [Your guarantee] (No buyer quote: your claim, confirm it)
-- **Why now (Paragraph 1):** The slow months are when a late answer costs the most. [Your real limit, if any] (bj-05 Q06)
-- **FAQ 1 (Problem Aware):** My accountant already does my books. Keep your accountant. The Monday note is not bookkeeping or tax filing. It is a weekly early read so the slow season and the year-end file hold no surprises. (bj-11 Q03)
-- **FAQ 2 (Solution Aware):** My POS already has reports. Your POS is great at recording sales. The note answers the question it does not: after payroll and this week's bills, was there money left for you? In plain words, not a chart where "you are supposed to infer or intuit what the smaller lines are." (bj-11 Q05)
-- **FAQ 3 (Niche Aware):** Isn't this built for restaurant groups? No. It is built for one independent coffee shop and the tools it already uses, giving you one plain weekly note instead of restaurant-group software. [Your onboarding process] (No buyer quote: your claim, confirm it)
-- **FAQ 4 (Offer Aware):** Will this slow down our counter or lock me in? There is no app at the counter, and nothing on the iPad to break when "the POS system wasn't ready to operate on the updated version." It connects read-only in the background. [Your contract terms] (bj-11 Q14)
-- **Closing letter (Paragraph 1):** You did not open your coffee shop to become a bookkeeper. You opened it for the coffee, the regulars, and the little drinks you love making. (bj-01 Q01, bj-03 Q06)
-- **Closing letter (Paragraph 2):** Every month the numbers show up late is another month the shop can quietly stop paying you. The slow season does not wait for year end. (bj-05 Q07, bj-05 Q06)
-- **Closing letter (Paragraph 3):** If you are ready to know where you stand every Monday morning, send us your shop details below. (No buyer quote: your claim, confirm it)
+- **Headline and subhead:** Now you can know every Monday whether your coffee shop is OK and can pay you, even if the books only get done after close. So that you can see a plain weekly answer from the POS and payroll you already use, without piecing the numbers together after close. (No buyer quote: offer framing)
+- **Opening (Paragraph 1):** “I was reviewing daily numbers just now while at a hockey rink waiting for a game to start, when I started this review!” (bj-10 Q01)
+- **Opening (Paragraph 2):** Even away from the counter, the numbers can be on your mind. A report may show sales or payroll without answering the question you care about: did the shop cover your own pay? (bj-05 Q08)
+- **Opening (Paragraph 3):** The problem is not you. You are already looking for the answer. The problem is having to piece together reports that do not put the weekly picture in plain words. You opened the shop for the coffee, the regulars, and the work you love, not another shift with the books. (bj-03 Q06, bj-04 Q03)
+- **Pull-quote 1 intro:** One shop owner put the monthly swing plainly: (No buyer quote: copy lead-in)
+- **Pull-quote 1:** “Some months I’d be swarmed, others I’d be struggling to pay myself.” — A coffee shop owner (bj-05 Q08)
+- **Pull-quote 2 intro:** Another owner described what the late numbers meant: (No buyer quote: copy lead-in)
+- **Pull-quote 2:** “By the fall I could see the numbers weren’t picking up where they needed to. So, my wife and I got off our payroll.” — A coffee shop owner (bj-05 Q07)
+- **Cost of inaction (Paragraph 1):** Six months from now, if the same blind spots are still there, you may still be sorting through late numbers after close to work out whether the shop covered your pay. [Your stat] (bj-05 Q07, bj-05 Q08)
+- **Cost of inaction (Paragraph 2):** At the six-year mark, the same question could still be waiting for an answer unless the way you see the numbers changes. [Your stat] (bj-05 Q06, bj-08 Q01)
+- **Belief (Paragraph 1):** At [Company], we believe a shop owner should be able to see a plain weekly picture without taking on a second shift of bookkeeping. [Your experience] (bj-01 Q01, bj-05 Q08)
+- **Usual advice (Paragraph 2):** A POS report can still leave you guessing. One owner reviewing a dashboard wrote: “They just updated it and now the chart no longer has the dollar amounts in $100s along the y axis. It just labels the biggest hour of the day and you are supposed to infer or intuit what the smaller lines are.” (bj-11 Q05)
+- **Reframe (Paragraph 3):** It is not your fault. If a chart leaves you trying to infer what the smaller lines mean, the missing explanation is not a personal failure. (bj-11 Q05)
+- **Better way:** Unlike reports you have to decode or a year-end summary that arrives after a slow stretch, the Monday note is built read-only from the POS and payroll you already use. It gives one plain-words note each Monday with three answers: is the shop OK, did last week cover your pay, and what is the one thing to watch? (bj-05 Q07, bj-11 Q05)
+- **Imagine 1:** Imagine opening a Monday note that puts the shop’s numbers into plain words. (bj-11 Q05)
+- **Imagine 2:** Imagine seeing whether last week covered your own pay in the same note as the shop’s weekly picture. (bj-05 Q08)
+- **Imagine 3:** Imagine checking the numbers from wherever you are, then getting back to the people and work you opened the shop for. (bj-10 Q01, bj-03 Q06)
+- **Clarity (Paragraph 1):** The Monday note is a weekly money check for independent coffee shop owners who want to know whether the shop is OK and can pay them. (bj-01 Q01, bj-05 Q08)
+- **Benefit 1:** See one plain-words note every Monday (so you can start with the weekly picture) (No buyer quote: offer feature)
+- **Benefit 2:** Use a read-only view of the POS and payroll you already use (so the weekly note draws from tools already in use) (No buyer quote: offer feature)
+- **Benefit 3:** See whether last week covered your pay and what to watch (so the key questions are in one note) (bj-05 Q08, bj-11 Q05)
+- **Value stack items:** One plain-words note every Monday; a read-only view of the POS and payroll you already use; three answers: shop status, whether last week covered your pay, and one thing to watch. Prices remain `[What others charge]`, `[Total value]`, and `[Your price]`.
+- **Feature 1 (A read-only source):** The note is built from the POS and payroll you already use. (No buyer quote: offer feature)
+- **Feature 2 (A weekly rhythm):** One plain-words note every Monday. (No buyer quote: offer feature)
+- **Feature 3 (Three clear answers):** Whether the shop is OK, whether last week covered your pay, and one thing to watch. (No buyer quote: offer feature)
+- **Step 1:** Tell us which POS and payroll your shop uses. (No buyer quote: intake detail)
+- **Step 2:** `[Your setup process]` connects those tools read-only for the Monday note. (No buyer quote: placeholder)
+- **Step 3:** Read the Monday note and use its three answers to see where the shop stands. (No buyer quote: offer feature)
+- **Guarantee:** `[Your guarantee]` (No buyer quote: owner confirmation needed)
+- **Why now:** `[Your reason to act now]` (No buyer quote: owner confirmation needed)
+- **FAQ 1:** Does the Monday note replace my accountant? The stated offer is one plain-words note from the POS and payroll you already use. `[Your scope]` (bj-11 Q03)
+- **FAQ 2:** What does the note tell me? It is described as three answers: whether the shop is OK, whether last week covered your pay, and the one thing to watch. (bj-05 Q08, bj-11 Q05)
+- **FAQ 3:** How are my POS and payroll used? The offer describes a read-only connection to the POS and payroll you already use. `[Your connection process]` (No buyer quote: inference)
+- **FAQ 4:** What does it cost, and when can it start? `[Your price and setup terms]` `[Your timeline]` (No buyer quote: unproven)
+- **Closing letter (Paragraph 1):** You opened a coffee shop for the coffee, the people, and the work you care about, not to spend every evening translating reports. (bj-03 Q06, bj-04 Q03)
+- **Closing letter (Paragraph 2):** Owners have described wondering whether the shop could pay them and seeing the numbers too late. `[Your experience]` (bj-05 Q07, bj-05 Q08)
+- **Closing letter (Paragraph 3):** If a plain weekly note would help, tell us which POS and payroll your shop uses below. (No buyer quote: CTA)
 
 ### Worth exploring (Exploratory: not proven yet)
 
-- A short screen recording of a sample Monday note could replace the video placeholder; operator videos stop the scroll in this category (ca-07 Q04).
+- Test whether a short screen recording of the Monday note helps explain the offer.
 
 ### Notes
 
-- Weekly Shop Check is a fictional sample business. Everything it offers is a proposal built from the map and flagged inference; nothing here is a real customer result.
-- All quoted phrases and pull-quotes on landing.html are verbatim buyer or prospect words from the empathy map, traced off-page here and in MARKETING-COPY.md without platform tags or quote IDs on landing.html.
+- Weekly Shop Check is a fictional sample business. The sales page uses only the described Monday-note offer and map quotes; unstated commercial terms remain placeholders.
+- All quoted phrases and pull-quotes on `landing.html` are verbatim buyer or prospect words from the empathy map, traced here and in `copy-landing.html` without source tags or quote IDs on `landing.html`.
 
 ## A week of posts
 
