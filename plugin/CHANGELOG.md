@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.3 — 2026-12-29
+
+- **Social cover timeline = your 7 steps.** Join groups; post in each group daily (value and booster posts); up to 100 connections a day; 1 to 2 personal profile posts a day (solution, results and offer); 10 to 20 new Messenger conversations a day with friends only; in those conversations find the pain, suggest a time for a quick call and book it yourself; after booking, send the landing page video. The old "trigger emotions" step is gone; pain hooks stay only in group posts.
+- **Profile posts are solution-focused:** they lead with what you're working on, a result or the offer, never the pain. Offers ask for a comment or a message.
+- **No booking or scheduling links in the Social area.** DM scripts find the pain, then suggest a specific call time; you book it by hand.
+- `scripts/validate.mjs` checks the 7 steps by meaning (timeline and method block), pain-first profile posts, offer and booking-reply wording, 1 to 2 profile posts a day on the calendar, and fails any booking or scheduling URL in `sm-*` data. Coffee-shop sample regenerated.
+
 ## 0.6.2 — 2026-12-29
 
 - **Social refresh mode.** Run `/marketing` again and ask for more posts or this or next month's calendar: it goes straight to refresh (no re-interview, no re-research), asks once what was posted or skipped, and appends new posts with new ids and new calendar dates. Nothing already written is deleted or rewritten; the tracker keeps every row. Rules in `skills/marketing/social.md`.

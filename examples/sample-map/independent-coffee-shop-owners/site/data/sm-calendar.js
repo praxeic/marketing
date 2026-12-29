@@ -121,7 +121,7 @@ EmpathyMap.page({
       ],
       "agenda": [
         "Post the call offer O02.",
-        "Reply to booking messages with D03.",
+        "When someone tells you what's hard, suggest a call time with D03 and put it in your calendar yourself.",
         "Send D04 to everyone who booked."
       ]
     },
@@ -256,7 +256,7 @@ EmpathyMap.page({
       "agenda": [
         "Post the printable offer O04.",
         "Send the Monday check to everyone who comments MONDAY.",
-        "Book calls with anyone who replied, using D03."
+        "Suggest a call time with D03 to anyone who shared what's hard, then put it in your calendar yourself."
       ]
     },
     {
@@ -268,18 +268,33 @@ EmpathyMap.page({
           "where": "r/CoffeeShopOwners",
           "ref": "sm-group-posts G09",
           "status": "scheduled"
+        },
+        {
+          "time": "Noon",
+          "where": "Your personal Facebook profile",
+          "ref": "sm-profile-posts S06",
+          "status": "scheduled"
         }
       ],
       "agenda": [
         "Post the value post G09.",
+        "Post S06 on your profile.",
         "Reply to every comment within the hour."
       ]
     },
     {
       "date": "2027-02-07",
       "day": "Sunday",
-      "posts": [],
+      "posts": [
+        {
+          "time": "Noon",
+          "where": "Your personal Facebook profile",
+          "ref": "sm-profile-posts S07",
+          "status": "scheduled"
+        }
+      ],
       "agenda": [
+        "Post S07 on your profile.",
         "Reply to any open comments and messages.",
         "Tell your AI which posts went out or were skipped this week, and your counts for the tracker."
       ]

@@ -28,7 +28,7 @@ EmpathyMap.page({
       },
       {
         "id": "S4",
-        "text": "One solution or results post every weekday, and an offer post twice a week. Friends from the groups see them, and that is where offers go.",
+        "text": "Post on your profile 1 to 2 times a day: what the Monday note is solving this week, the results shops get, and your offers. Friends from the groups see them, and that is where offers go.",
         "done": false,
         "doneOn": ""
       },
@@ -40,13 +40,13 @@ EmpathyMap.page({
       },
       {
         "id": "S6",
-        "text": "When they say knowing their numbers matters now, send the booking reply with your 15-minute setup call link.",
+        "text": "Ask questions until they tell you what's hard right now. Then suggest a time to talk by phone, such as \"Could we hop on a quick call Thursday at 2?\", and put the call in your own calendar yourself.",
         "done": false,
         "doneOn": ""
       },
       {
         "id": "S7",
-        "text": "Once they book, send the pre-call message so they see how the Monday note works before you talk, and the call is about their shop.",
+        "text": "Once they book, send the pre-call message with your short video page on how the Monday note works, so the call is about their shop.",
         "done": false,
         "doneOn": ""
       }
@@ -67,43 +67,38 @@ EmpathyMap.page({
       "heading": "The method, step by step",
       "items": [
         {
-          "label": "1. Find your audience",
+          "label": "1. Join groups that have your audience",
           "text": "Don't wait for them to find you. Join the groups, forums and subreddits on Where to post, read each one's rules, and start by answering questions in the comments.",
           "flag": ""
         },
         {
-          "label": "2. Become the trusted expert",
-          "text": "Post value and ask for nothing. Groups usually ban offers, so never pitch inside a group. The group watches you give, and that builds more trust than anyone selling around you.",
+          "label": "2. Post in each group daily: value and booster posts",
+          "text": "Post value and ask for nothing; groups usually ban offers, so never pitch inside a group. A booster is a polarizing true/false or one-word question built from a myth the audience believes, worded so readers think you took a side and want to correct you. The argument in the comments makes the platform show your next post, the value post, to everyone who engaged. Group posts may open on the pains and desires in their own words.",
           "flag": ""
         },
         {
-          "label": "3. Booster first, then value",
-          "text": "A booster is a polarizing true/false or one-word question built from a myth the audience believes. Word it so readers think you took a side and want to correct you. The argument in the comments tells the platform the post matters, so your next post, the value post, is shown to everyone who engaged.",
+          "label": "3. Make connections, up to 100 a day",
+          "text": "On Facebook, send a friend request from your personal profile to everyone who comments, not an invite to a business page (business pages get almost no reach), and invite people to follow you. On other platforms, use the move in the table below.",
           "flag": ""
         },
         {
-          "label": "4. Trigger their emotions and show your face",
-          "text": "Open on the pains and desires in their own words from the research. Use a photo of yourself or of your results; results build trust fastest.",
+          "label": "4. Post on your personal profile 1 to 2 times a day",
+          "text": "Solution posts (what you are working on and how it is solved), results posts (what it got) and offer posts (comment or message me). Lead with the solution, never the problem.",
           "flag": ""
         },
         {
-          "label": "5. Move them to your personal audience",
-          "text": "On Facebook, send a friend request from your personal profile to everyone who comments, not an invite to a business page (business pages get almost no reach). On other platforms, use the move in the table below.",
+          "label": "5. Start 10 to 20 new Messenger conversations a day",
+          "text": "Only with people you have friended. Use the DM opener and ask about their week, not your offer.",
           "flag": ""
         },
         {
-          "label": "6. Profile posts sell; group posts serve",
-          "text": "Your profile is where friends watch what you are working on and the results you get (solution and results posts), and where offers go: book a call, get the lead magnet.",
+          "label": "6. In those conversations, book the call yourself",
+          "text": "Ask questions until they tell you what's hard for them. Then suggest a specific time to talk by phone, such as asking if they could hop on a quick call Thursday at 2, and put it in your own calendar.",
           "flag": ""
         },
         {
-          "label": "7. Start conversations, book the call",
-          "text": "Message people who engaged, using the DM scripts. The goal of every path is a booked appointment. After they book, send the pre-call message so they watch your sales page before the call and the call is about them, not the pitch.",
-          "flag": ""
-        },
-        {
-          "label": "8. Track it",
-          "text": "Plan two weeks ahead on the Posting calendar, and log every post on the Prospecting tracker so you can see whether appointments come from group posts or profile posts, and from which post.",
+          "label": "7. After booking, send your landing page video",
+          "text": "Send the pre-call message so they watch your video page before the call, and the call is about them, not the pitch. Log every post and booked call on the Prospecting tracker.",
           "flag": ""
         }
       ]
@@ -159,15 +154,19 @@ EmpathyMap.page({
           "flag": ""
         },
         {
-          "text": "Personal profile: one post a day on weekdays.",
+          "text": "Personal profile: 1 to 2 posts a day, every one a solution, results or offer post.",
           "flag": ""
         },
         {
-          "text": "Each group you are actively posting in: about three posts a week, one booster and value pair plus one more value post.",
+          "text": "Each group you are actively posting in: post every day, a booster one day and its value post the next.",
           "flag": ""
         },
         {
           "text": "Groups you are actively commenting in: comment every day, post only now and then.",
+          "flag": ""
+        },
+        {
+          "text": "Up to 100 friend requests and 10 to 20 new conversations a day, by hand, never automated.",
           "flag": ""
         },
         {

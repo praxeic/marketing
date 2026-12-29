@@ -13,23 +13,22 @@ _How do we turn organic social into booked appointments?_
 Tick a step by telling your AI it's done; the ticks live in `site/data/sm-strategy.js`.
 
 - [x] **1. Join groups that have your audience** (done 2026-12-29) Join the 3 places on Where to post. Read each group's rules first, and spend the first few days answering questions in the comments.
-- [ ] **2. Post in each group daily: a booster, then a value post** Each day in every Active posting group: a booster question, then its value post a few hours later. Reply to every comment within the hour.
+- [ ] **2. Post in each group daily: value and booster posts** Each day in every Active posting group: a booster question, then its value post a few hours later. Reply to every comment within the hour.
 - [ ] **3. Make connections: friend requests and follows, up to 100 a day** Send a friend request from your personal profile to everyone who comments, with the friend-request note. Stay at or under 100 a day.
-- [ ] **4. Post on your personal profile 1 to 2 times a day** One solution or results post every weekday, and an offer post twice a week. Friends from the groups see them, and that is where offers go.
+- [ ] **4. Post on your personal profile 1 to 2 times a day: solution, results and offer posts** Post on your profile 1 to 2 times a day: what the Monday note is solving this week, the results shops get, and your offers. Friends from the groups see them, and that is where offers go.
 - [ ] **5. Start 10 to 20 new Messenger conversations a day, only with people you have friended** Message friends who engaged, using the DM opener. Ask about their week, not your offer. Only people who accepted your friend request.
-- [ ] **6. In those conversations, book the appointment** When they say knowing their numbers matters now, send the booking reply with your 15-minute setup call link.
-- [ ] **7. After booking, send them to your sales page video before the call** Once they book, send the pre-call message so they see how the Monday note works before you talk, and the call is about their shop.
+- [ ] **6. In those conversations, find what they are dealing with, suggest a time to talk, and book the call yourself** Ask questions until they tell you what's hard right now. Then suggest a time to talk by phone, such as "Could we hop on a quick call Thursday at 2?", and put the call in your own calendar yourself.
+- [ ] **7. After booking, send them your landing page video before the call** Once they book, send the pre-call message with your short video page on how the Monday note works, so the call is about their shop.
 
 ### The method, step by step
 
-1. **Find your audience** Don't wait for them to find you. Join the groups, forums and subreddits on Where to post, read each one's rules, and start by answering questions in the comments.
-2. **Become the trusted expert** Post value and ask for nothing. Groups usually ban offers, so never pitch inside a group. The group watches you give, and that builds more trust than anyone selling around you.
-3. **Booster first, then value** A booster is a polarizing true/false or one-word question built from a myth the audience believes. Word it so readers think you took a side and want to correct you. The argument in the comments tells the platform the post matters, so your next post, the value post, is shown to everyone who engaged.
-4. **Trigger their emotions and show your face** Open on the pains and desires in their own words from the research. Use a photo of yourself or of your results; results build trust fastest.
-5. **Move them to your personal audience** On Facebook, send a friend request from your personal profile to everyone who comments, not an invite to a business page (business pages get almost no reach). On other platforms, use the move in the table below.
-6. **Profile posts sell; group posts serve** Your profile is where friends watch what you are working on and the results you get (solution and results posts), and where offers go: book a call, get the lead magnet.
-7. **Start conversations, book the call** Message people who engaged, using the DM scripts. The goal of every path is a booked appointment. After they book, send the pre-call message so they watch your sales page before the call and the call is about them, not the pitch.
-8. **Track it** Plan two weeks ahead on the Posting calendar, and log every post on the Prospecting tracker so you can see whether appointments come from group posts or profile posts, and from which post.
+1. **Join groups that have your audience** Don't wait for them to find you. Join the groups, forums and subreddits on Where to post, read each one's rules, and start by answering questions in the comments.
+2. **Post in each group daily: value and booster posts** Post value and ask for nothing; groups usually ban offers, so never pitch inside a group. A booster is a polarizing true/false or one-word question built from a myth the audience believes, worded so readers think you took a side and want to correct you. The argument in the comments makes the platform show your next post, the value post, to everyone who engaged. Group posts may open on the pains and desires in their own words.
+3. **Make connections, up to 100 a day** On Facebook, send a friend request from your personal profile to everyone who comments, not an invite to a business page (business pages get almost no reach), and invite people to follow you. On other platforms, use the move in the table below.
+4. **Post on your personal profile 1 to 2 times a day** Solution posts (what you are working on and how it is solved), results posts (what it got) and offer posts (comment or message me). Lead with the solution, never the problem.
+5. **Start 10 to 20 new Messenger conversations a day** Only with people you have friended. Use the DM opener and ask about their week, not your offer.
+6. **In those conversations, book the call yourself** Ask questions until they tell you what's hard for them. Then suggest a specific time to talk by phone, such as asking if they could hop on a quick call Thursday at 2, and put it in your own calendar.
+7. **After booking, send your landing page video** Send the pre-call message so they watch your video page before the call, and the call is about them, not the pitch. Log every post and booked call on the Prospecting tracker.
 
 ### Move them to your audience, by platform
 
@@ -44,9 +43,10 @@ Tick a step by telling your AI it's done; the ticks live in `site/data/sm-strate
 ### Rhythm
 
 - Write two full weeks of posts before you start posting.
-- Personal profile: one post a day on weekdays.
-- Each group you are actively posting in: about three posts a week, one booster and value pair plus one more value post.
+- Personal profile: 1 to 2 posts a day, every one a solution, results or offer post.
+- Each group you are actively posting in: post every day, a booster one day and its value post the next.
 - Groups you are actively commenting in: comment every day, post only now and then.
+- Up to 100 friend requests and 10 to 20 new conversations a day, by hand, never automated.
 - Reply to every comment within the first hour, and come back every couple of hours that day.
 
 **Worth exploring (Exploratory: not proven yet):**
@@ -347,7 +347,7 @@ How many weeks would yours cover?
 
 _Which solution, results and offer posts go on your personal profile?_
 
-**Main statement:** Profile posts show coffee shop owners what Weekly Shop Check is building and the results it gets, then make clear offers, a slow-season worksheet, a printable Monday check and booked calls, where friends from the groups can see them.
+**Main statement:** Profile posts show coffee shop owners what Weekly Shop Check is building and the results it gets, then make clear offers, a slow-season worksheet, a printable Monday check and a call, all asked for by comment or message, where friends from the groups can see them.
 
 **The evidence:**
 
@@ -369,8 +369,6 @@ A plain-words note for coffee shop owners, every Monday.
 It reads your POS and payroll, read-only, and says three things. Is the shop OK, did last week cover your pay, and what to watch.
 
 No new app to learn. No spreadsheet.
-
-Because I keep hearing the same thing: some months swarmed, others struggling to pay yourself.
 
 Would a note like that help you?
 ````
@@ -425,7 +423,7 @@ You fill in last winter's weeks and see which ones won't cover your pay.
 
 Want it? Comment WINTER and I'll send it to you.
 
-Want to go through yours together? Book 15 minutes here: https://example.com/weekly-shop-check/book
+Want to go through yours together? Send me a message and we'll find a time.
 ````
 
 ### O02 · Book a Monday check call
@@ -442,7 +440,7 @@ We look at your last few weeks together and see if they paid you.
 
 If a Monday note would help, I'll show you how it works.
 
-Book a 15-minute setup call here: https://example.com/weekly-shop-check/book
+Want one? Comment CALL or send me a message and we'll pick a time.
 ````
 
 ### S03 · A number in plain words, not a chart
@@ -474,11 +472,9 @@ What would you decide differently if you knew last week's number?
 - Built from: bj-02 Q07
 
 ````
-Something owners keep telling me this winter.
+This month I made sure the Monday note asks for nothing new.
 
-They already spend so much time typing schedules and numbers into apps.
-
-So the Monday note asks for nothing new. It reads what your POS and payroll already have.
+It reads what your POS and payroll already have. No schedules or numbers to type into another app.
 
 You read it, you decide, you get back to the counter.
 
@@ -494,13 +490,11 @@ What's one task you'd happily never type again?
 - Built from: bj-05 Q06
 
 ````
-February is when the slow weeks show up in the numbers.
-
-I'm opening a few calls for owners of one or two coffee shops.
+I'm keeping a few February calls open for owners of one or two coffee shops.
 
 We look at your winter weeks together and plan the next ones.
 
-Book a 15-minute setup call here: https://example.com/weekly-shop-check/book
+Want one? Send me a message and we'll find a time that works.
 ````
 
 ### S05 · It's not only the hours
@@ -512,13 +506,13 @@ Book a 15-minute setup call here: https://example.com/weekly-shop-check/book
 - Built from: bj-06 Q03
 
 ````
-Running a cafe wears you down in ways the schedule doesn't show.
+Here's how the Monday note takes the numbers off your plate.
 
-One owner said it wasn't just the hours. It was the inventory, the staff schedule, the roasting, all of it.
+You keep the inventory, the staff schedule and the roasting. The note handles last week's sales and staff cost.
 
-The Monday note can't pour coffee for you. It can take the numbers off your plate.
+It can't pour coffee for you. It just tells you on Monday where the shop stands.
 
-What's the part of the week that tires you most?
+Which part of the week would you hand off first?
 ````
 
 ### O04 · Free printable Monday check
@@ -536,7 +530,43 @@ It has three lines: sales, staff cost, and what was left for you.
 
 Want a copy? Comment MONDAY and I'll send it.
 
-Want help filling in your first one? Book a 15-minute setup call here: https://example.com/weekly-shop-check/book
+Want help filling in your first one? Send me a message.
+````
+
+### S06 · One new line: weeks of reserve
+
+- Type: Solution [inference]
+- Where: Your personal Facebook profile
+- Image: A screenshot of the reserve line on a sample Monday note.
+- Added: 2027-02-01
+- Built from: bj-02 Q04, bj-05 Q04
+
+````
+This week I'm adding one line to the Monday note: how many weeks your reserve covers.
+
+It comes straight from your own sales and payroll, with nothing new to enter.
+
+So on Monday you know how much room the shop has.
+
+Would that line change how you plan the month?
+````
+
+### S07 · A Monday note, line by line
+
+- Type: Solution [inference]
+- Where: Your personal Facebook profile
+- Image: A screenshot of a full sample Monday note with the shop name blurred.
+- Added: 2027-02-01
+- Built from: bj-05 Q08, bj-02 Q02
+
+````
+Here's what a Monday note looks like, line by line.
+
+Line one: did last week cover your pay.
+
+Line two: what staff cost you. Line three: the one thing to watch this week.
+
+Which line would you read first?
 ````
 
 **Worth exploring (Exploratory: not proven yet):**
@@ -545,14 +575,15 @@ Want help filling in your first one? Book a 15-minute setup call here: https://e
 
 **Notes:**
 
-- Business name, booking link and guarantee from data/business.js, so these are ready to post.
+- Business name and guarantee from data/business.js, so these are ready to post.
+- Every profile post leads with what you are working on, a result or the offer, never the pain. Offers ask for a comment or a message, never a booking link.
 - R01 uses only your guarantee; when a shop gives you a real result and its OK, tell me and I'll write a results post from it.
 
 ## DM and pre-call scripts
 
 _What do you say in messages, from friend request to booked call?_
 
-**Main statement:** Four short messages take a coffee shop owner from a comment on your post to a friend request, a conversation about whether last week paid them, a booked call, and a pre-call video so the call is about their shop.
+**Main statement:** Four short messages take a coffee shop owner from a comment on your post to a friend request, a conversation that finds what is hard for them, a call time you suggest and book yourself, and a pre-call video so the call is about their shop.
 
 **The evidence:**
 
@@ -576,20 +607,20 @@ Hey {first name}, thanks for jumping in on my post about Monday numbers. Sent yo
 ````
 Hey {first name}, saw your comment about {what they said}.
 
-Curious, is knowing whether the week paid you something you're working on right now, or more of a someday thing?
+Curious, what's the hardest part of knowing whether the week paid you?
 ````
 
-### D03 · When they say right now
+### D03 · Suggest a time to talk
 
 - Type: Booking reply
 - Where: Messenger
 
 ````
-Makes sense, a lot of owners say the same.
+That sounds like a lot to carry on your own, {first name}.
 
-Want to grab a short call? We'll look at your last few weeks together.
+It's exactly what I help shop owners sort out.
 
-Pick a time here: https://example.com/weekly-shop-check/book
+Could we hop on a quick call Thursday at 2? 15 minutes, and we'll look at your last few weeks together.
 ````
 
 ### D04 · After they book
@@ -671,23 +702,26 @@ Agenda:
 
 - Post the printable offer O04.
 - Send the Monday check to everyone who comments MONDAY.
-- Book calls with anyone who replied, using D03.
+- Suggest a call time with D03 to anyone who shared what's hard, then put it in your calendar yourself.
 
 #### 2027-02-06 · Saturday
 
 - Morning · r/CoffeeShopOwners · sm-group-posts G09 · Scheduled
+- Noon · Your personal Facebook profile · sm-profile-posts S06 · Scheduled
 
 Agenda:
 
 - Post the value post G09.
+- Post S06 on your profile.
 - Reply to every comment within the hour.
 
 #### 2027-02-07 · Sunday
 
-- No post today
+- Noon · Your personal Facebook profile · sm-profile-posts S07 · Scheduled
 
 Agenda:
 
+- Post S07 on your profile.
 - Reply to any open comments and messages.
 - Tell your AI which posts went out or were skipped this week, and your counts for the tracker.
 
@@ -748,7 +782,7 @@ Agenda:
 Agenda:
 
 - Post the call offer O02.
-- Reply to booking messages with D03.
+- When someone tells you what's hard, suggest a call time with D03 and put it in your calendar yourself.
 - Send D04 to everyone who booked.
 
 ##### 2027-01-09 · Saturday
@@ -814,6 +848,8 @@ _Which posts and places book appointments?_
 | 2027-02-04 | Your personal Facebook profile | sm-profile-posts S05 |  |  |  |  |
 | 2027-02-05 | Your personal Facebook profile | sm-profile-posts O04 |  |  |  |  |
 | 2027-02-06 | r/CoffeeShopOwners | sm-group-posts G09 |  |  |  |  |
+| 2027-02-06 | Your personal Facebook profile | sm-profile-posts S06 |  |  |  |  |
+| 2027-02-07 | Your personal Facebook profile | sm-profile-posts S07 |  |  |  |  |
 
 **Worth exploring (Exploratory: not proven yet):**
 
