@@ -19,7 +19,7 @@ EmpathyMap.page({
   ],
   "blocks": [],
   "notes": [
-    "Fill {first name} and {what they said} for each person. Replace [Your booking link] and [Your sales page link] (your published landing.html) before sending."
+    "Fill {first name} and {what they said} for each person. The booking link is from data/business.js. No sales page link was given, so D04 says you'll send it; add landingUrl on the Business page once landing.html is published."
   ],
   "posts": [
     {
@@ -47,7 +47,7 @@ EmpathyMap.page({
       "kind": "booking",
       "title": "When they say right now",
       "where": "Messenger",
-      "text": "Makes sense, a lot of owners say the same.\n\nWant to grab a short call? We'll look at your last few weeks together.\n\nPick a time here: [Your booking link]",
+      "text": "Makes sense, a lot of owners say the same.\n\nWant to grab a short call? We'll look at your last few weeks together.\n\nPick a time here: https://example.com/weekly-shop-check/book",
       "quoteRefs": [],
       "flag": ""
     },
@@ -56,7 +56,7 @@ EmpathyMap.page({
       "kind": "pre-call",
       "title": "After they book",
       "where": "Messenger or email",
-      "text": "You're booked, {first name}. Looking forward to it.\n\nBefore we talk, please watch the short video on this page so you know how the Monday note works: [Your sales page link]\n\nThat way our call is all about your shop.",
+      "text": "You're booked, {first name}. Looking forward to it.\n\nBefore we talk, I'll send you a short page with a video on how the Monday note works. Give it a few minutes.\n\nThat way our call is all about your shop.",
       "quoteRefs": [],
       "flag": ""
     }

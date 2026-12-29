@@ -117,5 +117,5 @@ End with a concise, plain report listing:
 3. **Where to open:** `empathy-map/<slug>/site/index.html` (browse all four areas including Offer and Marketing Copy), `empathy-map/<slug>/OFFER.md`, `empathy-map/<slug>/MARKETING-COPY.md`, and `empathy-map/<slug>/site/landing.html` (standalone publishable sales page).
 4. **Business details:** which details the sales page and copy used from `data/business.js`, and which the owner skipped (the copy reads without them).
 5. **Confirm before publishing:** list every `[Confirm before publishing: ...]` suggestion you wrote (trial, setup, contract, timeframe, guarantee, and similar terms) and ask the user to confirm, change, or remove each one before publishing.
-6. **Social Media:** the places checked (and any blocked searches), the placeholders to replace before posting, and that the user can report post results so you update the tracker.
+6. **Social Media:** the places checked (and any blocked searches), any placeholder still to replace (none when `data/business.js` is saved), and that the user can say when a cover-timeline step is done or report post results, so you tick the step or update the tracker.
 7. **Refresh offer:** if any files were skipped or flagged corrupt, tell the user you can refresh any specific file on request (saving a `.bak` backup before overwriting).

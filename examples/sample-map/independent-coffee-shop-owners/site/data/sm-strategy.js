@@ -3,8 +3,54 @@ EmpathyMap.page({
   "built": "2026-12-29",
   "source": "method",
   "statement": {
-    "text": "Go to the communities where independent coffee shop owners already ask for help, give value there without asking for anything, warm each group up with a booster question before every value post, then move the people who engage to your personal profile and into Messenger, where every conversation aims at one booked call.",
+    "text": "Book more appointments with positive, value-first outreach, not reposted content: join the communities where independent coffee shop owners already ask for help, give value there without asking for anything, warm each group up with a booster question before every value post, then move the people who engage to your personal profile and into Messenger, where every conversation aims at one booked call.",
     "flag": ""
+  },
+  "plan": {
+    "steps": [
+      {
+        "id": "S1",
+        "text": "Join the 3 places on Where to post. Read each group's rules first, and spend the first few days answering questions in the comments.",
+        "done": true,
+        "doneOn": "2026-12-29"
+      },
+      {
+        "id": "S2",
+        "text": "Each day in every Active posting group: a booster question, then its value post a few hours later. Reply to every comment within the hour.",
+        "done": false,
+        "doneOn": ""
+      },
+      {
+        "id": "S3",
+        "text": "Send a friend request from your personal profile to everyone who comments, with the friend-request note. Stay at or under 100 a day.",
+        "done": false,
+        "doneOn": ""
+      },
+      {
+        "id": "S4",
+        "text": "One solution or results post every weekday, and an offer post twice a week. Friends from the groups see them, and that is where offers go.",
+        "done": false,
+        "doneOn": ""
+      },
+      {
+        "id": "S5",
+        "text": "Message friends who engaged, using the DM opener. Ask about their week, not your offer. Only people who accepted your friend request.",
+        "done": false,
+        "doneOn": ""
+      },
+      {
+        "id": "S6",
+        "text": "When they say knowing their numbers matters now, send the booking reply with your 15-minute setup call link.",
+        "done": false,
+        "doneOn": ""
+      },
+      {
+        "id": "S7",
+        "text": "Once they book, send the pre-call message so they see how the Monday note works before you talk, and the call is about their shop.",
+        "done": false,
+        "doneOn": ""
+      }
+    ]
   },
   "quotes": [],
   "quoteRefs": [],

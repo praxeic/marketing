@@ -272,6 +272,18 @@ table.data-table { width: 100%; border-collapse: collapse; font-size: 15px; }
 .social-section .card { margin-bottom: 14px; }
 .data-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .tracker-log .blank-row td { height: 28px; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 6px 16px; width: 100%; font-size: 14px; }
+.tracker-notice { background: var(--lime-soft); border: 1px solid #dcef9c; border-radius: var(--radius); padding: 12px 16px; margin: 0 0 18px; }
+.tracker-notice p, .tl-body h3 { margin: 0; }
+.timeline { list-style: none; margin: 14px 0 0; padding: 0; }
+.tl-step { position: relative; display: flex; gap: 14px; padding-bottom: 18px; }
+.tl-step:not(:last-child)::before { content: ""; position: absolute; left: 14px; top: 34px; bottom: 0; width: 2px; background: var(--line); }
+.tl-check { display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; }
+.tl-num { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--ink); font-weight: 800; background: var(--paper); }
+.tl-check:has(input:checked) .tl-num, .tl-done .tl-num { background: var(--lime); }
+.tl-body { flex: 1; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px; }
+.tl-body p { margin: 6px 0 0; }
+.tl-meta { font-size: 14px; }
 ````
 
 File: assets/site.js
@@ -372,7 +384,24 @@ File: assets/site.js
     labels: { booster: 'Booster', value: 'Value', solution: 'Solution', results: 'Results', offer: 'Offer', 'friend-request': 'Friend request', 'dm-opener': 'DM opener', booking: 'Booking reply', 'pre-call': 'Pre-call message', replies: 'Helpful replies' },
     statuses: ['Active posting', 'Active commenting', 'Watch only', 'Archived'],
     counts: [['comments', 'Comments'], ['friendRequests', 'Friend requests'], ['dms', 'DMs'], ['appointments', 'Appointments']],
-    methodPages: ['sm-strategy', 'sm-calendar', 'sm-tracker']
+    methodPages: ['sm-strategy', 'sm-calendar', 'sm-tracker'],
+    // The sm-strategy cover timeline, in order; data/sm-strategy.js plan.steps holds each step's how-to and tick.
+    plan: [
+      ['S1', 'Join groups that have your audience', 'sm-places'],
+      ['S2', 'Post in each group daily: a booster, then a value post', 'sm-group-posts'],
+      ['S3', 'Make connections: friend requests and follows, up to 100 a day', 'sm-scripts', 'friend-request'],
+      ['S4', 'Post on your personal profile 1 to 2 times a day', 'sm-profile-posts'],
+      ['S5', 'Start 10 to 20 new Messenger conversations a day, only with people you have friended', 'sm-scripts', 'dm-opener'],
+      ['S6', 'In those conversations, book the appointment', 'sm-scripts', 'booking'],
+      ['S7', 'After booking, send them to your sales page video before the call', 'sm-scripts', 'pre-call']
+    ]
+  };
+
+  // Generated-site links only (footer, tracker notice).
+  const SITE_LINKS = {
+    offer: { href: 'https://free-ai-employee.praxeic.com/', text: 'Get your free AI employee' },
+    footer: [['Support', 'https://praxeic.com/support/'], ['Contact', 'https://praxeic.com/contact/'], ['Privacy Policy', 'https://praxeic.com/privacy/']],
+    notice: 'Fill in this tracker to track your social media marketing progress. Want a free AI employee to help fill it in and keep you on a regular cadence of posts?'
   };
 
   // Shared data files every shell gets (besides each page's data/<id>.js). data/owner.js holds the owner interview; data/business.js the business facts.
@@ -1059,6 +1088,7 @@ File: assets/site.js
       return `<footer class="foot"><div class="wrap">
   <span class="made"><span class="px-wordmark" aria-label="Praxeic">praxe<span class="px-i">ı</span>c</span> Made by Praxeic</span>
   <a class="credit" href="${CREDIT.href}" target="_blank" rel="noopener">${Html.esc(CREDIT.text)}</a>
+  <nav class="foot-links" aria-label="Praxeic">${[[SITE_LINKS.offer.text, SITE_LINKS.offer.href], ...SITE_LINKS.footer].map((l) => `<a href="${l[1]}" target="_blank" rel="noopener">${Html.esc(l[0])}</a>`).join('')}</nav>
 </div></footer>`;
     }
   }
@@ -1286,11 +1316,13 @@ ${gaps}`;
 
       const exploreHtml = this.exploreSection(data.explore, page.id);
       const notesHtml = this.notesSection(data.notes);
+      const social = page.area === 'social' ? new SocialRenderer(this.store, this.text) : null;
       const head = `<section class="hero">
   <div class="kicker">${Html.esc(kicker)}</div>
   <h1>${Html.esc(page.title)}</h1>
   <p class="page-question">${Html.esc(page.question)}</p>
 </section>
+${page.id === 'sm-tracker' ? social.notice() : ''}
 <section class="main-statement" aria-label="Main statement">
   <div class="statement-meta"><span class="label">Main statement</span>${Html.badge(stmtObj.flag)}${data.source === 'method' ? '<span class="badge badge-method">The method, not evidence</span>' : ''}</div>
   <p class="statement-text">${this.text.inline(stmtObj.text || '')}</p>
@@ -1313,6 +1345,7 @@ ${notesHtml}`;
       }
 
       return `${head}
+${page.id === 'sm-strategy' ? social.cover(data.plan || {}) : ''}
 ${page.area === 'copy' ? this.businessStrip() : ''}
 ${this.quotes.renderEvidence(page.id, data)}
 ${landingBar}
@@ -1320,7 +1353,7 @@ ${page.id === 'mc-landing' ? this.landingChecklist(data.landing) : ''}
 ${page.id === 'mc-landing' ? this.landingTraceability(data.landing, page.id) : ''}
 ${this.blocks.renderAll(data.blocks, page.id)}
 ${page.id === 'mc-posts' ? this.postsSection(data.posts, page.id) : ''}
-${page.area === 'social' ? new SocialRenderer(this.store, this.text).render(page.id, data) : ''}
+${social ? social.render(page.id, data) : ''}
 ${exploreHtml}
 ${notesHtml}`;
     }
@@ -2024,6 +2057,37 @@ ${this.bodyFlow(data)}
 
     list(v) { return Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : []; }
 
+    notice() { return `<aside class="notice tracker-notice"><p>${Html.esc(SITE_LINKS.notice)} <a href="${SITE_LINKS.offer.href}" target="_blank" rel="noopener">${Html.esc(SITE_LINKS.offer.text)}</a></p></aside>`; }
+
+    /** A step's page, plus the first post of its kind. */
+    stepHref(page, kind) {
+      const meta = this.store.pageMeta(page);
+      if (!meta) return '';
+      const hit = kind ? this.list((this.store.getPage(page) || {}).posts).find((p) => p.kind === kind && p.id) : null;
+      return hit ? `${meta.file}#${hit.id}` : meta.file;
+    }
+
+    /** Ticks live in data/sm-strategy.js (plan.steps[].done); the AI edits that file. */
+    cover(plan) {
+      const byId = new Map(this.list(plan.steps).map((s) => [s.id, s]));
+      const done = SOCIAL.plan.filter((p) => (byId.get(p[0]) || {}).done === true).length;
+      const items = SOCIAL.plan.map(([id, title, page, kind], i) => {
+        const s = byId.get(id) || {}, href = this.stepHref(page, kind), on = s.done === true;
+        const target = this.store.pageMeta(page);
+        return `<li class="tl-step${on ? ' tl-done' : ''}" id="step-${id}">
+  <label class="tl-check"><input type="checkbox"${on ? ' checked' : ''} aria-label="Step ${i + 1} done"><span class="tl-num">${i + 1}</span></label>
+  <div class="tl-body"><h3>${Html.esc(title)}</h3>${s.text ? `<p>${this.text.inline(s.text)}</p>` : ''}
+  <p class="tl-meta">${href ? `<a href="${href}">Open ${Html.esc(target.title)} →</a>` : ''}${id === 'S7' ? ' <a href="landing.html">Your sales page →</a>' : ''}${on && s.doneOn ? ` <span class="badge badge-status">Done ${Html.esc(s.doneOn)}</span>` : ''}</p></div>
+</li>`;
+      }).join('\n');
+      return `<section class="social-section cover" aria-labelledby="cover-heading">
+  <h2 id="cover-heading" class="section-title">The goal: book more appointments</h2>
+  <p>This is positive, value-first outreach, not reposting the same content everywhere. Go where your audience already is, help them for free, and move the people who engage into real conversations. Every step leads to one thing: a booked appointment.</p>
+  <p class="muted">${done} of ${SOCIAL.plan.length} steps done. Tell your AI when you finish a step and it ticks it in <code>data/sm-strategy.js</code>; a tick made on this page goes away when you reload.</p>
+  <ol class="timeline">${items}</ol>
+</section>`;
+    }
+
     section(id, title, body) {
       return body ? `<section class="social-section" aria-labelledby="${id}"><h2 id="${id}" class="section-title">${Html.esc(title)}</h2>${body}</section>` : '';
     }
@@ -2181,7 +2245,7 @@ ${this.bodyFlow(data)}
 
   const store = new MapStore();
   root.EmpathyMap = store;
-  root.EmpathySiteKit = { AREAS, TOP_AREAS, PAGES, STAGES, VOICES, LIKELIHOODS, AVATAR_SECTIONS, POST_FORMATS, DATA_FILES, OWNER_KEYS, BUSINESS_FIELDS, BusinessInfo, PERSPECTIVE_AREAS, VERDICTS, CREDIT, MapStore, EmpathySite, LandingPage, Html };
+  root.EmpathySiteKit = { AREAS, TOP_AREAS, PAGES, STAGES, VOICES, LIKELIHOODS, AVATAR_SECTIONS, POST_FORMATS, DATA_FILES, OWNER_KEYS, BUSINESS_FIELDS, BusinessInfo, PERSPECTIVE_AREAS, VERDICTS, CREDIT, SITE_LINKS, MapStore, EmpathySite, LandingPage, Html };
   root.EmpathySiteKit.SOCIAL = SOCIAL;
   if (root.document && root.document.addEventListener) {
     root.document.addEventListener('DOMContentLoaded', () => new ShellScripts(root.document).load(() => new EmpathySite(store, root.document).mount()));

@@ -52,7 +52,7 @@ claude plugin install praxeic-marketing@praxeic
 
 #### Community, review, and ad-library sites
 
-When a website rejects automated collection (a 403 or 429, a bot wall or "verify you are human" page, a login wall, an empty or truncated page, or text without the expected content), research switches to your real browser, such as Chrome or Safari, through whatever browser-control tool your AI app has, and reads the page the way a person would: it waits for the page to load, scrolls, expands "read more", copies the words verbatim, and goes at a human pace. It never solves CAPTCHAs, gets around paywalls or bot checks, logs in as you, submits forms or posts; if a page needs your login, it asks you to sign in yourself first. Quotes read this way are marked `via browser` and counted in the report. If no browser-control tool is available, it tells you which pages were blocked and asks whether you can turn one on; otherwise those pages are skipped and listed in the map's gaps, and you can open a page yourself and paste quotes (kept verbatim and marked as user-pasted). The full rule is in `skills/empathy-map/browser-fallback.md`.
+When a site blocks automated collection (a 403 or 429, a bot wall, a login wall, an empty or truncated page), research reads it in your real browser, such as Chrome or Safari, through your AI app's browser-control tool, the way a person would: slow, read only, quotes copied verbatim and marked `via browser`. It never solves CAPTCHAs, gets around paywalls or bot checks, logs in as you, submits forms or posts. With no browser tool, it lists the blocked pages in the map's gaps, and you can paste quotes yourself. The full rule is in `skills/empathy-map/browser-fallback.md`.
 
 ### ChatGPT / Codex
 
@@ -154,7 +154,7 @@ empathy-map/independent-coffee-shop-owners/
 - `skills/practice/`: builds a customer persona from a saved map for mock interviews, cold calls and sales calls, and scores the calls.
 - The GitHub repository also holds the editable template sources, the sample map and a zero-dependency checker; they are not part of the installed plugin.
 - Skills only: no hooks, no MCP servers, no background services, no tracking.
-- Network use: the plugin sends nothing anywhere on its own. `/empathy-map` reads public web pages only through your AI app's own browsing or fetch tools while you run it. The local website's footer shows one Praxeic credit link (not on `landing.html`); nothing loads from it unless you click it, and you can ask the assistant to remove it.
+- Network use: the plugin sends nothing anywhere on its own. `/empathy-map` reads public web pages only through your AI app's own browsing or fetch tools while you run it. The local website's footer shows Praxeic links (the credit, a free AI employee setup, Support, Contact and Privacy Policy), and the Prospecting tracker page repeats the setup link in a one-line note; none are on `landing.html`, nothing loads from them unless you click, and you can ask the assistant to remove them.
 
 ## Made by Praxeic
 

@@ -87,8 +87,26 @@ class Spec {
     labels: { booster: 'Booster', value: 'Value', solution: 'Solution', results: 'Results', offer: 'Offer', 'friend-request': 'Friend request', 'dm-opener': 'DM opener', booking: 'Booking reply', 'pre-call': 'Pre-call message', replies: 'Helpful replies' },
     statuses: ['Active posting', 'Active commenting', 'Watch only', 'Archived'],
     counts: [['comments', 'Comments'], ['friendRequests', 'Friend requests'], ['dms', 'DMs'], ['appointments', 'Appointments']],
-    methodPages: ['sm-strategy', 'sm-calendar', 'sm-tracker']
+    methodPages: ['sm-strategy', 'sm-calendar', 'sm-tracker'],
+    plan: [
+      ['S1', 'Join groups that have your audience', 'sm-places'],
+      ['S2', 'Post in each group daily: a booster, then a value post', 'sm-group-posts'],
+      ['S3', 'Make connections: friend requests and follows, up to 100 a day', 'sm-scripts', 'friend-request'],
+      ['S4', 'Post on your personal profile 1 to 2 times a day', 'sm-profile-posts'],
+      ['S5', 'Start 10 to 20 new Messenger conversations a day, only with people you have friended', 'sm-scripts', 'dm-opener'],
+      ['S6', 'In those conversations, book the appointment', 'sm-scripts', 'booking'],
+      ['S7', 'After booking, send them to your sales page video before the call', 'sm-scripts', 'pre-call']
+    ]
   };
+
+  // The only offer and Praxeic links: the generated site's footer (every page) and the tracker notice (sm-tracker). Must equal EmpathySiteKit.SITE_LINKS.
+  static SITE_LINKS = {
+    offer: { href: 'https://free-ai-employee.praxeic.com/', text: 'Get your free AI employee' },
+    footer: [['Support', 'https://praxeic.com/support/'], ['Contact', 'https://praxeic.com/contact/'], ['Privacy Policy', 'https://praxeic.com/privacy/']],
+    notice: 'Fill in this tracker to track your social media marketing progress. Want a free AI employee to help fill it in and keep you on a regular cadence of posts?'
+  };
+
+  static siteLinkUrls() { return [Spec.CREDIT_URL, Spec.SITE_LINKS.offer.href, ...Spec.SITE_LINKS.footer.map((l) => l[1])]; }
 
   // Who is speaking in a quote. bj-* and the Offer / Marketing Copy evidence must be buyer or prospect
   // (first-person words of someone in the audience); ca-* may also quote competitor marketing.
@@ -465,7 +483,7 @@ class SkillChecks {
   static OWNER_INTERVIEW = 'empathy-map/owner-interview.md';
   static OWNER_FILES = ['empathy-map/SKILL.md', 'marketing/SKILL.md', 'practice/SKILL.md', 'empathy-map-ask/SKILL.md'];
   static OPENING = "Awesome. I'm going to do a deep dive on your target audience and your industry to find out exactly what drives your customers. But first I need to interview you as the business owner so I know my research is accurate. Ready for a quick interview?";
-  static RESEARCH_FILES = ['empathy-map/SKILL.md', 'empathy-map/method.md', 'empathy-map/competitive.md', 'empathy-map-ask/SKILL.md', 'marketing/SKILL.md'];
+  static RESEARCH_FILES = ['empathy-map/SKILL.md', 'empathy-map/method.md', 'empathy-map/competitive.md', 'empathy-map-ask/SKILL.md', 'marketing/SKILL.md', 'marketing/social.md'];
   constructor(repo, report) { this.repo = repo; this.report = report; }
 
   /** Packed template files hold the site's own code (including the footer credit), checked as the template instead. */
@@ -895,7 +913,16 @@ class SitePageChecks {
     const creditTextHtml = HtmlUtils.escape(Spec.CREDIT_TEXT);
     for (const { page, html } of rendered) {
       r.check(html.split(creditTextHtml).length - 1 === 1, `${label}: ${page.file} must show the footer credit text exactly once`);
-      r.check(html.split(Spec.CREDIT_URL).length - 1 === 1, `${label}: ${page.file} must link the footer credit URL exactly once`);
+      r.check(html.split(`"${Spec.CREDIT_URL}"`).length - 1 === 1, `${label}: ${page.file} must link the footer credit URL exactly once`);
+      const foot = (/<footer\b[\s\S]*?<\/footer>/i.exec(html) || [''])[0];
+      for (const [text, url] of [[Spec.SITE_LINKS.offer.text, Spec.SITE_LINKS.offer.href], ...Spec.SITE_LINKS.footer]) {
+        r.check(foot.includes(`href="${url}"`) && foot.includes(`>${HtmlUtils.escape(text)}</a>`), `${label}: ${page.file} footer must link "${text}" (${url})`);
+      }
+      const notices = html.split(HtmlUtils.escape(Spec.SITE_LINKS.notice)).length - 1;
+      const tracker = page.id === 'sm-tracker' && html.includes('tracker-log');
+      r.check(notices === (tracker ? 1 : 0), `${label}: ${page.file} must show the free AI employee tracker notice ${tracker ? 'once, at the top' : 'nowhere but a built Prospecting tracker'}`);
+      const offers = html.split(`href="${Spec.SITE_LINKS.offer.href}"`).length - 1;
+      r.check(offers === (tracker ? 2 : 1), `${label}: ${page.file} links the free AI employee only from the footer${tracker ? ' and the tracker notice' : ''} (found ${offers})`);
 
       const navMatch = /<nav\b[^>]*>[\s\S]*?<\/nav>/i.exec(html);
       if (r.check(Boolean(navMatch), `${label}: ${page.file} must contain a <nav>`)) {
@@ -945,7 +972,20 @@ class SitePageChecks {
       );
     }
 
+    this.checkAnchors(label, rendered);
     return new Map(rendered.map((x) => [x.page.id, x.html]));
+  }
+
+  /** Every local link with a #anchor lands on an id in the page it points to (timeline steps, calendar and tracker post links). */
+  checkAnchors(label, rendered) {
+    const byFile = new Map(rendered.map((x) => [x.page.file, x.html]));
+    for (const { page, html } of rendered) {
+      for (const m of html.matchAll(/href="([^"#:]*)#([^"]+)"/g)) {
+        const target = m[1] ? byFile.get(m[1]) : html;
+        if (target === undefined) continue;
+        this.report.check(target.includes(`id="${m[2]}"`), `${label}: ${page.file} links to ${m[1] || page.file}#${m[2]}, which has no such anchor`);
+      }
+    }
   }
 }
 
@@ -1025,7 +1065,7 @@ class TemplateChecks {
     this.pageChecks.sidebar.checkCss('template', css);
     this.pageChecks.sidebar.checkScript('template', js);
     const urls = [...js.matchAll(/https?:\/\/[^\s'"`)]+/g)].map((x) => x[0]);
-    r.check(urls.length === 1 && urls[0] === Spec.CREDIT_URL, `site.js must contain exactly one URL, the footer credit (found ${urls.length})`);
+    r.check(JSON.stringify(urls.sort()) === JSON.stringify(Spec.siteLinkUrls().sort()), `site.js must contain exactly the footer credit and SITE_LINKS URLs, each once (found ${urls.join(', ')})`);
   }
 
   checkShellInventory(t) {
@@ -1091,6 +1131,7 @@ class TemplateChecks {
       JSON.stringify(kit.PERSPECTIVE_AREAS) === JSON.stringify(Spec.PERSPECTIVE_AREAS) && JSON.stringify(kit.VERDICTS) === JSON.stringify(Spec.VERDICTS),
       'EmpathySiteKit.DATA_FILES, OWNER_KEYS, PERSPECTIVE_AREAS and VERDICTS must match the owner interview spec in scripts/validate.mjs');
     r.check(JSON.stringify(kit.SOCIAL) === JSON.stringify(Spec.SOCIAL), 'EmpathySiteKit.SOCIAL must match Spec.SOCIAL in scripts/validate.mjs');
+    r.check(JSON.stringify(kit.SITE_LINKS) === JSON.stringify(Spec.SITE_LINKS), 'EmpathySiteKit.SITE_LINKS must match Spec.SITE_LINKS in scripts/validate.mjs');
     r.check(JSON.stringify(kit.BUSINESS_FIELDS) === JSON.stringify(Spec.BUSINESS_FIELDS) && kit.BusinessInfo && JSON.stringify(kit.BusinessInfo.FILLS) === JSON.stringify(BusinessFacts.FILLS),
       'EmpathySiteKit.BUSINESS_FIELDS and BusinessInfo.FILLS must match the Business page spec in scripts/validate.mjs');
     return pagesOk;
@@ -2649,10 +2690,42 @@ class SocialChecks {
     const r = this.report;
     const method = Spec.SOCIAL.methodPages.includes(id);
     r.check(d.source === (method ? 'method' : 'derived'), `${prefix}: source must be "${method ? 'method' : 'derived'}" (the strategy, calendar and tracker are the method; places and posts are derived from the research)`);
+    if (id === 'sm-strategy') this.plan(prefix, d);
     if (id === 'sm-places') this.places(prefix, d, ctx);
     else if (Spec.SOCIAL.kinds[id]) this.posts(prefix, id, d, ctx);
     else if (id === 'sm-calendar') this.calendar(prefix, d, ctx);
     else if (id === 'sm-tracker') this.tracker(prefix, d, ctx);
+  }
+
+  /** The cover timeline's ticks: S1..S7 in order, each with its how-to, done a boolean, doneOn a date only once done. */
+  plan(prefix, d) {
+    const r = this.report;
+    const steps = d.plan && typeof d.plan === 'object' ? this.list(d.plan.steps) : null;
+    if (!r.check(Boolean(steps), `${prefix}: requires "plan": { "steps": [...] } for the cover timeline`)) return;
+    const ids = Spec.SOCIAL.plan.map((p) => p[0]);
+    r.check(JSON.stringify(steps.map((x) => x && x.id)) === JSON.stringify(ids), `${prefix}.plan.steps: ids must be ${ids.join(', ')} in order`);
+    steps.forEach((x, i) => {
+      const sl = `${prefix}.plan.steps[${i}]`;
+      if (!r.check(Boolean(x && typeof x === 'object'), `${sl}: must be an object`)) return;
+      r.check(this.nonEmpty(x.text), `${sl}: text (the step's how-to for this audience) must be non-empty`);
+      r.check(typeof x.done === 'boolean', `${sl}: done must be true or false (the user's tick, never guessed)`);
+      r.check(x.done ? SocialChecks.DATE.test(String(x.doneOn || '')) : !x.doneOn, `${sl}: doneOn is the YYYY-MM-DD the user reported it done, and empty until then`);
+    });
+  }
+
+  /** With data/business.js saved, social text is ready to post: no [ ... ] placeholders, only the owner's own links, and their booking and sales page links where given. */
+  ready(pl, p, facts) {
+    const r = this.report;
+    for (const k of ['title', 'text', 'image', 'where']) {
+      const left = String(p[k] || '').match(/\[[^\[\]]+\]/g) || [];
+      r.check(left.length === 0, `${pl}.${k}: data/business.js is saved, so no placeholders (found ${left.join(', ')}); fill the detail or write around it`);
+    }
+    const text = String(p.text || ''), own = facts.urls();
+    const links = text.match(/https?:\/\/[^\s)]+/g) || [];
+    r.check(links.every((u) => own.has(u.replace(/[.,!?]+$/, ''))), `${pl}: links must be the owner's own pages from data/business.js (found ${links.join(', ')})`);
+    const want = { offer: 'bookingUrl', booking: 'bookingUrl', 'pre-call': 'landingUrl' }[p.kind];
+    if (want && facts.url(want)) r.check(text.includes(facts.url(want)), `${pl}: a ${p.kind} carries the ${want} from data/business.js`);
+    if (p.kind === 'results') r.check(p.flag === 'from your answers', `${pl}: with no placeholder left, a results post states only what the owner gave ("flag": "from your answers")`);
   }
 
   audienceRefs(label, refs, ctx) {
@@ -2712,6 +2785,7 @@ class SocialChecks {
         const next = byId.get(p.next);
         r.check(Boolean(next && next.kind === 'value'), `${pl}: next must name the value post that follows this booster`);
       }
+      if (ctx.business && ctx.business.ready()) { this.ready(pl, p, ctx.business); return; }
       if (p.kind === 'results') r.check(ConfirmMarker.extract(text).length > 0 || p.flag === 'from your answers', `${pl}: your results are yours to state: use a [${Spec.CONFIRM_LABEL}: ...] marker unless you gave them`);
       if (['offer', 'booking', 'pre-call'].includes(p.kind)) r.check(SocialChecks.LINK.test(text), `${pl}: ${p.kind} needs the real link or the [Your booking link] / [Your sales page link] placeholder`);
     });
@@ -3344,7 +3418,7 @@ class PageDataChecks {
       this.checkLandingObject(prefix, d, quoteIndex, pagePool, fallbackSources, statedTexts, marketing, business);
     } else if (Spec.pageById(id).area === 'social') {
       const audit = (lbl, txt, refs) => this.auditor.audit(lbl, txt, { quoteIndex, citedRefs: [...pagePool, ...(refs || [])], fallbackSources, checkBannedAndStats: true });
-      new SocialChecks(r, this.scanner).run(prefix, id, d, { audit, quoteIndex, pages: ctx.pages || {}, checkRefs: (lbl, refs) => this.checkRefs(lbl, refs, quoteIndex) });
+      new SocialChecks(r, this.scanner).run(prefix, id, d, { audit, quoteIndex, pages: ctx.pages || {}, business, checkRefs: (lbl, refs) => this.checkRefs(lbl, refs, quoteIndex) });
     } else if (id === 'mc-posts') {
       const audit = (lbl, txt, refs) => this.auditor.audit(lbl, txt, { quoteIndex, citedRefs: [...pagePool, ...(refs || [])], fallbackSources, checkBannedAndStats: true });
       new PostChecks(r, this.auditor, this.scanner).run(prefix, d, audit, statedTexts || [], quoteIndex, (lbl, refs, qi) => this.checkRefs(lbl, refs, qi));

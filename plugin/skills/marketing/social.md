@@ -2,11 +2,13 @@
 
 Build these 7 pages after OFFER and MARKETING COPY, with the envelope, never-overwrite and `JSON.stringify` rules of `method.md`. Every path ends in a **booked appointment**. Group posts give value; the personal profile is where offers go.
 
-**Near ready to post.** Fill the business name from `data/owner.js`, the offer from `data/marketing.js`, and the booking link, sales page link and CTA from `data/business.js` when present (else `data/marketing.js` `contact`). A missing link stays `[Your booking link]` or `[Your sales page link]`. The owner's results, numbers and limits are `[Confirm before publishing: ...]` unless they stated them.
+**Ready to post.** Fill the business name from `data/owner.js`, the offer from `data/marketing.js`, and links and CTA from `data/business.js` (else `data/marketing.js` `contact`). **With a `business.js` `name`, no text has a `[...]` placeholder:** offers and the booking script carry `bookingUrl`, the pre-call script `landingUrl`, when given; links are only the owner's own; a missing detail is written around ("I'll send you the page before our call"); results posts state only what the owner gave (`"flag": "from your answers"`, such as the guarantee). Without `business.js`, a missing link stays `[Your booking link]` or `[Your sales page link]`, and unstated results, numbers and limits are `[Confirm before publishing: ...]`.
 
 **Labels.** `sm-strategy`, `sm-calendar`, `sm-tracker`: `"source": "method"` (shown as "The method, not evidence"; no `quoteRefs` needed). `sm-places` and the three post pages: `"source": "derived"`, citing buyer or prospect quotes like `mc-*` pages.
 
-## `sm-strategy` (`social-strategy.html`)
+## `sm-strategy` (`social-strategy.html`), the cover page
+
+The site opens it with the cover timeline (goal: book more appointments) from its 7 fixed steps. `plan`: `{ "steps": [{ "id": "S1", "text", "done": false, "doneOn": "" }] }`, `S1`..`S7` in order; `text` is the step's how-to for this audience. When the user says a step is done, save `data/sm-strategy.js.bak`, set `done: true` and `doneOn` (YYYY-MM-DD), and `node --check` it; nothing else ticks it.
 
 Blocks: the method as `steps`, a per-platform `table` (where they gather, the move to your audience, where offers go), and a rhythm `list`. The method:
 
@@ -22,17 +24,19 @@ Default rhythm: two weeks written ahead; one profile post per weekday; about thr
 
 ## `sm-places` (`social-places.html`)
 
-Start from the research's quote sources (`bj-*` platforms, `ca-08`), then search for more, using `../empathy-map/browser-fallback.md` when blocked. **Read only: never join, post, comment, request membership or message for the user**, and never open private groups. List only links you opened; note blocked searches in `notes`.
+Start from the research's quote sources (`bj-*` platforms, `ca-08`), then search for more. When any fetch or site is blocked (Facebook group search included), follow `../empathy-map/browser-fallback.md`: read it in the user's real browser, never a fetch or script workaround. **Read only: never join, post, comment, request membership or message for the user**, and never open private groups. List only links you opened; note blocked searches in `notes`.
 
 `places`: `[{ "id": "P01", "name", "platform", "url", "status", "size", "activity", "rules", "fits", "move", "checked": "YYYY-MM-DD", "quoteRefs", "flag" }]`. `status`: `Active posting`, `Active commenting`, `Watch only` or `Archived`. `size` and `activity` only as shown publicly. `rules`: its self-promotion rules. `fits`: `booster`, `value` and/or `replies`.
+
+**Facebook caution: protect the user's account above all.** Read only, a few pages per run, at a slow, human pace. Never automate posting, friend requests, messages, joins or likes; the user does those by hand. At any checkpoint, security check, "temporarily blocked" or rate warning, stop at once, tell the user, and never retry around it.
 
 ## Post pages (`social-group-posts.html`, `social-profile-posts.html`, `social-scripts.html`)
 
 `posts`: `[{ "id": "G01", "kind", "title", "where", "text", "image", "next", "quoteRefs", "flag" }]`. `id` (capital letter + two digits, unique) is the anchor the calendar and tracker link to. `text` is the finished post, one sentence per line, blank lines between, at most 2 sentences per paragraph, and the voice checklist in `method.md`.
 
 - **`sm-group-posts`:** kinds `booster` and `value`. No links; `image` names the photo; each booster ends on its question and names its value post in `next`; both cite quotes. Value posts mirror their exact words, give one specific useful thing, end with a question.
-- **`sm-profile-posts`:** at least one `solution` (cites quotes), `results` (confirm marker unless given) and `offer` (booking link or placeholder).
-- **`sm-scripts`:** at least one `friend-request`, `dm-opener`, `booking` (booking link) and `pre-call` (sales page link), short, with `{first name}` fill-ins.
+- **`sm-profile-posts`:** at least one `solution` (cites quotes), `results` (confirm marker unless given) and `offer` (booking link).
+- **`sm-scripts`:** at least one `friend-request`, `dm-opener`, `booking` (booking link) and `pre-call` (sales page), short, with `{first name}` fill-ins.
 
 ## `sm-calendar` (`social-calendar.html`)
 
@@ -40,8 +44,8 @@ Start from the research's quote sources (`bj-*` platforms, `ca-08`), then search
 
 ## `sm-tracker` (`social-tracker.html`), the one file meant to change
 
-`tracker`: `{ "goal": { "appointmentsPerWeek", "replyRate", "bookingRate", "showRate" }, "rows": [{ "date", "where", "ref", "comments", "friendRequests", "dms", "appointments" }], "blankRows": 12 }`. Goal and counts stay `null` until the user gives them (rates in whole percents); never estimate. One row per calendar post. The page works out conversations to start per week, prints blank rows, and totals group vs profile posts and each place. When the user reports numbers, save `data/sm-tracker.js.bak`, update only those fields, and `node --check` it; repeat runs leave it alone.
+`tracker`: `{ "goal": { "appointmentsPerWeek", "replyRate", "bookingRate", "showRate" }, "rows": [{ "date", "where", "ref", "comments", "friendRequests", "dms", "appointments" }], "blankRows": 12 }`. Goal and counts stay `null` until the user gives them (rates in whole percents); never estimate. One row per calendar post. The page works out conversations to start per week, prints blank rows, and totals group vs profile posts and each place. When the user reports numbers, save `data/sm-tracker.js.bak`, update only those fields, and `node --check` it; repeat runs leave it alone. The site puts a notice at the top of this page; don't add one to the data.
 
 ## Mirror and report
 
-Write `SOCIAL-MEDIA.md` from the `sm-*` data: places (name, link, status, rules), every post under `### <id> · <title>` with its exact text, the calendar and the tracker. Report the places checked, blocked searches, and every placeholder to replace.
+Write `SOCIAL-MEDIA.md` from the `sm-*` data: places (name, link, status, rules), every post under `### <id> · <title>` with its exact text, the calendar and the tracker. Report the places checked, blocked searches, any placeholder left (none in ready mode), and that the user can tell you when a timeline step is done or report post results.

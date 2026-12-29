@@ -6,7 +6,19 @@ The done-for-you plan to book appointments from organic social. Generated from `
 
 _How do we turn organic social into booked appointments?_
 
-**Main statement:** Go to the communities where independent coffee shop owners already ask for help, give value there without asking for anything, warm each group up with a booster question before every value post, then move the people who engage to your personal profile and into Messenger, where every conversation aims at one booked call. (the method, not evidence)
+**Main statement:** Book more appointments with positive, value-first outreach, not reposted content: join the communities where independent coffee shop owners already ask for help, give value there without asking for anything, warm each group up with a booster question before every value post, then move the people who engage to your personal profile and into Messenger, where every conversation aims at one booked call. (the method, not evidence)
+
+### The goal: book more appointments (your timeline)
+
+Tick a step by telling your AI it's done; the ticks live in `site/data/sm-strategy.js`.
+
+- [x] **1. Join groups that have your audience** (done 2026-12-29) Join the 3 places on Where to post. Read each group's rules first, and spend the first few days answering questions in the comments.
+- [ ] **2. Post in each group daily: a booster, then a value post** Each day in every Active posting group: a booster question, then its value post a few hours later. Reply to every comment within the hour.
+- [ ] **3. Make connections: friend requests and follows, up to 100 a day** Send a friend request from your personal profile to everyone who comments, with the friend-request note. Stay at or under 100 a day.
+- [ ] **4. Post on your personal profile 1 to 2 times a day** One solution or results post every weekday, and an offer post twice a week. Friends from the groups see them, and that is where offers go.
+- [ ] **5. Start 10 to 20 new Messenger conversations a day, only with people you have friended** Message friends who engaged, using the DM opener. Ask about their week, not your offer. Only people who accepted your friend request.
+- [ ] **6. In those conversations, book the appointment** When they say knowing their numbers matters now, send the booking reply with your 15-minute setup call link.
+- [ ] **7. After booking, send them to your sales page video before the call** Once they book, send the pre-call message so they see how the Monday note works before you talk, and the call is about their shop.
 
 ### The method, step by step
 
@@ -261,21 +273,21 @@ Because I keep hearing the same thing: some months swarmed, others struggling to
 Would a note like that help you?
 ````
 
-### R01 · A Monday that changed a decision
+### R01 · My promise for your first four Mondays
 
-- Type: Results [unproven]
+- Type: Results [from your answers]
 - Where: Your personal Facebook profile
-- Image: A photo of you with the owner, with their OK.
+- Image: A screenshot of a sample Monday note with the shop name blurred.
 - Built from: bj-05 Q07
 
 ````
-A Monday note did its job this week.
+What a shop gets from the Monday note, in one line.
 
-[Confirm before publishing: one real result from a shop you helped, in their words and with their OK]
+If the first four Monday notes don't help you see where the shop stands, email me and I'll refund the first month.
 
 That's the whole point. Know on Monday, decide on Monday.
 
-Do you agree?
+What would you want your Monday note to tell you?
 ````
 
 ### S02 · Why I don't build dashboards
@@ -311,7 +323,7 @@ You fill in last winter's weeks and see which ones won't cover your pay.
 
 Want it? Comment WINTER and I'll send it to you.
 
-Or grab it here: [Your booking link]
+Want to go through yours together? Book 15 minutes here: https://example.com/weekly-shop-check/book
 ````
 
 ### O02 · Book a Monday check call
@@ -328,9 +340,7 @@ We look at your last few weeks together and see if they paid you.
 
 If a Monday note would help, I'll show you how it works.
 
-Book a time here: [Your booking link]
-
-[Confirm before publishing: how many calls you can take and how long each call is]
+Book a 15-minute setup call here: https://example.com/weekly-shop-check/book
 ````
 
 **Worth exploring (Exploratory: not proven yet):**
@@ -339,8 +349,8 @@ Book a time here: [Your booking link]
 
 **Notes:**
 
-- Business name from data/owner.js. No booking link was given, so offers use [Your booking link]; replace it before posting.
-- Results posts stay as confirm markers until you have a real result to share.
+- Business name, booking link and guarantee from data/business.js, so these are ready to post.
+- R01 uses only your guarantee; when a shop gives you a real result and its OK, tell me and I'll write a results post from it.
 
 ## DM and pre-call scripts
 
@@ -383,7 +393,7 @@ Makes sense, a lot of owners say the same.
 
 Want to grab a short call? We'll look at your last few weeks together.
 
-Pick a time here: [Your booking link]
+Pick a time here: https://example.com/weekly-shop-check/book
 ````
 
 ### D04 · After they book
@@ -394,7 +404,7 @@ Pick a time here: [Your booking link]
 ````
 You're booked, {first name}. Looking forward to it.
 
-Before we talk, please watch the short video on this page so you know how the Monday note works: [Your sales page link]
+Before we talk, I'll send you a short page with a video on how the Monday note works. Give it a few minutes.
 
 That way our call is all about your shop.
 ````
@@ -405,7 +415,7 @@ That way our call is all about your shop.
 
 **Notes:**
 
-- Fill {first name} and {what they said} for each person. Replace [Your booking link] and [Your sales page link] (your published landing.html) before sending.
+- Fill {first name} and {what they said} for each person. The booking link is from data/business.js. No sales page link was given, so D04 says you'll send it; add landingUrl on the Business page once landing.html is published.
 
 ## Posting calendar
 

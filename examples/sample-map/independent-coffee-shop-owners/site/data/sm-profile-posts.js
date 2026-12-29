@@ -20,8 +20,8 @@ EmpathyMap.page({
   ],
   "blocks": [],
   "notes": [
-    "Business name from data/owner.js. No booking link was given, so offers use [Your booking link]; replace it before posting.",
-    "Results posts stay as confirm markers until you have a real result to share."
+    "Business name, booking link and guarantee from data/business.js, so these are ready to post.",
+    "R01 uses only your guarantee; when a shop gives you a real result and its OK, tell me and I'll write a results post from it."
   ],
   "posts": [
     {
@@ -40,14 +40,14 @@ EmpathyMap.page({
     {
       "id": "R01",
       "kind": "results",
-      "title": "A Monday that changed a decision",
+      "title": "My promise for your first four Mondays",
       "where": "Your personal Facebook profile",
-      "image": "A photo of you with the owner, with their OK.",
-      "text": "A Monday note did its job this week.\n\n[Confirm before publishing: one real result from a shop you helped, in their words and with their OK]\n\nThat's the whole point. Know on Monday, decide on Monday.\n\nDo you agree?",
+      "image": "A screenshot of a sample Monday note with the shop name blurred.",
+      "text": "What a shop gets from the Monday note, in one line.\n\nIf the first four Monday notes don't help you see where the shop stands, email me and I'll refund the first month.\n\nThat's the whole point. Know on Monday, decide on Monday.\n\nWhat would you want your Monday note to tell you?",
       "quoteRefs": [
         "bj-05 Q07"
       ],
-      "flag": "unproven"
+      "flag": "from your answers"
     },
     {
       "id": "S02",
@@ -68,7 +68,7 @@ EmpathyMap.page({
       "title": "Free slow-season worksheet",
       "where": "Your personal Facebook profile",
       "image": "A photo of the printed worksheet on a counter.",
-      "text": "I turned the slow-season check into a one-page worksheet.\n\nYou fill in last winter's weeks and see which ones won't cover your pay.\n\nWant it? Comment WINTER and I'll send it to you.\n\nOr grab it here: [Your booking link]",
+      "text": "I turned the slow-season check into a one-page worksheet.\n\nYou fill in last winter's weeks and see which ones won't cover your pay.\n\nWant it? Comment WINTER and I'll send it to you.\n\nWant to go through yours together? Book 15 minutes here: https://example.com/weekly-shop-check/book",
       "quoteRefs": [
         "bj-05 Q06"
       ],
@@ -80,7 +80,7 @@ EmpathyMap.page({
       "title": "Book a Monday check call",
       "where": "Your personal Facebook profile",
       "image": "A photo of you, smiling, holding a coffee.",
-      "text": "I'm opening a few calls this month for owners of one or two coffee shops.\n\nWe look at your last few weeks together and see if they paid you.\n\nIf a Monday note would help, I'll show you how it works.\n\nBook a time here: [Your booking link]\n\n[Confirm before publishing: how many calls you can take and how long each call is]",
+      "text": "I'm opening a few calls this month for owners of one or two coffee shops.\n\nWe look at your last few weeks together and see if they paid you.\n\nIf a Monday note would help, I'll show you how it works.\n\nBook a 15-minute setup call here: https://example.com/weekly-shop-check/book",
       "quoteRefs": [
         "bj-05 Q08",
         "bj-05 Q07"
