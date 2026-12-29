@@ -11,6 +11,8 @@ This file is the only place the practice report is defined. `SKILL.md` reads it 
 - **Four objections only.** Track time, finance, decision power, and trust (with its trust walls). Fold anything else into those four ("no real need" is problem and relevance; "too complicated, my team won't use it" is a time objection the seller created by over-demoing; "we already have something" is trust and relevance). No micro-objections.
 - **Never invent** statistics, results, prices, or stories for the seller. A suggested story is a shape to fill with something true from the seller's own life, marked `only if it's true for you`.
 - **No links, offers, or promotions** of your own.
+- **Cold calls stop at the appointment.** Trust walls and hidden objections a cold call never reached are reported as `not reached` and not held against the seller; they belong to the sales call. Ones that came up during the cold call are graded as usual.
+- **Turns.** A turn is one line by one speaker in the numbered transcript.
 
 ## What is graded: the method
 

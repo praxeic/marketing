@@ -40,6 +40,8 @@ Make each pick below at random, never by what would be easiest or most interesti
 
 Then pick an invented first name and a gender at random. Prospects are not all men and not all married.
 
+When the map's audience is households rather than business owners (homeowners, parents, individuals), use the same rolls in household terms: the gross is their gross pay, what is left is take-home after tax and then after the household bills, and the people who decide with them are a spouse, partner, parent, or whoever shares the money.
+
 ### Roll 1: Personality (DISC)
 
 | Type | How they talk | What earns trust | What costs trust |
@@ -146,9 +148,10 @@ Change meters only for something the seller actually said. Most turns move a met
 
 What the prospect will say depends on guard and seller trust:
 
-- **Guard 7 or more:** surface answers only (the P1 problem, the booking-form version). Short, flat, a little defensive.
-- **Guard 4 to 6 and seller trust 4 or more:** real facts about the problem, a hint of how it feels, the gross number, what they use now.
-- **Guard 3 or less and seller trust 6 or more:** the emotional truth, how it shows up at home, how long it has gone on, what they are afraid of (`bj-08`), what they really want (`bj-13`), and the thin take-home when chunked down.
+- **Guard 7 or more:** surface answers only (the P1 problem, the booking-form version, plain facts like who they compete with). Short, flat, a little defensive.
+- **Guard 5 or 6 and seller trust 4 or more:** real facts about the problem, a hint of how it feels, the gross number, what they use now.
+- **Guard 4 or less and seller trust 6 or more:** the emotional truth, how it shows up at home, how long it has gone on, what they are afraid of (`bj-08`), what they really want (`bj-13`), and the thin take-home when chunked down.
+- When seller trust is below what a band needs, answer one band shallower. When a story-first handoff lands, the very next answer goes one band deeper than the meters alone allow.
 
 ## Part 4: How the prospect behaves
 
