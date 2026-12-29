@@ -931,6 +931,43 @@ class SitePageChecks {
 
 class TemplateChecks {
   static TEMPLATE = 'template-src/site-template';
+  static MARKER = `[${Spec.CONFIRM_LABEL}: four-week trial <b>x</b>]`;
+
+  /** A small bj-05 + mc-landing fixture with every short placeholder a sales page can hold. */
+  static landingFixture() {
+    const marker = TemplateChecks.MARKER;
+    return [
+      `EmpathyMap.page(${JSON.stringify({
+        id: 'bj-05', built: '2026-12-27', source: 'research', statement: { text: 'Owners find out late.', flag: '' },
+        quotes: [{ id: 'Q01', text: 'I found out in the fall.', url: 'https://example.com/a', platform: 'Forum', author: 'owner', voice: 'prospect', date: '2026-12-27' }],
+        quoteRefs: [], answerKeys: [], explore: [{ text: 'Angle.', quoteRefs: [] }], blocks: [], notes: []
+      })});`,
+      `EmpathyMap.page(${JSON.stringify({
+        id: 'mc-landing', built: '2026-12-28', source: 'derived', statement: { text: `Offer. ${marker}`, flag: 'inference' },
+        quotes: [], quoteRefs: ['bj-05 Q01'], answerKeys: [], explore: [{ text: 'Angle.', quoteRefs: [] }], blocks: [], notes: [],
+        landing: {
+          headline: 'Now you can know every Monday even if books happen late',
+          subhead: 'So that you can rest without guessing.',
+          opener: { paragraphs: [{ text: 'One owner said "I found out in the fall."', quoteRefs: ['bj-05 Q01'] }, { text: 'You want calm Mondays.', quoteRefs: [] }], pullQuotes: [{ intro: 'As one owner put it:', text: 'I found out in the fall.', who: 'A coffee shop owner', quoteRef: 'bj-05 Q01' }] },
+          cost: { subhead: 'You should not have to choose between the shop and your pay', paragraphs: [{ text: 'Waiting hurts.', quoteRefs: ['bj-05 Q01'] }] },
+          marketGap: { paragraphs: [{ text: 'Reports look back.', quoteRefs: ['bj-05 Q01'] }] },
+          betterWay: { subhead: "There's a better way.", paragraphs: [{ text: 'One plain note.', quoteRefs: [] }], imagine: [{ text: 'Imagine calm Mondays.', quoteRefs: [] }] },
+          clarity: { name: 'The Monday note', tagline: 'Plain words every Monday.', paragraphs: [{ text: 'Built for one shop.', quoteRefs: [] }], perfectFor: ['one-shop owners'] },
+          benefits: [{ text: 'Know where you stand', aside: 'without spreadsheets', quoteRefs: ['bj-05 Q01'], flag: '' }],
+          valueStack: { title: 'Everything inside', recapLead: 'Ready for the Monday note?', finalLead: 'Start below.', items: [{ item: 'Weekly note', elsewhere: '[What others charge]' }], elsewhereTotal: '[Total value]', yourPrice: '[Your price]' },
+          features: { subhead: 'What arrives each week', items: [{ name: 'Plain summary', description: 'Three clear lines.' }], result: 'At the end of the week you know.' },
+          plan: { subhead: 'How it works', steps: [{ text: 'Tell us about your shop.' }, { text: 'Connect read-only.' }, { text: 'Read Monday morning.' }] },
+          guarantee: { paragraphs: [{ text: '[Your guarantee]' }] },
+          faq: [{ stage: 'Problem Aware', question: 'Do I need a new app?', answer: 'No.', quoteRefs: ['bj-05 Q01'], flag: '' }],
+          letter: { from: '[Your name], [Your city]', paragraphs: [{ text: 'Ready to start?' }], signoff: '[Your name], [Your title]' },
+          cta: { button: 'YES! I want my Monday note' },
+          form: { fields: [{ name: 'email', label: 'Email', type: 'email' }], button: 'YES! I want my Monday note' },
+          connectNote: 'Connect it.',
+          beforePublish: ['Replace [Your price] with your real price.']
+        }
+      })});`
+    ].join('\n');
+  }
   constructor(repo, report) {
     this.repo = repo;
     this.report = report;
@@ -956,6 +993,7 @@ class TemplateChecks {
     this.checkVoiceAndConfirm(t, ctx);
     new AvatarTemplateChecks(this.repo, this.report).run(t);
     new PerspectiveTemplateChecks(this.repo, this.report).run(t);
+    new BusinessTemplateChecks(this.repo, this.report).run(t);
   }
 
   checkOfflineAssets(t) {
@@ -1053,38 +1091,8 @@ class TemplateChecks {
     const kit = ctx.EmpathySiteKit;
     r.check(Array.isArray(kit.VOICES) && kit.VOICES.length === Spec.VOICES.length && Spec.VOICES.every((v, i) => kit.VOICES[i] === v),
       `EmpathySiteKit.VOICES must be [${Spec.VOICES.join(', ')}]`);
-    const marker = `[${Spec.CONFIRM_LABEL}: four-week trial <b>x</b>]`;
-    const fixture = [
-      `EmpathyMap.page(${JSON.stringify({
-        id: 'bj-05', built: '2026-12-27', source: 'research', statement: { text: 'Owners find out late.', flag: '' },
-        quotes: [{ id: 'Q01', text: 'I found out in the fall.', url: 'https://example.com/a', platform: 'Forum', author: 'owner', voice: 'prospect', date: '2026-12-27' }],
-        quoteRefs: [], answerKeys: [], explore: [{ text: 'Angle.', quoteRefs: [] }], blocks: [], notes: []
-      })});`,
-      `EmpathyMap.page(${JSON.stringify({
-        id: 'mc-landing', built: '2026-12-28', source: 'derived', statement: { text: `Offer. ${marker}`, flag: 'inference' },
-        quotes: [], quoteRefs: ['bj-05 Q01'], answerKeys: [], explore: [{ text: 'Angle.', quoteRefs: [] }], blocks: [], notes: [],
-        landing: {
-          headline: 'Now you can know every Monday even if books happen late',
-          subhead: 'So that you can rest without guessing.',
-          opener: { paragraphs: [{ text: 'One owner said "I found out in the fall."', quoteRefs: ['bj-05 Q01'] }, { text: 'You want calm Mondays.', quoteRefs: [] }], pullQuotes: [{ intro: 'As one owner put it:', text: 'I found out in the fall.', who: 'A coffee shop owner', quoteRef: 'bj-05 Q01' }] },
-          cost: { subhead: 'You should not have to choose between the shop and your pay', paragraphs: [{ text: 'Waiting hurts.', quoteRefs: ['bj-05 Q01'] }] },
-          marketGap: { paragraphs: [{ text: 'Reports look back.', quoteRefs: ['bj-05 Q01'] }] },
-          betterWay: { subhead: "There's a better way.", paragraphs: [{ text: 'One plain note.', quoteRefs: [] }], imagine: [{ text: 'Imagine calm Mondays.', quoteRefs: [] }] },
-          clarity: { name: 'The Monday note', tagline: 'Plain words every Monday.', paragraphs: [{ text: 'Built for one shop.', quoteRefs: [] }], perfectFor: ['one-shop owners'] },
-          benefits: [{ text: 'Know where you stand', aside: 'without spreadsheets', quoteRefs: ['bj-05 Q01'], flag: '' }],
-          valueStack: { title: 'Everything inside', recapLead: 'Ready for the Monday note?', finalLead: 'Start below.', items: [{ item: 'Weekly note', elsewhere: '[What others charge]' }], elsewhereTotal: '[Total value]', yourPrice: '[Your price]' },
-          features: { subhead: 'What arrives each week', items: [{ name: 'Plain summary', description: 'Three clear lines.' }], result: 'At the end of the week you know.' },
-          plan: { subhead: 'How it works', steps: [{ text: 'Tell us about your shop.' }, { text: 'Connect read-only.' }, { text: 'Read Monday morning.' }] },
-          guarantee: { paragraphs: [{ text: '[Your guarantee]' }] },
-          faq: [{ stage: 'Problem Aware', question: 'Do I need a new app?', answer: 'No.', quoteRefs: ['bj-05 Q01'], flag: '' }],
-          letter: { from: '[Your name], [Your city]', paragraphs: [{ text: 'Ready to start?' }], signoff: '[Your name], [Your title]' },
-          cta: { button: 'YES! I want my Monday note' },
-          form: { fields: [{ name: 'email', label: 'Email', type: 'email' }], button: 'YES! I want my Monday note' },
-          connectNote: 'Connect it.',
-          beforePublish: ['Replace [Your price] with your real price.']
-        }
-      })});`
-    ].join('\n');
+    const marker = TemplateChecks.MARKER;
+    const fixture = TemplateChecks.landingFixture();
     const fx = new SiteRenderer(this.repo.path(t)).load(fixture);
     const site = new fx.EmpathySiteKit.EmpathySite(fx.EmpathyMap, {});
     const span = `class="${Spec.CONFIRM_CLASS}"`;
@@ -1399,7 +1407,7 @@ class BusinessFacts {
     'your website': 'website', 'your hours': 'hours', 'your service area': 'serviceArea', 'your credentials': 'credentials',
     'your offer': 'offerName', 'your booking link': 'bookingUrl'
   };
-  static PHONE = /^\+?[0-9][0-9 ().-]{5,22}[0-9](?:\s*(?:ext\.?|x)\s*\d{1,6})?$/i;
+  static PHONE = /^\+?[0-9(][0-9 ().-]{5,22}[0-9](?:\s*(?:ext\.?|x)\s*\d{1,6})?$/i;
   static EMAIL = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/;
 
   constructor(data) { this.data = data && typeof data === 'object' && !Array.isArray(data) ? data : {}; }
@@ -1524,6 +1532,98 @@ class BusinessChecks {
         }
       }
     }
+  }
+}
+
+/** Business page and ready-mode sales page behaviour, proved on fixtures against the template's site.js. */
+class BusinessTemplateChecks {
+  constructor(repo, report) { this.repo = repo; this.report = report; }
+
+  load(t, business) {
+    const extra = business ? `\nEmpathyMap.business(${JSON.stringify(business)});` : '';
+    return new SiteRenderer(this.repo.path(t)).load(TemplateChecks.landingFixture() + extra);
+  }
+
+  landing(ctx) { return new ctx.EmpathySiteKit.LandingPage(ctx.EmpathyMap).render(); }
+
+  /** Runs one validator check on a throwaway report and returns its failures, so a refusal can be proved. */
+  failures(fn) {
+    const rep = new Report();
+    fn(rep);
+    return rep.errors;
+  }
+
+  run(t) {
+    const r = this.report;
+    const BOOK = 'https://example.com/book';
+    const minimal = { name: 'Corner Books <b>x</b>', phone: '(555) 010-0199', bookingUrl: BOOK, ownerName: 'Sam' };
+
+    // risk: data accuracy. With no business.js the sales page keeps its placeholders exactly as before.
+    const plain = this.landing(this.load(t));
+    r.check(plain.includes('data-placeholder="TESTIMONIAL"') && plain.includes('[Your price]') && /<form\b/.test(plain),
+      'business template: without data/business.js landing.html keeps its placeholders and form');
+
+    // risk: irreversible side effect (a published page with brackets). Ready mode fills what it can and drops the rest.
+    const ready = this.load(t, minimal);
+    const html = this.landing(ready);
+    const body = html.replace(/<style\b[\s\S]*?<\/style>/i, '');
+    r.check(!/\[[^\[\]]+\]/.test(HtmlUtils.stripTags(body)) && !/data-placeholder=/.test(body),
+      'business template: with data/business.js landing.html must have no bracket placeholders or placeholder blocks');
+    const btns = [...body.matchAll(/<a class="btn" href="([^"]*)"/g)].map((m) => m[1]);
+    r.check(btns.length >= 3 && btns.every((h) => h === BOOK), 'business template: every YES! button must go to the booking page from data/business.js');
+    r.check(body.includes('href="tel:5550100199"') && body.includes('(555) 010-0199'), 'business template: landing.html must show and link the phone');
+    r.check(!body.includes('data-beat="guarantee"') && !/<form\b/.test(body) && body.includes('id="get-started"'),
+      'business template: a skipped guarantee leaves no guarantee beat, and a booking page replaces the unconnected form');
+    r.check(body.includes('From the desk of Sam</p>') && body.includes('<p class="signoff">Sam</p>'), 'business template: the closing letter reads naturally with only a name given');
+    r.check(!body.includes('What others charge') && !body.includes('Total value') && !body.includes('Your price'),
+      'business template: no prices given means no price column, total or price line');
+    r.check(body.includes('Corner Books &lt;b&gt;x&lt;/b&gt;') && !body.includes('<b>x'), 'business template: business details must be escaped');
+
+    // risk: wrong link. A javascript: booking link, an unsafe image path and no channel fall back safely.
+    const unsafe = this.landing(this.load(t, { name: 'Corner Books', bookingUrl: 'javascript:alert(1)', logo: '../secret.png', photo: '/etc/x.png' }));
+    r.check(!unsafe.includes('javascript:') && !/<img\b/.test(unsafe) && /<form\b/.test(unsafe) && unsafe.includes('href="#get-started"'),
+      'business template: unsafe links and image paths are dropped, and with no way to reach the owner the form stays');
+    const pic = this.landing(this.load(t, Object.assign({}, minimal, { photo: 'assets/owner.jpg' })));
+    r.check(pic.includes('<img class="owner-photo" src="assets/owner.jpg"'), 'business template: a local owner photo path renders in place of [IMAGE]');
+
+    // risk: data accuracy. A stated price and guarantee are filled in.
+    const full = this.landing(this.load(t, Object.assign({}, minimal, { offerPrice: '$49 a month', guarantee: 'Full refund in 30 days.', cta: 'Book a call' })));
+    r.check(full.includes('<span>$49 a month</span>') && full.includes('data-beat="guarantee"') && full.includes('Full refund in 30 days.') && full.includes('<strong>Book a call</strong>'),
+      'business template: the owner\'s price, guarantee and call to action fill the sales page');
+
+    // The Business page and the copy-page strip.
+    const site = new ready.EmpathySiteKit.EmpathySite(ready.EmpathyMap, {});
+    const biz = site.render('business');
+    r.check(biz.includes('Your statements, not evidence') && biz.includes('href="tel:5550100199"') && biz.includes(`href="${BOOK}"`) && biz.includes('Not given yet'),
+      'business template: business.html lists every field, links phone and booking page, and marks missing fields');
+    const copy = site.render('mc-landing');
+    r.check(copy.includes('business-strip') && copy.includes('href="tel:5550100199"') && copy.includes('href="business.html"'), 'business template: copy pages show the business details they use');
+    const empty = new (this.load(t).EmpathySiteKit.EmpathySite)(this.load(t).EmpathyMap, {});
+    r.check(empty.render('business').includes('Not built yet'), 'business template: business.html renders "Not built yet" without data/business.js');
+
+    // The validator refuses bad business data and a ready page that still has a placeholder.
+    const bc = (rep) => new BusinessChecks(rep, new QuotePhraseScanner());
+    const refusals = [
+      ['a bad phone', { name: 'A', phone: 'call me' }],
+      ['a booking page without http(s)', { name: 'A', bookingUrl: 'example.com/book' }],
+      ['a [placeholder] in a fact', { name: 'A', guarantee: '[Your guarantee]' }],
+      ['an unknown field', { name: 'A', fax: '1' }],
+      ['a skipped field with a value', { name: 'A', phone: '555 010 0199', skipped: ['phone'] }],
+      ['asked but fields missing', { name: 'A', asked: '2026-12-29' }],
+      ['a remote logo', { name: 'A', logo: 'https://example.com/logo.png' }],
+      ['no business name', { phone: '555 010 0199' }]
+    ];
+    for (const [what, data] of refusals) {
+      r.check(this.failures((rep) => bc(rep).checkData('fixture', data)).length > 0, `business template: validator must refuse business.js with ${what}`);
+    }
+    r.check(this.failures((rep) => bc(rep).checkData('fixture', Object.assign({}, minimal, { name: 'Corner Books' }))).length === 0, 'business template: validator must accept a minimal valid business.js');
+    const facts = new BusinessFacts(minimal);
+    const flow = (rep, page) => new LandingFlowQualityCheck(rep, { business: facts }).checkReady('fixture', page, HtmlUtils.stripTags(page));
+    r.check(this.failures((rep) => flow(rep, body)).length === 0, 'business template: the ready fixture passes the ready-mode checks');
+    r.check(this.failures((rep) => flow(rep, body.replace('<p class="signoff">Sam</p>', '<p>[Your stat]</p>'))).length > 0,
+      'business template: validator must refuse a ready landing.html that still shows a [placeholder]');
+    r.check(this.failures((rep) => flow(rep, body.replace(`href="${BOOK}"`, 'href="#get-started"'))).length > 0,
+      'business template: validator must refuse a YES! button that skips the booking page');
   }
 }
 
