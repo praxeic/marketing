@@ -203,6 +203,7 @@ Aim for strong, varied verbatim evidence across the Buyer's Journey (typically 4
 - **Statement:** One sentence naming what breaks their trust or drives them away from current purchases.
 - **Helpful block:** A `list` block of the top hated failures with `quoteRefs`.
 - **Worth exploring:** 1–3 emerging frustrations showing up in newer reviews or threads.
+- **Also collect: the cold calls they get.** Search for what this audience says in public about the cold calls, cold emails, and walk-in pitches they receive from sellers: what they are tired of or hate (for example scripted openers, fake familiarity, calls at the busiest hour, pushy follow-ups) and what they like or respect (for example getting to the point, knowing their business, asking a real question). Save each one as an own verbatim quote on this page (same quote rules; put `cold call` in its `context`), then add one `list` block with the heading exactly `Cold calls they get`, one item per finding, each item `tag` either `Hate` or `Like`, each with `quoteRefs`. Keep the page statement about their purchases. If you find nothing usable, skip the block and add one `notes` line and one `gaps` line saying no public quotes about cold calls were found. `/practice` reads this block to play a cold-call prospect and to grade the call.
 
 ### `bj-12` · Market gap (`bj-12-market-gap.html`, `data/bj-12.js`)
 **Question:** How do competing solutions fail to deliver the transformation?
