@@ -30,7 +30,7 @@ A one-line acknowledgement before the next question is fine ("Got it."). Never a
 
 ## Saving after every answer
 
-- **After question 1**, compute `<audience-slug>` from the answer (lowercase ASCII words joined by hyphens, at most 40 characters, `my-audience` if empty; append `-2`, `-3` when the folder is taken), create `empathy-map/<audience-slug>/`, unpack the tools and the site template (see "Unpack the template and tools" in `SKILL.md`), and write `site/data/owner.js`.
+- **After question 1**, compute `<audience-slug>` from the audience in two to five words (lowercase ASCII words joined by hyphens, for example `independent-coffee-shop-owners`, at most 40 characters, `my-audience` if empty; append `-2`, `-3` when the folder is taken), create `empathy-map/<audience-slug>/`, unpack the tools and the site template (see "Unpack the template and tools" in `SKILL.md`), and write `site/data/owner.js`.
 - **After every answer**, rewrite `site/data/owner.js` and `OWNER.md` so stopping mid-interview loses nothing. A later run that finds fewer than 7 answers resumes at the next question.
 - `site/data/owner.js` (exact shape; strings stored verbatim with `JSON.stringify`):
 
