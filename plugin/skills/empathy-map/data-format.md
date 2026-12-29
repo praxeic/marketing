@@ -57,8 +57,8 @@ There is no separate All quotes page. Every shell loads `assets/site.js`, `data/
 - **Allowed flags:** Any `flag` field is one of `""`, `"inference"`, `"from your answers"`, `"estimate"`, `"unproven"`.
 - **Never empty:** Every statement, field, and item text must be non-empty. A skipped interview answer uses `"[Not answered yet: <thing in plain words>]"` with `"flag": "unproven"`.
 - **Verbatim quoted phrases:** Text enclosed in double-quote delimiters (`"..."`, `“...”`, `„…“`, `«…»`, `「…」`) must appear verbatim as a substring of a quote cited by that item or page (own `quotes`, page `quoteRefs`, or item `quoteRefs`) after Unicode NFC normalization, collapsing whitespace, and normalizing curly apostrophes to `'`. An odd number of straight double quotes in a field is invalid.
-- **Quote voice:** Every quote carries `voice`, saying who is speaking: `"buyer"` (paid for a product or service in the category and talks about it), `"prospect"` (a member of the audience talking about their own life, problem, or wants), or `"competitor"` (a competitor's own marketing). `bj-*` quotes are `buyer` or `prospect` only; `ca-*` quotes may also be `competitor`. Journalist narration, editorial lines, and vendor, consultant, or blog advice are none of these and never become quotes. On `of-*` and `mc-*` pages the evidence (page `quoteRefs`, `landing.proof`, and `landing.objections[].quoteRefs`) must resolve to `buyer` or `prospect` quotes; a `competitor` quote may be cited only in an item's own `quoteRefs` or an `explore` item, as competitor context.
-- **Confirm before publishing:** In `of-*`, `mc-*`, and `data/marketing.js` `areas`, any guarantee, risk reversal, trial, price, timeframe, contract or cancellation term, feature, or policy the user did not state (in `data/marketing.js` `business`, `offer`, `contact`, or `answers`) is written inside the marker `[Confirm before publishing: <suggestion>]`, never as fact. The marker text has no `]` inside it. Site pages and `landing.html` render it as `<span class="confirm-before-publishing">` with a visible "Confirm before publishing:" label, and the Markdown mirrors keep the bracketed marker word for word. The validator fails unmarked commitment words (guarantee, refund, money-back, risk-free, trial, free setup, no contract, no lock-in, cancel or disconnect anytime, walk away, keep everything, from your phone, within N days, by your second week, and similar) unless the user's own words contain them.
+- **Quote voice:** Every quote carries `voice`, saying who is speaking: `"buyer"` (paid for a product or service in the category and talks about it), `"prospect"` (a member of the audience talking about their own life, problem, or wants), or `"competitor"` (a competitor's own marketing). `bj-*` quotes are `buyer` or `prospect` only; `ca-*` quotes may also be `competitor`. Journalist narration, editorial lines, and vendor, consultant, or blog advice are none of these and never become quotes. On `of-*` and `mc-*` pages the evidence (page `quoteRefs`, sales-page paragraph/pull-quote/benefit/FAQ `quoteRefs`, and post `quoteRefs`) must resolve to `buyer` or `prospect` quotes; a `competitor` quote may be cited only in an item's own `quoteRefs` or an `explore` item, as competitor context.
+- **Confirm before publishing:** In `of-*`, `mc-*` (except `mc-landing` `landing`), and `data/marketing.js` `areas`, any guarantee, risk reversal, trial, price, timeframe, contract or cancellation term, feature, or policy the user did not state (in `data/marketing.js` `business`, `offer`, `contact`, or `answers`) is written inside the marker `[Confirm before publishing: <suggestion>]`, never as fact. The marker text has no `]` inside it. Site pages render it as `<span class="confirm-before-publishing">` with a visible "Confirm before publishing:" label, and the Markdown mirrors keep the bracketed marker word for word. On the sales page (`mc-landing` `landing` and `landing.html`), use short inline bracket placeholders (`[Your guarantee]`, `[Your price]`, `[What others charge]`, `[Owner result]`, `[Your name]`, `[Your city]`, `[Your title]`) instead of long `"Confirm before publishing: ..."` sentences, and list every placeholder or claim to confirm in `landing.beforePublish` so `copy-landing.html` renders ONE short `"Before you publish"` checklist. The validator fails unmarked commitment words unless the user's own words contain them.
 - **Counts are derived after verification:** Quote counts in `notes`, `gaps`, and the Markdown mirrors are written from the data after the live re-check, never before it. Phrase them as `"N own quotes"` (or `"N own verbatim quotes"`) and `"N cross-page references"`; the validator compares them with `quotes.length` and `quoteRefs.length`, and checks `"URL re-check: N of N"` against the total research quote count.
 - **No invented stats or branding in offer/copy data:** Never place percentages, dollar figures, multipliers (`3x`/`3×`), or customer/user counts outside a verbatim quoted phrase. Never include invented testimonials or personal contact details from source documents.
 
@@ -301,36 +301,72 @@ Every `ca-*` own quote and external link must record both a public `url` and a `
 - **`mc-story-ads`**:
   - `fields` block with heading `"The slice"` and labels `Focused slice`, `Low-risk ask`, `Honest exchange`.
   - 3 `cards` blocks with headings exactly `"Stage 1 · Cold: value"`, `"Stage 2 · Warm: lead magnet"`, and `"Stage 3 · Hot: offer"`. Each block has 1 to 2 cards tagged `"Script"` plus 1 card tagged `"Short copy"`. In map mode every card carries `quoteRefs` and opens on a vivid moment from those quotes. Stage 1 has zero pitch; Stage 2 scripts include the suggestion bridge to the lead magnet.
-- **`mc-landing`**: `blocks` for the on-site preview PLUS a top-level `landing` object used to build standalone `landing.html`. The page follows the Perfect Product Descriptions framework (Byrdziak Media):
+- **`mc-landing`**: optional `blocks` PLUS a top-level `landing` object used to build standalone `landing.html` as ONE continuous, single-column flowing sales letter (with off-page traceability and the `"Before you publish"` checklist rendered automatically on `copy-landing.html`):
   ```js
   "landing": {
     "headline": "Now you can [desire] even if [obstacle]",
     "subhead": "So that you can [result] without [pain]",
-    "results": { "heading": "...", "text": "[Confirm before publishing: real results from your customers: result, method, timeframe]", "quoteRefs": [], "flag": "unproven" },
-    "pain": { "heading": "...", "paragraphs": ["Start in the middle of their story..."], "quoteRefs": ["bj-05 Q01"] },
-    "desire": { "heading": "...", "paragraphs": ["..."], "quoteRefs": ["bj-03 Q01"] },
-    "proof": ["bj-05 Q01", "bj-04 Q02"],
-    "cost": { "heading": "You shouldn't have to choose between ... and ...", "paragraphs": ["..."], "quoteRefs": ["bj-08 Q01"] },
-    "empathy": { "heading": "...", "paragraphs": ["At ..., we believe ...", "[Confirm before publishing: what earns you the right to help]"], "quoteRefs": [] },
-    "gap": { "prevailing": "Ask anybody how to ... and they will tell you ...", "marketGap": "The reality is ...", "agitation": "It is not your fault ...", "quoteRefs": ["bj-12 Q01"] },
-    "usp": { "heading": "There's a better way", "paragraphs": ["Unlike ..., this works because ..."], "imagine": ["Imagine dramatically reducing ...", "Imagine never having to ... again."], "quoteRefs": [] },
-    "clarity": { "name": "Offer name", "tagline": "What it does", "announcement": "Your offer is ... for ... that want ...", "perfectFor": ["A", "B", "C"] },
-    "benefits": [{ "text": "Find ...", "aside": "so you can stop ...", "quoteRefs": ["bj-04 Q01"], "flag": "" }],
-    "valueStack": { "title": "Everything in ...", "items": [{ "item": "...", "competitorPrice": "[Confirm before publishing: ...]" }], "competitorPrice": "[Confirm before publishing: ...]", "yourPrice": "[Confirm before publishing: ...]" },
-    "features": { "heading": "What's inside", "items": [{ "name": "...", "description": "..." }], "result": "At the end you'll have ..." },
-    "cta": { "heading": "The 3-step plan heading", "steps": ["Step 1", "Step 2", "Step 3"], "button": "YES! I want my ..." },
-    "guarantee": { "heading": "...", "text": "[Confirm before publishing: the risk reversal you will honour]" },
-    "urgency": { "heading": "Why now", "text": "A real reason only. [Confirm before publishing: any real limit]" },
-    "objections": [
-      { "stage": "Problem Aware", "objection": "...", "answer": "...", "quoteRefs": ["bj-05 Q01"], "flag": "" }
-    ],
-    "letter": { "from": "[Confirm before publishing: your name, your city]", "paragraphs": ["Are you ready? ..."], "signoff": "[Confirm before publishing: your name, your title]" },
+    "opener": {
+      "paragraphs": [
+        { "text": "[Owner result]", "quoteRefs": [] },
+        { "text": "Start mid-story with verbatim buyer words woven inline...", "quoteRefs": ["bj-05 Q08"] }
+      ],
+      "pullQuotes": [
+        { "text": "Short verbatim buyer quote.", "quoteRef": "bj-05 Q07" }
+      ]
+    },
+    "cost": {
+      "subhead": "You shouldn't have to choose between ... and ...",
+      "paragraphs": [{ "text": "What staying stuck costs, with [Your stat] if needed.", "quoteRefs": ["bj-08 Q01"] }]
+    },
+    "marketGap": {
+      "subhead": "",
+      "paragraphs": [{ "text": "Belief, prevailing knowledge, why usual fixes miss, and reassurance.", "quoteRefs": ["bj-11 Q05"] }]
+    },
+    "betterWay": {
+      "subhead": "There's a better way.",
+      "paragraphs": [{ "text": "Unlike the usual options, this works because ...", "quoteRefs": ["bj-05 Q07"] }],
+      "imagine": [{ "text": "Imagine ...", "quoteRefs": ["bj-04 Q03"] }]
+    },
+    "clarity": {
+      "name": "Offer name",
+      "tagline": "Clear one-line tagline.",
+      "paragraphs": [{ "text": "Offer name is [what it is] for [who] who want [desire without pain].", "quoteRefs": [] }],
+      "perfectFor": ["A", "B", "C"]
+    },
+    "benefits": [{ "text": "Find ...", "aside": "so you can stop ...", "quoteRefs": ["bj-05 Q07"], "flag": "" }],
+    "valueStack": {
+      "title": "Everything in [Offer name]",
+      "items": [{ "item": "...", "elsewhere": "[What others charge]" }],
+      "elsewhereTotal": "[What others charge]",
+      "yourPrice": "[Your price]"
+    },
+    "features": {
+      "subhead": "What arrives every week",
+      "mediaPlaceholder": "DEMONSTRATION VIDEO",
+      "items": [{ "name": "...", "description": "...", "quoteRefs": [] }],
+      "result": "At the end you'll have ..."
+    },
+    "plan": {
+      "subhead": "Here is how it works",
+      "steps": [{ "text": "Step 1", "quoteRefs": [] }, { "text": "Step 2", "quoteRefs": [] }, { "text": "Step 3", "quoteRefs": [] }]
+    },
+    "guarantee": { "subhead": "", "paragraphs": [{ "text": "[Your guarantee]", "quoteRefs": [] }] },
+    "urgency": null,
+    "faq": [{ "stage": "Problem Aware", "question": "...", "answer": "...", "quoteRefs": ["bj-11 Q03"], "flag": "" }],
+    "letter": {
+      "from": "[Your name], [Your city]",
+      "paragraphs": [{ "text": "Personal closing letter...", "quoteRefs": [] }],
+      "signoff": "[Your name], [Your title]"
+    },
+    "cta": { "button": "YES! I want my ..." },
     "form": { "fields": [{ "name": "name", "label": "Your name", "type": "text" }], "button": "YES! I want my ..." },
-    "connectNote": "Plain instructions for connecting the form before publishing."
+    "connectNote": "Plain instructions for connecting the form before publishing.",
+    "beforePublish": ["Replace [Your price] with your real price."]
   }
   ```
-  `objections` is the FAQ. `cta.steps` is the 3-step plan and `cta.button` is the call to action every value stack repeats. `landing.html` renders the sections in this exact order, each marked `data-ppd="<id>"` (the `id` in `EmpathySiteKit.LANDING_SECTIONS`): `headline`, `results`, `pain`, `desire`, `proof`, `cost`, `empathy`, `gap`, `usp`, `clarity`, `benefits`, `offer-1` (value stack + CTA, with an `[IMAGE]` placeholder), `features` (with a `[DEMONSTRATION VIDEO]` placeholder), `plan`, `offer-2`, `guarantee`, `testimonial` (`[TESTIMONIAL]` placeholder), `urgency`, `faq`, `letter`, `testimonials` (`[TESTIMONIAL SECTION]` placeholder), `offer-final` (value stack, CTA, `<form>` with no `action` attribute, and the connect note as both an HTML comment and a visible `"Before you publish"` note). The `proof` section shows `"In their own words"` (quote text and platform only, no link, no author) and a `[TESTIMONIAL]` placeholder. Placeholders are owner notes rendered as `<div class="asset-placeholder">`; outside them, never use the words `"testimonial"`, `"testimonials"`, `"our customers"`, or `"reviews"` in landing data. In map mode `pain`, `desire`, `cost` and `gap` cite `quoteRefs` (buyer or prospect voice). `results.text`, `guarantee.text`, `urgency.text`, `valueStack.competitorPrice`, `valueStack.yourPrice`, `letter.from` and `letter.signoff` carry a `[Confirm before publishing: ...]` marker unless the user stated them. Urgency is authentic only: never a countdown, timer, clock deadline, or "only N left" the user did not state.
-  The rendered `copy-landing.html` page links directly to `landing.html` and shows the framework as a Page outline (one item per section with an `id="ppd-<id>"` anchor); the sidebar lists the same sections under "Sales landing page". `landing.html` is standalone with inline CSS, zero scripts, zero external requests, and no footer credit.
+  `landing.html` renders the major beats in exact order (`headline`, `opener`, `cost`, `market-gap`, `better-way`, `clarity`, `benefits`, `offer-1`, `features`, `plan`, `offer-2`, `guarantee`, optional `urgency`, `faq`, `letter`, `offer-final`), marked with invisible `data-beat="<id>"` attributes, with at least 3 `"YES! I want my ..."` buttons, `[TESTIMONIAL]`, `[IMAGE]`, `[DEMONSTRATION VIDEO]`/`[IMAGE]`, and `[TESTIMONIAL SECTION]` placeholders, and `<form method="post">` (no `action`) with `connectNote` inside an HTML comment only. `landing.html` shows NO framework-label headings, NO platform/source tags, NO quote IDs, NO `"Confirm before publishing"` text, NO visible `"Before you publish"` box, and NO em-dashes or en-dashes used as dashes. Outside `[TESTIMONIAL]`/`[TESTIMONIAL SECTION]` placeholders, never use `"testimonial"`, `"testimonials"`, `"our customers"`, or `"reviews"`. Every quoted phrase in a paragraph must appear verbatim in its `quoteRefs` (buyer or prospect voice), and unstated prices, guarantees, results, and names use short inline bracket placeholders listed in `beforePublish`.
+  The rendered `copy-landing.html` page links directly to `landing.html` and shows ONE short `"Before you publish"` checklist plus `"Paragraph-to-quote traceability"` (every cited paragraph with clickable quote pills); the sidebar has a single `"Sales page"` link under Marketing Copy with no outline sub-links. `landing.html` is standalone with inline CSS, zero scripts, zero external requests, and no footer credit.
 - **`mc-posts`**: a top-level `"posts"` array of exactly 7 posts: one per `POST_FORMATS` entry plus a second `seven-question` post on a different myth. Each post is `{ "format": "<id>", "title": "...", "outline": [7 strings] (seven-question only; the 4th is a two-line objection and `Yea but` reply), "parts": [{ "part": "<id>", "text": "..." }], "quoteRefs": [...], "flag": "..." }`, with `parts` in the format's exact order. Posts follow the voice checklist in `../marketing/method.md` (no em-dashes, no AI tells, at most 1 emoji and 3 end-of-post hashtags, no paragraph over 2 sentences, Unicode bold only on the hook and one other line), and the owner's own qualifications and stories carry `[Confirm before publishing: ...]` unless stated. `quoteRefs` is non-empty in map mode.
 - **`mc-emails`**: `cards` block with 3 to 5 items titled `"Email N: <subject>"`, `tag` set to a `STAGES` name, `meta` holding the single CTA line. The first email is tagged `"Problem Aware"`, the last is tagged `"Offer Aware"`, and stages never go backwards.
 
@@ -350,7 +386,6 @@ Every `ca-*` own quote and external link must record both a public `url` and a `
 - `PAGES`: overview plus all 34 content pages as `{ id, area, file, dataFile, title, question }` in table order.
 - `STAGES`: the 5 awareness stages in order.
 - `POST_FORMATS`: the six social post formats, `[{ id, title, parts }]` (the 7-Question format also has its 7 `outline` questions).
-- `LANDING_SECTIONS`: the sales page outline, `[{ id, title, prompt }]` in framework order; `landing.html` marks each section `data-ppd="<id>"`.
 - `CREDIT`: `{ href, text }` for the site footer credit (rendered once on every site page, omitted on `landing.html`).
 - `MapStore`: state container class for `overviewData`, `marketingData`, `pages`, and cross-page quote lookup.
 - `EmpathySite`: renderer class; `new EmpathySite(store, {}).render(id)` returns the complete HTML body for page `id`, including the left sidebar nav (Overview, then the four area groups as collapsible `<details>` with only the current page's group open, `aria-current="page"` on the current link, the same links on every page with no duplicates) and the narrow-screen Menu button that opens it as a drawer and the single unchanged footer credit.

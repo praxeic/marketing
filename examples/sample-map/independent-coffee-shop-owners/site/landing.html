@@ -5,218 +5,192 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Now you can know every Monday that your coffee shop is OK and can pay you, even if the books only get done after close · Weekly Shop Check (fictional sample business)</title>
   <link rel="icon" href="data:,">
-  <style>:root{--ink:#0c1015;--ink-2:#334155;--muted:#64748b;--paper:#ffffff;--bg:#f6f7f8;--line:#e1e3e5;--lime:#ccf541;--lime-soft:#f3fccf;--radius:14px;--font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--display:"Archivo","Helvetica Neue",Arial,system-ui,sans-serif}
+  <style>:root{--ink:#0c1015;--ink-2:#334155;--muted:#64748b;--paper:#ffffff;--bg:#f8f9fa;--line:#e2e5e9;--lime:#ccf541;--lime-soft:#f3fccf;--font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--display:"Archivo","Helvetica Neue",Arial,system-ui,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--font);overflow-x:clip}
-.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.7 var(--font);overflow-x:clip}
+.letter-wrap{max-width:680px;margin:0 auto;padding:56px 22px 72px}
 a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:3px;text-underline-offset:3px}
 a:hover{background:var(--lime-soft)}
 a:focus-visible,input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
-.hero{background:var(--paper);border-bottom:1px solid var(--line);padding:56px 0 48px}
-.kicker,.label{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-h1{font-family:var(--display);font-size:clamp(30px,6vw,48px);line-height:1.1;letter-spacing:-.03em;margin:10px 0 16px;overflow-wrap:anywhere}
-h2{font-family:var(--display);font-size:clamp(22px,4vw,28px);line-height:1.2;letter-spacing:-.02em;margin:0 0 14px;overflow-wrap:anywhere}
-h3{font-size:18px;line-height:1.35;margin:0 0 6px;overflow-wrap:anywhere}
-.subhead{font-size:19px;color:var(--ink-2);margin:0 0 24px;max-width:640px;overflow-wrap:anywhere}
-.btn{display:inline-block;background:var(--lime);color:var(--ink);text-decoration:none;font-weight:700;font-size:16px;padding:12px 22px;border-radius:999px;border:1px solid var(--ink);cursor:pointer}
-.btn:hover{background:#bfe92f}
-main{padding:28px 0 48px}
-.section{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin:18px 0;overflow-wrap:anywhere}
-.section p{margin:0 0 12px}
-.section p:last-child{margin-bottom:0}
-.proof-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px;margin-top:12px}
-.quote{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0}
-.quote blockquote{margin:0 0 8px;font-size:16px;line-height:1.55}
-.quote blockquote::before{content:"\201C"}
-.quote blockquote::after{content:"\201D"}
-.quote cite{display:block;font-style:normal;font-size:13px;font-weight:600;color:var(--muted)}
-.objection{padding:14px 0;border-top:1px solid var(--line)}
-.objection:first-of-type{border-top:0;padding-top:4px}
-.offer-box{background:var(--paper);border:2px solid var(--ink)}
-.cta-box{background:var(--lime-soft);border-color:#dcef9c}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;list-style:none;margin:16px 0 22px;padding:0;counter-reset:step}
-.steps li{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px;counter-increment:step}
-.steps li::before{content:"Step " counter(step);display:block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
-form{display:grid;gap:14px;margin-top:14px}
-.field{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:600}
-.field input,.field textarea{width:100%;font:inherit;font-weight:400;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
-.confirm-before-publishing{background:#fffbeb;border-bottom:2px dashed #f59e0b;padding:0 3px;border-radius:3px}
-.connect-note{margin-top:18px;padding:12px 14px;border-radius:10px;background:#fffbeb;border:1px solid #fde68a;border-left:4px solid #f59e0b;font-size:14px;color:var(--ink-2)}
-.asset-placeholder{margin:12px 0;padding:14px;border:2px dashed var(--line);border-radius:10px;background:var(--bg);font-size:14px;color:var(--ink-2)}
-.imagine,.benefits,.features{margin:12px 0 0;padding-left:20px}
-.imagine li,.benefits li,.features li{margin:0 0 8px}
+.letter-head{margin:0 0 32px}
+h1{font-family:var(--display);font-size:clamp(30px,5.5vw,46px);line-height:1.12;letter-spacing:-.03em;margin:0 0 16px;overflow-wrap:anywhere}
+.subhead{font-size:20px;line-height:1.5;color:var(--ink-2);margin:0;overflow-wrap:anywhere}
+h2{font-family:var(--display);font-size:clamp(22px,3.6vw,28px);line-height:1.25;letter-spacing:-.02em;margin:38px 0 14px;overflow-wrap:anywhere}
+h3{font-size:18px;line-height:1.4;margin:0 0 6px;overflow-wrap:anywhere}
+p{margin:0 0 18px;overflow-wrap:anywhere}
+.beat{margin:0}
+.pull-quote{margin:24px 0;padding:4px 0 4px 18px;border-left:3px solid var(--lime);font-size:19px;line-height:1.55;color:var(--ink)}
+.placeholder{margin:24px 0;padding:10px 14px;border-left:3px dashed var(--line);color:var(--muted);font-size:14px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tagline{font-size:20px;font-weight:600;color:var(--ink-2);margin-bottom:14px}
+.perfect-for{margin-top:10px}
+.imagine-line{margin:0 0 14px}
+.benefits,.features{margin:10px 0 24px;padding-left:22px}
+.benefits li,.features li{margin:0 0 12px}
 .aside{color:var(--ink-2)}
-.tagline{font-size:19px;font-weight:600}
-.clarity-box{border:2px solid var(--lime)}
-.stack{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:15px}
-.stack th,.stack td{text-align:left;padding:8px 0;border-bottom:1px solid var(--line)}
-.stack .price,.stack th:last-child{text-align:right;padding-left:12px}
-.stack-line{display:flex;justify-content:space-between;gap:12px;font-weight:600}
-.stack-yours{font-size:19px}
-.letter .signoff{font-style:italic}
-@media (max-width:640px){.wrap{padding:0 16px}.hero{padding:36px 0 32px}.section{padding:18px 16px}.steps{grid-template-columns:1fr}}</style>
+.offer-stack{margin:34px 0;padding:24px 0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.offer-stack h2{margin-top:0}
+.stack{width:100%;border-collapse:collapse;margin:10px 0 14px;font-size:16px}
+.stack th,.stack td{text-align:left;padding:9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.stack .price,.stack th:last-child{text-align:right;padding-left:14px;white-space:nowrap}
+.stack-line{display:flex;justify-content:space-between;gap:12px;font-weight:600;margin:8px 0}
+.stack-yours{font-size:20px;margin-top:12px}
+.cta-row{margin:20px 0 0}
+.btn{display:inline-block;background:var(--lime);color:var(--ink);text-decoration:none;font-weight:700;font-size:17px;padding:13px 26px;border-radius:999px;border:1px solid var(--ink);cursor:pointer}
+.btn:hover{background:#bfe92f}
+.plan-steps{list-style:none;margin:14px 0 24px;padding:0}
+.plan-steps li{margin:0 0 14px;padding-left:0}
+.faq-item{margin:22px 0;padding-top:16px;border-top:1px solid var(--line)}
+.faq-item:first-of-type{border-top:0;padding-top:0}
+.closing-letter{margin-top:38px;padding-top:26px;border-top:1px solid var(--line)}
+.from-desk{font-size:15px;font-weight:700;color:var(--muted);margin-bottom:16px}
+.signoff{margin-top:20px;font-weight:600}
+#get-started{margin-top:24px}
+form{display:grid;gap:14px;margin-top:12px}
+.field{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:600}
+.field input,.field textarea{width:100%;font:inherit;font-weight:400;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+@media (max-width:640px){.letter-wrap{padding:36px 16px 56px}body{font-size:17px}.stack .price,.stack th:last-child{white-space:normal}}</style>
 </head>
 <body>
-  <header class="hero" data-ppd="headline" id="ppd-headline"><div class="wrap">
-    <div class="kicker">Weekly Shop Check (fictional sample business)</div>
-    <h1>Now you can know every Monday that your coffee shop is OK and can pay you, even if the books only get done after close</h1>
-    <p class="subhead">So you can get back the evenings and the coffee you opened for, without another app at the counter or finding out months too late.</p>
-    <a class="btn" href="#get-started">YES! I want my Monday note</a>
-  </div></header>
-  <main class="wrap">
-<section class="section" data-ppd="results" id="ppd-results">
-<h2>What owners got</h2>
-<p><span class="confirm-before-publishing"><strong>Confirm before publishing:</strong> real results from your first shops, written as result, method and timeframe. Leave this section out until you have them.</span></p>
-</section>
-<section class="section" data-ppd="pain" id="ppd-pain">
-<h2>Some months you are swarmed. Others you are struggling to pay yourself.</h2>
-<p>You opened the shop for the coffee, the regulars and the little drinks you love making. Somewhere along the way you also became the janitor, the scheduler and the bookkeeper, and the books only get done after close.</p>
-<p>Then the slow months come. You are watching the money closely now, but the reports tell you what already happened. By the time it is clear, you have stopped paying yourself, the savings are thinner, and the evenings that were supposed to be family time are spent on spreadsheets.</p>
-</section>
-<section class="section" data-ppd="desire" id="ppd-desire">
-<h2>What you actually want</h2>
-<p>You want to unlock the door knowing the shop is OK. Making the little drinks you love, hosting the regulars, and going home to family time that is actually family time. Not a dashboard. One plain answer.</p>
-</section>
-<section class="section" data-ppd="proof" id="ppd-proof">
-<h2>In their own words</h2>
-<div class="proof-grid"><figure class="quote"><blockquote>Some months I’d be swarmed, others I’d be struggling to pay myself.</blockquote><cite>Reddit r/smallbusiness</cite></figure>
-<figure class="quote"><blockquote>By the fall I could see the numbers weren’t picking up where they needed to. So, my wife and I got off our payroll.</blockquote><cite>Owner essay, Green Joe Coffee School blog</cite></figure>
-<figure class="quote"><blockquote>I have worked more hours than the rest of the staff combined. I have gotten up before the sun 309 of the last 314 days.</blockquote><cite>Owner Facebook post quoted by KROC (Rochester MN)</cite></figure>
-<figure class="quote"><blockquote>Wife works in the evening. Husband in the morning. When is family time?</blockquote><cite>Owner essay, Green Joe Coffee School blog</cite></figure>
-<figure class="quote"><blockquote>I love the coffee shop. I love creating fun little drinks. I love baking sweet treats. I love hosting.</blockquote><cite>Owner Facebook post quoted by KROC (Rochester MN)</cite></figure></div>
-<div class="asset-placeholder" data-placeholder="TESTIMONIAL"><strong>[TESTIMONIAL]</strong> Add a real customer&#39;s words here, with their permission, before you publish.</div>
-</section>
-<section class="section" data-ppd="cost" id="ppd-cost">
-<h2>You shouldn&#39;t have to choose between keeping the shop open and paying yourself</h2>
-<p>When the numbers arrive late, the cost lands on you first. Owners take themselves off payroll, borrow to get through the winter, and work more hours than the rest of the staff combined.</p>
-<p>Every month you wait for the real picture is another month the shop may not be covering you. <span class="confirm-before-publishing"><strong>Confirm before publishing:</strong> one real figure you can source about how late owners usually see a slow season, or leave it out</span></p>
-</section>
-<section class="section" data-ppd="empathy" id="ppd-empathy">
-<h2>You should not need to be a bookkeeper to know where you stand</h2>
-<p>At Weekly Shop Check, we believe the owner who opened for the coffee deserves a plain answer every week, not a pile of reports.</p>
-<p><span class="confirm-before-publishing"><strong>Confirm before publishing:</strong> what earns you the right to help, in your own true words, for example the years you spent running or advising a coffee shop</span></p>
-</section>
-<section class="section" data-ppd="gap" id="ppd-gap">
-
-<p>Ask most owners how to get on top of the numbers and they will tell you to read your POS reports, or wait for your accountant at year end.</p>
-<p>The reality is that you cannot see a slow month coming from reports that only tell you what already happened. Your POS records sales; it does not tell you whether last week covered your own pay after payroll and bills. And most tools that promise more were built for restaurant groups, not one shop.</p>
-<p>If you have been doing the books after close and still feel behind, it is not your fault. You were handed tools made for someone else. You are not alone.</p>
-</section>
-<section class="section" data-ppd="usp" id="ppd-usp">
-<h2>There&#39;s a better way</h2>
-<p>Unlike reports you have to decode, the Monday note works because it reads the POS and payroll you already use, read-only, and answers in plain words: is the shop OK, did last week cover your own pay, and the one thing to watch.</p>
-<ul class="imagine"><li>Imagine dramatically reducing the evenings you spend on spreadsheets.</li><li>Imagine seeing a slow stretch while there is still time to act.</li><li>Imagine never having to find out in the fall that the shop stopped paying you in spring again.</li></ul>
-</section>
-<section class="section clarity-box" data-ppd="clarity" id="ppd-clarity">
+  <main class="letter-wrap">
+    <header class="letter-head" data-beat="headline">
+      <h1>Now you can know every Monday that your coffee shop is OK and can pay you, even if the books only get done after close</h1>
+      <p class="subhead">So that you can get back the evenings and the coffee you opened for, without another app at the counter or finding out months too late.</p>
+    </header>
+<div class="beat" data-beat="opener">
+<p>[Owner result]</p>
+<p>You did not open a coffee shop to spend your evenings hunched over spreadsheets after close. You opened it for the regulars and the craft. As one shop owner put it: &quot;I love creating fun little drinks. I love baking sweet treats. I love hosting.&quot;</p>
+<p>Then the week gets away from you. Suddenly you wear every hat in the building: &quot;owner, janitor, bookkeeper, marketer, barista&quot;. By Friday night, &quot;The inventory. The employee schedule. Roasting. All of it was just tiring.&quot; And the heaviest part is not knowing where the money really stands. Another owner said it plainly: &quot;Some months I&#39;d be swarmed, others I&#39;d be struggling to pay myself.&quot;</p>
+<p>What you really want is simple. You want to open the front door knowing the shop is healthy, make the drinks you love, and go home to an evening that actually belongs to your family.</p>
+<blockquote class="pull-quote">By the fall I could see the numbers weren&#39;t picking up where they needed to. So, my wife and I got off our payroll.</blockquote>
+<blockquote class="pull-quote">Wife works in the evening. Husband in the morning. When is family time?</blockquote>
+</div>
+<p class="placeholder" data-placeholder="TESTIMONIAL">[TESTIMONIAL]</p>
+<div class="beat" data-beat="cost">
+<h2>You shouldn&#39;t have to choose between keeping the shop open and paying yourself.</h2>
+<p>[Your stat]</p>
+<p>When the real picture arrives late, the cost lands on you first. Owners tell the same story over and over. They &quot;worked more hours than the rest of the staff combined.&quot; They &quot;borrowed $9k in hopes of getting us through the winter and into the summer.&quot; One owner summed up how fast a dream can sour: &quot;It&#39;s a special type of purgatory to come to loathe your dream because it has taken your life.&quot;</p>
+<p>Every month you wait for a straight answer is another month the shop can quietly stop covering your own pay.</p>
+</div>
+<div class="beat" data-beat="market-gap">
+<p>At Weekly Shop Check, we believe the owner who opened for the coffee deserves one plain answer every week, not a second shift of bookkeeping. [Your experience]</p>
+<p>Ask most people how to stay on top of your numbers and they will tell you to read your POS reports, or wait for your accountant at year end.</p>
+<p>That advice sounds reasonable until you live it. Your POS is built to ring up cups, not to tell you whether last week covered your own pay after payroll and bills. One cafe owner reviewing their dashboard wrote that &quot;you are supposed to infer or intuit what the smaller lines are.&quot; Another relied on their payroll tool only to get stuck having to &quot;pay late fees as well as pay my old accountant to file for me.&quot; And most back-office tools that promise more were built for multi-location restaurant groups, not one independent shop.</p>
+<p>If you have been doing the books after close and still feel like you are guessing, it is not your fault. You were handed tools built for someone else.</p>
+</div>
+<div class="beat" data-beat="better-way">
+<h2>There&#39;s a better way.</h2>
+<p>Unlike reports you have to decode or year-end summaries that show up months after a slow stretch began, The Monday note reads the POS and payroll you already use, read-only, and sends you one plain-words note every Monday morning. Three clear answers: is the shop OK, did last week cover your own pay, and the one thing to watch this week.</p>
+<p class="imagine-line">Imagine closing the shop and actually going home, with no spreadsheets waiting on the kitchen table.</p>
+<p class="imagine-line">Imagine seeing a slow stretch early enough to adjust hours and orders, instead of saying &quot;I knew the winter months would be slow, but I didn&#39;t realize how slow.&quot;</p>
+<p class="imagine-line">Imagine opening the door on Monday morning knowing the shop covered payroll, the bills, and you.</p>
+</div>
+<div class="beat" data-beat="clarity">
 <h2>The Monday note</h2>
 <p class="tagline">Know every Monday whether your shop is OK and can pay you.</p>
-<p>The Monday note is a plain-words weekly note for independent coffee shop owners that want to know the shop is paying them without becoming the bookkeeper.</p>
-<p class="perfect-for"><strong>Perfect for</strong> one-shop owners, owners who do the books after close, anyone heading into a slow season</p>
-</section>
-<section class="section" data-ppd="benefits" id="ppd-benefits">
-<h2>You'll be able to:</h2>
-<ul class="benefits"><li>Find out every Monday whether last week covered your own pay <span class="aside">(so you can stop finding out months too late)</span></li>
-<li>See the one thing to watch this week <span class="aside">(without decoding a chart)</span></li>
-<li>Spot a slow stretch early <span class="aside">(so you can adjust hours and orders while it still helps)</span></li>
+<p>The Monday note is a plain-words weekly check built for independent coffee shop owners who want to know the shop is paying them without becoming the bookkeeper.</p>
+<p class="perfect-for"><strong>Perfect for</strong> one-shop coffee owners, owners who do the books after close, and anyone heading into a slow season.</p>
+</div>
+<div class="beat" data-beat="benefits">
+<p><strong>You&#39;ll be able to:</strong></p>
+<ul class="benefits"><li>See every Monday whether last week covered your own pay <span class="aside">(so you can stop finding out months too late)</span></li>
+<li>Spot the one thing to watch this week <span class="aside">(without decoding a chart)</span></li>
+<li>Catch a slow stretch early <span class="aside">(so you can adjust hours and orders while it still helps)</span></li>
+<li>Keep your counter untouched during a rush <span class="aside">(without another app slowing down the line)</span></li>
 <li>Get your evenings back <span class="aside">(so family time is actually family time)</span></li></ul>
-</section>
-<section class="section offer-box" data-ppd="offer-1" id="ppd-offer-1">
-<div class="asset-placeholder" data-placeholder="IMAGE"><strong>[IMAGE]</strong> Add a real photo: the place, the feeling, and your product in it.</div>
-<h2>Everything in the Monday note</h2>
-<table class="stack"><thead><tr><th scope="col">What you get</th><th scope="col">Elsewhere</th></tr></thead><tbody><tr><td>The weekly is-the-shop-OK answer</td><td class="price"><span class="confirm-before-publishing"><strong>Confirm before publishing:</strong> what owners pay elsewhere for this, for example a bookkeeper</span></td></tr>
-<tr><td>The pay-yourself line after payroll and bills</td><td class="price"><span class="confirm-before-publishing"><strong>Confirm before publishing:</strong> a comparable price you can source</span></td></tr>
-<tr><td>The one thing to watch this week</td><td class="price"><span class="confirm-before-publishing"><strong>Confirm before publishing:</strong> a comparable price you can source</span></td></tr></tbody></table>
-<p class="stack-line"><span>Competitor's price</span> <span><span class="confirm-before-publishing"><strong>Confirm before publishing:</strong> the total of the comparable prices</span></span></p>
-<p class="stack-line stack-yours"><span>Your price</span> <span><span class="confirm-before-publishing"><strong>Confirm before publishing:</strong> your price</span></span></p>
-<a class="btn" href="#get-started">YES! I want my Monday note</a>
-
-</section>
-<section class="section" data-ppd="features" id="ppd-features">
-<h2>What&#39;s inside</h2>
-<div class="asset-placeholder" data-placeholder="DEMONSTRATION VIDEO"><strong>[DEMONSTRATION VIDEO]</strong> Add a short video that shows the product working.</div>
-<ul class="features"><li><h3>Read-only connection</h3><p>Reads your POS and payroll read-only, so nothing changes at the counter during a rush.</p></li>
-<li><h3>Three plain answers</h3><p>Is the shop OK, did last week cover your own pay, and the one thing to watch.</p></li>
-<li><h3>Every Monday</h3><p>One plain-words note before the week starts.</p></li></ul>
-<p class="result">At the end of each week you&#39;ll have one clear answer about where the shop stands.</p>
-</section>
-<section class="section" data-ppd="plan" id="ppd-plan">
-<h2>When you join, here&#39;s what happens</h2>
-<ol class="steps"><li>Tell us about your shop in the short form below.</li><li>Connect your POS and payroll read-only in one short setup call.</li><li>Read your first Monday note with your morning coffee.</li></ol>
-</section>
-<section class="section offer-box" data-ppd="offer-2" id="ppd-offer-2">
-
-<h2>Everything in the Monday note</h2>
-<table class="stack"><thead><tr><th scope="col">What you get</th><th scope="col">Elsewhere</th></tr></thead><tbody><tr><td>The weekly is-the-shop-OK answer</td><td class="price"><span class="confirm-before-publishing"><strong>Confirm before publishing:</strong> what owners pay elsewhere for this, for example a bookkeeper</span></td></tr>
-<tr><td>The pay-yourself line after payroll and bills</td><td class="price"><span class="confirm-before-publishing"><strong>Confirm before publishing:</strong> a comparable price you can source</span></td></tr>
-<tr><td>The one thing to watch this week</td><td class="price"><span class="confirm-before-publishing"><strong>Confirm before publishing:</strong> a comparable price you can source</span></td></tr></tbody></table>
-<p class="stack-line"><span>Competitor's price</span> <span><span class="confirm-before-publishing"><strong>Confirm before publishing:</strong> the total of the comparable prices</span></span></p>
-<p class="stack-line stack-yours"><span>Your price</span> <span><span class="confirm-before-publishing"><strong>Confirm before publishing:</strong> your price</span></span></p>
-<a class="btn" href="#get-started">YES! I want my Monday note</a>
-
-</section>
-<section class="section" data-ppd="guarantee" id="ppd-guarantee">
-<h2>Our promise</h2>
-<p><span class="confirm-before-publishing"><strong>Confirm before publishing:</strong> the risk reversal you will honour, for example a first few weeks to try it and stop with nothing owed</span></p>
-</section>
-<section class="section" data-ppd="testimonial" id="ppd-testimonial">
-<div class="asset-placeholder" data-placeholder="TESTIMONIAL"><strong>[TESTIMONIAL]</strong> Add a real customer&#39;s words here, with their permission, before you publish.</div>
-</section>
-<section class="section" data-ppd="urgency" id="ppd-urgency">
-<h2>Why now</h2>
-<p>The slow months are when a late answer costs the most. <span class="confirm-before-publishing"><strong>Confirm before publishing:</strong> any real limit, for example a small first group of shops you can set up this season. Leave this out if there is no real limit.</span></p>
-</section>
-<section class="section" data-ppd="faq" id="ppd-faq">
-<h2>Frequently asked questions</h2>
-<div class="objection">
+</div>
+<div class="beat" data-beat="offer-1">
+<p class="placeholder" data-placeholder="IMAGE">[IMAGE]</p>
+<div class="offer-stack">
+<h2>Everything in The Monday note</h2>
+<table class="stack"><thead><tr><th scope="col">Included</th><th scope="col">What others charge</th></tr></thead><tbody><tr><td>The weekly is-the-shop-OK answer</td><td class="price">[What others charge]</td></tr>
+<tr><td>The pay-yourself line after payroll and bills</td><td class="price">[What others charge]</td></tr>
+<tr><td>The one thing to watch this week</td><td class="price">[What others charge]</td></tr></tbody></table>
+<p class="stack-line"><span>What others charge</span> <span>[What others charge]</span></p>
+<p class="stack-line stack-yours"><span>Your price</span> <span>[Your price]</span></p>
+<p class="cta-row"><a class="btn" href="#get-started">YES! I want my Monday note</a></p>
+</div>
+</div>
+<div class="beat" data-beat="features">
+<h2>What lands in your inbox every Monday</h2>
+<p class="placeholder" data-placeholder="DEMONSTRATION VIDEO">[DEMONSTRATION VIDEO]</p>
+<ul class="features"><li><strong>Read-only connection.</strong> Connects read-only to the POS and payroll you already use, so nothing changes at the counter while &quot;you have to keep the line moving.&quot;</li>
+<li><strong>Three plain answers.</strong> Is the shop OK, did last week cover your own pay, and the one thing to watch this week.</li>
+<li><strong>Monday morning rhythm.</strong> Arrives before the week starts, built for owners &quot;who have little time and can&#39;t afford hire staff to help resolve even small issues.&quot;</li></ul>
+<p>At the end of each week you&#39;ll have one plain answer about where your shop stands.</p>
+</div>
+<div class="beat" data-beat="plan">
+<h2>Here is how it works</h2>
+<ol class="plan-steps"><li><strong>Step 1:</strong> Fill out the short form below and tell us which POS and payroll you use.</li>
+<li><strong>Step 2:</strong> Connect your tools read-only on one short setup call, with nothing new for your baristas to touch.</li>
+<li><strong>Step 3:</strong> Read your first Monday note with your morning coffee.</li></ol>
+</div>
+<div class="beat" data-beat="offer-2">
+<div class="offer-stack">
+<h2>Everything in The Monday note</h2>
+<table class="stack"><thead><tr><th scope="col">Included</th><th scope="col">What others charge</th></tr></thead><tbody><tr><td>The weekly is-the-shop-OK answer</td><td class="price">[What others charge]</td></tr>
+<tr><td>The pay-yourself line after payroll and bills</td><td class="price">[What others charge]</td></tr>
+<tr><td>The one thing to watch this week</td><td class="price">[What others charge]</td></tr></tbody></table>
+<p class="stack-line"><span>What others charge</span> <span>[What others charge]</span></p>
+<p class="stack-line stack-yours"><span>Your price</span> <span>[Your price]</span></p>
+<p class="cta-row"><a class="btn" href="#get-started">YES! I want my Monday note</a></p>
+</div>
+</div>
+<div class="beat" data-beat="guarantee">
+<p>[Your guarantee]</p>
+</div>
+<p class="placeholder" data-placeholder="TESTIMONIAL">[TESTIMONIAL]</p>
+<div class="beat" data-beat="urgency">
+<p>The slow months are when a late answer costs the most. [Your real limit, if any]</p>
+</div>
+<div class="beat" data-beat="faq">
+<h2>Common questions</h2>
+<div class="faq-item">
   <h3>My accountant already does my books.</h3>
-  <p>Keep your accountant. The Monday note is not bookkeeping or tax work; it is a weekly early read so the slow season and the year-end file hold no surprises.</p>
+  <p>Keep your accountant. The Monday note is not bookkeeping or tax filing. It is a weekly early read so the slow season and the year-end file hold no surprises.</p>
 </div>
-<div class="objection">
+<div class="faq-item">
   <h3>My POS already has reports.</h3>
-  <p>Your POS is great at recording sales. The note answers the question it does not: after payroll and this week&#39;s bills, was there money left for you? In one plain sentence, not a chart you have to decode.</p>
+  <p>Your POS is great at recording sales. The note answers the question it does not: after payroll and this week&#39;s bills, was there money left for you? In plain words, not a chart where &quot;you are supposed to infer or intuit what the smaller lines are.&quot;</p>
 </div>
-<div class="objection">
-  <h3>Isn&#39;t this the kind of software built for restaurant groups?</h3>
-  <p>No. It is built for one coffee shop and the tools it already uses. There is no multi-location dashboard and no sales demo to sit through.</p>
+<div class="faq-item">
+  <h3>Isn&#39;t this built for restaurant groups?</h3>
+  <p>No. It is built for one independent coffee shop and the tools it already uses. There is no multi-location dashboard and no long sales demo to sit through.</p>
 </div>
-<div class="objection">
-  <h3>I don&#39;t want another app to learn or another contract.</h3>
-  <p>There is no app at the counter. It connects read-only, so nothing changes during a rush. <span class="confirm-before-publishing"><strong>Confirm before publishing:</strong> no contract, and you can disconnect anytime.</span></p>
+<div class="faq-item">
+  <h3>Will this slow down our counter or lock me in?</h3>
+  <p>There is no app at the counter, and nothing on the iPad to break when &quot;the POS system wasn&#39;t ready to operate on the updated version.&quot; It connects read-only in the background. [Your contract terms]</p>
 </div>
-</section>
-<section class="section letter" data-ppd="letter" id="ppd-letter">
-<p class="kicker">From the desk of <span class="confirm-before-publishing"><strong>Confirm before publishing:</strong> your name, your city</span></p>
-<p>Are you ready? Here&#39;s the truth: you did not open a coffee shop to become a bookkeeper. You opened it for the coffee, the regulars and the drinks you love making.</p>
-<p>Every month the numbers arrive late is another month the shop may be quietly not paying you. The slow season does not wait for year end.</p>
-<p>If you are ready to know where you stand every Monday, the form below is short.</p>
-<p class="signoff"><span class="confirm-before-publishing"><strong>Confirm before publishing:</strong> your name, your title</span></p>
-</section>
-<section class="section" data-ppd="testimonials" id="ppd-testimonials">
-<div class="asset-placeholder" data-placeholder="TESTIMONIAL SECTION"><strong>[TESTIMONIAL SECTION]</strong> Add the full set of real customer words here once you have them.</div>
-</section>
-<section class="section offer-box cta-box" data-ppd="offer-final" id="ppd-offer-final">
-
-<h2>Everything in the Monday note</h2>
-<table class="stack"><thead><tr><th scope="col">What you get</th><th scope="col">Elsewhere</th></tr></thead><tbody><tr><td>The weekly is-the-shop-OK answer</td><td class="price"><span class="confirm-before-publishing"><strong>Confirm before publishing:</strong> what owners pay elsewhere for this, for example a bookkeeper</span></td></tr>
-<tr><td>The pay-yourself line after payroll and bills</td><td class="price"><span class="confirm-before-publishing"><strong>Confirm before publishing:</strong> a comparable price you can source</span></td></tr>
-<tr><td>The one thing to watch this week</td><td class="price"><span class="confirm-before-publishing"><strong>Confirm before publishing:</strong> a comparable price you can source</span></td></tr></tbody></table>
-<p class="stack-line"><span>Competitor's price</span> <span><span class="confirm-before-publishing"><strong>Confirm before publishing:</strong> the total of the comparable prices</span></span></p>
-<p class="stack-line stack-yours"><span>Your price</span> <span><span class="confirm-before-publishing"><strong>Confirm before publishing:</strong> your price</span></span></p>
-
+</div>
+<div class="beat closing-letter" data-beat="letter">
+<p class="from-desk">From the desk of [Your name], [Your city]</p>
+<p>You did not open your coffee shop to become a bookkeeper. You opened it for the coffee, the regulars, and the little drinks you love making.</p>
+<p>Every month the numbers show up late is another month the shop can quietly stop paying you. The slow season does not wait for year end.</p>
+<p>If you are ready to know where you stand every Monday morning, the form below takes a minute.</p>
+<p class="signoff">[Your name], [Your title]</p>
+</div>
+<p class="placeholder" data-placeholder="TESTIMONIAL SECTION">[TESTIMONIAL SECTION]</p>
+<div class="beat" data-beat="offer-final">
+<div class="offer-stack">
+<h2>Everything in The Monday note</h2>
+<table class="stack"><thead><tr><th scope="col">Included</th><th scope="col">What others charge</th></tr></thead><tbody><tr><td>The weekly is-the-shop-OK answer</td><td class="price">[What others charge]</td></tr>
+<tr><td>The pay-yourself line after payroll and bills</td><td class="price">[What others charge]</td></tr>
+<tr><td>The one thing to watch this week</td><td class="price">[What others charge]</td></tr></tbody></table>
+<p class="stack-line"><span>What others charge</span> <span>[What others charge]</span></p>
+<p class="stack-line stack-yours"><span>Your price</span> <span>[Your price]</span></p>
 <div id="get-started">
-  <!-- HOW TO CONNECT THIS FORM: Connect this form before publishing: point the form action attribute to your form handler or email tool, send one test submission, replace the fictional business name, then delete this Before you publish note. -->
+  <!-- HOW TO CONNECT THIS FORM: Connect this form before publishing: set the form action attribute to your form handler or email tool, send one test submission, and replace the fictional business name. -->
   <form method="post">
     <label class="field" for="field-1"><span>Your name</span><input id="field-1" name="name" type="text"></label>
 <label class="field" for="field-2"><span>Your shop</span><input id="field-2" name="shop" type="text"></label>
 <label class="field" for="field-3"><span>Email address</span><input id="field-3" name="email" type="email"></label>
 <label class="field" for="field-4"><span>Which POS and payroll do you use?</span><input id="field-4" name="tools" type="text"></label>
 <label class="field" for="field-5"><span>Anything we should know?</span><textarea id="field-5" name="message" rows="4"></textarea></label>
-    <div><button class="btn" type="submit">YES! I want my Monday note</button></div>
+    <div class="cta-row"><button class="btn" type="submit">YES! I want my Monday note</button></div>
   </form>
-  <aside class="connect-note"><strong>Before you publish:</strong> Connect this form before publishing: point the form action attribute to your form handler or email tool, send one test submission, replace the fictional business name, then delete this Before you publish note.</aside>
 </div>
-</section>
+</div>
+</div>
   </main>
 </body>
 </html>
