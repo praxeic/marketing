@@ -234,5 +234,32 @@ EmpathyMap.page({
   "notes": [
     "14 own verbatim quotes from 11 distinct speakers across Apple App Store (Square, Clover, Shopify POS, QuickBooks GoPayment, 7shifts), Trustpilot (Square US, Toast), and Hacker News.",
     "All 14 quotes re-verified verbatim on 2026-12-27."
-  ]
+  ],
+    "ownerView": {
+      "text": "You said they hate bookkeeping, and that the software they have is built for restaurants with an office manager.",
+      "answerKeys": [
+        "know",
+        "obstacle",
+        "offer"
+      ]
+    },
+    "competitorView": {
+      "text": "Competitors attack errors and separate systems: miscoded invoices and duplicates (ca-04 Q07), accounting tools that have to sync (ca-04 Q06), and an accountant who cannot keep up (ca-01 Q05).",
+      "quoteRefs": [
+        "ca-04 Q07",
+        "ca-04 Q06",
+        "ca-01 Q05"
+      ],
+      "flag": ""
+    },
+    "confirmation": {
+      "competitors": {
+        "verdict": "mixed",
+        "text": "Competitors confirm the audience hates accountants who fail to deliver and tools that make errors, but none mentions frozen funds or updates that break the counter in a rush."
+      },
+      "owner": {
+        "verdict": "partial",
+        "text": "Software built for someone else matches the audience; the hate they voice most is broken tools during a rush and no human to call, not bookkeeping itself."
+      }
+    }
 });

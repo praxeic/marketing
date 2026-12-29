@@ -1,5 +1,5 @@
 /* Empathy Map local website. Works from file:// with no server, no network and no dependencies.
-   Load order on every page: assets/site.js, data/map.js, data/marketing.js, then data/<id>.js in table order. */
+   Every page shell loads only assets/site.js; site.js then adds data/map.js, data/marketing.js, data/owner.js and every data/<id>.js itself. */
 (function (root) {
   'use strict';
 
@@ -12,13 +12,20 @@
   ];
 
   // Who is speaking in a quote. Buyer's Journey and Offer evidence: buyer or prospect only. Competitive Analysis may also use competitor.
-  const VOICES = ['buyer', 'prospect', 'competitor'];
+  // The Customer avatar (av-01) may also quote "data": a verbatim line from a cited public source (official statistics, a trade body, a licensing body).
+  const VOICES = ['buyer', 'prospect', 'competitor', 'data'];
+
+  // The Customer avatar sits on its own, as a top-level sidebar link right under Overview (not inside a collapsible group).
+  const TOP_AREAS = [
+    { id: 'av', title: 'Customer avatar' }
+  ];
 
   const AREAS = [
     { id: 'bj', title: "Buyer's Journey" },
     { id: 'ca', title: 'Competitive Analysis' },
     { id: 'offer', title: 'Offer' },
-    { id: 'copy', title: 'Marketing Copy' }
+    { id: 'copy', title: 'Marketing Copy' },
+    { id: 'social', title: 'Social Media' }
   ];
 
   // Social post formats for the week of posts. Each post lists its parts in exactly this order.
@@ -34,6 +41,7 @@
 
   const PAGES = [
     { id: 'overview', area: '', file: 'index.html', dataFile: 'data/map.js', title: 'Overview', question: '' },
+    { id: 'av-01', area: 'av', file: 'avatar.html', dataFile: 'data/av-01.js', title: 'Customer avatar', question: 'Who exactly is this buyer: profile, personality, money, who else decides, and what stops them buying?' },
     { id: 'bj-01', area: 'bj', file: 'bj-01-audience.html', dataFile: 'data/bj-01.js', title: 'Audience profile', question: 'Who are they: demographic, geographic, psychographic and financial?' },
     { id: 'bj-02', area: 'bj', file: 'bj-02-surface-desire.html', dataFile: 'data/bj-02.js', title: 'Surface desire', question: 'What do they say they want?' },
     { id: 'bj-03', area: 'bj', file: 'bj-03-who-they-become.html', dataFile: 'data/bj-03.js', title: 'Who they want to become', question: 'Who do they want to become, and how would that feel?' },
@@ -67,7 +75,61 @@
     { id: 'mc-story-ads', area: 'copy', file: 'copy-story-ads.html', dataFile: 'data/mc-story-ads.js', title: 'Story ads funnel', question: 'Which story ads move them from cold to hot?' },
     { id: 'mc-landing', area: 'copy', file: 'copy-landing.html', dataFile: 'data/mc-landing.js', title: 'Sales page', question: 'How does the page turn a visitor into a lead?' },
     { id: 'mc-posts', area: 'copy', file: 'copy-posts.html', dataFile: 'data/mc-posts.js', title: 'A week of posts', question: 'What seven posts, one per format, speak to them?' },
-    { id: 'mc-emails', area: 'copy', file: 'copy-emails.html', dataFile: 'data/mc-emails.js', title: 'Welcome emails', question: 'How do we move a new contact from Problem Aware to Offer Aware?' }
+    { id: 'mc-emails', area: 'copy', file: 'copy-emails.html', dataFile: 'data/mc-emails.js', title: 'Welcome emails', question: 'How do we move a new contact from Problem Aware to Offer Aware?' },
+    { id: 'sm-strategy', area: 'social', file: 'social-strategy.html', dataFile: 'data/sm-strategy.js', title: 'Social strategy', question: 'How do we turn organic social into booked appointments?' },
+    { id: 'sm-places', area: 'social', file: 'social-places.html', dataFile: 'data/sm-places.js', title: 'Where to post', question: 'Where does this audience already gather, and what does each place allow?' },
+    { id: 'sm-group-posts', area: 'social', file: 'social-group-posts.html', dataFile: 'data/sm-group-posts.js', title: 'Group posts', question: 'Which booster and value posts earn trust in the groups?' },
+    { id: 'sm-profile-posts', area: 'social', file: 'social-profile-posts.html', dataFile: 'data/sm-profile-posts.js', title: 'Profile posts', question: 'Which solution, results and offer posts go on your personal profile?' },
+    { id: 'sm-scripts', area: 'social', file: 'social-scripts.html', dataFile: 'data/sm-scripts.js', title: 'DM and pre-call scripts', question: 'What do you say in messages, from friend request to booked call?' },
+    { id: 'sm-calendar', area: 'social', file: 'social-calendar.html', dataFile: 'data/sm-calendar.js', title: 'Posting calendar', question: 'What do we post, where, and when?' },
+    { id: 'sm-tracker', area: 'social', file: 'social-tracker.html', dataFile: 'data/sm-tracker.js', title: 'Prospecting tracker', question: 'Which posts and places book appointments?' }
+  ];
+
+  // Social Media area: the post kinds each post page holds, group statuses, and the counts the tracker keeps.
+  // sm-strategy, sm-calendar and sm-tracker are the method (source "method"), not evidence.
+  const SOCIAL = {
+    kinds: { 'sm-group-posts': ['booster', 'value'], 'sm-profile-posts': ['solution', 'results', 'offer'], 'sm-scripts': ['friend-request', 'dm-opener', 'booking', 'pre-call'] },
+    labels: { booster: 'Booster', value: 'Value', solution: 'Solution', results: 'Results', offer: 'Offer', 'friend-request': 'Friend request', 'dm-opener': 'DM opener', booking: 'Booking reply', 'pre-call': 'Pre-call message', replies: 'Helpful replies' },
+    statuses: ['Active posting', 'Active commenting', 'Watch only', 'Archived'],
+    counts: [['comments', 'Comments'], ['friendRequests', 'Friend requests'], ['dms', 'DMs'], ['appointments', 'Appointments']],
+    methodPages: ['sm-strategy', 'sm-calendar', 'sm-tracker']
+  };
+
+  // Shared data files every shell gets (besides each page's data/<id>.js). data/owner.js holds the owner interview.
+  const DATA_FILES = ['data/map.js', 'data/marketing.js', 'data/owner.js'];
+
+  // The owner interview, in order. Each answer is the owner's own view: shown on research pages, never used as evidence.
+  const OWNER_KEYS = ['audience', 'know', 'target', 'websites', 'offer', 'obstacle', 'desire'];
+  // Pages with the three perspectives (What you said, What your audience says, What your competitors say) and the confirmation read.
+  const PERSPECTIVE_AREAS = ['av', 'bj'];
+  const VERDICTS = {
+    competitors: { confirm: 'Competitors confirm it', contradict: 'Competitors contradict it', mixed: 'Mixed', silent: 'Competitors are silent' },
+    owner: { match: 'Your view matches', partial: 'Your view partly matches', miss: 'Your view misses', 'not-said': 'You did not say' }
+  };
+
+  // The Customer avatar's required sections, in page order. Lists carry a "likelihood" (high, medium, low) on every item.
+  // "tags" are the exact item tags a list must hold, one item each; "labels" are the exact field labels in order.
+  const LIKELIHOODS = ['high', 'medium', 'low'];
+  const AVATAR_SECTIONS = [
+    { heading: 'Demographics', type: 'fields', labels: ['Age', 'Gender', 'Household', 'Education', 'Role'] },
+    { heading: 'Geographics', type: 'fields', labels: ['Where', 'Setting', 'Local factors'] },
+    { heading: 'Psychographics', type: 'fields', labels: ['Values', 'Beliefs', 'Fears', 'Identity', 'Confidence doing it alone'] },
+    { heading: 'Personality (DISC)', type: 'list', tags: ['D', 'I', 'S', 'C'] },
+    { heading: 'How they talk and decide', type: 'fields', labels: ['How they talk', 'How they decide'] },
+    { heading: 'Financial picture', type: 'fields', labels: ['Gross', 'After payroll or tax', 'After bills', 'Typical budget for this purchase', 'How they pay'] },
+    { heading: 'Money situation', type: 'list', tags: ['struggling', 'tight', 'comfortable', 'wealthy'] },
+    { heading: 'Time situation', type: 'list', tags: ['buried', 'stretched', 'has room'] },
+    { heading: 'Where the money sits', type: 'list', tags: ['cash', 'earmarked', 'credit card', '401k', 'HELOC', 'loan'] },
+    { heading: 'Who else decides', type: 'list', tags: ['solo', 'spouse or partner', 'co-founder or business partner', 'exec team or board', 'finance controller'] },
+    { heading: 'Likely objections', type: 'list', tags: ['Time', 'Finance', 'Decision power', 'Trust'] },
+    { heading: 'Likely trust walls', type: 'list', tags: ['seller', 'company', 'product works', 'works for me', 'price or value', 'past burn', 'support', 'risk', 'self'] },
+    { heading: 'A to B', type: 'fields', labels: ['A: where they are now', 'B: where they want to be', 'The gap as they say it', 'The gap as it really is'] },
+    { heading: 'Buying behaviour', type: 'fields', labels: ['How they research', 'Buying cycle', 'What triggers a purchase', 'What makes them walk away'] },
+    { heading: 'Current alternatives they trust', type: 'list', minItems: 1 },
+    { heading: 'Media and channels', type: 'fields', labels: ['Where they talk', 'What they read, watch or listen to', 'Who they trust for advice'] },
+    { heading: 'Day in the life', type: 'steps', minItems: 3 },
+    { heading: 'Industry avatar', type: 'fields', labels: ['Industry size', 'Typical revenue', 'Typical margins', 'Seasonality', 'Regulation and licensing', 'Tech adoption', 'Trends and threats', 'Typical team size', 'Buying cycle'],
+      household: { type: 'text' } }
   ];
 
   const CREDIT = {
@@ -128,7 +190,20 @@
     static voiceLabel(voice) {
       const v = String(voice || '').trim().toLowerCase();
       if (!VOICES.includes(v)) return '';
-      return `<span class="voice voice-${v}">${v.charAt(0).toUpperCase()}${v.slice(1)} voice</span>`;
+      const text = v === 'data' ? 'Public data' : `${v.charAt(0).toUpperCase()}${v.slice(1)} voice`;
+      return `<span class="voice voice-${v}">${text}</span>`;
+    }
+
+    static likelihood(value) {
+      const v = String(value || '').trim().toLowerCase();
+      if (!LIKELIHOODS.includes(v)) return '';
+      return `<span class="likelihood likelihood-${v}">Likely: ${v}</span>`;
+    }
+
+    static verdict(kind, value) {
+      const v = String(value || '').trim();
+      const label = VERDICTS[kind] && VERDICTS[kind][v];
+      return label ? `<span class="verdict verdict-${v}">${label}</span>` : '';
     }
 
     static badge(flag) {
@@ -143,7 +218,17 @@
     constructor() {
       this.overviewData = {};
       this.marketingData = {};
+      this.ownerData = {};
       this.pages = {};
+    }
+
+    owner(data) {
+      this.ownerData = data && typeof data === 'object' ? data : {};
+    }
+
+    ownerAnswer(key) {
+      const list = Array.isArray(this.ownerData.answers) ? this.ownerData.answers : [];
+      return list.find((a) => a && a.key === String(key)) || null;
     }
 
     overview(data) {
@@ -167,11 +252,11 @@
     }
 
     areaMeta(areaId) {
-      return AREAS.find((a) => a.id === String(areaId)) || null;
+      return AREAS.find((a) => a.id === String(areaId)) || TOP_AREAS.find((a) => a.id === String(areaId)) || null;
     }
 
     commandFor(areaId) {
-      return (areaId === 'bj' || areaId === 'ca') ? '/empathy-map' : '/marketing';
+      return (areaId === 'av' || areaId === 'bj' || areaId === 'ca') ? '/empathy-map' : '/marketing';
     }
 
     ownQuotes(pageId) {
@@ -250,7 +335,7 @@
 
     /** Escapes plain text and turns cross-page (bj-05 Q01) references into links. */
     inline(text) {
-      return Html.text(text).replace(/\b((?:bj|ca|of|mc)-[a-z0-9-]+)\s+(Q\d{1,3})\b/g, (all, pageId, qid) => {
+      return Html.text(text).replace(/\b((?:av|bj|ca|of|mc)-[a-z0-9-]+)\s+(Q\d{1,3})\b/g, (all, pageId, qid) => {
         const page = this.pageById[pageId];
         return page ? `<a class="ref" href="${page.file}#${Html.esc(qid)}">${Html.esc(pageId)} ${Html.esc(qid)}</a>` : all;
       });
@@ -437,7 +522,8 @@
         if (!raw || typeof raw !== 'object') return '';
         const tag = raw.tag ? `<span class="tag">${Html.esc(raw.tag)}</span>` : '';
         const badge = Html.badge(raw.flag);
-        const head = (tag || badge) ? `<div class="list-item-head">${tag}${badge}</div>` : '';
+        const likely = Html.likelihood(raw.likelihood);
+        const head = (tag || likely || badge) ? `<div class="list-item-head">${tag}${likely}${badge}</div>` : '';
         return `<li class="list-item">
   ${head}
   <div class="list-item-body">${this.text.paragraphs(raw.text || '')}</div>
@@ -562,9 +648,10 @@
       return area.title.toUpperCase().replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
-    /** Left sidebar: Overview first, then one collapsible group per area; only the current page's group starts open. */
+    /** Left sidebar: Overview first, then the Customer avatar as its own top link, then one collapsible group per area; only the current page's group starts open. */
     nav(current) {
       const overviewPage = PAGES[0];
+      const topLinks = PAGES.filter((p) => TOP_AREAS.some((a) => a.id === p.area)).map((p) => this.navLink(p, current)).join('');
       const currentPage = PAGES.find((p) => p.id === current);
       const currentArea = currentPage ? currentPage.area : '';
       const groups = AREAS.map((area) => {
@@ -574,7 +661,7 @@
       }).join('\n  ');
       return `<nav class="site-nav" id="site-nav" aria-label="Site navigation">
   <div class="sidebar-head"><span class="sidebar-title">Empathy map</span><button type="button" class="nav-close" data-nav-close aria-label="Close menu">Close</button></div>
-  <div class="nav-overview">${this.navLink(overviewPage, current)}</div>
+  <div class="nav-overview">${this.navLink(overviewPage, current)}${topLinks}</div>
   ${groups}
 </nav>`;
     }
@@ -633,6 +720,7 @@
         pills.push(`<span><b>${totalQuotes.length}</b> ${totalQuotes.length === 1 ? 'quote' : 'quotes'}</span>`);
       }
 
+      const avatarBlock = this.overviewAvatar();
       const areaBlocks = AREAS.map((area) => {
         const areaPages = PAGES.filter((p) => p.area === area.id);
         const areaBuilt = areaPages.filter((p) => Boolean(this.store.getPage(p.id))).length;
@@ -668,9 +756,63 @@
   ${o.intro ? `<p class="lead">${this.text.inline(o.intro)}</p>` : ''}
   <div class="stats">${pills.join('')}</div>
 </section>
+${avatarBlock}
 ${areaBlocks}
 ${method}
 ${gaps}`;
+    }
+
+    /** Overview card for the Customer avatar: its main statement and a link, or how to build it. */
+    overviewAvatar() {
+      return PAGES.filter((p) => TOP_AREAS.some((a) => a.id === p.area)).map((p) => {
+        const data = this.store.getPage(p.id);
+        const stmt = data && data.statement && typeof data.statement === 'object' ? data.statement : null;
+        const body = stmt && stmt.text
+          ? `<p class="area-summary"><span class="overview-stmt">${this.text.inline(stmt.text)}</span> ${Html.badge(stmt.flag)}</p>
+  <a class="action-btn" href="${p.file}">Open the ${Html.esc(p.title.toLowerCase())} →</a>`
+          : `<p class="muted">Not built yet — run <code>${Html.esc(this.store.commandFor(p.area))}</code></p>`;
+        return `<section class="card overview-area overview-avatar" id="area-${Html.esc(p.area)}">
+  <div class="section-head"><h2><a href="${p.file}">${Html.esc(p.title)}</a></h2><span class="muted">${Html.esc(p.question)}</span></div>
+  ${body}
+</section>`;
+      }).join('\n');
+    }
+
+    avatarAnchor(heading) {
+      return `av-${Html.slug(heading)}`;
+    }
+
+    /** Customer avatar body: an at-a-glance summary of the most likely traits, a jump list, then every section with its own anchor. */
+    avatarBody(data, pageId) {
+      const blocks = Array.isArray(data.blocks) ? data.blocks.filter((b) => b && typeof b === 'object') : [];
+      const type = String(data.audienceType || '').trim().toLowerCase();
+      const typeLabel = type === 'household' ? 'Audience: households' : (type === 'business' ? 'Audience: businesses' : '');
+      const glance = AVATAR_SECTIONS.filter((sec) => sec.tags).map((sec) => {
+        const block = blocks.find((b) => b.type === sec.type && b.heading === sec.heading);
+        const items = block && Array.isArray(block.items) ? block.items.filter((i) => i && typeof i === 'object') : [];
+        const likely = items.filter((i) => String(i.likelihood || '').toLowerCase() === 'high');
+        if (!likely.length) return '';
+        return `<div class="field-row">
+  <div class="field-label"><a class="label" href="#${this.avatarAnchor(sec.heading)}">${Html.esc(sec.heading)}</a></div>
+  <div class="field-value glance-tags">${likely.map((i) => `<span class="tag">${Html.esc(i.tag || '')}</span>`).join('')}</div>
+</div>`;
+      }).filter(Boolean).join('\n');
+      const glanceHtml = glance
+        ? `<section class="card avatar-glance" aria-labelledby="glance-heading">
+  <div class="section-head"><h2 id="glance-heading">Most likely, at a glance</h2>${typeLabel ? `<span class="tag">${Html.esc(typeLabel)}</span>` : ''}</div>
+  <div class="fields-list">${glance}</div>
+</section>`
+        : '';
+      const links = blocks.filter((b) => b.heading).map((b) => `<a href="#${this.avatarAnchor(b.heading)}">${Html.esc(b.heading)}</a>`).join('');
+      const toc = links
+        ? `<section class="avatar-toc" aria-label="On this page"><span class="label">On this page</span><div class="avatar-toc-links">${links}</div></section>`
+        : '';
+      const sections = blocks.map((b) => {
+        const html = this.blocks.render(b, pageId);
+        if (!html) return '';
+        return b.heading ? `<div class="avatar-section" id="${this.avatarAnchor(b.heading)}">${html}</div>` : html;
+      }).filter(Boolean).join('\n');
+      return `${glanceHtml}\n${toc}\n${sections}`;
     }
 
     contentPage(id) {
@@ -710,24 +852,86 @@ ${gaps}`;
 
       const exploreHtml = this.exploreSection(data.explore, page.id);
       const notesHtml = this.notesSection(data.notes);
-
-      return `<section class="hero">
+      const head = `<section class="hero">
   <div class="kicker">${Html.esc(kicker)}</div>
   <h1>${Html.esc(page.title)}</h1>
   <p class="page-question">${Html.esc(page.question)}</p>
 </section>
 <section class="main-statement" aria-label="Main statement">
-  <div class="statement-meta"><span class="label">Main statement</span>${Html.badge(stmtObj.flag)}</div>
+  <div class="statement-meta"><span class="label">Main statement</span>${Html.badge(stmtObj.flag)}${data.source === 'method' ? '<span class="badge badge-method">The method, not evidence</span>' : ''}</div>
   <p class="statement-text">${this.text.inline(stmtObj.text || '')}</p>
-</section>
+</section>`;
+
+      // The avatar is read section by section, so its sections come before the evidence they cite.
+      if (page.area === 'av') {
+        return `${head}
+${this.perspectives(data, page.id, `${this.avatarBody(data, page.id)}
+${this.quotes.renderEvidence(page.id, data)}`)}
+${exploreHtml}
+${notesHtml}`;
+      }
+      if (PERSPECTIVE_AREAS.includes(page.area)) {
+        return `${head}
+${this.perspectives(data, page.id, `${this.quotes.renderEvidence(page.id, data)}
+${this.blocks.renderAll(data.blocks, page.id)}`)}
+${exploreHtml}
+${notesHtml}`;
+      }
+
+      return `${head}
 ${this.quotes.renderEvidence(page.id, data)}
 ${landingBar}
 ${page.id === 'mc-landing' ? this.landingChecklist(data.landing) : ''}
 ${page.id === 'mc-landing' ? this.landingTraceability(data.landing, page.id) : ''}
 ${this.blocks.renderAll(data.blocks, page.id)}
 ${page.id === 'mc-posts' ? this.postsSection(data.posts, page.id) : ''}
+${page.area === 'social' ? new SocialRenderer(this.store, this.text).render(page.id, data) : ''}
 ${exploreHtml}
 ${notesHtml}`;
+    }
+
+    /** Wraps a research page's audience content in the three perspectives and the confirmation read. Older pages without them render as before. */
+    perspectives(data, pageId, audienceHtml) {
+      if (!data.ownerView && !data.competitorView && !data.confirmation) return audienceHtml;
+      const notYet = (what) => `<p class="muted">Not added yet. Run <code>/empathy-map</code> to add ${what}.</p>`;
+      const ov = data.ownerView && typeof data.ownerView === 'object' ? data.ownerView : null;
+      const keys = ov && Array.isArray(ov.answerKeys) ? ov.answerKeys : [];
+      const answers = keys.map((k) => this.store.ownerAnswer(k)).filter(Boolean).map((a) => {
+        const said = a.skipped || !String(a.answer || '').trim() ? '<span class="muted">[Skipped]</span>' : Html.esc(a.answer);
+        return `<div class="field-row"><div class="field-label"><span class="label">${Html.esc(a.question || a.key)}</span></div><div class="field-value"><p>${said}</p></div></div>`;
+      }).join('');
+      const owner = ov
+        ? `${this.text.paragraphs(ov.text)}${answers ? `<details class="owner-answers"><summary>Your interview answers</summary><div class="fields-list">${answers}</div></details>` : ''}`
+        : notYet('the owner interview');
+      const cv = data.competitorView && typeof data.competitorView === 'object' ? data.competitorView : null;
+      const cards = (cv && Array.isArray(cv.quoteRefs) ? cv.quoteRefs : []).map((ref) => {
+        const hit = this.store.resolveQuote(ref, pageId);
+        return hit
+          ? this.quotes.card(hit.quote, { fromPageId: hit.pageId, fromPageFile: hit.pageFile, fromPageTitle: hit.pageTitle })
+          : this.quotes.missingRefCard(ref);
+      });
+      const comp = cv ? `<p>${this.text.inline(cv.text)}</p>${Html.badge(cv.flag)}${cards.join('\n')}` : notYet('competitor research');
+      const c = data.confirmation && typeof data.confirmation === 'object' ? data.confirmation : {};
+      const row = (kind, title) => {
+        const v = c[kind] && typeof c[kind] === 'object' ? c[kind] : {};
+        return `<div class="field-row"><div class="field-label"><span class="label">${title}</span>${Html.verdict(kind, v.verdict)}</div><div class="field-value"><p>${this.text.inline(v.text || '')}</p></div></div>`;
+      };
+      return `<section class="card perspective perspective-owner" id="what-you-said">
+  <div class="section-head"><h2>1 · What you said</h2><span class="badge badge-owner">Your view, not evidence</span></div>
+  ${owner}
+</section>
+<section class="perspective perspective-audience" id="what-your-audience-says">
+  <div class="section-head"><h2>2 · What your audience says</h2><span class="muted">Their own words</span></div>
+  ${audienceHtml}
+</section>
+<section class="card perspective perspective-competitors" id="what-your-competitors-say">
+  <div class="section-head"><h2>3 · What your competitors say</h2><span class="muted">${Html.plural(cards.length, 'competitor quote')}</span></div>
+  ${comp}
+</section>
+<section class="card confirmation-read" id="confirmation-read">
+  <div class="section-head"><h2>Confirmation read</h2><span class="muted">The gaps are the insight</span></div>
+  <div class="fields-list">${row('competitors', 'Competitors vs your audience')}${row('owner', 'Your view vs your audience')}</div>
+</section>`;
     }
 
     /** The week of posts: one card per post with its format, the 7-Question outline when present, and the ready-to-publish text. */
@@ -1297,6 +1501,123 @@ ${this.bodyFlow(data)}
     }
   }
 
+  /** Social Media pages: places, ready-to-post posts and scripts (each with its own anchor), the posting calendar and the prospecting tracker. */
+  class SocialRenderer {
+    constructor(store, text) { this.store = store; this.text = text; }
+
+    render(pageId, data) {
+      if (pageId === 'sm-places') return this.places(data.places, pageId);
+      if (SOCIAL.kinds[pageId]) return this.posts(data.posts, pageId);
+      if (pageId === 'sm-calendar') return this.calendar(data.calendar);
+      if (pageId === 'sm-tracker') return this.tracker(data.tracker || {});
+      return '';
+    }
+
+    list(v) { return Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : []; }
+
+    section(id, title, body) {
+      return body ? `<section class="social-section" aria-labelledby="${id}"><h2 id="${id}" class="section-title">${Html.esc(title)}</h2>${body}</section>` : '';
+    }
+
+    rows(pairs) {
+      return pairs.filter((r) => String(r[1] || '').trim()).map((r) => `<div class="field-row"><div class="field-label"><span class="label">${r[0]}</span></div><div class="field-value"><p>${this.text.inline(r[1])}</p></div></div>`).join('');
+    }
+
+    places(places, pageId) {
+      const cards = this.list(places).map((p) => {
+        const url = Html.safeUrl(p.url);
+        const rows = this.rows([['Size', p.size], ['Activity', p.activity], ['Self-promotion rules', p.rules], ['Posts that fit', (Array.isArray(p.fits) ? p.fits : []).map((k) => SOCIAL.labels[k] || k).join(', ')], ['Move them to your audience', p.move], ['Checked', p.checked]]);
+        return `<article class="card place-card" id="${Html.esc(p.id || '')}">
+  <div class="section-head"><h3>${Html.esc(p.name || '')}</h3><span class="tag">${Html.esc(p.platform || '')}</span><span class="badge badge-status">${Html.esc(p.status || '')}</span>${Html.badge(p.flag)}</div>
+  ${url ? `<p><a class="ext-link" href="${Html.esc(url)}" target="_blank" rel="noopener noreferrer">${Html.esc(Html.hostOf(url) + url.replace(/^https?:\/\/[^/]+/, ''))}</a></p>` : ''}
+  <div class="fields-list">${rows}</div>
+  ${this.text.quoteRefPills(p.quoteRefs, pageId)}
+</article>`;
+      }).join('\n');
+      return this.section('places-heading', 'The places', cards);
+    }
+
+    posts(posts, pageId) {
+      const cards = this.list(posts).map((p) => {
+        const lines = String(p.text || '').split('\n').map((l) => (l.trim() ? `<p>${this.text.inline(l)}</p>` : '')).join('');
+        const meta = [['Where', p.where], ['Image', p.image]].filter((r) => String(r[1] || '').trim()).map((r) => `<span><b>${r[0]}</b> ${this.text.inline(r[1])}</span>`).join('') +
+          (p.next ? `<span><b>Then post</b> <a href="#${Html.esc(p.next)}">${Html.esc(p.next)}</a></span>` : '');
+        return `<article class="card post-card" id="${Html.esc(p.id || '')}">
+  <div class="section-head"><h3>${Html.esc(p.id || '')} · ${Html.esc(p.title || '')}</h3><span class="badge badge-format">${Html.esc(SOCIAL.labels[p.kind] || p.kind || '')}</span>${Html.badge(p.flag)}</div>
+  ${meta ? `<div class="post-meta">${meta}</div>` : ''}
+  <div class="post-text">${lines}</div>
+  ${this.text.quoteRefPills(p.quoteRefs, pageId)}
+</article>`;
+      }).join('\n');
+      return this.section('posts-heading', pageId === 'sm-scripts' ? 'The scripts' : 'The posts', cards);
+    }
+
+    /** Resolves "sm-group-posts G01" to { file, id, post } so calendar and tracker rows link to the post itself. */
+    postRef(ref) {
+      const [pageId, id] = String(ref || '').trim().split(/\s+/);
+      const meta = this.store.pageMeta(pageId);
+      const data = this.store.getPage(pageId);
+      const post = data ? this.list(data.posts).find((p) => p.id === id) : null;
+      return meta && id ? { pageId, file: meta.file, id, post } : null;
+    }
+
+    postLink(ref) {
+      const hit = this.postRef(ref);
+      if (!hit) return `<span class="ref missing">${Html.esc(ref)}</span>`;
+      const title = hit.post ? `${hit.id} · ${hit.post.title || ''}` : hit.id;
+      return `<a href="${hit.file}#${Html.esc(hit.id)}">${Html.esc(title)}</a>`;
+    }
+
+    kindOf(ref) {
+      const hit = this.postRef(ref);
+      return hit && hit.post ? (SOCIAL.labels[hit.post.kind] || hit.post.kind || '') : '';
+    }
+
+    table(cols, rows, cls) {
+      return `<div class="table-wrap"><table class="data-table${cls ? ` ${cls}` : ''}"><thead><tr>${cols.map((c) => `<th>${Html.esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+    }
+
+    calendar(days) {
+      const cards = this.list(days).map((d) => {
+        const rows = this.list(d.posts).map((p) => `<tr><td>${Html.esc(p.time || '')}</td><td>${this.text.inline(p.where || '')}</td><td>${this.postLink(p.ref)}</td><td>${Html.esc(this.kindOf(p.ref))}</td></tr>`);
+        const agenda = (Array.isArray(d.agenda) ? d.agenda : []).map((a) => `<li>${this.text.inline(a)}</li>`).join('');
+        return `<article class="card calendar-day" id="day-${Html.esc(d.date || '')}">
+  <div class="section-head"><h3>${Html.esc(d.date || '')}${d.day ? ` · ${Html.esc(d.day)}` : ''}</h3></div>
+  ${rows.length ? this.table(['When', 'Where', 'Post', 'Type'], rows) : ''}
+  ${agenda ? `<div class="label">Agenda</div><ol class="agenda">${agenda}</ol>` : ''}
+</article>`;
+      }).join('\n');
+      return this.section('calendar-heading', 'The calendar', cards);
+    }
+
+    num(v) { return Number.isInteger(v) && v >= 0 ? v : null; }
+
+    tracker(t) {
+      const g = t.goal && typeof t.goal === 'object' ? t.goal : {};
+      const show = (v, unit) => (this.num(v) === null ? '____' : `${v}${unit || ''}`);
+      const goal = this.num(g.appointmentsPerWeek), reply = this.num(g.replyRate), book = this.num(g.bookingRate);
+      const starts = goal !== null && reply && book ? Math.ceil(goal / ((reply / 100) * (book / 100))) : null;
+      const goalRows = [['Appointments goal per week', show(g.appointmentsPerWeek)], ['Your DM reply rate', show(g.replyRate, '%')], ['Your booking rate (of replies)', show(g.bookingRate, '%')], ['Your show rate', show(g.showRate, '%')],
+        ['DM conversations to start per week', starts === null ? 'Set the goal and both rates to work this out' : `${starts} (about ${Math.ceil(starts / 5)} per weekday)`]]
+        .map((r) => `<tr><td>${r[0]}</td><td>${Html.esc(r[1])}</td></tr>`);
+      const rows = this.list(t.rows);
+      const cell = (v) => `<td class="num">${this.num(v) === null ? '' : v}</td>`;
+      const logRows = rows.map((r) => `<tr><td>${Html.esc(r.date || '')}</td><td>${this.text.inline(r.where || '')}</td><td>${this.postLink(r.ref)}</td><td>${Html.esc(this.kindOf(r.ref))}</td>${SOCIAL.counts.map((c) => cell(r[c[0]])).join('')}</tr>`);
+      const blanks = Math.min(Math.max(this.num(t.blankRows) || 0, 0), 40);
+      for (let i = 0; i < blanks; i += 1) logRows.push(`<tr class="blank-row">${'<td></td>'.repeat(4 + SOCIAL.counts.length)}</tr>`);
+      const sum = (list) => SOCIAL.counts.map((c) => list.reduce((n, r) => n + (this.num(r[c[0]]) || 0), 0));
+      const groupOf = (r) => { const p = String(r.ref || '').split(/\s+/)[0]; return p === 'sm-group-posts' ? 'Group posts' : (p === 'sm-profile-posts' ? 'Profile posts' : 'Messages and other'); };
+      const by = (keyFn) => {
+        const keys = [...new Set(rows.map(keyFn))];
+        return keys.map((k) => `<tr><td>${this.text.inline(k)}</td>${sum(rows.filter((r) => keyFn(r) === k)).map((n) => `<td class="num">${n}</td>`).join('')}</tr>`);
+      };
+      const countCols = SOCIAL.counts.map((c) => c[1]);
+      return this.section('pipeline-heading', 'Your pipeline goal', this.table(['Target', 'Number'], goalRows)) +
+        this.section('log-heading', 'Post log', `<p class="muted">Fill in a row after each post; blank rows are for printing.</p>${this.table(['Date', 'Where', 'Post', 'Type', ...countCols], logRows, 'tracker-log')}`) +
+        this.section('totals-heading', 'Where appointments come from', `${this.table(['Source', ...countCols], by(groupOf))}${this.table(['Place', ...countCols], by((r) => r.where || ''))}`);
+    }
+  }
+
   class EmpathySite {
     constructor(store, doc) {
       this.store = store;
@@ -1323,10 +1644,37 @@ ${this.bodyFlow(data)}
     }
   }
 
+  /** Page shells load only assets/site.js (older shells list some data files too). Adds every missing local data script, then calls back once all have loaded or failed; a file not written yet just fails quietly. */
+  class ShellScripts {
+    constructor(doc) { this.doc = doc; }
+
+    missing() {
+      const have = new Set(Array.from(this.doc.querySelectorAll('script[src]')).map((el) => el.getAttribute('src')));
+      const wanted = [...DATA_FILES, ...PAGES.filter((p) => p.area).map((p) => p.dataFile)];
+      return wanted.filter((src) => !have.has(src));
+    }
+
+    load(done) {
+      const list = this.missing();
+      let left = list.length;
+      if (!left) { done(); return; }
+      const settle = () => { left -= 1; if (left === 0) done(); };
+      for (const src of list) {
+        const el = this.doc.createElement('script');
+        el.src = src;
+        el.async = false;
+        el.onload = settle;
+        el.onerror = settle;
+        this.doc.body.appendChild(el);
+      }
+    }
+  }
+
   const store = new MapStore();
   root.EmpathyMap = store;
-  root.EmpathySiteKit = { AREAS, PAGES, STAGES, VOICES, POST_FORMATS, CREDIT, MapStore, EmpathySite, LandingPage, Html };
+  root.EmpathySiteKit = { AREAS, TOP_AREAS, PAGES, STAGES, VOICES, LIKELIHOODS, AVATAR_SECTIONS, POST_FORMATS, DATA_FILES, OWNER_KEYS, PERSPECTIVE_AREAS, VERDICTS, CREDIT, MapStore, EmpathySite, LandingPage, Html };
+  root.EmpathySiteKit.SOCIAL = SOCIAL;
   if (root.document && root.document.addEventListener) {
-    root.document.addEventListener('DOMContentLoaded', () => new EmpathySite(store, root.document).mount());
+    root.document.addEventListener('DOMContentLoaded', () => new ShellScripts(root.document).load(() => new EmpathySite(store, root.document).mount()));
   }
 })(typeof window !== 'undefined' ? window : globalThis);

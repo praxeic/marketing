@@ -153,5 +153,29 @@ EmpathyMap.page({
   "notes": [
     "8 own verbatim quotes plus 3 cross-page references across KROC, Green Joe Coffee School, Slate, InForum, Reddit r/smallbusiness, WUGA, and The Pennsylvania Independent.",
     "Duration spans both early-stage shops (10 months to 2 years) and established shops hit by cost shocks (11 years)."
-  ]
+  ],
+    "ownerView": {
+      "text": "You said they hate bookkeeping and only look at their numbers when the accountant calls at tax time.",
+      "answerKeys": [
+        "obstacle",
+        "know"
+      ]
+    },
+    "competitorView": {
+      "text": "Competitors touch the feeling only lightly: a business tied entirely to the owner is just a stressful job (ca-03 Q05).",
+      "quoteRefs": [
+        "ca-03 Q05"
+      ],
+      "flag": ""
+    },
+    "confirmation": {
+      "competitors": {
+        "verdict": "mixed",
+        "text": "Competitors name the stress but never the strain on a marriage or the months and years stuck that the audience describes."
+      },
+      "owner": {
+        "verdict": "partial",
+        "text": "You described owners avoiding the books; the audience describes exhaustion that strains their marriage and lasts from 10 months to two years."
+      }
+    }
 });

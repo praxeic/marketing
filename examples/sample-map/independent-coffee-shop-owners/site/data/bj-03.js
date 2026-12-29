@@ -136,5 +136,29 @@ EmpathyMap.page({
   "notes": [
     "7 own verbatim quotes plus 1 cross-page reference (bj-10 Q01) across KROC, Tyler Morning Telegraph, InForum, Yahoo News, and Reddit r/smallbusiness.",
     "Several pride quotes come from closing announcements, where owners reflect plainly on why they opened in the first place."
-  ]
+  ],
+    "ownerView": {
+      "text": "You said what they want most is to stop worrying about money and know they can pay themselves. You did not describe who they want to become.",
+      "answerKeys": [
+        "desire"
+      ]
+    },
+    "competitorView": {
+      "text": "Competitors sell the owner who gets back to the craft: focus on food, not finances (ca-03 Q04), and let the software run the numbers while you run the restaurant (ca-03 Q01).",
+      "quoteRefs": [
+        "ca-03 Q04",
+        "ca-03 Q01"
+      ],
+      "flag": ""
+    },
+    "confirmation": {
+      "competitors": {
+        "verdict": "confirm",
+        "text": "Competitors confirm the identity the audience wants, an owner free to run the shop instead of the books, though they say it to restaurants, not neighborhood cafes."
+      },
+      "owner": {
+        "verdict": "partial",
+        "text": "Your view covers the money worry; the audience also wants to be the proud host of a neighborhood gathering place who makes it to family dinners, which the interview did not touch."
+      }
+    }
 });

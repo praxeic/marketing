@@ -133,5 +133,30 @@ EmpathyMap.page({
   "notes": [
     "6 own verbatim quotes (4 newly collected from late-2025 and early-2026 US local news interviews plus 2 re-verified quotes from Hacker News and Apple App Store) and 1 cross-page reference.",
     "All 4 new news quotes verified verbatim on live pages on 2026-12-27."
-  ]
+  ],
+    "ownerView": {
+      "text": "You did not name a trigger. You said most owners only look at their numbers when the accountant calls at tax time.",
+      "answerKeys": [
+        "obstacle",
+        "know"
+      ]
+    },
+    "competitorView": {
+      "text": "Competitors build urgency on margin: be proactive and protect the bottom line (ca-04 Q02), close the books faster and see the numbers sooner (ca-04 Q07).",
+      "quoteRefs": [
+        "ca-04 Q02",
+        "ca-04 Q07"
+      ],
+      "flag": ""
+    },
+    "confirmation": {
+      "competitors": {
+        "verdict": "mixed",
+        "text": "Competitors push general margin urgency; the audience feels it right now through tariffs on beans and packaging and the cash squeeze, which no competitor names."
+      },
+      "owner": {
+        "verdict": "miss",
+        "text": "Tax time is the trigger you named; the audience talks about rising bean and packaging costs and a quarter that could push the owner off payroll."
+      }
+    }
 });

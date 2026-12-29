@@ -158,5 +158,31 @@ EmpathyMap.page({
   "notes": [
     "7 own verbatim quotes plus 5 cross-page references across Apple App Store, Hacker News, Trustpilot, Reddit, Yahoo News, Green Joe Coffee School, and Slate.",
     "Evidence gap: only one Reddit poster mentions weighing a freelance finance partner price (~$750/mo in bj-02 Q06); no owner quote in the sample reviews a dedicated monthly coffee-shop bookkeeping service."
-  ]
+  ],
+    "ownerView": {
+      "text": "You said most of them only see their numbers when the accountant calls at tax time, and you offer a Monday note built read-only from the POS and payroll they already use.",
+      "answerKeys": [
+        "know",
+        "offer"
+      ]
+    },
+    "competitorView": {
+      "text": "Competitors sell monthly software and accounting plans priced per location or by plan (ca-05 Q01, ca-05 Q03, ca-05 Q04).",
+      "quoteRefs": [
+        "ca-05 Q01",
+        "ca-05 Q03",
+        "ca-05 Q04"
+      ],
+      "flag": ""
+    },
+    "confirmation": {
+      "competitors": {
+        "verdict": "confirm",
+        "text": "Competitors confirm the audience already pays for software and accountants; their plans are built and priced per restaurant location."
+      },
+      "owner": {
+        "verdict": "match",
+        "text": "You and the audience agree: they already pay for POS, payroll apps and a year-end accountant, and carry the bookkeeping on their own time."
+      }
+    }
 });
