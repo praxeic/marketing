@@ -1063,7 +1063,12 @@ class TemplateChecks {
     const js = this.repo.read(`${t}/assets/site.js`);
     const css = this.repo.read(`${t}/assets/site.css`);
     r.check(!/\b(fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon|importScripts)\b|import\(/.test(js), 'site.js must make no network requests');
-    r.check(!/url\(|@import|@font-face/i.test(css), 'site.css must load no fonts or images');
+    const localOnlyFaces = [...css.matchAll(/@font-face\s*\{([^}]*)\}/gi)].every(([, face]) => {
+      const sources = [...face.matchAll(/\bsrc\s*:\s*([^;]+);/gi)].map(([, src]) => src);
+      const localSources = /^\s*local\(\s*(?:"[^"]*"|'[^']*'|[^)]+)\s*\)(?:\s*,\s*local\(\s*(?:"[^"]*"|'[^']*'|[^)]+)\s*\))*\s*$/i;
+      return sources.length === 1 && sources.every((src) => localSources.test(src));
+    });
+    r.check(!/url\(|@import/i.test(css) && localOnlyFaces, 'site.css must have no URL or import; @font-face sources must be local() only');
     this.pageChecks.sidebar.checkCss('template', css);
     this.pageChecks.sidebar.checkScript('template', js);
     const urls = [...js.matchAll(/https?:\/\/[^\s'"`)]+/g)].map((x) => x[0]);
@@ -2471,7 +2476,12 @@ class LandingPageChecks {
       const images = new Set([business.path('logo'), business.path('photo')].filter(Boolean));
       r.check(srcs.every((u) => images.has(u)), `${label}: landing.html images must be the logo or photo path from data/business.js (found ${srcs.join(', ')})`);
     }
-    r.check(!/@import|@font-face|<iframe|<object|<embed|url\(\s*['"]?(?:https?:)?\/\//i.test(html), `${label}: landing.html must not load external fonts, styles or embeds`);
+    const localOnlyFonts = [...html.matchAll(/@font-face\s*\{([^}]*)\}/gi)].every(([, face]) => {
+      const sources = [...face.matchAll(/\bsrc\s*:\s*([^;]+);/gi)].map(([, src]) => src);
+      const localSources = /^\s*local\(\s*(?:"[^"]*"|'[^']*'|[^)]+)\s*\)(?:\s*,\s*local\(\s*(?:"[^"]*"|'[^']*'|[^)]+)\s*\))*\s*$/i;
+      return sources.length === 1 && sources.every((src) => localSources.test(src));
+    });
+    r.check(!/@import|<iframe|<object|<embed|url\(\s*['"]?(?:https?:)?\/\//i.test(html) && localOnlyFonts, `${label}: landing.html must not load external fonts, styles or embeds; @font-face sources must be local() only`);
     r.check(!/<script\b/i.test(html), `${label}: landing.html must not contain <script>`);
     r.check(!/<nav\b/i.test(html), `${label}: landing.html must not contain site <nav>`);
     r.check(!/site-nav|menu-toggle|nav-overlay|sidebar/i.test(html), `${label}: landing.html must not contain the site sidebar or Menu button`);
