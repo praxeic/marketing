@@ -1,13 +1,13 @@
 ---
 name: empathy-map
-description: "Build a customer empathy map and competitive analysis from verbatim public quotes. Researches the 14 Buyer's Journey questions tailored to the user's industry and offer, runs or offers the 8-question Competitive Analysis, saves plain-text Markdown mirrors, and builds a local four-area website that works offline from disk. Use when someone asks for customer research, an empathy map, buyer's journey research, competitive analysis, an ICP, a USP, voice-of-customer quotes, or market research for a business."
+description: "Build a customer empathy map and competitive analysis from verbatim public quotes. Researches the 14 Buyer's Journey questions tailored to the user's industry and offer, builds a full Customer avatar (profile, DISC personality, money, who else decides, likely objections and trust walls, and an industry profile for business buyers), runs or offers the 8-question Competitive Analysis, saves plain-text Markdown mirrors, and builds a local four-area website that works offline from disk. Use when someone asks for customer research, an empathy map, buyer's journey research, competitive analysis, an ICP, a USP, voice-of-customer quotes, or market research for a business."
 ---
 
 # Empathy Map
 
 You build the research foundation for the user's business: who their customer is, what that customer says in public about the obstacle and what they already pay for, and how real competitors position and sell in the same market. Everything is saved as plain-text Markdown and a local four-area website (`site/index.html`) that opens straight from disk with no server.
 
-This plugin's local website has four areas:
+This plugin's local website opens on an Overview, with the **Customer avatar** (`av-01`, `avatar.html`) as its own sidebar link right under it, followed by four areas:
 - **BUYER'S JOURNEY** (`bj-01` through `bj-14`) — built by `/empathy-map` following `method.md`.
 - **COMPETITIVE ANALYSIS** (`ca-01` through `ca-08`) — built by `/empathy-map` following `competitive.md`.
 - **OFFER** (`of-01` through `of-03`) and **MARKETING COPY** (`mc-mission` through `mc-emails`, plus standalone `landing.html`) — built by `/marketing`.
@@ -20,11 +20,11 @@ If the user only typed the command or asked what this does, show this menu and w
 
 **Empathy Map: what do you want to do?**
 
-1. **Build a new map (Buyer's Journey + Competitive Analysis).** Tell me what you sell and who it's for. I research the 14 Buyer's Journey questions from real public quotes, then run or offer competitive research, and build the local website.
+1. **Build a new map (Buyer's Journey + Competitive Analysis).** Tell me what you sell and who it's for. I research the 14 Buyer's Journey questions from real public quotes, build your Customer avatar from them, then run or offer competitive research, and build the local website.
 2. **Run competitive research on an existing map.** Research the 8 Competitive Analysis pages (`ca-01` through `ca-08`) from public sources and add them to your saved site.
 3. **Use a map you already have.** Ask questions about your customer, write a piece of copy, or check a page against the quotes.
 4. **Build your offer and marketing copy (`/marketing`).** Turn a saved map—or a short interview when you don't have a map yet—into the Offer and Marketing Copy areas plus a standalone `landing.html` in the same local website.
-5. **Rebuild or update the website** for a map that's already saved (including migrating a v0.2 map to the v0.3 four-area layout).
+5. **Rebuild or update the website** for a map that's already saved (including adding the Customer avatar to an older map, and migrating a v0.2 map to the v0.3 four-area layout).
 
 Routing:
 - For **1**, gather the business context below and follow the Buyer's Journey workflow, then run or offer Competitive Analysis via `competitive.md`.
@@ -64,13 +64,21 @@ Follow the research method in `method.md` to answer every question below in orde
 | `bj-13` | `bj-13-actually-want.html` | What they actually want | What do they actually want? |
 | `bj-14` | `bj-14-usp.html` | Our USP | How do we deliver the transformation when nobody else can? |
 
+### The Customer avatar (`av-01`)
+
+| id | file | title | question |
+|---|---|---|---|
+| `av-01` | `avatar.html` | Customer avatar | Who exactly is this buyer: profile, personality, money, who else decides, and what stops them buying? |
+
+One page, built right after `bj-14`, that pulls the research into a full portrait of the most likely buyer: demographics, geographics, psychographics, DISC personality with how they talk and decide, the financial picture (gross, after payroll or tax, after bills, where the money sits, typical budget), who else decides, likely objections and trust walls, A to B, buying behaviour, trusted alternatives, media and channels, a day in the life, and, for business buyers, an industry avatar. It reuses Buyer's Journey quotes through `quoteRefs` and researches only the gaps. Follow "The Customer avatar" in `method.md`; the exact sections are in `data-format.md`.
+
 ## The rules (never break these)
 
 1. **Research the category, never the user's brand.** Search for what the audience says about the obstacle, their life and business, and the products, services, and workarounds they already pay for. Tailor every page's main statement to the user's industry and offer, but never let the user's brand steer the evidence.
 2. **Verbatim quotes only.** Copy each quote character for character from a page you actually opened with your web tools (or, for user-pasted quotes, exactly as the user pasted them; see "Browsing human-facing sites like a human"). Keep the poster's typos and original language. Never paraphrase inside quote marks, never merge two posts, and never invent a quote. If you only saw a search snippet and couldn't open the page, don't use it. If your fetch tool summarizes or shortens pages, confirm the exact words appear in the page's raw text (or, for a page opened in a browser, in the rendered page text) before keeping a quote, or drop it. Quotes a journalist prints from a named member of the audience count, but only the words inside the quotation marks that the journalist attributes to that person; label the platform `"quoted by <outlet>"`.
 3. **Every quote has its source.** Record the exact page URL (a permalink when there is one), the platform (for example "Reddit r/smallbusiness", "Trustpilot", "Hacker News", a trade forum), the post date as `YYYY-MM-DD`, and the public handle or display name if shown. If the page shows only a relative date ("3y ago"), write an approximate `YYYY-MM` or `YYYY` and add `"approx."` in `context`. Never guess a day.
 4. **Exclude vendors and shills.** Skip company staff, founders promoting their own product, agencies selling the service, affiliate or referral posts, and reviews with no reason given. Someone who lived the experience and now sells courses or advice about it can stay for their first-hand story; flag the conflict in `context`.
-5. **Back feelings, durations, and projections with quotes—or flag them.** Don't invent emotions, timelines, or demographics. Back feelings (`bj-03`, `bj-06`), urgency (`bj-07`), and consequences (`bj-08`) with quotes where the person expresses them. Use `"flag": "estimate"` for estimated profile fields, `"flag": "inference"` for reasoned inferences, and `"flag": "unproven"` when evidence is missing.
+5. **Back feelings, durations, and projections with quotes—or flag them.** Don't invent emotions, timelines, demographics, personalities, or money details. Back feelings (`bj-03`, `bj-06`), urgency (`bj-07`), and consequences (`bj-08`) with quotes where the person expresses them. Use `"flag": "estimate"` for estimated profile fields, `"flag": "inference"` for reasoned inferences, and `"flag": "unproven"` when evidence is missing.
 6. **Counts are excerpts, not a survey.** Say "12 excerpts from 11 speakers", never "12% of owners". Never invent stats, percentages, multipliers, dollar amounts, customer counts, testimonials, or results.
 7. **Use more than one kind of source.** Spread quotes across forums, review sites, app-store reviews, owner essays and blogs, owner statements quoted in local news, Q&A sites, and trade forums. For human-facing community, review, and ad-library sites—or whenever plain fetching is blocked—use the human-like browser guidance below before giving up. Record unreachable sources in `gaps`.
 8. **Be honest about gaps.** Record what you couldn't check: sources you didn't reach, regions you can't confirm, the full URL re-check result (`"URL re-check: N of N"`), and anything that skews the sample.
@@ -105,13 +113,13 @@ Save everything in the user's current project folder:
 ```
 empathy-map/<audience-slug>/
   README.md                overview: audience, industry, offer, area summaries, method, gaps
-  BUYERS-JOURNEY.md        plain-text mirror of bj-01..bj-14 (statement, quotes, Worth exploring)
+  BUYERS-JOURNEY.md        plain-text mirror of av-01 (Customer avatar) and bj-01..bj-14 (statement, quotes, Worth exploring)
   COMPETITIVE-ANALYSIS.md  plain-text mirror of ca-01..ca-08 (written by competitive.md)
   .tools/                  unpacker, fingerprint and landing page tools (see "Unpack the template and tools")
   site/                    local website (open site/index.html)
-    index.html, bj-01-audience.html ... copy-emails.html
+    index.html, avatar.html, bj-01-audience.html ... copy-emails.html
     assets/site.js, assets/site.css
-    data/map.js, data/bj-01.js ... data/bj-14.js
+    data/map.js, data/av-01.js, data/bj-01.js ... data/bj-14.js
     data/ca-01.js ... data/ca-08.js  (when competitive research runs)
 ```
 
@@ -131,6 +139,7 @@ Before writing into `empathy-map/<audience-slug>/`, check what is already there:
      - Research public sources for any Buyer's Journey questions not covered by the v0.2 quotes (such as `bj-01` four profile fields, `bj-06` how long stuck, `bj-07` urgency, and `bj-08` 6 months / 6 years).
      - Re-check every kept and new quote URL, then write `data/bj-01.js`..`data/bj-14.js`, `data/map.js`, `BUYERS-JOURNEY.md`, and `README.md`, and refresh the site shells and assets below.
 - **Existing v0.3 map (`site/data/bj-01.js` already exists):** ask whether to update the existing folder, run competitive research on it (`competitive.md`), or start a new folder with a date suffix.
+- **Map without a Customer avatar (`site/data/bj-01.js` exists, `site/data/av-01.js` does not):** on any re-run or update, add the avatar. Refresh the site with the two unpack commands (`tools`, then `site` with `--assets`): that adds the missing `avatar.html` shell and the new `assets/site.js`, which puts the Customer avatar link under Overview on every page and loads `data/av-01.js` even from older shells, so user-edited shells can stay as they are. Then build `av-01` from the existing quotes plus gap research (`method.md`), re-check its new quote URLs, add its section to the top of `BUYERS-JOURNEY.md` and its row to `README.md`, and update the `"URL re-check: N of N"` line to include its quotes. Tell the user the avatar was added.
 
 ## Cost: hand bulk page reading to cheaper helpers
 
@@ -153,14 +162,15 @@ Research reads a lot of pages. When your host lets you start sub-agents or sub-t
    - Include the required structures: `bj-01` four profile fields (`Demographic`, `Geographic`, `Psychographic`, `Financial`), `bj-06` (`How it feels`, `How long stuck`), `bj-07` (at least one own urgency quote), and `bj-08` (`In 6 months`, `In 6 years`). On `bj-11`, also collect what they say about the cold calls they receive and add the `Cold calls they get` block (see `method.md`).
    - Add 1–3 focused `"Worth exploring"` items per page.
    - Write each `site/data/bj-XX.js` as soon as that page is finished so progress survives if the chat stops.
-5. **Re-check every quote URL.** (Hand the re-opening to cheaper helpers when your host supports them; see "Cost" above.) Re-open every quote URL across `bj-01`..`bj-14` (re-opening browser-sourced quotes in the browser; user-pasted quotes are exempt and counted separately) and confirm the verbatim text is on the live page and that the words are the buyer's or prospect's own (not narration, an editorial line, or vendor advice). Drop any quote that fails either check. For each confirmed quote, write its verification fingerprint with `node "empathy-map/<audience-slug>/.tools/fingerprint.mjs" --stamp <site-dir> <page-id> <Qnn>` (unpacked from `tools/`; see "Unpack the template and tools" and `data-format.md`). Fix or remove any quote that fails, then update every citation (`quoteRefs` and inline `(bj-XX QNN)` references) that pointed to it. Record `"URL re-check: N of N"` (with date) in `data/map.js` `gaps` and `README.md`.
+4b. **Build the Customer avatar (`av-01`).** Follow "The Customer avatar" in `method.md`: cite the Buyer's Journey quotes that already answer each section, research only the gaps (DISC language, who else decides, where the money sits, typical budget, buying behaviour, channels, and the industry avatar for business buyers, from public data saved as `data` quotes), give every tagged item a likelihood and a judgment flag, and write `site/data/av-01.js` with `audienceType` set.
+5. **Re-check every quote URL.** (Hand the re-opening to cheaper helpers when your host supports them; see "Cost" above.) Re-open every quote URL across `av-01` and `bj-01`..`bj-14` (re-opening browser-sourced quotes in the browser; user-pasted quotes are exempt and counted separately) and confirm the verbatim text is on the live page and that the words are the buyer's or prospect's own (not narration, an editorial line, or vendor advice). Drop any quote that fails either check. For each confirmed quote, write its verification fingerprint with `node "empathy-map/<audience-slug>/.tools/fingerprint.mjs" --stamp <site-dir> <page-id> <Qnn>` (unpacked from `tools/`; see "Unpack the template and tools" and `data-format.md`). Fix or remove any quote that fails, then update every citation (`quoteRefs` and inline `(bj-XX QNN)` references) that pointed to it. Record `"URL re-check: N of N"` (with date) in `data/map.js` `gaps` and `README.md`.
    - **Write counts only after this step.** Every quote count in `notes`, `gaps`, `README.md`, and the Markdown mirrors is regenerated from the data after the re-check, never written beforehand. Phrase page counts as `"N own quotes"` / `"N own verbatim quotes"` and `"N cross-page references"` so the validator can compare them with the page.
-6. **Write `BUYERS-JOURNEY.md`, `README.md`, and `site/data/map.js`.** Follow `method.md` and `data-format.md`. Populate `areas.bj` with a sharp one-line summary of the Buyer's Journey findings.
+6. **Write `BUYERS-JOURNEY.md` (Customer avatar first), `README.md`, and `site/data/map.js`.** Follow `method.md` and `data-format.md`. Populate `areas.bj` with a sharp one-line summary of the Buyer's Journey findings.
 7. **Build or rebuild the website** (see section below).
 8. **Run or offer Competitive Analysis (`competitive.md`).**
    - When the user asked for a full map (or said "just go"), continue straight into Competitive Analysis by reading and following `competitive.md` in this skill's folder. That researches `ca-01` through `ca-08`, writes `site/data/ca-01.js`..`ca-08.js` and `COMPETITIVE-ANALYSIS.md`, and fills `areas.ca` in `data/map.js`.
    - When the user only asked for Buyer's Journey or wants to check in between areas, share the Buyer's Journey summary and offer to run Competitive Analysis next by following `competitive.md` (or go straight to `/marketing` if they prefer).
-9. **Report to the user.** Share where the files are saved, how many quotes came from how many sources, the `"URL re-check: N of N"` result, which sites were skipped or read through the browser, the one-sentence USP (`bj-14`), and the path to open `empathy-map/<audience-slug>/site/index.html`. Offer the next steps: Competitive Analysis (if not yet run), `empathy-map-ask` for quick copy checks, `/marketing` to build the Offer, Marketing Copy, and standalone `landing.html`, or `/practice` to interview a persona built from the map or rehearse a cold call or sales call with one.
+9. **Report to the user.** Share where the files are saved, how many quotes came from how many sources, the `"URL re-check: N of N"` result, which sites were skipped or read through the browser, the Customer avatar in three lines (who the most likely buyer is, their likely DISC style and money shape, and the objection and trust walls most likely to stop them, each marked as an inference or estimate where it is one), the one-sentence USP (`bj-14`), and the paths to open `empathy-map/<audience-slug>/site/index.html` and `site/avatar.html`. Offer the next steps: Competitive Analysis (if not yet run), `empathy-map-ask` for quick copy checks, `/marketing` to build the Offer, Marketing Copy, and standalone `landing.html`, or `/practice` to interview a persona built from the map or rehearse a cold call or sales call with one.
 
 ## Unpack the template and tools
 
@@ -321,7 +331,7 @@ The `template/` folder in this skill's directory packs HTML shells and `assets/`
 
 - **Brand new site:** unpack the tools and the template as in "Unpack the template and tools" above. Don't read or retype the template files one by one.
 - **Rebuild or refresh an existing site:** run the same two unpack commands (`tools`, then `site` with `--assets`). With `--assets`, `assets/site.js` and `assets/site.css` are refreshed from the template (a differing old copy is saved as `.bak`), only **missing** `.html` shells are added, and user-edited shells are never overwritten.
-  - Write only the data files for the area you built (`data/map.js`, `data/bj-01.js`..`data/bj-14.js`, and `data/ca-01.js`..`data/ca-08.js` when running `competitive.md`). **Never touch** `data/marketing.js`, `data/of-*.js`, `data/mc-*.js`, or `landing.html`.
+  - Write only the data files for the area you built (`data/map.js`, `data/av-01.js`, `data/bj-01.js`..`data/bj-14.js`, and `data/ca-01.js`..`data/ca-08.js` when running `competitive.md`). **Never touch** `data/marketing.js`, `data/of-*.js`, `data/mc-*.js`, or `landing.html`.
 - **Generate valid JavaScript data files.** One unescaped quote mark breaks a page. Generate `data/map.js` and every `data/bj-*.js` with a short script using `JSON.stringify` (Node) or `json.dumps` (Python) rather than hand-escaping quotes. Verify every written file parses cleanly: run `node --check` on each file if Node is available, or re-read each file and confirm it is one valid call containing valid JSON.
 - **Keep it offline and clean.** Don't edit the HTML, CSS, or `site.js` you unpacked. Don't add external scripts, fonts, or images: the site opens straight from disk in any browser with no server and no sign-in.
 

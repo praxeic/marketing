@@ -2,7 +2,7 @@
 
 Read this before starting Buyer's Journey research. It explains how every page is structured, what each of the 14 questions looks for, the required blocks enforced by the validator, how to verify every URL, and how to write both `site/data/*.js` and the plain-text Markdown mirrors (`BUYERS-JOURNEY.md` and `README.md`).
 
-For Competitive Analysis (`ca-01` through `ca-08`), read `competitive.md` in this skill's folder. For full JavaScript data-format details across all four areas, read `data-format.md`.
+It also covers the **Customer avatar** (`av-01`, see "The Customer avatar" below), which you build right after `bj-14` from the Buyer's Journey quotes plus a few targeted searches. For Competitive Analysis (`ca-01` through `ca-08`), read `competitive.md` in this skill's folder. For full JavaScript data-format details across all four areas, read `data-format.md`.
 
 ## Core rule for every page
 
@@ -49,10 +49,10 @@ Carry these rules through every page:
 
 ## Re-checking every URL (required)
 
-Before finalizing `BUYERS-JOURNEY.md`, `README.md`, and `site/data/map.js`, re-open **every** quote URL across `bj-01` through `bj-14` (using the browser for browser-sourced quotes) and verify that the verbatim quote text appears on the live page:
+Before finalizing `BUYERS-JOURNEY.md`, `README.md`, and `site/data/map.js`, re-open **every** quote URL across `av-01` and `bj-01` through `bj-14` (using the browser for browser-sourced quotes) and verify that the verbatim quote text appears on the live page:
 
 1. Check every single URL—not just a sample.
-   - Check the **voice** too: the quoted words must be the buyer's or prospect's own, not the surrounding narration, an editorial line, or vendor advice, and `voice` must say `buyer` or `prospect`. Drop any quote that fails the verbatim check or the voice check.
+   - Check the **voice** too: the quoted words must be the buyer's or prospect's own, not the surrounding narration, an editorial line, or vendor advice, and `voice` must say `buyer` or `prospect`. On `av-01` a `data` quote must be the publication's own words, with the figure exactly as printed. Drop any quote that fails the verbatim check or the voice check.
 2. If a quote cannot be confirmed on the live page (typo mismatch, deleted post, broken link, wrong excerpt), fix the exact wording against the live page or remove the quote.
    - When a quote **is** confirmed, write its verification fingerprint straight away with `node "empathy-map/<audience-slug>/.tools/fingerprint.mjs" --stamp <site-dir> <page-id> <Qnn>` (the tool is unpacked in `tools` mode; see "Unpack the template and tools" in `SKILL.md` and `data-format.md`). Only stamp a quote you just saw verbatim on the live page; any later edit to its text or URL makes the validator fail until it is re-verified and re-stamped.
 3. If you remove or renumber any quote, update every `quoteRefs` array, every inline `(bj-XX QNN)` reference across all pages, and `BUYERS-JOURNEY.md`.
@@ -226,6 +226,35 @@ Aim for strong, varied verbatim evidence across the Buyer's Journey (typically 4
 - **Helpful block:** A `fields` block laying out `The gap we close`, `How our offer delivers it`, and `What still needs proof` (flagged `"unproven"` where proof is missing), citing `quoteRefs`.
 - **Worth exploring:** 1–3 sharpest differentiation angles to test with buyers.
 
+## The Customer avatar (`av-01`)
+
+**File:** `avatar.html`, `data/av-01.js`. **Question:** Who exactly is this buyer: profile, personality, money, who else decides, and what stops them buying?
+
+The avatar is the one page that says who the buyer is, in full. It sits right under Overview in the sidebar, and `/practice` reads it first to set the odds for each persona it plays. Build it after `bj-14` and before the URL re-check, so its own quotes are re-checked with the rest. Its exact sections, labels, tags and flag rules are in `data-format.md` ("Customer avatar (`av-01`)"); the validator enforces them.
+
+### Reuse first, then fill gaps
+
+1. **Start from what you already have.** Most of the avatar is already in the Buyer's Journey: `bj-01` (profile and money pressure), `bj-03` and `bj-04` (who they want to become, A to B), `bj-05` and `bj-06` (obstacles, time, how it feels), `bj-09` and `bj-10` (what they pay for and trust), `bj-11` (past burns, cold calls), and every quote's `platform` (where they talk). Cite those quotes with `quoteRefs` (`"bj-05 Q03"`). Never copy a Buyer's Journey quote onto `av-01`. When Competitive Analysis has run, cite `ca-01` and `ca-08` for alternatives and channels too.
+2. **Research only the gaps.** Run the searches below only for sections the existing quotes don't cover. Save what you find as `av-01` own quotes (`Q01`, `Q02` ...), with the same verbatim, source, privacy and vendor rules as every other page.
+3. **Judge, then flag.** Each list item gets a `likelihood` (`high`, `medium`, `low`) and a flag (`inference` when you reasoned it from quotes, `estimate` when it is a rough figure or a best guess). An item with no quote behind it is `estimate` or `inference`; with nothing at all to go on it is `unproven`. Never write a guess as a fact.
+
+### Gap questions (search only where the existing quotes are silent)
+
+- **How they talk and decide (DISC):** Read the quotes you already have for style: short and blunt (D), chatty and story-led (I), careful and reassurance-seeking (S), numbers and proof first (C). Search threads where members of this audience compare options before buying to see how they decide (for example "how did you choose", "what made you switch", "I needed to see"). Cite the quotes behind each style; the style itself stays `inference`.
+- **Who else decides:** Search the audience's own posts about a purchase in this category for "my wife", "my husband", "my partner", "my business partner", "our accountant", "the board", or "ran it by". One quote showing a spouse or partner signing off makes `spouse or partner` likely; say how many speakers you saw, never a percentage.
+- **Where the money sits and how they pay:** Search for how this audience funds a purchase like this: "put it on a credit card", "line of credit", "SBA loan" or a local equivalent, "HELOC" or "home equity", "401k", "savings", "payroll money", "financing". Keep any amount inside the verbatim quote.
+- **Financial picture and typical budget:** For business audiences, look for public figures on typical revenue and margins: official statistics, trade association benchmarks, or licensing bodies. Save the exact sentence as a `data` quote (`voice: "data"`, `platform` = the publisher, `context` = the table, report, or edition and year). For households, use official income and spending figures the same way. Typical spend on this kind of purchase comes from buyers' own words (`bj-09`) or a `data` quote; otherwise flag it `estimate`.
+- **Buying behaviour, media and channels:** Where they ask for advice (the platforms your quotes came from), which trade publications, podcasts, groups, or associations they name, who they trust for advice, and what makes them walk away from a seller.
+- **Day in the life:** Build three or more steps (morning, rush, close, evening) from the quotes that describe their day (`bj-05`, `bj-06`), flagged `inference` where you join the dots.
+- **Industry avatar (business audiences only):** Industry size, typical revenue, typical margins, seasonality, regulation and licensing, tech adoption, trends and threats, typical team size, and buying cycle. Prefer official statistics and trade or licensing bodies, saved as `data` quotes; vendor blogs and agency marketing are not sources. Anything you can't find verbatim is `estimate` or `unproven`. For households set `"audienceType": "household"`, and replace this section with one `text` block headed `Industry avatar` saying why it is skipped (for example "Skipped: these buyers are households, not businesses.").
+
+### Writing the page
+
+- **Statement:** one sentence naming the most likely buyer for this offer: who they are, their money and time shape, who else decides, and the objection most likely to stop them. Flag it `inference` unless every part is quoted.
+- **Evidence:** own `av-01` quotes in `quotes`; the Buyer's Journey and Competitive Analysis quotes the page leans on in `quoteRefs`.
+- **Worth exploring:** 1 to 3 other buyer types the evidence hints at (for example a second-location owner or a new owner in year one).
+- **Notes:** say which sections rest on quotes, which on public data, and which are estimates, and list any gap searches that found nothing. Write counts as `"N own quotes"` and `"N cross-page references"` after the re-check.
+
 ## Overview data (`site/data/map.js`)
 
 Write `site/data/map.js` as a single `EmpathyMap.overview({...})` call:
@@ -259,7 +288,7 @@ Write clean, plain-text human-readable mirrors in `empathy-map/<audience-slug>/`
 
 ### `BUYERS-JOURNEY.md`
 
-One section per page in exact order (`bj-01` through `bj-14`):
+One section per page in exact order: `av-01` first (`## av-01 · Customer avatar`, with its statement, every section as a bold heading followed by `- **<label or tag>** (Likely: <likelihood>) [<flag>]: <text> (<refs>)` lines, its own quotes in the same quote line format, Worth exploring and notes), then `bj-01` through `bj-14`:
 
 ```markdown
 # Buyer's Journey · <Audience>
@@ -302,6 +331,7 @@ Repeat that structure for every page `bj-01`..`bj-14` so every page has its stat
 
 ## Areas
 
+- **Customer avatar** (`site/avatar.html`, first section of `BUYERS-JOURNEY.md`): <the av-01 statement>
 - **Buyer's Journey** (`BUYERS-JOURNEY.md`): <areas.bj>
 - **Competitive Analysis** (`COMPETITIVE-ANALYSIS.md`): <areas.ca or "Not built yet — run competitive research via /empathy-map">
 - **Offer & Marketing Copy** (`OFFER.md`, `MARKETING-COPY.md`): built with `/marketing`
@@ -310,6 +340,7 @@ Repeat that structure for every page `bj-01`..`bj-14` so every page has its stat
 
 | id | Page | Statement | Own quotes |
 |---|---|---|---|
+| av-01 | Customer avatar | <statement> | <n> |
 | bj-01 | Audience profile | <statement> | <n> |
 ...
 | bj-14 | Our USP | <statement> | <n> |
