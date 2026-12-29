@@ -20,28 +20,22 @@ If the user only typed the command or asked what this does, show this menu and w
 
 **Empathy Map: what do you want to do?**
 
-1. **Build a new map (Buyer's Journey + Competitive Analysis).** Tell me what you sell and who it's for. I research the 14 Buyer's Journey questions from real public quotes, build your Customer avatar from them, then run or offer competitive research, and build the local website.
+1. **Build a new map (Buyer's Journey + Competitive Analysis).** I interview you first (seven quick questions about your view of your audience), then research the 14 Buyer's Journey questions from real public quotes, build your Customer avatar, research your competitors, and build the local website, where every research page shows what you said, what your audience says and what your competitors say.
 2. **Run competitive research on an existing map.** Research the 8 Competitive Analysis pages (`ca-01` through `ca-08`) from public sources and add them to your saved site.
 3. **Use a map you already have.** Ask questions about your customer, write a piece of copy, or check a page against the quotes.
-4. **Build your offer and marketing copy (`/marketing`).** Turn a saved map—or a short interview when you don't have a map yet—into the Offer and Marketing Copy areas plus a standalone `landing.html` in the same local website.
+4. **Build your offer and marketing copy (`/marketing`).** Turn a saved map into the Offer and Marketing Copy areas plus a standalone `landing.html` in the same local website.
 5. **Rebuild or update the website** for a map that's already saved (including adding the Customer avatar to an older map, and migrating a v0.2 map to the v0.3 four-area layout).
 
 Routing:
-- For **1**, gather the business context below and follow the Buyer's Journey workflow, then run or offer Competitive Analysis via `competitive.md`.
+- For **1**, run the owner interview (`owner-interview.md`), then follow "How to run it".
 - For **2**, find the existing map folder and follow `competitive.md` in this skill's folder.
 - For **3**, use the `empathy-map-ask` skill.
 - For **4**, use the `marketing` skill.
 - For **5**, check for the v0.2 migration path below or jump to **Build or rebuild the website**.
 
-## What you need from the user
+## What you need from the user: the owner interview
 
-Ask only for what's missing, in one short message:
-
-- **What you sell** — your offer and industry, in one or two lines.
-- **Who it's for** — the audience, for example "independent coffee shop owners".
-- Optional: where you sell (country or region), known competitors, and places your customers talk online.
-
-If the user says "just go" or gives you enough to start, don't ask again. Record any assumptions in `bj-01` (`notes`) and flag estimated profile details as `"estimate"`.
+When no research exists yet, read `owner-interview.md` in this skill's folder and follow it: open with its exact message, ask its seven questions one at a time, and save every answer to `site/data/owner.js` and `OWNER.md`. There is no quick mode; the research starts when the interview ends. When `site/data/owner.js` already exists, reuse it and don't ask again. If the user also mentions where they sell, known competitors, or where their customers talk online, use it in the research and record it in `bj-01` `notes`; flag estimated profile details as `"estimate"`.
 
 ## The 14 Buyer's Journey questions
 
@@ -98,13 +92,14 @@ Save everything in the user's current project folder:
 ```
 empathy-map/<audience-slug>/
   README.md                overview: audience, industry, offer, area summaries, method, gaps
+  OWNER.md                 plain-text mirror of the owner interview (site/data/owner.js): the owner's view, not evidence
   BUYERS-JOURNEY.md        plain-text mirror of av-01 (Customer avatar) and bj-01..bj-14 (statement, quotes, Worth exploring)
   COMPETITIVE-ANALYSIS.md  plain-text mirror of ca-01..ca-08 (written by competitive.md)
   .tools/                  unpacker, fingerprint and landing page tools (see "Unpack the template and tools")
   site/                    local website (open site/index.html)
     index.html, avatar.html, bj-01-audience.html ... copy-emails.html
     assets/site.js, assets/site.css
-    data/map.js, data/av-01.js, data/bj-01.js ... data/bj-14.js
+    data/owner.js, data/map.js, data/av-01.js, data/bj-01.js ... data/bj-14.js
     data/ca-01.js ... data/ca-08.js  (when competitive research runs)
 ```
 
@@ -126,6 +121,8 @@ Before writing into `empathy-map/<audience-slug>/`, check what is already there:
 - **Existing v0.3 map (`site/data/bj-01.js` already exists):** ask whether to update the existing folder, run competitive research on it (`competitive.md`), or start a new folder with a date suffix.
 - **Map without a Customer avatar (`site/data/bj-01.js` exists, `site/data/av-01.js` does not):** on any re-run or update, add the avatar. Refresh the site with the two unpack commands (`tools`, then `site` with `--assets`): that adds the missing `avatar.html` shell and the new `assets/site.js`, which puts the Customer avatar link under Overview on every page and loads `data/av-01.js` even from older shells, so user-edited shells can stay as they are. Then build `av-01` from the existing quotes plus gap research (`method.md`), re-check its new quote URLs, add its section to the top of `BUYERS-JOURNEY.md` and its row to `README.md`, and update the `"URL re-check: N of N"` line to include its quotes. Tell the user the avatar was added.
 
+- **Map without the owner interview (`site/data/bj-01.js` exists, `site/data/owner.js` does not):** on any re-run or update, offer the interview (`owner-interview.md`). After it, refresh the site (`site` with `--assets`), add the three perspectives to `av-01` and every `bj-*` page (running Competitive Analysis first if `ca-*` is missing), and update `BUYERS-JOURNEY.md`.
+
 ## Cost: hand bulk page reading to cheaper helpers
 
 Research reads a lot of pages. When your host lets you start sub-agents or sub-tasks, use them to keep that reading cheap:
@@ -138,7 +135,7 @@ Research reads a lot of pages. When your host lets you start sub-agents or sub-t
 
 ## How to run it
 
-1. **Gather business context.** Get what they sell (offer and industry) and who it's for (audience), plus optional geography, competitors, and online communities. Check `empathy-map/<audience-slug>/` for an existing map or v0.2 migration case.
+1. **Interview the owner.** Check `empathy-map/*/` for an existing map, a v0.2 migration case, or a saved interview. With no research yet, run the owner interview (`owner-interview.md`), which creates `empathy-map/<audience-slug>/` and `site/data/owner.js`. Its answers say what the business sells and who to research.
 2. **Read `method.md` and `data-format.md`** in this skill's folder so every page envelope, required block structure, citation format, and flag matches the spec. Then unpack the tools and the site template into `empathy-map/<audience-slug>/` (see "Unpack the template and tools") so `.tools/` and `site/` exist before the first page is written.
 3. **Plan your sources and searches.** Pick 3 to 6 public places where this audience talks openly (forums, review sites for tools they pay for, app-store reviews, owner essays, local news quoting real buyers, trade forums).
 4. **Research all 14 Buyer's Journey questions (`bj-01` through `bj-14`).** Follow `method.md` for every page:
@@ -152,10 +149,9 @@ Research reads a lot of pages. When your host lets you start sub-agents or sub-t
    - **Write counts only after this step.** Every quote count in `notes`, `gaps`, `README.md`, and the Markdown mirrors is regenerated from the data after the re-check, never written beforehand. Phrase page counts as `"N own quotes"` / `"N own verbatim quotes"` and `"N cross-page references"` so the validator can compare them with the page.
 6. **Write `BUYERS-JOURNEY.md` (Customer avatar first), `README.md`, and `site/data/map.js`.** Follow `method.md` and `data-format.md`. Populate `areas.bj` with a sharp one-line summary of the Buyer's Journey findings.
 7. **Build or rebuild the website** (see section below).
-8. **Run or offer Competitive Analysis (`competitive.md`).**
-   - When the user asked for a full map (or said "just go"), continue straight into Competitive Analysis by reading and following `competitive.md` in this skill's folder. That researches `ca-01` through `ca-08`, writes `site/data/ca-01.js`..`ca-08.js` and `COMPETITIVE-ANALYSIS.md`, and fills `areas.ca` in `data/map.js`.
-   - When the user only asked for Buyer's Journey or wants to check in between areas, share the Buyer's Journey summary and offer to run Competitive Analysis next by following `competitive.md` (or go straight to `/marketing` if they prefer).
-9. **Report to the user.** Share where the files are saved, how many quotes came from how many sources, the `"URL re-check: N of N"` result, which sites were skipped or read through the browser, the Customer avatar in three lines (who the most likely buyer is, their likely DISC style and money shape, and the objection and trust walls most likely to stop them, each marked as an inference or estimate where it is one), the one-sentence USP (`bj-14`), and the paths to open `empathy-map/<audience-slug>/site/index.html` and `site/avatar.html`. Offer the next steps: Competitive Analysis (if not yet run), `empathy-map-ask` for quick copy checks, `/marketing` to build the Offer, Marketing Copy, and standalone `landing.html`, or `/practice` to interview a persona built from the map or rehearse a cold call or sales call with one.
+8. **Run Competitive Analysis (`competitive.md`).** Continue straight into it: every research page compares the audience with competitors, so a new map always includes it. It researches `ca-01` through `ca-08`, writes `site/data/ca-01.js`..`ca-08.js` and `COMPETITIVE-ANALYSIS.md`, and fills `areas.ca` in `data/map.js`. Collect competitor lines that speak to the Buyer's Journey questions too (the obstacle, the desire, what the audience pays for), because step 8b cites them.
+8b. **Add the three perspectives.** Follow "The three perspectives on every research page" in `owner-interview.md`: write `ownerView`, `competitorView` and `confirmation` on `av-01` and every `bj-*` page, add them to `BUYERS-JOURNEY.md`, and rebuild the website.
+9. **Report to the user.** Share where the files are saved, how many quotes came from how many sources, the `"URL re-check: N of N"` result, which sites were skipped or read through the browser, the Customer avatar in three lines (who the most likely buyer is, their likely DISC style and money shape, and the objection and trust walls most likely to stop them, each marked as an inference or estimate where it is one), the one-sentence USP (`bj-14`), the two or three biggest gaps from the confirmation reads (where the owner's view missed what the audience says, or where competitors say something the audience contradicts), and the paths to open `empathy-map/<audience-slug>/site/index.html` and `site/avatar.html`. Offer the next steps: Competitive Analysis (if not yet run), `empathy-map-ask` for quick copy checks, `/marketing` to build the Offer, Marketing Copy, and standalone `landing.html`, or `/practice` to interview a persona built from the map or rehearse a cold call or sales call with one.
 
 ## Unpack the template and tools
 

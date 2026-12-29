@@ -1,6 +1,6 @@
 ---
 name: marketing
-description: "Turn a saved empathy map—or a short 10-question interview when no map exists—into two complete website areas inside the local site: OFFER (core offer statement and Big Domino, Headline Generator variables with 8–10 hot/warm/cold headlines, benefits and friend-text calls to action, and a 3-message offer drop) and MARKETING COPY (mission statement, elevator pitch, marketing story, call to action, 5-stage buyer's journey messaging, 3-stage story ads funnel, standalone publishable sales page written as one continuous persuasive letter, a week of 7 social posts in six post formats, and 3–5 welcome emails). Cites verbatim map quotes on every claim and flags unproven or answer-sourced items. Use when someone runs /marketing or asks to build their offer, headlines, story ads, landing page, social posts, or welcome emails from an empathy map."
+description: "Turn a saved empathy map into two complete website areas inside the local site: OFFER (core offer statement and Big Domino, Headline Generator variables with 8–10 hot/warm/cold headlines, benefits and friend-text calls to action, and a 3-message offer drop) and MARKETING COPY (mission statement, elevator pitch, marketing story, call to action, 5-stage buyer's journey messaging, 3-stage story ads funnel, standalone publishable sales page written as one continuous persuasive letter, a week of 7 social posts in six post formats, and 3–5 welcome emails). Cites verbatim map quotes on every claim and flags unproven or answer-sourced items. With no map yet, it interviews the business owner first, then runs the full research before writing any copy. Use when someone runs /marketing or asks to build their offer, headlines, story ads, landing page, social posts, or welcome emails from an empathy map."
 ---
 
 # Offer and Marketing Copy (`/marketing`)
@@ -22,56 +22,18 @@ Look inside `empathy-map/*/` in the current project folder.
 
 Then classify the folder in this exact order:
 
-1. **Unfinished interview.** A folder whose `site/data/marketing.js` exists, parses cleanly, has `"source": "answers"`, and has fewer than 10 entries in `answers` (counting both answered and skipped questions).
-   - Tell the user you found an unfinished interview for that folder and how many questions are saved.
-   - Offer two choices: **Resume** from the next unanswered question, or **Restart** from question 1.
-   - On **Restart**, keep the folder and site skeleton, rewrite only `answers` back to `[]` in `site/data/marketing.js`, and start at question 1.
-2. **Completed interview.** A folder whose `site/data/marketing.js` exists, parses cleanly, has `"source": "answers"` and 10 entries in `answers` (counting both answered and skipped questions), and has no real empathy map (`site/data/map.js` with real collected quotes in `site/data/bj-01.js`..`bj-14.js`).
-   - Continue at **Step 3a–3c in interview mode**: skip every existing `of-*`, `mc-*`, and `site/landing.html` untouched, build only missing ones from `answers`, regenerate `OFFER.md` / `MARKETING-COPY.md` for any area where a page was built (see **Markdown mirrors follow the data** in Step 3) (`"source": "answers"`, `answerKeys`, and flags as in Step 2), then report built vs skipped (**Step 5**). A second run writes nothing.
+1. **Owner interview saved, research not done.** A folder with `site/data/owner.js` but no real Buyer's Journey quotes yet: resume the interview at the next unanswered question if it is unfinished, then continue at **Step 2** with the research.
+2. **Older quick-interview folder.** A folder whose `site/data/marketing.js` has `"source": "answers"` and no real empathy map. The quick interview is retired: tell the user you will reuse their saved answers as the owner interview and run the research now, then follow "Older folders from the retired 10-question interview" in `../empathy-map/owner-interview.md` and continue at **Step 2**. Keep its existing `of-*`, `mc-*` and `landing.html` files untouched; build only the missing ones afterwards, in map mode.
 3. **Real empathy map found.** A folder containing `site/data/map.js` with real collected quotes in `site/data/bj-01.js` through `site/data/bj-14.js` (and optionally `site/data/ca-01.js` through `site/data/ca-08.js`), not an empty placeholder with zero quotes.
    - If more than one map or marketing folder exists, list them and ask the user which one to work on before writing anything.
-   - If a folder only has older-format step files (`site/data/00.js`..`09.js`) and no `site/data/bj-01.js`, tell the user that folder uses the older layout and offer to run `/empathy-map` first to convert it into the four-area site (preserving old files in `site/_v0.2/`), or run the 10-question interview instead.
+   - If a folder only has older-format step files (`site/data/00.js`..`09.js`) and no `site/data/bj-01.js`, tell the user that folder uses the older layout and offer to run `/empathy-map` first to convert it into the four-area site (preserving old files in `site/_v0.2/`).
+   - If the map has no `site/data/owner.js`, offer the owner interview once so its research pages can show the three perspectives (`../empathy-map/owner-interview.md`); continue either way.
    - Continue at **Step 3: Map-found path**.
-4. **No map and no saved interview found.**
-   - Say clearly that no empathy map was found in `empathy-map/`.
-   - Offer two paths and wait for the user's choice:
-     - **(a) Run the `empathy-map` skill first (recommended)** so every offer angle, headline, story ad, objection, and email is backed by real public customer quotes and competitive research.
-     - **(b) Run a short 10-question interview right now** to build the local website skeleton, all 3 Offer pages, all 9 Marketing Copy pages, and `landing.html` from the user's own answers (clearly labelled `from your answers`, while Buyer's Journey and Competitive Analysis pages stay `Not built yet`).
-   - If the user chooses (a), hand off to the `empathy-map` skill. If they choose (b), continue at **Step 2: Interview path**.
+4. **No map and no saved interview found.** Continue at **Step 2**.
 
-## Step 2: Interview path (no map yet)
+## Step 2: No map yet: interview the owner, then research
 
-Ask **ONE question per message**, in this exact order. Never combine multiple questions into one turn.
-
-1. `business` — What is your business name and industry?
-2. `audience` — Who do you sell to (your ideal customer)?
-3. `desire` — What main outcome or transformation do they want most, and on what rough timeframe if any?
-4. `problem` — What main obstacle or roadblock keeps them from getting it?
-5. `pain` — How does that obstacle make them feel right now, and what do they fear if nothing changes?
-6. `belief` — Why did you start this business — what do you believe should work differently than the usual options?
-7. `authority` — What real experience, track record, or qualification earns you the right to help them?
-8. `offer` — What is your core offer — the focused thing you sell, or a small low-risk starting slice people can try first?
-9. `mechanism` — By what unique method or mechanism does your offer work, and what happens step by step once someone says yes?
-10. `contact` — How do people get in touch or take the first step with you?
-
-### Folder slug and saving after EVERY answer
-
-- **Right after question 1**, compute `<slug>` from the business name (before any industry suffix):
-  - Lowercase ASCII only; replace every run of non-alphanumeric characters (`[^a-z0-9]+`) with a single hyphen `-`; trim leading and trailing hyphens; truncate to at most 40 characters and trim any trailing hyphen again.
-  - If the result is empty (for example the user typed `skip`, left it blank, or used only emoji/symbols), use `my-business`.
-  - If `empathy-map/<slug>/` already exists for another project, append `-2`, `-3`, and so on until the folder name is unused.
-- **Right after question 1**, create `empathy-map/<slug>/site/` and unpack the tools and the site template into `empathy-map/<slug>/` as in "Unpack the template and tools" in `../empathy-map/SKILL.md` (pass the empathy-map skill's folder, `../empathy-map` relative to this skill's folder, as the skill folder; shells and `assets/` only — Buyer's Journey and Competitive Analysis pages stay unbuilt and render `"Not built yet"`), create `site/data/`, and write `site/data/marketing.js` with `"source": "answers"`, `"created": "YYYY-MM-DD"`, `"areas": { "offer": "", "copy": "" }`, and the first entry in `answers`.
-- **Save after every single answer (Q1 through Q10).** Update `site/data/marketing.js` immediately after each reply so stopping mid-interview never loses progress. Update top-level `business`, `industry`, `audience`, `offer`, and `contact` fields as those answers arrive. (If Q1 gave only a business name, infer `industry` from Q2 and Q8 once answered; never ask an 11th question.)
-- **Handling `skip`, empty answers, and special characters:**
-  - If the user types `skip` (any case) or sends an empty reply, record `{"key": "<key>", "question": "<question>", "answer": "", "skipped": true}` and move to the next question.
-  - Store one-character answers, very long names (200+ characters), emoji, quotes, and HTML characters verbatim via `JSON.stringify`. Escaping happens automatically at render time.
-- **After question 10**, update `areas.offer` and `areas.copy` one-liners in `site/data/marketing.js`, then build all 3 Offer files (`data/of-01.js`..`data/of-03.js`), all 9 Marketing Copy files (`data/mc-*.js`), `OFFER.md`, `MARKETING-COPY.md`, and `site/landing.html` using `method.md`:
-  - Every page uses `"source": "answers"`, `"quotes": []`, `"quoteRefs": []`, and non-empty `"answerKeys"` listing the question keys that fed the page.
-  - Items filled straight from a user answer get `"flag": "from your answers"`.
-  - Items derived without a direct question get `"flag": "inference"`.
-  - Items whose source question was skipped get `"[Not answered yet: <item in plain words>]"` with `"flag": "unproven"`. Never leave a text field empty.
-  - Every page still includes 1–3 `"explore"` items (adjacent angles worth testing) and follows every block/stage/count rule in `method.md`.
-  - Buyer's Journey (`bj-*`) and Competitive Analysis (`ca-*`) pages are not written; they stay `"Not built yet"`.
+There is no quick mode. Read `../empathy-map/owner-interview.md` and follow it exactly: open with its message ("Awesome. I'm going to do a deep dive on your target audience and your industry..."), ask its seven questions one per message, and save each answer to `site/data/owner.js` and `OWNER.md` as it arrives. Then run the full research with the `empathy-map` skill (`../empathy-map/SKILL.md`, "How to run it": Buyer's Journey, Customer avatar, Competitive Analysis and the three perspectives). When the map is finished, continue at **Step 3** in map mode. Use the owner's `offer` answer for `data/marketing.js` `offer`, and the business name from question 4 for `business`.
 
 ## Step 3: Map-found path
 
@@ -92,12 +54,12 @@ Before generating or editing anything, verify every existing `.js` file in `site
 
 ### 3c. Never-overwrite logic (idempotent on repeat runs)
 
-- Write `site/data/marketing.js` **only if it does not exist** (pulling `business`, `audience`, `industry`, and `offer` from `site/data/map.js`; if how customers contact the business is unknown, ask once or mark it `"[Not answered yet: how people contact you]"` — never invent contact details).
+- Write `site/data/marketing.js` **only if it does not exist** (pulling `business`, `audience`, `industry`, and `offer` from `site/data/map.js` and the owner's own wording from `site/data/owner.js`; if how customers contact the business is unknown, ask once or mark it `"[Not answered yet: how people contact you]"` — never invent contact details).
 - Check all 12 deliverables in this order — **OFFER first, then MARKETING COPY**:
   - **OFFER:** `of-01`, `of-02`, `of-03` (`site/data/of-01.js` through `site/data/of-03.js`)
   - **MARKETING COPY:** `mc-mission`, `mc-pitch`, `mc-story`, `mc-cta`, `mc-journey`, `mc-story-ads`, `mc-landing`, `mc-posts`, `mc-emails` (`site/data/mc-*.js`)
   - If `site/data/<id>.js` already exists, **skip** it completely (leave it byte-identical) and record it in your skipped list.
-  - If `site/data/<id>.js` is missing, build that file following `method.md` and `../empathy-map/data-format.md` — in map mode from `site/data/map.js`, `bj-*.js`, `ca-*.js` (and Markdown files), or in completed-interview mode from `answers` in `site/data/marketing.js` (`"source": "answers"`, `answerKeys`, and flags as in Step 2).
+  - If `site/data/<id>.js` is missing, build that file following `method.md` and `../empathy-map/data-format.md` in map mode from `site/data/map.js`, `bj-*.js`, `ca-*.js` (and Markdown files).
 - **Markdown mirrors follow the data.** `OFFER.md` and `MARKETING-COPY.md` are plain-text mirrors generated from `site/data/`, never a separate source of truth:
   - If this run builds (or, after an explicit yes, refreshes) **any** `of-*` page, regenerate the whole `OFFER.md` from the current `site/data/of-01.js`..`of-03.js` — including pages you skipped because they already existed — so it matches the data exactly.
   - If this run builds or refreshes **any** `mc-*` page, regenerate the whole `MARKETING-COPY.md` the same way from every current `site/data/mc-*.js`.

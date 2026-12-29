@@ -11,6 +11,7 @@ Overview is `index.html` (`id: "overview"`), backed by `data/map.js` and `data/m
 | Area | Page ID | HTML shell | Data file | Built by |
 |---|---|---|---|---|
 | Overview | `overview` | `index.html` | `data/map.js`, `data/marketing.js` | Both commands |
+| (every page) | owner interview | none | `data/owner.js` | Both commands (`owner-interview.md`) |
 | Customer avatar | `av-01` | `avatar.html` | `data/av-01.js` | `/empathy-map` |
 | Buyer's Journey | `bj-01` | `bj-01-audience.html` | `data/bj-01.js` | `/empathy-map` |
 | Buyer's Journey | `bj-02` | `bj-02-surface-desire.html` | `data/bj-02.js` | `/empathy-map` |
@@ -112,6 +113,10 @@ EmpathyMap.marketing({
 });
 ```
 
+### `data/owner.js`
+
+The owner interview, written by `/empathy-map` or `/marketing` before any research: `EmpathyMap.owner({ "business", "websites", "created", "answers" })`, with `answers` holding the 7 keys `audience`, `know`, `target`, `websites`, `offer`, `obstacle`, `desire` in that order, each `{ "key", "question", "answer", "skipped" }`. The exact shape, the questions and the `OWNER.md` mirror are in `owner-interview.md`. The answers are the owner's view: they show on research pages under "What you said" and never count as evidence.
+
 On the Overview page (`index.html`), the site renders one block per area showing the area's one-line summary and, for each page in that area, its title and main statement linked to the page (or `"Not built yet"` with the command that builds it).
 
 ## Page data envelope (`data/<id>.js`)
@@ -159,6 +164,25 @@ Field notes:
 - `answerKeys` lists keys from `data/marketing.js` `answers` shown under `"From your answers"` in interview mode.
 - `explore` holds 1 to 3 items always rendered under the heading `"Worth exploring"` with the label `"Exploratory: not proven yet"`.
 - `notes` holds optional honesty notes, blocked-source notes, or evidence gaps. Any count in a note is regenerated from the page after verification.
+
+### The three perspectives (`av-01` and `bj-*`)
+
+When the map has `data/owner.js`, every Buyer's Journey page and the Customer avatar also carry (how to write them: `owner-interview.md`):
+
+```js
+"ownerView": { "text": "You said ... (the owner's view, from their answers)", "answerKeys": ["obstacle"] },
+"competitorView": { "text": "How competitors frame it (ca-04 Q05).", "quoteRefs": ["ca-04 Q05"], "flag": "" },
+"confirmation": {
+  "competitors": { "verdict": "confirm", "text": "Where competitors confirm or contradict the audience." },
+  "owner": { "verdict": "partial", "text": "Where the owner's view matches or misses." }
+}
+```
+
+- `ownerView.answerKeys` lists at least one key from `data/owner.js`; `ownerView` never cites a quote, and a quoted phrase in it must come from the owner's answers.
+- `competitorView.quoteRefs` resolves only to `competitor`-voice quotes on `ca-*` pages (each with its `url` and `date`); at least one, unless `confirmation.competitors.verdict` is `"silent"` (then none). Quoted phrases must come from those quotes.
+- `confirmation.competitors.verdict` is `confirm`, `contradict`, `mixed` or `silent`; `confirmation.owner.verdict` is `match`, `partial`, `miss` or `not-said` (only when every answer behind `ownerView` was skipped). Both `text` fields are non-empty.
+
+The page then renders, after the main statement: "1 · What you said" (labelled "Your view, not evidence", with the owner's answers), "2 · What your audience says" (the evidence and blocks, or on `av-01` the avatar sections and evidence), "3 · What your competitors say" (the text and the cited competitor quote cards), and "Confirmation read" (both verdicts and texts), then Worth exploring and notes. A page without these fields renders as before.
 
 ### Render order on every content page
 
