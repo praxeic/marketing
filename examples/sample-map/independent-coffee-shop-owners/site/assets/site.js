@@ -1516,15 +1516,17 @@ ${this.bodyFlow(data)}
     list(v) { return Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : []; }
 
     section(id, title, body) {
-      return `<section class="social-section" aria-labelledby="${id}"><h2 id="${id}" class="section-title">${Html.esc(title)}</h2>${body}</section>`;
+      return body ? `<section class="social-section" aria-labelledby="${id}"><h2 id="${id}" class="section-title">${Html.esc(title)}</h2>${body}</section>` : '';
+    }
+
+    rows(pairs) {
+      return pairs.filter((r) => String(r[1] || '').trim()).map((r) => `<div class="field-row"><div class="field-label"><span class="label">${r[0]}</span></div><div class="field-value"><p>${this.text.inline(r[1])}</p></div></div>`).join('');
     }
 
     places(places, pageId) {
       const cards = this.list(places).map((p) => {
         const url = Html.safeUrl(p.url);
-        const rows = [['Size', p.size], ['Activity', p.activity], ['Self-promotion rules', p.rules], ['Posts that fit', (Array.isArray(p.fits) ? p.fits : []).map((k) => SOCIAL.labels[k] || k).join(', ')], ['Move them to your audience', p.move], ['Checked', p.checked]]
-          .filter((r) => String(r[1] || '').trim())
-          .map((r) => `<div class="field-row"><div class="field-label"><span class="label">${r[0]}</span></div><div class="field-value"><p>${this.text.inline(r[1])}</p></div></div>`).join('');
+        const rows = this.rows([['Size', p.size], ['Activity', p.activity], ['Self-promotion rules', p.rules], ['Posts that fit', (Array.isArray(p.fits) ? p.fits : []).map((k) => SOCIAL.labels[k] || k).join(', ')], ['Move them to your audience', p.move], ['Checked', p.checked]]);
         return `<article class="card place-card" id="${Html.esc(p.id || '')}">
   <div class="section-head"><h3>${Html.esc(p.name || '')}</h3><span class="tag">${Html.esc(p.platform || '')}</span><span class="badge badge-status">${Html.esc(p.status || '')}</span>${Html.badge(p.flag)}</div>
   ${url ? `<p><a class="ext-link" href="${Html.esc(url)}" target="_blank" rel="noopener noreferrer">${Html.esc(Html.hostOf(url) + url.replace(/^https?:\/\/[^/]+/, ''))}</a></p>` : ''}
@@ -1532,14 +1534,14 @@ ${this.bodyFlow(data)}
   ${this.text.quoteRefPills(p.quoteRefs, pageId)}
 </article>`;
       }).join('\n');
-      return cards ? this.section('places-heading', 'The places', cards) : '';
+      return this.section('places-heading', 'The places', cards);
     }
 
     posts(posts, pageId) {
       const cards = this.list(posts).map((p) => {
         const lines = String(p.text || '').split('\n').map((l) => (l.trim() ? `<p>${this.text.inline(l)}</p>` : '')).join('');
-        const meta = [['Where', p.where], ['Image', p.image], ['Then post', p.next ? `${p.next}` : '']].filter((r) => String(r[1] || '').trim())
-          .map((r) => r[0] === 'Then post' ? `<span><b>${r[0]}</b> <a href="#${Html.esc(r[1])}">${Html.esc(r[1])}</a></span>` : `<span><b>${r[0]}</b> ${this.text.inline(r[1])}</span>`).join('');
+        const meta = [['Where', p.where], ['Image', p.image]].filter((r) => String(r[1] || '').trim()).map((r) => `<span><b>${r[0]}</b> ${this.text.inline(r[1])}</span>`).join('') +
+          (p.next ? `<span><b>Then post</b> <a href="#${Html.esc(p.next)}">${Html.esc(p.next)}</a></span>` : '');
         return `<article class="card post-card" id="${Html.esc(p.id || '')}">
   <div class="section-head"><h3>${Html.esc(p.id || '')} · ${Html.esc(p.title || '')}</h3><span class="badge badge-format">${Html.esc(SOCIAL.labels[p.kind] || p.kind || '')}</span>${Html.badge(p.flag)}</div>
   ${meta ? `<div class="post-meta">${meta}</div>` : ''}
@@ -1547,7 +1549,7 @@ ${this.bodyFlow(data)}
   ${this.text.quoteRefPills(p.quoteRefs, pageId)}
 </article>`;
       }).join('\n');
-      return cards ? this.section('posts-heading', pageId === 'sm-scripts' ? 'The scripts' : 'The posts', cards) : '';
+      return this.section('posts-heading', pageId === 'sm-scripts' ? 'The scripts' : 'The posts', cards);
     }
 
     /** Resolves "sm-group-posts G01" to { file, id, post } so calendar and tracker rows link to the post itself. */
@@ -1585,7 +1587,7 @@ ${this.bodyFlow(data)}
   ${agenda ? `<div class="label">Agenda</div><ol class="agenda">${agenda}</ol>` : ''}
 </article>`;
       }).join('\n');
-      return cards ? this.section('calendar-heading', 'The calendar', cards) : '';
+      return this.section('calendar-heading', 'The calendar', cards);
     }
 
     num(v) { return Number.isInteger(v) && v >= 0 ? v : null; }

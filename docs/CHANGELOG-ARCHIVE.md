@@ -1,6 +1,61 @@
 # Changelog archive
 
-Release notes for 0.3.8 and earlier, moved out of `plugin/CHANGELOG.md` in 0.4.2 to keep the plugin folder under its 500 KiB limit. Newer releases are in `plugin/CHANGELOG.md`.
+Release notes for 0.4.3 and earlier, moved out of `plugin/CHANGELOG.md` in 0.4.2 and 0.6.0 to keep the plugin folder under its 500 KiB limit. Newer releases are in `plugin/CHANGELOG.md`.
+
+## 0.4.3 — 2026-12-29
+
+- `/practice` sales-call rules close the gaps a winning-call test found: when Q2 is a yes, repeatable `own ability` drops, what counts as handled (Finance, Trust), a partner joining the call, money sources rolled by money situation, earmarked money release, and exact paid-in-full, two-pay and promise bands. Reports score `Getting paid` on a rubric and mark isolation `n/a` after a clean ask.
+
+## 0.4.2 — 2026-12-29
+
+- New **Customer avatar** page (`av-01`, `avatar.html`), its own sidebar link right under Overview and a card at the top of the Overview. It covers demographics, geographics, psychographics, likely DISC personality with how they talk and decide, the financial picture (gross, after payroll or tax, after bills, typical budget, how they pay), money and time situation, where the money sits (cash, earmarked, credit card, 401k, HELOC, loan), who else decides, likely objections (time, finance, decision power, trust) and trust walls (all nine), A to B, buying behaviour, trusted alternatives, media and channels, a day in the life, and an industry avatar for business buyers (skipped, with the reason, for households). Each tagged item carries a `high`, `medium`, or `low` likelihood, shown as a chip and summed up in a "Most likely, at a glance" box.
+- Evidence rules: the avatar reuses Buyer's Journey quotes through `quoteRefs`, researches only the gaps (`method.md`), and may quote public statistics as a new `data` voice (shown as "Public data"). Every item is quote-backed or flagged `estimate`, `inference`, or `unproven`; unquoted figures must be flagged.
+- `/practice` rolls its hidden persona traits from the avatar's likelihoods (high 3, medium 2, low 1) and falls back to even rolls when the page or a section is missing.
+- Older maps get the page on re-run: refreshing `assets/site.js` adds the sidebar link everywhere and loads `data/av-01.js` even from older page shells; the empathy-map skill builds the page from the existing quotes.
+- `scripts/validate.mjs` enforces the 18 avatar sections, labels, tags, likelihoods and flags, and runs fixture tests that a complete avatar passes and broken ones are refused. The sample map has no avatar yet (no re-checked avatar research was run for it).
+- Release notes for 0.3.8 and earlier moved to `docs/CHANGELOG-ARCHIVE.md` in the plugin repository to keep the plugin under its 500 KiB size limit.
+
+## 0.4.1 — 2026-12-29
+
+- `/practice` now has three modes. **Mock interview:** ask the customer persona about their pains and desires to absorb the research; it ends with no report, synthesis, or save-back (`PRACTICE-NOTES.md` and the `Practice interview` gaps lines are gone). **Mock cold call:** a busy, impatient owner; the goal is a booked appointment they will show up to. **Mock sales call:** a prospect who booked an hour and filled in a short booking form. The old in-person and warm follow-up scenarios are folded into these.
+- Cold and sales calls generate a fresh hidden prospect every session on top of the map-grounded core (`persona.md`): a DISC type, a money situation (the gross they quote vs. what is left after payroll and bills), time, who else decides and their real authority, 2 or 3 of nine trust walls, and hidden primary objections (time, finance, decision power, trust). The prospect inflates the gross until chunked down, resists pain when comfortable until they name who is getting ahead of them, shuts down on overt "how does that make you feel" questions, opens up when the seller shares a real story first, doubts stories that fail the BS meter, and ambushes the commitment ask with any objection not handled earlier.
+- Hidden state tracked every turn and never shown: guard, trust in nine layers, cortisol, dopamine, oxytocin, and urgency (labelled as the framework's names for the simulated buyer's felt state, not measured biochemistry), relevance, clarity on the four buyer questions, and commitment.
+- `report-format.md` now holds the full rubric and one report for every selling style: the outcome first (sale, or appointment booked and how likely they are to show), pain P1 to P3, desire D1 to D3, the take-away, offer relevance, trust and clarity, decision authority, Q1 and Q2, objection isolation, covertness, "they said it", the trust-by-layer trajectory with the exact lines, chemicals triggered and sufficient, trust walls, hidden objections handled or ambushed, talk ratio, and the seller's own lines with better covert alternatives.
+- **Step 6, getting paid on the call:** each sales-call prospect has hidden money sources (cash, money earmarked for rent or payroll, a credit card, a 401(k), a home equity line, a loan they never considered). Outcomes are paid in full, two-pay, promise to pay, or nothing, with the amount collected, and are far more likely after strong pain, urgency, and relevance.
+- **Buying gap:** each sales-call prospect has where they say they are and want to be (a small gap) and where they really are and need to be (a big one), their confidence in their own ability, and the other solutions they believe in. The seller widens the gap by chunking down and chunking up, and closes it through relevance and trust by getting the prospect to doubt doing it alone and rule out their alternatives themselves. A small gap or other trusted bridges end in "let me think about it".
+- **The report is a small local website** (`report-site.md`): one page per section with a left-hand menu (Overview, Persona, Solution presented, Objections, Personality, Emotions and chemicals, Trust, Commitment, Finance, Buying gap, Your lines done better, Transcript), written at the end of the call into `practice/<date>-sales-call/` (or `-cold-call/`, without Finance and Buying gap), reusing the map site's own stylesheet, plus a `REPORT.md` mirror. The plugin ships no HTML, CSS, or scripts for it. DISC handling is now graded too.
+- `/empathy-map` also collects what the audience says about the cold calls they receive (what they hate and like) as `bj-11` quotes plus a `Cold calls they get` block, and offers `/practice` as a next step.
+
+## 0.4.0 — 2026-12-29
+
+- New `/practice` skill (`praxeic-marketing:practice`). It builds one realistic prospect persona strictly from the saved empathy map (and Competitive Analysis when present): the customer's own phrases, wants and what makes them meaningful, obstacles and the feeling behind each, fears, what they pay for now, what they hate, objections, and awareness stage, each traced to its page and quote. With no map it points to `/empathy-map` or offers a quick 5-question version labelled `from your answers`.
+- Mode A, **Interview the customer**: the persona answers in character; the session ends with new insights to verify, gaps in the map, phrases worth stealing, and what was improvised. Saving writes `PRACTICE-NOTES.md` and appends `Practice interview` lines to `site/data/map.js` `gaps`; role-play answers never become quotes or touch `bj-*` / `ca-*` pages.
+- Mode B, **Mock call**: cold phone call, cold in-person conversation, or warm follow-up at a chosen awareness stage. The prospect is busy and skeptical, raises objections from the research, and can hang up. Persona turns are short spoken sentences with no Markdown, lists, or stage directions, so they work in plain text and read aloud. `pause` steps out; `end call` ends.
+- Every session saves a numbered transcript, the report, and improvisation notes to `practice/YYYY-MM-DD-HHMM-<mode>.md` in the map folder. The scoring rubric and report layout live only in `skills/practice/report-format.md`, currently a placeholder; until it is filled the report is a neutral recap (objections raised, which were responded to, the customer's words vs. the seller's words) with no score.
+- `scripts/validate.mjs` expects the fourth skill.
+
+## 0.3.11 — 2026-12-29
+
+- Research now has one shared browser-fallback rule, `plugin/skills/empathy-map/browser-fallback.md`. When any fetch, API, web tool, or script gets a 403 or 429, a bot wall or "verify you are human" page, a login wall, an empty JavaScript page, a truncated page, or text without the expected content, the agent switches to the user's real browser (such as Chrome or Safari) through the host's browser-control tool and reads the page like a person: waits for it to load, scrolls, expands "read more" and "more replies", copies the words verbatim, and goes at a human pace.
+- With no browser-control tool, the agent tells the user which pages were blocked and asks whether they can turn one on; otherwise it skips and lists them. It never invents content, never solves or bypasses CAPTCHAs, paywalls, or bot checks, and never logs in as the user; if a page needs the user's login, it asks them to sign in themselves and then continues.
+- Browser quotes keep the `via browser, accessed YYYY-MM-DD` note and are now counted in `gaps` and the final report.
+- Replaced the separate browser sections in the empathy-map `SKILL.md` and `competitive.md`, and the browser lines in `method.md`, with pointers to the shared rule; `empathy-map-ask` and `/marketing` point to it for any web research the user asks for. Updated `plugin/README.md` to match.
+- `scripts/validate.mjs` now checks that each research skill file points to `browser-fallback.md` and that no other skill file keeps its own copy of the triggers.
+
+## 0.3.10 — 2026-12-28
+
+- The sales-letter rules now require each quote lead-in to be followed immediately by its quote and keep named sources, domains, publications, companies, platforms, and authors out of letter prose; use only a generic role there.
+- Unstated terms, timelines, and other promises must stay bracketed placeholders and appear in the `copy-landing.html` Before-you-publish checklist, including in benefit bullets and FAQ answers.
+- `scripts/validate.mjs` now checks rendered `landing.html` for dangling quote lead-ins, source names/domains (including quote URL hosts), and unstated commitment terms.
+
+## 0.3.9 — 2026-12-28
+
+- The `/marketing` sales page (`landing.html`) now reads top to bottom as one continuous, single-column persuasive sales letter instead of 22 labelled cards: headline and subhead, flowing short paragraphs with only a few natural persuasive sub-headlines, inline verbatim buyer words and generic-role attributed pull-quotes (`<figure>`/`<figcaption>`), one full value stack (with a `Total value` row) plus two shorter recaps with `"YES! I want my ..."` calls to action, 3-step plan, guarantee, FAQ, and a "From the desk of" closing letter.
+- Moved traceability and pre-publish items off `landing.html`: `landing.html` uses short inline bracket placeholders (`[TESTIMONIAL]`, `[IMAGE]`, `[DEMONSTRATION VIDEO]`, `[TESTIMONIAL SECTION]`, `[Owner result]`, `[Your stat]`, `[What others charge]`, `[Your price]`, `[Your guarantee]`, `[Your name]`, `[Your city]`, `[Your title]`) with zero `"Confirm before publishing"` sentences, zero quote IDs, and zero platform/source tags; `copy-landing.html` and `MARKETING-COPY.md` hold the paragraph-to-quote traceability and one short `"Before you publish"` checklist.
+- Removed the 22-item framework outline from the site sidebar and `copy-landing.html`; Marketing Copy now shows a single `"Sales page"` entry (`copy-landing.html`).
+- Updated `plugin/skills/marketing/SKILL.md`, `plugin/skills/marketing/method.md`, `plugin/skills/empathy-map/data-format.md`, `scripts/validate.mjs` (replacing per-section PPD checks with beat-order, flow, voice, button, blocklist, off-page verbatim/buyer-voice, and placeholder checks), and regenerated the coffee-shop sample sales page and `MARKETING-COPY.md`.
+
+Older releases (0.1.0 to 0.3.8) are in `docs/CHANGELOG-ARCHIVE.md` in the plugin repository.
 
 ## 0.3.8 — 2026-12-28
 
