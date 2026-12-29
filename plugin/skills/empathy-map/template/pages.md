@@ -687,3 +687,136 @@ File: offer-03-offer-drop.html
 </body>
 </html>
 ````
+
+File: social-calendar.html
+
+````
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Empathy map</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="sm-calendar">
+  <div id="app"><noscript>Turn on JavaScript to read this map, or open the Markdown files in the folder above.</noscript></div>
+  <script src="assets/site.js"></script>
+</body>
+</html>
+````
+
+File: social-group-posts.html
+
+````
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Empathy map</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="sm-group-posts">
+  <div id="app"><noscript>Turn on JavaScript to read this map, or open the Markdown files in the folder above.</noscript></div>
+  <script src="assets/site.js"></script>
+</body>
+</html>
+````
+
+File: social-places.html
+
+````
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Empathy map</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="sm-places">
+  <div id="app"><noscript>Turn on JavaScript to read this map, or open the Markdown files in the folder above.</noscript></div>
+  <script src="assets/site.js"></script>
+</body>
+</html>
+````
+
+File: social-profile-posts.html
+
+````
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Empathy map</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="sm-profile-posts">
+  <div id="app"><noscript>Turn on JavaScript to read this map, or open the Markdown files in the folder above.</noscript></div>
+  <script src="assets/site.js"></script>
+</body>
+</html>
+````
+
+File: social-scripts.html
+
+````
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Empathy map</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="sm-scripts">
+  <div id="app"><noscript>Turn on JavaScript to read this map, or open the Markdown files in the folder above.</noscript></div>
+  <script src="assets/site.js"></script>
+</body>
+</html>
+````
+
+File: social-strategy.html
+
+````
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Empathy map</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="sm-strategy">
+  <div id="app"><noscript>Turn on JavaScript to read this map, or open the Markdown files in the folder above.</noscript></div>
+  <script src="assets/site.js"></script>
+</body>
+</html>
+````
+
+File: social-tracker.html
+
+````
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Empathy map</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="sm-tracker">
+  <div id="app"><noscript>Turn on JavaScript to read this map, or open the Markdown files in the folder above.</noscript></div>
+  <script src="assets/site.js"></script>
+</body>
+</html>
+````

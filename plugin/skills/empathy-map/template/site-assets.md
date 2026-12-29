@@ -267,6 +267,11 @@ table.data-table { width: 100%; border-collapse: collapse; font-size: 15px; }
 .verdict { display: inline-block; margin-left: 8px; border-radius: 6px; padding: 1px 8px; font-size: 12px; font-weight: 700; background: var(--bg); border: 1px solid var(--line); }
 .verdict-confirm, .verdict-match { background: var(--lime-soft); border-color: #dcef9c; }
 .verdict-contradict, .verdict-miss { background: #ffedd5; color: #9a3412; border-color: #fed7aa; }
+.badge-method, .badge-status { background: #ecfdf5; color: #065f46; }
+.post-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; color: var(--muted); margin-top: 8px; }
+.social-section .card { margin-bottom: 14px; }
+.data-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.tracker-log .blank-row td { height: 28px; }
 ````
 
 File: assets/site.js
@@ -298,7 +303,8 @@ File: assets/site.js
     { id: 'bj', title: "Buyer's Journey" },
     { id: 'ca', title: 'Competitive Analysis' },
     { id: 'offer', title: 'Offer' },
-    { id: 'copy', title: 'Marketing Copy' }
+    { id: 'copy', title: 'Marketing Copy' },
+    { id: 'social', title: 'Social Media' }
   ];
 
   // Social post formats for the week of posts. Each post lists its parts in exactly this order.
@@ -348,8 +354,25 @@ File: assets/site.js
     { id: 'mc-story-ads', area: 'copy', file: 'copy-story-ads.html', dataFile: 'data/mc-story-ads.js', title: 'Story ads funnel', question: 'Which story ads move them from cold to hot?' },
     { id: 'mc-landing', area: 'copy', file: 'copy-landing.html', dataFile: 'data/mc-landing.js', title: 'Sales page', question: 'How does the page turn a visitor into a lead?' },
     { id: 'mc-posts', area: 'copy', file: 'copy-posts.html', dataFile: 'data/mc-posts.js', title: 'A week of posts', question: 'What seven posts, one per format, speak to them?' },
-    { id: 'mc-emails', area: 'copy', file: 'copy-emails.html', dataFile: 'data/mc-emails.js', title: 'Welcome emails', question: 'How do we move a new contact from Problem Aware to Offer Aware?' }
+    { id: 'mc-emails', area: 'copy', file: 'copy-emails.html', dataFile: 'data/mc-emails.js', title: 'Welcome emails', question: 'How do we move a new contact from Problem Aware to Offer Aware?' },
+    { id: 'sm-strategy', area: 'social', file: 'social-strategy.html', dataFile: 'data/sm-strategy.js', title: 'Social strategy', question: 'How do we turn organic social into booked appointments?' },
+    { id: 'sm-places', area: 'social', file: 'social-places.html', dataFile: 'data/sm-places.js', title: 'Where to post', question: 'Where does this audience already gather, and what does each place allow?' },
+    { id: 'sm-group-posts', area: 'social', file: 'social-group-posts.html', dataFile: 'data/sm-group-posts.js', title: 'Group posts', question: 'Which booster and value posts earn trust in the groups?' },
+    { id: 'sm-profile-posts', area: 'social', file: 'social-profile-posts.html', dataFile: 'data/sm-profile-posts.js', title: 'Profile posts', question: 'Which solution, results and offer posts go on your personal profile?' },
+    { id: 'sm-scripts', area: 'social', file: 'social-scripts.html', dataFile: 'data/sm-scripts.js', title: 'DM and pre-call scripts', question: 'What do you say in messages, from friend request to booked call?' },
+    { id: 'sm-calendar', area: 'social', file: 'social-calendar.html', dataFile: 'data/sm-calendar.js', title: 'Posting calendar', question: 'What do we post, where, and when?' },
+    { id: 'sm-tracker', area: 'social', file: 'social-tracker.html', dataFile: 'data/sm-tracker.js', title: 'Prospecting tracker', question: 'Which posts and places book appointments?' }
   ];
+
+  // Social Media area: the post kinds each post page holds, group statuses, and the counts the tracker keeps.
+  // sm-strategy, sm-calendar and sm-tracker are the method (source "method"), not evidence.
+  const SOCIAL = {
+    kinds: { 'sm-group-posts': ['booster', 'value'], 'sm-profile-posts': ['solution', 'results', 'offer'], 'sm-scripts': ['friend-request', 'dm-opener', 'booking', 'pre-call'] },
+    labels: { booster: 'Booster', value: 'Value', solution: 'Solution', results: 'Results', offer: 'Offer', 'friend-request': 'Friend request', 'dm-opener': 'DM opener', booking: 'Booking reply', 'pre-call': 'Pre-call message', replies: 'Helpful replies' },
+    statuses: ['Active posting', 'Active commenting', 'Watch only', 'Archived'],
+    counts: [['comments', 'Comments'], ['friendRequests', 'Friend requests'], ['dms', 'DMs'], ['appointments', 'Appointments']],
+    methodPages: ['sm-strategy', 'sm-calendar', 'sm-tracker']
+  };
 
   // Shared data files every shell gets (besides each page's data/<id>.js). data/owner.js holds the owner interview.
   const DATA_FILES = ['data/map.js', 'data/marketing.js', 'data/owner.js'];
@@ -1114,7 +1137,7 @@ ${gaps}`;
   <p class="page-question">${Html.esc(page.question)}</p>
 </section>
 <section class="main-statement" aria-label="Main statement">
-  <div class="statement-meta"><span class="label">Main statement</span>${Html.badge(stmtObj.flag)}</div>
+  <div class="statement-meta"><span class="label">Main statement</span>${Html.badge(stmtObj.flag)}${data.source === 'method' ? '<span class="badge badge-method">The method, not evidence</span>' : ''}</div>
   <p class="statement-text">${this.text.inline(stmtObj.text || '')}</p>
 </section>`;
 
@@ -1141,6 +1164,7 @@ ${page.id === 'mc-landing' ? this.landingChecklist(data.landing) : ''}
 ${page.id === 'mc-landing' ? this.landingTraceability(data.landing, page.id) : ''}
 ${this.blocks.renderAll(data.blocks, page.id)}
 ${page.id === 'mc-posts' ? this.postsSection(data.posts, page.id) : ''}
+${page.area === 'social' ? new SocialRenderer(this.store, this.text).render(page.id, data) : ''}
 ${exploreHtml}
 ${notesHtml}`;
     }
@@ -1756,6 +1780,121 @@ ${this.bodyFlow(data)}
     }
   }
 
+  /** Social Media pages: places, ready-to-post posts and scripts (each with its own anchor), the posting calendar and the prospecting tracker. */
+  class SocialRenderer {
+    constructor(store, text) { this.store = store; this.text = text; }
+
+    render(pageId, data) {
+      if (pageId === 'sm-places') return this.places(data.places, pageId);
+      if (SOCIAL.kinds[pageId]) return this.posts(data.posts, pageId);
+      if (pageId === 'sm-calendar') return this.calendar(data.calendar);
+      if (pageId === 'sm-tracker') return this.tracker(data.tracker || {});
+      return '';
+    }
+
+    list(v) { return Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : []; }
+
+    section(id, title, body) {
+      return `<section class="social-section" aria-labelledby="${id}"><h2 id="${id}" class="section-title">${Html.esc(title)}</h2>${body}</section>`;
+    }
+
+    places(places, pageId) {
+      const cards = this.list(places).map((p) => {
+        const url = Html.safeUrl(p.url);
+        const rows = [['Size', p.size], ['Activity', p.activity], ['Self-promotion rules', p.rules], ['Posts that fit', (Array.isArray(p.fits) ? p.fits : []).map((k) => SOCIAL.labels[k] || k).join(', ')], ['Move them to your audience', p.move], ['Checked', p.checked]]
+          .filter((r) => String(r[1] || '').trim())
+          .map((r) => `<div class="field-row"><div class="field-label"><span class="label">${r[0]}</span></div><div class="field-value"><p>${this.text.inline(r[1])}</p></div></div>`).join('');
+        return `<article class="card place-card" id="${Html.esc(p.id || '')}">
+  <div class="section-head"><h3>${Html.esc(p.name || '')}</h3><span class="tag">${Html.esc(p.platform || '')}</span><span class="badge badge-status">${Html.esc(p.status || '')}</span>${Html.badge(p.flag)}</div>
+  ${url ? `<p><a class="ext-link" href="${Html.esc(url)}" target="_blank" rel="noopener noreferrer">${Html.esc(Html.hostOf(url) + url.replace(/^https?:\/\/[^/]+/, ''))}</a></p>` : ''}
+  <div class="fields-list">${rows}</div>
+  ${this.text.quoteRefPills(p.quoteRefs, pageId)}
+</article>`;
+      }).join('\n');
+      return cards ? this.section('places-heading', 'The places', cards) : '';
+    }
+
+    posts(posts, pageId) {
+      const cards = this.list(posts).map((p) => {
+        const lines = String(p.text || '').split('\n').map((l) => (l.trim() ? `<p>${this.text.inline(l)}</p>` : '')).join('');
+        const meta = [['Where', p.where], ['Image', p.image], ['Then post', p.next ? `${p.next}` : '']].filter((r) => String(r[1] || '').trim())
+          .map((r) => r[0] === 'Then post' ? `<span><b>${r[0]}</b> <a href="#${Html.esc(r[1])}">${Html.esc(r[1])}</a></span>` : `<span><b>${r[0]}</b> ${this.text.inline(r[1])}</span>`).join('');
+        return `<article class="card post-card" id="${Html.esc(p.id || '')}">
+  <div class="section-head"><h3>${Html.esc(p.id || '')} · ${Html.esc(p.title || '')}</h3><span class="badge badge-format">${Html.esc(SOCIAL.labels[p.kind] || p.kind || '')}</span>${Html.badge(p.flag)}</div>
+  ${meta ? `<div class="post-meta">${meta}</div>` : ''}
+  <div class="post-text">${lines}</div>
+  ${this.text.quoteRefPills(p.quoteRefs, pageId)}
+</article>`;
+      }).join('\n');
+      return cards ? this.section('posts-heading', pageId === 'sm-scripts' ? 'The scripts' : 'The posts', cards) : '';
+    }
+
+    /** Resolves "sm-group-posts G01" to { file, id, post } so calendar and tracker rows link to the post itself. */
+    postRef(ref) {
+      const [pageId, id] = String(ref || '').trim().split(/\s+/);
+      const meta = this.store.pageMeta(pageId);
+      const data = this.store.getPage(pageId);
+      const post = data ? this.list(data.posts).find((p) => p.id === id) : null;
+      return meta && id ? { pageId, file: meta.file, id, post } : null;
+    }
+
+    postLink(ref) {
+      const hit = this.postRef(ref);
+      if (!hit) return `<span class="ref missing">${Html.esc(ref)}</span>`;
+      const title = hit.post ? `${hit.id} · ${hit.post.title || ''}` : hit.id;
+      return `<a href="${hit.file}#${Html.esc(hit.id)}">${Html.esc(title)}</a>`;
+    }
+
+    kindOf(ref) {
+      const hit = this.postRef(ref);
+      return hit && hit.post ? (SOCIAL.labels[hit.post.kind] || hit.post.kind || '') : '';
+    }
+
+    table(cols, rows, cls) {
+      return `<div class="table-wrap"><table class="data-table${cls ? ` ${cls}` : ''}"><thead><tr>${cols.map((c) => `<th>${Html.esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+    }
+
+    calendar(days) {
+      const cards = this.list(days).map((d) => {
+        const rows = this.list(d.posts).map((p) => `<tr><td>${Html.esc(p.time || '')}</td><td>${this.text.inline(p.where || '')}</td><td>${this.postLink(p.ref)}</td><td>${Html.esc(this.kindOf(p.ref))}</td></tr>`);
+        const agenda = (Array.isArray(d.agenda) ? d.agenda : []).map((a) => `<li>${this.text.inline(a)}</li>`).join('');
+        return `<article class="card calendar-day" id="day-${Html.esc(d.date || '')}">
+  <div class="section-head"><h3>${Html.esc(d.date || '')}${d.day ? ` · ${Html.esc(d.day)}` : ''}</h3></div>
+  ${rows.length ? this.table(['When', 'Where', 'Post', 'Type'], rows) : ''}
+  ${agenda ? `<div class="label">Agenda</div><ol class="agenda">${agenda}</ol>` : ''}
+</article>`;
+      }).join('\n');
+      return cards ? this.section('calendar-heading', 'The calendar', cards) : '';
+    }
+
+    num(v) { return Number.isInteger(v) && v >= 0 ? v : null; }
+
+    tracker(t) {
+      const g = t.goal && typeof t.goal === 'object' ? t.goal : {};
+      const show = (v, unit) => (this.num(v) === null ? '____' : `${v}${unit || ''}`);
+      const goal = this.num(g.appointmentsPerWeek), reply = this.num(g.replyRate), book = this.num(g.bookingRate);
+      const starts = goal !== null && reply && book ? Math.ceil(goal / ((reply / 100) * (book / 100))) : null;
+      const goalRows = [['Appointments goal per week', show(g.appointmentsPerWeek)], ['Your DM reply rate', show(g.replyRate, '%')], ['Your booking rate (of replies)', show(g.bookingRate, '%')], ['Your show rate', show(g.showRate, '%')],
+        ['DM conversations to start per week', starts === null ? 'Set the goal and both rates to work this out' : `${starts} (about ${Math.ceil(starts / 5)} per weekday)`]]
+        .map((r) => `<tr><td>${r[0]}</td><td>${Html.esc(r[1])}</td></tr>`);
+      const rows = this.list(t.rows);
+      const cell = (v) => `<td class="num">${this.num(v) === null ? '' : v}</td>`;
+      const logRows = rows.map((r) => `<tr><td>${Html.esc(r.date || '')}</td><td>${this.text.inline(r.where || '')}</td><td>${this.postLink(r.ref)}</td><td>${Html.esc(this.kindOf(r.ref))}</td>${SOCIAL.counts.map((c) => cell(r[c[0]])).join('')}</tr>`);
+      const blanks = Math.min(Math.max(this.num(t.blankRows) || 0, 0), 40);
+      for (let i = 0; i < blanks; i += 1) logRows.push(`<tr class="blank-row">${'<td></td>'.repeat(4 + SOCIAL.counts.length)}</tr>`);
+      const sum = (list) => SOCIAL.counts.map((c) => list.reduce((n, r) => n + (this.num(r[c[0]]) || 0), 0));
+      const groupOf = (r) => { const p = String(r.ref || '').split(/\s+/)[0]; return p === 'sm-group-posts' ? 'Group posts' : (p === 'sm-profile-posts' ? 'Profile posts' : 'Messages and other'); };
+      const by = (keyFn) => {
+        const keys = [...new Set(rows.map(keyFn))];
+        return keys.map((k) => `<tr><td>${this.text.inline(k)}</td>${sum(rows.filter((r) => keyFn(r) === k)).map((n) => `<td class="num">${n}</td>`).join('')}</tr>`);
+      };
+      const countCols = SOCIAL.counts.map((c) => c[1]);
+      return this.section('pipeline-heading', 'Your pipeline goal', this.table(['Target', 'Number'], goalRows)) +
+        this.section('log-heading', 'Post log', `<p class="muted">Fill in a row after each post; blank rows are for printing.</p>${this.table(['Date', 'Where', 'Post', 'Type', ...countCols], logRows, 'tracker-log')}`) +
+        this.section('totals-heading', 'Where appointments come from', `${this.table(['Source', ...countCols], by(groupOf))}${this.table(['Place', ...countCols], by((r) => r.where || ''))}`);
+    }
+  }
+
   class EmpathySite {
     constructor(store, doc) {
       this.store = store;
@@ -1811,6 +1950,7 @@ ${this.bodyFlow(data)}
   const store = new MapStore();
   root.EmpathyMap = store;
   root.EmpathySiteKit = { AREAS, TOP_AREAS, PAGES, STAGES, VOICES, LIKELIHOODS, AVATAR_SECTIONS, POST_FORMATS, DATA_FILES, OWNER_KEYS, PERSPECTIVE_AREAS, VERDICTS, CREDIT, MapStore, EmpathySite, LandingPage, Html };
+  root.EmpathySiteKit.SOCIAL = SOCIAL;
   if (root.document && root.document.addEventListener) {
     root.document.addEventListener('DOMContentLoaded', () => new ShellScripts(root.document).load(() => new EmpathySite(store, root.document).mount()));
   }

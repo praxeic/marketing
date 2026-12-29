@@ -30,7 +30,8 @@ class Spec {
     { id: 'bj', title: "Buyer's Journey", navHeading: "BUYER'S JOURNEY" },
     { id: 'ca', title: 'Competitive Analysis', navHeading: 'COMPETITIVE ANALYSIS' },
     { id: 'offer', title: 'Offer', navHeading: 'OFFER' },
-    { id: 'copy', title: 'Marketing Copy', navHeading: 'MARKETING COPY' }
+    { id: 'copy', title: 'Marketing Copy', navHeading: 'MARKETING COPY' },
+    { id: 'social', title: 'Social Media', navHeading: 'SOCIAL MEDIA' }
   ];
 
   static PAGES = [
@@ -69,8 +70,24 @@ class Spec {
     { id: 'mc-story-ads', area: 'copy', file: 'copy-story-ads.html', dataFile: 'data/mc-story-ads.js', title: 'Story ads funnel', question: 'Which story ads move them from cold to hot?' },
     { id: 'mc-landing', area: 'copy', file: 'copy-landing.html', dataFile: 'data/mc-landing.js', title: 'Sales page', question: 'How does the page turn a visitor into a lead?' },
     { id: 'mc-posts', area: 'copy', file: 'copy-posts.html', dataFile: 'data/mc-posts.js', title: 'A week of posts', question: 'What seven posts, one per format, speak to them?' },
-    { id: 'mc-emails', area: 'copy', file: 'copy-emails.html', dataFile: 'data/mc-emails.js', title: 'Welcome emails', question: 'How do we move a new contact from Problem Aware to Offer Aware?' }
+    { id: 'mc-emails', area: 'copy', file: 'copy-emails.html', dataFile: 'data/mc-emails.js', title: 'Welcome emails', question: 'How do we move a new contact from Problem Aware to Offer Aware?' },
+    { id: 'sm-strategy', area: 'social', file: 'social-strategy.html', dataFile: 'data/sm-strategy.js', title: 'Social strategy', question: 'How do we turn organic social into booked appointments?' },
+    { id: 'sm-places', area: 'social', file: 'social-places.html', dataFile: 'data/sm-places.js', title: 'Where to post', question: 'Where does this audience already gather, and what does each place allow?' },
+    { id: 'sm-group-posts', area: 'social', file: 'social-group-posts.html', dataFile: 'data/sm-group-posts.js', title: 'Group posts', question: 'Which booster and value posts earn trust in the groups?' },
+    { id: 'sm-profile-posts', area: 'social', file: 'social-profile-posts.html', dataFile: 'data/sm-profile-posts.js', title: 'Profile posts', question: 'Which solution, results and offer posts go on your personal profile?' },
+    { id: 'sm-scripts', area: 'social', file: 'social-scripts.html', dataFile: 'data/sm-scripts.js', title: 'DM and pre-call scripts', question: 'What do you say in messages, from friend request to booked call?' },
+    { id: 'sm-calendar', area: 'social', file: 'social-calendar.html', dataFile: 'data/sm-calendar.js', title: 'Posting calendar', question: 'What do we post, where, and when?' },
+    { id: 'sm-tracker', area: 'social', file: 'social-tracker.html', dataFile: 'data/sm-tracker.js', title: 'Prospecting tracker', question: 'Which posts and places book appointments?' }
   ];
+
+  // Social Media area (must equal EmpathySiteKit.SOCIAL). sm-strategy, sm-calendar and sm-tracker are the method, not evidence.
+  static SOCIAL = {
+    kinds: { 'sm-group-posts': ['booster', 'value'], 'sm-profile-posts': ['solution', 'results', 'offer'], 'sm-scripts': ['friend-request', 'dm-opener', 'booking', 'pre-call'] },
+    labels: { booster: 'Booster', value: 'Value', solution: 'Solution', results: 'Results', offer: 'Offer', 'friend-request': 'Friend request', 'dm-opener': 'DM opener', booking: 'Booking reply', 'pre-call': 'Pre-call message', replies: 'Helpful replies' },
+    statuses: ['Active posting', 'Active commenting', 'Watch only', 'Archived'],
+    counts: [['comments', 'Comments'], ['friendRequests', 'Friend requests'], ['dms', 'DMs'], ['appointments', 'Appointments']],
+    methodPages: ['sm-strategy', 'sm-calendar', 'sm-tracker']
+  };
 
   // Who is speaking in a quote. bj-* and the Offer / Marketing Copy evidence must be buyer or prospect
   // (first-person words of someone in the audience); ca-* may also quote competitor marketing.
@@ -127,7 +144,7 @@ class Spec {
   static CONFIRM_CLASS = 'confirm-before-publishing';
 
   static VALID_FLAGS = new Set(['', 'inference', 'from your answers', 'estimate', 'unproven']);
-  static VALID_SOURCES = new Set(['research', 'answers', 'derived']);
+  static VALID_SOURCES = new Set(['research', 'answers', 'derived', 'method']);
   static VALID_BLOCK_TYPES = new Set(['text', 'fields', 'list', 'cards', 'steps', 'table']);
 
   static OLD_V02_HTML = /^(?:0\db?-[^/]+\.html|quotes\.html|marketing-[^/]+\.html)$/;
@@ -1006,6 +1023,7 @@ class TemplateChecks {
     r.check(JSON.stringify(kit.DATA_FILES) === JSON.stringify(Spec.DATA_FILES) && JSON.stringify(kit.OWNER_KEYS) === JSON.stringify(Spec.OWNER_KEYS) &&
       JSON.stringify(kit.PERSPECTIVE_AREAS) === JSON.stringify(Spec.PERSPECTIVE_AREAS) && JSON.stringify(kit.VERDICTS) === JSON.stringify(Spec.VERDICTS),
       'EmpathySiteKit.DATA_FILES, OWNER_KEYS, PERSPECTIVE_AREAS and VERDICTS must match the owner interview spec in scripts/validate.mjs');
+    r.check(JSON.stringify(kit.SOCIAL) === JSON.stringify(Spec.SOCIAL), 'EmpathySiteKit.SOCIAL must match Spec.SOCIAL in scripts/validate.mjs');
     return pagesOk;
   }
 
@@ -2299,6 +2317,150 @@ class PostChecks {
 }
 
 /**
+ * The Social Media area (sm-*): verified places, ready-to-post group, profile and message posts with anchors,
+ * a posting calendar whose entries link to real posts (booster before its value post), and a tracker of user-reported counts.
+ */
+class SocialChecks {
+  static ID = /^[A-Z]\d{2}$/;
+  static DATE = /^\d{4}-\d{2}-\d{2}$/;
+  static LINK = /\[Your (?:booking|sales page) link\]|https?:\/\/\S+/;
+
+  constructor(report, scanner) { this.report = report; this.scanner = scanner; this.voice = new PostChecks(report, null, scanner); }
+
+  nonEmpty(v) { return typeof v === 'string' && v.trim().length > 0; }
+  list(v) { return Array.isArray(v) ? v : []; }
+
+  run(prefix, id, d, ctx) {
+    const r = this.report;
+    const method = Spec.SOCIAL.methodPages.includes(id);
+    r.check(d.source === (method ? 'method' : 'derived'), `${prefix}: source must be "${method ? 'method' : 'derived'}" (the strategy, calendar and tracker are the method; places and posts are derived from the research)`);
+    if (id === 'sm-places') this.places(prefix, d, ctx);
+    else if (Spec.SOCIAL.kinds[id]) this.posts(prefix, id, d, ctx);
+    else if (id === 'sm-calendar') this.calendar(prefix, d, ctx);
+    else if (id === 'sm-tracker') this.tracker(prefix, d, ctx);
+  }
+
+  audienceRefs(label, refs, ctx) {
+    for (const ref of ctx.checkRefs(label, refs)) {
+      const q = ctx.quoteIndex.get(ref);
+      this.report.check(Boolean(q && Spec.AUDIENCE_VOICES.has(q.voice)), `${label}: "${ref}" must be a buyer or prospect quote`);
+    }
+    return this.list(refs);
+  }
+
+  places(prefix, d, ctx) {
+    const r = this.report;
+    const places = d.places;
+    if (!r.check(Array.isArray(places) && places.length >= 1, `${prefix}: requires a "places" array with at least 1 verified place`)) return;
+    const seen = new Set();
+    places.forEach((p, i) => {
+      const pl = `${prefix}.places[${i}]`;
+      if (!r.check(Boolean(p && typeof p === 'object'), `${pl}: must be an object`)) return;
+      r.check(/^P\d{2}$/.test(p.id) && !seen.has(p.id), `${pl}: id must be a unique P01..`);
+      seen.add(p.id);
+      for (const k of ['name', 'platform', 'rules', 'move']) r.check(this.nonEmpty(p[k]), `${pl}: ${k} must be non-empty`);
+      r.check(/^https?:\/\/\S+$/.test(String(p.url || '')), `${pl}: url must be the verified http(s) link`);
+      r.check(Spec.SOCIAL.statuses.includes(p.status), `${pl}: status must be one of ${Spec.SOCIAL.statuses.join(', ')}`);
+      r.check(SocialChecks.DATE.test(String(p.checked || '')), `${pl}: checked must be the YYYY-MM-DD the link and rules were verified`);
+      const fits = this.list(p.fits);
+      r.check(fits.length >= 1 && fits.every((k) => [...Spec.SOCIAL.kinds['sm-group-posts'], 'replies'].includes(k)), `${pl}: fits must list booster, value and/or replies`);
+      const refs = this.audienceRefs(pl, p.quoteRefs, ctx);
+      for (const k of ['name', 'size', 'activity', 'rules', 'move']) if (this.nonEmpty(p[k])) ctx.audit(`${pl}.${k}`, p[k], refs);
+    });
+  }
+
+  posts(prefix, id, d, ctx) {
+    const r = this.report;
+    const kinds = Spec.SOCIAL.kinds[id];
+    const posts = d.posts;
+    if (!r.check(Array.isArray(posts) && posts.length >= kinds.length, `${prefix}: requires a "posts" array with at least one ${kinds.join(', ')}`)) return;
+    const byId = new Map(posts.filter((p) => p && p.id).map((p) => [p.id, p]));
+    r.check(byId.size === posts.length && posts.every((p) => SocialChecks.ID.test(String(p && p.id))), `${prefix}: every post needs a unique id like G01 (its anchor for the calendar)`);
+    for (const k of kinds) r.check(posts.some((p) => p && p.kind === k), `${prefix}: needs at least one ${Spec.SOCIAL.labels[k]} post`);
+    posts.forEach((p, i) => {
+      const pl = `${prefix}.posts[${i}]`;
+      if (!r.check(Boolean(p && typeof p === 'object'), `${pl}: must be an object`)) return;
+      r.check(kinds.includes(p.kind), `${pl}: kind must be one of ${kinds.join(', ')}`);
+      for (const k of ['title', 'where', 'text']) r.check(this.nonEmpty(p[k]), `${pl}: ${k} must be non-empty`);
+      this.checkFlag(pl, p.flag);
+      const refs = this.audienceRefs(pl, p.quoteRefs, ctx);
+      const text = String(p.text || '');
+      if (['booster', 'value', 'solution'].includes(p.kind)) r.check(refs.length >= 1, `${pl}: a ${p.kind} post is built from the research, so it cites buyer or prospect quotes in quoteRefs`);
+      if (id !== 'sm-scripts') this.voice.checkVoice(pl, text);
+      for (const k of ['title', 'text', 'image']) if (this.nonEmpty(p[k])) ctx.audit(`${pl}.${k}`, p[k], refs);
+      if (id === 'sm-group-posts') {
+        r.check(!/https?:\/\//.test(text), `${pl}: group posts carry no links (groups ban promotion and the platform buries link posts)`);
+        r.check(this.nonEmpty(p.image), `${pl}: say which photo to use (you, or your results)`);
+      }
+      if (p.kind === 'booster') {
+        r.check(/\?\s*$/.test(text.trim().split('\n').filter(Boolean).pop() || ''), `${pl}: a booster post ends on its true/false or one-word question`);
+        const next = byId.get(p.next);
+        r.check(Boolean(next && next.kind === 'value'), `${pl}: next must name the value post that follows this booster`);
+      }
+      if (p.kind === 'results') r.check(ConfirmMarker.extract(text).length > 0 || p.flag === 'from your answers', `${pl}: your results are yours to state: use a [${Spec.CONFIRM_LABEL}: ...] marker unless you gave them`);
+      if (['offer', 'booking', 'pre-call'].includes(p.kind)) r.check(SocialChecks.LINK.test(text), `${pl}: ${p.kind} needs the real link or the [Your booking link] / [Your sales page link] placeholder`);
+    });
+  }
+
+  checkFlag(label, flag) {
+    this.report.check(Spec.VALID_FLAGS.has(flag == null ? '' : flag), `${label}: invalid flag "${flag}"`);
+  }
+
+  /** Resolves "sm-group-posts G01" against the site's post pages. */
+  post(ref, pages) {
+    const [pageId, id] = String(ref || '').trim().split(/\s+/);
+    if (!['sm-group-posts', 'sm-profile-posts', 'sm-scripts'].includes(pageId)) return null;
+    const d = pages[pageId];
+    return d ? this.list(d.posts).find((p) => p && p.id === id) || null : null;
+  }
+
+  calendar(prefix, d, ctx) {
+    const r = this.report;
+    const days = d.calendar;
+    if (!r.check(Array.isArray(days) && days.length >= 7, `${prefix}: requires a "calendar" array of at least 7 days`)) return;
+    const placed = [];
+    days.forEach((day, i) => {
+      const dl = `${prefix}.calendar[${i}]`;
+      if (!r.check(Boolean(day && SocialChecks.DATE.test(String(day.date || ''))), `${dl}: date must be YYYY-MM-DD`)) return;
+      if (i > 0 && days[i - 1] && days[i - 1].date) r.check(day.date > days[i - 1].date, `${dl}: dates must go forward`);
+      const agenda = this.list(day.agenda);
+      r.check(agenda.length >= 1 && agenda.every((a) => this.nonEmpty(a)), `${dl}: needs an agenda for the day`);
+      agenda.forEach((a, j) => ctx.audit(`${dl}.agenda[${j}]`, a, []));
+      this.list(day.posts).forEach((p, j) => {
+        const pl = `${dl}.posts[${j}]`;
+        const post = this.post(p && p.ref, ctx.pages);
+        r.check(Boolean(post), `${pl}: ref "${p && p.ref}" must link to a post on the group, profile or scripts page`);
+        r.check(this.nonEmpty(p && p.where), `${pl}: where must be non-empty`);
+        if (post) placed.push({ ref: p.ref.trim(), post, where: p.where, order: placed.length });
+      });
+    });
+    for (const b of placed.filter((x) => x.post.kind === 'booster')) {
+      const ref = `sm-group-posts ${b.post.next}`;
+      const v = placed.find((x) => x.ref === ref && x.where === b.where && x.order > b.order);
+      r.check(Boolean(v), `${prefix}: booster ${b.ref} must be followed by its value post ${ref} in the same place, later`);
+    }
+  }
+
+  tracker(prefix, d, ctx) {
+    const r = this.report;
+    const t = d.tracker;
+    if (!r.check(Boolean(t && typeof t === 'object'), `${prefix}: requires a "tracker" object`)) return;
+    const count = (v) => v === null || (Number.isInteger(v) && v >= 0);
+    const g = t.goal && typeof t.goal === 'object' ? t.goal : null;
+    if (r.check(Boolean(g), `${prefix}: tracker.goal must be an object (null values until the user sets them)`)) {
+      for (const k of ['appointmentsPerWeek', 'replyRate', 'bookingRate', 'showRate']) r.check(count(g[k] === undefined ? null : g[k]) && (k === 'appointmentsPerWeek' || g[k] == null || g[k] <= 100), `${prefix}: tracker.goal.${k} must be null or a whole number${k === 'appointmentsPerWeek' ? '' : ' from 0 to 100'}`);
+    }
+    r.check(t.blankRows == null || (Number.isInteger(t.blankRows) && t.blankRows >= 0 && t.blankRows <= 40), `${prefix}: tracker.blankRows must be 0 to 40`);
+    this.list(t.rows).forEach((row, i) => {
+      const rl = `${prefix}.tracker.rows[${i}]`;
+      r.check(Boolean(this.post(row && row.ref, ctx.pages)), `${rl}: ref must link to a post`);
+      r.check(SocialChecks.DATE.test(String(row && row.date || '')) && this.nonEmpty(row && row.where), `${rl}: date (YYYY-MM-DD) and where are required`);
+      for (const [k] of Spec.SOCIAL.counts) r.check(count(row && row[k] === undefined ? null : row && row[k]), `${rl}: ${k} must be null or a whole number the user reported`);
+    });
+  }
+}
+
+/**
  * The owner interview (data/owner.js) and the three perspectives on every av-01 and bj-* page.
  * The owner's view is shown, never used as evidence; competitor lines are ca-* competitor quotes with a source URL and date.
  */
@@ -2542,11 +2704,12 @@ class PageDataChecks {
     const { label, quoteIndex, answerKeys: validAnswerKeys, answerTexts, renderedHtml, marketing } = ctx;
     const id = pageMeta.id;
     const prefix = `${label}: ${id}`;
-    const isMarketingArea = pageMeta.area === 'offer' || pageMeta.area === 'copy';
+    const isMarketingArea = pageMeta.area === 'offer' || pageMeta.area === 'copy' || pageMeta.area === 'social';
 
     if (!r.check(Boolean(d && d.id === id), `${prefix}: data/${id}.js did not register id "${id}"`)) return;
     r.check(this.nonEmpty(d.built) && /^\d{4}-\d{2}-\d{2}$/.test(d.built), `${prefix}: built must be YYYY-MM-DD (found "${d.built}")`);
-    r.check(Spec.VALID_SOURCES.has(d.source), `${prefix}: source must be research | answers | derived (found "${d.source}")`);
+    r.check(Spec.VALID_SOURCES.has(d.source), `${prefix}: source must be research | answers | derived | method (found "${d.source}")`);
+    r.check(d.source !== 'method' || Spec.SOCIAL.methodPages.includes(id), `${prefix}: source "method" is only for ${Spec.SOCIAL.methodPages.join(', ')}`);
 
     const stmt = d.statement;
     const stmtOk = r.check(Boolean(stmt && typeof stmt === 'object' && this.nonEmpty(stmt.text)), `${prefix}: statement.text must be non-empty`);
@@ -2570,7 +2733,7 @@ class PageDataChecks {
 
     if (d.source === 'answers') {
       r.check(answerKeys.length >= 1 || stmtFlag === 'unproven', `${prefix}: source "answers" requires >=1 answerKey or statement.flag "unproven"`);
-    } else {
+    } else if (d.source !== 'method') {
       r.check(ownQuotes.length + pageQuoteRefs.length >= 1 || stmtFlag === 'unproven', `${prefix}: requires quotes.length + quoteRefs.length >= 1 unless statement.flag is "unproven"`);
     }
 
@@ -2624,7 +2787,7 @@ class PageDataChecks {
     // Section 4 per-page required structures
     this.checkRequiredStructure(id, d, {
       prefix, blocks, ownQuotes, quoteIndex, pagePool, fallbackSources, isMarketingArea,
-      statedTexts: ctx.statedTexts || [], marketing
+      statedTexts: ctx.statedTexts || [], marketing, pages: ctx.pages
     });
 
     // Rendered page checks (A3)
@@ -2864,6 +3027,9 @@ class PageDataChecks {
       });
     } else if (id === 'mc-landing') {
       this.checkLandingObject(prefix, d, quoteIndex, pagePool, fallbackSources, statedTexts, marketing);
+    } else if (Spec.pageById(id).area === 'social') {
+      const audit = (lbl, txt, refs) => this.auditor.audit(lbl, txt, { quoteIndex, citedRefs: [...pagePool, ...(refs || [])], fallbackSources, checkBannedAndStats: true });
+      new SocialChecks(r, this.scanner).run(prefix, id, d, { audit, quoteIndex, pages: ctx.pages || {}, checkRefs: (lbl, refs) => this.checkRefs(lbl, refs, quoteIndex) });
     } else if (id === 'mc-posts') {
       const audit = (lbl, txt, refs) => this.auditor.audit(lbl, txt, { quoteIndex, citedRefs: [...pagePool, ...(refs || [])], fallbackSources, checkBannedAndStats: true });
       new PostChecks(r, this.auditor, this.scanner).run(prefix, d, audit, statedTexts || [], quoteIndex, (lbl, refs, qi) => this.checkRefs(lbl, refs, qi));
@@ -3258,7 +3424,7 @@ class EvidenceVoiceChecks {
   }
 
   run(label, pages, quoteIndex) {
-    for (const meta of [...Spec.pagesInArea('offer'), ...Spec.pagesInArea('copy')]) {
+    for (const meta of [...Spec.pagesInArea('offer'), ...Spec.pagesInArea('copy'), ...Spec.pagesInArea('social')]) {
       const d = pages[meta.id];
       if (!d || typeof d !== 'object') continue;
       this.checkRefs(`${label}: ${meta.id}.quoteRefs`, d.quoteRefs, quoteIndex);
@@ -3420,7 +3586,7 @@ class CommitmentChecks {
   run(label, pages, marketing, renderedById, landingHtml) {
     const stated = this.statedText(marketing);
     if (marketing && marketing.areas && typeof marketing.areas === 'object') this.checkPage(label, 'marketing', { areas: marketing.areas }, stated);
-    for (const meta of [...Spec.pagesInArea('offer'), ...Spec.pagesInArea('copy')]) {
+    for (const meta of [...Spec.pagesInArea('offer'), ...Spec.pagesInArea('copy'), ...Spec.pagesInArea('social')]) {
       const d = pages[meta.id];
       if (!d || typeof d !== 'object') continue;
       this.checkPage(label, meta.id, d, stated);
@@ -3706,6 +3872,7 @@ class ExampleSiteChecks {
         statedTexts,
         marketing: ctx.EmpathyMap.marketingData,
         owner,
+        pages,
         renderedHtml: renderedById ? renderedById.get(pageMeta.id) : null
       });
     }
