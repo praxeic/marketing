@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0 — 2026-12-29
+
+- New `/practice` skill (`praxeic-marketing:practice`). It builds one realistic prospect persona strictly from the saved empathy map (and Competitive Analysis when present): the customer's own phrases, wants and what makes them meaningful, obstacles and the feeling behind each, fears, what they pay for now, what they hate, objections, and awareness stage, each traced to its page and quote. With no map it points to `/empathy-map` or offers a quick 5-question version labelled `from your answers`.
+- Mode A, **Interview the customer**: the persona answers in character; the session ends with new insights to verify, gaps in the map, phrases worth stealing, and what was improvised. Saving writes `PRACTICE-NOTES.md` and appends `Practice interview` lines to `site/data/map.js` `gaps`; role-play answers never become quotes or touch `bj-*` / `ca-*` pages.
+- Mode B, **Mock call**: cold phone call, cold in-person conversation, or warm follow-up at a chosen awareness stage. The prospect is busy and skeptical, raises objections from the research, and can hang up. Persona turns are short spoken sentences with no Markdown, lists, or stage directions, so they work in plain text and read aloud. `pause` steps out; `end call` ends.
+- Every session saves a numbered transcript, the report, and improvisation notes to `practice/YYYY-MM-DD-HHMM-<mode>.md` in the map folder. The scoring rubric and report layout live only in `skills/practice/report-format.md`, currently a placeholder; until it is filled the report is a neutral recap (objections raised, which were responded to, the customer's words vs. the seller's words) with no score.
+- `scripts/validate.mjs` expects the fourth skill.
+
 ## 0.3.10 — 2026-12-28
 
 - The sales-letter rules now require each quote lead-in to be followed immediately by its quote and keep named sources, domains, publications, companies, platforms, and authors out of letter prose; use only a generic role there.

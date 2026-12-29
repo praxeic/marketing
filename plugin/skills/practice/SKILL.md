@@ -73,7 +73,7 @@ Ask in one short message, with these defaults shown so the user can just say "go
 - **Awareness stage** of the prospect, using the map's five stages: `Totally Unaware`, `Problem Aware` (default for cold), `Solution Aware`, `Niche Aware`, or `Offer Aware` (default for warm). Explain each in one short line only if the user asks.
 - Optional: anything the user wants to practice (a specific objection, an opener, the close).
 
-Then state the setup back in one line (who they are about to talk to, where, and what the prospect knows), say `pause` steps out, `end call` ends it, and that the prospect may end the call too. Then start.
+Then state the setup back in one line (who they are about to talk to, where, and what the prospect knows) and remind them that `pause` steps out, `end call` ends the call, and the prospect may end it first. Then start.
 
 ### Who speaks first
 
@@ -103,7 +103,7 @@ Every persona turn must read well on a screen and sound right when spoken aloud:
 ### Stepping out
 
 - On `pause`, step out of character, answer the user's question or give a one-line hint if they ask for one, then say `back in` and continue the call from where it stopped. Pauses go in the transcript.
-- On `end call`, or after the prospect hangs up or walks away, step out of character with one plain line saying how the call ended. Then go to **Step 4**.
+- On `end call`, or after the prospect hangs up or walks away, step out of character with one plain line that starts `Call over.` and says how it ended (for example `Call over. They hung up after the second pitch.`), so it can't be mistaken for the prospect speaking. Then go to **Step 4**.
 
 ## Step 4: End-of-session report
 

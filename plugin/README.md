@@ -64,7 +64,7 @@ Then start Codex in your project folder. In ChatGPT, the plugin will appear in t
 
 > While the repository is private you need access to it. After it goes public, anyone can install it with the lines above.
 
-## The two commands
+## The commands
 
 ### 1. `/empathy-map` — Buyer's Journey + Competitive Analysis
 
@@ -94,6 +94,21 @@ It builds the **Offer** area first (`of-01` through `of-03`) so every downstream
 
 Once your map is saved, ask for one-off copy or a copy audit in plain language: *"Write three cold video hooks from my empathy map"* or *"Check my homepage against my empathy map."* It reads your four-area map and cites the exact quotes behind every suggestion.
 
+### 3. `/practice` — interview your customer or rehearse a sales call
+
+Talk to your customer before you talk to a real one.
+
+- **Claude Code:** run **`/praxeic-marketing:practice`** (short: `/practice`).
+- **ChatGPT / Codex:** invoke the **`praxeic-marketing:practice`** skill, or ask *"Let me practice a cold call with my customer."*
+
+It builds one realistic prospect from your saved map: their own phrases, what they want and why it matters, what keeps them stuck and how that feels, what they already pay for, what they hate, and the objections the research shows. It stays in character, uses the customer's language, never invents statistics, and tells you afterwards anything it had to make up.
+
+- **Interview the customer:** ask the persona anything. At the end you get new insights to verify, gaps in your map, and phrases worth stealing, and you can save them to `PRACTICE-NOTES.md` (role-play notes, never mixed into the research quotes).
+- **Mock call:** pick a cold phone call, a cold in-person conversation, or a warm follow-up, and how aware the prospect is. The prospect is busy and skeptical, raises the objections from your research, and can hang up. Type `pause` to step out and `end call` to finish.
+- **After every session:** the full transcript and a factual recap (objections raised, which ones you responded to, the customer's words next to yours) are saved under `practice/` in your map folder. There is no score yet.
+
+**No map yet?** `/practice` suggests running `/empathy-map` first, or offers a quick 5-question version built from your own answers and labelled that way.
+
 ## What you get
 
 ```
@@ -103,6 +118,8 @@ empathy-map/independent-coffee-shop-owners/
   COMPETITIVE-ANALYSIS.md   plain-text mirror of all 8 Competitive Analysis pages
   OFFER.md                  plain-text mirror of all 3 Offer pages (written by /marketing)
   MARKETING-COPY.md         plain-text mirror of all 9 Marketing Copy pages (written by /marketing)
+  PRACTICE-NOTES.md         role-play insights you chose to save (written by /practice)
+  practice/                 transcripts and recaps of your practice sessions (written by /practice)
   site/index.html           local four-area website (double-click to open; no server needed)
   site/landing.html         standalone publishable sales landing page (created by /marketing)
   .tools/                   small local helpers the skills unpack and run (no network)
@@ -124,6 +141,7 @@ empathy-map/independent-coffee-shop-owners/
 - `skills/empathy-map/`: Buyer's Journey method, Competitive Analysis guide, data format, the 34-page local site template and two small map tools, all packed as Markdown that the skill writes into your project folder.
 - `skills/empathy-map-ask/`: answers questions and writes or checks copy from a saved four-area map.
 - `skills/marketing/`: builds the Offer and Marketing Copy areas and generates standalone `landing.html`.
+- `skills/practice/`: builds a customer persona from a saved map for interviews and mock sales calls, and saves transcripts and recaps.
 - The GitHub repository also holds the editable template sources, the sample map and a zero-dependency checker; they are not part of the installed plugin.
 - Skills only: no hooks, no MCP servers, no background services, no tracking.
 - Network use: the plugin sends nothing anywhere on its own. `/empathy-map` reads public web pages only through your AI app's own browsing or fetch tools while you run it. The local website's footer shows one Praxeic credit link (not on `landing.html`); nothing loads from it unless you click it, and you can ask the assistant to remove it.

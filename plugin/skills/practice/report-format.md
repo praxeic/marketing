@@ -31,7 +31,7 @@ Write these parts, in this order, as plain Markdown:
 1. **Session.** Mode, scenario, awareness stage, number of turns, and how it ended: the prospect hung up or walked away, the user ended it, or a next step was agreed (name the step in the prospect's words).
 2. **Objections raised.** One line per objection the prospect raised: the turn, the prospect's words, and the map source behind it.
 3. **Which were addressed.** For each objection above: `responded` (the seller's next turn spoke to it directly, with the turn number) or `not responded` (the seller moved on or the call ended). This records only whether the seller responded, not how well.
-4. **The customer's words vs. the seller's words.** A two-column table with one row per topic the call touched (the problem, what they want, what they use now, price or risk, next step): what the prospect said, verbatim from the transcript, and what the seller said about the same topic, verbatim from the transcript. Then two short lists: phrases the seller used that appear verbatim in map quotes (with citations), and terms the seller used that appear in no map quote.
+4. **The customer's words vs. the seller's words.** A table with one row per topic the call touched (the problem, what they want, what they use now, price or risk, next step) and three columns: the topic, what the prospect said (verbatim from the transcript, with the turn), and what the seller said about the same topic (verbatim, with the turn). Then two short lists: phrases the seller used that appear verbatim in map quotes (with citations), and terms the seller used that appear in no map quote.
 5. **Transcript.** Point to the session file that holds the full numbered transcript.
 
-Mode A (interview) sessions use the interview synthesis in `SKILL.md` instead of parts 2 to 4, plus parts 1 and 5.
+Mode A (interview) sessions write only part 1 and the interview synthesis from `SKILL.md`; the transcript is already in the same session file.
