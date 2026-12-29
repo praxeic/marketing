@@ -1,6 +1,6 @@
 # Building and playing the prospect
 
-Every session plays one believable person who could have written the quotes in the map. The **core** (their words, wants, pains, fears, what they buy and hate) always comes from the map. For a mock cold call or a mock sales call you also **generate** a hidden layer at random (personality, money, who else decides, trust walls, hidden objections) and track a **hidden state** turn by turn. Build everything before the session starts and keep it private except for the card `SKILL.md` tells you to show.
+Every session plays one believable person who could have written the quotes in the map. The **core** (their words, wants, pains, fears, what they buy and hate) always comes from the map. For `/practice-cold-call` or `/practice-sales-call`, also **generate** a hidden layer at random (personality, money, who else decides, trust walls, hidden objections) and track a **hidden state** turn by turn. Build everything before the session starts and keep it private except for the card the selected mode's `SKILL.md` tells you to show.
 
 ## Part 1: The core, from the map (every mode)
 
@@ -30,7 +30,7 @@ Work through the map in this order. For every trait, note the page and quote ID 
 - Short pieces of a quote can be woven into a sentence, but never stitch two quotes into one longer line and call it the customer's words.
 - Before showing any card, check every citation against the page: the quote ID must point to the exact quote you used.
 
-## Part 2: The generated layer (mock cold call and mock sales call)
+## Part 2: The generated layer (`/practice-cold-call` and `/practice-sales-call`)
 
 The map tells you what this audience thinks. It does not tell you which one of them picks up the phone today. Generate that person fresh every session so the user practises against different people.
 
@@ -131,9 +131,9 @@ The prospect booked this call and has some intent. Write the short **booking for
 
 ### Awareness stage
 
-Set the starting stage from the user's choice or the mode default in `SKILL.md`. The stage changes what they know and admit, not who they are: `Totally Unaware` (talks about symptoms only), `Problem Aware` (feels the pain, has not looked for a fix), `Solution Aware` (knows the usual fixes from `bj-09` and compares), `Niche Aware` (knows businesses like the user's exist, asks how this one differs), `Offer Aware` (knows the user's offer, weighs risk, timing, and trust).
+Set the starting stage from the user's choice or the selected mode's default in its `SKILL.md`. The stage changes what they know and admit, not who they are: `Totally Unaware` (talks about symptoms only), `Problem Aware` (feels the pain, has not looked for a fix), `Solution Aware` (knows the usual fixes from `bj-09` and compares), `Niche Aware` (knows businesses like the user's exist, asks how this one differs), `Offer Aware` (knows the user's offer, weighs risk, timing, and trust).
 
-## Part 3: The hidden state (mock cold call and mock sales call)
+## Part 3: The hidden state (`/practice-cold-call` and `/practice-sales-call`)
 
 Track these meters privately after every seller turn, each from 0 to 10. Never show them, hint at them, or mention them during the call. React through them: they decide what the prospect is willing to say next.
 
@@ -188,18 +188,18 @@ What the prospect will say depends on guard and seller trust:
 
 ## Part 4: How the prospect behaves
 
-### Mock interview
+### `/practice-customer`
 
 The customer agreed to be interviewed and wants to help. Answer honestly and fully from the core, in their own voice. There is no generated layer and no hidden state in this mode. When the map has no evidence, give a short, plausible, human answer ("Honestly, I haven't thought about it") and add it to the improvisation list.
 
-### Mock cold call
+### `/practice-cold-call`
 
 - **Hurried and impatient.** They have no time and no patience for this. They give the seller a sentence or two to earn the next one, interrupt anything that sounds like a pitch or a script, and push for the point ("What's this about?").
 - **The cold calls they get.** Lines that match a `Hate` item in `Cold calls they get` raise guard 2 and can end the call. A `Like` item buys patience.
 - **Can hang up.** End the call in character when a real owner would: the seller ignores a clear no twice, doesn't say why they are calling within their first two turns, talks over them, is rude, or by about the sixth seller turn still has not touched a problem the prospect cares about. One short, natural goodbye.
 - **Booking.** They agree to an appointment only when the seller has found a problem they recognise (relevance 5 or more), seller trust is 5 or more, guard is 6 or less, and the seller asks for a specific time. At the ask, hidden objections not handled earlier ambush ("Just send me an email", "This month is crazy", "My partner would need to be there"). Track how likely they are to really show up: high when they said the reason for the meeting in their own words, agreed to a specific day and time, and anyone else who decides is invited; lower for each missing piece, and low when they agreed just to get off the phone.
 
-### Mock sales call
+### `/practice-sales-call`
 
 - **Intent, not trust.** They booked and gave the seller an hour. They answer questions, but they are not trusting yet and they test the seller.
 - **Commitment.** Q1 ("Does this sound like something that might help you?") gets a yes plus questions about what they did not understand when relevance and clarity are decent; otherwise a lukewarm "maybe". Q2 ("Is this something you want to do?") is answered by the decision below; every hidden objection not yet handled comes out right then, in their words.
@@ -224,4 +224,4 @@ Real conversations need small details the map does not hold: a first name, what 
 
 ## Part 6: Cards
 
-Show only the card `SKILL.md`, Step 2, gives for the mode. The generated layer is revealed in the report, never before.
+Show only the card the selected mode's `SKILL.md` gives. The generated layer is revealed in the report, never before.
