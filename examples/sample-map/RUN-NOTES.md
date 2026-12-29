@@ -2,6 +2,14 @@
 
 Acceptance evidence for the Empathy Map plugin sample (`independent-coffee-shop-owners/`). Open `independent-coffee-shop-owners/site/index.html` to browse all four areas, or `independent-coffee-shop-owners/site/landing.html` for the standalone sales page.
 
+## v0.6.1 Social cover and ready-to-post dry run (2026-12-29)
+
+No new browsing: this run reused the 0.6.0 sample's places and quotes, and only rewrote social text against the saved `data/business.js`.
+
+- **Cover timeline** (`social-strategy.html`, `data/sm-strategy.js` `plan.steps`): 7 steps; the simulated owner reported step 1 (joined the 3 places) done, so `S1` is ticked with `doneOn` 2026-12-29 and the page reads "1 of 7 steps done". Steps 3, 5, 6 and 7 link straight to the friend-request, DM opener, booking and pre-call scripts; step 7 also links `landing.html`.
+- **Placeholders removed (business.js saved):** `D03`, `O01`, `O02` carry the booking link `https://example.com/weekly-shop-check/book`; `O02` drops the "how many calls" confirm marker; `D04` has no sales page link (`landingUrl` skipped), so it now says "I'll send you a short page with a video"; `R01` became a results post built only on the owner's guarantee (`from your answers`). `grep '\[Your\|Confirm before' site/data/sm-*.js SOCIAL-MEDIA.md` finds nothing.
+- **Tracker notice and footer:** `social-tracker.html` opens with the free AI employee note; every page's footer has the credit, Get your free AI employee, Support, Contact and Privacy Policy.
+
 ## v0.5.1 Business page dry run (2026-12-29)
 
 A dry run of the business-details step on the fictional Weekly Shop Check (every detail invented; `example.com` and 555-01xx numbers are reserved for examples).
