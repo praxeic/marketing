@@ -18,6 +18,7 @@ No account, no sign-in, no server, no tracking. Everything stays in your project
 | Area | Built by | What you get |
 |---|---|---|
 | **Overview** | Both commands | One-line takeaway for each area and links to every page (`index.html`). |
+| **Customer avatar** (1 page, right under Overview) | `/empathy-map` | The full buyer portrait (`avatar.html`): demographics, geographics, psychographics, likely DISC personality and how they talk and decide, the money picture (gross, after payroll or tax, after bills, where the money sits, typical budget), who else decides, likely objections and trust walls, A to B, buying behaviour, trusted alternatives, media and channels, a day in the life, and an industry avatar for business buyers. Every trait cites quotes or public data, or is marked as an estimate or inference. `/practice` draws its personas from it. |
 | **BUYER'S JOURNEY** (14 pages) | `/empathy-map` | Audience profile (demographic, geographic, psychographic, financial), surface desire, who they want to become, the transformation, the obstacle, how it feels and how long stuck, why now, cost of inaction (6 months and 6 years), current spend, what they love, what they hate, market gap, what they actually want, and our USP. |
 | **COMPETITIVE ANALYSIS** (8 pages) | `/empathy-map` | Real competitors and how they answer the Buyer's Journey, social posts by awareness stage, hooks and angles, verbatim paid ad words by stage, competitor offers, step-by-step mapped funnels (Ad → Page → Opt-in → Follow-up → Offer), scroll-stopping media (described and linked, never re-hosted), and distribution channels. |
 | **OFFER** (3 pages) | `/marketing` | Core offer statement (offer, mechanism, how it works) + Big Domino belief statement; Headline Generator variables, 8–10 headlines across hot/warm/cold audiences, benefits, and friend-text CTAs; and a 3-message offer drop (offer drop, under-5-minute value drop, and yes/no qualification question). |
@@ -64,7 +65,7 @@ Then start Codex in your project folder. In ChatGPT, the plugin will appear in t
 
 > While the repository is private you need access to it. After it goes public, anyone can install it with the lines above.
 
-## The two commands
+## The commands
 
 ### 1. `/empathy-map` — Buyer's Journey + Competitive Analysis
 
@@ -73,7 +74,9 @@ Go from guessing what your market thinks to seeing their exact words—and how c
 - **Claude Code:** run **`/praxeic-marketing:empathy-map`** (short: `/empathy-map`).
 - **ChatGPT / Codex:** invoke the **`praxeic-marketing:empathy-map`** skill, or ask *"Build an empathy map for my business. I sell to independent coffee shop owners."*
 
-It researches all 14 Buyer's Journey questions from public discussions and reviews, re-checks every source URL, and writes the Buyer's Journey pages plus `BUYERS-JOURNEY.md`. Then it runs (or offers) the 8-question Competitive Analysis across public ad libraries (such as Meta Ad Library), competitors' public social profiles, websites, and landing pages, writing the Competitive Analysis pages plus `COMPETITIVE-ANALYSIS.md`.
+It starts by interviewing you, the owner, in seven quick questions (your ideal audience, what you know about them, who you target, your web addresses, your offer, their big obstacle and their desires), saved to `OWNER.md`. Then it researches all 14 Buyer's Journey questions from public discussions and reviews, re-checks every source URL, and writes the Buyer's Journey pages plus `BUYERS-JOURNEY.md`. Then it runs the 8-question Competitive Analysis across public ad libraries (such as Meta Ad Library), competitors' public social profiles, websites, and landing pages, writing the Competitive Analysis pages plus `COMPETITIVE-ANALYSIS.md`.
+
+**Three perspectives on every research page.** Each Buyer's Journey page and the Customer avatar show **What you said** (your interview answers, labelled as your view, never evidence), **What your audience says** (their verbatim quotes), and **What your competitors say** (their own ads, pages and offers, quoted with source and date), then a short **Confirmation read**: where competitors confirm or contradict your audience, and where your view matches or misses. The gaps are the insight.
 
 **Upgrading an older map?** If `/empathy-map` finds an existing v0.2 map (`data/00.js` without `data/bj-01.js`), it offers a non-destructive upgrade: it moves the old files into `site/_v0.2/` (never deletes them) and rebuilds into the four-area site while reusing your verified quotes.
 
@@ -86,7 +89,7 @@ Turn your research into a sharp offer, story ads, emails, social posts, and a pu
 
 It builds the **Offer** area first (`of-01` through `of-03`) so every downstream piece pulls from one consistent focused-slice offer, then builds all 9 **Marketing Copy** pages (`mc-mission` through `mc-emails`) and generates a standalone **`site/landing.html`** with inline CSS, zero external requests, lead-form markup, and a "Before you publish" connect note.
 
-**No map yet?** `/marketing` tells you and offers two paths: run `/empathy-map` first (recommended so every claim cites real public quotes), or walk through a short one-question-at-a-time interview. It saves after every answer so you can stop and resume later, lets you type `skip`, builds the site plus your Offer and Marketing Copy pages, and labels answer-sourced copy clearly as *"from your answers"*.
+**No map yet?** `/marketing` interviews you first (the same seven owner questions, one at a time, saved after every answer so you can stop and resume, `skip` allowed), then runs the full research before it writes any copy, so every claim cites real public quotes.
 
 **Never overwrites your work.** If some pages already exist—including pages you edited—`/marketing` builds only what's missing, leaves existing files untouched, and reports what it built versus skipped.
 
@@ -94,15 +97,34 @@ It builds the **Offer** area first (`of-01` through `of-03`) so every downstream
 
 Once your map is saved, ask for one-off copy or a copy audit in plain language: *"Write three cold video hooks from my empathy map"* or *"Check my homepage against my empathy map."* It reads your four-area map and cites the exact quotes behind every suggestion.
 
+### 3. `/practice` — interview your customer, or rehearse a cold call or sales call
+
+Talk to your customer before you talk to a real one.
+
+- **Claude Code:** run **`/praxeic-marketing:practice`** (short: `/practice`).
+- **ChatGPT / Codex:** invoke the **`praxeic-marketing:practice`** skill, or ask *"Let me practice a cold call with my customer."*
+
+Every persona is built from your saved map: their own phrases, what they want and why it matters, what keeps them stuck and how that feels, what they already pay for, and what they hate. It stays in character and tells you afterwards anything it had to make up.
+
+- **Mock interview:** ask your customer about their pains, desires, or anything else, to absorb what the research found. No report.
+- **Mock cold call:** a busy owner with no time and no patience. Your goal is a booked appointment they'll actually show up to.
+- **Mock sales call:** a prospect who booked an hour with you. They have intent, not trust. Your goal is a yes and payment collected on the call (in the role-play).
+- For both calls it generates a different prospect every time (personality, real money situation, who else decides, hidden trust walls and objections) and tracks trust and the buyer's emotional state turn by turn without showing you. Afterwards you get a scoring report as a small local website with a menu of sections: whether you got the sale (and how much was collected) or the appointment, every step of the call, where trust rose and dropped and why, which objections you handled and which ambushed you, how well you handled their personality, the buying gap, and better versions of your own lines.
+- Type `pause` to step out and `end call` to finish. Reports (with the transcript) are saved under `practice/` in your map folder; open the report's `index.html` straight from disk.
+
+**No map yet?** `/practice` suggests running `/empathy-map` first, or offers a quick 5-question version built from your own answers and labelled that way.
+
 ## What you get
 
 ```
 empathy-map/independent-coffee-shop-owners/
   README.md                 overview of the map, business, offer, and honesty notes
-  BUYERS-JOURNEY.md         plain-text mirror of all 14 Buyer's Journey pages
+  OWNER.md                  your interview answers: your view, shown next to the research, never counted as evidence
+  BUYERS-JOURNEY.md         plain-text mirror of the Customer avatar and all 14 Buyer's Journey pages
   COMPETITIVE-ANALYSIS.md   plain-text mirror of all 8 Competitive Analysis pages
   OFFER.md                  plain-text mirror of all 3 Offer pages (written by /marketing)
   MARKETING-COPY.md         plain-text mirror of all 9 Marketing Copy pages (written by /marketing)
+  practice/                 transcripts and reports of your practice sessions (written by /practice)
   site/index.html           local four-area website (double-click to open; no server needed)
   site/landing.html         standalone publishable sales landing page (created by /marketing)
   .tools/                   small local helpers the skills unpack and run (no network)
@@ -111,6 +133,7 @@ empathy-map/independent-coffee-shop-owners/
 ## The rules it follows
 
 - **Category first:** Buyer's Journey research studies what buyers say about the category—not your own product—so your product can't steer the evidence.
+- **Your view is not evidence:** your interview answers appear under "What you said" and in `OWNER.md`, and the research reports plainly where your audience or competitors disagree.
 - **Verbatim quotes with receipts:** every quote is copied word for word from a page actually opened, keeping its source URL, platform, and date. Every quoted phrase inside your Offer and Marketing Copy must appear verbatim in a cited quote.
 - **The buyer's own words:** Buyer's Journey quotes and the evidence behind your Offer and Marketing Copy are first-person words of buyers or prospects (reviews, forum posts, comments, interview lines quoting the buyer directly). Journalist narration, editorials, and vendor or consultant blog advice don't count. Every quote is tagged `buyer`, `prospect`, or (on Competitive Analysis pages only) `competitor`, and the checker drops any quote that fails the verbatim or voice check. Thin pages stay thin and are flagged, never padded.
 - **Sales page framework:** `landing.html` follows the Perfect Product Descriptions order (Byrdziak Media), from headline through value stacks, guarantee, FAQ and closing letter.
@@ -121,9 +144,10 @@ empathy-map/independent-coffee-shop-owners/
 
 ## What's inside
 
-- `skills/empathy-map/`: Buyer's Journey method, Competitive Analysis guide, data format, the 34-page local site template and two small map tools, all packed as Markdown that the skill writes into your project folder.
+- `skills/empathy-map/`: the owner interview and three-perspectives rule, Buyer's Journey method, Competitive Analysis guide, data format, the 34-page local site template and two small map tools, all packed as Markdown that the skill writes into your project folder.
 - `skills/empathy-map-ask/`: answers questions and writes or checks copy from a saved four-area map.
 - `skills/marketing/`: builds the Offer and Marketing Copy areas and generates standalone `landing.html`.
+- `skills/practice/`: builds a customer persona from a saved map for mock interviews, cold calls and sales calls, and scores the calls.
 - The GitHub repository also holds the editable template sources, the sample map and a zero-dependency checker; they are not part of the installed plugin.
 - Skills only: no hooks, no MCP servers, no background services, no tracking.
 - Network use: the plugin sends nothing anywhere on its own. `/empathy-map` reads public web pages only through your AI app's own browsing or fetch tools while you run it. The local website's footer shows one Praxeic credit link (not on `landing.html`); nothing loads from it unless you click it, and you can ask the assistant to remove it.

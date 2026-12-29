@@ -70,5 +70,29 @@ EmpathyMap.page({
   "notes": [
     "Synthesis page drawing directly on 10 cross-page references to verified quotes across bj-02, bj-03, bj-04, bj-05, bj-10, and bj-11.",
     "Connects surface requests directly to identity, household boundaries, and support expectations for Weekly Shop Check (fictional)."
-  ]
+  ],
+    "ownerView": {
+      "text": "You said what they want most is to stop worrying about money and know they can pay themselves.",
+      "answerKeys": [
+        "desire"
+      ]
+    },
+    "competitorView": {
+      "text": "Competitors sell profit and visibility: a case study claiming double-digit profitability (ca-07 Q02) and the line that most restaurants have a visibility problem, not a sales problem (ca-07 Q04).",
+      "quoteRefs": [
+        "ca-07 Q02",
+        "ca-07 Q04"
+      ],
+      "flag": ""
+    },
+    "confirmation": {
+      "competitors": {
+        "verdict": "mixed",
+        "text": "Competitors sell profit; the audience actually wants weekly certainty that the shop is healthy and can pay them, without losing their evenings."
+      },
+      "owner": {
+        "verdict": "match",
+        "text": "Knowing they can pay themselves is what the audience actually wants under the requests for dashboards."
+      }
+    }
 });

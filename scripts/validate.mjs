@@ -35,6 +35,7 @@ class Spec {
 
   static PAGES = [
     { id: 'overview', area: '', file: 'index.html', dataFile: 'data/map.js', title: 'Overview', question: '' },
+    { id: 'av-01', area: 'av', file: 'avatar.html', dataFile: 'data/av-01.js', title: 'Customer avatar', question: 'Who exactly is this buyer: profile, personality, money, who else decides, and what stops them buying?' },
     { id: 'bj-01', area: 'bj', file: 'bj-01-audience.html', dataFile: 'data/bj-01.js', title: 'Audience profile', question: 'Who are they: demographic, geographic, psychographic and financial?' },
     { id: 'bj-02', area: 'bj', file: 'bj-02-surface-desire.html', dataFile: 'data/bj-02.js', title: 'Surface desire', question: 'What do they say they want?' },
     { id: 'bj-03', area: 'bj', file: 'bj-03-who-they-become.html', dataFile: 'data/bj-03.js', title: 'Who they want to become', question: 'Who do they want to become, and how would that feel?' },
@@ -73,9 +74,54 @@ class Spec {
 
   // Who is speaking in a quote. bj-* and the Offer / Marketing Copy evidence must be buyer or prospect
   // (first-person words of someone in the audience); ca-* may also quote competitor marketing.
-  static VOICES = ['buyer', 'prospect', 'competitor'];
+  // The Customer avatar (av-01) may also quote "data": a verbatim line from a cited public source (official statistics, a trade or licensing body).
+  static VOICES = ['buyer', 'prospect', 'competitor', 'data'];
   static AUDIENCE_VOICES = new Set(['buyer', 'prospect']);
-  static voicesForArea(area) { return area === 'ca' ? new Set(Spec.VOICES) : Spec.AUDIENCE_VOICES; }
+  static voicesForArea(area) {
+    if (area === 'ca') return new Set(['buyer', 'prospect', 'competitor']);
+    if (area === 'av') return new Set(['buyer', 'prospect', 'data']);
+    return Spec.AUDIENCE_VOICES;
+  }
+
+  // The Customer avatar sits outside the four area groups, as its own sidebar link right under Overview.
+  static TOP_AREAS = [{ id: 'av', title: 'Customer avatar' }];
+  static AVATAR_ID = 'av-01';
+  static AUDIENCE_TYPES = new Set(['business', 'household']);
+  static LIKELIHOODS = ['high', 'medium', 'low'];
+  // A likelihood or a number nobody quoted is a judgment, never an observed fact.
+  static JUDGMENT_FLAGS = new Set(['estimate', 'inference', 'unproven']);
+  static AVATAR_SECTIONS = [
+    { heading: 'Demographics', type: 'fields', labels: ['Age', 'Gender', 'Household', 'Education', 'Role'] },
+    { heading: 'Geographics', type: 'fields', labels: ['Where', 'Setting', 'Local factors'] },
+    { heading: 'Psychographics', type: 'fields', labels: ['Values', 'Beliefs', 'Fears', 'Identity', 'Confidence doing it alone'] },
+    { heading: 'Personality (DISC)', type: 'list', tags: ['D', 'I', 'S', 'C'] },
+    { heading: 'How they talk and decide', type: 'fields', labels: ['How they talk', 'How they decide'] },
+    { heading: 'Financial picture', type: 'fields', labels: ['Gross', 'After payroll or tax', 'After bills', 'Typical budget for this purchase', 'How they pay'] },
+    { heading: 'Money situation', type: 'list', tags: ['struggling', 'tight', 'comfortable', 'wealthy'] },
+    { heading: 'Time situation', type: 'list', tags: ['buried', 'stretched', 'has room'] },
+    { heading: 'Where the money sits', type: 'list', tags: ['cash', 'earmarked', 'credit card', '401k', 'HELOC', 'loan'] },
+    { heading: 'Who else decides', type: 'list', tags: ['solo', 'spouse or partner', 'co-founder or business partner', 'exec team or board', 'finance controller'] },
+    { heading: 'Likely objections', type: 'list', tags: ['Time', 'Finance', 'Decision power', 'Trust'] },
+    { heading: 'Likely trust walls', type: 'list', tags: ['seller', 'company', 'product works', 'works for me', 'price or value', 'past burn', 'support', 'risk', 'self'] },
+    { heading: 'A to B', type: 'fields', labels: ['A: where they are now', 'B: where they want to be', 'The gap as they say it', 'The gap as it really is'] },
+    { heading: 'Buying behaviour', type: 'fields', labels: ['How they research', 'Buying cycle', 'What triggers a purchase', 'What makes them walk away'] },
+    { heading: 'Current alternatives they trust', type: 'list', minItems: 1 },
+    { heading: 'Media and channels', type: 'fields', labels: ['Where they talk', 'What they read, watch or listen to', 'Who they trust for advice'] },
+    { heading: 'Day in the life', type: 'steps', minItems: 3 },
+    { heading: 'Industry avatar', type: 'fields', labels: ['Industry size', 'Typical revenue', 'Typical margins', 'Seasonality', 'Regulation and licensing', 'Tech adoption', 'Trends and threats', 'Typical team size', 'Buying cycle'],
+      household: { type: 'text' } }
+  ];
+
+  // The owner interview (data/owner.js) and the three perspectives on every av-01 and bj-* page.
+  static DATA_FILES = ['data/map.js', 'data/marketing.js', 'data/owner.js'];
+  static OWNER_KEYS = ['audience', 'know', 'target', 'websites', 'offer', 'obstacle', 'desire'];
+  static PERSPECTIVE_AREAS = ['av', 'bj'];
+  static VERDICTS = {
+    competitors: { confirm: 'Competitors confirm it', contradict: 'Competitors contradict it', mixed: 'Mixed', silent: 'Competitors are silent' },
+    owner: { match: 'Your view matches', partial: 'Your view partly matches', miss: 'Your view misses', 'not-said': 'You did not say' }
+  };
+  static PERSPECTIVE_HEADINGS = ['What you said', 'What your audience says', 'What your competitors say', 'Confirmation read'];
+  static perspectivePages() { return Spec.PAGES.filter((p) => Spec.PERSPECTIVE_AREAS.includes(p.area)); }
 
   static CONFIRM_LABEL = 'Confirm before publishing';
   static CONFIRM_CLASS = 'confirm-before-publishing';
@@ -146,10 +192,10 @@ class Spec {
   static contentPages() { return Spec.PAGES.filter((p) => p.area !== ''); }
   static pagesInArea(area) { return Spec.PAGES.filter((p) => p.area === area); }
   static pageById(id) { return Spec.PAGES.find((p) => p.id === id) || null; }
-  static expectedScripts() {
-    return ['assets/site.js', 'data/map.js', 'data/marketing.js', ...Spec.contentPages().map((p) => p.dataFile)];
-  }
-  static commandFor(area) { return (area === 'bj' || area === 'ca') ? '/empathy-map' : '/marketing'; }
+  // Shells load only the shared script; site.js adds Spec.DATA_FILES and every page's data file itself.
+  static expectedScripts() { return ['assets/site.js']; }
+  static allDataFiles() { return [...Spec.DATA_FILES, ...Spec.contentPages().map((p) => p.dataFile)]; }
+  static commandFor(area) { return (area === 'av' || area === 'bj' || area === 'ca') ? '/empathy-map' : '/marketing'; }
 }
 
 class Report {
@@ -369,11 +415,14 @@ class ManifestChecks {
 }
 
 class SkillChecks {
-  static EXPECTED = ['empathy-map', 'empathy-map-ask', 'marketing'];
+  static EXPECTED = ['empathy-map', 'empathy-map-ask', 'marketing', 'practice'];
   static URL = /(https?:\/\/|\bwww\.|\b[a-z0-9-]+\.(com|io|net|org|ai|app|dev)\b)/i;
   static PROMO = /(praxeic|free-ai-employee|utm_|ai employee|sign up|subscribe|discount|pricing plan|upgrade|\bsulla\b)/i;
   static SKILLS = 'plugin/skills';
   static BROWSER_FALLBACK = 'empathy-map/browser-fallback.md';
+  static OWNER_INTERVIEW = 'empathy-map/owner-interview.md';
+  static OWNER_FILES = ['empathy-map/SKILL.md', 'marketing/SKILL.md', 'practice/SKILL.md', 'empathy-map-ask/SKILL.md'];
+  static OPENING = "Awesome. I'm going to do a deep dive on your target audience and your industry to find out exactly what drives your customers. But first I need to interview you as the business owner so I know my research is accurate. Ready for a quick interview?";
   static RESEARCH_FILES = ['empathy-map/SKILL.md', 'empathy-map/method.md', 'empathy-map/competitive.md', 'empathy-map-ask/SKILL.md', 'marketing/SKILL.md'];
   constructor(repo, report) { this.repo = repo; this.report = report; }
 
@@ -394,6 +443,24 @@ class SkillChecks {
     const packed = this.packedOutputs();
     for (const f of this.repo.files(SkillChecks.SKILLS).filter((x) => x.endsWith('.md') && !packed.has(x))) this.instructions(f);
     this.browserFallback();
+    this.ownerInterview();
+  }
+
+  /** One shared owner-interview rule: the exact opening, the 7 questions in order, every skill that starts or reads a map points to it, and no quick mode survives. */
+  ownerInterview() {
+    const r = this.report, S = SkillChecks.SKILLS, shared = `${S}/${SkillChecks.OWNER_INTERVIEW}`;
+    if (!r.check(this.repo.exists(shared), `${shared} must exist (the shared owner-interview rule)`)) return;
+    const text = this.repo.read(shared);
+    r.check(text.includes(SkillChecks.OPENING), `${shared} must give the opening message word for word`);
+    const keys = [...text.matchAll(/^\| \d \| `([a-z]+)` \|/gm)].map((m) => m[1]);
+    r.check(JSON.stringify(keys) === JSON.stringify(Spec.OWNER_KEYS), `${shared} must list the ${Spec.OWNER_KEYS.length} owner questions in order [${Spec.OWNER_KEYS.join(', ')}] (found [${keys.join(', ')}])`);
+    for (const f of SkillChecks.OWNER_FILES) {
+      const file = `${S}/${f}`;
+      if (r.check(this.repo.exists(file), `${file} must exist`)) r.check(this.repo.read(file).includes('owner-interview.md'), `${file} must point to owner-interview.md`);
+    }
+    for (const f of this.repo.files(S).filter((x) => x.endsWith('.md') && x !== shared)) {
+      r.check(!/10-question interview right now|short 10-question|Ready for a quick interview/i.test(this.repo.read(f)), `${f} keeps its own interview path or opening; there is no quick mode, point to owner-interview.md instead`);
+    }
   }
 
   /** Every research skill points at the one shared browser-fallback rule, and no other skill file keeps its own copy. */
@@ -540,7 +607,7 @@ class PackRoundTripChecks {
 }
 
 class SiteRenderer {
-  static PRIORITY_DATA = ['map.js', 'marketing.js'];
+  static PRIORITY_DATA = ['map.js', 'marketing.js', 'owner.js'];
   constructor(siteDir) { this.siteDir = siteDir; }
 
   orderedDataFiles(dataDir) {
@@ -714,6 +781,9 @@ class SidebarChecks {
       `${where}: needs ${Spec.AREAS.length} <details> groups labelled ${Spec.AREAS.map((a) => a.navHeading).join(', ')} in order`);
     const beforeGroups = navHtml.split(/<details\b/i)[0];
     r.check(/href="index\.html"/.test(beforeGroups), `${where}: Overview link must come before the area groups`);
+    const topFiles = [...beforeGroups.matchAll(/<a\b[^>]*\bhref="([^"#]+)"/g)].map((m) => m[1]);
+    const wantTop = ['index.html', ...Spec.PAGES.filter((p) => Spec.TOP_AREAS.some((a) => a.id === p.area)).map((p) => p.file)];
+    r.check(topFiles.join() === wantTop.join(), `${where}: top links before the area groups must be exactly [${wantTop.join(', ')}] (Customer avatar right under Overview; found [${topFiles.join(', ')}])`);
     const current = [...navHtml.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*\baria-current="page"/g)].map((m) => m[1]);
     r.check(current.length === 1 && current[0] === page.file, `${where}: exactly one link, to ${page.file}, must have aria-current="page"`);
     groups.forEach((g, i) => {
@@ -757,7 +827,7 @@ class SitePageChecks {
     const scripts = [...html.matchAll(/<script\b[^>]*\bsrc="([^"]*)"[^>]*>/gi)].map((m) => m[1]);
     const expected = Spec.expectedScripts();
     const sameOrder = scripts.length === expected.length && expected.every((s, i) => scripts[i] === s);
-    r.check(sameOrder, `${label}: ${page.file} script order must match SPEC v2 (${expected.length} scripts; found ${scripts.length})`);
+    r.check(sameOrder, `${label}: ${page.file} must load only assets/site.js, which adds the data files itself (found ${scripts.length} scripts)`);
 
     const refs = [...html.matchAll(/\b(?:src|href)="([^"]*)"/gi)].map((x) => x[1]);
     r.check(refs.every((u) => !/^(https?:)?\/\//i.test(u)), `${label}: ${page.file} loads something from the network`);
@@ -858,6 +928,8 @@ class TemplateChecks {
     if (htmlByPage) this.checkUnbuiltPages(htmlByPage);
     this.checkEscaping(t);
     this.checkVoiceAndConfirm(t, ctx);
+    new AvatarTemplateChecks(this.repo, this.report).run(t);
+    new PerspectiveTemplateChecks(this.repo, this.report).run(t);
   }
 
   checkOfflineAssets(t) {
@@ -898,7 +970,7 @@ class TemplateChecks {
     const hasCore = r.check(Boolean(kit && store), 'site.js must expose EmpathySiteKit and EmpathyMap');
     if (!hasCore) return false;
 
-    for (const fn of ['overview', 'marketing', 'page']) {
+    for (const fn of ['overview', 'marketing', 'owner', 'page']) {
       r.check(typeof store[fn] === 'function', `EmpathyMap.${fn} must be a function`);
     }
     for (const cls of ['MapStore', 'EmpathySite', 'LandingPage', 'Html']) {
@@ -924,10 +996,16 @@ class TemplateChecks {
         return g && g.id === p.id && g.area === p.area && g.file === p.file && g.title === p.title && g.question === p.question && (!p.area || g.dataFile === p.dataFile);
       });
     r.check(pagesOk, `EmpathySiteKit.PAGES must match overview + ${Spec.contentPages().length} SPEC v2 pages in table order`);
+    r.check(JSON.stringify(kit.AVATAR_SECTIONS) === JSON.stringify(Spec.AVATAR_SECTIONS) && JSON.stringify(kit.LIKELIHOODS) === JSON.stringify(Spec.LIKELIHOODS) &&
+      JSON.stringify(kit.TOP_AREAS) === JSON.stringify(Spec.TOP_AREAS),
+      'EmpathySiteKit.AVATAR_SECTIONS, LIKELIHOODS and TOP_AREAS must match the Customer avatar spec in scripts/validate.mjs');
     r.check(Array.isArray(kit.POST_FORMATS) && kit.POST_FORMATS.length === Spec.POST_FORMATS.length &&
       Spec.POST_FORMATS.every((f, i) => kit.POST_FORMATS[i] && kit.POST_FORMATS[i].id === f.id && String(kit.POST_FORMATS[i].title || '').trim() &&
         Array.isArray(kit.POST_FORMATS[i].parts) && kit.POST_FORMATS[i].parts.join() === f.parts.join()),
       `EmpathySiteKit.POST_FORMATS must list the ${Spec.POST_FORMATS.length} post formats with their parts in order`);
+    r.check(JSON.stringify(kit.DATA_FILES) === JSON.stringify(Spec.DATA_FILES) && JSON.stringify(kit.OWNER_KEYS) === JSON.stringify(Spec.OWNER_KEYS) &&
+      JSON.stringify(kit.PERSPECTIVE_AREAS) === JSON.stringify(Spec.PERSPECTIVE_AREAS) && JSON.stringify(kit.VERDICTS) === JSON.stringify(Spec.VERDICTS),
+      'EmpathySiteKit.DATA_FILES, OWNER_KEYS, PERSPECTIVE_AREAS and VERDICTS must match the owner interview spec in scripts/validate.mjs');
     return pagesOk;
   }
 
@@ -1058,6 +1136,227 @@ class TemplateChecks {
     const landingHtml = new ctx.EmpathySiteKit.LandingPage(ctx.EmpathyMap).render().replace(/<!--[\s\S]*?-->/g, '');
     const combined = siteHtml + landingHtml;
     this.report.check(!/<img|<script|<b>x|href="javascript:/i.test(combined), 'template: all page, block, quote and landing HTML must be escaped and javascript: URLs dropped');
+  }
+}
+
+/**
+ * Functional checks for the Customer avatar: a complete fixture renders every section (likelihood chips, Public data voice,
+ * at-a-glance summary, anchors, Overview card) and passes the data checks, and each broken variant is refused.
+ */
+class AvatarTemplateChecks {
+  constructor(repo, report) { this.repo = repo; this.report = report; }
+
+  quote(id, text, url, voice, context) {
+    return { id, text, url, platform: voice === 'data' ? 'Public statistics' : 'Forum', author: voice === 'data' ? '' : 'owner', voice, date: '2026-12-27', context, fingerprint: QuoteFingerprint.compute(text, url) };
+  }
+
+  bjPage() {
+    return {
+      id: 'bj-05', built: '2026-12-27', source: 'research', statement: { text: 'Owners find out late.', flag: '' },
+      quotes: [this.quote('Q01', 'I found out in the fall that I had been losing money all summer.', 'https://example.com/a', 'prospect', '')],
+      quoteRefs: [], answerKeys: [], explore: [{ text: 'Angle.', quoteRefs: [] }], blocks: [], notes: []
+    };
+  }
+
+  /** A complete, valid avatar built from the spec. Likelihoods rotate so every chip style renders. */
+  avatar(type = 'business') {
+    const refs = ['bj-05 Q01'];
+    const blocks = Spec.AVATAR_SECTIONS.map((sec) => {
+      if (type === 'household' && sec.household) return { type: 'text', heading: sec.heading, text: 'Skipped: the buyers are households, not businesses, so there is no industry to profile.', flag: '' };
+      if (sec.type === 'fields') return { type: 'fields', heading: sec.heading, items: sec.labels.map((label) => ({ label, text: `${label} for this buyer.`, flag: 'estimate', quoteRefs: [] })) };
+      if (sec.type === 'steps') return { type: 'steps', heading: sec.heading, items: ['Morning', 'Midday', 'Evening'].map((label) => ({ label, text: `${label} on shift.`, flag: 'inference', quoteRefs: refs })) };
+      const tags = sec.tags || ['A tool they already pay for'];
+      return { type: 'list', heading: sec.heading, items: tags.map((tag, i) => ({ tag, text: `Why ${tag} fits.`, likelihood: sec.tags ? Spec.LIKELIHOODS[i % 3] : undefined, flag: 'inference', quoteRefs: refs })) };
+    });
+    const fin = blocks.find((b) => b.heading === 'Financial picture');
+    fin.items[0] = { label: 'Gross', text: 'Typical sales are "$1.2 million" a year for the category.', flag: '', quoteRefs: ['av-01 Q01'] };
+    return {
+      id: Spec.AVATAR_ID, built: '2026-12-27', source: 'research', audienceType: type,
+      statement: { text: 'A one-shop owner who finds out late and decides with a spouse.', flag: 'inference' },
+      quotes: [this.quote('Q01', 'Median annual sales were $1.2 million in the latest survey.', 'https://example.org/survey', 'data', 'Annual industry survey, 2025 edition')],
+      quoteRefs: refs, answerKeys: [], explore: [{ text: 'Second-shop owners.', quoteRefs: [] }], blocks, notes: []
+    };
+  }
+
+  load(t, pages) {
+    return new SiteRenderer(this.repo.path(t)).load(pages.map((d) => `EmpathyMap.page(${JSON.stringify(d)});`).join('\n'));
+  }
+
+  /** Runs the page data checks on one avatar fixture and returns the failure messages. */
+  failures(t, avatar, extraPages = []) {
+    const sub = new Report();
+    const checks = new PageDataChecks(sub, new QuotePhraseScanner());
+    const ctx = this.load(t, [this.bjPage(), avatar, ...extraPages]);
+    const pages = ctx.EmpathyMap.pages;
+    const quoteIndex = checks.buildQuoteIndex(pages, 'fixture');
+    const html = new ctx.EmpathySiteKit.EmpathySite(ctx.EmpathyMap, {}).render(Spec.AVATAR_ID);
+    checks.checkPage(Spec.pageById(Spec.AVATAR_ID), pages[Spec.AVATAR_ID], { label: 'fixture', quoteIndex, renderedHtml: html });
+    for (const extra of extraPages) checks.checkPage(Spec.pageById(extra.id), pages[extra.id], { label: 'fixture', quoteIndex });
+    return sub.errors;
+  }
+
+  refuses(t, label, mutate, expect) {
+    const d = this.avatar();
+    mutate(d);
+    const errs = this.failures(t, d);
+    this.report.check(errs.some((e) => e.includes(expect)), `template avatar check: ${label} must be refused with "${expect}" (got ${errs.length ? errs.join(' | ') : 'no failure'})`);
+  }
+
+  /** A shell from before the avatar (no data/av-01.js or data/owner.js script) must still load the avatar data and show its link once site.js is refreshed;
+      a current shell lists only assets/site.js and must get every data file added. */
+  checkOlderShell(t) {
+    const older = ['assets/site.js', 'data/map.js', 'data/marketing.js', ...Spec.contentPages().filter((p) => p.id !== Spec.AVATAR_ID).map((p) => p.dataFile)];
+    const want = ['data/owner.js', 'data/av-01.js'];
+    const got = this.shellLoad(t, older);
+    this.report.check(JSON.stringify(got.added) === JSON.stringify(want), `template: on an older shell site.js must add exactly [${want.join(', ')}] (added [${got.added.join(', ')}])`);
+    this.report.check(got.html.includes('href="avatar.html"') && got.hasAvatar, 'template: an older shell must render the Customer avatar link and load its data');
+    const current = this.shellLoad(t, ['assets/site.js']);
+    this.report.check(JSON.stringify(current.added) === JSON.stringify(Spec.allDataFiles()) && current.ordered,
+      `template: a shell that loads only assets/site.js must get all ${Spec.allDataFiles().length} data files added in order, not async (added ${current.added.length})`);
+  }
+
+  shellLoad(t, listed) {
+    const avatar = JSON.stringify(this.avatar());
+    const added = [];
+    let ordered = true;
+    let ready = null;
+    const app = { innerHTML: '' };
+    const doc = {
+      title: '',
+      body: { getAttribute: () => 'bj-05', appendChild: (el) => { added.push(el.src); if (el.async !== false) ordered = false; if (el.src === 'data/av-01.js') vm.runInContext(`EmpathyMap.page(${avatar});`, ctx); el.onload(); } },
+      addEventListener: (name, fn) => { if (name === 'DOMContentLoaded') ready = fn; },
+      querySelectorAll: (sel) => (sel === 'script[src]' ? listed.map((src) => ({ getAttribute: () => src })) : []),
+      querySelector: () => null,
+      createElement: () => ({}),
+      getElementById: (id) => (id === 'app' ? app : null)
+    };
+    const ctx = { console, document: doc, location: { hash: '' } };
+    ctx.globalThis = ctx;
+    vm.createContext(ctx);
+    vm.runInContext(this.repo.read(`${t}/assets/site.js`), ctx, { filename: 'assets/site.js' });
+    if (ready) ready();
+    return { added, ordered, html: app.innerHTML, hasAvatar: Boolean(ctx.EmpathyMap.getPage(Spec.AVATAR_ID)) };
+  }
+
+  run(t) {
+    const r = this.report;
+    const good = this.avatar();
+    const ctx = this.load(t, [this.bjPage(), good]);
+    const site = new ctx.EmpathySiteKit.EmpathySite(ctx.EmpathyMap, {});
+    const html = site.render(Spec.AVATAR_ID);
+    for (const sec of Spec.AVATAR_SECTIONS) {
+      r.check(html.includes(`id="av-${sec.heading.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}"`) && html.includes(HtmlUtils.escape(sec.heading)),
+        `template: avatar page must render section "${sec.heading}" with its own anchor`);
+    }
+    for (const lvl of Spec.LIKELIHOODS) r.check(html.includes(`likelihood-${lvl}">Likely: ${lvl}`), `template: avatar list items must show a "Likely: ${lvl}" chip`);
+    r.check(html.includes('voice-data">Public data'), 'template: a data quote must be labelled "Public data"');
+    r.check(html.includes('Most likely, at a glance') && html.includes('Audience: businesses'), 'template: avatar page must open with the at-a-glance summary and the audience type');
+    const flat = HtmlUtils.collapse(html);
+    r.check(flat.indexOf('Personality (DISC)') !== -1 && flat.indexOf('Personality (DISC)') < flat.indexOf('The evidence'), 'template: avatar sections must come before the evidence they cite');
+    const overview = site.render('overview');
+    r.check(/class="card overview-area overview-avatar"[\s\S]*href="avatar\.html"/.test(overview) && overview.includes('decides with a spouse'), 'template: Overview must show the Customer avatar card with its statement and link');
+    r.check(overview.indexOf('overview-avatar') < overview.indexOf('id="area-bj"'), 'template: the Customer avatar card must sit above the four area summaries on the Overview');
+
+    const okErrs = this.failures(t, good);
+    r.check(okErrs.length === 0, `template avatar check: a complete business avatar must pass (got ${okErrs.join(' | ')})`);
+    const homeErrs = this.failures(t, this.avatar('household'));
+    r.check(homeErrs.length === 0, `template avatar check: a complete household avatar must pass (got ${homeErrs.join(' | ')})`);
+
+    const sec = (d, heading) => d.blocks.find((b) => b.heading === heading);
+    this.refuses(t, 'a missing DISC style', (d) => { sec(d, 'Personality (DISC)').items.pop(); }, 'needs one item per tag [D, I, S, C]');
+    this.refuses(t, 'a made-up likelihood', (d) => { sec(d, 'Likely objections').items[0].likelihood = 'maybe'; }, 'likelihood must be one of');
+    this.refuses(t, 'an unflagged likelihood', (d) => { sec(d, 'Likely trust walls').items[0].flag = ''; }, 'a likelihood is a judgment');
+    this.refuses(t, 'an unquoted dollar figure stated as fact', (d) => { sec(d, 'Financial picture').items[1] = { label: 'After payroll or tax', text: 'About $4,000 a month.', flag: '', quoteRefs: ['bj-05 Q01'] }; }, 'unquoted dollar amount');
+    this.refuses(t, 'a guess with no quote and no flag', (d) => { sec(d, 'Demographics').items[0].flag = ''; }, 'never present a guess as fact');
+    this.refuses(t, 'a business avatar without the industry section', (d) => { d.blocks = d.blocks.filter((b) => b.heading !== 'Industry avatar'); }, 'heading exactly "Industry avatar"');
+    this.refuses(t, 'a household avatar that keeps industry fields', (d) => { d.audienceType = 'household'; }, 'requires a text block with heading exactly "Industry avatar"');
+    this.refuses(t, 'sections out of order', (d) => { d.blocks.reverse(); }, 'must come after the sections before it');
+    this.refuses(t, 'wrong field labels', (d) => { sec(d, 'Geographics').items[0].label = 'Country'; }, 'fields labels must be exactly [Where, Setting, Local factors]');
+    this.refuses(t, 'an avatar that ignores the Buyer\'s Journey', (d) => { d.quoteRefs = []; d.blocks.forEach((b) => (b.items || []).forEach((i) => { i.quoteRefs = (i.quoteRefs || []).filter((x) => !x.startsWith('bj-')); if (!i.quoteRefs.length && !i.flag) i.flag = 'estimate'; })); }, 'must cite existing Buyer\'s Journey quotes');
+    this.refuses(t, 'a missing audience type', (d) => { delete d.audienceType; }, 'audienceType must be "business" or "household"');
+    this.refuses(t, 'a data quote without its publication', (d) => { d.quotes[0].context = ''; }, 'needs context naming the publication');
+    this.checkOlderShell(t);
+    const bjData = this.bjPage();
+    bjData.id = 'bj-06';
+    bjData.quotes = [this.quote('Q01', 'Median annual sales were $1.2 million in the latest survey.', 'https://example.org/survey', 'data', 'Survey')];
+    const bjErrs = this.failures(t, good, [bjData]);
+    r.check(bjErrs.some((e) => e.includes('bj-06 quote Q01: voice must be one of [buyer, prospect]')), 'template avatar check: "data" voice must be refused outside the Customer avatar');
+  }
+}
+
+/** Template fixtures for the owner interview and the three perspectives: a complete page passes, and each broken rule is refused. */
+class PerspectiveTemplateChecks {
+  constructor(repo, report) { this.repo = repo; this.report = report; this.avatar = new AvatarTemplateChecks(repo, report); }
+
+  owner() {
+    const answers = Spec.OWNER_KEYS.map((key) => ({ key, question: `Owner question about ${key}?`, answer: `Owner answer about ${key}.`, skipped: false }));
+    answers.find((a) => a.key === 'obstacle').answer = 'They hate bookkeeping and never know if they made money.';
+    return { business: 'Sample Shop Check', created: '2026-12-29', answers };
+  }
+
+  caPage() {
+    const q = (id, text, voice) => Object.assign(this.avatar.quote(id, text, `https://example.com/${id}`, voice, ''), { platform: 'Competitor website' });
+    return { id: 'ca-03', built: '2026-12-29', source: 'research', statement: { text: 'Competitors sell speed.', flag: '' },
+      quotes: [q('Q01', 'Waiting on the numbers is costing you margin', 'competitor'), q('Q02', 'I switched because the reports were late.', 'buyer')],
+      quoteRefs: [], answerKeys: [], explore: [{ text: 'Angle.', quoteRefs: [] }], blocks: [], notes: [] };
+  }
+
+  bjPage() {
+    return Object.assign(this.avatar.bjPage(), {
+      ownerView: { text: 'You said they "hate bookkeeping" and never know if they made money.', answerKeys: ['obstacle'] },
+      competitorView: { text: 'Competitors frame it as slow numbers (ca-03 Q01).', quoteRefs: ['ca-03 Q01'], flag: '' },
+      confirmation: {
+        competitors: { verdict: 'confirm', text: 'Competitors and owners agree the numbers come too late (bj-05 Q01).' },
+        owner: { verdict: 'partial', text: 'You named the bookkeeping chore; the audience talks about finding out late.' }
+      }
+    });
+  }
+
+  failures(t, bj, owner = this.owner(), withRender = false) {
+    const sub = new Report();
+    const ctx = new SiteRenderer(this.repo.path(t)).load([`EmpathyMap.owner(${JSON.stringify(owner)});`, ...[this.caPage(), bj].map((d) => `EmpathyMap.page(${JSON.stringify(d)});`)].join('\n'));
+    const pc = new PerspectiveChecks(sub, new QuotePhraseScanner());
+    const info = pc.checkOwner('fixture', ctx.EmpathyMap.ownerData);
+    const checks = new PageDataChecks(sub, new QuotePhraseScanner());
+    const quoteIndex = checks.buildQuoteIndex(ctx.EmpathyMap.pages, 'fixture');
+    const html = withRender ? new ctx.EmpathySiteKit.EmpathySite(ctx.EmpathyMap, {}).render('bj-05') : null;
+    checks.checkPage(Spec.pageById('bj-05'), ctx.EmpathyMap.pages['bj-05'], { label: 'fixture', quoteIndex, owner: info, renderedHtml: html });
+    return { errors: sub.errors, html };
+  }
+
+  refuses(t, label, mutate, expect, mutateOwner) {
+    const bj = this.bjPage();
+    const owner = this.owner();
+    if (mutate) mutate(bj);
+    if (mutateOwner) mutateOwner(owner);
+    const errs = this.failures(t, bj, owner).errors;
+    this.report.check(errs.some((e) => e.includes(expect)), `template perspective check: ${label} must be refused with "${expect}" (got ${errs.length ? errs.join(' | ') : 'no failure'})`);
+  }
+
+  run(t) {
+    const r = this.report;
+    const good = this.failures(t, this.bjPage(), this.owner(), true);
+    r.check(good.errors.length === 0, `template perspective check: a complete page must pass (got ${good.errors.join(' | ')})`);
+    const flat = HtmlUtils.collapse(good.html || '');
+    r.check(flat.includes('Owner answer about') === false && flat.includes('They hate bookkeeping'), 'template: What you said must show the owner answers behind the page');
+    r.check(flat.includes('From Hooks and angles') && flat.includes('voice-competitor'), 'template: What your competitors say must render the cited competitor quote cards with their source');
+    const old = new SiteRenderer(this.repo.path(t)).load(`EmpathyMap.page(${JSON.stringify(this.avatar.bjPage())});`);
+    const oldHtml = new old.EmpathySiteKit.EmpathySite(old.EmpathyMap, {}).render('bj-05');
+    r.check(!oldHtml.includes('What you said') && oldHtml.includes('The evidence'), 'template: an older page without the perspectives must render as before');
+
+    this.refuses(t, 'a page with no owner view', (d) => { delete d.ownerView; }, 'ownerView.text must be non-empty');
+    this.refuses(t, 'an owner view that cites a quote as evidence', (d) => { d.ownerView.text += ' (bj-05 Q01)'; }, "owner's view, never evidence");
+    this.refuses(t, 'an owner view from an unknown answer', (d) => { d.ownerView.answerKeys = ['budget']; }, 'answerKey "budget" is not in data/owner.js');
+    this.refuses(t, 'owner words the owner never said', (d) => { d.ownerView.text = 'You said they "love spreadsheets".'; }, 'quoted phrase "love spreadsheets"');
+    this.refuses(t, 'a buyer quote passed off as a competitor line', (d) => { d.competitorView.quoteRefs = ['ca-03 Q02']; }, 'must be a competitor-voice quote on a ca-* page');
+    this.refuses(t, 'an audience quote passed off as a competitor line', (d) => { d.competitorView.quoteRefs = ['bj-05 Q01']; }, 'must be a competitor-voice quote on a ca-* page');
+    this.refuses(t, 'a competitor view with no competitor quote', (d) => { d.competitorView.quoteRefs = []; d.competitorView.text = 'Competitors frame it as slow numbers.'; }, 'needs at least one ca-* competitor quote');
+    this.refuses(t, 'a "silent" verdict that still cites competitors', (d) => { d.confirmation.competitors.verdict = 'silent'; }, 'competitorView.quoteRefs must be empty');
+    this.refuses(t, 'competitor words not in the cited quote', (d) => { d.competitorView.text = 'Competitors promise "instant books".'; }, 'quoted phrase "instant books"');
+    this.refuses(t, 'a made-up verdict', (d) => { d.confirmation.owner.verdict = 'maybe'; }, 'confirmation.owner.verdict must be one of');
+    this.refuses(t, 'a missing confirmation line', (d) => { d.confirmation.competitors.text = ''; }, 'confirmation.competitors.text must be non-empty');
+    this.refuses(t, 'a match verdict on a skipped answer', null, 'verdict must be "not-said"', (o) => { const a = o.answers.find((x) => x.key === 'obstacle'); a.answer = ''; a.skipped = true; });
+    this.refuses(t, 'owner answers out of order', null, 'answers must be the 7 interview keys in order', (o) => { o.answers.reverse(); });
   }
 }
 
@@ -1999,6 +2298,133 @@ class PostChecks {
   }
 }
 
+/**
+ * The owner interview (data/owner.js) and the three perspectives on every av-01 and bj-* page.
+ * The owner's view is shown, never used as evidence; competitor lines are ca-* competitor quotes with a source URL and date.
+ */
+class PerspectiveChecks {
+  constructor(report, scanner) {
+    this.report = report;
+    this.scanner = scanner;
+    this.auditor = new TextAuditor(report, scanner);
+  }
+
+  nonEmpty(v) { return typeof v === 'string' && v.trim().length > 0; }
+
+  /** Checks data/owner.js and returns { keys: Map(key -> answer), texts: [normalized answers] }. */
+  checkOwner(label, o) {
+    const r = this.report;
+    const info = { keys: new Map(), texts: [] };
+    if (!r.check(Boolean(o && typeof o === 'object' && Array.isArray(o.answers)), `${label}: data/owner.js must call EmpathyMap.owner({...}) with an answers array`)) return info;
+    r.check(this.nonEmpty(o.created) && /^\d{4}-\d{2}-\d{2}$/.test(o.created), `${label}: data/owner.js created must be YYYY-MM-DD`);
+    const got = o.answers.map((a) => a && a.key);
+    r.check(JSON.stringify(got) === JSON.stringify(Spec.OWNER_KEYS), `${label}: data/owner.js answers must be the ${Spec.OWNER_KEYS.length} interview keys in order [${Spec.OWNER_KEYS.join(', ')}] (found [${got.join(', ')}])`);
+    for (const a of o.answers) {
+      if (!a || typeof a !== 'object') continue;
+      const where = `${label}: data/owner.js answer "${a.key}"`;
+      r.check(this.nonEmpty(a.question), `${where}: question must be non-empty`);
+      r.check(a.skipped === true || this.nonEmpty(a.answer), `${where}: answer must be non-empty unless skipped is true`);
+      r.check(!(a.skipped === true && this.nonEmpty(a.answer)), `${where}: a skipped answer must be empty`);
+      info.keys.set(a.key, a);
+      if (this.nonEmpty(a.answer)) info.texts.push(this.scanner.normalize(a.answer));
+    }
+    return info;
+  }
+
+  /** OWNER.md mirrors every saved answer, labelled as the owner's view. */
+  checkOwnerMirror(label, md, info) {
+    const r = this.report;
+    if (!r.check(md != null, `${label}: OWNER.md is missing (the plain-text mirror of data/owner.js)`)) return;
+    const flat = QuoteFingerprint.normalizeText(md);
+    r.check(/owner's view, not evidence/i.test(md), `${label}: OWNER.md must say the answers are the owner's view, not evidence`);
+    for (const [key, a] of info.keys) {
+      if (this.nonEmpty(a.answer)) r.check(flat.includes(QuoteFingerprint.normalizeText(a.answer)), `${label}: OWNER.md is stale: it does not contain the "${key}" answer (regenerate it from data/owner.js)`);
+    }
+  }
+
+  isCompetitorQuote(ref, quoteIndex) {
+    const q = quoteIndex.get(String(ref || '').trim());
+    const meta = q && Spec.pageById(q.pageId);
+    return Boolean(q && meta && meta.area === 'ca' && q.voice === 'competitor' && /^https?:\/\//.test(String(q.url || '')) && this.nonEmpty(q.date));
+  }
+
+  /** Checks ownerView, competitorView and confirmation on one av-01 or bj-* page. */
+  checkPage(prefix, d, ctx) {
+    const r = this.report;
+    const { quoteIndex, owner, pagePool } = ctx;
+    const ownerTexts = owner ? owner.texts : [];
+
+    const ov = d.ownerView;
+    let ownerSaid = false;
+    if (r.check(Boolean(ov && typeof ov === 'object' && this.nonEmpty(ov.text)), `${prefix}: ownerView.text must be non-empty (What you said, from data/owner.js)`)) {
+      const keys = Array.isArray(ov.answerKeys) ? ov.answerKeys : [];
+      r.check(keys.length >= 1, `${prefix}: ownerView.answerKeys must list at least one owner interview key`);
+      for (const k of keys) {
+        const ok = Boolean(owner && owner.keys.has(k));
+        r.check(ok, `${prefix}: ownerView answerKey "${k}" is not in data/owner.js`);
+        if (ok && this.nonEmpty(owner.keys.get(k).answer)) ownerSaid = true;
+      }
+      r.check(ov.quoteRefs == null && !new RegExp(TextAuditor.INLINE_REF.source).test(ov.text), `${prefix}: ownerView is the owner's view, never evidence: it must not cite quotes`);
+      this.auditor.audit(`${prefix}.ownerView`, ov.text, { quoteIndex, citedRefs: [], fallbackSources: ownerTexts, checkBannedAndStats: false });
+    }
+
+    const conf = d.confirmation && typeof d.confirmation === 'object' ? d.confirmation : {};
+    const cv = d.competitorView;
+    const compVerdict = conf.competitors && conf.competitors.verdict;
+    let compRefs = [];
+    if (r.check(Boolean(cv && typeof cv === 'object' && this.nonEmpty(cv.text)), `${prefix}: competitorView.text must be non-empty (What your competitors say)`)) {
+      if (r.check(Array.isArray(cv.quoteRefs), `${prefix}: competitorView.quoteRefs must be an array`)) {
+        for (const ref of cv.quoteRefs) {
+          r.check(this.isCompetitorQuote(ref, quoteIndex), `${prefix}: competitorView quoteRef "${ref}" must be a competitor-voice quote on a ca-* page with a source URL and date`);
+        }
+        compRefs = cv.quoteRefs.filter((ref) => quoteIndex.has(String(ref).trim()));
+        r.check(cv.quoteRefs.length >= 1 || compVerdict === 'silent', `${prefix}: competitorView needs at least one ca-* competitor quote unless confirmation.competitors.verdict is "silent"`);
+        r.check(!(compVerdict === 'silent' && cv.quoteRefs.length), `${prefix}: confirmation.competitors.verdict "silent" means no competitor quote addresses this page, so competitorView.quoteRefs must be empty`);
+      }
+      const inline = [...String(cv.text).matchAll(TextAuditor.INLINE_REF)].map((m) => `${m[1]} ${m[2]}`);
+      for (const ref of inline) r.check(this.isCompetitorQuote(ref, quoteIndex), `${prefix}: competitorView cites "(${ref})", which is not a ca-* competitor quote`);
+      this.checkFlagValue(`${prefix}.competitorView`, cv.flag);
+      this.auditor.audit(`${prefix}.competitorView`, cv.text, { quoteIndex, citedRefs: compRefs, fallbackSources: [], checkBannedAndStats: false });
+    }
+
+    for (const kind of ['competitors', 'owner']) {
+      const v = conf[kind];
+      const where = `${prefix}: confirmation.${kind}`;
+      if (!r.check(Boolean(v && typeof v === 'object'), `${where} must be an object with verdict and text`)) continue;
+      r.check(Object.prototype.hasOwnProperty.call(Spec.VERDICTS[kind], v.verdict), `${where}.verdict must be one of [${Object.keys(Spec.VERDICTS[kind]).join(', ')}] (found "${v.verdict}")`);
+      if (r.check(this.nonEmpty(v.text), `${where}.text must be non-empty`)) {
+        this.auditor.audit(`${where}`, v.text, { quoteIndex, citedRefs: [...pagePool, ...compRefs], fallbackSources: ownerTexts, checkBannedAndStats: false });
+      }
+    }
+    const ownVerdict = conf.owner && conf.owner.verdict;
+    if (ov && typeof ov === 'object') {
+      r.check(ownerSaid || ownVerdict === 'not-said', `${prefix}: every owner answer behind ownerView was skipped, so confirmation.owner.verdict must be "not-said"`);
+      r.check(!(ownerSaid && ownVerdict === 'not-said'), `${prefix}: the owner answered ${JSON.stringify(ov.answerKeys)}, so confirmation.owner.verdict cannot be "not-said"`);
+    }
+  }
+
+  checkFlagValue(where, flag) {
+    const v = flag == null ? '' : flag;
+    this.report.check(Spec.VALID_FLAGS.has(v), `${where}: invalid flag "${v}"`);
+  }
+
+  /** The rendered page shows the three perspectives and the confirmation read in order, with the owner's view labelled as such. */
+  checkRendered(prefix, html, d) {
+    const r = this.report;
+    const flat = HtmlUtils.collapse(html);
+    const pos = Spec.PERSPECTIVE_HEADINGS.map((h) => flat.indexOf(h));
+    r.check(pos.every((p, i) => p !== -1 && (i === 0 || p > pos[i - 1])), `${prefix}: rendered page must show ${Spec.PERSPECTIVE_HEADINGS.map((h) => `"${h}"`).join(', ')} in that order`);
+    r.check(flat.includes('Your view, not evidence'), `${prefix}: rendered page must label What you said as "Your view, not evidence"`);
+    const ev = flat.indexOf('The evidence');
+    r.check(ev === -1 || (ev > pos[1] && (pos[2] === -1 || ev < pos[2])), `${prefix}: the audience evidence must sit inside What your audience says`);
+    const c = d.confirmation || {};
+    for (const kind of ['competitors', 'owner']) {
+      const label = c[kind] && Spec.VERDICTS[kind][c[kind].verdict];
+      if (label) r.check(flat.includes(label), `${prefix}: rendered confirmation read must show "${label}"`);
+    }
+  }
+}
+
 class PageDataChecks {
   constructor(report, scanner) {
     this.report = report;
@@ -2188,6 +2614,13 @@ class PageDataChecks {
       });
     }
 
+    // The three perspectives on av-01 and bj-* pages, whenever the map has an owner interview (or the page carries any of them).
+    if (Spec.PERSPECTIVE_AREAS.includes(pageMeta.area) && (ctx.owner || d.ownerView || d.competitorView || d.confirmation)) {
+      const pc = new PerspectiveChecks(r, this.scanner);
+      pc.checkPage(prefix, d, { quoteIndex, owner: ctx.owner, pagePool });
+      if (renderedHtml) pc.checkRendered(prefix, renderedHtml, d);
+    }
+
     // Section 4 per-page required structures
     this.checkRequiredStructure(id, d, {
       prefix, blocks, ownQuotes, quoteIndex, pagePool, fallbackSources, isMarketingArea,
@@ -2307,7 +2740,9 @@ class PageDataChecks {
     const r = this.report;
     const { prefix, blocks, ownQuotes, quoteIndex, pagePool, fallbackSources, statedTexts, marketing } = ctx;
 
-    if (id === 'bj-01') {
+    if (id === Spec.AVATAR_ID) {
+      new AvatarChecks(r, this.scanner).run(prefix, d, blocks, quoteIndex);
+    } else if (id === 'bj-01') {
       const fb = blocks.find((b) => b.type === 'fields' && this.exactArray((b.items || []).map((i) => i && i.label), ['Demographic', 'Geographic', 'Psychographic', 'Financial']));
       r.check(Boolean(fb), `${prefix}: requires fields block with exact labels [Demographic, Geographic, Psychographic, Financial]`);
     } else if (id === 'bj-06') {
@@ -2722,6 +3157,94 @@ class PageDataChecks {
 }
 
 /** Offer and Marketing Copy evidence (page quoteRefs, landing proof, objection quoteRefs) must be buyer or prospect voice. */
+/**
+ * The Customer avatar (av-01): every required section in order with its exact labels or tags, a likelihood on every list item,
+ * and no observed-looking claim without a quote. Unquoted likelihoods and numbers must be flagged estimate, inference or unproven.
+ */
+class AvatarChecks {
+  constructor(report, scanner) { this.report = report; this.scanner = scanner; }
+
+  flagOf(item) { return typeof (item && item.flag) === 'string' ? item.flag : ''; }
+  refsOf(item) { return Array.isArray(item && item.quoteRefs) ? item.quoteRefs.filter((x) => typeof x === 'string' && x.trim()) : []; }
+
+  /** True when the text has a percentage, dollar figure, multiplier or count outside its quoted phrases. */
+  unquotedStat(text) {
+    const outside = this.scanner.scan(text).outside;
+    const hit = TextAuditor.STATS.find((s) => s.re.test(outside));
+    return hit ? hit.name : '';
+  }
+
+  checkItem(where, item, opts) {
+    const r = this.report;
+    const flag = this.flagOf(item);
+    const refs = this.refsOf(item);
+    r.check(refs.length > 0 || Spec.JUDGMENT_FLAGS.has(flag),
+      `${where}: needs quoteRefs (observed) or a flag of estimate, inference or unproven; never present a guess as fact`);
+    if (opts.likelihood) {
+      r.check(Spec.LIKELIHOODS.includes(item.likelihood), `${where}: likelihood must be one of [${Spec.LIKELIHOODS.join(', ')}] (found "${item.likelihood}")`);
+      r.check(Spec.JUDGMENT_FLAGS.has(flag), `${where}: a likelihood is a judgment, so flag it estimate, inference or unproven (found "${flag}")`);
+    }
+    const stat = this.unquotedStat(item.text || item.body || '');
+    r.check(!stat || Spec.JUDGMENT_FLAGS.has(flag), `${where}: has an unquoted ${stat}; quote it verbatim from a cited source or flag the item estimate`);
+  }
+
+  run(prefix, d, blocks, quoteIndex) {
+    const r = this.report;
+    const type = d.audienceType;
+    r.check(Spec.AUDIENCE_TYPES.has(type), `${prefix}: audienceType must be "business" or "household" (found "${type}")`);
+    r.check(d.source === 'research', `${prefix}: source must be "research"`);
+    const stmt = d.statement && typeof d.statement === 'object' ? d.statement : {};
+    const stmtStat = this.unquotedStat(stmt.text || '');
+    r.check(!stmtStat || Spec.JUDGMENT_FLAGS.has(stmt.flag), `${prefix}.statement: has an unquoted ${stmtStat}; quote it or flag the statement estimate`);
+
+    let last = -1;
+    for (const sec of Spec.AVATAR_SECTIONS) {
+      const want = type === 'household' && sec.household ? sec.household.type : sec.type;
+      const at = blocks.findIndex((b) => b && b.type === want && b.heading === sec.heading);
+      const where = `${prefix}: section "${sec.heading}"`;
+      if (!r.check(at !== -1, `${where}: requires a ${want} block with heading exactly "${sec.heading}"`)) continue;
+      r.check(at > last, `${where}: must come after the sections before it (order: ${Spec.AVATAR_SECTIONS.map((x) => x.heading).join(', ')})`);
+      last = Math.max(last, at);
+      const b = blocks[at];
+      if (want === 'text') {
+        r.check(/\S/.test(String(b.text || '')), `${where}: for households, say in the text why the industry section is skipped`);
+        continue;
+      }
+      if (type === 'household' && sec.household) continue;
+      const items = Array.isArray(b.items) ? b.items.filter((i) => i && typeof i === 'object') : [];
+      if (sec.labels) {
+        const labels = items.map((i) => i.label);
+        r.check(labels.length === sec.labels.length && sec.labels.every((l, i) => labels[i] === l),
+          `${where}: fields labels must be exactly [${sec.labels.join(', ')}] in order`);
+      }
+      if (sec.tags) {
+        const tags = items.map((i) => i.tag);
+        const missing = sec.tags.filter((t) => !tags.includes(t));
+        const extra = tags.filter((t) => !sec.tags.includes(t));
+        r.check(missing.length === 0 && extra.length === 0 && tags.length === sec.tags.length,
+          `${where}: needs one item per tag [${sec.tags.join(', ')}] (missing [${missing.join(', ')}], unknown [${extra.join(', ')}])`);
+      }
+      if (sec.minItems) r.check(items.length >= sec.minItems, `${where}: needs at least ${sec.minItems} items`);
+      items.forEach((it, i) => this.checkItem(`${where} item ${i + 1} (${it.label || it.tag || it.title || '?'})`, it, { likelihood: Boolean(sec.tags) }));
+    }
+    if (type === 'household') {
+      r.check(!blocks.some((b) => b && b.type === 'fields' && b.heading === 'Industry avatar'),
+        `${prefix}: a household audience skips the industry fields; keep only the text block saying why`);
+    }
+
+    // Reuse the Buyer's Journey research instead of duplicating it.
+    const cited = [...(Array.isArray(d.quoteRefs) ? d.quoteRefs : []), ...blocks.flatMap((b) => (b && Array.isArray(b.items) ? b.items : []).flatMap((i) => this.refsOf(i)))];
+    if ([...quoteIndex.keys()].some((k) => k.startsWith('bj-'))) {
+      r.check(cited.some((ref) => String(ref).startsWith('bj-')), `${prefix}: must cite existing Buyer's Journey quotes (bj-01, bj-05, bj-09, bj-11 ...) through quoteRefs rather than re-collecting them`);
+    }
+    for (const q of Array.isArray(d.quotes) ? d.quotes : []) {
+      if (q && q.voice === 'data') {
+        r.check(typeof q.context === 'string' && q.context.trim().length > 0, `${prefix} quote ${q.id}: a "data" quote needs context naming the publication, table or year it comes from`);
+      }
+    }
+  }
+}
+
 class EvidenceVoiceChecks {
   constructor(report) { this.report = report; }
 
@@ -2779,6 +3302,7 @@ class NoteCountChecks {
   static REFS = /\b(\d+) cross-page (?:quote )?references?\b/gi;
   static RECHECK = /URL re-check: (\d+) of (\d+)/i;
   static AREA_RECHECK = [
+    { area: 'av', re: /\b(\d+) of (\d+) Customer avatar quotes\b/i },
     { area: 'bj', re: /\b(\d+) of (\d+) Buyer's Journey quotes\b/i },
     { area: 'ca', re: /\b(\d+) of (\d+) Competitive Analysis quotes\b/i }
   ];
@@ -2804,7 +3328,7 @@ class NoteCountChecks {
 
   checkOverview(label, overview, pages) {
     const gaps = overview && Array.isArray(overview.gaps) ? overview.gaps : [];
-    const total = this.countIn(pages, 'bj') + this.countIn(pages, 'ca');
+    const total = this.countIn(pages, 'av') + this.countIn(pages, 'bj') + this.countIn(pages, 'ca');
     for (const g of gaps) {
       const m = NoteCountChecks.RECHECK.exec(String(g));
       if (m) {
@@ -2921,6 +3445,7 @@ class CommitmentChecks {
 /** Cross-checks the plain-text Markdown mirrors against the site data they mirror. */
 class MirrorChecks {
   static RESEARCH_MIRRORS = [
+    { area: 'av', file: 'BUYERS-JOURNEY.md' },
     { area: 'bj', file: 'BUYERS-JOURNEY.md' },
     { area: 'ca', file: 'COMPETITIVE-ANALYSIS.md' }
   ];
@@ -2993,6 +3518,23 @@ class MirrorChecks {
     }
   }
 
+  /** BUYERS-JOURNEY.md carries each page's three perspectives too: the owner's view, the competitor read and both confirmation lines. */
+  checkPerspectives(label, file, md, area, pages) {
+    if (!Spec.PERSPECTIVE_AREAS.includes(area)) return;
+    const flat = QuoteFingerprint.normalizeText(md);
+    for (const p of Spec.pagesInArea(area)) {
+      const d = pages[p.id];
+      if (!d) continue;
+      const c = d.confirmation || {};
+      const parts = { ownerView: d.ownerView && d.ownerView.text, competitorView: d.competitorView && d.competitorView.text,
+        'confirmation.competitors': c.competitors && c.competitors.text, 'confirmation.owner': c.owner && c.owner.text };
+      for (const [name, text] of Object.entries(parts)) {
+        if (typeof text !== 'string' || !text.trim()) continue;
+        this.report.check(flat.includes(QuoteFingerprint.normalizeText(text)), `${label}: ${file} is stale: it does not contain the current ${p.id} ${name} (regenerate ${file} from site/data)`);
+      }
+    }
+  }
+
   /** Every "[Confirm before publishing: ...]" suggestion in the area's data shows up the same way in the mirror. */
   checkConfirmMarkers(label, file, md, area, pages) {
     const flat = HtmlUtils.collapse(QuoteFingerprint.normalizeText(md));
@@ -3022,6 +3564,7 @@ class MirrorChecks {
         }
       }
       this.checkStatements(label, m.file, md, m.area, pages);
+      this.checkPerspectives(label, m.file, md, m.area, pages);
     }
     for (const m of MirrorChecks.MARKETING_MIRRORS) {
       if (!Spec.pagesInArea(m.area).some((p) => pages[p.id])) continue;
@@ -3113,9 +3656,10 @@ class ExampleSiteChecks {
       for (const p of [...Spec.pagesInArea('bj'), ...Spec.pagesInArea('ca')]) {
         r.check(this.repo.exists(join(siteRel, p.dataFile)), `${label}: has data/bj-01.js so ${p.dataFile} is required`);
       }
-      for (const md of ['README.md', 'BUYERS-JOURNEY.md', 'COMPETITIVE-ANALYSIS.md']) {
+      for (const md of ['README.md', 'BUYERS-JOURNEY.md', 'COMPETITIVE-ANALYSIS.md', 'OWNER.md']) {
         r.check(this.repo.exists(join(mapDir, md)), `${label}: ${md} is missing`);
       }
+      r.check(this.repo.exists(join(siteRel, 'data/owner.js')), `${label}: has data/bj-01.js so data/owner.js (the owner interview) is required`);
     }
 
     if (hasMkt) {
@@ -3137,6 +3681,12 @@ class ExampleSiteChecks {
     if (this.repo.exists(join(siteRel, 'data/map.js'))) {
       this.dataChecks.checkOverview(label, ctx.EmpathyMap.overviewData);
     }
+    let owner = null;
+    if (this.repo.exists(join(siteRel, 'data/owner.js'))) {
+      const pc = new PerspectiveChecks(r, this.scanner);
+      owner = pc.checkOwner(label, ctx.EmpathyMap.ownerData);
+      pc.checkOwnerMirror(label, this.mirrorChecks.read(mapDir, 'OWNER.md'), owner);
+    }
     let mktInfo = { answerKeys: new Set(), answerTexts: [] };
     if (hasMkt) {
       mktInfo = this.dataChecks.checkMarketingOverview(label, ctx.EmpathyMap.marketingData, quoteIndex);
@@ -3155,6 +3705,7 @@ class ExampleSiteChecks {
         answerTexts: mktInfo.answerTexts,
         statedTexts,
         marketing: ctx.EmpathyMap.marketingData,
+        owner,
         renderedHtml: renderedById ? renderedById.get(pageMeta.id) : null
       });
     }

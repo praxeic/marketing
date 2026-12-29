@@ -6,6 +6,8 @@ For exact JavaScript file envelopes and block schemas, read `data-format.md` in 
 
 ---
 
+Competitive Analysis is part of every new map: each `av-01` and `bj-*` page cites these competitor quotes under "What your competitors say" (`owner-interview.md`). While you research, also save competitor lines (site copy, ads, offer pages) that show how they describe the audience's obstacle, desires and current spend.
+
 ## Hard guardrails (never break these)
 
 Every rule below is binding for the entire competitive analysis run.
