@@ -157,13 +157,13 @@ EmpathyMap.page({
     {
       "id": "S06",
       "kind": "solution",
-      "title": "One new line: weeks of reserve",
+      "title": "The one thing to watch, every Monday",
       "where": "Your personal Facebook profile",
-      "image": "A screenshot of the reserve line on a sample Monday note.",
-      "text": "This week I'm adding one line to the Monday note: how many weeks your reserve covers.\n\nIt comes straight from your own sales and payroll, with nothing new to enter.\n\nSo on Monday you know how much room the shop has.\n\nWould that line change how you plan the month?",
+      "image": "A sample Monday note with the one-thing-to-watch line highlighted.",
+      "text": "The line in the Monday note I'm proudest of: the one thing to watch this week.\n\nIt's built read-only from the POS and payroll you already use, so there's nothing new to enter.\n\nSome weeks it's a slow-season dip. Some weeks it's a supplier bill coming due.\n\nEither way, you see it on Monday, not months later.\n\nWhich one would you want flagged first?",
       "quoteRefs": [
-        "bj-02 Q04",
-        "bj-05 Q04"
+        "bj-11 Q06",
+        "bj-05 Q06"
       ],
       "flag": "inference",
       "added": "2027-02-01"

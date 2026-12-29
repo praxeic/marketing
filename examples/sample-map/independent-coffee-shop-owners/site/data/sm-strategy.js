@@ -16,7 +16,7 @@ EmpathyMap.page({
       },
       {
         "id": "S2",
-        "text": "Each day in every Active posting group: a booster question, then its value post a few hours later. Reply to every comment within the hour.",
+        "text": "One post a day in every Active posting group, alternating booster and value posts: a booster question one day, its value post the next. Reply to every comment within the hour.",
         "done": false,
         "doneOn": ""
       },

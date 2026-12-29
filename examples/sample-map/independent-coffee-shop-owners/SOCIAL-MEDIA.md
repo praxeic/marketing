@@ -13,7 +13,7 @@ _How do we turn organic social into booked appointments?_
 Tick a step by telling your AI it's done; the ticks live in `site/data/sm-strategy.js`.
 
 - [x] **1. Join groups that have your audience** (done 2026-12-29) Join the 3 places on Where to post. Read each group's rules first, and spend the first few days answering questions in the comments.
-- [ ] **2. Post in each group daily: value and booster posts** Each day in every Active posting group: a booster question, then its value post a few hours later. Reply to every comment within the hour.
+- [ ] **2. Post in each group daily: value and booster posts** One post a day in every Active posting group, alternating booster and value posts: a booster question one day, its value post the next. Reply to every comment within the hour.
 - [ ] **3. Make connections: friend requests and follows, up to 100 a day** Send a friend request from your personal profile to everyone who comments, with the friend-request note. Stay at or under 100 a day.
 - [ ] **4. Post on your personal profile 1 to 2 times a day: solution, results and offer posts** Post on your profile 1 to 2 times a day: what the Monday note is solving this week, the results shops get, and your offers. Friends from the groups see them, and that is where offers go.
 - [ ] **5. Start 10 to 20 new Messenger conversations a day, only with people you have friended** Message friends who engaged, using the DM opener. Ask about their week, not your offer. Only people who accepted your friend request.
@@ -310,7 +310,7 @@ Which item do you throw out most?
 - Where: r/CoffeeShopOwners
 - Image: A photo of you at the counter with a calculator and a coffee.
 - Added: 2027-02-01
-- Built from: bj-02 Q04, bj-05 Q04
+- Built from: bj-11 Q06, bj-05 Q06
 
 ````
 A question I ask every owner I talk to.
@@ -533,22 +533,24 @@ Want a copy? Comment MONDAY and I'll send it.
 Want help filling in your first one? Send me a message.
 ````
 
-### S06 · One new line: weeks of reserve
+### S06 · The one thing to watch, every Monday
 
 - Type: Solution [inference]
 - Where: Your personal Facebook profile
-- Image: A screenshot of the reserve line on a sample Monday note.
+- Image: A sample Monday note with the one-thing-to-watch line highlighted.
 - Added: 2027-02-01
-- Built from: bj-02 Q04, bj-05 Q04
+- Built from: bj-11 Q06, bj-05 Q06
 
 ````
-This week I'm adding one line to the Monday note: how many weeks your reserve covers.
+The line in the Monday note I'm proudest of: the one thing to watch this week.
 
-It comes straight from your own sales and payroll, with nothing new to enter.
+It's built read-only from the POS and payroll you already use, so there's nothing new to enter.
 
-So on Monday you know how much room the shop has.
+Some weeks it's a slow-season dip. Some weeks it's a supplier bill coming due.
 
-Would that line change how you plan the month?
+Either way, you see it on Monday, not months later.
+
+Which one would you want flagged first?
 ````
 
 ### S07 · A Monday note, line by line
@@ -648,7 +650,7 @@ That way our call is all about your shop.
 
 _What do we post, where, and when?_
 
-**Main statement:** February keeps the rhythm with new posts only: a booster on owners working every shift then its value post in r/CoffeeShopOwners, a waste post in the r/smallbusiness thread, a reserve post, and a profile post every weekday ending in two offers. January stays under History with what was posted and skipped. (the method, not evidence)
+**Main statement:** February keeps the rhythm with new posts only: a booster on owners working every shift then its value post in r/CoffeeShopOwners, a waste post in the r/smallbusiness thread, a reserve post, and 1 to 2 profile posts every day ending in two offers. January stays under History with what was posted and skipped. (the method, not evidence)
 
 ### This month: February 2027
 

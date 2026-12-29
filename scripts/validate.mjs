@@ -2682,7 +2682,7 @@ class SocialRules {
   // Per step: words its how-to must use (all), and words it must not (S4 is never about pain; S6 is never about the profile or a booking page).
   static STEP_MEANING = {
     S1: { must: [/\b(?:join|groups?|communit\w*|forums?|subreddits?)\b/i] },
-    S2: { must: [/\bposts?\b/i, /\b(?:groups?|daily|each day|every day)\b/i] },
+    S2: { must: [/\bposts?\b/i, /\b(?:groups?|daily|each day|every day)\b/i, /\bvalue\b/i, /\bboosters?\b/i] },
     S3: { must: [/\b(?:friend|follow\w*|connect\w*)\b/i] },
     S4: { must: [/\bprofile\b/i, /\b(?:solution|results?|offers?)\b/i], not: /\b(?:trigger\w*|emotions?|pains?)\b/i },
     S5: { must: [/\b(?:messages?|messenger|conversations?|DMs?)\b/i, /\bfriend\w*\b/i] },
@@ -2690,20 +2690,27 @@ class SocialRules {
     S7: { must: [/\bbook\w*\b/i, /\b(?:landing|sales page|video)\b/i] }
   };
   static EMOTION_STEP = /\btrigger\w*\s+(?:\w+\s+){0,2}emotions?\b/i;
+  // A negated clause ("never lead with pain", "don't send a booking link") rejects the old way, so it is not checked against the bans.
+  static NEGATED = /\b(?:never|not|no|don'?t|do not|without|instead of)\b[^.;:!?\n]*/gi;
+  static affirmative(text) { return String(text || '').replace(SocialRules.NEGATED, ' '); }
   // A profile post's first line leads with the solution, a result or the offer, never the pain.
   static PAIN_LEAD = /\b(?:struggl\w*|stress\w*|tired|sick of|frustrat\w*|overwhelm\w*|pains?|painful|problems?|worr\w*|afraid|scared|hate|losing|broke|burn(?:ed|t|ing)? out|burnout|exhaust\w*|bottleneck|drowning|nightmare|headache|panic\w*|fear\w*|wears? (?:\w+ )?down|slow weeks?|can'?t afford)\b/i;
   static BOOKING_URL = /calendly\.com|(?:^|[/.])cal\.com|acuityscheduling|savvycal|tidycal|youcanbook|zcal\.co|hubspot\.com\/meetings|\/(?:book|booking|schedule|appointments?)(?:[/?#.]|$)/i;
   static OFFER_CTA = /\b(?:comment|message me|send me a (?:message|note)|DM me|reply)\b/i;
-  static SUGGESTED_TIME = /\b(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|tomorrow|today)\b|\b\d{1,2}(?::\d{2})?\s*(?:am|pm)\b/i;
+  // A specific time = a day AND a clock time ("Thursday at 2", "tomorrow at 10:30am").
+  static SUGGESTED_DAY = /\b(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|tomorrow|today)\b/i;
+  static SUGGESTED_CLOCK = /\bat\s+\d{1,2}(?::\d{2})?\b|\b\d{1,2}(?::\d{2})?\s*(?:am|pm)\b|\bnoon\b/i;
+  static suggestsTime(text) { return SocialRules.SUGGESTED_DAY.test(text) && SocialRules.SUGGESTED_CLOCK.test(text); }
 
   /** The problems with one timeline step's text (empty when it means its step). */
   static stepProblems(id, text) {
     const m = SocialRules.STEP_MEANING[id], t = String(text || '');
     if (!m) return [];
     const out = m.must.filter((re) => !re.test(t)).map((re) => `must say ${re.source.replace(/\\b|\(\?:|\)|\\w\*|\\/g, '')}`);
-    const bad = m.not && m.not.exec(t);
+    const said = SocialRules.affirmative(t);
+    const bad = m.not && m.not.exec(said);
     if (bad) out.push(`must not say "${bad[0]}"`);
-    if (SocialRules.EMOTION_STEP.test(t)) out.push('"trigger emotions" is not a step');
+    if (SocialRules.EMOTION_STEP.test(said)) out.push('"trigger emotions" is not a step');
     return out;
   }
 
@@ -2713,7 +2720,9 @@ class SocialRules {
   /** Every booking or scheduling link or placeholder in a page's data. */
   static bookingLinks(d) {
     const json = JSON.stringify(d || {});
-    const urls = (json.match(/https?:\/\/[^\s"\\)]+/g) || []).filter((u) => SocialRules.BOOKING_URL.test(u.replace(/^https?:\/\/[^/]+/, (h) => h.replace(/^https?:\/\//, '/'))));
+    // Full URLs, bare domains with a path (calendly.com/name) and relative routes (/book), not just http(s) links.
+    const links = json.match(/(?:https?:\/\/)?(?:[a-z0-9-]+\.)+[a-z]{2,}(?:\/[^\s"\\)]*)?|(?:^|[\s"(])\/[a-z][\w/-]*/gi) || [];
+    const urls = links.map((u) => u.trim().replace(/^["(]/, '')).filter((u) => SocialRules.BOOKING_URL.test(u.replace(/^(?:https?:\/\/)?((?:[a-z0-9-]+\.)+[a-z]{2,})/i, '/$1')));
     if (/bookingUrl/.test(json)) urls.push('bookingUrl');
     if (/\[Your booking link\]/i.test(json)) urls.push('[Your booking link]');
     return urls;
@@ -2724,6 +2733,11 @@ class SocialRules {
     report.check(SocialRules.stepProblems('S4', 'Trigger emotions with their own pains on your profile').length > 0, 'social self-test: an emotion-trigger step 4 fails');
     report.check(SocialRules.stepProblems('S4', 'Post 1 to 2 times a day on your profile: what you solved, results and offers.').length === 0, 'social self-test: a solution-focused step 4 passes');
     report.check(SocialRules.stepProblems('S6', 'Post an offer on your profile with your booking link').length > 0, 'social self-test: a step 6 about the profile or a booking link fails');
+    report.check(SocialRules.stepProblems('S4', 'Post 1 to 2 times a day on your profile: the solution, results and offers. Never lead with pain, and do not trigger emotions.').length === 0, 'social self-test: a step 4 that rejects pain-led posts passes');
+    report.check(SocialRules.stepProblems('S6', 'Ask until they tell you the pain, then suggest a call Thursday at 2 and book it yourself. Never send a booking page.').length === 0, 'social self-test: a step 6 that rejects booking pages passes');
+    report.check(SocialRules.stepProblems('S2', 'Post daily in groups.').length > 0 && SocialRules.stepProblems('S2', 'Post daily in each group: a booster one day, its value post the next.').length === 0, 'social self-test: step 2 must name value and booster posts');
+    report.check(SocialRules.suggestsTime('Could we hop on a quick call Thursday at 2?') && !SocialRules.suggestsTime('Could we talk Thursday?') && !SocialRules.suggestsTime('Could we talk at 2 pm?'), 'social self-test: a booking reply needs a day and a clock time');
+    report.check(SocialRules.bookingLinks({ t: 'grab a slot at calendly.com/x' }).length === 1 && SocialRules.bookingLinks({ t: 'cal.com/shop' }).length === 1 && SocialRules.bookingLinks({ t: 'Go to /book to pick a time' }).length === 1 && SocialRules.bookingLinks({ t: 'See example.com/menu or reddit.com/r/smallbusiness' }).length === 0, 'social self-test: bare and relative booking links fail, other links pass');
     report.check(SocialRules.painLead('Tired of guessing whether the week paid you?') !== '' && SocialRules.painLead("Here's what I'm working on this month.") === '', 'social self-test: a pain-first profile post fails, a solution-first one passes');
     report.check(SocialRules.bookingLinks({ t: 'Book here: https://calendly.com/x' }).length === 1 && SocialRules.bookingLinks({ t: 'https://example.com/shop/book' }).length === 1 && SocialRules.bookingLinks({ t: 'https://www.reddit.com/r/smallbusiness/' }).length === 0, 'social self-test: booking links fail, other links pass');
   }
@@ -2853,7 +2867,7 @@ class SocialChecks {
       }
       if (p.kind === 'offer') r.check(SocialRules.OFFER_CTA.test(text), `${pl}: an offer asks them to comment or message you (no booking link)`);
       if (p.kind === 'dm-opener') r.check(text.includes('?'), `${pl}: a DM opener asks a question to find what they are dealing with`);
-      if (p.kind === 'booking') r.check(text.includes('?') && SocialRules.SUGGESTED_TIME.test(text), `${pl}: the booking reply suggests a specific time to talk, such as "Could we hop on a quick call Thursday at 2?"`);
+      if (p.kind === 'booking') r.check(text.includes('?') && SocialRules.suggestsTime(text), `${pl}: the booking reply suggests a specific time to talk, such as "Could we hop on a quick call Thursday at 2?"`);
       for (const k of ['title', 'text', 'image']) if (this.nonEmpty(p[k])) ctx.audit(`${pl}.${k}`, p[k], refs);
       if (id === 'sm-group-posts') {
         r.check(!/https?:\/\//.test(text), `${pl}: group posts carry no links (groups ban promotion and the platform buries link posts)`);

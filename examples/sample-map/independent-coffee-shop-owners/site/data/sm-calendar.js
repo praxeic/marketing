@@ -3,7 +3,7 @@ EmpathyMap.page({
   "built": "2027-02-01",
   "source": "method",
   "statement": {
-    "text": "February keeps the rhythm with new posts only: a booster on owners working every shift then its value post in r/CoffeeShopOwners, a waste post in the r/smallbusiness thread, a reserve post, and a profile post every weekday ending in two offers. January stays under History with what was posted and skipped.",
+    "text": "February keeps the rhythm with new posts only: a booster on owners working every shift then its value post in r/CoffeeShopOwners, a waste post in the r/smallbusiness thread, a reserve post, and 1 to 2 profile posts every day ending in two offers. January stays under History with what was posted and skipped.",
     "flag": ""
   },
   "quotes": [],
