@@ -586,7 +586,7 @@ class PackRoundTripChecks {
 }
 
 class SiteRenderer {
-  static PRIORITY_DATA = ['map.js', 'marketing.js'];
+  static PRIORITY_DATA = ['map.js', 'marketing.js', 'owner.js'];
   constructor(siteDir) { this.siteDir = siteDir; }
 
   orderedDataFiles(dataDir) {
@@ -908,6 +908,7 @@ class TemplateChecks {
     this.checkEscaping(t);
     this.checkVoiceAndConfirm(t, ctx);
     new AvatarTemplateChecks(this.repo, this.report).run(t);
+    new PerspectiveTemplateChecks(this.repo, this.report).run(t);
   }
 
   checkOfflineAssets(t) {
@@ -1259,6 +1260,82 @@ class AvatarTemplateChecks {
     bjData.quotes = [this.quote('Q01', 'Median annual sales were $1.2 million in the latest survey.', 'https://example.org/survey', 'data', 'Survey')];
     const bjErrs = this.failures(t, good, [bjData]);
     r.check(bjErrs.some((e) => e.includes('bj-06 quote Q01: voice must be one of [buyer, prospect]')), 'template avatar check: "data" voice must be refused outside the Customer avatar');
+  }
+}
+
+/** Template fixtures for the owner interview and the three perspectives: a complete page passes, and each broken rule is refused. */
+class PerspectiveTemplateChecks {
+  constructor(repo, report) { this.repo = repo; this.report = report; this.avatar = new AvatarTemplateChecks(repo, report); }
+
+  owner() {
+    const answers = Spec.OWNER_KEYS.map((key) => ({ key, question: `Owner question about ${key}?`, answer: `Owner answer about ${key}.`, skipped: false }));
+    answers.find((a) => a.key === 'obstacle').answer = 'They hate bookkeeping and never know if they made money.';
+    return { business: 'Sample Shop Check', created: '2026-12-29', answers };
+  }
+
+  caPage() {
+    const q = (id, text, voice) => Object.assign(this.avatar.quote(id, text, `https://example.com/${id}`, voice, ''), { platform: 'Competitor website' });
+    return { id: 'ca-03', built: '2026-12-29', source: 'research', statement: { text: 'Competitors sell speed.', flag: '' },
+      quotes: [q('Q01', 'Waiting on the numbers is costing you margin', 'competitor'), q('Q02', 'I switched because the reports were late.', 'buyer')],
+      quoteRefs: [], answerKeys: [], explore: [{ text: 'Angle.', quoteRefs: [] }], blocks: [], notes: [] };
+  }
+
+  bjPage() {
+    return Object.assign(this.avatar.bjPage(), {
+      ownerView: { text: 'You said they "hate bookkeeping" and never know if they made money.', answerKeys: ['obstacle'] },
+      competitorView: { text: 'Competitors frame it as slow numbers (ca-03 Q01).', quoteRefs: ['ca-03 Q01'], flag: '' },
+      confirmation: {
+        competitors: { verdict: 'confirm', text: 'Competitors and owners agree the numbers come too late (bj-05 Q01).' },
+        owner: { verdict: 'partial', text: 'You named the bookkeeping chore; the audience talks about finding out late.' }
+      }
+    });
+  }
+
+  failures(t, bj, owner = this.owner(), withRender = false) {
+    const sub = new Report();
+    const ctx = new SiteRenderer(this.repo.path(t)).load([`EmpathyMap.owner(${JSON.stringify(owner)});`, ...[this.caPage(), bj].map((d) => `EmpathyMap.page(${JSON.stringify(d)});`)].join('\n'));
+    const pc = new PerspectiveChecks(sub, new QuotePhraseScanner());
+    const info = pc.checkOwner('fixture', ctx.EmpathyMap.ownerData);
+    const checks = new PageDataChecks(sub, new QuotePhraseScanner());
+    const quoteIndex = checks.buildQuoteIndex(ctx.EmpathyMap.pages, 'fixture');
+    const html = withRender ? new ctx.EmpathySiteKit.EmpathySite(ctx.EmpathyMap, {}).render('bj-05') : null;
+    checks.checkPage(Spec.pageById('bj-05'), ctx.EmpathyMap.pages['bj-05'], { label: 'fixture', quoteIndex, owner: info, renderedHtml: html });
+    return { errors: sub.errors, html };
+  }
+
+  refuses(t, label, mutate, expect, mutateOwner) {
+    const bj = this.bjPage();
+    const owner = this.owner();
+    if (mutate) mutate(bj);
+    if (mutateOwner) mutateOwner(owner);
+    const errs = this.failures(t, bj, owner).errors;
+    this.report.check(errs.some((e) => e.includes(expect)), `template perspective check: ${label} must be refused with "${expect}" (got ${errs.length ? errs.join(' | ') : 'no failure'})`);
+  }
+
+  run(t) {
+    const r = this.report;
+    const good = this.failures(t, this.bjPage(), this.owner(), true);
+    r.check(good.errors.length === 0, `template perspective check: a complete page must pass (got ${good.errors.join(' | ')})`);
+    const flat = HtmlUtils.collapse(good.html || '');
+    r.check(flat.includes('Owner answer about') === false && flat.includes('They hate bookkeeping'), 'template: What you said must show the owner answers behind the page');
+    r.check(flat.includes('From Hooks and angles') && flat.includes('voice-competitor'), 'template: What your competitors say must render the cited competitor quote cards with their source');
+    const old = new SiteRenderer(this.repo.path(t)).load(`EmpathyMap.page(${JSON.stringify(this.avatar.bjPage())});`);
+    const oldHtml = new old.EmpathySiteKit.EmpathySite(old.EmpathyMap, {}).render('bj-05');
+    r.check(!oldHtml.includes('What you said') && oldHtml.includes('The evidence'), 'template: an older page without the perspectives must render as before');
+
+    this.refuses(t, 'a page with no owner view', (d) => { delete d.ownerView; }, 'ownerView.text must be non-empty');
+    this.refuses(t, 'an owner view that cites a quote as evidence', (d) => { d.ownerView.text += ' (bj-05 Q01)'; }, "owner's view, never evidence");
+    this.refuses(t, 'an owner view from an unknown answer', (d) => { d.ownerView.answerKeys = ['budget']; }, 'answerKey "budget" is not in data/owner.js');
+    this.refuses(t, 'owner words the owner never said', (d) => { d.ownerView.text = 'You said they "love spreadsheets".'; }, 'quoted phrase "love spreadsheets"');
+    this.refuses(t, 'a buyer quote passed off as a competitor line', (d) => { d.competitorView.quoteRefs = ['ca-03 Q02']; }, 'must be a competitor-voice quote on a ca-* page');
+    this.refuses(t, 'an audience quote passed off as a competitor line', (d) => { d.competitorView.quoteRefs = ['bj-05 Q01']; }, 'must be a competitor-voice quote on a ca-* page');
+    this.refuses(t, 'a competitor view with no competitor quote', (d) => { d.competitorView.quoteRefs = []; d.competitorView.text = 'Competitors frame it as slow numbers.'; }, 'needs at least one ca-* competitor quote');
+    this.refuses(t, 'a "silent" verdict that still cites competitors', (d) => { d.confirmation.competitors.verdict = 'silent'; }, 'competitorView.quoteRefs must be empty');
+    this.refuses(t, 'competitor words not in the cited quote', (d) => { d.competitorView.text = 'Competitors promise "instant books".'; }, 'quoted phrase "instant books"');
+    this.refuses(t, 'a made-up verdict', (d) => { d.confirmation.owner.verdict = 'maybe'; }, 'confirmation.owner.verdict must be one of');
+    this.refuses(t, 'a missing confirmation line', (d) => { d.confirmation.competitors.text = ''; }, 'confirmation.competitors.text must be non-empty');
+    this.refuses(t, 'a match verdict on a skipped answer', null, 'verdict must be "not-said"', (o) => { const a = o.answers.find((x) => x.key === 'obstacle'); a.answer = ''; a.skipped = true; });
+    this.refuses(t, 'owner answers out of order', null, 'answers must be the 7 interview keys in order', (o) => { o.answers.reverse(); });
   }
 }
 
@@ -2200,6 +2277,133 @@ class PostChecks {
   }
 }
 
+/**
+ * The owner interview (data/owner.js) and the three perspectives on every av-01 and bj-* page.
+ * The owner's view is shown, never used as evidence; competitor lines are ca-* competitor quotes with a source URL and date.
+ */
+class PerspectiveChecks {
+  constructor(report, scanner) {
+    this.report = report;
+    this.scanner = scanner;
+    this.auditor = new TextAuditor(report, scanner);
+  }
+
+  nonEmpty(v) { return typeof v === 'string' && v.trim().length > 0; }
+
+  /** Checks data/owner.js and returns { keys: Map(key -> answer), texts: [normalized answers] }. */
+  checkOwner(label, o) {
+    const r = this.report;
+    const info = { keys: new Map(), texts: [] };
+    if (!r.check(Boolean(o && typeof o === 'object' && Array.isArray(o.answers)), `${label}: data/owner.js must call EmpathyMap.owner({...}) with an answers array`)) return info;
+    r.check(this.nonEmpty(o.created) && /^\d{4}-\d{2}-\d{2}$/.test(o.created), `${label}: data/owner.js created must be YYYY-MM-DD`);
+    const got = o.answers.map((a) => a && a.key);
+    r.check(JSON.stringify(got) === JSON.stringify(Spec.OWNER_KEYS), `${label}: data/owner.js answers must be the ${Spec.OWNER_KEYS.length} interview keys in order [${Spec.OWNER_KEYS.join(', ')}] (found [${got.join(', ')}])`);
+    for (const a of o.answers) {
+      if (!a || typeof a !== 'object') continue;
+      const where = `${label}: data/owner.js answer "${a.key}"`;
+      r.check(this.nonEmpty(a.question), `${where}: question must be non-empty`);
+      r.check(a.skipped === true || this.nonEmpty(a.answer), `${where}: answer must be non-empty unless skipped is true`);
+      r.check(!(a.skipped === true && this.nonEmpty(a.answer)), `${where}: a skipped answer must be empty`);
+      info.keys.set(a.key, a);
+      if (this.nonEmpty(a.answer)) info.texts.push(this.scanner.normalize(a.answer));
+    }
+    return info;
+  }
+
+  /** OWNER.md mirrors every saved answer, labelled as the owner's view. */
+  checkOwnerMirror(label, md, info) {
+    const r = this.report;
+    if (!r.check(md != null, `${label}: OWNER.md is missing (the plain-text mirror of data/owner.js)`)) return;
+    const flat = QuoteFingerprint.normalizeText(md);
+    r.check(/owner's view, not evidence/i.test(md), `${label}: OWNER.md must say the answers are the owner's view, not evidence`);
+    for (const [key, a] of info.keys) {
+      if (this.nonEmpty(a.answer)) r.check(flat.includes(QuoteFingerprint.normalizeText(a.answer)), `${label}: OWNER.md is stale: it does not contain the "${key}" answer (regenerate it from data/owner.js)`);
+    }
+  }
+
+  isCompetitorQuote(ref, quoteIndex) {
+    const q = quoteIndex.get(String(ref || '').trim());
+    const meta = q && Spec.pageById(q.pageId);
+    return Boolean(q && meta && meta.area === 'ca' && q.voice === 'competitor' && /^https?:\/\//.test(String(q.url || '')) && this.nonEmpty(q.date));
+  }
+
+  /** Checks ownerView, competitorView and confirmation on one av-01 or bj-* page. */
+  checkPage(prefix, d, ctx) {
+    const r = this.report;
+    const { quoteIndex, owner, pagePool } = ctx;
+    const ownerTexts = owner ? owner.texts : [];
+
+    const ov = d.ownerView;
+    let ownerSaid = false;
+    if (r.check(Boolean(ov && typeof ov === 'object' && this.nonEmpty(ov.text)), `${prefix}: ownerView.text must be non-empty (What you said, from data/owner.js)`)) {
+      const keys = Array.isArray(ov.answerKeys) ? ov.answerKeys : [];
+      r.check(keys.length >= 1, `${prefix}: ownerView.answerKeys must list at least one owner interview key`);
+      for (const k of keys) {
+        const ok = Boolean(owner && owner.keys.has(k));
+        r.check(ok, `${prefix}: ownerView answerKey "${k}" is not in data/owner.js`);
+        if (ok && this.nonEmpty(owner.keys.get(k).answer)) ownerSaid = true;
+      }
+      r.check(ov.quoteRefs == null && !new RegExp(TextAuditor.INLINE_REF.source).test(ov.text), `${prefix}: ownerView is the owner's view, never evidence: it must not cite quotes`);
+      this.auditor.audit(`${prefix}.ownerView`, ov.text, { quoteIndex, citedRefs: [], fallbackSources: ownerTexts, checkBannedAndStats: false });
+    }
+
+    const conf = d.confirmation && typeof d.confirmation === 'object' ? d.confirmation : {};
+    const cv = d.competitorView;
+    const compVerdict = conf.competitors && conf.competitors.verdict;
+    let compRefs = [];
+    if (r.check(Boolean(cv && typeof cv === 'object' && this.nonEmpty(cv.text)), `${prefix}: competitorView.text must be non-empty (What your competitors say)`)) {
+      if (r.check(Array.isArray(cv.quoteRefs), `${prefix}: competitorView.quoteRefs must be an array`)) {
+        for (const ref of cv.quoteRefs) {
+          r.check(this.isCompetitorQuote(ref, quoteIndex), `${prefix}: competitorView quoteRef "${ref}" must be a competitor-voice quote on a ca-* page with a source URL and date`);
+        }
+        compRefs = cv.quoteRefs.filter((ref) => quoteIndex.has(String(ref).trim()));
+        r.check(cv.quoteRefs.length >= 1 || compVerdict === 'silent', `${prefix}: competitorView needs at least one ca-* competitor quote unless confirmation.competitors.verdict is "silent"`);
+        r.check(!(compVerdict === 'silent' && cv.quoteRefs.length), `${prefix}: confirmation.competitors.verdict "silent" means no competitor quote addresses this page, so competitorView.quoteRefs must be empty`);
+      }
+      const inline = [...String(cv.text).matchAll(TextAuditor.INLINE_REF)].map((m) => `${m[1]} ${m[2]}`);
+      for (const ref of inline) r.check(this.isCompetitorQuote(ref, quoteIndex), `${prefix}: competitorView cites "(${ref})", which is not a ca-* competitor quote`);
+      this.checkFlagValue(`${prefix}.competitorView`, cv.flag);
+      this.auditor.audit(`${prefix}.competitorView`, cv.text, { quoteIndex, citedRefs: compRefs, fallbackSources: [], checkBannedAndStats: false });
+    }
+
+    for (const kind of ['competitors', 'owner']) {
+      const v = conf[kind];
+      const where = `${prefix}: confirmation.${kind}`;
+      if (!r.check(Boolean(v && typeof v === 'object'), `${where} must be an object with verdict and text`)) continue;
+      r.check(Object.prototype.hasOwnProperty.call(Spec.VERDICTS[kind], v.verdict), `${where}.verdict must be one of [${Object.keys(Spec.VERDICTS[kind]).join(', ')}] (found "${v.verdict}")`);
+      if (r.check(this.nonEmpty(v.text), `${where}.text must be non-empty`)) {
+        this.auditor.audit(`${where}`, v.text, { quoteIndex, citedRefs: [...pagePool, ...compRefs], fallbackSources: ownerTexts, checkBannedAndStats: false });
+      }
+    }
+    const ownVerdict = conf.owner && conf.owner.verdict;
+    if (ov && typeof ov === 'object') {
+      r.check(ownerSaid || ownVerdict === 'not-said', `${prefix}: every owner answer behind ownerView was skipped, so confirmation.owner.verdict must be "not-said"`);
+      r.check(!(ownerSaid && ownVerdict === 'not-said'), `${prefix}: the owner answered ${JSON.stringify(ov.answerKeys)}, so confirmation.owner.verdict cannot be "not-said"`);
+    }
+  }
+
+  checkFlagValue(where, flag) {
+    const v = flag == null ? '' : flag;
+    this.report.check(Spec.VALID_FLAGS.has(v), `${where}: invalid flag "${v}"`);
+  }
+
+  /** The rendered page shows the three perspectives and the confirmation read in order, with the owner's view labelled as such. */
+  checkRendered(prefix, html, d) {
+    const r = this.report;
+    const flat = HtmlUtils.collapse(html);
+    const pos = Spec.PERSPECTIVE_HEADINGS.map((h) => flat.indexOf(h));
+    r.check(pos.every((p, i) => p !== -1 && (i === 0 || p > pos[i - 1])), `${prefix}: rendered page must show ${Spec.PERSPECTIVE_HEADINGS.map((h) => `"${h}"`).join(', ')} in that order`);
+    r.check(flat.includes('Your view, not evidence'), `${prefix}: rendered page must label What you said as "Your view, not evidence"`);
+    const ev = flat.indexOf('The evidence');
+    r.check(ev === -1 || (ev > pos[1] && (pos[2] === -1 || ev < pos[2])), `${prefix}: the audience evidence must sit inside What your audience says`);
+    const c = d.confirmation || {};
+    for (const kind of ['competitors', 'owner']) {
+      const label = c[kind] && Spec.VERDICTS[kind][c[kind].verdict];
+      if (label) r.check(flat.includes(label), `${prefix}: rendered confirmation read must show "${label}"`);
+    }
+  }
+}
+
 class PageDataChecks {
   constructor(report, scanner) {
     this.report = report;
@@ -2387,6 +2591,13 @@ class PageDataChecks {
           });
         }
       });
+    }
+
+    // The three perspectives on av-01 and bj-* pages, whenever the map has an owner interview (or the page carries any of them).
+    if (Spec.PERSPECTIVE_AREAS.includes(pageMeta.area) && (ctx.owner || d.ownerView || d.competitorView || d.confirmation)) {
+      const pc = new PerspectiveChecks(r, this.scanner);
+      pc.checkPage(prefix, d, { quoteIndex, owner: ctx.owner, pagePool });
+      if (renderedHtml) pc.checkRendered(prefix, renderedHtml, d);
     }
 
     // Section 4 per-page required structures
@@ -3286,6 +3497,23 @@ class MirrorChecks {
     }
   }
 
+  /** BUYERS-JOURNEY.md carries each page's three perspectives too: the owner's view, the competitor read and both confirmation lines. */
+  checkPerspectives(label, file, md, area, pages) {
+    if (!Spec.PERSPECTIVE_AREAS.includes(area)) return;
+    const flat = QuoteFingerprint.normalizeText(md);
+    for (const p of Spec.pagesInArea(area)) {
+      const d = pages[p.id];
+      if (!d) continue;
+      const c = d.confirmation || {};
+      const parts = { ownerView: d.ownerView && d.ownerView.text, competitorView: d.competitorView && d.competitorView.text,
+        'confirmation.competitors': c.competitors && c.competitors.text, 'confirmation.owner': c.owner && c.owner.text };
+      for (const [name, text] of Object.entries(parts)) {
+        if (typeof text !== 'string' || !text.trim()) continue;
+        this.report.check(flat.includes(QuoteFingerprint.normalizeText(text)), `${label}: ${file} is stale: it does not contain the current ${p.id} ${name} (regenerate ${file} from site/data)`);
+      }
+    }
+  }
+
   /** Every "[Confirm before publishing: ...]" suggestion in the area's data shows up the same way in the mirror. */
   checkConfirmMarkers(label, file, md, area, pages) {
     const flat = HtmlUtils.collapse(QuoteFingerprint.normalizeText(md));
@@ -3315,6 +3543,7 @@ class MirrorChecks {
         }
       }
       this.checkStatements(label, m.file, md, m.area, pages);
+      this.checkPerspectives(label, m.file, md, m.area, pages);
     }
     for (const m of MirrorChecks.MARKETING_MIRRORS) {
       if (!Spec.pagesInArea(m.area).some((p) => pages[p.id])) continue;
@@ -3406,9 +3635,10 @@ class ExampleSiteChecks {
       for (const p of [...Spec.pagesInArea('bj'), ...Spec.pagesInArea('ca')]) {
         r.check(this.repo.exists(join(siteRel, p.dataFile)), `${label}: has data/bj-01.js so ${p.dataFile} is required`);
       }
-      for (const md of ['README.md', 'BUYERS-JOURNEY.md', 'COMPETITIVE-ANALYSIS.md']) {
+      for (const md of ['README.md', 'BUYERS-JOURNEY.md', 'COMPETITIVE-ANALYSIS.md', 'OWNER.md']) {
         r.check(this.repo.exists(join(mapDir, md)), `${label}: ${md} is missing`);
       }
+      r.check(this.repo.exists(join(siteRel, 'data/owner.js')), `${label}: has data/bj-01.js so data/owner.js (the owner interview) is required`);
     }
 
     if (hasMkt) {
@@ -3430,6 +3660,12 @@ class ExampleSiteChecks {
     if (this.repo.exists(join(siteRel, 'data/map.js'))) {
       this.dataChecks.checkOverview(label, ctx.EmpathyMap.overviewData);
     }
+    let owner = null;
+    if (this.repo.exists(join(siteRel, 'data/owner.js'))) {
+      const pc = new PerspectiveChecks(r, this.scanner);
+      owner = pc.checkOwner(label, ctx.EmpathyMap.ownerData);
+      pc.checkOwnerMirror(label, this.mirrorChecks.read(mapDir, 'OWNER.md'), owner);
+    }
     let mktInfo = { answerKeys: new Set(), answerTexts: [] };
     if (hasMkt) {
       mktInfo = this.dataChecks.checkMarketingOverview(label, ctx.EmpathyMap.marketingData, quoteIndex);
@@ -3448,6 +3684,7 @@ class ExampleSiteChecks {
         answerTexts: mktInfo.answerTexts,
         statedTexts,
         marketing: ctx.EmpathyMap.marketingData,
+        owner,
         renderedHtml: renderedById ? renderedById.get(pageMeta.id) : null
       });
     }
