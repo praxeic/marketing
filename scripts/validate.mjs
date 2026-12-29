@@ -373,6 +373,8 @@ class SkillChecks {
   static URL = /(https?:\/\/|\bwww\.|\b[a-z0-9-]+\.(com|io|net|org|ai|app|dev)\b)/i;
   static PROMO = /(praxeic|free-ai-employee|utm_|ai employee|sign up|subscribe|discount|pricing plan|upgrade|\bsulla\b)/i;
   static SKILLS = 'plugin/skills';
+  static BROWSER_FALLBACK = 'empathy-map/browser-fallback.md';
+  static RESEARCH_FILES = ['empathy-map/SKILL.md', 'empathy-map/method.md', 'empathy-map/competitive.md', 'empathy-map-ask/SKILL.md', 'marketing/SKILL.md'];
   constructor(repo, report) { this.repo = repo; this.report = report; }
 
   /** Packed template files hold the site's own code (including the footer credit), checked as the template instead. */
@@ -391,6 +393,21 @@ class SkillChecks {
     for (const s of skills) this.frontmatter(s);
     const packed = this.packedOutputs();
     for (const f of this.repo.files(SkillChecks.SKILLS).filter((x) => x.endsWith('.md') && !packed.has(x))) this.instructions(f);
+    this.browserFallback();
+  }
+
+  /** Every research skill points at the one shared browser-fallback rule, and no other skill file keeps its own copy. */
+  browserFallback() {
+    const S = SkillChecks.SKILLS, shared = `${S}/${SkillChecks.BROWSER_FALLBACK}`;
+    if (!this.report.check(this.repo.exists(shared), `${shared} must exist (the shared browser-fallback rule)`)) return;
+    for (const f of SkillChecks.RESEARCH_FILES) {
+      const file = `${S}/${f}`;
+      if (!this.report.check(this.repo.exists(file), `${file} must exist`)) continue;
+      this.report.check(this.repo.read(file).includes('browser-fallback.md'), `${file} must point to browser-fallback.md`);
+    }
+    for (const f of this.repo.files(S).filter((x) => x.endsWith('.md') && x !== shared)) {
+      this.report.check(!/verify you are human/i.test(this.repo.read(f)), `${f} repeats the browser-fallback triggers; point to browser-fallback.md instead`);
+    }
   }
 
   frontmatter(skill) {

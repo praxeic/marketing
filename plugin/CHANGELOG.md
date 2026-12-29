@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.11 — 2026-12-29
+
+- Research now has one shared browser-fallback rule, `plugin/skills/empathy-map/browser-fallback.md`. When any fetch, API, web tool, or script gets a 403 or 429, a bot wall or "verify you are human" page, a login wall, an empty JavaScript page, a truncated page, or text without the expected content, the agent switches to the user's real browser (such as Chrome or Safari) through the host's browser-control tool and reads the page like a person: waits for it to load, scrolls, expands "read more" and "more replies", copies the words verbatim, and goes at a human pace.
+- With no browser-control tool, the agent tells the user which pages were blocked and asks whether they can turn one on; otherwise it skips and lists them. It never invents content, never solves or bypasses CAPTCHAs, paywalls, or bot checks, and never logs in as the user; if a page needs the user's login, it asks them to sign in themselves and then continues.
+- Browser quotes keep the `via browser, accessed YYYY-MM-DD` note and are now counted in `gaps` and the final report.
+- Replaced the separate browser sections in the empathy-map `SKILL.md` and `competitive.md`, and the browser lines in `method.md`, with pointers to the shared rule; `empathy-map-ask` and `/marketing` point to it for any web research the user asks for. Updated `plugin/README.md` to match.
+- `scripts/validate.mjs` now checks that each research skill file points to `browser-fallback.md` and that no other skill file keeps its own copy of the triggers.
+
 ## 0.3.10 — 2026-12-28
 
 - The sales-letter rules now require each quote lead-in to be followed immediately by its quote and keep named sources, domains, publications, companies, platforms, and authors out of letter prose; use only a generic role there.

@@ -5,7 +5,7 @@ description: "Use a saved empathy map and competitive analysis to answer custome
 
 # Empathy Map: ask, write, or check copy from the map
 
-You answer questions, write copy, or review copy using an empathy map the user already saved with `/empathy-map`. The saved map is the evidence. Do not run new web research here unless the user asks for it.
+You answer questions, write copy, or review copy using an empathy map the user already saved with `/empathy-map`. The saved map is the evidence. Do not run new web research here unless the user asks for it. When you do and a fetch is blocked or returns the wrong content, follow `../empathy-map/browser-fallback.md`.
 
 ## Find and read the map
 
