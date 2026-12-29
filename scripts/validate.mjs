@@ -420,6 +420,9 @@ class SkillChecks {
   static PROMO = /(praxeic|free-ai-employee|utm_|ai employee|sign up|subscribe|discount|pricing plan|upgrade|\bsulla\b)/i;
   static SKILLS = 'plugin/skills';
   static BROWSER_FALLBACK = 'empathy-map/browser-fallback.md';
+  static OWNER_INTERVIEW = 'empathy-map/owner-interview.md';
+  static OWNER_FILES = ['empathy-map/SKILL.md', 'marketing/SKILL.md', 'practice/SKILL.md', 'empathy-map-ask/SKILL.md'];
+  static OPENING = "Awesome. I'm going to do a deep dive on your target audience and your industry to find out exactly what drives your customers. But first I need to interview you as the business owner so I know my research is accurate. Ready for a quick interview?";
   static RESEARCH_FILES = ['empathy-map/SKILL.md', 'empathy-map/method.md', 'empathy-map/competitive.md', 'empathy-map-ask/SKILL.md', 'marketing/SKILL.md'];
   constructor(repo, report) { this.repo = repo; this.report = report; }
 
@@ -440,6 +443,24 @@ class SkillChecks {
     const packed = this.packedOutputs();
     for (const f of this.repo.files(SkillChecks.SKILLS).filter((x) => x.endsWith('.md') && !packed.has(x))) this.instructions(f);
     this.browserFallback();
+    this.ownerInterview();
+  }
+
+  /** One shared owner-interview rule: the exact opening, the 7 questions in order, every skill that starts or reads a map points to it, and no quick mode survives. */
+  ownerInterview() {
+    const r = this.report, S = SkillChecks.SKILLS, shared = `${S}/${SkillChecks.OWNER_INTERVIEW}`;
+    if (!r.check(this.repo.exists(shared), `${shared} must exist (the shared owner-interview rule)`)) return;
+    const text = this.repo.read(shared);
+    r.check(text.includes(SkillChecks.OPENING), `${shared} must give the opening message word for word`);
+    const keys = [...text.matchAll(/^\| \d \| `([a-z]+)` \|/gm)].map((m) => m[1]);
+    r.check(JSON.stringify(keys) === JSON.stringify(Spec.OWNER_KEYS), `${shared} must list the ${Spec.OWNER_KEYS.length} owner questions in order [${Spec.OWNER_KEYS.join(', ')}] (found [${keys.join(', ')}])`);
+    for (const f of SkillChecks.OWNER_FILES) {
+      const file = `${S}/${f}`;
+      if (r.check(this.repo.exists(file), `${file} must exist`)) r.check(this.repo.read(file).includes('owner-interview.md'), `${file} must point to owner-interview.md`);
+    }
+    for (const f of this.repo.files(S).filter((x) => x.endsWith('.md') && x !== shared)) {
+      r.check(!/10-question interview right now|short 10-question|Ready for a quick interview/i.test(this.repo.read(f)), `${f} keeps its own interview path or opening; there is no quick mode, point to owner-interview.md instead`);
+    }
   }
 
   /** Every research skill points at the one shared browser-fallback rule, and no other skill file keeps its own copy. */

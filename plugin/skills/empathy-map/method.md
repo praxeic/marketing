@@ -226,6 +226,10 @@ Aim for strong, varied verbatim evidence across the Buyer's Journey (typically 4
 - **Helpful block:** A `fields` block laying out `The gap we close`, `How our offer delivers it`, and `What still needs proof` (flagged `"unproven"` where proof is missing), citing `quoteRefs`.
 - **Worth exploring:** 1–3 sharpest differentiation angles to test with buyers.
 
+## Core rule: the owner's view is not evidence
+
+The owner interview (`owner-interview.md`) comes first and tells you what the business sells and who to research. It never steers the evidence: research the category, never quote the owner's answers or their own websites as audience or competitor evidence, and report plainly where the audience disagrees with the owner. Each `av-01` and `bj-*` page gets its three perspectives after Competitive Analysis.
+
 ## The Customer avatar (`av-01`)
 
 **File:** `avatar.html`, `data/av-01.js`. **Question:** Who exactly is this buyer: profile, personality, money, who else decides, and what stops them buying?
@@ -296,6 +300,16 @@ Tailored to: <business> — <offer> (<industry>). Built <YYYY-MM-DD>.
 **Quotes**
 - **Q01** · <Platform> · <author> · <YYYY-MM-DD> — "<verbatim quote>" ([Source](<url>))
 
+### What you said
+<ownerView.text> (owner's view, from: <answerKeys>)
+
+### What your competitors say
+<competitorView.text> (<competitor quoteRefs>)
+
+### Confirmation read
+- **Competitors vs audience:** <verdict> · <confirmation.competitors.text>
+- **Your view vs audience:** <verdict> · <confirmation.owner.text>
+
 **Worth exploring** *(Exploratory: not proven yet)*
 - <adjacent angle 1>
 - <adjacent angle 2>
@@ -304,7 +318,7 @@ Tailored to: <business> — <offer> (<industry>). Built <YYYY-MM-DD>.
 - <evidence limits or caveats>
 ```
 
-Repeat that structure for every page `bj-01`..`bj-14` so every page has its statement, its verbatim quotes (text, source link, date, platform), any structured block content, its 1–3 Worth exploring items, and its notes.
+The three perspective headings appear once the map has an owner interview (`owner-interview.md`), on `av-01` too. Repeat that structure for every page `bj-01`..`bj-14` so every page has its statement, its verbatim quotes (text, source link, date, platform), any structured block content, its 1–3 Worth exploring items, and its notes.
 
 ### `README.md`
 

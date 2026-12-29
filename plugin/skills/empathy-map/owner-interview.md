@@ -37,7 +37,7 @@ A one-line acknowledgement before the next question is fine ("Got it."). Never a
 ```js
 EmpathyMap.owner({
   "business": "Business name from question 4",
-  "websites": ["https://example.com"],
+  "websites": ["The web addresses from question 4"],
   "created": "YYYY-MM-DD",
   "answers": [
     { "key": "audience", "question": "Who is your ideal audience?", "answer": "The owner's words", "skipped": false }
