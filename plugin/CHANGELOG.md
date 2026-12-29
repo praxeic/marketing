@@ -1,122 +1,12 @@
 # Changelog
 
-## 0.3.11 — 2026-12-29
+## 0.6.1 — 2026-12-29
 
-- Research now has one shared browser-fallback rule, `plugin/skills/empathy-map/browser-fallback.md`. When any fetch, API, web tool, or script gets a 403 or 429, a bot wall or "verify you are human" page, a login wall, an empty JavaScript page, a truncated page, or text without the expected content, the agent switches to the user's real browser (such as Chrome or Safari) through the host's browser-control tool and reads the page like a person: waits for it to load, scrolls, expands "read more" and "more replies", copies the words verbatim, and goes at a human pace.
-- With no browser-control tool, the agent tells the user which pages were blocked and asks whether they can turn one on; otherwise it skips and lists them. It never invents content, never solves or bypasses CAPTCHAs, paywalls, or bot checks, and never logs in as the user; if a page needs the user's login, it asks them to sign in themselves and then continues.
-- Browser quotes keep the `via browser, accessed YYYY-MM-DD` note and are now counted in `gaps` and the final report.
-- Replaced the separate browser sections in the empathy-map `SKILL.md` and `competitive.md`, and the browser lines in `method.md`, with pointers to the shared rule; `empathy-map-ask` and `/marketing` point to it for any web research the user asks for. Updated `plugin/README.md` to match.
-- `scripts/validate.mjs` now checks that each research skill file points to `browser-fallback.md` and that no other skill file keeps its own copy of the triggers.
+- **Social strategy is the SOCIAL MEDIA cover page.** Goal: book more appointments, with positive, value-first outreach, not reposted content. A 7-step timeline to tick (join groups, post in each group daily, up to 100 connections a day, 1 to 2 profile posts a day, 10 to 20 new Messenger conversations a day with friends only, book the appointment, send them to the sales page before the call), each linked to its page or script. Ticks live in `data/sm-strategy.js` (`plan.steps`); the AI ticks a step when you say it's done.
+- Merges the Business page (0.5.1): with `data/business.js` saved, social posts and scripts have no `[...]` placeholders; missing details are written around.
+- Generated site only: the Prospecting tracker opens with a note linking Praxeic's free AI employee setup; every footer keeps the credit and that link and adds Support, Contact and Privacy Policy.
+- Places research follows the browser-fallback rule, with a Facebook caution (read only, slow, never automate, stop at any checkpoint). `scripts/validate.mjs` checks the ticks, ready-mode social text, footer, note and `#anchor` links. Older notes moved to `docs/CHANGELOG-ARCHIVE.md`.
 
-## 0.3.10 — 2026-12-28
+## 0.6.0 — 2026-12-29
 
-- The sales-letter rules now require each quote lead-in to be followed immediately by its quote and keep named sources, domains, publications, companies, platforms, and authors out of letter prose; use only a generic role there.
-- Unstated terms, timelines, and other promises must stay bracketed placeholders and appear in the `copy-landing.html` Before-you-publish checklist, including in benefit bullets and FAQ answers.
-- `scripts/validate.mjs` now checks rendered `landing.html` for dangling quote lead-ins, source names/domains (including quote URL hosts), and unstated commitment terms.
-
-## 0.3.9 — 2026-12-28
-
-- The `/marketing` sales page (`landing.html`) now reads top to bottom as one continuous, single-column persuasive sales letter instead of 22 labelled cards: headline and subhead, flowing short paragraphs with only a few natural persuasive sub-headlines, inline verbatim buyer words and generic-role attributed pull-quotes (`<figure>`/`<figcaption>`), one full value stack (with a `Total value` row) plus two shorter recaps with `"YES! I want my ..."` calls to action, 3-step plan, guarantee, FAQ, and a "From the desk of" closing letter.
-- Moved traceability and pre-publish items off `landing.html`: `landing.html` uses short inline bracket placeholders (`[TESTIMONIAL]`, `[IMAGE]`, `[DEMONSTRATION VIDEO]`, `[TESTIMONIAL SECTION]`, `[Owner result]`, `[Your stat]`, `[What others charge]`, `[Your price]`, `[Your guarantee]`, `[Your name]`, `[Your city]`, `[Your title]`) with zero `"Confirm before publishing"` sentences, zero quote IDs, and zero platform/source tags; `copy-landing.html` and `MARKETING-COPY.md` hold the paragraph-to-quote traceability and one short `"Before you publish"` checklist.
-- Removed the 22-item framework outline from the site sidebar and `copy-landing.html`; Marketing Copy now shows a single `"Sales page"` entry (`copy-landing.html`).
-- Updated `plugin/skills/marketing/SKILL.md`, `plugin/skills/marketing/method.md`, `plugin/skills/empathy-map/data-format.md`, `scripts/validate.mjs` (replacing per-section PPD checks with beat-order, flow, voice, button, blocklist, off-page verbatim/buyer-voice, and placeholder checks), and regenerated the coffee-shop sample sales page and `MARKETING-COPY.md`.
-
-## 0.3.8 — 2026-12-28
-
-- Renamed the plugin slug from `marketing` to `praxeic-marketing` across all manifests to avoid conflicting with Anthropic's Marketing plugin in the Claude directory. The plugin now installs as `praxeic-marketing@praxeic` (skills listed as `praxeic-marketing:empathy-map`, `praxeic-marketing:empathy-map-ask`, and `praxeic-marketing:marketing`). Short commands (`/empathy-map`, `/empathy-map-ask`, `/marketing`), display name "Read Your Customers' Minds", marketplace `praxeic`, and GitHub repository `praxeic/marketing` are unchanged.
-- Updated browser guidance to browse public community, review, and ad-library pages like a human reader using the host's real or visual browser capability instead of programmatic fetching or a browser extension, using provider-neutral wording with all safety guardrails intact (public pages only, signed out, no CAPTCHA solving, never submitting forms or posting). If no browser is available, the user can open a page themselves and paste quotes, which are kept verbatim, marked as user-pasted, and counted separately.
-- Updated the generated-site footer to a plain credit (`Made with Read Your Customers' Minds by Praxeic` linking to `https://praxeic.com/`), switched listing homepage, website, and author/owner URLs to `https://praxeic.com/`, and switched the support URL to `https://github.com/praxeic/marketing/issues`.
-- `validate.mjs` now checks the new name, the praxeic.com site URLs, the GitHub issues support URLs, and the plain footer credit (HTML-escaped).
-
-## 0.3.7 — 2026-12-28
-
-- The Claude plugin directory now shows the title "Read Your Customers' Minds": `displayName` is set in `.claude-plugin/plugin.json`, matching the Codex `interface.displayName`. The install name stays `marketing@praxeic`.
-
-## 0.3.6 — 2026-12-28
-
-- Ready for Anthropic's plugin directory. The plugin now lives in the `plugin/` folder of the repository and ships only Markdown, JSON and images: the three skills, README, CHANGELOG, LICENSE and TRADEMARK.md, both plugin manifests and the listing icons. The Claude icon moved to `.claude-plugin/` next to `plugin.json`. The repository root keeps both marketplace files (now pointing at `./plugin`), the editable template sources, the sample map, the brand source and the checker, so install commands are unchanged: `marketing@praxeic`.
-- The local website template and the two map tools (the quote fingerprint stamper and the landing page builder) now ship as Markdown files inside the empathy-map skill (`template/` and `tools/`). On first use the skill writes a small unpacker into the map's `.tools/` folder (Node, with a Python 3 version and a write-it-by-hand fallback) that writes every file out byte for byte. The generated website and `landing.html` are exactly the same as before. Repeat runs keep the same rules: missing shells only, user-edited pages never overwritten, assets refreshed only when they differ (with a `.bak` backup).
-- Removed the **Your page vs the framework** Marketing Copy page and the question that asked for an existing sales page URL. Marketing Copy is back to 9 pages: the Perfect Product Descriptions sales landing page with all 22 sections stays, as do the 7 posts.
-- Browser guidance now says to use a browser tool if your host provides one (for example Claude in Chrome), signed out, on public pages only. Login walls are always skipped and recorded in the map's gaps; the skills never sign in or use any account.
-- Skill descriptions are fully quoted in their frontmatter. An owner's track record is now called their qualifications throughout.
-- The repository checker adds a file-type audit of the plugin folder and a pack, unpack and compare round trip of the template; the agent-plugins root `plugin.json`, which Claude never read, is gone.
-
-## 0.3.5 — 2026-12-28
-
-- The sales page now follows the Perfect Product Descriptions framework (Byrdziak Media), top to bottom: headline, others' results, their painful situation, desired solution, a proof callout, cost of inaction, empathy and authority, prevailing knowledge / market gap / emotional agitation, the unique selling proposition with "Imagine..." lines, the clarity announcement ("Perfect for..."), "You'll be able to:" benefits, a value stack with a "YES! I want my ..." call to action, features, the 3-step plan, a second value stack, guarantee, a testimonial callout, urgency and scarcity, FAQ, a "From the desk of" closing letter, a testimonials section and a final value stack with the lead form. Every section carries a `data-ppd` marker in that order.
-- Source rules are unchanged: the painful situation, desired solution, cost of inaction, market gap, agitation and FAQ come from the empathy map and cite buyer-voice quotes. Results, guarantee, prices, scarcity, authority and the letter's name, city and title appear as `[Confirm before publishing: ...]` unless you stated them. Urgency must be real: no countdowns or clock deadlines. Photos, videos and real customer words you do not have yet show as `[IMAGE]`, `[DEMONSTRATION VIDEO]`, `[TESTIMONIAL]` and `[TESTIMONIAL SECTION]` placeholders.
-- New Marketing Copy page, **Your page vs the framework** (`copy-page-review.html`, `data/mc-page-review.js`). `/marketing` first asks whether the business already has a sales page or funnel. With a public URL it reads the page and marks each framework section present, weak or missing, with suggested copy from the research for every gap. With no URL the page says none was given and lists every section as not reviewed. The full framework `landing.html` is still written as a test variant either way.
-- The site shows the framework outline: the Sales landing page has a Page outline card with each section's fill-in prompt, and the sidebar lists the same sections under it.
-- `landing.html` data (`data/mc-landing.js` `landing`) has a new shape for the framework sections; `data-format.md`, `method.md`, the `/marketing` skill, `OFFER.md` / `MARKETING-COPY.md` mirrors and the fallback skeleton are updated to match.
-- `scripts/validate.mjs` checks the section order, the placeholders, the repeated call to action, confirm markers on owner-only facts, no manufactured urgency, the page review table, the sidebar outline, and that none of the framework's private worked examples ship anywhere in the repo.
-- A week of posts now uses six post formats instead of seven "Day 1" to "Day 7" cards tagged by awareness stage: the 7-Question post (with its outline on the page), I had it backwards, Problem / Solution / Story, Here's exactly how I do it, If you had to..., and Life-update proof. `/marketing` writes one post per format plus a second 7-Question post on a different myth. Each post is stored in a new `posts` array in `data/mc-posts.js` with its parts in the format's order, and the site shows each post as ready-to-publish text. The owner's own qualifications, numbers and stories are marked Confirm before publishing unless stated.
-- Posts follow a voice checklist that `scripts/validate.mjs` enforces: no em-dashes, no AI-tell wording, at most 1 emoji and 3 hashtags at the end, no paragraph over 2 sentences, Unicode bold only on the hook and one other line, and each format's part order and required lines. The old Day/stage post check is gone.
-- The coffee-shop sample uses the new landing and post structures; every unstated item is marked Confirm before publishing, `landing.html` was rebuilt, and `MARKETING-COPY.md` was regenerated.
-
-## 0.3.4 — 2026-12-28
-
-- Quotes are now in the buyer's own voice. Every quote carries a required `voice`: `buyer`, `prospect`, or (on Competitive Analysis pages only) `competitor`. Buyer's Journey pages and the evidence behind Offer and Marketing Copy (page evidence, landing-page proof and objections) must be first-person words of a buyer or prospect: reviews, forum posts, comments, or interview lines quoting the buyer directly. Journalist narration, editorial lines and vendor or consultant blog advice no longer count as buyer proof. Verifier helpers now check each quote is verbatim and in an allowed voice, and drop it if either fails. Thin pages keep fewer quotes and are flagged rather than padded.
-- No invented promises. Any guarantee, risk reversal, trial, price, timeframe, contract term, feature or policy the user did not state is written as `[Confirm before publishing: ...]`. It shows as a highlighted `confirm-before-publishing` note on the site pages and in `landing.html`, and word for word in `OFFER.md` and `MARKETING-COPY.md`. `/marketing` lists these suggestions in its report so the user can confirm or remove them.
-- Quote counts in page notes, gaps and mirrors are written after the live re-check, from what survived it, so a note can no longer say "5 own quotes" when the page shows 3.
-- Sites that block plain fetching: README and the blocked-site guidance now point Claude Code users to the Claude in Chrome browser tool for public Reddit, ad library and review pages. Guardrails are unchanged: public pages only, no logins, never solving CAPTCHAs.
-- The local website's navigation is now a left sidebar instead of the four scrolling rows across the top: Overview first, then Buyer's Journey, Competitive Analysis, Offer and Marketing Copy as collapsible groups (the current page's group open and its link highlighted). The sidebar scrolls on its own. On screens 800px wide or narrower it hides behind a Menu button and opens as a drawer that the overlay, the Close button or Escape closes. `landing.html` has no sidebar.
-- `scripts/validate.mjs` checks all of this: a voice tag on every quote with an allowed value for its page, buyer or prospect voice for Offer and Marketing Copy evidence, note counts and the "URL re-check: N of N" line against the data, unmarked commitment words in Offer and Marketing Copy data, confirm markers rendered on the site, in `landing.html` and in the Markdown mirrors, and the sidebar structure, styles and drawer script.
-- The coffee-shop sample now conforms: every quote is voice-tagged (fingerprints unchanged, since they cover only quote text and URL), competitor quotes were removed from Offer and Marketing Copy evidence, the trial, setup, contract and feedback terms the sample owner never stated are marked Confirm before publishing, and `landing.html` was rebuilt.
-
-## 0.3.3 — 2026-12-27
-
-- Filled the five listing placeholders for directory submission: added the Praxeic dotless-i icon (an SVG source, a 512×512 icon and a 1024×1024 logo) and set Codex `interface.composerIcon` and `interface.logo`; set `interface.supportURL` to https://praxeic.com/support/, `interface.privacyPolicyURL` to https://praxeic.com/privacy/ and `interface.termsOfServiceURL` to https://praxeic.com/terms/.
-- Research cost rule: `/empathy-map` (`skills/empathy-map/SKILL.md`, new "Cost" section, plus steps 4 and 5) and Competitive Analysis (`skills/empathy-map/competitive.md`) now tell the host, when it supports sub-agents or sub-tasks, to hand page fetching, quote extraction and verbatim re-checks to helpers on the cheapest capable model, in parallel where allowed, and keep the main model for synthesis and writing. Hosts without sub-agents work exactly as before. All verbatim, fingerprint and guardrail rules still apply to helper output. `/marketing` and `empathy-map-ask` read only local files, so they are unchanged.
-- Claude listing fields: `.claude-plugin/plugin.json` now sets `icon`, `documentationUrl` (the GitHub README), `supportUrl`, `privacyPolicyUrl` and `termsOfServiceUrl`, which Anthropic's directory reads for the listing.
-- README now states what the plugin sends over the network (nothing on its own) and discloses the footer credit link on the local website, for the directories' data-handling and security review.
-- `claude plugin validate` no longer warns ICON_MISSING; `scripts/validate.mjs` reports 0 TODO.
-
-## 0.3.2 — 2026-12-27
-
-- Set the display title to "Read Your Customers' Minds" in the Codex `displayName` (`.codex-plugin/plugin.json`, `.agents/plugins/marketplace.json`), README, marketplace descriptions, LICENSE and TRADEMARK.md. Install name stays `marketing@praxeic`.
-
-## 0.3.1 — 2026-12-27
-
-- Renamed the plugin from `empathy-map` to `marketing` in every manifest (`plugin.json`, `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, both marketplace files). The marketplace is still `praxeic`, so it now installs with `/plugin install marketing@praxeic` (or `/plugin install marketing --marketplace praxeic/marketing`, `claude plugin install marketing@praxeic`, `codex plugin add marketing@praxeic`). Display name was set to a placeholder title (replaced in 0.3.2).
-- Skills keep their names, so Claude Code and Codex now list them as `marketing:empathy-map`, `marketing:empathy-map-ask`, and `marketing:marketing`. The short forms `/empathy-map`, `/empathy-map-ask`, and `/marketing` still work in Claude Code.
-- `scripts/validate.mjs` now checks that every manifest uses the plugin name `marketing`.
-- Replaced the placeholder Apache-2.0 license with the Praxeic Free Use License: free to use, including for your business, and everything you create is yours, but it is not open source (no redistributing, reselling or rebranding). Every manifest now says `"license": "SEE LICENSE IN LICENSE"`. Added `TRADEMARK.md`.
-
-## 0.3.0 — 2026-12-27
-
-- Rebuilt the local website around four clear areas—**BUYER'S JOURNEY** (14 pages), **COMPETITIVE ANALYSIS** (8 pages), **OFFER** (3 pages), and **MARKETING COPY** (9 pages)—plus **Overview** (`index.html`), removing the old step layout and the separate All quotes page.
-- Unified page rule across all 34 content pages: every page leads with one main statement tailored to your industry and offer, followed by the verbatim quotes behind it (with source link, platform, and date), structured blocks, and 1–3 focused **Worth exploring** angles labelled as exploratory.
-- Reworked `/empathy-map` around the 14 Buyer's Journey questions (`bj-01` through `bj-14`), writing `BUYERS-JOURNEY.md`, and added an integrated 8-question **Competitive Analysis** method (`skills/empathy-map/competitive.md`, `ca-01` through `ca-08`, `COMPETITIVE-ANALYSIS.md`) covering competitors, social posts by stage, hooks and angles, paid ad words by stage, offers, step-by-step mapped funnels, scroll-stopping media (described and linked, never re-hosted), and distribution channels under public-only guardrails. Includes a non-destructive v0.2 upgrade path (`site/_v0.2/`).
-- New `/marketing` skill (`skills/marketing/`, invoked as `/marketing` in Claude Code or `marketing` in Codex): builds the **Offer** area (Core offer + Big Domino belief statement, Headline Generator variables + 8–10 hot/warm/cold headlines + benefits + friend-text CTAs, and a 3-message Offer drop) and **Marketing Copy** area (mission statement, elevator pitch, marketing story, 3-step call to action, 5-stage buyer's journey messaging, 3-stage story ads funnel from cold value to warm lead magnet to hot offer, sales landing page, a week of 7 social posts, and 3–5 welcome emails from Problem Aware to Offer Aware), plus `OFFER.md` and `MARKETING-COPY.md`.
-- Standalone publishable `landing.html` generated by `skills/marketing/build-landing.mjs`: transformation-first headline and subhead, story, "In their own words" proof (quote text and platform only), objections, offer, 3-step CTA, lead-form markup with no action attribute, a "Before you publish" connect note (visible + HTML comment), inline CSS, zero external requests, and no footer credit.
-- No-map interview mode in `/marketing`: offers `/empathy-map` first, or walks through a resumable one-question-at-a-time interview with `"skip"` support and labels answer-sourced copy as `"from your answers"`.
-- Never-overwrite behavior: `/marketing` builds only missing pages, preserves existing and user-edited files byte-identically, and refreshes only when explicitly asked.
-- Updated `empathy-map-ask` to read and cite the four-area map (`bj-*`, `ca-*`, `of-*`, `mc-*`).
-- Updated `scripts/validate.mjs` to SPEC v2: enforces the 3-skill layout, 0.3.0 manifest parity across all 5 manifests, exact 35 template shells and script order with zero data stubs, identical four-group navigation and single unchanged Praxeic footer credit on site pages, page data envelopes, cross-page quote reference resolution, verbatim quoted-phrase verification, per-page required structures, standalone `landing.html` section order and zero-external-request rules, and banned-term/no-stats rules.
-
-- Tamper-evident research quotes: every `bj-*` / `ca-*` quote carries a `fingerprint` (SHA-256 of its normalized text and URL) written by `skills/empathy-map/fingerprint.mjs` right after the quote is verified live; `scripts/validate.mjs` recomputes it and fails on any changed word or URL. The validator also cross-checks every quote in `BUYERS-JOURNEY.md`, `COMPETITIVE-ANALYSIS.md`, `OFFER.md`, and `MARKETING-COPY.md` against `site/data/`, and flags a stale `OFFER.md` / `MARKETING-COPY.md` missing a page's current main statement. The sample's 123 quotes are fingerprinted.
-- `/marketing` now regenerates `OFFER.md` / `MARKETING-COPY.md` from the current data whenever any page in that area is built or refreshed, so partial rebuilds no longer leave stale mirrors; existing data and HTML stay byte-identical.
-- Installs as `praxeic/marketing`: marketplace renamed to `praxeic` (Claude and Codex), so the plugin installs from the `praxeic` marketplace. Removed the 0.1.0-era install proof transcripts.
-
-## 0.2.1 — 2026-12-27
-
-- Listing copy now leads with what you get: every plugin and marketplace description, and the README headline, open with "Know exactly what to say to get your customers to want to buy your stuff." The Codex short description (30-character limit) reads "Know exactly what to say". No skill, method or sample changes.
-
-## 0.2.0 — 2026-12-26
-
-- Browser fallback for blocked sites. The research step fetches normally first; when a site answers 403 or 429, shows a bot check, or sends only a JavaScript shell (as Reddit, Trustpilot, G2 and Capterra did in the first sample run), it opens the public page with the host AI's browser tool and copies quotes verbatim from the rendered page, recording the URL and "via browser, accessed <date>". Same quote-confirmation rules as every other source.
-- With no browser tool, skipped sites are listed in the map's honesty notes with a suggestion to enable one, and the run continues.
-- Guardrails: public pages only; never solve a CAPTCHA or work around a bot check; login walls go to the user to clear or skip; never post, vote or message; slow, polite pace; close opened tabs.
-- Sample map re-run with the browser fallback: adds Reddit and Trustpilot quotes, verified verbatim against the live pages.
-
-## 0.1.0 — 2026-12-26
-
-First version.
-
-- `empathy-map` skill: runs the empathy-map method (ICP, category spend, loves, hates, wants and meaning, obstacle and emotional pain, transformation, market gap, USP/topic/offer, content topics) from verbatim public quotes and saves it as Markdown in the project.
-- Local website template: opens from disk with no server or network; overview, one page per step, and searchable quotes.
-- `empathy-map-ask` skill: writes or checks marketing copy against a saved map, citing quotes.
-- Packaging for Claude Code and ChatGPT / Codex from one shared `skills/` folder. Skills only: no hooks, no MCP servers.
-- `scripts/validate.mjs`: manifest, policy and website checks.
-
-Made by [Praxeic](https://praxeic.com/).
+- **New SOCIAL MEDIA area** (7 pages, rules in `skills/marketing/social.md`, mirror `SOCIAL-MEDIA.md`): strategy, verified places to post, booster and value group posts, profile posts, DM and pre-call scripts, a posting calendar and a prospecting tracker. Full notes in `docs/CHANGELOG-ARCHIVE.md`.

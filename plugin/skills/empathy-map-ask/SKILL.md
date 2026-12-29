@@ -10,9 +10,10 @@ You answer questions, write copy, or review copy using an empathy map the user a
 ## Find and read the map
 
 1. Look for `empathy-map/*/site/data/map.js` (or `empathy-map/*/README.md`) in the current project folder.
-2. If there is more than one map folder, list them and ask which audience to use. If none exists, say so and offer to build one with `/empathy-map` (or run `/marketing` if they want the short interview path).
+2. If there is more than one map folder, list them and ask which audience to use. If none exists, say so and offer to build one with `/empathy-map`, which starts with the owner interview.
 3. Read `site/data/map.js` (and `README.md` if present) first so you know the audience, business, industry, offer, area takeaways, and gaps.
 4. Read the data files the user's request needs:
+   - **Customer avatar (`site/data/av-01.js`, the first section of `BUYERS-JOURNEY.md`):** the full buyer portrait: profile, DISC personality, money, who else decides, likely objections and trust walls, buying behaviour, channels, and the industry avatar for business buyers. Its likelihoods and many of its fields are flagged `inference` or `estimate`; say so when you use them.
    - **Buyer's Journey (`site/data/bj-01.js` through `site/data/bj-14.js`, mirrored in `BUYERS-JOURNEY.md`):**
      - `data/bj-01.js` — Audience profile (demographic, geographic, psychographic, financial)
      - `data/bj-02.js`, `data/bj-03.js`, `data/bj-04.js`, `data/bj-13.js` — Surface desire, who they want to become, transformation, and what they actually want
@@ -22,6 +23,7 @@ You answer questions, write copy, or review copy using an empathy map the user a
      - `data/ca-01.js` — Real competitors and how they answer the Buyer's Journey
      - `data/ca-02.js`, `data/ca-03.js`, `data/ca-04.js`, `data/ca-07.js` — Social by stage, hooks and angles, paid ad words by awareness stage, and scroll-stopping media
      - `data/ca-05.js`, `data/ca-06.js`, `data/ca-08.js` — Competitor offers, mapped funnels, and distribution channels
+   - **The owner interview (`site/data/owner.js`, mirrored in `OWNER.md`) and each page's three perspectives (`ownerView`, `competitorView`, `confirmation` on `av-01` and `bj-*`; see `../empathy-map/owner-interview.md`):** what the owner said, how competitors frame each question, and where the two match or miss what the audience says. The owner's answers are their view, never evidence: label them "you said" and never cite them as a quote.
    - **Offer and Marketing Copy (`site/data/of-*.js`, `site/data/mc-*.js`), if present:** read them when checking consistency with the user's existing offer or copy, while keeping customer claims anchored in `bj-*` and `ca-*` quotes.
    - **Older v0.2 maps:** if a folder has `site/data/00.js`..`09.js` and no `data/bj-01.js`, read those legacy files (using their quote IDs) and mention that `/empathy-map` can migrate the folder to the v0.3 four-area layout.
 
@@ -29,7 +31,8 @@ You answer questions, write copy, or review copy using an empathy map the user a
 
 1. Answer directly in plain language, tailored to the user's industry and offer.
 2. Back every claim with its page and quote ID, like `(bj-05 Q01)` or `(ca-04 Q02)`.
-3. Keep verified evidence separate from speculation: explicitly label anything marked `"inference"`, `"estimate"`, `"unproven"`, `"from your answers"`, or taken from `"Worth exploring"` (exploratory, not proven yet).
+3. When the map has the three perspectives and they disagree, say so: what the owner said, what the audience says, and what competitors say, with the page's confirmation read.
+4. Keep verified evidence separate from speculation: explicitly label anything marked `"inference"`, `"estimate"`, `"unproven"`, `"from your answers"`, or taken from `"Worth exploring"` (exploratory, not proven yet).
 
 ## Write copy (ads, headlines, hooks, emails, pages, scripts)
 
@@ -50,6 +53,7 @@ You answer questions, write copy, or review copy using an empathy map the user a
    - **Verdict** in one line: how closely it speaks the customer's language and stands apart from competitors.
    - **What lands**: lines that match a real pain, desire, urgency, or customer phrase, each with its `(bj-XX QNN)` or `(ca-XX QNN)` citation.
    - **What misses**: jargon the customer never uses, features nobody asked for, claims unsupported by the map, lines that trigger a hate in `bj-11` (for example claiming "easy setup" when hates center on broken setup), or wording that blends into competitor ads in `ca-03`/`ca-04`, each with the quote that shows why.
+   - **Gaps**: where the copy follows the owner's view or a competitor's framing that the confirmation reads show the audience doesn't share, each with the page ID.
    - **Rewrites**: the three changes that would help most, each showing the original line, the suggested line, and the quote behind it.
 3. Be direct. If the copy talks about features while the customer talks about outcomes, say so plainly.
 

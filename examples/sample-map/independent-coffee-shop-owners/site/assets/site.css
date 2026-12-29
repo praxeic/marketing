@@ -227,3 +227,51 @@ table.data-table { width: 100%; border-collapse: collapse; font-size: 15px; }
 .voice { display: inline-block; border-radius: 6px; padding: 1px 7px; font-size: 11px; font-weight: 700; background: #ecfdf5; color: #065f46; }
 .voice-competitor { background: #f1f5f9; color: #334155; }
 .confirm-before-publishing { background: #fffbeb; border-bottom: 2px dashed #f59e0b; padding: 0 3px; border-radius: 3px; }
+.voice-data { background: #eff6ff; color: #1e3a8a; }
+
+/* Customer avatar (av-01): likelihood chips, at-a-glance summary, jump list, overview card */
+.likelihood { display: inline-block; border-radius: 6px; padding: 1px 8px; font-size: 12px; font-weight: 700; line-height: 1.5; border: 1px solid var(--line); }
+.likelihood-high { background: var(--ink); color: var(--lime); border-color: var(--ink); }
+.likelihood-medium { background: var(--lime-soft); color: var(--ink); border-color: #dcef9c; }
+.likelihood-low { background: var(--bg); color: var(--muted); }
+.avatar-glance { border-left: 4px solid var(--lime); }
+.glance-tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.avatar-glance .field-label a.label { text-decoration: none; }
+.avatar-toc { margin: 16px 0 4px; }
+.avatar-toc-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.avatar-toc-links a { font-size: 13px; font-weight: 600; text-decoration: none; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 3px 11px; color: var(--ink-2); }
+.avatar-toc-links a:hover { border-color: var(--ink); background: var(--lime-soft); color: var(--ink); }
+.avatar-section { scroll-margin-top: 16px; }
+.overview-avatar { border-left: 4px solid var(--lime); }
+.overview-avatar h2 a { text-decoration-thickness: 3px; }
+.overview-avatar .area-summary { margin-bottom: 12px; }
+
+/* Three perspectives on research pages: what the owner said, what the audience says, what competitors say, then the confirmation read */
+.perspective { margin: 22px 0; }
+.perspective > .section-head h2 { font-family: var(--display); }
+.perspective-owner { border-left: 4px solid #0ea5e9; }
+.perspective-competitors { border-left: 4px solid #a855f7; }
+.confirmation-read { border-left: 4px solid var(--ink); }
+.badge-owner { background: #e0f2fe; color: #075985; }
+.owner-answers { margin-top: 10px; }
+.owner-answers summary { cursor: pointer; font-weight: 700; font-size: 14px; }
+.verdict { display: inline-block; margin-left: 8px; border-radius: 6px; padding: 1px 8px; font-size: 12px; font-weight: 700; background: var(--bg); border: 1px solid var(--line); }
+.verdict-confirm, .verdict-match { background: var(--lime-soft); border-color: #dcef9c; }
+.verdict-contradict, .verdict-miss { background: #ffedd5; color: #9a3412; border-color: #fed7aa; }
+.badge-method, .badge-status { background: #ecfdf5; color: #065f46; }
+.post-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; color: var(--muted); margin-top: 8px; }
+.social-section .card { margin-bottom: 14px; }
+.data-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.tracker-log .blank-row td { height: 28px; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 6px 16px; width: 100%; font-size: 14px; }
+.tracker-notice { background: var(--lime-soft); border: 1px solid #dcef9c; border-radius: var(--radius); padding: 12px 16px; margin: 0 0 18px; }
+.tracker-notice p, .tl-body h3 { margin: 0; }
+.timeline { list-style: none; margin: 14px 0 0; padding: 0; }
+.tl-step { position: relative; display: flex; gap: 14px; padding-bottom: 18px; }
+.tl-step:not(:last-child)::before { content: ""; position: absolute; left: 14px; top: 34px; bottom: 0; width: 2px; background: var(--line); }
+.tl-check { display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; }
+.tl-num { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--ink); font-weight: 800; background: var(--paper); }
+.tl-check:has(input:checked) .tl-num, .tl-done .tl-num { background: var(--lime); }
+.tl-body { flex: 1; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px; }
+.tl-body p { margin: 6px 0 0; }
+.tl-meta { font-size: 14px; }

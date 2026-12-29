@@ -82,5 +82,31 @@ EmpathyMap.page({
   "notes": [
     "Synthesis page combining Buyer’s Journey evidence (bj-05, bj-09, bj-11) with live competitor pricing findings (ca-05).",
     "Statement and synthesis gaps are flagged inference because no coffee shop owner in the sample reviewed a dedicated weekly coffee-shop bookkeeping service directly."
-  ]
+  ],
+    "ownerView": {
+      "text": "You offer Weekly Shop Check: a plain-words Monday note for one-shop owners, built read-only from the POS and payroll they already use.",
+      "answerKeys": [
+        "offer",
+        "websites"
+      ]
+    },
+    "competitorView": {
+      "text": "Competitors offer all-in-one platforms and weekly financial packages for restaurant operators (ca-06 Q03, ca-01 Q04), priced per location (ca-05 Q01).",
+      "quoteRefs": [
+        "ca-06 Q03",
+        "ca-01 Q04",
+        "ca-05 Q01"
+      ],
+      "flag": ""
+    },
+    "confirmation": {
+      "competitors": {
+        "verdict": "confirm",
+        "text": "Competitors confirm the gap: their offers are built for restaurants with a back office, which leaves the one-shop coffee owner unserved."
+      },
+      "owner": {
+        "verdict": "match",
+        "text": "Your offer sits in the gap the audience describes: a plain weekly answer rather than a platform or a year-end accountant."
+      }
+    }
 });

@@ -65,8 +65,8 @@ EmpathyMap.page({
         },
         {
           "label": "CONTACT",
-          "text": "Tell us about your shop in the short form (this fictional sample has no real contact details yet)",
-          "flag": "unproven",
+          "text": "Book a 15-minute setup call on the booking page, or call (555) 010-0142",
+          "flag": "from your answers",
           "quoteRefs": []
         },
         {
