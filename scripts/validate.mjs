@@ -136,11 +136,12 @@ class Spec {
     'plan',
     'offer-2',
     'guarantee',
+    'urgency',
     'faq',
     'letter',
     'offer-final'
   ];
-  static LANDING_OPTIONAL_BEATS = new Set(['urgency']);
+  static LANDING_OPTIONAL_BEATS = new Set();
 
   static contentPages() { return Spec.PAGES.filter((p) => p.area !== ''); }
   static pagesInArea(area) { return Spec.PAGES.filter((p) => p.area === area); }
@@ -1453,15 +1454,41 @@ class LandingFlowQualityCheck {
         r.check(!capSrc, `${label}: pull-quote <figcaption> "${capText}" must be a generic role only (found platform/author "${capSrc}")`);
       }
     }
+    r.check(figures.length >= 1 && figures.length <= 3,
+      `${label}: opener must include 1-3 role-only buyer pull-quotes (found ${figures.length})`);
     r.check(
       !/<\/(?:figure|blockquote)>\s*(?:<\/div>\s*)*<p\b[^>]*\bdata-placeholder="TESTIMONIAL"/i.test(cleanedHtml),
       `${label}: landing.html must not place a pull-quote directly before [TESTIMONIAL]`
     );
 
+    const imagineLines = [...cleanedHtml.matchAll(/<p\b[^>]*\bclass="[^"]*\bimagine-line\b[^"]*"[^>]*>([\s\S]*?)<\/p>/gi)];
+    r.check(imagineLines.length === 3,
+      `${label}: better-way beat must contain exactly 3 Imagine lines (found ${imagineLines.length})`);
+    for (const line of imagineLines) {
+      r.check(/^\s*Imagine\b/i.test(HtmlUtils.stripTags(line[1])),
+        `${label}: each better-way Imagine line must start with "Imagine"`);
+    }
+
     // Value stack appears full once with "Total value" label (not repeating "What others charge" on the total line)
-    const stackTables = [...cleanedHtml.matchAll(/<table\b[^>]*\bclass="[^"]*\bstack\b[^"]*"[^>]*>/gi)];
-    r.check(stackTables.length <= 1, `${label}: landing.html should render the full value-stack table once, using shorter recaps for the other offer blocks (found ${stackTables.length})`);
+    const stackTables = [...cleanedHtml.matchAll(/<table\b[^>]*\bclass="[^"]*\bstack\b[^"]*"[^>]*>([\s\S]*?)<\/table>/gi)];
+    r.check(stackTables.length === 1, `${label}: landing.html must render the full value-stack table once, using shorter recaps for the other offer blocks (found ${stackTables.length})`);
+    if (stackTables[0]) {
+      const headers = [...stackTables[0][1].matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>/gi)].map((m) => HtmlUtils.stripTags(m[1]).trim());
+      r.check(headers.length === 2 && headers[0] === 'Included' && headers[1] === 'What others charge',
+        `${label}: value-stack table needs the "Included" and "What others charge" columns`);
+    }
+    const offerOnePosition = cleanedHtml.indexOf('data-beat="offer-1"');
+    const offerOneEnd = cleanedHtml.indexOf('data-beat="features"', offerOnePosition);
+    const imagePosition = cleanedHtml.indexOf('data-placeholder="IMAGE"', offerOnePosition);
+    const offerTwoPosition = cleanedHtml.indexOf('data-beat="offer-2"');
+    const guaranteePosition = cleanedHtml.indexOf('data-beat="guarantee"', offerTwoPosition);
+    r.check(offerOnePosition !== -1 && imagePosition > offerOnePosition && stackTables[0] && stackTables[0].index > imagePosition && stackTables[0].index < offerOneEnd,
+      `${label}: [IMAGE] must appear before the first value-stack table inside offer-1`);
+    r.check(offerTwoPosition !== -1 && guaranteePosition > offerTwoPosition && /\bYES!\s+I want my\b/i.test(cleanedHtml.slice(offerTwoPosition, guaranteePosition)),
+      `${label}: offer-2 recap must repeat the CTA before the guarantee`);
     const stackLines = [...cleanedHtml.matchAll(/<p\b[^>]*\bclass="[^"]*\bstack-line\b[^"]*"[^>]*>([\s\S]*?)<\/p>/gi)].map((m) => HtmlUtils.stripTags(m[1]));
+    r.check(stackLines.some((line) => /\bTotal value\b/i.test(line)), `${label}: value stack needs a "Total value" line`);
+    r.check(stackLines.some((line) => /\bYour price\b/i.test(line)), `${label}: value stack needs a "Your price" line`);
     r.check(
       !stackLines.some((line) => /^What others charge\b/i.test(line)),
       `${label}: value-stack total row must say "Total value", not repeat "What others charge"`
@@ -1484,7 +1511,7 @@ class LandingFlowQualityCheck {
     r.check(!tellHit, `${label}: landing.html contains AI-tell wording "${tellHit && tellHit[0]}"`);
 
     // Fake urgency and invented testimonial/review wording guards
-    const fake = LandingFlowQualityCheck.FAKE_URGENCY.exec(visibleNoPlaceholders);
+    const fake = LandingFlowQualityCheck.FAKE_URGENCY.exec(visibleNoPlaceholders.replace(/\[[^\[\]]+\]/g, ' '));
     r.check(!fake, `${label}: landing.html has manufactured urgency "${fake && fake[0]}"`);
     const bannedWord = /\b(testimonials?|our customers|reviews)\b/i.exec(visibleNoPlaceholders);
     r.check(!bannedWord, `${label}: landing.html must not use "${bannedWord && bannedWord[0]}" outside asset placeholders`);
@@ -1493,6 +1520,15 @@ class LandingFlowQualityCheck {
     for (const kind of ['TESTIMONIAL', 'IMAGE', 'TESTIMONIAL SECTION']) {
       r.check(cleanedHtml.includes(`data-placeholder="${kind}"`), `${label}: landing.html needs a [${kind}] placeholder`);
     }
+    const testimonialCount = [...cleanedHtml.matchAll(/\bdata-placeholder="TESTIMONIAL"/g)].length;
+    r.check(testimonialCount === 2, `${label}: landing.html needs [TESTIMONIAL] after the opener and guarantee (found ${testimonialCount})`);
+    const testimonialPositions = [...cleanedHtml.matchAll(/\bdata-placeholder="TESTIMONIAL"/g)].map((m) => m.index);
+    const openerPosition = cleanedHtml.indexOf('data-beat="opener"');
+    const costPosition = cleanedHtml.indexOf('data-beat="cost"');
+    const urgencyPosition = cleanedHtml.indexOf('data-beat="urgency"');
+    r.check(testimonialPositions.length === 2 && testimonialPositions[0] > openerPosition && testimonialPositions[0] < costPosition
+      && testimonialPositions[1] > guaranteePosition && testimonialPositions[1] < urgencyPosition,
+    `${label}: testimonial placeholders must follow the opener and guarantee in the sales-letter flow`);
     const featuresMatch = /<div\b[^>]*data-beat="features"[^>]*>([\s\S]*?)<\/div>/i.exec(cleanedHtml);
     r.check(
       Boolean(featuresMatch && (/data-placeholder="DEMONSTRATION VIDEO"/.test(featuresMatch[1]) || /data-placeholder="IMAGE"/.test(featuresMatch[1]))),
@@ -1686,6 +1722,7 @@ class LandingPageChecks {
     const formMatch = /<form\b([^>]*)>/i.exec(html);
     r.check(Boolean(formMatch), `${label}: landing.html must contain a <form>`);
     if (formMatch) {
+      r.check(/\bmethod\s*=\s*["']post["']/i.test(formMatch[1]), `${label}: landing.html lead form must use method="post"`);
       r.check(!/\baction\s*=/i.test(formMatch[1]), `${label}: landing.html <form> must not set an action attribute`);
     }
 
@@ -2422,6 +2459,9 @@ class PageDataChecks {
         }
       });
     }
+    const pullQuoteCount = Array.isArray(opener.pullQuotes) ? opener.pullQuotes.length : 0;
+    r.check(pullQuoteCount >= 1 && pullQuoteCount <= 3,
+      `${lp}.opener.pullQuotes must contain 1 to 3 role-only buyer quotes (found ${pullQuoteCount})`);
     if (mapMode) {
       r.check(openerRefs.length + pullRefs.length > 0, `${lp}.opener: map-mode opener must cite buyer-voice quoteRefs`);
     }
@@ -2429,18 +2469,36 @@ class PageDataChecks {
     // Cost of inaction
     const cost = obj(L.cost);
     if (cost.subhead) auditLandingText(`${lp}.cost.subhead`, cost.subhead, []);
+    const costParagraphs = Array.isArray(cost.paragraphs) ? cost.paragraphs : [];
+    const costText = costParagraphs.map((p) => typeof p === 'string' ? p : (p && p.text) || '').join(' ');
+    r.check(costParagraphs.length === 2, `${lp}.cost.paragraphs must have exactly 2 separate six-month and six-year cost paragraphs`);
+    r.check(/\b(?:six|6)[ -]months?\b/i.test(costText) && /\b(?:six|6)[ -]years?\b/i.test(costText),
+      `${lp}.cost.paragraphs must name both the six-month and six-year cost of inaction`);
     checkParagraphs(`${lp}.cost.paragraphs`, cost.paragraphs, { requireMapRefs: true });
 
     // Prevailing knowledge / market gap / agitation
     const gap = obj(L.marketGap);
     if (gap.subhead) auditLandingText(`${lp}.marketGap.subhead`, gap.subhead, []);
+    const gapParagraphs = Array.isArray(gap.paragraphs) ? gap.paragraphs : [];
+    const firstGapText = typeof gapParagraphs[0] === 'string' ? gapParagraphs[0] : (gapParagraphs[0] && gapParagraphs[0].text) || '';
+    const lastGapText = typeof gapParagraphs[gapParagraphs.length - 1] === 'string'
+      ? gapParagraphs[gapParagraphs.length - 1]
+      : (gapParagraphs[gapParagraphs.length - 1] && gapParagraphs[gapParagraphs.length - 1].text) || '';
+    r.check(gapParagraphs.length === 3, `${lp}.marketGap.paragraphs must cover belief, failed usual advice, and the not-your-fault reframe in 3 paragraphs`);
+    r.check(/^\s*At\b/i.test(firstGapText) && /\bwe believe\b/i.test(firstGapText),
+      `${lp}.marketGap.paragraphs[0] must start with "At [Company], we believe..."`);
+    r.check(/^\s*It is not your fault\b/i.test(lastGapText),
+      `${lp}.marketGap.paragraphs[2] must include the "It is not your fault" reframe`);
     checkParagraphs(`${lp}.marketGap.paragraphs`, gap.paragraphs, { requireMapRefs: true });
 
     // Better way (USP + Imagine lines)
     const better = obj(L.betterWay);
     if (better.subhead) auditLandingText(`${lp}.betterWay.subhead`, better.subhead, []);
+    const betterParagraphs = Array.isArray(better.paragraphs) ? better.paragraphs : [];
+    const unlikeText = typeof betterParagraphs[0] === 'string' ? betterParagraphs[0] : (betterParagraphs[0] && betterParagraphs[0].text) || '';
+    r.check(/^\s*Unlike\b/i.test(unlikeText), `${lp}.betterWay.paragraphs[0] must introduce a generic competitor contrast with "Unlike ..."`);
     checkParagraphs(`${lp}.betterWay.paragraphs`, better.paragraphs);
-    if (r.check(Array.isArray(better.imagine) && better.imagine.length >= 1, `${lp}.betterWay.imagine must be a non-empty array`)) {
+    if (r.check(Array.isArray(better.imagine) && better.imagine.length === 3, `${lp}.betterWay.imagine must contain exactly 3 lines`)) {
       better.imagine.forEach((im, i) => {
         const il = `${lp}.betterWay.imagine[${i}]`;
         const txt = typeof im === 'string' ? im : (im && im.text);
@@ -2455,12 +2513,12 @@ class PageDataChecks {
     auditLandingText(`${lp}.clarity.name`, clarity.name, []);
     auditLandingText(`${lp}.clarity.tagline`, clarity.tagline, []);
     checkParagraphs(`${lp}.clarity.paragraphs`, clarity.paragraphs);
-    if (r.check(Array.isArray(clarity.perfectFor) && clarity.perfectFor.length >= 1 && clarity.perfectFor.every((x) => this.nonEmpty(x)), `${lp}.clarity.perfectFor must be a non-empty array of strings`)) {
+    if (r.check(Array.isArray(clarity.perfectFor) && clarity.perfectFor.length === 3 && clarity.perfectFor.every((x) => this.nonEmpty(x)), `${lp}.clarity.perfectFor must have exactly 3 non-empty buyer situations`)) {
       clarity.perfectFor.forEach((x, i) => auditLandingText(`${lp}.clarity.perfectFor[${i}]`, x, []));
     }
 
     // Benefits ("You'll be able to:")
-    if (r.check(Array.isArray(L.benefits) && L.benefits.length >= 1, `${lp}.benefits must be a non-empty array`)) {
+    if (r.check(Array.isArray(L.benefits) && L.benefits.length >= 3 && L.benefits.length <= 5, `${lp}.benefits must contain 3 to 5 items`)) {
       L.benefits.forEach((b, i) => {
         const bl = `${lp}.benefits[${i}]`;
         if (!r.check(Boolean(b && typeof b === 'object'), `${bl}: must be an object`)) return;
@@ -2525,17 +2583,15 @@ class PageDataChecks {
       .map((p) => (typeof p === 'string' ? p : (p && p.text) || '')).join(' ');
     checkOwnerField(`${lp}.guarantee`, gJoined);
 
-    // Optional urgency
-    if (L.urgency != null) {
-      const urgency = obj(L.urgency);
-      if (urgency.subhead) auditLandingText(`${lp}.urgency.subhead`, urgency.subhead, []);
-      if (Array.isArray(urgency.paragraphs) && urgency.paragraphs.length > 0) {
-        checkParagraphs(`${lp}.urgency.paragraphs`, urgency.paragraphs);
-      }
-    }
+    // Why now
+    const urgency = obj(L.urgency);
+    r.check(L.urgency && typeof L.urgency === 'object', `${lp}.urgency is required for the "Why now" beat`);
+    r.check(/^Why now$/i.test(String(urgency.subhead || '').trim()), `${lp}.urgency.subhead must be "Why now"`);
+    auditLandingText(`${lp}.urgency.subhead`, urgency.subhead, []);
+    checkParagraphs(`${lp}.urgency.paragraphs`, urgency.paragraphs);
 
     // FAQ
-    if (r.check(Array.isArray(L.faq) && L.faq.length > 0, `${lp}.faq must be a non-empty array`)) {
+    if (r.check(Array.isArray(L.faq) && L.faq.length >= 3 && L.faq.length <= 5, `${lp}.faq must contain 3 to 5 objection-based questions`)) {
       L.faq.forEach((o, i) => {
         const oLabel = `${lp}.faq[${i}]`;
         if (!r.check(Boolean(o && typeof o === 'object'), `${oLabel}: must be an object`)) return;

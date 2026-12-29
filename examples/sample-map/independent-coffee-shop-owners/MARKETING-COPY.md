@@ -422,7 +422,7 @@ Cites: bj-03 Q06, bj-05 Q06
 
 _How does the page turn a visitor into a lead?_
 
-**Main statement:** The letter opens in an owner’s real scene, names the six-month and six-year cost of late financial visibility, then presents the Monday note with one full value stack, two recaps, three setup steps, buyer objections, and a personal closing letter. Facts not stated in the sample offer remain bracket placeholders. [inference]
+**Main statement:** The sales page opens in an owner’s real scene, names the cost of late financial visibility at six months and six years, then explains the Monday note with an honest value stack, three setup steps, real objections, and a closing letter while leaving unstated terms as placeholders. [inference]
 
 **The evidence:**
 
@@ -450,16 +450,16 @@ _How does the page turn a visitor into a lead?_
 
 ### Before you publish
 
-- Replace `[Company]` and `[Your experience]` with owner-confirmed identity and background, or remove the experience line.
-- Replace `[Your stat]` with a sourced figure, or remove it.
-- Replace `[What others charge]`, `[Total value]`, and `[Your price]` with real amounts.
-- Replace `[Your setup process]`, `[Your scope]`, `[Your connection process]`, and `[Your timeline]` with owner-confirmed details.
-- Replace `[Your price and setup terms]` with owner-confirmed details.
-- Replace `[Your guarantee]` with an owner-confirmed promise, or remove it.
-- Replace `[Your reason to act now]` with a true seasonal or capacity reason; leave the placeholder if none is stated.
-- Replace `[Your name]`, `[Your city]`, and `[Your title]` in the closing letter.
-- Replace `[TESTIMONIAL]`, `[IMAGE]`, `[DEMONSTRATION VIDEO]`, and `[TESTIMONIAL SECTION]` with real assets, or remove any you do not have yet.
-- Connect the form to its handler and send one test submission.
+- Replace [Your stat] with a sourced figure, or remove it.
+- Replace [Your experience] with the owner's own background, or remove it.
+- Replace [What others charge], [Total value], and [Your price] with real amounts.
+- Replace [Your setup process], [Your scope], [Your connection process], and [Your timeline] with owner-confirmed details.
+- Replace [Your price and setup terms] with owner-confirmed terms.
+- Replace [Your guarantee] with an owner-confirmed promise, or remove it.
+- Replace [Your reason to act now] with a true seasonal or capacity reason; leave the placeholder if none is stated.
+- Replace [Your name], [Your city], and [Your title] in the closing letter.
+- Replace [TESTIMONIAL], [IMAGE], [DEMONSTRATION VIDEO], and [TESTIMONIAL SECTION] with real assets, or remove any you do not have yet.
+- Form connection: connect the form to its handler and send one test submission.
 
 ### Paragraph-to-quote traceability (landing.html)
 
@@ -471,8 +471,8 @@ _How does the page turn a visitor into a lead?_
 - **Pull-quote 1:** “Some months I’d be swarmed, others I’d be struggling to pay myself.” — A coffee shop owner (bj-05 Q08)
 - **Pull-quote 2 intro:** Another owner described what the late numbers meant: (No buyer quote: copy lead-in)
 - **Pull-quote 2:** “By the fall I could see the numbers weren’t picking up where they needed to. So, my wife and I got off our payroll.” — A coffee shop owner (bj-05 Q07)
-- **Cost of inaction (Paragraph 1):** Six months from now, if the same blind spots remain, you may still be sorting through late numbers after close to work out whether the shop covered your pay. [Your stat] (bj-05 Q07, bj-05 Q08)
-- **Cost of inaction (Paragraph 2):** Six years from now, the same question could still be waiting for an answer unless the way you see the numbers changes. [Your stat] (bj-05 Q06, bj-08 Q01)
+- **Cost of inaction (Paragraph 1):** Six months from now, if the same blind spots are still there, you may still be sorting through late numbers after close to work out whether the shop covered your pay. [Your stat] (bj-05 Q07, bj-05 Q08)
+- **Cost of inaction (Paragraph 2):** At the six-year mark, the same question could still be waiting for an answer unless the way you see the numbers changes. [Your stat] (bj-05 Q06, bj-08 Q01)
 - **Belief (Paragraph 1):** At [Company], we believe a shop owner should be able to see a plain weekly picture without taking on a second shift of bookkeeping. [Your experience] (bj-01 Q01, bj-05 Q08)
 - **Usual advice (Paragraph 2):** A POS report can still leave you guessing. One owner reviewing a dashboard wrote: “They just updated it and now the chart no longer has the dollar amounts in $100s along the y axis. It just labels the biggest hour of the day and you are supposed to infer or intuit what the smaller lines are.” (bj-11 Q05)
 - **Reframe (Paragraph 3):** It is not your fault. If a chart leaves you trying to infer what the smaller lines mean, the missing explanation is not a personal failure. (bj-11 Q05)
@@ -495,15 +495,15 @@ _How does the page turn a visitor into a lead?_
 - **Why now:** `[Your reason to act now]` (No buyer quote: owner confirmation needed)
 - **FAQ 1:** Does the Monday note replace my accountant? The stated offer is one plain-words note from the POS and payroll you already use. `[Your scope]` (bj-11 Q03)
 - **FAQ 2:** What does the note tell me? It is described as three answers: whether the shop is OK, whether last week covered your pay, and the one thing to watch. (bj-05 Q08, bj-11 Q05)
-- **FAQ 3:** How are my POS and payroll used? The offer describes a read-only connection to the POS and payroll you already use. `[Your connection process]` (No buyer quote: offer detail)
-- **FAQ 4:** What does it cost, and when can it start? `[Your price and setup terms]` `[Your timeline]` (No buyer quote: owner confirmation needed)
+- **FAQ 3:** How are my POS and payroll used? The offer describes a read-only connection to the POS and payroll you already use. `[Your connection process]` (No buyer quote: inference)
+- **FAQ 4:** What does it cost, and when can it start? `[Your price and setup terms]` `[Your timeline]` (No buyer quote: unproven)
 - **Closing letter (Paragraph 1):** You opened a coffee shop for the coffee, the people, and the work you care about, not to spend every evening translating reports. (bj-03 Q06, bj-04 Q03)
 - **Closing letter (Paragraph 2):** Owners have described wondering whether the shop could pay them and seeing the numbers too late. `[Your experience]` (bj-05 Q07, bj-05 Q08)
 - **Closing letter (Paragraph 3):** If a plain weekly note would help, tell us which POS and payroll your shop uses below. (No buyer quote: CTA)
 
 ### Worth exploring (Exploratory: not proven yet)
 
-- A short screen recording of a sample Monday note could replace the video placeholder; the map notes that operator videos may help hold attention in this category (ca-07 Q04).
+- Test whether a short screen recording of the Monday note helps explain the offer.
 
 ### Notes
 

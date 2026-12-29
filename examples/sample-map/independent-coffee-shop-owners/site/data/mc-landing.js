@@ -16,14 +16,13 @@ EmpathyMap.page({
     "bj-05 Q08",
     "bj-10 Q01",
     "bj-11 Q03",
-    "bj-11 Q05",
-    "ca-07 Q04"
+    "bj-11 Q05"
   ],
   "answerKeys": [],
   "explore": [
     {
-      "text": "A short screen recording of a sample Monday note could replace the video placeholder; the map notes that operator videos may help hold attention in this category.",
-      "quoteRefs": ["ca-07 Q04"]
+      "text": "Test whether a short screen recording of the Monday note helps explain the offer.",
+      "quoteRefs": []
     }
   ],
   "blocks": [],
@@ -64,11 +63,11 @@ EmpathyMap.page({
       "subhead": "You shouldn’t have to choose between keeping the shop open and paying yourself.",
       "paragraphs": [
         {
-          "text": "Six months from now, if the same blind spots remain, you may still be sorting through late numbers after close to work out whether the shop covered your pay. [Your stat]",
+          "text": "Six months from now, if the same blind spots are still there, you may still be sorting through late numbers after close to work out whether the shop covered your pay. [Your stat]",
           "quoteRefs": ["bj-05 Q07", "bj-05 Q08"]
         },
         {
-          "text": "Six years from now, the same question could still be waiting for an answer unless the way you see the numbers changes. [Your stat]",
+          "text": "At the six-year mark, the same question could still be waiting for an answer unless the way you see the numbers changes. [Your stat]",
           "quoteRefs": ["bj-05 Q06", "bj-08 Q01"]
         }
       ]
@@ -247,14 +246,14 @@ EmpathyMap.page({
         "question": "How are my POS and payroll used?",
         "answer": "The offer describes a read-only connection to the POS and payroll you already use. [Your connection process]",
         "quoteRefs": [],
-        "flag": ""
+        "flag": "inference"
       },
       {
         "stage": "Offer Aware",
         "question": "What does it cost, and when can it start?",
         "answer": "[Your price and setup terms] [Your timeline]",
         "quoteRefs": [],
-        "flag": ""
+        "flag": "unproven"
       }
     ],
     "letter": {
