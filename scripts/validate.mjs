@@ -36,6 +36,7 @@ class Spec {
   static PAGES = [
     { id: 'overview', area: '', file: 'index.html', dataFile: 'data/map.js', title: 'Overview', question: '' },
     { id: 'av-01', area: 'av', file: 'avatar.html', dataFile: 'data/av-01.js', title: 'Customer avatar', question: 'Who exactly is this buyer: profile, personality, money, who else decides, and what stops them buying?' },
+    { id: 'business', area: '', file: 'business.html', dataFile: 'data/business.js', title: 'Business', question: 'Who you are, how people reach you, and what you ask them to do.' },
     { id: 'bj-01', area: 'bj', file: 'bj-01-audience.html', dataFile: 'data/bj-01.js', title: 'Audience profile', question: 'Who are they: demographic, geographic, psychographic and financial?' },
     { id: 'bj-02', area: 'bj', file: 'bj-02-surface-desire.html', dataFile: 'data/bj-02.js', title: 'Surface desire', question: 'What do they say they want?' },
     { id: 'bj-03', area: 'bj', file: 'bj-03-who-they-become.html', dataFile: 'data/bj-03.js', title: 'Who they want to become', question: 'Who do they want to become, and how would that feel?' },
@@ -113,7 +114,31 @@ class Spec {
   ];
 
   // The owner interview (data/owner.js) and the three perspectives on every av-01 and bj-* page.
-  static DATA_FILES = ['data/map.js', 'data/marketing.js', 'data/owner.js'];
+  static DATA_FILES = ['data/map.js', 'data/marketing.js', 'data/owner.js', 'data/business.js'];
+  // The Business page (data/business.js): the owner's own facts. They fill the sales page and the copy and never count as evidence.
+  static BUSINESS_FIELDS = [
+    { key: 'name', label: 'Business name' },
+    { key: 'website', label: 'Website', type: 'url' },
+    { key: 'phone', label: 'Phone', type: 'tel' },
+    { key: 'email', label: 'Email', type: 'email' },
+    { key: 'contact', label: 'Other ways to reach you' },
+    { key: 'address', label: 'Address' },
+    { key: 'city', label: 'Town or city' },
+    { key: 'serviceArea', label: 'Service area' },
+    { key: 'hours', label: 'Hours' },
+    { key: 'credentials', label: 'License or credentials' },
+    { key: 'ownerName', label: 'Your name' },
+    { key: 'ownerTitle', label: 'Your title' },
+    { key: 'offerName', label: 'Offer name' },
+    { key: 'offerPrice', label: 'Offer price' },
+    { key: 'guarantee', label: 'Guarantee' },
+    { key: 'cta', label: 'Primary call to action' },
+    { key: 'landingUrl', label: 'Landing page', type: 'url' },
+    { key: 'bookingUrl', label: 'Appointment or booking page', type: 'url' },
+    { key: 'social', label: 'Social profiles', type: 'links' },
+    { key: 'logo', label: 'Logo', type: 'path' },
+    { key: 'photo', label: 'Photo of you', type: 'path' }
+  ];
   static OWNER_KEYS = ['audience', 'know', 'target', 'websites', 'offer', 'obstacle', 'desire'];
   static PERSPECTIVE_AREAS = ['av', 'bj'];
   static VERDICTS = {
@@ -607,7 +632,7 @@ class PackRoundTripChecks {
 }
 
 class SiteRenderer {
-  static PRIORITY_DATA = ['map.js', 'marketing.js', 'owner.js'];
+  static PRIORITY_DATA = ['map.js', 'marketing.js', 'owner.js', 'business.js'];
   constructor(siteDir) { this.siteDir = siteDir; }
 
   orderedDataFiles(dataDir) {
@@ -741,7 +766,8 @@ class TextAuditor {
     r.check(!scanned.oddStraightQuotes, `${itemLabel}: odd count of straight double quotes`);
 
     if (checkBannedAndStats) {
-      const unmarked = ConfirmMarker.strip(scanned.outside);
+      // The owner's own business facts (a stated price, say) are their statements, not invented stats.
+      const unmarked = ConfirmMarker.strip(this.business ? this.business.strip(scanned.outside) : scanned.outside);
       for (const stat of TextAuditor.STATS) {
         const m = stat.re.exec(unmarked);
         r.check(!m, `${itemLabel}: contains unquoted ${stat.name} "${m && m[0]}"`);
@@ -782,8 +808,8 @@ class SidebarChecks {
     const beforeGroups = navHtml.split(/<details\b/i)[0];
     r.check(/href="index\.html"/.test(beforeGroups), `${where}: Overview link must come before the area groups`);
     const topFiles = [...beforeGroups.matchAll(/<a\b[^>]*\bhref="([^"#]+)"/g)].map((m) => m[1]);
-    const wantTop = ['index.html', ...Spec.PAGES.filter((p) => Spec.TOP_AREAS.some((a) => a.id === p.area)).map((p) => p.file)];
-    r.check(topFiles.join() === wantTop.join(), `${where}: top links before the area groups must be exactly [${wantTop.join(', ')}] (Customer avatar right under Overview; found [${topFiles.join(', ')}])`);
+    const wantTop = ['index.html', ...Spec.PAGES.filter((p) => p.id === 'business' || Spec.TOP_AREAS.some((a) => a.id === p.area)).map((p) => p.file)];
+    r.check(topFiles.join() === wantTop.join(), `${where}: top links before the area groups must be exactly [${wantTop.join(', ')}] (Customer avatar right under Overview, then Business; found [${topFiles.join(', ')}])`);
     const current = [...navHtml.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*\baria-current="page"/g)].map((m) => m[1]);
     r.check(current.length === 1 && current[0] === page.file, `${where}: exactly one link, to ${page.file}, must have aria-current="page"`);
     groups.forEach((g, i) => {
@@ -892,7 +918,7 @@ class SitePageChecks {
 
       const localLinks = [...html.matchAll(/href="([^"#]+)(?:#[^"]*)?"/gi)]
         .map((x) => x[1])
-        .filter((u) => !/^https?:\/\//i.test(u) && !u.startsWith('data:'));
+        .filter((u) => !/^(?:https?:\/\/|tel:|mailto:)/i.test(u) && !u.startsWith('data:'));
       r.check(
         localLinks.every((u) => expectedFiles.includes(u) || u === 'landing.html'),
         `${label}: ${page.file} has a broken local link (${localLinks.filter((u) => !expectedFiles.includes(u) && u !== 'landing.html').join(', ')})`
@@ -970,10 +996,10 @@ class TemplateChecks {
     const hasCore = r.check(Boolean(kit && store), 'site.js must expose EmpathySiteKit and EmpathyMap');
     if (!hasCore) return false;
 
-    for (const fn of ['overview', 'marketing', 'owner', 'page']) {
+    for (const fn of ['overview', 'marketing', 'owner', 'business', 'page']) {
       r.check(typeof store[fn] === 'function', `EmpathyMap.${fn} must be a function`);
     }
-    for (const cls of ['MapStore', 'EmpathySite', 'LandingPage', 'Html']) {
+    for (const cls of ['MapStore', 'EmpathySite', 'LandingPage', 'Html', 'BusinessInfo']) {
       r.check(typeof kit[cls] === 'function', `EmpathySiteKit.${cls} must be exported`);
     }
     r.check(
@@ -1006,6 +1032,8 @@ class TemplateChecks {
     r.check(JSON.stringify(kit.DATA_FILES) === JSON.stringify(Spec.DATA_FILES) && JSON.stringify(kit.OWNER_KEYS) === JSON.stringify(Spec.OWNER_KEYS) &&
       JSON.stringify(kit.PERSPECTIVE_AREAS) === JSON.stringify(Spec.PERSPECTIVE_AREAS) && JSON.stringify(kit.VERDICTS) === JSON.stringify(Spec.VERDICTS),
       'EmpathySiteKit.DATA_FILES, OWNER_KEYS, PERSPECTIVE_AREAS and VERDICTS must match the owner interview spec in scripts/validate.mjs');
+    r.check(JSON.stringify(kit.BUSINESS_FIELDS) === JSON.stringify(Spec.BUSINESS_FIELDS) && kit.BusinessInfo && JSON.stringify(kit.BusinessInfo.FILLS) === JSON.stringify(BusinessFacts.FILLS),
+      'EmpathySiteKit.BUSINESS_FIELDS and BusinessInfo.FILLS must match the Business page spec in scripts/validate.mjs');
     return pagesOk;
   }
 
@@ -1202,14 +1230,15 @@ class AvatarTemplateChecks {
     this.report.check(errs.some((e) => e.includes(expect)), `template avatar check: ${label} must be refused with "${expect}" (got ${errs.length ? errs.join(' | ') : 'no failure'})`);
   }
 
-  /** A shell from before the avatar (no data/av-01.js or data/owner.js script) must still load the avatar data and show its link once site.js is refreshed;
+  /** A shell from before the avatar (no data/av-01.js, data/owner.js or data/business.js script) must still load the avatar data and show its link once site.js is refreshed;
       a current shell lists only assets/site.js and must get every data file added. */
   checkOlderShell(t) {
     const older = ['assets/site.js', 'data/map.js', 'data/marketing.js', ...Spec.contentPages().filter((p) => p.id !== Spec.AVATAR_ID).map((p) => p.dataFile)];
-    const want = ['data/owner.js', 'data/av-01.js'];
+    const want = ['data/owner.js', 'data/business.js', 'data/av-01.js'];
     const got = this.shellLoad(t, older);
     this.report.check(JSON.stringify(got.added) === JSON.stringify(want), `template: on an older shell site.js must add exactly [${want.join(', ')}] (added [${got.added.join(', ')}])`);
     this.report.check(got.html.includes('href="avatar.html"') && got.hasAvatar, 'template: an older shell must render the Customer avatar link and load its data');
+    this.report.check(got.html.includes('href="business.html"'), 'template: an older shell must render the Business link once site.js is refreshed');
     const current = this.shellLoad(t, ['assets/site.js']);
     this.report.check(JSON.stringify(current.added) === JSON.stringify(Spec.allDataFiles()) && current.ordered,
       `template: a shell that loads only assets/site.js must get all ${Spec.allDataFiles().length} data files added in order, not async (added ${current.added.length})`);
@@ -1361,18 +1390,155 @@ class PerspectiveTemplateChecks {
 }
 
 /** landing.html flows through the major sales-letter beats in top-to-bottom order without per-step card chrome or data-ppd markers. */
+/** The owner's business facts (data/business.js) as the validator reads them, independent of site.js: values, safe links, and which short placeholders they fill. */
+class BusinessFacts {
+  static META_KEYS = ['skipped', 'asked', 'updated', 'note'];
+  static FILLS = {
+    'company': 'name', 'your business': 'name', 'your business name': 'name', 'your name': 'ownerName', 'your title': 'ownerTitle',
+    'your city': 'city', 'your price': 'offerPrice', 'your guarantee': 'guarantee', 'your phone': 'phone', 'your email': 'email',
+    'your website': 'website', 'your hours': 'hours', 'your service area': 'serviceArea', 'your credentials': 'credentials',
+    'your offer': 'offerName', 'your booking link': 'bookingUrl'
+  };
+  static PHONE = /^\+?[0-9][0-9 ().-]{5,22}[0-9](?:\s*(?:ext\.?|x)\s*\d{1,6})?$/i;
+  static EMAIL = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/;
+
+  constructor(data) { this.data = data && typeof data === 'object' && !Array.isArray(data) ? data : {}; }
+  ready() { return Boolean(this.get('name')); }
+  get(key) { return typeof this.data[key] === 'string' ? this.data[key].trim() : ''; }
+  url(key) { return /^https?:\/\/\S+$/i.test(this.get(key)) ? this.get(key) : ''; }
+  social() { return (Array.isArray(this.data.social) ? this.data.social : []).filter((x) => x && typeof x === 'object' && /^https?:\/\/\S+$/i.test(String(x.url || '').trim())); }
+  urls() { return new Set([this.url('website'), this.url('landingUrl'), this.url('bookingUrl'), ...this.social().map((x) => String(x.url).trim())].filter(Boolean)); }
+  tel() {
+    const digits = this.get('phone').replace(/[^0-9+]/g, '');
+    return digits.replace(/\D/g, '').length >= 3 ? `tel:${digits}` : '';
+  }
+  mailto() { return BusinessFacts.EMAIL.test(this.get('email')) ? `mailto:${this.get('email')}` : ''; }
+  actionHref() { return this.url('bookingUrl') || this.url('landingUrl') || '#get-started'; }
+  hasChannel() { return Boolean(this.url('bookingUrl') || this.url('landingUrl') || this.tel() || this.mailto()); }
+  path(key) {
+    const v = this.get(key);
+    return v && !/^[a-z][a-z0-9+.-]*:|^\/|(?:^|\/)\.\.(?:\/|$)/i.test(v) ? v : '';
+  }
+  /** A short placeholder this business can fill (the field is known and given). */
+  fills(token) {
+    const key = BusinessFacts.FILLS[String(token || '').replace(/^\[|\]$/g, '').trim().toLowerCase()];
+    return Boolean(key && this.get(key));
+  }
+  /** Every fact the owner gave, as plain strings: these are owner statements, so the sales page may state them. */
+  values() {
+    const out = Spec.BUSINESS_FIELDS.filter((f) => f.type !== 'links').map((f) => this.get(f.key)).filter(Boolean);
+    for (const x of this.social()) out.push(String(x.label || '').trim(), String(x.url).trim());
+    return out.filter(Boolean).sort((a, b) => b.length - a.length);
+  }
+  /** Removes the owner's own facts from text before claim, price and commitment scans. */
+  strip(text) {
+    let out = String(text == null ? '' : text);
+    for (const v of this.values()) out = out.split(v).join(' ');
+    return out;
+  }
+
+  /** The same for rendered HTML, where the facts appear escaped. */
+  stripHtml(html) {
+    let out = String(html == null ? '' : html);
+    for (const v of this.values()) out = out.split(HtmlUtils.escape(v)).join(' ').split(v).join(' ');
+    return out;
+  }
+}
+
+/** data/business.js shape, its BUSINESS.md mirror, the rendered Business page, and the business details on every copy page. */
+class BusinessChecks {
+  constructor(report, scanner) { this.report = report; this.scanner = scanner; }
+
+  checkData(label, d) {
+    const r = this.report, where = `${label}: data/business.js`;
+    if (!r.check(Boolean(d && typeof d === 'object' && !Array.isArray(d)), `${where} must call EmpathyMap.business({...})`)) return new BusinessFacts({});
+    const facts = new BusinessFacts(d);
+    const keys = Spec.BUSINESS_FIELDS.map((f) => f.key);
+    r.check(facts.ready(), `${where}: name (the business name) must be non-empty`);
+    for (const k of Object.keys(d)) r.check(keys.includes(k) || BusinessFacts.META_KEYS.includes(k), `${where}: unknown field "${k}"`);
+    for (const k of ['updated', 'asked']) {
+      if (d[k] != null && d[k] !== '') r.check(/^\d{4}-\d{2}-\d{2}$/.test(String(d[k])), `${where}: ${k} must be YYYY-MM-DD`);
+    }
+    if (d.asked) {
+      const missing = keys.filter((k) => !(k in d));
+      r.check(missing.length === 0, `${where}: the missing details were asked on ${d.asked}, so every field must be saved (given, or "" and skipped); missing [${missing.join(', ')}]`);
+    }
+    const skipped = Array.isArray(d.skipped) ? d.skipped : [];
+    r.check(d.skipped == null || Array.isArray(d.skipped), `${where}: skipped must be an array of field keys`);
+    for (const k of skipped) r.check(keys.includes(k) && !facts.get(k) && !(k === 'social' && facts.social().length), `${where}: skipped "${k}" must be a known field with no value`);
+    for (const f of Spec.BUSINESS_FIELDS) {
+      const v = d[f.key];
+      if (v == null) continue;
+      if (f.type === 'links') {
+        if (!r.check(Array.isArray(v), `${where}: social must be an array of { label, url }`)) continue;
+        v.forEach((x, i) => r.check(Boolean(x && typeof x === 'object' && String(x.label || '').trim() && /^https?:\/\/\S+$/i.test(String(x.url || '').trim())),
+          `${where}: social[${i}] needs a label and an http(s) url`));
+        continue;
+      }
+      if (!r.check(typeof v === 'string', `${where}: ${f.key} must be a string`)) continue;
+      const t = v.trim();
+      r.check(!/[<>]/.test(t) && !/\[[^\[\]]*\]/.test(t), `${where}: ${f.key} must be plain text in the owner's words, with no HTML or [placeholder]`);
+      if (!t) continue;
+      if (f.type === 'url') r.check(Boolean(facts.url(f.key)), `${where}: ${f.key} must be an http(s) address`);
+      if (f.type === 'tel') r.check(BusinessFacts.PHONE.test(t), `${where}: phone "${t}" must be a phone number`);
+      if (f.type === 'email') r.check(BusinessFacts.EMAIL.test(t), `${where}: email "${t}" must be an email address`);
+      if (f.type === 'path') r.check(Boolean(facts.path(f.key)), `${where}: ${f.key} must be a local file path inside the site (no http, no leading slash, no ..)`);
+    }
+    return facts;
+  }
+
+  checkMirror(label, md, facts) {
+    const r = this.report;
+    if (!r.check(md != null, `${label}: BUSINESS.md (the plain-text mirror of data/business.js) is missing`)) return;
+    r.check(md.startsWith(`# Business · ${facts.get('name')}`), `${label}: BUSINESS.md must start with "# Business · ${facts.get('name')}"`);
+    r.check(md.includes("These are the owner's statements, not evidence."), `${label}: BUSINESS.md must say "These are the owner's statements, not evidence."`);
+    for (const v of facts.values()) r.check(md.includes(v), `${label}: BUSINESS.md is missing "${v}" from data/business.js`);
+  }
+
+  checkRendered(label, renderedById, facts) {
+    const r = this.report;
+    if (!renderedById) return;
+    const page = renderedById.get('business') || '';
+    r.check(page.includes('Your statements, not evidence'), `${label}: business.html must label the details as the owner's statements, not evidence`);
+    for (const v of facts.values()) r.check(page.includes(HtmlUtils.escape(v)), `${label}: business.html must show "${v}"`);
+    for (const meta of Spec.pagesInArea('copy')) {
+      const html = renderedById.get(meta.id) || '';
+      r.check(html.includes('business-strip') && html.includes('href="business.html"'), `${label}: ${meta.file} must show the business details it uses, linked to business.html`);
+      if (facts.tel()) r.check(html.includes(`href="${facts.tel()}"`), `${label}: ${meta.file} must link the phone from data/business.js`);
+      if (facts.url('bookingUrl')) r.check(html.includes(`href="${HtmlUtils.escape(facts.url('bookingUrl'))}"`), `${label}: ${meta.file} must link the booking page from data/business.js`);
+    }
+  }
+
+  /** With business details saved, Offer and Marketing Copy data never keep a placeholder those details answer. */
+  checkCopyData(label, pages, facts) {
+    const r = this.report;
+    for (const meta of [...Spec.pagesInArea('offer'), ...Spec.pagesInArea('copy')]) {
+      const d = pages[meta.id];
+      if (!d) continue;
+      const strings = new CommitmentChecks(r, this.scanner).strings(Object.assign({}, d, { landing: null }), '', []);
+      for (const { path, text } of strings) {
+        r.check(!/\[Not answered yet: how people contact you\]/i.test(text) || !facts.hasChannel(),
+          `${label}: ${meta.id}.${path} still says how people contact you is not answered; use the contact details in data/business.js`);
+        for (const m of text.matchAll(/\[([^\[\]:]+)\]/g)) {
+          r.check(!facts.fills(m[1]), `${label}: ${meta.id}.${path} keeps the placeholder [${m[1]}]; data/business.js already answers it, so write the owner's detail`);
+        }
+      }
+    }
+  }
+}
+
 class LandingBeatOrderCheck {
   constructor(report) { this.report = report; }
 
-  run(label, html) {
+  run(label, html, optional = []) {
     const r = this.report;
     const raw = String(html || '');
     r.check(!/\bdata-ppd=/.test(raw), `${label}: landing.html must not use old data-ppd framework wrappers`);
     r.check(!/<section\b[^>]*\bclass="[^"]*\bsection\b/.test(raw), `${label}: landing.html must read as one flowing letter, not per-step .section cards`);
 
     const found = [...raw.matchAll(/\bdata-beat="([^"]*)"/g)].map((m) => m[1]);
-    const required = Spec.LANDING_BEATS;
-    const allowed = new Set([...required, ...Spec.LANDING_OPTIONAL_BEATS]);
+    const required = Spec.LANDING_BEATS.filter((id) => !optional.includes(id) || found.includes(id));
+    const allowed = new Set([...Spec.LANDING_BEATS, ...Spec.LANDING_OPTIONAL_BEATS]);
     const missing = required.filter((id) => !found.includes(id));
     const unknown = found.filter((id) => !allowed.has(id));
     r.check(missing.length === 0, `${label}: landing.html is missing major sales-letter beats [${missing.join(', ')}]`);
@@ -1387,7 +1553,7 @@ class LandingBeatOrderCheck {
       const u = found.indexOf('urgency');
       const g = found.indexOf('guarantee');
       const f = found.indexOf('faq');
-      r.check(g !== -1 && f !== -1 && u > g && u < f, `${label}: optional urgency beat must sit between guarantee and faq`);
+      r.check(f !== -1 && u > g && u < f, `${label}: optional urgency beat must sit between guarantee and faq`);
     }
   }
 }
@@ -1764,6 +1930,24 @@ class LandingFlowQualityCheck {
   constructor(report, opts = {}) {
     this.report = report;
     this.sourceChecker = new SourceTagChecker(opts.quoteIndex, opts.ownerDetails);
+    this.business = opts.business || new BusinessFacts({});
+  }
+
+  /** Ready mode (data/business.js saved): no placeholder of any kind, and every button goes where the owner said. */
+  checkReady(label, cleanedHtml, visibleAll) {
+    const r = this.report, b = this.business;
+    r.check(!/\bdata-placeholder=/.test(cleanedHtml), `${label}: with business details saved, landing.html must render no [TESTIMONIAL], [IMAGE] or other placeholder blocks`);
+    const token = /\[[^\[\]]+\]/.exec(visibleAll);
+    r.check(!token, `${label}: with business details saved, landing.html must have no bracket placeholders (found "${token && token[0]}"); write the copy without it or add the detail on the Business page`);
+    const hrefs = [...cleanedHtml.matchAll(/<a\b[^>]*\bclass="[^"]*\bbtn\b[^"]*"[^>]*\bhref="([^"]*)"/gi)].map((m) => HtmlUtils.decodeEntities(m[1]));
+    const want = b.hasChannel() ? new Set([b.actionHref(), b.url('bookingUrl') || b.url('landingUrl') || b.tel() || b.mailto()]) : new Set(['#get-started']);
+    r.check(hrefs.length >= 3 && hrefs.every((h) => want.has(h)), `${label}: every "YES!" button must go to ${[...want].join(' or ')} from data/business.js (found ${[...new Set(hrefs)].join(', ')})`);
+    if (b.tel()) r.check(cleanedHtml.includes(`href="${b.tel()}"`) && visibleAll.includes(b.get('phone')), `${label}: landing.html must show and link the phone from data/business.js`);
+    if (b.mailto()) r.check(cleanedHtml.includes(`href="${HtmlUtils.escape(b.mailto())}"`), `${label}: landing.html must link the email from data/business.js`);
+    if (b.url('bookingUrl')) r.check(cleanedHtml.includes(`href="${HtmlUtils.escape(b.url('bookingUrl'))}"`), `${label}: landing.html must link the booking page from data/business.js`);
+    if (b.get('cta')) r.check(HtmlUtils.collapse(visibleAll).includes(HtmlUtils.collapse(b.get('cta'))), `${label}: landing.html must show the primary call to action "${b.get('cta')}" from data/business.js`);
+    if (b.get('offerPrice')) r.check(visibleAll.includes(b.get('offerPrice')), `${label}: landing.html must show the offer price from data/business.js`);
+    if (b.get('guarantee')) r.check(cleanedHtml.includes('data-beat="guarantee"'), `${label}: landing.html must include the guarantee the owner gave`);
   }
 
   static stripPlaceholders(html) {
@@ -1797,6 +1981,8 @@ class LandingFlowQualityCheck {
     );
 
     new LandingQuoteLeadInCheck(r).run(label, cleanedHtml);
+    const ready = this.business.ready();
+    if (ready) this.checkReady(label, cleanedHtml, visibleAll);
 
     // At least 3 "YES! I want my ..." buttons
     const buttons = [...cleanedHtml.matchAll(/<(?:a|button)\b[^>]*\bclass="[^"]*\bbtn\b[^"]*"[^>]*>([\s\S]*?)<\/(?:a|button)>/gi)]
@@ -1851,21 +2037,25 @@ class LandingFlowQualityCheck {
     r.check(stackTables.length === 1, `${label}: landing.html must render the full value-stack table once, using shorter recaps for the other offer blocks (found ${stackTables.length})`);
     if (stackTables[0]) {
       const headers = [...stackTables[0][1].matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>/gi)].map((m) => HtmlUtils.stripTags(m[1]).trim());
-      r.check(headers.length === 2 && headers[0] === 'Included' && headers[1] === 'What others charge',
-        `${label}: value-stack table needs the "Included" and "What others charge" columns`);
+      r.check((headers.length === 2 && headers[0] === 'Included' && headers[1] === 'What others charge') || (ready && headers.join() === 'Included'),
+        `${label}: value-stack table needs the "Included" and "What others charge" columns${ready ? ' (or only "Included" when no prices were given)' : ''}`);
     }
+    const twoColumns = Boolean(stackTables[0] && /What others charge/.test(stackTables[0][1]));
     const offerOnePosition = cleanedHtml.indexOf('data-beat="offer-1"');
     const offerOneEnd = cleanedHtml.indexOf('data-beat="features"', offerOnePosition);
     const imagePosition = cleanedHtml.indexOf('data-placeholder="IMAGE"', offerOnePosition);
     const offerTwoPosition = cleanedHtml.indexOf('data-beat="offer-2"');
+    const afterOfferTwo = ['guarantee', 'urgency', 'faq'].map((id) => cleanedHtml.indexOf(`data-beat="${id}"`, offerTwoPosition)).find((pos) => pos !== -1);
     const guaranteePosition = cleanedHtml.indexOf('data-beat="guarantee"', offerTwoPosition);
-    r.check(offerOnePosition !== -1 && imagePosition > offerOnePosition && stackTables[0] && stackTables[0].index > imagePosition && stackTables[0].index < offerOneEnd,
-      `${label}: [IMAGE] must appear before the first value-stack table inside offer-1`);
-    r.check(offerTwoPosition !== -1 && guaranteePosition > offerTwoPosition && /\bYES!\s+I want my\b/i.test(cleanedHtml.slice(offerTwoPosition, guaranteePosition)),
+    if (!ready) {
+      r.check(offerOnePosition !== -1 && imagePosition > offerOnePosition && stackTables[0] && stackTables[0].index > imagePosition && stackTables[0].index < offerOneEnd,
+        `${label}: [IMAGE] must appear before the first value-stack table inside offer-1`);
+    }
+    r.check(offerTwoPosition !== -1 && afterOfferTwo > offerTwoPosition && /\bYES!\s+I want my\b/i.test(cleanedHtml.slice(offerTwoPosition, afterOfferTwo)),
       `${label}: offer-2 recap must repeat the CTA before the guarantee`);
     const stackLines = [...cleanedHtml.matchAll(/<p\b[^>]*\bclass="[^"]*\bstack-line\b[^"]*"[^>]*>([\s\S]*?)<\/p>/gi)].map((m) => HtmlUtils.stripTags(m[1]));
-    r.check(stackLines.some((line) => /\bTotal value\b/i.test(line)), `${label}: value stack needs a "Total value" line`);
-    r.check(stackLines.some((line) => /\bYour price\b/i.test(line)), `${label}: value stack needs a "Your price" line`);
+    if (!ready || twoColumns) r.check(stackLines.some((line) => /\bTotal value\b/i.test(line)), `${label}: value stack needs a "Total value" line`);
+    if (!ready || this.business.get('offerPrice')) r.check(stackLines.some((line) => /\bYour price\b/i.test(line)), `${label}: value stack needs a "Your price" line`);
     r.check(
       !stackLines.some((line) => /^What others charge\b/i.test(line)),
       `${label}: value-stack total row must say "Total value", not repeat "What others charge"`
@@ -1893,7 +2083,16 @@ class LandingFlowQualityCheck {
     const bannedWord = /\b(testimonials?|our customers|reviews)\b/i.exec(visibleNoPlaceholders);
     r.check(!bannedWord, `${label}: landing.html must not use "${bannedWord && bannedWord[0]}" outside asset placeholders`);
 
-    // Required placeholders for unprovided media / real customer proof
+    // Required placeholders for unprovided media / real customer proof (ready mode has none: checkReady)
+    if (!ready) this.checkPlaceholderSlots(label, cleanedHtml, guaranteePosition);
+
+    // From-the-desk closing letter
+    const letterMatch = /<div\b[^>]*data-beat="letter"[^>]*>([\s\S]*?)<\/div>/i.exec(cleanedHtml);
+    r.check(Boolean(letterMatch && /From the desk of\s+\S/i.test(HtmlUtils.stripTags(letterMatch[1]))), `${label}: landing.html closing letter must start with "From the desk of ..."`);
+  }
+
+  checkPlaceholderSlots(label, cleanedHtml, guaranteePosition) {
+    const r = this.report;
     for (const kind of ['TESTIMONIAL', 'IMAGE', 'TESTIMONIAL SECTION']) {
       r.check(cleanedHtml.includes(`data-placeholder="${kind}"`), `${label}: landing.html needs a [${kind}] placeholder`);
     }
@@ -1911,10 +2110,6 @@ class LandingFlowQualityCheck {
       Boolean(featuresMatch && (/data-placeholder="DEMONSTRATION VIDEO"/.test(featuresMatch[1]) || /data-placeholder="IMAGE"/.test(featuresMatch[1]))),
       `${label}: landing.html features beat needs a [DEMONSTRATION VIDEO] or [IMAGE] placeholder`
     );
-
-    // From-the-desk closing letter
-    const letterMatch = /<div\b[^>]*data-beat="letter"[^>]*>([\s\S]*?)<\/div>/i.exec(cleanedHtml);
-    r.check(Boolean(letterMatch && /From the desk of\s+\S/i.test(HtmlUtils.stripTags(letterMatch[1]))), `${label}: landing.html closing letter must start with "From the desk of ..."`);
   }
 }
 
@@ -2014,10 +2209,12 @@ class LandingPageChecks {
   }
 
   /** Direct scan of visible landing.html text (covers the hand-written no-Node fallback as well as generated output). */
-  auditVisibleHtml(label, html, { quoteIndex, statedTexts }) {
+  auditVisibleHtml(label, html, { quoteIndex, statedTexts, business }) {
     const r = this.report;
     const bodyMatch = /<body\b[^>]*>([\s\S]*)<\/body>/i.exec(html);
-    const bodyHtml = bodyMatch ? bodyMatch[1] : html;
+    const facts = business || new BusinessFacts({});
+    // The owner's own business facts (phone, price, guarantee, links) are their statements: leave them out of the claim scans.
+    const bodyHtml = facts.stripHtml(bodyMatch ? bodyMatch[1] : html);
     const cleanedHtml = LandingFlowQualityCheck.stripCommentsAndStyle(bodyHtml);
     const noPlaceholders = LandingFlowQualityCheck.stripPlaceholders(cleanedHtml);
 
@@ -2090,13 +2287,21 @@ class LandingPageChecks {
     if (!r.check(this.repo.exists(landingRel), `${label}: landing.html is missing`)) return;
 
     const html = this.repo.read(landingRel);
-    const srcs = [...html.matchAll(/\bsrc\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)].map((m) => m[1] ?? m[2]);
-    const hrefs = [...html.matchAll(/\bhref\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)].map((m) => m[1] ?? m[2]);
+    const business = opts.business || new BusinessFacts({});
+    const ready = business.ready();
+    const srcs = [...html.matchAll(/\bsrc\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)].map((m) => HtmlUtils.decodeEntities(m[1] ?? m[2]));
+    const hrefs = [...html.matchAll(/\bhref\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)].map((m) => HtmlUtils.decodeEntities(m[1] ?? m[2]));
     const extSrcs = srcs.filter((u) => /^(https?:)?\/\//i.test(u));
-    const extHrefs = hrefs.filter((u) => /^(https?:)?\/\//i.test(u));
+    // Ready mode: links may go only to the owner's own pages, phone and email from data/business.js (clicks, never loads).
+    const ownLinks = ready ? new Set([...business.urls(), business.tel(), business.mailto()].filter(Boolean)) : new Set();
+    const extHrefs = hrefs.filter((u) => /^(?:(https?:)?\/\/|tel:|mailto:)/i.test(u) && !ownLinks.has(u));
 
     r.check(extSrcs.length === 0, `${label}: landing.html must have zero http(s) src (found ${extSrcs.join(', ')})`);
-    r.check(extHrefs.length === 0, `${label}: landing.html must have zero http(s) href (found ${extHrefs.join(', ')})`);
+    r.check(extHrefs.length === 0, `${label}: landing.html must have zero http(s) href${ready ? ' other than the owner\'s own links in data/business.js' : ''} (found ${extHrefs.join(', ')})`);
+    if (ready) {
+      const images = new Set([business.path('logo'), business.path('photo')].filter(Boolean));
+      r.check(srcs.every((u) => images.has(u)), `${label}: landing.html images must be the logo or photo path from data/business.js (found ${srcs.join(', ')})`);
+    }
     r.check(!/@import|@font-face|<iframe|<object|<embed|url\(\s*['"]?(?:https?:)?\/\//i.test(html), `${label}: landing.html must not load external fonts, styles or embeds`);
     r.check(!/<script\b/i.test(html), `${label}: landing.html must not contain <script>`);
     r.check(!/<nav\b/i.test(html), `${label}: landing.html must not contain site <nav>`);
@@ -2109,7 +2314,9 @@ class LandingPageChecks {
     r.check(!bannedBrand, `${label}: landing.html contains banned term "${bannedBrand && bannedBrand[0]}"`);
 
     const formMatch = /<form\b([^>]*)>/i.exec(html);
-    r.check(Boolean(formMatch), `${label}: landing.html must contain a <form>`);
+    const contactOnly = ready && business.hasChannel();
+    if (contactOnly) r.check(/id="get-started"/.test(html), `${label}: landing.html needs the #get-started contact block with the owner's booking page, phone or email`);
+    else r.check(Boolean(formMatch), `${label}: landing.html must contain a <form>`);
     if (formMatch) {
       r.check(/\bmethod\s*=\s*["']post["']/i.test(formMatch[1]), `${label}: landing.html lead form must use method="post"`);
       r.check(!/\baction\s*=/i.test(formMatch[1]), `${label}: landing.html <form> must not set an action attribute`);
@@ -2124,15 +2331,15 @@ class LandingPageChecks {
     const quoteIndex = opts.quoteIndex || new Map();
     const statedTexts = Array.isArray(opts.statedTexts) ? opts.statedTexts : [];
 
-    new LandingBeatOrderCheck(r).run(label, html);
-    new LandingFlowQualityCheck(r, { quoteIndex, ownerDetails: opts.marketing }).run(label, html);
+    new LandingBeatOrderCheck(r).run(label, html, ready ? ['guarantee', 'urgency'] : []);
+    new LandingFlowQualityCheck(r, { quoteIndex, ownerDetails: opts.marketing, business }).run(label, html);
     this.checkPublishPlaceholders(label, visibleText, landingData);
-    this.auditVisibleHtml(label, html, { quoteIndex, statedTexts });
+    this.auditVisibleHtml(label, html, { quoteIndex, statedTexts, business });
 
     if (landingData && typeof landingData === 'object') {
-      if (landingData.headline) r.check(this.findPos(visibleBody, landingData.headline, 0) !== -1, `${label}: landing.html must show the headline`);
+      if (landingData.headline && !ready) r.check(this.findPos(visibleBody, landingData.headline, 0) !== -1, `${label}: landing.html must show the headline`);
 
-      if (landingData.form && Array.isArray(landingData.form.fields)) {
+      if (landingData.form && Array.isArray(landingData.form.fields) && !contactOnly) {
         for (const f of landingData.form.fields) {
           if (f && f.name) {
             r.check(new RegExp(`name=["']${f.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}["']`, 'i').test(html), `${label}: landing.html form missing field "${f.name}"`);
@@ -2140,7 +2347,7 @@ class LandingPageChecks {
         }
       }
 
-      if (typeof landingData.connectNote === 'string' && landingData.connectNote.trim()) {
+      if (typeof landingData.connectNote === 'string' && landingData.connectNote.trim() && !contactOnly) {
         const comments = [...flatBody.matchAll(/<!--([\s\S]*?)-->/g)].map((m) => HtmlUtils.collapse(m[1]));
         const noteSafe = HtmlUtils.collapse(HtmlUtils.escape(landingData.connectNote).replace(/-{2,}/g, ' - ').replace(/^-|-$/g, ''));
         const noteRaw = HtmlUtils.collapse(landingData.connectNote);
@@ -2624,7 +2831,7 @@ class PageDataChecks {
     // Section 4 per-page required structures
     this.checkRequiredStructure(id, d, {
       prefix, blocks, ownQuotes, quoteIndex, pagePool, fallbackSources, isMarketingArea,
-      statedTexts: ctx.statedTexts || [], marketing
+      statedTexts: ctx.statedTexts || [], marketing, business: ctx.business
     });
 
     // Rendered page checks (A3)
@@ -2738,7 +2945,7 @@ class PageDataChecks {
 
   checkRequiredStructure(id, d, ctx) {
     const r = this.report;
-    const { prefix, blocks, ownQuotes, quoteIndex, pagePool, fallbackSources, statedTexts, marketing } = ctx;
+    const { prefix, blocks, ownQuotes, quoteIndex, pagePool, fallbackSources, statedTexts, marketing, business } = ctx;
 
     if (id === Spec.AVATAR_ID) {
       new AvatarChecks(r, this.scanner).run(prefix, d, blocks, quoteIndex);
@@ -2863,7 +3070,7 @@ class PageDataChecks {
         }
       });
     } else if (id === 'mc-landing') {
-      this.checkLandingObject(prefix, d, quoteIndex, pagePool, fallbackSources, statedTexts, marketing);
+      this.checkLandingObject(prefix, d, quoteIndex, pagePool, fallbackSources, statedTexts, marketing, business);
     } else if (id === 'mc-posts') {
       const audit = (lbl, txt, refs) => this.auditor.audit(lbl, txt, { quoteIndex, citedRefs: [...pagePool, ...(refs || [])], fallbackSources, checkBannedAndStats: true });
       new PostChecks(r, this.auditor, this.scanner).run(prefix, d, audit, statedTexts || [], quoteIndex, (lbl, refs, qi) => this.checkRefs(lbl, refs, qi));
@@ -2890,12 +3097,16 @@ class PageDataChecks {
     }
   }
 
-  checkLandingObject(prefix, d, quoteIndex, pagePool, fallbackSources, statedTexts, marketing) {
+  checkLandingObject(prefix, d, quoteIndex, pagePool, fallbackSources, statedTexts, marketing, business) {
     const r = this.report;
     const L = d.landing;
     const lp = `${prefix}.landing`;
     if (!r.check(Boolean(L && typeof L === 'object'), `${prefix}: requires top-level "landing" object`)) return;
     const mapMode = d.source !== 'answers';
+    // Ready mode (data/business.js saved): only placeholders the business details fill may stay; write everything else without one.
+    const facts = business || new BusinessFacts({});
+    const ready = facts.ready();
+    const unfillable = (txt) => [...String(txt || '').matchAll(/\[([^\[\]]+)\]/g)].map((m) => m[0]).filter((t) => !facts.fills(t));
     const obj = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
     const stated = statedTexts || [];
     const hasShortPlaceholder = (s) => /\[[^\[\]]+\]/.test(String(s || '')) && !/confirm before publishing/i.test(String(s || ''));
@@ -2903,8 +3114,13 @@ class PageDataChecks {
     const claimAuditor = new LandingClaimAuditor(r, this.scanner);
     const sourceChecker = new SourceTagChecker(quoteIndex, marketing);
 
-    const auditLandingText = (lbl, txt, itemRefs, requireLocalRefsForQuotes = false) => {
-      if (!r.check(this.nonEmpty(txt), `${lbl} must be non-empty`)) return;
+    const auditLandingText = (lbl, rawTxt, itemRefs, requireLocalRefsForQuotes = false) => {
+      if (!r.check(this.nonEmpty(rawTxt), `${lbl} must be non-empty`)) return;
+      if (ready) {
+        const left = unfillable(rawTxt);
+        r.check(left.length === 0, `${lbl}: business details are saved, so write this without ${left.join(', ')} (it reads naturally without it, or add the detail on the Business page)`);
+      }
+      const txt = ready ? facts.strip(rawTxt) : rawTxt;
       r.check(!/confirm before publishing/i.test(txt), `${lbl}: landing copy must use short bracket placeholders, not "Confirm before publishing"`);
       r.check(!LandingFlowQualityCheck.QUOTE_ID.test(txt), `${lbl}: landing copy must not contain quote IDs (cite them in quoteRefs instead)`);
       const refs = Array.isArray(itemRefs) ? itemRefs : [];
@@ -2947,12 +3163,13 @@ class PageDataChecks {
       return allRefs;
     };
 
-    const checkOwnerField = (lbl, value) => {
+    const checkOwnerField = (lbl, value, optionalWhenReady = true) => {
+      if (ready && optionalWhenReady && !this.nonEmpty(value)) return;
       if (!r.check(this.nonEmpty(value), `${lbl} must be non-empty`)) return;
       auditLandingText(lbl, value, []);
       const plain = this.scanner.normalize(String(value).replace(/\[[^\[\]]+\]/g, ' ')).toLowerCase().replace(/[.\s]+$/, '');
       const fromOwner = plain.length > 0 && stated.some((t) => t.includes(plain));
-      r.check(hasShortPlaceholder(value) || fromOwner,
+      r.check(hasShortPlaceholder(value) || fromOwner || (ready && facts.fills(String(value).trim())),
         `${lbl}: owner-only fact not stated by the owner; use a short bracket placeholder like [Your price] or [Your guarantee]`);
     };
 
@@ -3106,17 +3323,21 @@ class PageDataChecks {
     // Guarantee
     const guarantee = obj(L.guarantee);
     if (guarantee.subhead) auditLandingText(`${lp}.guarantee.subhead`, guarantee.subhead, []);
-    checkParagraphs(`${lp}.guarantee.paragraphs`, guarantee.paragraphs);
     const gJoined = (Array.isArray(guarantee.paragraphs) ? guarantee.paragraphs : [])
       .map((p) => (typeof p === 'string' ? p : (p && p.text) || '')).join(' ');
-    checkOwnerField(`${lp}.guarantee`, gJoined);
+    if (!ready || this.nonEmpty(gJoined)) {
+      checkParagraphs(`${lp}.guarantee.paragraphs`, guarantee.paragraphs);
+      checkOwnerField(`${lp}.guarantee`, gJoined);
+    }
 
-    // Why now
+    // Why now (optional in ready mode: no true reason to act now means no urgency beat)
     const urgency = obj(L.urgency);
-    r.check(L.urgency && typeof L.urgency === 'object', `${lp}.urgency is required for the "Why now" beat`);
-    r.check(/^Why now[.?!]?$/i.test(String(urgency.subhead || '').trim()), `${lp}.urgency.subhead must be "Why now"`);
-    auditLandingText(`${lp}.urgency.subhead`, urgency.subhead, []);
-    checkParagraphs(`${lp}.urgency.paragraphs`, urgency.paragraphs);
+    if (!ready || L.urgency != null) {
+      r.check(L.urgency && typeof L.urgency === 'object', `${lp}.urgency is required for the "Why now" beat`);
+      r.check(/^Why now[.?!]?$/i.test(String(urgency.subhead || '').trim()), `${lp}.urgency.subhead must be "Why now"`);
+      auditLandingText(`${lp}.urgency.subhead`, urgency.subhead, []);
+      checkParagraphs(`${lp}.urgency.paragraphs`, urgency.paragraphs);
+    }
 
     // FAQ
     if (r.check(Array.isArray(L.faq) && L.faq.length >= 3 && L.faq.length <= 5, `${lp}.faq must contain 3 to 5 objection-based questions`)) {
@@ -3150,7 +3371,7 @@ class PageDataChecks {
     if (form.button) auditLandingText(`${lp}.form.button`, form.button, []);
     r.check(this.nonEmpty(L.connectNote), `${lp}.connectNote must be non-empty`);
     r.check(
-      Array.isArray(L.beforePublish) && L.beforePublish.length > 0 && L.beforePublish.every((x) => this.nonEmpty(x)),
+      Array.isArray(L.beforePublish) && (L.beforePublish.length > 0 || ready) && L.beforePublish.every((x) => this.nonEmpty(x)),
       `${lp}.beforePublish must be a non-empty checklist of items to confirm before publishing`
     );
   }
@@ -3377,10 +3598,10 @@ class CommitmentChecks {
     return matches;
   }
 
-  /** Text the user actually stated: their offer line and interview answers. */
-  statedText(marketing) {
+  /** Text the user actually stated: their offer line, interview answers and the business details in data/business.js. */
+  statedText(marketing, business) {
     const m = marketing && typeof marketing === 'object' ? marketing : {};
-    const parts = [m.business, m.offer, m.contact];
+    const parts = [m.business, m.offer, m.contact, ...(business ? business.values() : [])];
     for (const a of Array.isArray(m.answers) ? m.answers : []) if (a && typeof a.answer === 'string') parts.push(a.answer);
     return this.scanner.normalize(parts.filter((x) => typeof x === 'string').join(' \n ')).toLowerCase();
   }
@@ -3417,8 +3638,8 @@ class CommitmentChecks {
     return String(html || '').split(`class="${Spec.CONFIRM_CLASS}"`).length - 1;
   }
 
-  run(label, pages, marketing, renderedById, landingHtml) {
-    const stated = this.statedText(marketing);
+  run(label, pages, marketing, renderedById, landingHtml, business) {
+    const stated = this.statedText(marketing, business);
     if (marketing && marketing.areas && typeof marketing.areas === 'object') this.checkPage(label, 'marketing', { areas: marketing.areas }, stated);
     for (const meta of [...Spec.pagesInArea('offer'), ...Spec.pagesInArea('copy')]) {
       const d = pages[meta.id];
@@ -3692,9 +3913,22 @@ class ExampleSiteChecks {
       mktInfo = this.dataChecks.checkMarketingOverview(label, ctx.EmpathyMap.marketingData, quoteIndex);
     }
 
-    const statedTexts = this.commitmentChecks.statedText(ctx.EmpathyMap.marketingData)
-      ? [this.commitmentChecks.statedText(ctx.EmpathyMap.marketingData)]
-      : [];
+    // The Business page: required once a map has both the owner interview and marketing copy.
+    let business = new BusinessFacts({});
+    if (this.repo.exists(join(siteRel, 'data/owner.js')) && hasMkt) {
+      r.check(this.repo.exists(join(siteRel, 'data/business.js')), `${label}: has the owner interview and marketing copy, so data/business.js (the Business page) is required`);
+    }
+    if (this.repo.exists(join(siteRel, 'data/business.js'))) {
+      const bc = new BusinessChecks(r, this.scanner);
+      business = bc.checkData(label, ctx.EmpathyMap.businessData);
+      bc.checkMirror(label, this.mirrorChecks.read(mapDir, 'BUSINESS.md'), business);
+      bc.checkRendered(label, renderedById, business);
+      bc.checkCopyData(label, pages, business);
+    }
+    this.dataChecks.auditor.business = business.ready() ? business : null;
+
+    const statedText = this.commitmentChecks.statedText(ctx.EmpathyMap.marketingData, business);
+    const statedTexts = statedText ? [statedText] : [];
 
     for (const pageMeta of Spec.contentPages()) {
       if (!this.repo.exists(join(siteRel, pageMeta.dataFile))) continue;
@@ -3706,20 +3940,21 @@ class ExampleSiteChecks {
         statedTexts,
         marketing: ctx.EmpathyMap.marketingData,
         owner,
+        business,
         renderedHtml: renderedById ? renderedById.get(pageMeta.id) : null
       });
     }
 
     if (hasMkt || this.repo.exists(join(siteRel, 'landing.html'))) {
       const landingData = pages['mc-landing'] && pages['mc-landing'].landing;
-      this.landingChecks.run(siteRel, label, ctx, landingData, { quoteIndex, statedTexts, marketing: ctx.EmpathyMap.marketingData });
+      this.landingChecks.run(siteRel, label, ctx, landingData, { quoteIndex, statedTexts, marketing: ctx.EmpathyMap.marketingData, business });
     }
 
     this.voiceChecks.run(label, pages, quoteIndex);
     this.noteCountChecks.run(label, pages, ctx.EmpathyMap.overviewData);
     const landingRel = join(siteRel, 'landing.html');
     this.commitmentChecks.run(label, pages, ctx.EmpathyMap.marketingData, renderedById,
-      this.repo.exists(landingRel) ? this.repo.read(landingRel) : null);
+      this.repo.exists(landingRel) ? this.repo.read(landingRel) : null, business);
   }
 }
 

@@ -273,7 +273,7 @@ File: assets/site.js
 
 ````
 /* Empathy Map local website. Works from file:// with no server, no network and no dependencies.
-   Every page shell loads only assets/site.js; site.js then adds data/map.js, data/marketing.js, data/owner.js and every data/<id>.js itself. */
+   Every page shell loads only assets/site.js; site.js then adds data/map.js, data/marketing.js, data/owner.js, data/business.js and every data/<id>.js itself. */
 (function (root) {
   'use strict';
 
@@ -315,6 +315,7 @@ File: assets/site.js
   const PAGES = [
     { id: 'overview', area: '', file: 'index.html', dataFile: 'data/map.js', title: 'Overview', question: '' },
     { id: 'av-01', area: 'av', file: 'avatar.html', dataFile: 'data/av-01.js', title: 'Customer avatar', question: 'Who exactly is this buyer: profile, personality, money, who else decides, and what stops them buying?' },
+    { id: 'business', area: '', file: 'business.html', dataFile: 'data/business.js', title: 'Business', question: 'Who you are, how people reach you, and what you ask them to do.' },
     { id: 'bj-01', area: 'bj', file: 'bj-01-audience.html', dataFile: 'data/bj-01.js', title: 'Audience profile', question: 'Who are they: demographic, geographic, psychographic and financial?' },
     { id: 'bj-02', area: 'bj', file: 'bj-02-surface-desire.html', dataFile: 'data/bj-02.js', title: 'Surface desire', question: 'What do they say they want?' },
     { id: 'bj-03', area: 'bj', file: 'bj-03-who-they-become.html', dataFile: 'data/bj-03.js', title: 'Who they want to become', question: 'Who do they want to become, and how would that feel?' },
@@ -351,8 +352,33 @@ File: assets/site.js
     { id: 'mc-emails', area: 'copy', file: 'copy-emails.html', dataFile: 'data/mc-emails.js', title: 'Welcome emails', question: 'How do we move a new contact from Problem Aware to Offer Aware?' }
   ];
 
-  // Shared data files every shell gets (besides each page's data/<id>.js). data/owner.js holds the owner interview.
-  const DATA_FILES = ['data/map.js', 'data/marketing.js', 'data/owner.js'];
+  // Shared data files every shell gets (besides each page's data/<id>.js). data/owner.js holds the owner interview; data/business.js the business facts.
+  const DATA_FILES = ['data/map.js', 'data/marketing.js', 'data/owner.js', 'data/business.js'];
+
+  // The Business page (data/business.js): the owner's own facts, in page order. They fill the sales page and the copy; never evidence.
+  const BUSINESS_FIELDS = [
+    { key: 'name', label: 'Business name' },
+    { key: 'website', label: 'Website', type: 'url' },
+    { key: 'phone', label: 'Phone', type: 'tel' },
+    { key: 'email', label: 'Email', type: 'email' },
+    { key: 'contact', label: 'Other ways to reach you' },
+    { key: 'address', label: 'Address' },
+    { key: 'city', label: 'Town or city' },
+    { key: 'serviceArea', label: 'Service area' },
+    { key: 'hours', label: 'Hours' },
+    { key: 'credentials', label: 'License or credentials' },
+    { key: 'ownerName', label: 'Your name' },
+    { key: 'ownerTitle', label: 'Your title' },
+    { key: 'offerName', label: 'Offer name' },
+    { key: 'offerPrice', label: 'Offer price' },
+    { key: 'guarantee', label: 'Guarantee' },
+    { key: 'cta', label: 'Primary call to action' },
+    { key: 'landingUrl', label: 'Landing page', type: 'url' },
+    { key: 'bookingUrl', label: 'Appointment or booking page', type: 'url' },
+    { key: 'social', label: 'Social profiles', type: 'links' },
+    { key: 'logo', label: 'Logo', type: 'path' },
+    { key: 'photo', label: 'Photo of you', type: 'path' }
+  ];
 
   // The owner interview, in order. Each answer is the owner's own view: shown on research pages, never used as evidence.
   const OWNER_KEYS = ['audience', 'know', 'target', 'websites', 'offer', 'obstacle', 'desire'];
@@ -470,12 +496,81 @@ File: assets/site.js
     }
   }
 
+  /** The owner's business facts from data/business.js: lookups, safe links, and filling short [Your ...] placeholders in sales-page text. */
+  class BusinessInfo {
+    // Short placeholders (lowercase, no brackets) that a business field fills on the sales page.
+    static FILLS = {
+      'company': 'name', 'your business': 'name', 'your business name': 'name', 'your name': 'ownerName', 'your title': 'ownerTitle',
+      'your city': 'city', 'your price': 'offerPrice', 'your guarantee': 'guarantee', 'your phone': 'phone', 'your email': 'email',
+      'your website': 'website', 'your hours': 'hours', 'your service area': 'serviceArea', 'your credentials': 'credentials',
+      'your offer': 'offerName', 'your booking link': 'bookingUrl'
+    };
+
+    constructor(data) {
+      this.data = data && typeof data === 'object' && !Array.isArray(data) ? data : {};
+    }
+
+    /** Ready mode: a business.js with a name was saved, so the sales page carries no placeholders. */
+    ready() { return Boolean(this.get('name')); }
+
+    get(key) {
+      const v = this.data[key];
+      return typeof v === 'string' ? v.trim() : '';
+    }
+
+    social() {
+      return (Array.isArray(this.data.social) ? this.data.social : [])
+        .filter((s) => s && typeof s === 'object' && Html.safeUrl(s.url))
+        .map((s) => ({ label: String(s.label || Html.hostOf(s.url)).trim(), url: Html.safeUrl(s.url) }));
+    }
+
+    url(key) { return Html.safeUrl(this.get(key)); }
+
+    /** A local image path (no scheme, no leading slash, no ".."), or ''. */
+    path(key) {
+      const v = this.get(key);
+      return v && !/^[a-z][a-z0-9+.-]*:|^\/|(?:^|\/)\.\.(?:\/|$)/i.test(v) ? v : '';
+    }
+
+    tel() {
+      const digits = this.get('phone').replace(/[^0-9+]/g, '');
+      return digits.replace(/\D/g, '').length >= 3 ? `tel:${digits}` : '';
+    }
+
+    mailto() {
+      return /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(this.get('email')) ? `mailto:${this.get('email')}` : '';
+    }
+
+    /** Where every "YES!" button goes: the booking page, else the landing page, else the contact block. */
+    actionHref() { return this.url('bookingUrl') || this.url('landingUrl') || '#get-started'; }
+
+    hasChannel() { return Boolean(this.url('bookingUrl') || this.url('landingUrl') || this.tel() || this.mailto()); }
+
+    /** Fills known short placeholders, drops any left over, and tidies the spacing they leave behind. */
+    fill(text) {
+      const filled = String(text == null ? '' : text).replace(/\[([^\[\]]+)\]/g, (all, inner) => {
+        const key = BusinessInfo.FILLS[inner.trim().toLowerCase()];
+        return key ? this.get(key) : '';
+      });
+      return filled.replace(/[ \t]+([.,;:!?])/g, '$1').replace(/[ \t]{2,}/g, ' ').replace(/^[ \t,;:]+|[ \t,;]+$/gm, '').trim();
+    }
+  }
+
   class MapStore {
     constructor() {
       this.overviewData = {};
       this.marketingData = {};
       this.ownerData = {};
+      this.businessData = {};
       this.pages = {};
+    }
+
+    business(data) {
+      this.businessData = data && typeof data === 'object' ? data : {};
+    }
+
+    businessInfo() {
+      return new BusinessInfo(this.businessData);
     }
 
     owner(data) {
@@ -904,10 +999,10 @@ File: assets/site.js
       return area.title.toUpperCase().replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
-    /** Left sidebar: Overview first, then the Customer avatar as its own top link, then one collapsible group per area; only the current page's group starts open. */
+    /** Left sidebar: Overview first, then the Customer avatar and the Business page as top links, then one collapsible group per area; only the current page's group starts open. */
     nav(current) {
       const overviewPage = PAGES[0];
-      const topLinks = PAGES.filter((p) => TOP_AREAS.some((a) => a.id === p.area)).map((p) => this.navLink(p, current)).join('');
+      const topLinks = PAGES.filter((p) => p.id === 'business' || TOP_AREAS.some((a) => a.id === p.area)).map((p) => this.navLink(p, current)).join('');
       const currentPage = PAGES.find((p) => p.id === current);
       const currentArea = currentPage ? currentPage.area : '';
       const groups = AREAS.map((area) => {
@@ -955,7 +1050,67 @@ File: assets/site.js
 
     render(id) {
       if (id === 'overview') return this.overview();
+      if (id === 'business') return this.businessPage();
       return this.contentPage(id);
+    }
+
+    /** One business fact as a field row: links for URLs, tel: and mailto:, plain text otherwise. */
+    businessValue(info, f) {
+      if (f.type === 'links') {
+        return info.social().map((s) => `<a href="${Html.esc(s.url)}" target="_blank" rel="noopener">${Html.esc(s.label)}</a>`).join(' · ');
+      }
+      const v = info.get(f.key);
+      if (!v) return '';
+      const href = f.type === 'url' ? info.url(f.key) : (f.type === 'tel' ? info.tel() : (f.type === 'email' ? info.mailto() : ''));
+      if (!href) return f.type === 'path' ? `<code>${Html.esc(v)}</code>` : Html.esc(v);
+      return `<a href="${Html.esc(href)}"${f.type === 'url' ? ' target="_blank" rel="noopener"' : ''}>${Html.esc(v)}</a>`;
+    }
+
+    /** The Business page: every field from data/business.js, labelled as the owner's statements. */
+    businessPage() {
+      const info = this.store.businessInfo();
+      const d = info.data;
+      const skipped = new Set(Array.isArray(d.skipped) ? d.skipped : []);
+      const page = this.store.pageMeta('business');
+      const hero = `<section class="hero">
+  <div class="kicker">Business${d.updated ? ` · Updated ${Html.esc(d.updated)}` : ''}</div>
+  <h1>${Html.esc(info.get('name') || page.title)}</h1>
+  <p class="page-question">${Html.esc(page.question)}</p>
+</section>`;
+      if (!info.ready()) {
+        return `${hero}
+<section class="card not-built"><p class="muted">Not built yet. Run <code>/marketing</code>: it saves your business details here from the owner interview and asks once for anything missing.</p></section>`;
+      }
+      const rows = BUSINESS_FIELDS.map((f) => {
+        const value = this.businessValue(info, f);
+        const shown = value || `<span class="muted">${skipped.has(f.key) ? 'Skipped' : 'Not given yet'}</span>`;
+        return `<div class="field-row"><div class="field-label"><span class="label">${Html.esc(f.label)}</span></div><div class="field-value">${shown}</div></div>`;
+      }).join('\n');
+      return `${hero}
+<section class="card perspective-owner" id="business-details">
+  <div class="section-head"><h2>Your business details</h2><span class="badge badge-owner">Your statements, not evidence</span></div>
+  ${d.note ? `<p class="muted">${Html.esc(d.note)}</p>` : ''}
+  <p>The sales page, the copy and the posts use these details as you gave them. Change a detail here (in <code>data/business.js</code>) and rebuild <code>landing.html</code> to update the sales page.</p>
+  <div class="fields-list">${rows}</div>
+</section>`;
+    }
+
+    /** Copy pages: the contact details and call to action the copy uses, straight from data/business.js. */
+    businessStrip() {
+      const info = this.store.businessInfo();
+      if (!info.ready()) {
+        return '<section class="card business-strip"><p class="muted">No business details yet, so this copy may still hold placeholders. Run <code>/marketing</code> to add them on the <a href="business.html">Business</a> page.</p></section>';
+      }
+      const keys = ['cta', 'bookingUrl', 'landingUrl', 'phone', 'email', 'website'];
+      const rows = BUSINESS_FIELDS.filter((f) => keys.includes(f.key)).map((f) => {
+        const value = this.businessValue(info, f);
+        return value ? `<span><b>${Html.esc(f.label)}</b> ${value}</span>` : '';
+      }).filter(Boolean).join('');
+      return `<section class="card business-strip" aria-label="Business details used in this copy">
+  <div class="statement-meta"><span class="label">Your details in this copy</span><span class="badge badge-owner">Your statements</span></div>
+  <div class="stats">${rows || '<span class="muted">No contact details given</span>'}</div>
+  <p class="muted"><a href="business.html">Edit on the Business page →</a></p>
+</section>`;
     }
 
     overview() {
@@ -1135,6 +1290,7 @@ ${notesHtml}`;
       }
 
       return `${head}
+${page.area === 'copy' ? this.businessStrip() : ''}
 ${this.quotes.renderEvidence(page.id, data)}
 ${landingBar}
 ${page.id === 'mc-landing' ? this.landingChecklist(data.landing) : ''}
@@ -1384,11 +1540,34 @@ p{margin:0 0 18px;overflow-wrap:anywhere}
 form{display:grid;gap:14px;margin-top:12px}
 .field{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:600}
 .field input,.field textarea{width:100%;font:inherit;font-weight:400;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+.brand-line{display:flex;align-items:center;gap:12px;font-weight:700;color:var(--ink-2);margin:0 0 18px}
+.brand-line img{max-height:48px;width:auto}
+.owner-photo{display:block;max-width:100%;height:auto;margin:24px 0;border-radius:10px}
+.contact-list{list-style:none;margin:16px 0 0;padding:0;font-size:16px}
+.contact-list li{margin:0 0 8px}
 @media (max-width:640px){.letter-wrap{padding:36px 16px 56px}body{font-size:17px}.stack .price,.stack th:last-child{white-space:normal}}
 `.trim();
 
     constructor(store) {
       this.store = store;
+      this.biz = typeof store.businessInfo === 'function' ? store.businessInfo() : new BusinessInfo({});
+      this.ready = this.biz.ready();
+    }
+
+    // Keys whose strings are never filled: checklist and form notes stay as written for copy-landing.html.
+    static KEEP = new Set(['beforePublish', 'connectNote', 'quoteRefs', 'quoteRef', 'introRefs']);
+
+    /** Ready mode: fills every short placeholder from data/business.js and drops the rest, so the page reads with no brackets. */
+    prepare(value, key) {
+      if (!this.ready || LandingPage.KEEP.has(key)) return value;
+      if (typeof value === 'string') return this.biz.fill(value);
+      if (Array.isArray(value)) return value.map((v) => this.prepare(v));
+      if (value && typeof value === 'object') {
+        const out = {};
+        for (const [k, v] of Object.entries(value)) out[k] = this.prepare(v, k);
+        return out;
+      }
+      return value;
     }
 
     obj(value) {
@@ -1420,7 +1599,15 @@ form{display:grid;gap:14px;margin-top:12px}
     }
 
     placeholder(kind) {
+      if (this.ready) {
+        const img = kind === 'IMAGE' ? (this.biz.path('photo') || this.biz.path('logo')) : '';
+        return img ? `<img class="owner-photo" src="${Html.esc(img)}" alt="${Html.esc(this.biz.get('ownerName') || this.biz.get('name'))}">` : '';
+      }
       return `<p class="placeholder" data-placeholder="${Html.esc(kind)}">[${Html.esc(kind)}]</p>`;
+    }
+
+    href() {
+      return this.ready ? this.biz.actionHref() : '#get-started';
     }
 
     beat(name, inner, extraClass) {
@@ -1512,22 +1699,26 @@ ${inner}
       const cta = this.obj(data.cta);
       const items = this.list(v.items).map((it) => (typeof it === 'string' ? { item: it } : this.obj(it)));
       const btnLabel = String(cta.button || 'YES! I want my offer').trim();
+      const price = String(v.yourPrice || '').trim() || (this.ready ? this.biz.get('offerPrice') : '');
+      const priceLine = price ? `<p class="stack-line stack-yours"><span>Your price</span> <span>${Html.esc(price)}</span></p>` : '';
+      const button = `<p class="cta-row"><a class="btn" href="${Html.esc(this.href())}">${Html.esc(btnLabel)}</a></p>`;
       let stackInner = '';
       if (opts.full) {
-        const rows = items.map((row) => `<tr><td>${Html.esc(row.item || '')}</td><td class="price">${Html.esc(row.elsewhere || '')}</td></tr>`).join('\n');
+        const priced = !this.ready || items.some((row) => String(row.elsewhere || '').trim());
+        const rows = items.map((row) => `<tr><td>${Html.esc(row.item || '')}</td>${priced ? `<td class="price">${Html.esc(row.elsewhere || '')}</td>` : ''}</tr>`).join('\n');
         stackInner = [
           v.title ? `<p class="offer-lead"><strong>${Html.esc(v.title)}</strong></p>` : '',
-          rows ? `<table class="stack"><thead><tr><th scope="col">Included</th><th scope="col">What others charge</th></tr></thead><tbody>${rows}</tbody></table>` : '',
+          rows ? `<table class="stack"><thead><tr><th scope="col">Included</th>${priced ? '<th scope="col">What others charge</th>' : ''}</tr></thead><tbody>${rows}</tbody></table>` : '',
           v.elsewhereTotal ? `<p class="stack-line"><span>Total value</span> <span>${Html.esc(v.elsewhereTotal)}</span></p>` : '',
-          v.yourPrice ? `<p class="stack-line stack-yours"><span>Your price</span> <span>${Html.esc(v.yourPrice)}</span></p>` : '',
-          `<p class="cta-row"><a class="btn" href="#get-started">${Html.esc(btnLabel)}</a></p>`
+          priceLine,
+          button
         ].filter(Boolean).join('\n');
       } else if (opts.form) {
-        const lead = String(v.finalLead || '').trim() || (c.name ? `Start with ${c.name} below.` : 'Get started below.');
+        const lead = (this.ready && this.biz.get('cta')) || String(v.finalLead || '').trim() || (c.name ? `Start with ${c.name} below.` : 'Get started below.');
         stackInner = [
           `<p class="offer-lead"><strong>${Html.esc(lead)}</strong></p>`,
-          v.yourPrice ? `<p class="stack-line stack-yours"><span>Your price</span> <span>${Html.esc(v.yourPrice)}</span></p>` : '',
-          this.formBlock(data, btnLabel)
+          priceLine,
+          this.ready && this.biz.hasChannel() ? this.contactBlock(btnLabel) : this.formBlock(data, btnLabel)
         ].filter(Boolean).join('\n');
       } else {
         const lead = String(v.recapLead || '').trim() || (c.name ? `Ready for ${c.name}?` : 'Ready to get started?');
@@ -1535,8 +1726,8 @@ ${inner}
         stackInner = [
           `<p class="offer-lead"><strong>${Html.esc(lead)}</strong></p>`,
           summary ? `<p class="recap-items">${Html.esc(summary)}</p>` : '',
-          v.yourPrice ? `<p class="stack-line stack-yours"><span>Your price</span> <span>${Html.esc(v.yourPrice)}</span></p>` : '',
-          `<p class="cta-row"><a class="btn" href="#get-started">${Html.esc(btnLabel)}</a></p>`
+          priceLine,
+          button
         ].filter(Boolean).join('\n');
       }
       const boxClass = opts.full ? 'offer-stack' : 'offer-stack offer-recap';
@@ -1594,12 +1785,39 @@ ${inner}
       const l = this.obj(letter);
       const body = this.paragraphs(l.paragraphs);
       if (!body) return '';
+      const b = this.biz;
+      const name = this.ready ? (b.get('ownerName') || b.get('name')) : '';
+      const from = String(l.from || '').trim() || [name, b.get('city')].filter(Boolean).join(', ');
+      const signoff = String(l.signoff || '').trim() || [name, b.get('ownerTitle')].filter(Boolean).join(', ');
       const parts = [
-        l.from ? `<p class="from-desk">From the desk of ${Html.esc(l.from)}</p>` : '',
+        from ? `<p class="from-desk">From the desk of ${Html.esc(from)}</p>` : '',
         body,
-        l.signoff ? `<p class="signoff">${Html.esc(l.signoff)}</p>` : ''
+        signoff ? `<p class="signoff">${Html.esc(signoff)}</p>` : ''
       ].filter(Boolean);
       return this.beat('letter', parts.join('\n'), 'closing-letter');
+    }
+
+    /** Ready mode with a way to reach the business: the final call to action and every contact detail the owner gave, as real links. */
+    contactBlock(btnLabel) {
+      const b = this.biz;
+      const shown = (u) => Html.esc(String(u).replace(/^https?:\/\//i, '').replace(/\/$/, ''));
+      const link = (href, text) => `<a href="${Html.esc(href)}">${text}</a>`;
+      const items = [
+        b.url('bookingUrl') ? `<li><strong>Book online</strong> ${link(b.url('bookingUrl'), shown(b.url('bookingUrl')))}</li>` : '',
+        b.url('landingUrl') && !b.url('bookingUrl') ? `<li><strong>Start here</strong> ${link(b.url('landingUrl'), shown(b.url('landingUrl')))}</li>` : '',
+        b.tel() ? `<li><strong>Call</strong> ${link(b.tel(), Html.esc(b.get('phone')))}</li>` : '',
+        b.mailto() ? `<li><strong>Email</strong> ${link(b.mailto(), Html.esc(b.get('email')))}</li>` : '',
+        b.get('contact') ? `<li>${Html.esc(b.get('contact'))}</li>` : '',
+        b.get('hours') ? `<li><strong>Hours</strong> ${Html.esc(b.get('hours'))}</li>` : '',
+        b.get('address') || b.get('serviceArea') ? `<li><strong>Where</strong> ${Html.esc([b.get('address'), b.get('serviceArea')].filter(Boolean).join(' · '))}</li>` : '',
+        b.url('website') ? `<li><strong>Website</strong> ${link(b.url('website'), shown(b.url('website')))}</li>` : '',
+        b.social().length ? `<li><strong>Follow</strong> ${b.social().map((s) => link(s.url, Html.esc(s.label))).join(' · ')}</li>` : ''
+      ].filter(Boolean).join('\n');
+      const href = b.url('bookingUrl') || b.url('landingUrl') || b.tel() || b.mailto();
+      return `<div id="get-started">
+  <p class="cta-row"><a class="btn" href="${Html.esc(href)}">${Html.esc(btnLabel)}</a></p>
+  <ul class="contact-list">${items}</ul>
+</div>`;
     }
 
     formBlock(data, fallbackBtn) {
@@ -1630,6 +1848,13 @@ ${inner}
 </div>`;
     }
 
+    /** Ready mode: the owner's own guarantee from business.js when the copy left only a placeholder. */
+    guaranteeSection(guarantee) {
+      const g = this.obj(guarantee);
+      if (!this.ready || this.paragraphs(g.paragraphs) || !this.biz.get('guarantee')) return g;
+      return Object.assign({}, g, { paragraphs: [{ text: this.biz.get('guarantee') }] });
+    }
+
     bodyFlow(data) {
       return [
         this.openerBeat(data.opener),
@@ -1643,7 +1868,7 @@ ${inner}
         this.featuresBeat(data.features),
         this.planBeat(data.plan),
         this.valueStackBeat('offer-2', data, { recap: true }),
-        this.proseBeat('guarantee', data.guarantee),
+        this.proseBeat('guarantee', this.guaranteeSection(data.guarantee)),
         this.placeholder('TESTIMONIAL'),
         this.proseBeat('urgency', data.urgency),
         this.faqBeat(data.faq),
@@ -1655,10 +1880,14 @@ ${inner}
 
     render() {
       const page = this.store.getPage('mc-landing');
-      const data = page && page.landing && typeof page.landing === 'object' ? page.landing : null;
+      const data = page && page.landing && typeof page.landing === 'object' ? this.prepare(page.landing) : null;
       const m = this.store.marketingData || {};
       const o = this.store.overviewData || {};
-      const business = m.business || o.business || '';
+      const business = (this.ready && this.biz.get('name')) || m.business || o.business || '';
+      const logo = this.ready ? this.biz.path('logo') : '';
+      const brand = this.ready
+        ? `<p class="brand-line">${logo ? `<img src="${Html.esc(logo)}" alt="">` : ''}<span>${Html.esc(this.biz.get('name'))}</span></p>\n      `
+        : '';
       if (!data) {
         return `<!doctype html>
 <html lang="en">
@@ -1687,7 +1916,7 @@ ${inner}
 <body>
   <main class="letter-wrap">
     <header class="letter-head" data-beat="headline">
-      <h1>${Html.esc(data.headline || '')}</h1>
+      ${brand}<h1>${Html.esc(data.headline || '')}</h1>
       ${data.subhead ? `<p class="subhead">${Html.esc(data.subhead)}</p>` : ''}
     </header>
 ${this.bodyFlow(data)}
@@ -1810,7 +2039,7 @@ ${this.bodyFlow(data)}
 
   const store = new MapStore();
   root.EmpathyMap = store;
-  root.EmpathySiteKit = { AREAS, TOP_AREAS, PAGES, STAGES, VOICES, LIKELIHOODS, AVATAR_SECTIONS, POST_FORMATS, DATA_FILES, OWNER_KEYS, PERSPECTIVE_AREAS, VERDICTS, CREDIT, MapStore, EmpathySite, LandingPage, Html };
+  root.EmpathySiteKit = { AREAS, TOP_AREAS, PAGES, STAGES, VOICES, LIKELIHOODS, AVATAR_SECTIONS, POST_FORMATS, DATA_FILES, OWNER_KEYS, BUSINESS_FIELDS, BusinessInfo, PERSPECTIVE_AREAS, VERDICTS, CREDIT, MapStore, EmpathySite, LandingPage, Html };
   if (root.document && root.document.addEventListener) {
     root.document.addEventListener('DOMContentLoaded', () => new ShellScripts(root.document).load(() => new EmpathySite(store, root.document).mount()));
   }
