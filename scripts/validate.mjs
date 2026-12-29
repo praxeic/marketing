@@ -3882,6 +3882,7 @@ class ExampleSiteChecks {
       this.landingChecks.run(siteRel, label, ctx, landingData, { quoteIndex, statedTexts, marketing: ctx.EmpathyMap.marketingData });
     }
 
+    this.checkSocialMirror(siteRel, mapDir, label, pages);
     this.voiceChecks.run(label, pages, quoteIndex);
     this.noteCountChecks.run(label, pages, ctx.EmpathyMap.overviewData);
     const landingRel = join(siteRel, 'landing.html');
@@ -3889,6 +3890,24 @@ class ExampleSiteChecks {
       this.repo.exists(landingRel) ? this.repo.read(landingRel) : null);
   }
 }
+
+/** SOCIAL-MEDIA.md mirrors the sm-* data: all 7 pages present together, every place link and every post (heading and exact text). */
+ExampleSiteChecks.prototype.checkSocialMirror = function (siteRel, mapDir, label, pages) {
+  const r = this.report;
+  const social = Spec.pagesInArea('social');
+  if (!social.some((p) => this.repo.exists(join(siteRel, p.dataFile)))) return;
+  for (const p of social) r.check(this.repo.exists(join(siteRel, p.dataFile)), `${label}: has Social Media pages so ${p.dataFile} is required`);
+  const md = this.mirrorChecks.read(mapDir, 'SOCIAL-MEDIA.md');
+  if (!r.check(md != null, `${label}: SOCIAL-MEDIA.md is missing`)) return;
+  for (const p of social) {
+    const d = pages[p.id] || {};
+    r.check(md.includes(`## ${p.title}`) && md.includes(String(d.statement && d.statement.text || '\u0000')), `${label}: SOCIAL-MEDIA.md must carry ${p.id} with its current main statement`);
+    for (const pl of Array.isArray(d.places) ? d.places : []) r.check(md.includes(String(pl.url)), `${label}: SOCIAL-MEDIA.md is missing place ${pl.id} (${pl.url})`);
+    for (const po of Array.isArray(d.posts) ? d.posts : []) {
+      r.check(md.includes(`### ${po.id} · ${po.title}`) && md.includes(String(po.text)), `${label}: SOCIAL-MEDIA.md must carry ${p.id} ${po.id} with its exact text`);
+    }
+  }
+};
 
 class Validator {
   constructor(root) { this.repo = new Repo(root); this.report = new Report(); }

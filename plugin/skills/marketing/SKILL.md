@@ -1,6 +1,6 @@
 ---
 name: marketing
-description: "Turn a saved empathy map into two complete website areas inside the local site: OFFER (core offer statement and Big Domino, Headline Generator variables with 8–10 hot/warm/cold headlines, benefits and friend-text calls to action, and a 3-message offer drop) and MARKETING COPY (mission statement, elevator pitch, marketing story, call to action, 5-stage buyer's journey messaging, 3-stage story ads funnel, standalone publishable sales page written as one continuous persuasive letter, a week of 7 social posts in six post formats, and 3–5 welcome emails). Cites verbatim map quotes on every claim and flags unproven or answer-sourced items. With no map yet, it interviews the business owner first, then runs the full research before writing any copy. Use when someone runs /marketing or asks to build their offer, headlines, story ads, landing page, social posts, or welcome emails from an empathy map."
+description: "Turn a saved empathy map into two complete website areas inside the local site: OFFER (core offer statement and Big Domino, Headline Generator variables with 8–10 hot/warm/cold headlines, benefits and friend-text calls to action, and a 3-message offer drop) and MARKETING COPY (mission statement, elevator pitch, marketing story, call to action, 5-stage buyer's journey messaging, 3-stage story ads funnel, standalone publishable sales page written as one continuous persuasive letter, a week of 7 social posts in six post formats, and 3–5 welcome emails), plus SOCIAL MEDIA (where to post, group and profile posts, DM scripts, posting calendar, appointment tracker). Cites verbatim map quotes on every claim and flags unproven or answer-sourced items. With no map yet, it interviews the business owner first, then runs the full research before writing any copy. Use when someone runs /marketing or asks to build their offer, headlines, story ads, landing page, social posts, or welcome emails from an empathy map."
 ---
 
 # Offer and Marketing Copy (`/marketing`)
@@ -58,6 +58,7 @@ Before generating or editing anything, verify every existing `.js` file in `site
 - Check all 12 deliverables in this order — **OFFER first, then MARKETING COPY**:
   - **OFFER:** `of-01`, `of-02`, `of-03` (`site/data/of-01.js` through `site/data/of-03.js`)
   - **MARKETING COPY:** `mc-mission`, `mc-pitch`, `mc-story`, `mc-cta`, `mc-journey`, `mc-story-ads`, `mc-landing`, `mc-posts`, `mc-emails` (`site/data/mc-*.js`)
+  - **SOCIAL MEDIA (after the two areas above):** `sm-strategy`, `sm-places`, `sm-group-posts`, `sm-profile-posts`, `sm-scripts`, `sm-calendar`, `sm-tracker` (`site/data/sm-*.js`, mirrored in `SOCIAL-MEDIA.md`). Read `social.md` in this skill's folder first; it holds every shape and rule for these pages.
   - If `site/data/<id>.js` already exists, **skip** it completely (leave it byte-identical) and record it in your skipped list.
   - If `site/data/<id>.js` is missing, build that file following `method.md` and `../empathy-map/data-format.md` in map mode from `site/data/map.js`, `bj-*.js`, `ca-*.js` (and Markdown files).
 - **Markdown mirrors follow the data.** `OFFER.md` and `MARKETING-COPY.md` are plain-text mirrors generated from `site/data/`, never a separate source of truth:
@@ -110,4 +111,5 @@ End with a concise, plain report listing:
 2. **Skipped (preserved untouched):** every existing file you did not overwrite, plus any corrupt files reported untouched.
 3. **Where to open:** `empathy-map/<slug>/site/index.html` (browse all four areas including Offer and Marketing Copy), `empathy-map/<slug>/OFFER.md`, `empathy-map/<slug>/MARKETING-COPY.md`, and `empathy-map/<slug>/site/landing.html` (standalone publishable sales page).
 4. **Confirm before publishing:** list every `[Confirm before publishing: ...]` suggestion you wrote (trial, setup, contract, timeframe, guarantee, and similar terms) and ask the user to confirm, change, or remove each one before publishing.
-5. **Refresh offer:** if any files were skipped or flagged corrupt, tell the user you can refresh any specific file on request (saving a `.bak` backup before overwriting).
+5. **Social Media:** the places checked (and any blocked searches), the placeholders to replace before posting, and that the user can report post results so you update the tracker.
+6. **Refresh offer:** if any files were skipped or flagged corrupt, tell the user you can refresh any specific file on request (saving a `.bak` backup before overwriting).

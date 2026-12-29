@@ -6,7 +6,7 @@ The site template ships only the HTML shells and `assets/` (`site.js` and `site.
 
 ## Site map and files
 
-Overview is `index.html` (`id: "overview"`), backed by `data/map.js` and `data/marketing.js`. Right under it sits the **Customer avatar** (`avatar.html`, `id: "av-01"`), its own top-level sidebar link outside the four groups so it is the first thing a reader sees. The other 34 content pages are split across four areas (`BUYER'S JOURNEY`, `COMPETITIVE ANALYSIS`, `OFFER`, `MARKETING COPY`). That makes 35 content pages, and every one has a matching data file at `data/<id>.js`.
+Overview is `index.html` (`id: "overview"`), backed by `data/map.js` and `data/marketing.js`. Right under it sits the **Customer avatar** (`avatar.html`, `id: "av-01"`), its own top-level sidebar link outside the four groups so it is the first thing a reader sees. The other 41 content pages are split across five areas (`BUYER'S JOURNEY`, `COMPETITIVE ANALYSIS`, `OFFER`, `MARKETING COPY`, `SOCIAL MEDIA`). That makes 42 content pages, and every one has a matching data file at `data/<id>.js`.
 
 | Area | Page ID | HTML shell | Data file | Built by |
 |---|---|---|---|---|
@@ -47,8 +47,9 @@ Overview is `index.html` (`id: "overview"`), backed by `data/map.js` and `data/m
 | Marketing Copy | `mc-landing` | `copy-landing.html` | `data/mc-landing.js` | `/marketing` |
 | Marketing Copy | `mc-posts` | `copy-posts.html` | `data/mc-posts.js` | `/marketing` |
 | Marketing Copy | `mc-emails` | `copy-emails.html` | `data/mc-emails.js` | `/marketing` |
+| Social Media | `sm-strategy`, `sm-places`, `sm-group-posts`, `sm-profile-posts`, `sm-scripts`, `sm-calendar`, `sm-tracker` | `social-strategy.html` .. `social-tracker.html` | `data/sm-*.js` | `/marketing` (shapes in `../marketing/social.md`) |
 
-There is no separate All quotes page. Every shell loads only `assets/site.js`; `site.js` then adds `data/map.js`, `data/marketing.js`, `data/owner.js` and all 35 `data/<id>.js` scripts in table order before it renders, and a file not written yet just shows as "Not built yet". An older shell that still lists data files works the same way: `site.js` adds only the missing ones.
+There is no separate All quotes page. Every shell loads only `assets/site.js`; `site.js` then adds `data/map.js`, `data/marketing.js`, `data/owner.js` and all 42 `data/<id>.js` scripts in table order before it renders, and a file not written yet just shows as "Not built yet". An older shell that still lists data files works the same way: `site.js` adds only the missing ones.
 
 ## General text, quote, and flag rules
 
@@ -121,7 +122,7 @@ On the Overview page (`index.html`), the site renders one block per area showing
 
 ## Page data envelope (`data/<id>.js`)
 
-Every one of the 35 content pages calls `EmpathyMap.page({ ... })` with this envelope:
+Every one of the 42 content pages calls `EmpathyMap.page({ ... })` with this envelope:
 
 ```js
 EmpathyMap.page({
@@ -455,7 +456,7 @@ Every `ca-*` own quote and external link must record both a public `url` and a `
 
 - `AREAS`: `[{ id: 'bj', title: "Buyer's Journey" }, { id: 'ca', title: 'Competitive Analysis' }, { id: 'offer', title: 'Offer' }, { id: 'copy', title: 'Marketing Copy' }]`
 - `TOP_AREAS`: `[{ id: 'av', title: 'Customer avatar' }]`, pages linked on their own right under Overview instead of inside a collapsible group.
-- `PAGES`: overview plus all 35 content pages as `{ id, area, file, dataFile, title, question }` in table order.
+- `PAGES`: overview plus all 42 content pages as `{ id, area, file, dataFile, title, question }` in table order.
 - `AVATAR_SECTIONS`: the 18 Customer avatar sections in order as `{ heading, type, labels | tags | minItems, household? }`; `LIKELIHOODS`: `['high', 'medium', 'low']`.
 - `STAGES`: the 5 awareness stages in order.
 - `POST_FORMATS`: the six social post formats, `[{ id, title, parts }]` (the 7-Question format also has its 7 `outline` questions).

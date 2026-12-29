@@ -23,6 +23,7 @@ No account, no sign-in, no server, no tracking. Everything stays in your project
 | **COMPETITIVE ANALYSIS** (8 pages) | `/empathy-map` | Real competitors and how they answer the Buyer's Journey, social posts by awareness stage, hooks and angles, verbatim paid ad words by stage, competitor offers, step-by-step mapped funnels (Ad → Page → Opt-in → Follow-up → Offer), scroll-stopping media (described and linked, never re-hosted), and distribution channels. |
 | **OFFER** (3 pages) | `/marketing` | Core offer statement (offer, mechanism, how it works) + Big Domino belief statement; Headline Generator variables, 8–10 headlines across hot/warm/cold audiences, benefits, and friend-text CTAs; and a 3-message offer drop (offer drop, under-5-minute value drop, and yes/no qualification question). |
 | **MARKETING COPY** (9 pages + `landing.html`) | `/marketing` | Mission statement, elevator pitch, marketing story, 3-step call to action, 5-stage buyer's journey messaging, 3-stage story ads funnel (cold value → warm lead magnet → hot offer), sales landing page preview + standalone `landing.html` (laid out section by section on the Perfect Product Descriptions framework), a week of 7 social posts in six proven post formats (7-Question, I had it backwards, Problem / Solution / Story, tactical how-I-do-it, If you had to..., life-update proof), and 3–5 welcome emails (Problem Aware → Offer Aware). |
+| **SOCIAL MEDIA** (7 pages) | `/marketing` | A done-for-you plan to book appointments from organic social: the strategy, verified places to post with their self-promotion rules, booster and value group posts, personal-profile solution, results and offer posts, DM and pre-call scripts, a posting calendar linked to each post, and a printable prospecting tracker that shows whether appointments come from group or profile posts. |
 
 ## Install
 
@@ -124,6 +125,7 @@ empathy-map/independent-coffee-shop-owners/
   COMPETITIVE-ANALYSIS.md   plain-text mirror of all 8 Competitive Analysis pages
   OFFER.md                  plain-text mirror of all 3 Offer pages (written by /marketing)
   MARKETING-COPY.md         plain-text mirror of all 9 Marketing Copy pages (written by /marketing)
+  SOCIAL-MEDIA.md           plain-text mirror of the 7 Social Media pages (written by /marketing)
   practice/                 transcripts and reports of your practice sessions (written by /practice)
   site/index.html           local four-area website (double-click to open; no server needed)
   site/landing.html         standalone publishable sales landing page (created by /marketing)
