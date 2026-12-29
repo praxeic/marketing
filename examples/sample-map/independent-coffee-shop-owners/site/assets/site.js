@@ -768,32 +768,39 @@ ${cards}
 </section>`;
     }
 
-    /** Off-page traceability for landing.html: lists every paragraph, pull-quote, benefit and FAQ entry with its backing quote IDs. */
+    /** Off-page traceability for landing.html: lists every paragraph, pull-quote, benefit and FAQ entry with its backing quote IDs or an unbacked-claim tag. */
     landingTraceability(landing, pageId) {
       if (!landing || typeof landing !== 'object') return '';
       const rows = [];
       const add = (label, text, refs) => {
         const cleanText = String(text || '').trim();
         const cleanRefs = Array.isArray(refs) ? refs.filter((r) => String(r || '').trim()) : [];
-        if (!cleanText || !cleanRefs.length) return;
+        if (!cleanText) return;
+        const backing = cleanRefs.length
+          ? this.text.quoteRefPills(cleanRefs, pageId)
+          : `<div class="ref-list"><span class="badge badge-unproven">No buyer quote: your claim, confirm it</span></div>`;
         rows.push(`<li class="list-item">
   <div class="list-item-head"><span class="tag">${Html.esc(label)}</span></div>
   <div class="list-item-body"><p>${Html.esc(cleanText)}</p></div>
-  ${this.text.quoteRefPills(cleanRefs, pageId)}
+  ${backing}
 </li>`);
       };
       const addParagraphs = (label, section) => {
         if (!section || typeof section !== 'object') return;
         const list = Array.isArray(section.paragraphs) ? section.paragraphs : [];
         list.forEach((p, idx) => {
-          if (p && typeof p === 'object') add(`${label} · Paragraph ${idx + 1}`, p.text, p.quoteRefs);
+          if (typeof p === 'string') add(`${label} · Paragraph ${idx + 1}`, p, []);
+          else if (p && typeof p === 'object') add(`${label} · Paragraph ${idx + 1}`, p.text, p.quoteRefs);
         });
       };
 
       addParagraphs('Opening', landing.opener);
       if (landing.opener && Array.isArray(landing.opener.pullQuotes)) {
         landing.opener.pullQuotes.forEach((pq, idx) => {
-          if (pq && typeof pq === 'object' && pq.quoteRef) add(`Pull-quote ${idx + 1}`, pq.text, [pq.quoteRef]);
+          if (pq && typeof pq === 'object') {
+            if (pq.intro) add(`Pull-quote ${idx + 1} intro`, pq.intro, pq.introRefs || []);
+            if (pq.text) add(`Pull-quote ${idx + 1}`, pq.text, pq.quoteRef ? [pq.quoteRef] : []);
+          }
         });
       }
       addParagraphs('Cost of inaction', landing.cost);
@@ -801,7 +808,8 @@ ${cards}
       addParagraphs('A better way', landing.betterWay);
       if (landing.betterWay && Array.isArray(landing.betterWay.imagine)) {
         landing.betterWay.imagine.forEach((im, idx) => {
-          if (im && typeof im === 'object') add(`Imagine ${idx + 1}`, im.text, im.quoteRefs);
+          if (typeof im === 'string') add(`Imagine ${idx + 1}`, im, []);
+          else if (im && typeof im === 'object') add(`Imagine ${idx + 1}`, im.text, im.quoteRefs);
         });
       }
       addParagraphs('Clarity', landing.clarity);
@@ -820,7 +828,8 @@ ${cards}
       }
       if (landing.plan && Array.isArray(landing.plan.steps)) {
         landing.plan.steps.forEach((s, idx) => {
-          if (s && typeof s === 'object') add(`Step ${idx + 1}`, s.text, s.quoteRefs);
+          if (typeof s === 'string') add(`Step ${idx + 1}`, s, []);
+          else if (s && typeof s === 'object') add(`Step ${idx + 1}`, s.text, s.quoteRefs);
         });
       }
       addParagraphs('Guarantee', landing.guarantee);
@@ -881,8 +890,14 @@ h2{font-family:var(--display);font-size:clamp(22px,3.6vw,28px);line-height:1.25;
 h3{font-size:18px;line-height:1.4;margin:0 0 6px;overflow-wrap:anywhere}
 p{margin:0 0 18px;overflow-wrap:anywhere}
 .beat{margin:0}
-.pull-quote{margin:24px 0;padding:4px 0 4px 18px;border-left:3px solid var(--lime);font-size:19px;line-height:1.55;color:var(--ink)}
+.pull-quote{margin:24px 0;padding:4px 0 4px 18px;border-left:3px solid var(--lime)}
+.pull-quote blockquote{margin:0;font-size:19px;line-height:1.55;color:var(--ink)}
+.pull-quote figcaption{margin:6px 0 0;font-size:14px;color:var(--muted)}
 .placeholder{margin:24px 0;padding:10px 14px;border-left:3px dashed var(--line);color:var(--muted);font-size:14px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.offer-name,.offer-lead,.lead-in{font-family:var(--display);font-size:21px;line-height:1.3;margin:28px 0 10px;overflow-wrap:anywhere}
+.offer-stack .offer-lead{margin-top:0}
+.recap-items{font-size:16px;color:var(--ink-2);margin:0 0 14px}
+.faq-q{font-size:18px;line-height:1.4;margin:0 0 6px;overflow-wrap:anywhere}
 .tagline{font-size:20px;font-weight:600;color:var(--ink-2);margin-bottom:14px}
 .perfect-for{margin-top:10px}
 .imagine-line{margin:0 0 14px}
@@ -959,12 +974,27 @@ ${inner}
 
     openerBeat(opener) {
       const o = this.obj(opener);
-      const body = this.paragraphs(o.paragraphs);
+      const paraItems = Array.isArray(o.paragraphs)
+        ? o.paragraphs.map((p) => this.textOf(p)).filter((p) => String(p || '').trim())
+        : String(o.paragraphs || '').split(/\n\s*\n/).filter((p) => String(p || '').trim());
+      const renderPara = (p) => `<p>${Html.esc(p).replace(/\n/g, '<br>')}</p>`;
       const pullQuotes = this.list(o.pullQuotes)
-        .map((pq) => this.textOf(pq).trim())
-        .filter(Boolean)
-        .map((text) => `<blockquote class="pull-quote">${Html.esc(text)}</blockquote>`)
+        .map((pq) => (typeof pq === 'string' ? { text: pq } : this.obj(pq)))
+        .filter((pq) => this.textOf(pq).trim())
+        .map((pq) => {
+          const text = this.textOf(pq).trim();
+          const who = String(pq.who || '').trim();
+          const intro = String(pq.intro || '').trim();
+          const fig = `<figure class="pull-quote"><blockquote>${Html.esc(text)}</blockquote>${who ? `<figcaption>${Html.esc(who)}</figcaption>` : ''}</figure>`;
+          return intro ? `<p>${Html.esc(intro)}</p>\n${fig}` : fig;
+        })
         .join('\n');
+      if (pullQuotes && paraItems.length >= 2) {
+        const before = paraItems.slice(0, -1).map(renderPara).join('\n');
+        const after = renderPara(paraItems[paraItems.length - 1]);
+        return this.beat('opener', [before, pullQuotes, after].filter(Boolean).join('\n'));
+      }
+      const body = paraItems.map(renderPara).join('\n');
       return this.beat('opener', [body, pullQuotes].filter(Boolean).join('\n'));
     }
 
@@ -997,7 +1027,7 @@ ${inner}
         ? `<p class="perfect-for"><strong>Perfect for</strong> ${this.joinList(perfect)}.</p>`
         : '';
       const parts = [
-        this.subhead(c.name),
+        c.name ? `<p class="offer-name"><strong>${Html.esc(c.name)}</strong></p>` : '',
         c.tagline ? `<p class="tagline">${Html.esc(c.tagline)}</p>` : '',
         this.paragraphs(c.paragraphs),
         perfectLine
@@ -1019,22 +1049,41 @@ ${inner}
 
     valueStackBeat(name, data, opts) {
       const v = this.obj(data.valueStack);
+      const c = this.obj(data.clarity);
       const cta = this.obj(data.cta);
-      const rows = this.list(v.items).map((it) => {
-        const row = typeof it === 'string' ? { item: it } : this.obj(it);
-        return `<tr><td>${Html.esc(row.item || '')}</td><td class="price">${Html.esc(row.elsewhere || '')}</td></tr>`;
-      }).join('\n');
+      const items = this.list(v.items).map((it) => (typeof it === 'string' ? { item: it } : this.obj(it)));
       const btnLabel = String(cta.button || 'YES! I want my offer').trim();
-      const stackInner = [
-        this.subhead(v.title),
-        rows ? `<table class="stack"><thead><tr><th scope="col">Included</th><th scope="col">What others charge</th></tr></thead><tbody>${rows}</tbody></table>` : '',
-        v.elsewhereTotal ? `<p class="stack-line"><span>What others charge</span> <span>${Html.esc(v.elsewhereTotal)}</span></p>` : '',
-        v.yourPrice ? `<p class="stack-line stack-yours"><span>Your price</span> <span>${Html.esc(v.yourPrice)}</span></p>` : '',
-        opts.form ? this.formBlock(data, btnLabel) : `<p class="cta-row"><a class="btn" href="#get-started">${Html.esc(btnLabel)}</a></p>`
-      ].filter(Boolean).join('\n');
+      let stackInner = '';
+      if (opts.full) {
+        const rows = items.map((row) => `<tr><td>${Html.esc(row.item || '')}</td><td class="price">${Html.esc(row.elsewhere || '')}</td></tr>`).join('\n');
+        stackInner = [
+          v.title ? `<p class="offer-lead"><strong>${Html.esc(v.title)}</strong></p>` : '',
+          rows ? `<table class="stack"><thead><tr><th scope="col">Included</th><th scope="col">What others charge</th></tr></thead><tbody>${rows}</tbody></table>` : '',
+          v.elsewhereTotal ? `<p class="stack-line"><span>Total value</span> <span>${Html.esc(v.elsewhereTotal)}</span></p>` : '',
+          v.yourPrice ? `<p class="stack-line stack-yours"><span>Your price</span> <span>${Html.esc(v.yourPrice)}</span></p>` : '',
+          `<p class="cta-row"><a class="btn" href="#get-started">${Html.esc(btnLabel)}</a></p>`
+        ].filter(Boolean).join('\n');
+      } else if (opts.form) {
+        const lead = String(v.finalLead || '').trim() || (c.name ? `Start with ${c.name} below.` : 'Get started below.');
+        stackInner = [
+          `<p class="offer-lead"><strong>${Html.esc(lead)}</strong></p>`,
+          v.yourPrice ? `<p class="stack-line stack-yours"><span>Your price</span> <span>${Html.esc(v.yourPrice)}</span></p>` : '',
+          this.formBlock(data, btnLabel)
+        ].filter(Boolean).join('\n');
+      } else {
+        const lead = String(v.recapLead || '').trim() || (c.name ? `Ready for ${c.name}?` : 'Ready to get started?');
+        const summary = String(v.recapSummary || '').trim() || items.map((r) => String(r.item || '').trim()).filter(Boolean).join(' · ');
+        stackInner = [
+          `<p class="offer-lead"><strong>${Html.esc(lead)}</strong></p>`,
+          summary ? `<p class="recap-items">${Html.esc(summary)}</p>` : '',
+          v.yourPrice ? `<p class="stack-line stack-yours"><span>Your price</span> <span>${Html.esc(v.yourPrice)}</span></p>` : '',
+          `<p class="cta-row"><a class="btn" href="#get-started">${Html.esc(btnLabel)}</a></p>`
+        ].filter(Boolean).join('\n');
+      }
+      const boxClass = opts.full ? 'offer-stack' : 'offer-stack offer-recap';
       const parts = [
         opts.image ? this.placeholder('IMAGE') : '',
-        stackInner ? `<div class="offer-stack">\n${stackInner}\n</div>` : ''
+        stackInner ? `<div class="${boxClass}">\n${stackInner}\n</div>` : ''
       ].filter(Boolean);
       return this.beat(name, parts.join('\n'));
     }
@@ -1064,7 +1113,8 @@ ${inner}
       const steps = this.list(p.steps).map((s) => this.textOf(s).trim()).filter(Boolean)
         .map((text, idx) => `<li><strong>Step ${idx + 1}:</strong> ${Html.esc(text)}</li>`).join('\n');
       if (!steps) return '';
-      return this.beat('plan', [this.subhead(p.subhead), `<ol class="plan-steps">${steps}</ol>`].filter(Boolean).join('\n'));
+      const lead = String(p.subhead || '').trim() ? `<p class="lead-in"><strong>${Html.esc(p.subhead)}</strong></p>` : '';
+      return this.beat('plan', [lead, `<ol class="plan-steps">${steps}</ol>`].filter(Boolean).join('\n'));
     }
 
     faqBeat(faq) {
@@ -1073,7 +1123,7 @@ ${inner}
         const a = String(o.answer || '').trim();
         if (!q && !a) return '';
         return `<div class="faq-item">
-  <h3>${Html.esc(q)}</h3>
+  <p class="faq-q"><strong>${Html.esc(q)}</strong></p>
   <p>${Html.esc(a)}</p>
 </div>`;
       }).filter(Boolean).join('\n');
@@ -1130,10 +1180,10 @@ ${inner}
         this.betterWayBeat(data.betterWay),
         this.clarityBeat(data.clarity),
         this.benefitsBeat(data.benefits),
-        this.valueStackBeat('offer-1', data, { image: true }),
+        this.valueStackBeat('offer-1', data, { full: true, image: true }),
         this.featuresBeat(data.features),
         this.planBeat(data.plan),
-        this.valueStackBeat('offer-2', data, {}),
+        this.valueStackBeat('offer-2', data, { recap: true }),
         this.proseBeat('guarantee', data.guarantee),
         this.placeholder('TESTIMONIAL'),
         this.proseBeat('urgency', data.urgency),

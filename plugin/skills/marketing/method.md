@@ -226,26 +226,26 @@ Apply these principles generically to whatever business and industry the user ru
 - **Hidden writing guide (invisible skeleton — keep this ORDER, never print the step names on the page):**
   1. **Headline + subhead** (`headline`, `subhead`): `Now you can [desire] even if [obstacle]` / `So that you can [result] without [pain]`. Never open with the product name.
   2. **Others' results opener** (first paragraph of `opener`): a named real customer result (`... even if ...`) if stated by the owner, or a short inline placeholder like `[Owner result]`. Never invent results.
-  3. **Their painful situation** (flowing paragraphs of `opener`): start mid-story with their exact day-to-day situation, the feeling that sends them looking, and what they actually want — weaving verbatim buyer-voice fragments inline inside sentences plus 1–3 short unlabelled pull-quotes (`opener.pullQuotes`). NO platform/source tags, NO quote IDs, NO citation boxes on `landing.html`.
+  3. **Their painful situation** (flowing paragraphs of `opener`): start mid-story with their exact day-to-day situation, the feeling that sends them looking, and what they actually want — weaving verbatim buyer-voice fragments inline inside sentences plus 1–3 short pull-quotes (`opener.pullQuotes`) rendered as `<figure><blockquote>...</blockquote><figcaption>[generic role]</figcaption></figure>` using each quote's `who` field (a generic role such as `A coffee shop owner`, never a platform name or map author/handle). Introduce each pull-quote naturally in prose (`intro` or the preceding paragraph), and keep a closing prose paragraph after the pull-quotes so a pull-quote never sits directly before `[TESTIMONIAL]`. NO platform/source tags, NO quote IDs, NO citation boxes on `landing.html`.
   4. **`[TESTIMONIAL]`** (rendered automatically after `opener`).
   5. **Cost of inaction** (`cost`): bold persuasive line `"You shouldn't have to choose between [this] and [that]"` + a short inline stat placeholder (`[Your stat]`) unless the owner supplied a real sourced stat + flowing prose on what waiting costs (`bj-07`, `bj-08`).
   6. **Prevailing knowledge, market gap, emotional agitation** (`marketGap`): weave belief/empathy (`At [business], we believe ...` + `[Your experience]`), what people usually tell them to try, why those options fail to solve the real problem (`bj-09`, `bj-11`, `bj-12`, `ca-01`, `ca-05`), and reassure them it is not their fault.
   7. **"There's a better way." USP + "Imagine..." lines** (`betterWay`): explain the mechanism (`bj-14`, `of-01`), then 2–4 `"Imagine ..."` benefit lines.
   8. **Clarity** (`clarity`): product name, tagline, plain announcement, and `"Perfect for [A], [B], and [C]."`.
   9. **"You'll be able to:" benefits** (`benefits`): concrete outcomes, each paired with an aside `"(so you can stop ...)"` or `"(without ...)"`.
-  10. **`[IMAGE]` + Value stack + CTA button #1** (`offer-1`): `[IMAGE]` placeholder, then product/items against `[What others charge]`, `[Your price]`, and button `"YES! I want my [offer]"`.
+  10. **`[IMAGE]` + Full value stack + CTA button #1** (`offer-1`): `[IMAGE]` placeholder, then the full value stack table (`Included` vs `[What others charge]`), a `"Total value"` row (`[Total value]` if unknown), `[Your price]`, and button `"YES! I want my [offer]"`.
   11. **Features with `[DEMONSTRATION VIDEO]` or `[IMAGE]`** (`features`): short natural subhead, media placeholder, crisp feature lines, and `"At the end you'll have [result]"`.
   12. **3-step plan** (`plan`): Step 1, Step 2, Step 3 showing how simple starting is.
-  13. **Value stack + CTA button #2** (`offer-2`): recap the offer + `"YES! I want my [offer]"`.
+  13. **Short offer recap + CTA button #2** (`offer-2`): shorter recap with a different lead line (`valueStack.recapLead`) + `"YES! I want my [offer]"` (do not repeat the full value-stack table).
   14. **Guarantee** (`guarantee`): `[Your guarantee]` unless the owner stated a real risk reversal they will honour.
   15. **`[TESTIMONIAL]`** (rendered automatically after `guarantee`).
   16. **Urgency** (`urgency`, optional): include ONLY if there is an authentic seasonal or capacity reason (or omit completely). Never write countdowns, timers, clock deadlines, or fake scarcity.
   17. **FAQ** (`faq`): 3–5 real buyer hesitations from the map (`bj-09`, `bj-11`, `bj-12`, `ca-05`) answered plainly.
   18. **Closing letter** (`letter`): `"From the desk of [Your name], [Your city]"`, remind them who they are and what waiting costs, signed `"[Your name], [Your title]"` (short placeholders unless stated).
   19. **`[TESTIMONIAL SECTION]`** (rendered automatically after `letter`).
-  20. **Final value stack + CTA button #3 + lead form** (`offer-final`): final recap + `<form method="post">` (no `action`) + `"YES! I want my [offer]"` submit button.
+  20. **Final short recap + CTA button #3 + lead form** (`offer-final`): short closing lead line (`valueStack.finalLead`) + `<form method="post">` (no `action`) + `"YES! I want my [offer]"` submit button.
 - **Off-page traceability and Before-you-publish checklist:**
-  - Every paragraph object `{ "text": "...", "quoteRefs": ["bj-05 Q08"] }` (and every pull-quote, imagine line, benefit, feature, step, and FAQ item) carries its backing `quoteRefs` off-page so `copy-landing.html` and `MARKETING-COPY.md` show exactly which buyer/prospect quotes back each paragraph. Any quoted phrase inside `"..."` in a paragraph MUST appear verbatim in that paragraph's own `quoteRefs`, and every cited quote must be `buyer` or `prospect` voice.
+  - Every paragraph object `{ "text": "...", "quoteRefs": ["bj-05 Q08"] }` (and every pull-quote, imagine line, benefit, feature, step, and FAQ item) is listed on `copy-landing.html` and in `MARKETING-COPY.md`: backed paragraphs show clickable quote pills, and paragraphs with no `quoteRefs` get the tag `"No buyer quote: your claim, confirm it"`. Any quoted phrase inside `"..."` in a paragraph MUST appear verbatim in that paragraph's own `quoteRefs`, and every cited quote must be `buyer` or `prospect` voice. Never present 8+ consecutive words from a map quote as unquoted prose.
   - Never put `"Confirm before publishing: ..."` sentences or a visible `"Before you publish"` box on `landing.html`. Use short inline bracket placeholders (`[Owner result]`, `[Your stat]`, `[Your experience]`, `[What others charge]`, `[Your price]`, `[Your guarantee]`, `[Your name]`, `[Your city]`, `[Your title]`) on `landing.html`, and put the full list of placeholders and claims to confirm in `landing.beforePublish` so `copy-landing.html` renders ONE short `"Before you publish"` checklist (along with `connectNote`).
 - **Required structure in `data/mc-landing.js`:**
   - `blocks`: optional brief on-site notes (`copy-landing.html` automatically renders the link to `landing.html`, the `"Before you publish"` checklist, and the `"Paragraph-to-quote traceability"` list from `landing`).
@@ -260,7 +260,7 @@ Apply these principles generically to whatever business and industry the user ru
         { "text": "Start mid-story with verbatim buyer words woven naturally into the sentence...", "quoteRefs": ["bj-05 Q08"] }
       ],
       "pullQuotes": [
-        { "text": "Short verbatim buyer quote.", "quoteRef": "bj-05 Q07" }
+        { "intro": "Short prose lead-in introducing this quote:", "text": "Short verbatim buyer quote.", "who": "A coffee shop owner", "quoteRef": "bj-05 Q07" }
       ]
     },
     "cost": {
@@ -299,10 +299,12 @@ Apply these principles generically to whatever business and industry the user ru
     ],
     "valueStack": {
       "title": "Everything in [Offer name]",
+      "recapLead": "Ready for [Offer name]?",
+      "finalLead": "Start with [Offer name] below.",
       "items": [
         { "item": "...", "elsewhere": "[What others charge]" }
       ],
-      "elsewhereTotal": "[What others charge]",
+      "elsewhereTotal": "[Total value]",
       "yourPrice": "[Your price]"
     },
     "features": {
@@ -511,8 +513,14 @@ h2{font-family:var(--display);font-size:clamp(22px,3.6vw,28px);line-height:1.25;
 h3{font-size:18px;line-height:1.4;margin:0 0 6px;overflow-wrap:anywhere}
 p{margin:0 0 18px;overflow-wrap:anywhere}
 .beat{margin:0}
-.pull-quote{margin:24px 0;padding:4px 0 4px 18px;border-left:3px solid var(--lime);font-size:19px;line-height:1.55;color:var(--ink)}
+.pull-quote{margin:24px 0;padding:4px 0 4px 18px;border-left:3px solid var(--lime)}
+.pull-quote blockquote{margin:0;font-size:19px;line-height:1.55;color:var(--ink)}
+.pull-quote figcaption{margin:6px 0 0;font-size:14px;color:var(--muted)}
 .placeholder{margin:24px 0;padding:10px 14px;border-left:3px dashed var(--line);color:var(--muted);font-size:14px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.offer-name,.offer-lead,.lead-in{font-family:var(--display);font-size:21px;line-height:1.3;margin:28px 0 10px;overflow-wrap:anywhere}
+.offer-stack .offer-lead{margin-top:0}
+.recap-items{font-size:16px;color:var(--ink-2);margin:0 0 14px}
+.faq-q{font-size:18px;line-height:1.4;margin:0 0 6px;overflow-wrap:anywhere}
 .tagline{font-size:20px;font-weight:600;color:var(--ink-2);margin-bottom:14px}
 .perfect-for{margin-top:10px}
 .imagine-line{margin:0 0 14px}
@@ -551,7 +559,9 @@ form{display:grid;gap:14px;margin-top:12px}
 <div class="beat" data-beat="opener">
 <p>{{OPENER_RESULT_OR_PLACEHOLDER}}</p>
 <p>{{PAINFUL_SITUATION_PARAGRAPH}}</p>
-<blockquote class="pull-quote">{{VERBATIM_BUYER_PULL_QUOTE}}</blockquote>
+<p>{{PULL_QUOTE_INTRO}}</p>
+<figure class="pull-quote"><blockquote>{{VERBATIM_BUYER_PULL_QUOTE}}</blockquote><figcaption>{{GENERIC_ROLE}}</figcaption></figure>
+<p>{{OPENER_CLOSING_PARAGRAPH}}</p>
 </div>
 <p class="placeholder" data-placeholder="TESTIMONIAL">[TESTIMONIAL]</p>
 <div class="beat" data-beat="cost">
@@ -567,7 +577,7 @@ form{display:grid;gap:14px;margin-top:12px}
 <p class="imagine-line">Imagine {{IMAGINE_1}}</p>
 </div>
 <div class="beat" data-beat="clarity">
-<h2>{{OFFER_NAME}}</h2>
+<p class="offer-name"><strong>{{OFFER_NAME}}</strong></p>
 <p class="tagline">{{TAGLINE}}</p>
 <p>{{CLARITY_PARAGRAPH}}</p>
 <p class="perfect-for"><strong>Perfect for</strong> {{A}}, {{B}}, and {{C}}.</p>
@@ -579,9 +589,9 @@ form{display:grid;gap:14px;margin-top:12px}
 <div class="beat" data-beat="offer-1">
 <p class="placeholder" data-placeholder="IMAGE">[IMAGE]</p>
 <div class="offer-stack">
-<h2>{{STACK_TITLE}}</h2>
+<p class="offer-lead"><strong>{{STACK_TITLE}}</strong></p>
 <table class="stack"><thead><tr><th scope="col">Included</th><th scope="col">What others charge</th></tr></thead><tbody><tr><td>{{STACK_ITEM}}</td><td class="price">[What others charge]</td></tr></tbody></table>
-<p class="stack-line"><span>What others charge</span> <span>[What others charge]</span></p>
+<p class="stack-line"><span>Total value</span> <span>[Total value]</span></p>
 <p class="stack-line stack-yours"><span>Your price</span> <span>[Your price]</span></p>
 <p class="cta-row"><a class="btn" href="#get-started">YES! I want my {{OFFER_NAME}}</a></p>
 </div>
@@ -593,14 +603,13 @@ form{display:grid;gap:14px;margin-top:12px}
 <p>{{FEATURES_RESULT}}</p>
 </div>
 <div class="beat" data-beat="plan">
-<h2>{{PLAN_SUBHEAD}}</h2>
+<p class="lead-in"><strong>{{PLAN_SUBHEAD}}</strong></p>
 <ol class="plan-steps"><li><strong>Step 1:</strong> {{STEP_1}}</li><li><strong>Step 2:</strong> {{STEP_2}}</li><li><strong>Step 3:</strong> {{STEP_3}}</li></ol>
 </div>
 <div class="beat" data-beat="offer-2">
-<div class="offer-stack">
-<h2>{{STACK_TITLE}}</h2>
-<table class="stack"><thead><tr><th scope="col">Included</th><th scope="col">What others charge</th></tr></thead><tbody><tr><td>{{STACK_ITEM}}</td><td class="price">[What others charge]</td></tr></tbody></table>
-<p class="stack-line"><span>What others charge</span> <span>[What others charge]</span></p>
+<div class="offer-stack offer-recap">
+<p class="offer-lead"><strong>{{RECAP_LEAD}}</strong></p>
+<p class="recap-items">{{STACK_ITEM}}</p>
 <p class="stack-line stack-yours"><span>Your price</span> <span>[Your price]</span></p>
 <p class="cta-row"><a class="btn" href="#get-started">YES! I want my {{OFFER_NAME}}</a></p>
 </div>
@@ -612,7 +621,7 @@ form{display:grid;gap:14px;margin-top:12px}
 <div class="beat" data-beat="faq">
 <h2>Common questions</h2>
 <div class="faq-item">
-  <h3>{{FAQ_QUESTION}}</h3>
+  <p class="faq-q"><strong>{{FAQ_QUESTION}}</strong></p>
   <p>{{FAQ_ANSWER}}</p>
 </div>
 </div>
@@ -623,10 +632,8 @@ form{display:grid;gap:14px;margin-top:12px}
 </div>
 <p class="placeholder" data-placeholder="TESTIMONIAL SECTION">[TESTIMONIAL SECTION]</p>
 <div class="beat" data-beat="offer-final">
-<div class="offer-stack">
-<h2>{{STACK_TITLE}}</h2>
-<table class="stack"><thead><tr><th scope="col">Included</th><th scope="col">What others charge</th></tr></thead><tbody><tr><td>{{STACK_ITEM}}</td><td class="price">[What others charge]</td></tr></tbody></table>
-<p class="stack-line"><span>What others charge</span> <span>[What others charge]</span></p>
+<div class="offer-stack offer-recap">
+<p class="offer-lead"><strong>{{FINAL_LEAD}}</strong></p>
 <p class="stack-line stack-yours"><span>Your price</span> <span>[Your price]</span></p>
 <div id="get-started">
   <!-- HOW TO CONNECT THIS FORM: {{CONNECT_NOTE}} -->

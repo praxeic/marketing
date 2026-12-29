@@ -3,7 +3,7 @@ EmpathyMap.page({
   "built": "2026-12-28",
   "source": "derived",
   "statement": {
-    "text": "The sales page reads as one continuous letter for independent coffee shop owners: opening on the gap between loving the craft and struggling to pay themselves, moving through why POS reports and year-end accounting arrive too late, introducing the Monday note with three value stacks and a three-step plan, and closing with a personal letter, with all unstated facts kept as short inline placeholders and listed in the off-page checklist.",
+    "text": "The sales page reads as one continuous letter for independent coffee shop owners: opening on the gap between loving the craft and struggling to pay themselves, moving through why POS reports and year-end accounting arrive too late, introducing the Monday note with one full value stack, two short recaps, and a three-step plan, and closing with a personal letter, with all unstated facts kept as short inline placeholders and listed in the off-page checklist.",
     "flag": "inference"
   },
   "quotes": [],
@@ -68,11 +68,15 @@ EmpathyMap.page({
       ],
       "pullQuotes": [
         {
+          "intro": "Other shop owners describe the moment they finally saw the numbers had fallen behind:",
           "text": "By the fall I could see the numbers weren't picking up where they needed to. So, my wife and I got off our payroll.",
+          "who": "A coffee shop owner",
           "quoteRef": "bj-05 Q07"
         },
         {
+          "intro": "And even when the shop stays open, the schedule splits the people who built it:",
           "text": "Wife works in the evening. Husband in the morning. When is family time?",
+          "who": "A coffee shop owner",
           "quoteRef": "bj-04 Q03"
         }
       ]
@@ -130,7 +134,7 @@ EmpathyMap.page({
       "subhead": "There's a better way.",
       "paragraphs": [
         {
-          "text": "Unlike reports you have to decode or year-end summaries that show up months after a slow stretch began, The Monday note reads the POS and payroll you already use, read-only, and sends you one plain-words note every Monday morning. Three clear answers: is the shop OK, did last week cover your own pay, and the one thing to watch this week.",
+          "text": "Unlike reports you have to decode or year-end summaries that show up months after a slow stretch began, the Monday note reads the POS and payroll you already use, read-only, and sends you one plain-words note every Monday morning. Three clear answers: is the shop OK, did last week cover your own pay, and the one thing to watch this week.",
           "quoteRefs": [
             "bj-05 Q07",
             "bj-11 Q05"
@@ -222,6 +226,8 @@ EmpathyMap.page({
     ],
     "valueStack": {
       "title": "Everything in The Monday note",
+      "recapLead": "Ready to stop finding out months too late?",
+      "finalLead": "Start your Monday note below.",
       "items": [
         {
           "item": "The weekly is-the-shop-OK answer",
@@ -236,7 +242,7 @@ EmpathyMap.page({
           "elsewhere": "[What others charge]"
         }
       ],
-      "elsewhereTotal": "[What others charge]",
+      "elsewhereTotal": "[Total value]",
       "yourPrice": "[Your price]"
     },
     "features": {
@@ -275,7 +281,7 @@ EmpathyMap.page({
           "quoteRefs": []
         },
         {
-          "text": "Connect your tools read-only on one short setup call, with nothing new for your baristas to touch.",
+          "text": "Connect your tools read-only ([Your setup step]), with nothing new for your baristas to touch.",
           "quoteRefs": [
             "bj-11 Q07"
           ]
@@ -328,7 +334,7 @@ EmpathyMap.page({
       {
         "stage": "Niche Aware",
         "question": "Isn't this built for restaurant groups?",
-        "answer": "No. It is built for one independent coffee shop and the tools it already uses. There is no multi-location dashboard and no long sales demo to sit through.",
+        "answer": "No. It is built for one independent coffee shop and the tools it already uses, giving you one plain weekly note instead of restaurant-group software. [Your onboarding process]",
         "quoteRefs": [],
         "flag": "inference"
       },
@@ -360,7 +366,7 @@ EmpathyMap.page({
           ]
         },
         {
-          "text": "If you are ready to know where you stand every Monday morning, the form below takes a minute.",
+          "text": "If you are ready to know where you stand every Monday morning, send us your shop details below.",
           "quoteRefs": []
         }
       ],
@@ -404,7 +410,9 @@ EmpathyMap.page({
       "Replace [Owner result] at the top with a real customer result (result, method, timeframe), or remove that opening line until you have one.",
       "Replace [Your stat] with one real, sourced figure about how late owners spot a slow season, or remove it.",
       "Replace [Your experience] with your own true background running or advising coffee shops.",
-      "Replace [What others charge] and [Your price] in the value stack with real comparable prices and your actual price.",
+      "Replace [What others charge], [Total value], and [Your price] in the value stack with real comparable prices and your actual price.",
+      "Replace [Your setup step] in the 3-step plan with how you actually connect a shop's POS and payroll.",
+      "Replace [Your onboarding process] in the FAQ with how a new shop actually gets started, or remove it.",
       "Replace [Your guarantee] with the risk reversal you will actually honour (for example a first-month trial with nothing owed), or remove it.",
       "Replace [Your contract terms] in the FAQ with your real cancellation and contract terms.",
       "Replace [Your real limit, if any] with any true capacity or seasonal limit, or remove the urgency line if none applies.",

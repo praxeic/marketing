@@ -312,7 +312,7 @@ Every `ca-*` own quote and external link must record both a public `url` and a `
         { "text": "Start mid-story with verbatim buyer words woven inline...", "quoteRefs": ["bj-05 Q08"] }
       ],
       "pullQuotes": [
-        { "text": "Short verbatim buyer quote.", "quoteRef": "bj-05 Q07" }
+        { "intro": "Short prose lead-in introducing the buyer quote.", "text": "Short verbatim buyer quote.", "who": "A coffee shop owner", "quoteRef": "bj-05 Q07" }
       ]
     },
     "cost": {
@@ -337,8 +337,10 @@ Every `ca-*` own quote and external link must record both a public `url` and a `
     "benefits": [{ "text": "Find ...", "aside": "so you can stop ...", "quoteRefs": ["bj-05 Q07"], "flag": "" }],
     "valueStack": {
       "title": "Everything in [Offer name]",
+      "recapLead": "Short second-offer lead line",
+      "finalLead": "Short final-offer lead line",
       "items": [{ "item": "...", "elsewhere": "[What others charge]" }],
-      "elsewhereTotal": "[What others charge]",
+      "elsewhereTotal": "[Total value]",
       "yourPrice": "[Your price]"
     },
     "features": {
@@ -366,7 +368,7 @@ Every `ca-*` own quote and external link must record both a public `url` and a `
   }
   ```
   `landing.html` renders the major beats in exact order (`headline`, `opener`, `cost`, `market-gap`, `better-way`, `clarity`, `benefits`, `offer-1`, `features`, `plan`, `offer-2`, `guarantee`, optional `urgency`, `faq`, `letter`, `offer-final`), marked with invisible `data-beat="<id>"` attributes, with at least 3 `"YES! I want my ..."` buttons, `[TESTIMONIAL]`, `[IMAGE]`, `[DEMONSTRATION VIDEO]`/`[IMAGE]`, and `[TESTIMONIAL SECTION]` placeholders, and `<form method="post">` (no `action`) with `connectNote` inside an HTML comment only. `landing.html` shows NO framework-label headings, NO platform/source tags, NO quote IDs, NO `"Confirm before publishing"` text, NO visible `"Before you publish"` box, and NO em-dashes or en-dashes used as dashes. Outside `[TESTIMONIAL]`/`[TESTIMONIAL SECTION]` placeholders, never use `"testimonial"`, `"testimonials"`, `"our customers"`, or `"reviews"`. Every quoted phrase in a paragraph must appear verbatim in its `quoteRefs` (buyer or prospect voice), and unstated prices, guarantees, results, and names use short inline bracket placeholders listed in `beforePublish`.
-  The rendered `copy-landing.html` page links directly to `landing.html` and shows ONE short `"Before you publish"` checklist plus `"Paragraph-to-quote traceability"` (every cited paragraph with clickable quote pills); the sidebar has a single `"Sales page"` link under Marketing Copy with no outline sub-links. `landing.html` is standalone with inline CSS, zero scripts, zero external requests, and no footer credit.
+  The rendered `copy-landing.html` page links directly to `landing.html` and shows ONE short `"Before you publish"` checklist plus `"Paragraph-to-quote traceability"` (every paragraph, with clickable quote pills for backed paragraphs and `"No buyer quote: your claim, confirm it"` for unbacked ones); the sidebar has a single `"Sales page"` link under Marketing Copy with no outline sub-links. `landing.html` is standalone with inline CSS, zero scripts, zero external requests, and no footer credit.
 - **`mc-posts`**: a top-level `"posts"` array of exactly 7 posts: one per `POST_FORMATS` entry plus a second `seven-question` post on a different myth. Each post is `{ "format": "<id>", "title": "...", "outline": [7 strings] (seven-question only; the 4th is a two-line objection and `Yea but` reply), "parts": [{ "part": "<id>", "text": "..." }], "quoteRefs": [...], "flag": "..." }`, with `parts` in the format's exact order. Posts follow the voice checklist in `../marketing/method.md` (no em-dashes, no AI tells, at most 1 emoji and 3 end-of-post hashtags, no paragraph over 2 sentences, Unicode bold only on the hook and one other line), and the owner's own qualifications and stories carry `[Confirm before publishing: ...]` unless stated. `quoteRefs` is non-empty in map mode.
 - **`mc-emails`**: `cards` block with 3 to 5 items titled `"Email N: <subject>"`, `tag` set to a `STAGES` name, `meta` holding the single CTA line. The first email is tagged `"Problem Aware"`, the last is tagged `"Offer Aware"`, and stages never go backwards.
 

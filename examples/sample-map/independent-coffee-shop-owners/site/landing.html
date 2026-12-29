@@ -20,8 +20,14 @@ h2{font-family:var(--display);font-size:clamp(22px,3.6vw,28px);line-height:1.25;
 h3{font-size:18px;line-height:1.4;margin:0 0 6px;overflow-wrap:anywhere}
 p{margin:0 0 18px;overflow-wrap:anywhere}
 .beat{margin:0}
-.pull-quote{margin:24px 0;padding:4px 0 4px 18px;border-left:3px solid var(--lime);font-size:19px;line-height:1.55;color:var(--ink)}
+.pull-quote{margin:24px 0;padding:4px 0 4px 18px;border-left:3px solid var(--lime)}
+.pull-quote blockquote{margin:0;font-size:19px;line-height:1.55;color:var(--ink)}
+.pull-quote figcaption{margin:6px 0 0;font-size:14px;color:var(--muted)}
 .placeholder{margin:24px 0;padding:10px 14px;border-left:3px dashed var(--line);color:var(--muted);font-size:14px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.offer-name,.offer-lead,.lead-in{font-family:var(--display);font-size:21px;line-height:1.3;margin:28px 0 10px;overflow-wrap:anywhere}
+.offer-stack .offer-lead{margin-top:0}
+.recap-items{font-size:16px;color:var(--ink-2);margin:0 0 14px}
+.faq-q{font-size:18px;line-height:1.4;margin:0 0 6px;overflow-wrap:anywhere}
 .tagline{font-size:20px;font-weight:600;color:var(--ink-2);margin-bottom:14px}
 .perfect-for{margin-top:10px}
 .imagine-line{margin:0 0 14px}
@@ -61,9 +67,11 @@ form{display:grid;gap:14px;margin-top:12px}
 <p>[Owner result]</p>
 <p>You did not open a coffee shop to spend your evenings hunched over spreadsheets after close. You opened it for the regulars and the craft. As one shop owner put it: &quot;I love creating fun little drinks. I love baking sweet treats. I love hosting.&quot;</p>
 <p>Then the week gets away from you. Suddenly you wear every hat in the building: &quot;owner, janitor, bookkeeper, marketer, barista&quot;. By Friday night, &quot;The inventory. The employee schedule. Roasting. All of it was just tiring.&quot; And the heaviest part is not knowing where the money really stands. Another owner said it plainly: &quot;Some months I&#39;d be swarmed, others I&#39;d be struggling to pay myself.&quot;</p>
+<p>Other shop owners describe the moment they finally saw the numbers had fallen behind:</p>
+<figure class="pull-quote"><blockquote>By the fall I could see the numbers weren&#39;t picking up where they needed to. So, my wife and I got off our payroll.</blockquote><figcaption>A coffee shop owner</figcaption></figure>
+<p>And even when the shop stays open, the schedule splits the people who built it:</p>
+<figure class="pull-quote"><blockquote>Wife works in the evening. Husband in the morning. When is family time?</blockquote><figcaption>A coffee shop owner</figcaption></figure>
 <p>What you really want is simple. You want to open the front door knowing the shop is healthy, make the drinks you love, and go home to an evening that actually belongs to your family.</p>
-<blockquote class="pull-quote">By the fall I could see the numbers weren&#39;t picking up where they needed to. So, my wife and I got off our payroll.</blockquote>
-<blockquote class="pull-quote">Wife works in the evening. Husband in the morning. When is family time?</blockquote>
 </div>
 <p class="placeholder" data-placeholder="TESTIMONIAL">[TESTIMONIAL]</p>
 <div class="beat" data-beat="cost">
@@ -80,13 +88,13 @@ form{display:grid;gap:14px;margin-top:12px}
 </div>
 <div class="beat" data-beat="better-way">
 <h2>There&#39;s a better way.</h2>
-<p>Unlike reports you have to decode or year-end summaries that show up months after a slow stretch began, The Monday note reads the POS and payroll you already use, read-only, and sends you one plain-words note every Monday morning. Three clear answers: is the shop OK, did last week cover your own pay, and the one thing to watch this week.</p>
+<p>Unlike reports you have to decode or year-end summaries that show up months after a slow stretch began, the Monday note reads the POS and payroll you already use, read-only, and sends you one plain-words note every Monday morning. Three clear answers: is the shop OK, did last week cover your own pay, and the one thing to watch this week.</p>
 <p class="imagine-line">Imagine closing the shop and actually going home, with no spreadsheets waiting on the kitchen table.</p>
 <p class="imagine-line">Imagine seeing a slow stretch early enough to adjust hours and orders, instead of saying &quot;I knew the winter months would be slow, but I didn&#39;t realize how slow.&quot;</p>
 <p class="imagine-line">Imagine opening the door on Monday morning knowing the shop covered payroll, the bills, and you.</p>
 </div>
 <div class="beat" data-beat="clarity">
-<h2>The Monday note</h2>
+<p class="offer-name"><strong>The Monday note</strong></p>
 <p class="tagline">Know every Monday whether your shop is OK and can pay you.</p>
 <p>The Monday note is a plain-words weekly check built for independent coffee shop owners who want to know the shop is paying them without becoming the bookkeeper.</p>
 <p class="perfect-for"><strong>Perfect for</strong> one-shop coffee owners, owners who do the books after close, and anyone heading into a slow season.</p>
@@ -102,11 +110,11 @@ form{display:grid;gap:14px;margin-top:12px}
 <div class="beat" data-beat="offer-1">
 <p class="placeholder" data-placeholder="IMAGE">[IMAGE]</p>
 <div class="offer-stack">
-<h2>Everything in The Monday note</h2>
+<p class="offer-lead"><strong>Everything in The Monday note</strong></p>
 <table class="stack"><thead><tr><th scope="col">Included</th><th scope="col">What others charge</th></tr></thead><tbody><tr><td>The weekly is-the-shop-OK answer</td><td class="price">[What others charge]</td></tr>
 <tr><td>The pay-yourself line after payroll and bills</td><td class="price">[What others charge]</td></tr>
 <tr><td>The one thing to watch this week</td><td class="price">[What others charge]</td></tr></tbody></table>
-<p class="stack-line"><span>What others charge</span> <span>[What others charge]</span></p>
+<p class="stack-line"><span>Total value</span> <span>[Total value]</span></p>
 <p class="stack-line stack-yours"><span>Your price</span> <span>[Your price]</span></p>
 <p class="cta-row"><a class="btn" href="#get-started">YES! I want my Monday note</a></p>
 </div>
@@ -120,18 +128,15 @@ form{display:grid;gap:14px;margin-top:12px}
 <p>At the end of each week you&#39;ll have one plain answer about where your shop stands.</p>
 </div>
 <div class="beat" data-beat="plan">
-<h2>Here is how it works</h2>
+<p class="lead-in"><strong>Here is how it works</strong></p>
 <ol class="plan-steps"><li><strong>Step 1:</strong> Fill out the short form below and tell us which POS and payroll you use.</li>
-<li><strong>Step 2:</strong> Connect your tools read-only on one short setup call, with nothing new for your baristas to touch.</li>
+<li><strong>Step 2:</strong> Connect your tools read-only ([Your setup step]), with nothing new for your baristas to touch.</li>
 <li><strong>Step 3:</strong> Read your first Monday note with your morning coffee.</li></ol>
 </div>
 <div class="beat" data-beat="offer-2">
-<div class="offer-stack">
-<h2>Everything in The Monday note</h2>
-<table class="stack"><thead><tr><th scope="col">Included</th><th scope="col">What others charge</th></tr></thead><tbody><tr><td>The weekly is-the-shop-OK answer</td><td class="price">[What others charge]</td></tr>
-<tr><td>The pay-yourself line after payroll and bills</td><td class="price">[What others charge]</td></tr>
-<tr><td>The one thing to watch this week</td><td class="price">[What others charge]</td></tr></tbody></table>
-<p class="stack-line"><span>What others charge</span> <span>[What others charge]</span></p>
+<div class="offer-stack offer-recap">
+<p class="offer-lead"><strong>Ready to stop finding out months too late?</strong></p>
+<p class="recap-items">The weekly is-the-shop-OK answer · The pay-yourself line after payroll and bills · The one thing to watch this week</p>
 <p class="stack-line stack-yours"><span>Your price</span> <span>[Your price]</span></p>
 <p class="cta-row"><a class="btn" href="#get-started">YES! I want my Monday note</a></p>
 </div>
@@ -146,19 +151,19 @@ form{display:grid;gap:14px;margin-top:12px}
 <div class="beat" data-beat="faq">
 <h2>Common questions</h2>
 <div class="faq-item">
-  <h3>My accountant already does my books.</h3>
+  <p class="faq-q"><strong>My accountant already does my books.</strong></p>
   <p>Keep your accountant. The Monday note is not bookkeeping or tax filing. It is a weekly early read so the slow season and the year-end file hold no surprises.</p>
 </div>
 <div class="faq-item">
-  <h3>My POS already has reports.</h3>
+  <p class="faq-q"><strong>My POS already has reports.</strong></p>
   <p>Your POS is great at recording sales. The note answers the question it does not: after payroll and this week&#39;s bills, was there money left for you? In plain words, not a chart where &quot;you are supposed to infer or intuit what the smaller lines are.&quot;</p>
 </div>
 <div class="faq-item">
-  <h3>Isn&#39;t this built for restaurant groups?</h3>
-  <p>No. It is built for one independent coffee shop and the tools it already uses. There is no multi-location dashboard and no long sales demo to sit through.</p>
+  <p class="faq-q"><strong>Isn&#39;t this built for restaurant groups?</strong></p>
+  <p>No. It is built for one independent coffee shop and the tools it already uses, giving you one plain weekly note instead of restaurant-group software. [Your onboarding process]</p>
 </div>
 <div class="faq-item">
-  <h3>Will this slow down our counter or lock me in?</h3>
+  <p class="faq-q"><strong>Will this slow down our counter or lock me in?</strong></p>
   <p>There is no app at the counter, and nothing on the iPad to break when &quot;the POS system wasn&#39;t ready to operate on the updated version.&quot; It connects read-only in the background. [Your contract terms]</p>
 </div>
 </div>
@@ -166,17 +171,13 @@ form{display:grid;gap:14px;margin-top:12px}
 <p class="from-desk">From the desk of [Your name], [Your city]</p>
 <p>You did not open your coffee shop to become a bookkeeper. You opened it for the coffee, the regulars, and the little drinks you love making.</p>
 <p>Every month the numbers show up late is another month the shop can quietly stop paying you. The slow season does not wait for year end.</p>
-<p>If you are ready to know where you stand every Monday morning, the form below takes a minute.</p>
+<p>If you are ready to know where you stand every Monday morning, send us your shop details below.</p>
 <p class="signoff">[Your name], [Your title]</p>
 </div>
 <p class="placeholder" data-placeholder="TESTIMONIAL SECTION">[TESTIMONIAL SECTION]</p>
 <div class="beat" data-beat="offer-final">
-<div class="offer-stack">
-<h2>Everything in The Monday note</h2>
-<table class="stack"><thead><tr><th scope="col">Included</th><th scope="col">What others charge</th></tr></thead><tbody><tr><td>The weekly is-the-shop-OK answer</td><td class="price">[What others charge]</td></tr>
-<tr><td>The pay-yourself line after payroll and bills</td><td class="price">[What others charge]</td></tr>
-<tr><td>The one thing to watch this week</td><td class="price">[What others charge]</td></tr></tbody></table>
-<p class="stack-line"><span>What others charge</span> <span>[What others charge]</span></p>
+<div class="offer-stack offer-recap">
+<p class="offer-lead"><strong>Start your Monday note below.</strong></p>
 <p class="stack-line stack-yours"><span>Your price</span> <span>[Your price]</span></p>
 <div id="get-started">
   <!-- HOW TO CONNECT THIS FORM: Connect this form before publishing: set the form action attribute to your form handler or email tool, send one test submission, and replace the fictional business name. -->
