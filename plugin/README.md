@@ -18,6 +18,7 @@ No account, no sign-in, no server, no tracking. Everything stays in your project
 | Area | Built by | What you get |
 |---|---|---|
 | **Overview** | Both commands | One-line takeaway for each area and links to every page (`index.html`). |
+| **Customer avatar** (1 page, right under Overview) | `/empathy-map` | The full buyer portrait (`avatar.html`): demographics, geographics, psychographics, likely DISC personality and how they talk and decide, the money picture (gross, after payroll or tax, after bills, where the money sits, typical budget), who else decides, likely objections and trust walls, A to B, buying behaviour, trusted alternatives, media and channels, a day in the life, and an industry avatar for business buyers. Every trait cites quotes or public data, or is marked as an estimate or inference. `/practice` draws its personas from it. |
 | **BUYER'S JOURNEY** (14 pages) | `/empathy-map` | Audience profile (demographic, geographic, psychographic, financial), surface desire, who they want to become, the transformation, the obstacle, how it feels and how long stuck, why now, cost of inaction (6 months and 6 years), current spend, what they love, what they hate, market gap, what they actually want, and our USP. |
 | **COMPETITIVE ANALYSIS** (8 pages) | `/empathy-map` | Real competitors and how they answer the Buyer's Journey, social posts by awareness stage, hooks and angles, verbatim paid ad words by stage, competitor offers, step-by-step mapped funnels (Ad → Page → Opt-in → Follow-up → Offer), scroll-stopping media (described and linked, never re-hosted), and distribution channels. |
 | **OFFER** (3 pages) | `/marketing` | Core offer statement (offer, mechanism, how it works) + Big Domino belief statement; Headline Generator variables, 8–10 headlines across hot/warm/cold audiences, benefits, and friend-text CTAs; and a 3-message offer drop (offer drop, under-5-minute value drop, and yes/no qualification question). |
@@ -49,7 +50,7 @@ claude plugin install praxeic-marketing@praxeic
 
 #### Community, review, and ad-library sites
 
-For human-facing community, review, and ad-library sites (such as Reddit, Meta Ad Library, Trustpilot, G2, Capterra, and public social feeds), which often block plain web fetching, research uses your host's real browser or visual browsing capability like a human reader—signed out and read-only—instead of programmatic fetching or requiring a browser extension. The same guardrails apply in the browser: public pages only, no sign-in, never solving CAPTCHAs, never submitting forms or posting. If no browser capability is available, blocked sites are skipped and listed in the map's gaps, and you can open the public page yourself and paste quotes (kept verbatim and marked as user-pasted).
+When a website rejects automated collection (a 403 or 429, a bot wall or "verify you are human" page, a login wall, an empty or truncated page, or text without the expected content), research switches to your real browser, such as Chrome or Safari, through whatever browser-control tool your AI app has, and reads the page the way a person would: it waits for the page to load, scrolls, expands "read more", copies the words verbatim, and goes at a human pace. It never solves CAPTCHAs, gets around paywalls or bot checks, logs in as you, submits forms or posts; if a page needs your login, it asks you to sign in yourself first. Quotes read this way are marked `via browser` and counted in the report. If no browser-control tool is available, it tells you which pages were blocked and asks whether you can turn one on; otherwise those pages are skipped and listed in the map's gaps, and you can open a page yourself and paste quotes (kept verbatim and marked as user-pasted). The full rule is in `skills/empathy-map/browser-fallback.md`.
 
 ### ChatGPT / Codex
 
@@ -116,7 +117,7 @@ Every persona is built from your saved map: their own phrases, what they want an
 ```
 empathy-map/independent-coffee-shop-owners/
   README.md                 overview of the map, business, offer, and honesty notes
-  BUYERS-JOURNEY.md         plain-text mirror of all 14 Buyer's Journey pages
+  BUYERS-JOURNEY.md         plain-text mirror of the Customer avatar and all 14 Buyer's Journey pages
   COMPETITIVE-ANALYSIS.md   plain-text mirror of all 8 Competitive Analysis pages
   OFFER.md                  plain-text mirror of all 3 Offer pages (written by /marketing)
   MARKETING-COPY.md         plain-text mirror of all 9 Marketing Copy pages (written by /marketing)
@@ -134,7 +135,7 @@ empathy-map/independent-coffee-shop-owners/
 - **Sales page framework:** `landing.html` follows the Perfect Product Descriptions order (Byrdziak Media), from headline through value stacks, guarantee, FAQ and closing letter.
 - **No invented promises:** any guarantee, trial, price, timeframe, contract term, feature, or policy you didn't state shows up as a highlighted **Confirm before publishing** suggestion on the site, in `OFFER.md` / `MARKETING-COPY.md`, and in `landing.html`, never as fact.
 - **Counts that match:** quote counts in page notes are written after the live re-check, from what survived it.
-- **Public-only browser guardrails:** for public community, review, and ad-library sites that block plain fetching, research uses your host's real browser or visual browsing capability like a human reader under strict rules—public pages only, no logins, no CAPTCHA solving, never submitting forms or opt-ins, no posting or messaging, slow pace, and competitor media described and linked (never downloaded or re-hosted).
+- **Browser fallback with guardrails:** when a site blocks automated collection, research reads it in your real browser like a person would (slow pace, read only, no CAPTCHA, paywall or bot-check workarounds, never logging in as you, no forms or posting), and competitor media is described and linked (never downloaded or re-hosted).
 - **Honest gaps and flags:** inferences, estimates, interview answers, and missing/blocked steps are explicitly flagged; zero-ad competitors and login walls are recorded honestly; no stats, testimonials, or results are ever invented.
 
 ## What's inside

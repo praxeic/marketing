@@ -8,7 +8,7 @@ Work through the map in this order. For every trait, note the page and quote ID 
 
 | Persona trait | Read these pages | What to take |
 |---|---|---|
-| Who they are | `bj-01` | Role, situation, region, and money pressure. Pick one realistic version of the profile, not an average of everyone. |
+| Who they are | `av-01` (Customer avatar) when present, then `bj-01` | Role, situation, region, money pressure, how they talk and decide (`How they talk and decide`), and a day in their life. Pick one realistic version of the profile, not an average of everyone. |
 | Their words | every `bj-*` quote, plus audience comments on `ca-*` pages | 10 to 20 short phrases, verbatim, that this customer would naturally say: how they name the problem, what they call the people they buy from, how they swear off a bad experience. |
 | What they say they want | `bj-02` | The surface ask, in their words. This is what they say first when asked. |
 | What they really want and why it matters | `bj-03`, `bj-04`, `bj-13` | Who they want to become, the change they want, and what it would mean to them. They do not say this to a stranger; it comes out only when trust is earned. |
@@ -38,6 +38,21 @@ The map tells you what this audience thinks. It does not tell you which one of t
 
 Make each pick below at random, never by what would be easiest or most interesting for the user. When you can run a command, roll with one, for example `python3 -c "import random; print(random.randint(1, 4))"` (or the same with `node -e`). When you cannot, read the Persona sections of earlier `practice/*/REPORT.md` files and pick a combination that differs from the last one. Never reuse the exact combination of personality, money situation, and decision setup from the previous session.
 
+### Odds from the Customer avatar (read this first)
+
+When `site/data/av-01.js` exists and parses, every roll below draws from its researched odds instead of an even split. Weight each option by its `likelihood`: `high` = 3, `medium` = 2, `low` = 1, and an item flagged `unproven` = 1. Roll with weights, for example `python3 -c "import random; print(random.choices(['D','I','S','C'], weights=[3,1,2,2])[0])"`. Where to read each roll:
+
+| Roll | Avatar section (`blocks` heading) |
+|---|---|
+| 1 Personality | `Personality (DISC)` (tags `D`, `I`, `S`, `C`) |
+| 2 Money and time | `Money situation`, `Time situation`; the three private numbers stay consistent with `Financial picture`; money sources: pick 1 to 3 from `Where the money sits` by weight, without repeats |
+| 3 Who decides | `Who else decides` (its tags are the Roll 3 options) |
+| 4 Trust walls | `Likely trust walls`: pick 2 or 3 by weight, without repeats |
+| 5 Buying gap | `A to B`, `Confidence doing it alone` in `Psychographics`, and `Current alternatives they trust` for the other solutions they believe in |
+| 6 Hidden objections | `Likely objections` by weight, then the always-add rules below (`buried` adds Time, shared authority adds Decision power, any standing wall keeps Trust live) |
+
+The avatar's own figures are research estimates; the persona's numbers are still role-play inventions shaped by them. A weighted roll is still a roll: never pick the most likely option every time, and the rule against repeating the previous session's combination still holds. When there is no avatar, or a section is missing or can't be read, use the even rolls below for that roll and note "no avatar odds for <roll>" in the improvisation notes.
+
 Then pick an invented first name and a gender at random. Prospects are not all men and not all married.
 
 When the map's audience is households rather than business owners (homeowners, parents, individuals), use the same rolls in household terms: the gross is their gross pay, what is left is take-home after tax and then after the household bills, and the people who decide with them are a spouse, partner, parent, or whoever shares the money.
@@ -60,7 +75,7 @@ Pick one money situation, then one time situation (they are separate; low money 
 - **Money:** `struggling` (little or nothing left after payroll and bills; covering their own bills is tight), `tight` (something left most months, nothing to spare), `comfortable` (real money left over, no pressing money pain), or `wealthy` (makes a lot and says so).
 - **Time:** `buried` (works in the business all day, every interruption hurts), `stretched` (busy but can make an hour), or `has room` (can give time to things that matter).
 
-For the money situation, write three private numbers, invented for the role-play and kept consistent with `bj-01` Financial and with the industry: the **gross** they will quote first (monthly revenue, said proudly and a bit inflated), what is **left after payroll**, and what is **left after all the bills**. For `struggling` and `tight` the last number is thin or close to nothing. For `comfortable` and `wealthy` it is real. Then write their hidden **money sources**: 1 to 3 places money could come from if they wanted something badly, each with a rough amount: cash in the bank, money earmarked for rent or payroll, a credit card, a 401(k), a home equity line, or a loan they have never considered. `struggling` and `tight` prospects have thin or earmarked cash, and usually a card, a retirement account, or a credit line they are not thinking about. These numbers are role-play inventions: list them in the improvisation notes and never present them as research.
+For the money situation, write three private numbers, invented for the role-play and kept consistent with the avatar's `Financial picture` (or `bj-01` Financial when there is no avatar) and with the industry: the **gross** they will quote first (monthly revenue, said proudly and a bit inflated), what is **left after payroll**, and what is **left after all the bills**. For `struggling` and `tight` the last number is thin or close to nothing. For `comfortable` and `wealthy` it is real. Then write their hidden **money sources**: 1 to 3 places money could come from if they wanted something badly, each with a rough amount: cash in the bank, money earmarked for rent or payroll, a credit card, a 401(k), a home equity line, or a loan they have never considered. `struggling` and `tight` prospects have thin or earmarked cash, and usually a card, a retirement account, or a credit line they are not thinking about. These numbers are role-play inventions: list them in the improvisation notes and never present them as research.
 
 ### Roll 3: Who decides
 
@@ -203,7 +218,7 @@ The customer agreed to be interviewed and wants to help. Answer honestly and ful
 Real conversations need small details the map does not hold: a first name, what they were doing, a one-off reaction. Keep these:
 
 - **Small, ordinary, and consistent** with the map. Never contradict a quote.
-- **No research numbers.** Never invent statistics, market figures, competitor prices, or results. The persona's own business numbers from Roll 2 are the one exception: they are role-play inventions, consistent with `bj-01`, and listed in the improvisation notes.
+- **No research numbers.** Never invent statistics, market figures, competitor prices, or results. The persona's own business numbers from Roll 2 are the one exception: they are role-play inventions, consistent with `av-01` (or `bj-01`), and listed in the improvisation notes.
 - **Tracked.** Keep a private list of every improvised detail, the whole generated layer, and which page lacked the evidence. Share it after the session, never during it.
 
 ## Part 6: Cards
