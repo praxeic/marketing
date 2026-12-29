@@ -241,7 +241,7 @@ _What do they think and need at each of the five stages?_
 
 ### Offer Aware
 
-- **Mindset:** They like the idea but worry about another app breaking the counter, handing over access, or getting locked into a contract. [inference] (cites bj-11 Q06, bj-11 Q14, bj-11 Q01)
+- **Mindset:** They like the idea but worry about another app breaking the counter, handing over access, or getting stuck with terms they did not choose. [inference] (cites bj-11 Q06, bj-11 Q14, bj-11 Q01)
 - **Info they need:** Read-only, nothing changes at the counter. [Confirm before publishing: free setup, a four-week trial, and they can walk away anytime.] [inference] (cites bj-11 Q07)
 - **Content to create:** What happens after you say yes: the setup call, the first Monday note, and how to stop it. [inference] (cites bj-11 Q04)
 - **Content to test:** Friend-text CTA: Want me to send you this Monday's note for your shop? Just reply yes. [inference]

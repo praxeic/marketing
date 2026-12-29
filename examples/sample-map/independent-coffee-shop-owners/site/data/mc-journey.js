@@ -284,7 +284,7 @@ EmpathyMap.page({
       "items": [
         {
           "label": "Mindset",
-          "text": "They like the idea but worry about another app breaking the counter, handing over access, or getting locked into a contract.",
+          "text": "They like the idea but worry about another app breaking the counter, handing over access, or getting stuck with terms they did not choose.",
           "flag": "inference",
           "quoteRefs": [
             "bj-11 Q06",
