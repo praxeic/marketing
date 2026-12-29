@@ -257,7 +257,7 @@ class Spec {
   // Shells load only the shared script; site.js adds Spec.DATA_FILES and every page's data file itself.
   static expectedScripts() { return ['assets/site.js']; }
   static allDataFiles() { return [...Spec.DATA_FILES, ...Spec.contentPages().map((p) => p.dataFile)]; }
-  static commandFor(area) { return (area === 'av' || area === 'bj' || area === 'ca') ? '/empathy-map' : '/marketing'; }
+  static commandFor(area) { return (area === 'av' || area === 'bj' || area === 'ca') ? '/marketing-research' : '/marketing'; }
 }
 
 class Report {
@@ -477,15 +477,15 @@ class ManifestChecks {
 }
 
 class SkillChecks {
-  static EXPECTED = ['empathy-map', 'empathy-map-ask', 'marketing', 'practice'];
+  static EXPECTED = ['marketing', 'marketing-research', 'marketing-copy', 'practice', 'practice-customer', 'practice-cold-call', 'practice-sales-call'];
   static URL = /(https?:\/\/|\bwww\.|\b[a-z0-9-]+\.(com|io|net|org|ai|app|dev)\b)/i;
   static PROMO = /(praxeic|free-ai-employee|utm_|ai employee|sign up|subscribe|discount|pricing plan|upgrade|\bsulla\b)/i;
   static SKILLS = 'plugin/skills';
-  static BROWSER_FALLBACK = 'empathy-map/browser-fallback.md';
-  static OWNER_INTERVIEW = 'empathy-map/owner-interview.md';
-  static OWNER_FILES = ['empathy-map/SKILL.md', 'marketing/SKILL.md', 'practice/SKILL.md', 'empathy-map-ask/SKILL.md'];
+  static BROWSER_FALLBACK = 'marketing-research/browser-fallback.md';
+  static OWNER_INTERVIEW = 'marketing-research/owner-interview.md';
+  static OWNER_FILES = ['marketing-research/SKILL.md', 'marketing/SKILL.md', 'marketing-copy/SKILL.md', 'practice/persona.md'];
   static OPENING = "Awesome. I'm going to do a deep dive on your target audience and your industry to find out exactly what drives your customers. But first I need to interview you as the business owner so I know my research is accurate. Ready for a quick interview?";
-  static RESEARCH_FILES = ['empathy-map/SKILL.md', 'empathy-map/method.md', 'empathy-map/competitive.md', 'empathy-map-ask/SKILL.md', 'marketing/SKILL.md', 'marketing/social.md'];
+  static RESEARCH_FILES = ['marketing-research/SKILL.md', 'marketing-research/method.md', 'marketing-research/competitive.md', 'marketing-copy/SKILL.md', 'marketing/SKILL.md', 'marketing/social.md'];
   constructor(repo, report) { this.repo = repo; this.report = report; }
 
   /** Packed template files hold the site's own code (including the footer credit), checked as the template instead. */
@@ -508,7 +508,7 @@ class SkillChecks {
     this.ownerInterview();
   }
 
-  /** One shared owner-interview rule: the exact opening, the 7 questions in order, every skill that starts or reads a map points to it, and no quick mode survives. */
+  /** One shared owner-interview rule: the exact opening, the 7 questions in order, every map-reading skill or persona rule points to it, and no quick interview mode survives. */
   ownerInterview() {
     const r = this.report, S = SkillChecks.SKILLS, shared = `${S}/${SkillChecks.OWNER_INTERVIEW}`;
     if (!r.check(this.repo.exists(shared), `${shared} must exist (the shared owner-interview rule)`)) return;
@@ -567,6 +567,50 @@ class SkillChecks {
   }
 }
 
+/** No retired slash commands or old skill names may ship; saved user data paths stay named empathy-map/. */
+class LegacyCommandChecks {
+  static ROOTS = ['plugin', 'examples', '.claude-plugin', '.agents'];
+  static EXPLICIT = ['README.md', 'docs/GUIDE.md', 'docs/LISTING-PLACEHOLDERS.md'];
+  static CHANGELOG = 'plugin/CHANGELOG.md';
+  static ALLOWED_CHANGELOG_LINE = '- Renamed: `/empathy-map` -> `/marketing-research`, `/empathy-map-ask` -> `/marketing-copy`; practice modes are now `/practice-customer`, `/practice-cold-call`, `/practice-sales-call` with `/practice` as router.';
+  static IMAGES = new Set(['.png', '.jpg', '.jpeg', '.gif', '.webp', '.ico']);
+
+  constructor(repo, report) { this.repo = repo; this.report = report; }
+
+  files() {
+    return [...new Set([
+      ...LegacyCommandChecks.ROOTS.flatMap((root) => this.repo.files(root)),
+      ...LegacyCommandChecks.EXPLICIT.filter((file) => this.repo.exists(file))
+    ])].sort();
+  }
+
+  /** Returns old command/skill names, while allowing empathy-map/<slug>/ data paths. */
+  legacyNames(line) {
+    const names = [];
+    const pattern = /\bempathy-map(?:-ask)?\b/g;
+    for (const match of line.matchAll(pattern)) {
+      const name = match[0], end = match.index + name.length;
+      const dataPath = name === 'empathy-map' && line[end] === '/' && line[match.index - 1] !== '/';
+      if (!dataPath) names.push(name);
+    }
+    return names;
+  }
+
+  run() {
+    for (const file of this.files()) {
+      const ext = file.slice(file.lastIndexOf('.')).toLowerCase();
+      if (LegacyCommandChecks.IMAGES.has(ext)) continue;
+      const lines = this.repo.read(file).split('\n');
+      lines.forEach((line, i) => {
+        if (file === LegacyCommandChecks.CHANGELOG && line === LegacyCommandChecks.ALLOWED_CHANGELOG_LINE) return;
+        for (const name of this.legacyNames(line)) {
+          this.report.check(false, `${file}:${i + 1} names retired command or skill "${name}"`);
+        }
+      });
+    }
+  }
+}
+
 /** Every file in plugin/ passes the directory's allowed-file rules (scripts/audit-plugin-files.mjs). */
 class PluginFileChecks {
   constructor(repo, report) { this.repo = repo; this.report = report; }
@@ -580,8 +624,8 @@ class PluginFileChecks {
 
 /** The packed Markdown matches template-src/, and the unpacker shipped in SKILL.md rebuilds template-src/ byte for byte. */
 class PackRoundTripChecks {
-  static SKILL = 'plugin/skills/empathy-map/SKILL.md';
-  static SKILL_DIR = 'plugin/skills/empathy-map';
+  static SKILL = 'plugin/skills/marketing-research/SKILL.md';
+  static SKILL_DIR = 'plugin/skills/marketing-research';
   static UNPACKERS = [
     { info: 'js', file: 'unpack.mjs', command: () => process.execPath },
     { info: 'python', file: 'unpack.py', command: () => 'python3' }
@@ -4434,6 +4478,7 @@ class Validator {
   run() {
     new ManifestChecks(this.repo, this.report).run();
     new SkillChecks(this.repo, this.report).run();
+    new LegacyCommandChecks(this.repo, this.report).run();
     new PluginFileChecks(this.repo, this.report).run();
     new PackRoundTripChecks(this.repo, this.report).run();
     new TemplateChecks(this.repo, this.report).run();

@@ -1,16 +1,16 @@
 ---
-name: empathy-map-ask
-description: "Use a saved empathy map and competitive analysis to answer customer questions, write marketing copy in the customer's own words, or check existing copy against the research. Reads the Buyer's Journey (data/bj-*.js) and Competitive Analysis (data/ca-*.js) pages and cites exact verbatim quotes behind every point. Use when someone asks a question about their customer or competitors, asks to write an ad, headline, email, or script, or asks \"does this sound like my customer?\" when a map exists in the project."
+name: marketing-copy
+description: "Write or check marketing copy for any channel—ads, emails, headlines, posts, and page sections—using saved customer research. Cite verbatim research behind claims and never invent promises. Use for a new piece of copy, revisions, or a copy check."
 ---
 
-# Empathy Map: ask, write, or check copy from the map
+# Marketing Copy: write or check copy from saved research
 
-You answer questions, write copy, or review copy using an empathy map the user already saved with `/empathy-map`. The saved map is the evidence. Do not run new web research here unless the user asks for it. When you do and a fetch is blocked or returns the wrong content, follow `../empathy-map/browser-fallback.md`.
+You answer questions, write copy, or review copy using an empathy map the user already saved with `/marketing-research`. The saved map is the evidence. Do not run new web research here unless the user asks for it. When you do and a fetch is blocked or returns the wrong content, follow `../marketing-research/browser-fallback.md`.
 
 ## Find and read the map
 
 1. Look for `empathy-map/*/site/data/map.js` (or `empathy-map/*/README.md`) in the current project folder.
-2. If there is more than one map folder, list them and ask which audience to use. If none exists, say so and offer to build one with `/empathy-map`, which starts with the owner interview.
+2. If there is more than one map folder, list them and ask which audience to use. If none exists, say so and offer to build one with `/marketing-research`, which starts with the owner interview.
 3. Read `site/data/map.js` (and `README.md` if present) first so you know the audience, business, industry, offer, area takeaways, and gaps.
 4. Read the data files the user's request needs:
    - **Customer avatar (`site/data/av-01.js`, the first section of `BUYERS-JOURNEY.md`):** the full buyer portrait: profile, DISC personality, money, who else decides, likely objections and trust walls, buying behaviour, channels, and the industry avatar for business buyers. Its likelihoods and many of its fields are flagged `inference` or `estimate`; say so when you use them.
@@ -23,9 +23,9 @@ You answer questions, write copy, or review copy using an empathy map the user a
      - `data/ca-01.js` — Real competitors and how they answer the Buyer's Journey
      - `data/ca-02.js`, `data/ca-03.js`, `data/ca-04.js`, `data/ca-07.js` — Social by stage, hooks and angles, paid ad words by awareness stage, and scroll-stopping media
      - `data/ca-05.js`, `data/ca-06.js`, `data/ca-08.js` — Competitor offers, mapped funnels, and distribution channels
-   - **The owner interview (`site/data/owner.js`, mirrored in `OWNER.md`) and each page's three perspectives (`ownerView`, `competitorView`, `confirmation` on `av-01` and `bj-*`; see `../empathy-map/owner-interview.md`):** what the owner said, how competitors frame each question, and where the two match or miss what the audience says. The owner's answers are their view, never evidence: label them "you said" and never cite them as a quote.
+   - **The owner interview (`site/data/owner.js`, mirrored in `OWNER.md`) and each page's three perspectives (`ownerView`, `competitorView`, `confirmation` on `av-01` and `bj-*`; see `../marketing-research/owner-interview.md`):** what the owner said, how competitors frame each question, and where the two match or miss what the audience says. The owner's answers are their view, never evidence: label them "you said" and never cite them as a quote.
    - **Offer and Marketing Copy (`site/data/of-*.js`, `site/data/mc-*.js`), if present:** read them when checking consistency with the user's existing offer or copy, while keeping customer claims anchored in `bj-*` and `ca-*` quotes.
-   - **Older v0.2 maps:** if a folder has `site/data/00.js`..`09.js` and no `data/bj-01.js`, read those legacy files (using their quote IDs) and mention that `/empathy-map` can migrate the folder to the v0.3 four-area layout.
+   - **Older v0.2 maps:** if a folder has `site/data/00.js`..`09.js` and no `data/bj-01.js`, read those legacy files (using their quote IDs) and mention that `/marketing-research` can migrate the folder to the v0.3 four-area layout.
 
 ## Answer a question from the map
 

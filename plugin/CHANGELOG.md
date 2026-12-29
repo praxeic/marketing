@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0 — 2026-12-29
+
+- **Marketing toolkit commands.** `/marketing` is the general starting point and router; it keeps building the Offer, Marketing Copy, Social Media, and standalone sales page, and routes research, copy, and practice to the best-fit skill.
+- Renamed: `/empathy-map` -> `/marketing-research`, `/empathy-map-ask` -> `/marketing-copy`; practice modes are now `/practice-customer`, `/practice-cold-call`, `/practice-sales-call` with `/practice` as router.
+- `/marketing-copy` writes or checks ads, emails, headlines, posts, page sections, and other marketing copy against saved research, with cited evidence and no invented promises.
+
 ## 0.6.2 — 2026-12-29
 
 - **Social refresh mode.** Run `/marketing` again and ask for more posts or this or next month's calendar: it goes straight to refresh (no re-interview, no re-research), asks once what was posted or skipped, and appends new posts with new ids and new calendar dates. Nothing already written is deleted or rewritten; the tracker keeps every row. Rules in `skills/marketing/social.md`.

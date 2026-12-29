@@ -28,23 +28,25 @@ codex plugin add praxeic-marketing@praxeic
 
 ## The commands
 
-- **`/empathy-map`** (`praxeic-marketing:empathy-map`): interviews you in seven questions (`OWNER.md`), then researches the 14 Buyer's Journey questions, the Customer avatar and the 8-question Competitive Analysis, showing what you said, what your audience says and what competitors say on every research page.
-- **`/marketing`** (`praxeic-marketing:marketing`): builds the Offer, the Marketing Copy (with a standalone `landing.html`) and Social Media (where to post, group and profile posts, DM scripts, a posting calendar and a prospecting tracker). Run it again any time and ask for more posts or next month's calendar: it adds new posts and dates and keeps the history of what was posted, skipped or scheduled. It never overwrites your work.
-- **`/empathy-map-ask`**: ask for one-off copy or a copy check against your saved map.
-- **`/practice`**: mock interviews, cold calls and sales calls with a customer built from your map, with a scoring report.
+- **`/marketing`**: the starting point and router for marketing work. It builds the Offer, Marketing Copy, Social Media, and standalone `landing.html`; it routes research to `/marketing-research`, one-off copy or copy checks to `/marketing-copy`, and rehearsal to `/practice` or a specific practice mode.
+- **`/marketing-research`** (`praxeic-marketing:marketing-research`): interviews you in seven questions (`OWNER.md`), then researches the 14 Buyer's Journey questions, the Customer avatar and the 8-question Competitive Analysis, showing what you said, what your audience says and what competitors say on every research page.
+- **`/marketing-copy`**: write or check marketing copy for any need—ads, emails, headlines, posts, page sections—against saved research, citing the evidence behind claims.
+- **`/practice`**: asks which practice you want or infers it, then routes to the best-fit mode.
+- **`/practice-customer`**: an open conversation with a synthetic customer from your research; no scoring report.
+- **`/practice-cold-call`** and **`/practice-sales-call`**: rehearsals with scoring reports.
 
 ## The rules it follows
 
 - Quotes are copied word for word from pages actually opened, with source, platform and date; evidence is the buyer's own words, and your interview answers are shown as your view, never as evidence.
 - No invented stats, testimonials, results or promises: anything you didn't state is a highlighted **Confirm before publishing** suggestion.
-- When a site blocks automated reading, research reads it in your real browser like a person would: slow, read only, no CAPTCHA, paywall or bot-check workarounds, never logging in as you, no forms or posting. The full rule is in `skills/empathy-map/browser-fallback.md`.
+- When a site blocks automated reading, research reads it in your real browser like a person would: slow, read only, no CAPTCHA, paywall or bot-check workarounds, never logging in as you, no forms or posting. The full rule is in `skills/marketing-research/browser-fallback.md`.
 - Inferences, estimates and gaps are flagged, never padded.
 
 ## What's inside
 
-- `skills/empathy-map/`, `skills/empathy-map-ask/`, `skills/marketing/`, `skills/practice/`: the four skills, with the site template and two small map tools packed as Markdown that the skill writes into your project folder.
+- `skills/marketing/`, `skills/marketing-research/`, `skills/marketing-copy/`, `skills/practice/`, `skills/practice-customer/`, `skills/practice-cold-call/`, and `skills/practice-sales-call/`: the seven skills, with the site template and two small map tools packed as Markdown that the skill writes into your project folder.
 - Skills only: no hooks, no MCP servers, no background services, no tracking.
-- Network use: the plugin sends nothing anywhere on its own. `/empathy-map` reads public web pages only through your AI app's own browsing or fetch tools while you run it. The local website's footer shows Praxeic links (the credit, a free AI employee setup, Support, Contact and Privacy Policy), and the Prospecting tracker page repeats the setup link in a one-line note; none are on `landing.html`, nothing loads from them unless you click, and you can ask the assistant to remove them.
+- Network use: the plugin sends nothing anywhere on its own. `/marketing-research` reads public web pages only through your AI app's own browsing or fetch tools while you run it. The local website's footer shows Praxeic links (the credit, a free AI employee setup, Support, Contact and Privacy Policy), and the Prospecting tracker page repeats the setup link in a one-line note; none are on `landing.html`, nothing loads from them unless you click, and you can ask the assistant to remove them.
 
 ## Made by Praxeic
 
