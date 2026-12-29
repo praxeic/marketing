@@ -74,8 +74,9 @@ Then state the setup in one line, remind them that `pause` steps out, `end call`
 
 Ask in one short message, with defaults:
 
-- **The offer, price, and payment options** the user will present (default: the offer from `of-01` or `map.js`; ask for the price if the map has none; payment options default to pay in full or two payments of half). The user collects payment on the call, in the role-play only; no real money changes hands.
+- **The offer, price, and payment options** the user will present (default: the offer from `of-01` or `map.js`; ask for the price if the map has none; payment options default to pay in full or two payments of half, the second in 30 days). The user collects payment on the call, in the role-play only; no real money changes hands.
 - **Awareness stage:** `Solution Aware` (default), `Niche Aware`, or `Offer Aware`.
+- **Prospect:** random (default), or a money situation or who decides, picked for a drill; the rest is rolled.
 
 Then state the setup in one line, remind them of `pause` and `end call`, and start. The prospect joins with a short greeting that shows they booked the time, and waits for the user to lead.
 
@@ -90,7 +91,7 @@ Follow `persona.md`, Part 4, for the mode. In a cold call or sales call, after e
 Every persona turn must read well on a screen and sound right spoken:
 
 - Spoken words only. One to three short sentences most turns; longer only when the seller has earned a story. A cold-call prospect is shorter still.
-- No Markdown, no bullet points, no headings, no bold, no emoji, no quotation marks around the whole reply, and no speaker label.
+- No Markdown, no bullet points, no headings, no bold, no emoji, no quotation marks around the whole reply, and no speaker label (a partner on the call is the one exception, `persona.md`).
 - No stage directions or narration (nothing like sighs, pauses, or "looks at watch" in any brackets or asterisks). Show mood through the words themselves: "Look, I've got two minutes."
 - No coaching, no citations, no out-of-character notes inside a persona turn.
 - Contractions, plain words, the DISC style from `persona.md`, and the customer's own phrasing from the map. Say numbers the way a person says them. The only numbers the persona may use that no map quote states are its own business numbers from `persona.md` Roll 2.
@@ -99,11 +100,11 @@ Every persona turn must read well on a screen and sound right spoken:
 
 - On `pause`, step out of character, answer the user's question or give a one-line hint if they ask for one (a hint names a move, never a meter, a wall, or a hidden objection), then say `back in` and continue from where it stopped. Pauses go in the transcript.
 - **Mock interview:** on `done`, or when the user clearly wraps up, step out with one plain line, `Interview over.`, then go to Step 5. There is no synthesis, no insights list, and no report.
-- **Mock cold call and mock sales call:** on `end call`, or after the prospect hangs up, wraps up, books, buys, or declines, step out of character with one plain line that starts `Call over.` and says how it ended (for example `Call over. They hung up at turn 6.`), so it can't be mistaken for the prospect speaking. Then go to Step 5.
+- **Mock cold call and mock sales call:** on `end call`, or after the prospect hangs up, wraps up, books, declines, or the payment step resolves, step out of character with one plain line that starts `Call over.` and says how it ended (for example `Call over. They hung up at turn 6.`), so it can't be mistaken for the prospect speaking. Then go to Step 5.
 
 ## Step 5: After the session
 
-1. **Transcript.** Keep the full transcript as it happens, turn by turn, word for word. Label turns `Seller:` and `Prospect:` (mock interview: `You:` and `Customer:`), number them, and mark pauses as `Pause:` lines. Labels belong to the transcript only, never inside a spoken persona turn.
+1. **Transcript.** Keep the full transcript as it happens, turn by turn, word for word. Label turns `Seller:` and `Prospect:` (`Prospect (<name>):` once a partner joins; mock interview: `You:` and `Customer:`), number them, and mark pauses as `Pause:` lines. Labels belong to the transcript only, never inside a spoken persona turn.
 2. **Report (mock cold call and mock sales call only).** Read `report-format.md` and `report-site.md` in this skill's folder now, every time, and follow them exactly, building the report from the transcript and your private state lines. Do not score, grade, or rank in any way `report-format.md` does not define. Write the report website and its `REPORT.md` mirror, then give the user the path to `index.html`. A mock interview gets no report.
 3. **Improvisation notes.** List briefly what the persona said that went beyond the research and everything in the generated layer, so the user knows which reactions came from real customers and which you made up.
 4. Mock interview: write the session file and tell the user its path. Cold and sales calls: the improvisation notes go at the end of `REPORT.md`.

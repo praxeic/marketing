@@ -4,7 +4,7 @@ This file is the only place the practice report's content is defined: what is gr
 
 ## Rules for every report
 
-- **One report, whatever the method.** Sellers sell in different ways (asking questions, telling stories, solution-first demos). Grade every call on the same scorecard below, fairly: a demo can sell. The report never changes shape because of the seller's style, and it always reports every metric below, even the ones the seller never tried (score `0, not attempted`).
+- **One report, whatever the method.** Sellers sell in different ways (asking questions, telling stories, solution-first demos). Grade every call on the same scorecard below, fairly: a demo can sell. The report never changes shape because of the seller's style, and it always reports every metric below, even the ones the seller never tried (score `0, not attempted`), except that `Objection isolation` and isolation at the ask are `n/a` when nothing came up at the ask.
 - **Say the outcome first and plainly.** Sales call: whether they got the sale, how they were paid, and how much was collected. Cold call: whether they booked an appointment and how likely the prospect is to show up.
 - **Evidence by turn.** Every score, rise, and drop cites the transcript turn like `(turn 7)` and quotes the seller's exact words. Persona traits that came from the map cite it like `(bj-11 Q02)`.
 - **Chemicals are labels.** Cortisol, dopamine, oxytocin, and urgency are this framework's labels for the simulated buyer's felt state. They are not measured biochemistry. Say so once in the report, in the chemicals section.
@@ -50,7 +50,7 @@ Buyers do not open up to someone they do not trust. Trust is tracked in nine lay
    - **Q2, the big one:** "Is this something you want to do?"
    - **Isolation:** when Q2 brings out time, money, or decision power, the seller sets it aside and returns to commitment ("If you had all the time and money, is this something you'd want to do?") instead of getting scrambled and chasing the objection.
 
-6. **Get paid on the call.** After the yes, the seller collects money on the call. The real skill is finding where their money actually is (cash, money earmarked for something else, a credit card, a 401(k), a home equity line, a loan they never considered) and getting them to use it. It is far more likely after strong pain, meaningful pain, urgency, and relevance. Outcomes: paid in full, two-pay (split), promise to pay, or nothing, with the amount collected. A promise is not money collected.
+6. **Get paid on the call.** After the yes, the seller collects money on the call. The real skill is finding where their money actually is (the Roll 2 sources in `persona.md`) and getting them to use it. It is far more likely after strong pain, meaningful pain, urgency, and relevance. Outcomes: paid in full, two-pay (split), promise to pay, or nothing, with the amount collected. A promise is not money collected.
 
 ### The buying gap
 
@@ -82,7 +82,7 @@ Score each item 0 to 10, with one line of reason and the turns:
 - `7 to 8`: covert, the buyer said it, and the matching meter reached sufficient (6 or more).
 - `9 to 10`: all of that, and the seller made it bigger or deeper (duration, chunk-down, the buyer's own competitor).
 
-`Covertness` starts at 10 and loses 3 for every overt emotional question and 2 for every time the seller said the pain, desire, or consequence for the buyer. Never below 0. `Talk ratio` is reported as a percentage, not scored: the method wants the buyer doing most of the talking.
+`Covertness` starts at 10 and loses 3 for every overt emotional question and 2 for every time the seller said the pain, desire, or consequence for the buyer. Never below 0. `Getting paid`: 0 not asked; 1 to 3 asked, nothing; 4 to 5 promise; 6 to 7 two-pay; 8 to 9 paid in full; 10 paid in full from a source the seller found. `Talk ratio` is reported as a percentage, not scored: the method wants the buyer doing most of the talking.
 
 ## Report sections
 
@@ -150,7 +150,7 @@ The payment outcome (`paid in full`, `two-pay`, `promise to pay`, or `nothing`) 
 
 ### 11. Your lines, done better
 
-Three to six of the seller's own lines that cost them the most, each as: the line verbatim with its turn, what it did to the buyer (the meter that moved), and a better covert alternative that fits this seller's business and this buyer's situation. Mark every suggested personal story `only if it's true for you`.
+Up to six of the seller's own lines that cost them the most, each as: the line verbatim with its turn, what it did to the buyer (the meter that moved), and a better covert alternative that fits this seller's business and this buyer's situation. Mark every suggested personal story `only if it's true for you`.
 
 ### 12. Transcript
 
