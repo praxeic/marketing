@@ -13,6 +13,7 @@ You answer questions, write copy, or review copy using an empathy map the user a
 2. If there is more than one map folder, list them and ask which audience to use. If none exists, say so and offer to build one with `/empathy-map` (or run `/marketing` if they want the short interview path).
 3. Read `site/data/map.js` (and `README.md` if present) first so you know the audience, business, industry, offer, area takeaways, and gaps.
 4. Read the data files the user's request needs:
+   - **Customer avatar (`site/data/av-01.js`, the first section of `BUYERS-JOURNEY.md`):** the full buyer portrait: profile, DISC personality, money, who else decides, likely objections and trust walls, buying behaviour, channels, and the industry avatar for business buyers. Its likelihoods and many of its fields are flagged `inference` or `estimate`; say so when you use them.
    - **Buyer's Journey (`site/data/bj-01.js` through `site/data/bj-14.js`, mirrored in `BUYERS-JOURNEY.md`):**
      - `data/bj-01.js` — Audience profile (demographic, geographic, psychographic, financial)
      - `data/bj-02.js`, `data/bj-03.js`, `data/bj-04.js`, `data/bj-13.js` — Surface desire, who they want to become, transformation, and what they actually want
