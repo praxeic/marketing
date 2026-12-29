@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.10 — 2026-12-28
+
+- The sales-letter rules now require each quote lead-in to be followed immediately by its quote and keep named sources, domains, publications, companies, platforms, and authors out of letter prose; use only a generic role there.
+- Unstated terms, timelines, and other promises must stay bracketed placeholders and appear in the `copy-landing.html` Before-you-publish checklist, including in benefit bullets and FAQ answers.
+- `scripts/validate.mjs` now checks rendered `landing.html` for dangling quote lead-ins, source names/domains (including quote URL hosts), and unstated commitment terms.
+
 ## 0.3.9 — 2026-12-28
 
 - The `/marketing` sales page (`landing.html`) now reads top to bottom as one continuous, single-column persuasive sales letter instead of 22 labelled cards: headline and subhead, flowing short paragraphs with only a few natural persuasive sub-headlines, inline verbatim buyer words and generic-role attributed pull-quotes (`<figure>`/`<figcaption>`), one full value stack (with a `Total value` row) plus two shorter recaps with `"YES! I want my ..."` calls to action, 3-step plan, guarantee, FAQ, and a "From the desk of" closing letter.
