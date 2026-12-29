@@ -1,9 +1,9 @@
 EmpathyMap.page({
   "id": "sm-profile-posts",
-  "built": "2026-12-29",
+  "built": "2027-02-01",
   "source": "derived",
   "statement": {
-    "text": "Profile posts show coffee shop owners what Weekly Shop Check is building and the results it gets, then make two clear offers, a slow-season worksheet and a booked call, where friends from the groups can see them.",
+    "text": "Profile posts show coffee shop owners what Weekly Shop Check is building and the results it gets, then make clear offers, a slow-season worksheet, a printable Monday check and booked calls, where friends from the groups can see them.",
     "flag": ""
   },
   "quotes": [],
@@ -84,6 +84,72 @@ EmpathyMap.page({
       "quoteRefs": [
         "bj-05 Q08",
         "bj-05 Q07"
+      ],
+      "flag": "inference"
+    },
+    {
+      "id": "S03",
+      "kind": "solution",
+      "title": "A number in plain words, not a chart",
+      "where": "Your personal Facebook profile",
+      "added": "2027-02-01",
+      "image": "A screenshot of a sample Monday note with the shop name blurred.",
+      "text": "Here's what I changed in the Monday note this month.\n\nOwners told me their sales chart stopped showing the dollar amounts, so they had to guess.\n\nSo the note now says the number in plain words. No chart to read.\n\nThe point is a decision on Monday, not a guess.\n\nWhat would you decide differently if you knew last week's number?",
+      "quoteRefs": [
+        "bj-11 Q05",
+        "bj-02 Q01"
+      ],
+      "flag": "inference"
+    },
+    {
+      "id": "S04",
+      "kind": "solution",
+      "title": "Nothing new to type in",
+      "where": "Your personal Facebook profile",
+      "added": "2027-02-01",
+      "image": "A photo of you with your phone at a quiet cafe table.",
+      "text": "Something owners keep telling me this winter.\n\nThey already spend so much time typing schedules and numbers into apps.\n\nSo the Monday note asks for nothing new. It reads what your POS and payroll already have.\n\nYou read it, you decide, you get back to the counter.\n\nWhat's one task you'd happily never type again?",
+      "quoteRefs": [
+        "bj-02 Q07"
+      ],
+      "flag": "inference"
+    },
+    {
+      "id": "O03",
+      "kind": "offer",
+      "title": "Plan your slow weeks together",
+      "where": "Your personal Facebook profile",
+      "added": "2027-02-01",
+      "image": "A photo of you, smiling, at a cafe window in winter.",
+      "text": "February is when the slow weeks show up in the numbers.\n\nI'm opening a few calls for owners of one or two coffee shops.\n\nWe look at your winter weeks together and plan the next ones.\n\nBook a 15-minute setup call here: https://example.com/weekly-shop-check/book",
+      "quoteRefs": [
+        "bj-05 Q06"
+      ],
+      "flag": "inference"
+    },
+    {
+      "id": "S05",
+      "kind": "solution",
+      "title": "It's not only the hours",
+      "where": "Your personal Facebook profile",
+      "added": "2027-02-01",
+      "image": "A photo of a busy morning counter.",
+      "text": "Running a cafe wears you down in ways the schedule doesn't show.\n\nOne owner said it wasn't just the hours. It was the inventory, the staff schedule, the roasting, all of it.\n\nThe Monday note can't pour coffee for you. It can take the numbers off your plate.\n\nWhat's the part of the week that tires you most?",
+      "quoteRefs": [
+        "bj-06 Q03"
+      ],
+      "flag": "inference"
+    },
+    {
+      "id": "O04",
+      "kind": "offer",
+      "title": "Free printable Monday check",
+      "where": "Your personal Facebook profile",
+      "added": "2027-02-01",
+      "image": "A photo of the printed Monday check by the register.",
+      "text": "I made a one-page Monday check you can print and keep by the register.\n\nIt has three lines: sales, staff cost, and what was left for you.\n\nWant a copy? Comment MONDAY and I'll send it.\n\nWant help filling in your first one? Book a 15-minute setup call here: https://example.com/weekly-shop-check/book",
+      "quoteRefs": [
+        "bj-05 Q08"
       ],
       "flag": "inference"
     }

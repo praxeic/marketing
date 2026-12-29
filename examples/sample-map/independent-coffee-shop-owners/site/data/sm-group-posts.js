@@ -1,16 +1,17 @@
 EmpathyMap.page({
   "id": "sm-group-posts",
-  "built": "2026-12-29",
+  "built": "2027-02-01",
   "source": "derived",
   "statement": {
-    "text": "Two booster questions take on the myths that good coffee pays for itself and that one shop cannot win without scale, and each is followed by a value post that teaches a simple weekly money check, asking for nothing.",
+    "text": "Three booster questions take on the myths that good coffee pays for itself, that one shop cannot win without scale, and that working every shift saves the shop, and each is followed by a value post with a simple weekly check, asking for nothing.",
     "flag": ""
   },
   "quotes": [],
   "quoteRefs": [
     "bj-02 Q09",
     "bj-05 Q03",
-    "bj-05 Q08"
+    "bj-05 Q08",
+    "bj-08 Q02"
   ],
   "answerKeys": [],
   "explore": [
@@ -91,6 +92,63 @@ EmpathyMap.page({
       "quoteRefs": [
         "bj-05 Q08",
         "bj-02 Q06"
+      ],
+      "flag": "inference"
+    },
+    {
+      "id": "G06",
+      "kind": "booster",
+      "title": "Working every shift saves the shop",
+      "where": "r/CoffeeShopOwners",
+      "next": "G07",
+      "added": "2027-02-01",
+      "image": "A photo of you pulling a shot behind the bar.",
+      "text": "Honest question for owner-operators.\n\nWorking every shift yourself is the cheapest way to keep a small shop alive.\n\nTrue or false?",
+      "quoteRefs": [
+        "bj-08 Q02",
+        "bj-06 Q01"
+      ],
+      "flag": "inference"
+    },
+    {
+      "id": "G07",
+      "kind": "value",
+      "title": "Price your own hours before you cut payroll",
+      "where": "r/CoffeeShopOwners",
+      "added": "2027-02-01",
+      "image": "A photo of a notepad with your hours written next to the week.",
+      "text": "Lots of strong answers on yesterday's question.\n\nHere's what I see when owners cover every shift.\n\nThe payroll line shrinks, so the shop looks healthier than it is.\n\nOne owner wrote that he worked more hours than the rest of the staff combined.\n\nThose hours still cost something, even when nobody pays you for them.\n\nSo try this next Monday.\n\n1) Write down the hours you worked behind the counter\n\n2) Put a fair hourly wage next to them\n\n3) Take that from what the week left over\n\nIf something is still left, the shop pays you. If not, you're paying the shop.\n\nWhat would you do with a morning off each week?",
+      "quoteRefs": [
+        "bj-06 Q01",
+        "bj-08 Q02"
+      ],
+      "flag": "inference"
+    },
+    {
+      "id": "G08",
+      "kind": "value",
+      "title": "What the soup in the fridge tells you",
+      "where": "r/smallbusiness, pinned share-your-experience thread",
+      "added": "2027-02-01",
+      "image": "None: Reddit threads are text first.",
+      "text": "Something small that tells you a lot about a cafe.\n\nOne owner wrote they ate expired soup through January because no one bought it.\n\nThat soup was a sales number they found out about too late.\n\nWaste is the easiest weekly number to skip and the cheapest to fix.\n\nWrite down what you threw out each Monday, next to what sold.\n\nWhich item do you throw out most?",
+      "quoteRefs": [
+        "bj-06 Q04",
+        "bj-05 Q06"
+      ],
+      "flag": "inference"
+    },
+    {
+      "id": "G09",
+      "kind": "value",
+      "title": "How many weeks your reserve covers",
+      "where": "r/CoffeeShopOwners",
+      "added": "2027-02-01",
+      "image": "A photo of you at the counter with a calculator and a coffee.",
+      "text": "A question I ask every owner I talk to.\n\nIf sales stopped tomorrow, how long could you keep paying staff and rent?\n\nOne owner said they keep cash reserves to pay staff and rent for a month.\n\nThat one line turns a scary feeling into a plan.\n\nHere's a quick way to find yours.\n\n1) Add up one normal week of payroll and rent\n\n2) Look at what's in the business account today\n\n3) Divide the second by the first\n\nThat's how many weeks you'd have. Write it on your Monday page.\n\nHow many weeks would yours cover?",
+      "quoteRefs": [
+        "bj-02 Q04",
+        "bj-05 Q04"
       ],
       "flag": "inference"
     }

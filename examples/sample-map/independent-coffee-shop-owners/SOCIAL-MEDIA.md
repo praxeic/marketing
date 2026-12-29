@@ -111,13 +111,14 @@ _Where does this audience already gather, and what does each place allow?_
 
 _Which booster and value posts earn trust in the groups?_
 
-**Main statement:** Two booster questions take on the myths that good coffee pays for itself and that one shop cannot win without scale, and each is followed by a value post that teaches a simple weekly money check, asking for nothing.
+**Main statement:** Three booster questions take on the myths that good coffee pays for itself, that one shop cannot win without scale, and that working every shift saves the shop, and each is followed by a value post with a simple weekly check, asking for nothing.
 
 **The evidence:**
 
 - **bj-02 Q09** · Hacker News · 2017-05-01 — "If you make good coffee, choose the right location, and do a decent job of marketing you can get cash flow positive with time." ([Source](https://news.ycombinator.com/item?id=14238586))
 - **bj-05 Q03** · Hacker News · 2025-08-13 — "I ran a coffee cart once. The money simply doesn't add up unless you have economy of scale like Starbucks." ([Source](https://news.ycombinator.com/item?id=44895315))
 - **bj-05 Q08** · Reddit r/smallbusiness · 2026-12-21 — "Some months I’d be swarmed, others I’d be struggling to pay myself." ([Source](https://www.reddit.com/r/smallbusiness/comments/1ynvvlj/comment/19ugacpwte55w/))
+- **bj-08 Q02** · Owner essay, Slate · 2005-12-29 — "My wife Lily and I could work there, full-time, save on the payroll, and gerrymander the rest of the budget to allow for lower sales." ([Source](https://slate.com/human-interest/2005/12/my-coffeehouse-nightmare.html))
 
 ### G01 · Good coffee pays for itself
 
@@ -232,6 +233,107 @@ The fix that helps most is boring. Look at the same few numbers every Monday, in
 Do you check weekly or only at tax time?
 ````
 
+### G06 · Working every shift saves the shop
+
+- Type: Booster [inference]
+- Where: r/CoffeeShopOwners
+- Image: A photo of you pulling a shot behind the bar.
+- Then post: G07
+- Added: 2027-02-01
+- Built from: bj-08 Q02, bj-06 Q01
+
+````
+Honest question for owner-operators.
+
+Working every shift yourself is the cheapest way to keep a small shop alive.
+
+True or false?
+````
+
+### G07 · Price your own hours before you cut payroll
+
+- Type: Value [inference]
+- Where: r/CoffeeShopOwners
+- Image: A photo of a notepad with your hours written next to the week.
+- Added: 2027-02-01
+- Built from: bj-06 Q01, bj-08 Q02
+
+````
+Lots of strong answers on yesterday's question.
+
+Here's what I see when owners cover every shift.
+
+The payroll line shrinks, so the shop looks healthier than it is.
+
+One owner wrote that he worked more hours than the rest of the staff combined.
+
+Those hours still cost something, even when nobody pays you for them.
+
+So try this next Monday.
+
+1) Write down the hours you worked behind the counter
+
+2) Put a fair hourly wage next to them
+
+3) Take that from what the week left over
+
+If something is still left, the shop pays you. If not, you're paying the shop.
+
+What would you do with a morning off each week?
+````
+
+### G08 · What the soup in the fridge tells you
+
+- Type: Value [inference]
+- Where: r/smallbusiness, pinned share-your-experience thread
+- Image: None: Reddit threads are text first.
+- Added: 2027-02-01
+- Built from: bj-06 Q04, bj-05 Q06
+
+````
+Something small that tells you a lot about a cafe.
+
+One owner wrote they ate expired soup through January because no one bought it.
+
+That soup was a sales number they found out about too late.
+
+Waste is the easiest weekly number to skip and the cheapest to fix.
+
+Write down what you threw out each Monday, next to what sold.
+
+Which item do you throw out most?
+````
+
+### G09 · How many weeks your reserve covers
+
+- Type: Value [inference]
+- Where: r/CoffeeShopOwners
+- Image: A photo of you at the counter with a calculator and a coffee.
+- Added: 2027-02-01
+- Built from: bj-02 Q04, bj-05 Q04
+
+````
+A question I ask every owner I talk to.
+
+If sales stopped tomorrow, how long could you keep paying staff and rent?
+
+One owner said they keep cash reserves to pay staff and rent for a month.
+
+That one line turns a scary feeling into a plan.
+
+Here's a quick way to find yours.
+
+1) Add up one normal week of payroll and rent
+
+2) Look at what's in the business account today
+
+3) Divide the second by the first
+
+That's how many weeks you'd have. Write it on your Monday page.
+
+How many weeks would yours cover?
+````
+
 **Worth exploring (Exploratory: not proven yet):**
 
 - A booster on pricing fear may work too: owners worry that raising prices drives regulars away.
@@ -245,7 +347,7 @@ Do you check weekly or only at tax time?
 
 _Which solution, results and offer posts go on your personal profile?_
 
-**Main statement:** Profile posts show coffee shop owners what Weekly Shop Check is building and the results it gets, then make two clear offers, a slow-season worksheet and a booked call, where friends from the groups can see them.
+**Main statement:** Profile posts show coffee shop owners what Weekly Shop Check is building and the results it gets, then make clear offers, a slow-season worksheet, a printable Monday check and booked calls, where friends from the groups can see them.
 
 **The evidence:**
 
@@ -343,6 +445,100 @@ If a Monday note would help, I'll show you how it works.
 Book a 15-minute setup call here: https://example.com/weekly-shop-check/book
 ````
 
+### S03 · A number in plain words, not a chart
+
+- Type: Solution [inference]
+- Where: Your personal Facebook profile
+- Image: A screenshot of a sample Monday note with the shop name blurred.
+- Added: 2027-02-01
+- Built from: bj-11 Q05, bj-02 Q01
+
+````
+Here's what I changed in the Monday note this month.
+
+Owners told me their sales chart stopped showing the dollar amounts, so they had to guess.
+
+So the note now says the number in plain words. No chart to read.
+
+The point is a decision on Monday, not a guess.
+
+What would you decide differently if you knew last week's number?
+````
+
+### S04 · Nothing new to type in
+
+- Type: Solution [inference]
+- Where: Your personal Facebook profile
+- Image: A photo of you with your phone at a quiet cafe table.
+- Added: 2027-02-01
+- Built from: bj-02 Q07
+
+````
+Something owners keep telling me this winter.
+
+They already spend so much time typing schedules and numbers into apps.
+
+So the Monday note asks for nothing new. It reads what your POS and payroll already have.
+
+You read it, you decide, you get back to the counter.
+
+What's one task you'd happily never type again?
+````
+
+### O03 · Plan your slow weeks together
+
+- Type: Offer [inference]
+- Where: Your personal Facebook profile
+- Image: A photo of you, smiling, at a cafe window in winter.
+- Added: 2027-02-01
+- Built from: bj-05 Q06
+
+````
+February is when the slow weeks show up in the numbers.
+
+I'm opening a few calls for owners of one or two coffee shops.
+
+We look at your winter weeks together and plan the next ones.
+
+Book a 15-minute setup call here: https://example.com/weekly-shop-check/book
+````
+
+### S05 · It's not only the hours
+
+- Type: Solution [inference]
+- Where: Your personal Facebook profile
+- Image: A photo of a busy morning counter.
+- Added: 2027-02-01
+- Built from: bj-06 Q03
+
+````
+Running a cafe wears you down in ways the schedule doesn't show.
+
+One owner said it wasn't just the hours. It was the inventory, the staff schedule, the roasting, all of it.
+
+The Monday note can't pour coffee for you. It can take the numbers off your plate.
+
+What's the part of the week that tires you most?
+````
+
+### O04 · Free printable Monday check
+
+- Type: Offer [inference]
+- Where: Your personal Facebook profile
+- Image: A photo of the printed Monday check by the register.
+- Added: 2027-02-01
+- Built from: bj-05 Q08
+
+````
+I made a one-page Monday check you can print and keep by the register.
+
+It has three lines: sales, staff cost, and what was left for you.
+
+Want a copy? Comment MONDAY and I'll send it.
+
+Want help filling in your first one? Book a 15-minute setup call here: https://example.com/weekly-shop-check/book
+````
+
 **Worth exploring (Exploratory: not proven yet):**
 
 - A short video walking through one real Monday note may beat text once you have a shop willing to show theirs.
@@ -421,12 +617,90 @@ That way our call is all about your shop.
 
 _What do we post, where, and when?_
 
-**Main statement:** The first week puts a booster then a value post in r/CoffeeShopOwners twice, one value post in the r/smallbusiness experience thread, and a profile post every weekday ending in two offers, so every engaged owner meets an offer within the week. (the method, not evidence)
+**Main statement:** February keeps the rhythm with new posts only: a booster on owners working every shift then its value post in r/CoffeeShopOwners, a waste post in the r/smallbusiness thread, a reserve post, and a profile post every weekday ending in two offers. January stays under History with what was posted and skipped. (the method, not evidence)
 
-### 2027-01-04 · Monday
+### This month: February 2027
 
-- Morning · r/CoffeeShopOwners · sm-group-posts G01
-- Noon · Your personal Facebook profile · sm-profile-posts S01
+#### 2027-02-01 · Monday
+
+- Morning · r/CoffeeShopOwners · sm-group-posts G06 · Scheduled
+- Noon · Your personal Facebook profile · sm-profile-posts S03 · Scheduled
+
+Agenda:
+
+- Post the booster G06, then reply to every comment within the hour.
+- Post S03 on your profile.
+- Log both posts on the tracker.
+
+#### 2027-02-02 · Tuesday
+
+- Morning · r/CoffeeShopOwners · sm-group-posts G07 · Scheduled
+- Noon · Your personal Facebook profile · sm-profile-posts S04 · Scheduled
+
+Agenda:
+
+- Post the value post G07 while yesterday's commenters are warm.
+- Post S04 on your profile.
+- Send friend requests to the owners who commented, using D01.
+
+#### 2027-02-03 · Wednesday
+
+- Morning · r/smallbusiness, pinned share-your-experience thread · sm-group-posts G08 · Scheduled
+- Noon · Your personal Facebook profile · sm-profile-posts O03 · Scheduled
+
+Agenda:
+
+- Add G08 as a comment in the pinned thread.
+- Post the call offer O03.
+- Send D02 to anyone who accepted a friend request.
+
+#### 2027-02-04 · Thursday
+
+- Noon · Your personal Facebook profile · sm-profile-posts S05 · Scheduled
+
+Agenda:
+
+- Post S05 on your profile.
+- Comment in r/CoffeeShopOwners and r/barista owner threads.
+
+#### 2027-02-05 · Friday
+
+- Noon · Your personal Facebook profile · sm-profile-posts O04 · Scheduled
+
+Agenda:
+
+- Post the printable offer O04.
+- Send the Monday check to everyone who comments MONDAY.
+- Book calls with anyone who replied, using D03.
+
+#### 2027-02-06 · Saturday
+
+- Morning · r/CoffeeShopOwners · sm-group-posts G09 · Scheduled
+
+Agenda:
+
+- Post the value post G09.
+- Reply to every comment within the hour.
+
+#### 2027-02-07 · Sunday
+
+- No post today
+
+Agenda:
+
+- Reply to any open comments and messages.
+- Tell your AI which posts went out or were skipped this week, and your counts for the tracker.
+
+### History
+
+Every earlier post stays here with its status.
+
+#### January 2027 · 7 posted, 2 skipped, 1 not reported
+
+##### 2027-01-04 · Monday
+
+- Morning · r/CoffeeShopOwners · sm-group-posts G01 · Posted
+- Noon · Your personal Facebook profile · sm-profile-posts S01 · Posted
 
 Agenda:
 
@@ -435,10 +709,10 @@ Agenda:
 - Answer two questions in r/smallbusiness.
 - Log both posts on the tracker.
 
-### 2027-01-05 · Tuesday
+##### 2027-01-05 · Tuesday
 
-- Morning · r/CoffeeShopOwners · sm-group-posts G02
-- Noon · Your personal Facebook profile · sm-profile-posts R01
+- Morning · r/CoffeeShopOwners · sm-group-posts G02 · Posted
+- Noon · Your personal Facebook profile · sm-profile-posts R01 · Skipped
 
 Agenda:
 
@@ -446,10 +720,10 @@ Agenda:
 - Send D01 friend requests to everyone who commented on Facebook posts.
 - Post R01 once its result is confirmed.
 
-### 2027-01-06 · Wednesday
+##### 2027-01-06 · Wednesday
 
-- Morning · r/smallbusiness, pinned share-your-experience thread · sm-group-posts G05
-- Noon · Your personal Facebook profile · sm-profile-posts S02
+- Morning · r/smallbusiness, pinned share-your-experience thread · sm-group-posts G05 · Posted
+- Noon · Your personal Facebook profile · sm-profile-posts S02 · Posted
 
 Agenda:
 
@@ -457,9 +731,9 @@ Agenda:
 - Post S02 on your profile.
 - Send D02 to anyone who accepted a friend request.
 
-### 2027-01-07 · Thursday
+##### 2027-01-07 · Thursday
 
-- Noon · Your personal Facebook profile · sm-profile-posts O01
+- Noon · Your personal Facebook profile · sm-profile-posts O01 · Posted
 
 Agenda:
 
@@ -467,9 +741,9 @@ Agenda:
 - Send the worksheet to everyone who comments WINTER.
 - Comment in r/CoffeeShopOwners and r/barista owner threads.
 
-### 2027-01-08 · Friday
+##### 2027-01-08 · Friday
 
-- Noon · Your personal Facebook profile · sm-profile-posts O02
+- Noon · Your personal Facebook profile · sm-profile-posts O02 · Skipped
 
 Agenda:
 
@@ -477,18 +751,18 @@ Agenda:
 - Reply to booking messages with D03.
 - Send D04 to everyone who booked.
 
-### 2027-01-09 · Saturday
+##### 2027-01-09 · Saturday
 
-- Morning · r/CoffeeShopOwners · sm-group-posts G03
+- Morning · r/CoffeeShopOwners · sm-group-posts G03 · Posted
 
 Agenda:
 
 - Post the booster G03 and reply through the day.
 - Write next week's posts.
 
-### 2027-01-10 · Sunday
+##### 2027-01-10 · Sunday
 
-- Morning · r/CoffeeShopOwners · sm-group-posts G04
+- Morning · r/CoffeeShopOwners · sm-group-posts G04 · Scheduled
 
 Agenda:
 
@@ -502,6 +776,7 @@ Agenda:
 **Notes:**
 
 - Write two full weeks ahead. Each entry links to its post; open it, copy, and post.
+- Refreshed on 2027-02-01: February added with new posts G06 to G09, S03 to S05, O03 and O04; January kept under History with the statuses you reported.
 
 ## Prospecting tracker
 
@@ -520,9 +795,9 @@ _Which posts and places book appointments?_
 
 | Date | Where | Post | Comments | Friend requests | DMs | Appointments |
 |---|---|---|---|---|---|---|
-| 2027-01-04 | r/CoffeeShopOwners | sm-group-posts G01 |  |  |  |  |
+| 2027-01-04 | r/CoffeeShopOwners | sm-group-posts G01 | 14 | 6 | 3 | 1 |
 | 2027-01-04 | Your personal Facebook profile | sm-profile-posts S01 |  |  |  |  |
-| 2027-01-05 | r/CoffeeShopOwners | sm-group-posts G02 |  |  |  |  |
+| 2027-01-05 | r/CoffeeShopOwners | sm-group-posts G02 | 9 | 4 | 2 | 0 |
 | 2027-01-05 | Your personal Facebook profile | sm-profile-posts R01 |  |  |  |  |
 | 2027-01-06 | r/smallbusiness, pinned share-your-experience thread | sm-group-posts G05 |  |  |  |  |
 | 2027-01-06 | Your personal Facebook profile | sm-profile-posts S02 |  |  |  |  |
@@ -530,6 +805,15 @@ _Which posts and places book appointments?_
 | 2027-01-08 | Your personal Facebook profile | sm-profile-posts O02 |  |  |  |  |
 | 2027-01-09 | r/CoffeeShopOwners | sm-group-posts G03 |  |  |  |  |
 | 2027-01-10 | r/CoffeeShopOwners | sm-group-posts G04 |  |  |  |  |
+| 2027-02-01 | r/CoffeeShopOwners | sm-group-posts G06 |  |  |  |  |
+| 2027-02-01 | Your personal Facebook profile | sm-profile-posts S03 |  |  |  |  |
+| 2027-02-02 | r/CoffeeShopOwners | sm-group-posts G07 |  |  |  |  |
+| 2027-02-02 | Your personal Facebook profile | sm-profile-posts S04 |  |  |  |  |
+| 2027-02-03 | r/smallbusiness, pinned share-your-experience thread | sm-group-posts G08 |  |  |  |  |
+| 2027-02-03 | Your personal Facebook profile | sm-profile-posts O03 |  |  |  |  |
+| 2027-02-04 | Your personal Facebook profile | sm-profile-posts S05 |  |  |  |  |
+| 2027-02-05 | Your personal Facebook profile | sm-profile-posts O04 |  |  |  |  |
+| 2027-02-06 | r/CoffeeShopOwners | sm-group-posts G09 |  |  |  |  |
 
 **Worth exploring (Exploratory: not proven yet):**
 

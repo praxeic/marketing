@@ -1,6 +1,6 @@
 EmpathyMap.page({
   "id": "sm-tracker",
-  "built": "2026-12-29",
+  "built": "2027-02-01",
   "source": "method",
   "statement": {
     "text": "Log every post with its comments, friend requests, DMs and booked appointments, so you can see whether calls for Weekly Shop Check come from group posts or profile posts, and from which post.",
@@ -32,10 +32,10 @@ EmpathyMap.page({
         "date": "2027-01-04",
         "where": "r/CoffeeShopOwners",
         "ref": "sm-group-posts G01",
-        "comments": null,
-        "friendRequests": null,
-        "dms": null,
-        "appointments": null
+        "comments": 14,
+        "friendRequests": 6,
+        "dms": 3,
+        "appointments": 1
       },
       {
         "date": "2027-01-04",
@@ -50,10 +50,10 @@ EmpathyMap.page({
         "date": "2027-01-05",
         "where": "r/CoffeeShopOwners",
         "ref": "sm-group-posts G02",
-        "comments": null,
-        "friendRequests": null,
-        "dms": null,
-        "appointments": null
+        "comments": 9,
+        "friendRequests": 4,
+        "dms": 2,
+        "appointments": 0
       },
       {
         "date": "2027-01-05",
@@ -113,6 +113,87 @@ EmpathyMap.page({
         "date": "2027-01-10",
         "where": "r/CoffeeShopOwners",
         "ref": "sm-group-posts G04",
+        "comments": null,
+        "friendRequests": null,
+        "dms": null,
+        "appointments": null
+      },
+      {
+        "date": "2027-02-01",
+        "where": "r/CoffeeShopOwners",
+        "ref": "sm-group-posts G06",
+        "comments": null,
+        "friendRequests": null,
+        "dms": null,
+        "appointments": null
+      },
+      {
+        "date": "2027-02-01",
+        "where": "Your personal Facebook profile",
+        "ref": "sm-profile-posts S03",
+        "comments": null,
+        "friendRequests": null,
+        "dms": null,
+        "appointments": null
+      },
+      {
+        "date": "2027-02-02",
+        "where": "r/CoffeeShopOwners",
+        "ref": "sm-group-posts G07",
+        "comments": null,
+        "friendRequests": null,
+        "dms": null,
+        "appointments": null
+      },
+      {
+        "date": "2027-02-02",
+        "where": "Your personal Facebook profile",
+        "ref": "sm-profile-posts S04",
+        "comments": null,
+        "friendRequests": null,
+        "dms": null,
+        "appointments": null
+      },
+      {
+        "date": "2027-02-03",
+        "where": "r/smallbusiness, pinned share-your-experience thread",
+        "ref": "sm-group-posts G08",
+        "comments": null,
+        "friendRequests": null,
+        "dms": null,
+        "appointments": null
+      },
+      {
+        "date": "2027-02-03",
+        "where": "Your personal Facebook profile",
+        "ref": "sm-profile-posts O03",
+        "comments": null,
+        "friendRequests": null,
+        "dms": null,
+        "appointments": null
+      },
+      {
+        "date": "2027-02-04",
+        "where": "Your personal Facebook profile",
+        "ref": "sm-profile-posts S05",
+        "comments": null,
+        "friendRequests": null,
+        "dms": null,
+        "appointments": null
+      },
+      {
+        "date": "2027-02-05",
+        "where": "Your personal Facebook profile",
+        "ref": "sm-profile-posts O04",
+        "comments": null,
+        "friendRequests": null,
+        "dms": null,
+        "appointments": null
+      },
+      {
+        "date": "2027-02-06",
+        "where": "r/CoffeeShopOwners",
+        "ref": "sm-group-posts G09",
         "comments": null,
         "friendRequests": null,
         "dms": null,

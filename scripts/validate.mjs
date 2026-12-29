@@ -2767,11 +2767,17 @@ class SocialChecks {
     const byId = new Map(posts.filter((p) => p && p.id).map((p) => [p.id, p]));
     r.check(byId.size === posts.length && posts.every((p) => SocialChecks.ID.test(String(p && p.id))), `${prefix}: every post needs a unique id like G01 (its anchor for the calendar)`);
     for (const k of kinds) r.check(posts.some((p) => p && p.kind === k), `${prefix}: needs at least one ${Spec.SOCIAL.labels[k]} post`);
+    const hook = (p) => this.scanner.normalize(String(p && p.text || '').split('\n').find((l) => l.trim()) || '');
+    for (const [what, key] of [['hook (first line)', hook], ['title', (p) => this.scanner.normalize(String(p && p.title || ''))]]) {
+      const seen = new Map();
+      for (const p of posts) { const k = key(p); if (k) r.check(!seen.has(k), `${prefix}: ${p.id} repeats the ${what} of ${seen.get(k)}; fresh posts use new angles and hooks`); if (k && !seen.has(k)) seen.set(k, p && p.id); }
+    }
     posts.forEach((p, i) => {
       const pl = `${prefix}.posts[${i}]`;
       if (!r.check(Boolean(p && typeof p === 'object'), `${pl}: must be an object`)) return;
       r.check(kinds.includes(p.kind), `${pl}: kind must be one of ${kinds.join(', ')}`);
       for (const k of ['title', 'where', 'text']) r.check(this.nonEmpty(p[k]), `${pl}: ${k} must be non-empty`);
+      r.check(p.added == null || SocialChecks.DATE.test(String(p.added)), `${pl}: added is the YYYY-MM-DD a refresh wrote it`);
       this.checkFlag(pl, p.flag);
       const refs = this.audienceRefs(pl, p.quoteRefs, ctx);
       const text = String(p.text || '');
@@ -2809,6 +2815,9 @@ class SocialChecks {
     const r = this.report;
     const days = d.calendar;
     if (!r.check(Array.isArray(days) && days.length >= 7, `${prefix}: requires a "calendar" array of at least 7 days`)) return;
+    const cur = d.current == null ? '' : String(d.current);
+    r.check(!cur || /^\d{4}-\d{2}$/.test(cur), `${prefix}: current must be the YYYY-MM month in progress`);
+    r.check(days.filter((day) => day && String(day.date || '').slice(0, 7) >= cur).length >= 7, `${prefix}: plans at least 7 days in or after the current month ${cur}`);
     const placed = [];
     days.forEach((day, i) => {
       const dl = `${prefix}.calendar[${i}]`;
@@ -2822,6 +2831,8 @@ class SocialChecks {
         const post = this.post(p && p.ref, ctx.pages);
         r.check(Boolean(post), `${pl}: ref "${p && p.ref}" must link to a post on the group, profile or scripts page`);
         r.check(this.nonEmpty(p && p.where), `${pl}: where must be non-empty`);
+        r.check(Boolean(p && Object.hasOwn(Spec.SOCIAL.postStatus, p.status)), `${pl}: status must be ${Object.keys(Spec.SOCIAL.postStatus).join(', ')} (scheduled until the user reports it)`);
+        r.check(!(p && p.status === 'posted' && day.date >= String(d.built || '')), `${pl}: a post dated on or after the build date ${d.built} cannot be posted yet`);
         if (post) placed.push({ ref: p.ref.trim(), post, where: p.where, order: placed.length });
       });
     });
@@ -4302,11 +4313,101 @@ class ExampleSiteChecks {
     }
 
     this.checkSocialMirror(siteRel, mapDir, label, pages);
+    new SocialHistoryChecks(this.report).run(label, this.repo.path(siteRel), pages);
+    SocialHistoryChecks.selfTest(this.report, pages);
     this.voiceChecks.run(label, pages, quoteIndex);
     this.noteCountChecks.run(label, pages, ctx.EmpathyMap.overviewData);
     const landingRel = join(siteRel, 'landing.html');
     this.commitmentChecks.run(label, pages, ctx.EmpathyMap.marketingData, renderedById,
       this.repo.exists(landingRel) ? this.repo.read(landingRel) : null, business);
+  }
+}
+
+/**
+ * Refresh mode keeps history: a refresh backs up data/<id>.js to data/<id>.js.bak, then only appends.
+ * Against that backup: every post keeps its id, place and exact content, and new ids come after; every calendar day
+ * keeps its date, agenda and entries (new entries only after them, status may move from scheduled to posted or skipped);
+ * every tracker row stays in order with any count already reported.
+ */
+class SocialHistoryChecks {
+  static PAGES = ['sm-group-posts', 'sm-profile-posts', 'sm-scripts', 'sm-calendar', 'sm-tracker'];
+
+  constructor(report) { this.report = report; }
+
+  /** Reads a backup data file with a stub EmpathyMap; returns its page object or null. */
+  static loadBak(path) {
+    let out = null;
+    const ctx = { EmpathyMap: { page: (o) => { out = o; } } };
+    vm.createContext(ctx);
+    try { vm.runInContext(readFileSync(path, 'utf8'), ctx, { filename: path }); } catch { return null; }
+    return out;
+  }
+
+  run(label, siteDir, pages) {
+    for (const id of SocialHistoryChecks.PAGES) {
+      const bak = join(siteDir, 'data', `${id}.js.bak`);
+      if (!existsSync(bak)) continue;
+      const before = SocialHistoryChecks.loadBak(bak);
+      if (this.report.check(Boolean(before && before.id === id), `${label}: data/${id}.js.bak must be a readable ${id} backup`)) this.compare(`${label}: ${id}`, id, before, pages[id] || {});
+    }
+  }
+
+  list(v) { return Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : []; }
+
+  compare(prefix, id, before, after) {
+    const r = this.report;
+    if (id === 'sm-calendar') return this.calendar(prefix, before, after);
+    if (id === 'sm-tracker') return this.tracker(prefix, before, after);
+    const old = this.list(before.posts), now = this.list(after.posts);
+    r.check(JSON.stringify(now.slice(0, old.length).map((p) => p.id)) === JSON.stringify(old.map((p) => p.id)), `${prefix}: posts are append-only: the earlier ${old.map((p) => p.id).join(', ')} stay first and in order, new ids come after`);
+    for (const p of old) {
+      const q = now.find((x) => x.id === p.id);
+      r.check(Boolean(q) && JSON.stringify(q) === JSON.stringify(p), `${prefix}: ${p.id} was already written, so it is never deleted, reused or rewritten`);
+    }
+  }
+
+  calendar(prefix, before, after) {
+    const r = this.report;
+    const now = new Map(this.list(after.calendar).map((d) => [d.date, d]));
+    r.check(!before.current || String(after.current || '') >= String(before.current), `${prefix}: current month never moves back (${before.current} to ${after.current})`);
+    const key = (p) => JSON.stringify([p.time, p.where, p.ref]);
+    const reported = (p) => p.status === 'posted' || p.status === 'skipped';
+    for (const day of this.list(before.calendar)) {
+      const dl = `${prefix} ${day.date}`, n = now.get(day.date);
+      if (!r.check(Boolean(n), `${dl}: a calendar day is never deleted`)) continue;
+      r.check(JSON.stringify(n.agenda) === JSON.stringify(day.agenda), `${dl}: an earlier day's agenda is never rewritten`);
+      const was = this.list(day.posts), is = this.list(n.posts);
+      r.check(JSON.stringify(is.slice(0, was.length).map(key)) === JSON.stringify(was.map(key)), `${dl}: earlier entries stay in place; add new ones after them`);
+      was.forEach((p, i) => r.check(!reported(p) || reported(is[i] || {}), `${dl} ${p.ref}: a reported ${p.status} entry never goes back to scheduled`));
+    }
+  }
+
+  tracker(prefix, before, after) {
+    const r = this.report;
+    const was = this.list(before.tracker && before.tracker.rows), is = this.list(after.tracker && after.tracker.rows);
+    const key = (x) => JSON.stringify([x.date, x.where, x.ref]);
+    r.check(JSON.stringify(is.slice(0, was.length).map(key)) === JSON.stringify(was.map(key)), `${prefix}: tracker rows are append-only: every earlier row stays, in order`);
+    was.forEach((x, i) => {
+      for (const [k] of Spec.SOCIAL.counts) if (x[k] != null) r.check(is[i] && is[i][k] != null, `${prefix}.rows[${i}].${k}: a count the user reported is never cleared`);
+    });
+  }
+
+  /** Proves the history check fails on deletion, rewrite, reuse and lost counts, using the example's own data. */
+  static selfTest(report, pages) {
+    const cal = pages['sm-calendar'], posts = pages['sm-group-posts'], tr = pages['sm-tracker'];
+    if (!cal || !posts || !tr) return;
+    const copy = (o) => JSON.parse(JSON.stringify(o));
+    const fails = (id, before, mutate) => { const sub = new Report(), after = copy(before); mutate(after); new SocialHistoryChecks(sub).compare('t', id, before, after); return sub.errors.length > 0; };
+    report.check(!fails('sm-calendar', cal, () => {}) && !fails('sm-group-posts', posts, () => {}) && !fails('sm-tracker', tr, () => {}), 'history self-test: an unchanged copy passes');
+    report.check(fails('sm-calendar', cal, (a) => a.calendar.shift()), 'history self-test: deleting a calendar day fails');
+    report.check(fails('sm-calendar', cal, (a) => { a.calendar[0].posts[0].ref = 'sm-group-posts G99'; }), 'history self-test: rewriting a calendar entry fails');
+    report.check(fails('sm-group-posts', posts, (a) => { a.posts[0].text += '\nEdited.'; }), 'history self-test: rewriting a post fails');
+    report.check(fails('sm-group-posts', posts, (a) => { a.posts.splice(0, 1); }), 'history self-test: deleting a post fails');
+    report.check(fails('sm-tracker', tr, (a) => a.tracker.rows.pop()), 'history self-test: dropping a tracker row fails');
+    const counted = copy(tr); counted.tracker.rows[0].comments = 3;
+    report.check(fails('sm-tracker', counted, (a) => { a.tracker.rows[0].comments = null; }), 'history self-test: clearing a reported count fails');
+    const done = copy(cal); done.calendar[0].posts[0].status = 'posted';
+    report.check(fails('sm-calendar', done, (a) => { a.calendar[0].posts[0].status = 'scheduled'; }), 'history self-test: un-reporting a posted entry fails');
   }
 }
 

@@ -93,6 +93,8 @@
     labels: { booster: 'Booster', value: 'Value', solution: 'Solution', results: 'Results', offer: 'Offer', 'friend-request': 'Friend request', 'dm-opener': 'DM opener', booking: 'Booking reply', 'pre-call': 'Pre-call message', replies: 'Helpful replies' },
     statuses: ['Active posting', 'Active commenting', 'Watch only', 'Archived'],
     counts: [['comments', 'Comments'], ['friendRequests', 'Friend requests'], ['dms', 'DMs'], ['appointments', 'Appointments']],
+    // A calendar entry's status: scheduled until the user reports it posted or skipped. Entries are never deleted.
+    postStatus: { scheduled: 'Scheduled', posted: 'Posted', skipped: 'Skipped' },
     methodPages: ['sm-strategy', 'sm-calendar', 'sm-tracker'],
     // The sm-strategy cover timeline, in order; data/sm-strategy.js plan.steps holds each step's how-to and tick.
     plan: [
@@ -1759,7 +1761,7 @@ ${this.bodyFlow(data)}
     render(pageId, data) {
       if (pageId === 'sm-places') return this.places(data.places, pageId);
       if (SOCIAL.kinds[pageId]) return this.posts(data.posts, pageId);
-      if (pageId === 'sm-calendar') return this.calendar(data.calendar);
+      if (pageId === 'sm-calendar') return this.calendar(data.calendar, data.current);
       if (pageId === 'sm-tracker') return this.tracker(data.tracker || {});
       return '';
     }
@@ -1823,7 +1825,8 @@ ${this.bodyFlow(data)}
       const cards = this.list(posts).map((p) => {
         const lines = String(p.text || '').split('\n').map((l) => (l.trim() ? `<p>${this.text.inline(l)}</p>` : '')).join('');
         const meta = [['Where', p.where], ['Image', p.image]].filter((r) => String(r[1] || '').trim()).map((r) => `<span><b>${r[0]}</b> ${this.text.inline(r[1])}</span>`).join('') +
-          (p.next ? `<span><b>Then post</b> <a href="#${Html.esc(p.next)}">${Html.esc(p.next)}</a></span>` : '');
+          (p.next ? `<span><b>Then post</b> <a href="#${Html.esc(p.next)}">${Html.esc(p.next)}</a></span>` : '') +
+          (p.added ? `<span><b>Added</b> ${Html.esc(p.added)}</span>` : '');
         return `<article class="card post-card" id="${Html.esc(p.id || '')}">
   <div class="section-head"><h3>${Html.esc(p.id || '')} · ${Html.esc(p.title || '')}</h3><span class="badge badge-format">${Html.esc(SOCIAL.labels[p.kind] || p.kind || '')}</span>${Html.badge(p.flag)}</div>
   ${meta ? `<div class="post-meta">${meta}</div>` : ''}
@@ -1859,17 +1862,40 @@ ${this.bodyFlow(data)}
       return `<div class="table-wrap"><table class="data-table${cls ? ` ${cls}` : ''}"><thead><tr>${cols.map((c) => `<th>${Html.esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
     }
 
-    calendar(days) {
-      const cards = this.list(days).map((d) => {
-        const rows = this.list(d.posts).map((p) => `<tr><td>${Html.esc(p.time || '')}</td><td>${this.text.inline(p.where || '')}</td><td>${this.postLink(p.ref)}</td><td>${Html.esc(this.kindOf(p.ref))}</td></tr>`);
-        const agenda = (Array.isArray(d.agenda) ? d.agenda : []).map((a) => `<li>${this.text.inline(a)}</li>`).join('');
-        return `<article class="card calendar-day" id="day-${Html.esc(d.date || '')}">
+    day(d) {
+      const rows = this.list(d.posts).map((p) => `<tr><td>${Html.esc(p.time || '')}</td><td>${this.text.inline(p.where || '')}</td><td>${this.postLink(p.ref)}</td><td>${Html.esc(this.kindOf(p.ref))}</td><td>${this.status(p.status)}</td></tr>`);
+      const agenda = (Array.isArray(d.agenda) ? d.agenda : []).map((a) => `<li>${this.text.inline(a)}</li>`).join('');
+      return `<article class="card calendar-day" id="day-${Html.esc(d.date || '')}">
   <div class="section-head"><h3>${Html.esc(d.date || '')}${d.day ? ` · ${Html.esc(d.day)}` : ''}</h3></div>
-  ${rows.length ? this.table(['When', 'Where', 'Post', 'Type'], rows) : ''}
+  ${rows.length ? this.table(['When', 'Where', 'Post', 'Type', 'Status'], rows) : ''}
   ${agenda ? `<div class="label">Agenda</div><ol class="agenda">${agenda}</ol>` : ''}
 </article>`;
-      }).join('\n');
-      return this.section('calendar-heading', 'The calendar', cards);
+    }
+
+    status(v) {
+      const k = SOCIAL.postStatus[v] ? v : 'scheduled';
+      return `<span class="badge badge-${k}">${SOCIAL.postStatus[k]}</span>`;
+    }
+
+    monthName(m) {
+      const n = Number(m.slice(5, 7));
+      return n >= 1 && n <= 12 ? `${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][n - 1]} ${m.slice(0, 4)}` : m;
+    }
+
+    /** The current month (data.current, YYYY-MM) up front, then later months, then History: every earlier month, newest first. Nothing is dropped. */
+    calendar(days, current) {
+      const all = this.list(days), month = (d) => String(d.date || '').slice(0, 7);
+      const cur = /^\d{4}-\d{2}$/.test(String(current || '')) ? current : '';
+      if (!cur) return this.section('calendar-heading', 'The calendar', all.map((d) => this.day(d)).join('\n'));
+      const past = all.filter((d) => month(d) < cur);
+      const history = [...new Set(past.map(month))].reverse().map((m) => {
+        const list = past.filter((d) => month(d) === m), posts = list.flatMap((d) => this.list(d.posts));
+        const n = (k) => posts.filter((p) => (SOCIAL.postStatus[p.status] ? p.status : 'scheduled') === k).length;
+        return `<details class="card history-month" id="month-${m}"><summary><b>${this.monthName(m)}</b> · ${n('posted')} posted, ${n('skipped')} skipped, ${n('scheduled')} not reported</summary>${list.map((d) => this.day(d)).join('\n')}</details>`;
+      });
+      return this.section('calendar-heading', `This month: ${this.monthName(cur)}`, all.filter((d) => month(d) === cur).map((d) => this.day(d)).join('\n')) +
+        this.section('later-heading', 'Coming up', all.filter((d) => month(d) > cur).map((d) => this.day(d)).join('\n')) +
+        this.section('history-heading', 'History', history.length ? `<p class="muted">Every earlier post stays here with its status. Tell your AI what you posted or skipped and it marks it in <code>data/sm-calendar.js</code>.</p>${history.join('\n')}` : '');
     }
 
     num(v) { return Number.isInteger(v) && v >= 0 ? v : null; }
