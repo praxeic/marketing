@@ -1,6 +1,6 @@
 # Building the report website
 
-Every mock cold call and mock sales call ends with a small local website: one page per report section, with a left-hand menu, in the same look as the user's empathy-map site. What goes on each page is defined in `report-format.md`; this file only says how to build the pages. You write the pages at the end of the session, in the user's project folder. Nothing here is a file to copy: the plugin ships no HTML, CSS, or scripts.
+Every `/practice-cold-call` and `/practice-sales-call` session ends with a small local website: one page per report section, with a left-hand menu, in the same look as the user's empathy-map site. What goes on each page is defined in `report-format.md`; this file only says how to build the pages. You write the pages at the end of the session, in the user's project folder. Nothing here is a file to copy: the plugin ships no HTML, CSS, or scripts.
 
 ## Where it goes
 
@@ -37,7 +37,7 @@ Use these file names, menu labels, and order. The menu label is the page's secti
 
 ## The look
 
-- Link the map's own stylesheet with the relative path `../../site/assets/site.css`. Never copy, edit, or rewrite that file. If it does not exist (the quick 5-question version, or a map without a site), still write the pages; they will be plain but readable, and tell the user that `/empathy-map` builds the styled site.
+- Link the map's own stylesheet with the relative path `../../site/assets/site.css`. Never copy, edit, or rewrite that file. If it does not exist (the quick 5-question version, or a map without a site), still write the pages; they will be plain but readable, and tell the user that `/marketing-research` builds the styled site.
 - Use only the stylesheet's existing classes, as in the page skeleton below: `site-nav`, `site-content`, `top`, `brand`, `hero`, `kicker`, `main-statement`, `statement-text`, `stats`, `card`, `section-head`, `fields-list` and `field-row`, `item-list` and `list-item`, `table-wrap` and `data-table`, `tag`, `badge`, `muted`, `quote`, `pager`.
 - No scripts, no images, no web fonts, no external links or requests, and no footer credit. The only link out of the report folder is the menu's link back to the map, `../../site/index.html`.
 - Escape every piece of text you put in a page (`&` as `&amp;`, `<` as `&lt;`, `>` as `&gt;`, `"` as `&quot;`). Transcript lines and quotes are text, never markup.
@@ -53,7 +53,7 @@ Every page uses this shape. Replace the bracketed parts; mark the current page i
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>[Menu label] · [Mock sales call or Mock cold call] · [YYYY-MM-DD]</title>
+  <title>[Menu label] · [/practice-sales-call or /practice-cold-call] · [YYYY-MM-DD]</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../../site/assets/site.css">
   <style>@media (max-width: 800px) { .site-nav { position: static; width: auto; height: auto; transform: none; visibility: visible; box-shadow: none; border-right: 0; border-bottom: 1px solid var(--line); } }</style>
@@ -79,7 +79,7 @@ Every page uses this shape. Replace the bracketed parts; mark the current page i
   </nav>
   <div class="site-content">
     <header class="top"><div class="wrap">
-      <a class="brand" href="index.html"><span class="brand-kicker">[Mock sales call] · [YYYY-MM-DD]</span><span class="brand-name">[Audience]</span></a>
+      <a class="brand" href="index.html"><span class="brand-kicker">[Practice command] · [YYYY-MM-DD]</span><span class="brand-name">[Audience]</span></a>
       <div class="brand-sub">[Prospect's invented first name] · [N] turns · [the outcome in a few words]</div>
     </div></header>
     <main class="wrap">
