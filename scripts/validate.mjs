@@ -369,7 +369,7 @@ class ManifestChecks {
 }
 
 class SkillChecks {
-  static EXPECTED = ['empathy-map', 'empathy-map-ask', 'marketing'];
+  static EXPECTED = ['empathy-map', 'empathy-map-ask', 'marketing', 'practice'];
   static URL = /(https?:\/\/|\bwww\.|\b[a-z0-9-]+\.(com|io|net|org|ai|app|dev)\b)/i;
   static PROMO = /(praxeic|free-ai-employee|utm_|ai employee|sign up|subscribe|discount|pricing plan|upgrade|\bsulla\b)/i;
   static SKILLS = 'plugin/skills';
