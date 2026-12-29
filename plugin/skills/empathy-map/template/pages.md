@@ -289,6 +289,25 @@ File: bj-14-usp.html
 </html>
 ````
 
+File: business.html
+
+````
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Empathy map</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="business">
+  <div id="app"><noscript>Turn on JavaScript to read this map, or open the Markdown files in the folder above.</noscript></div>
+  <script src="assets/site.js"></script>
+</body>
+</html>
+````
+
 File: ca-01-competitors.html
 
 ````

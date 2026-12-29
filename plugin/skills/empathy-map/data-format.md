@@ -6,12 +6,13 @@ The site template ships only the HTML shells and `assets/` (`site.js` and `site.
 
 ## Site map and files
 
-Overview is `index.html` (`id: "overview"`), backed by `data/map.js` and `data/marketing.js`. Right under it sits the **Customer avatar** (`avatar.html`, `id: "av-01"`), its own top-level sidebar link outside the four groups so it is the first thing a reader sees. The other 41 content pages are split across five areas (`BUYER'S JOURNEY`, `COMPETITIVE ANALYSIS`, `OFFER`, `MARKETING COPY`, `SOCIAL MEDIA`). That makes 42 content pages, and every one has a matching data file at `data/<id>.js`.
+Overview is `index.html` (`id: "overview"`), backed by `data/map.js` and `data/marketing.js`. Right under it sits the **Customer avatar** (`avatar.html`, `id: "av-01"`), its own top-level sidebar link outside the four groups so it is the first thing a reader sees, then the **Business** page (`business.html`, `id: "business"`, backed by `data/business.js`), the owner's own facts. Like Overview, Business is not a content page. The other 41 content pages are split across five areas (`BUYER'S JOURNEY`, `COMPETITIVE ANALYSIS`, `OFFER`, `MARKETING COPY`, `SOCIAL MEDIA`). That makes 42 content pages, and every one has a matching data file at `data/<id>.js`.
 
 | Area | Page ID | HTML shell | Data file | Built by |
 |---|---|---|---|---|
 | Overview | `overview` | `index.html` | `data/map.js`, `data/marketing.js` | Both commands |
 | (every page) | owner interview | none | `data/owner.js` | Both commands (`owner-interview.md`) |
+| Business | `business` | `business.html` | `data/business.js` | Both commands (`owner-interview.md`, "The business details") |
 | Customer avatar | `av-01` | `avatar.html` | `data/av-01.js` | `/empathy-map` |
 | Buyer's Journey | `bj-01` | `bj-01-audience.html` | `data/bj-01.js` | `/empathy-map` |
 | Buyer's Journey | `bj-02` | `bj-02-surface-desire.html` | `data/bj-02.js` | `/empathy-map` |
@@ -49,7 +50,7 @@ Overview is `index.html` (`id: "overview"`), backed by `data/map.js` and `data/m
 | Marketing Copy | `mc-emails` | `copy-emails.html` | `data/mc-emails.js` | `/marketing` |
 | Social Media | `sm-strategy`, `sm-places`, `sm-group-posts`, `sm-profile-posts`, `sm-scripts`, `sm-calendar`, `sm-tracker` | `social-strategy.html` .. `social-tracker.html` | `data/sm-*.js` | `/marketing` (shapes in `../marketing/social.md`) |
 
-There is no separate All quotes page. Every shell loads only `assets/site.js`; `site.js` then adds `data/map.js`, `data/marketing.js`, `data/owner.js` and all 42 `data/<id>.js` scripts in table order before it renders, and a file not written yet just shows as "Not built yet". An older shell that still lists data files works the same way: `site.js` adds only the missing ones.
+There is no separate All quotes page. Every shell loads only `assets/site.js`; `site.js` then adds `data/map.js`, `data/marketing.js`, `data/owner.js`, `data/business.js` and all 42 `data/<id>.js` scripts in table order before it renders, and a file not written yet just shows as "Not built yet". An older shell that still lists data files works the same way: `site.js` adds only the missing ones.
 
 ## General text, quote, and flag rules
 
@@ -113,6 +114,10 @@ EmpathyMap.marketing({
   ]
 });
 ```
+
+### `data/business.js`
+
+The owner's business facts: `EmpathyMap.business({ ... })` with the 21 fields `name`, `website`, `phone`, `email`, `contact`, `address`, `city`, `serviceArea`, `hours`, `license`, `ownerName`, `ownerTitle`, `offerName`, `offerPrice`, `guarantee`, `cta`, `landingUrl`, `bookingUrl`, `social` (`[{ "label", "url" }]`), `logo`, `photo`, plus `skipped`, `asked`, `updated` and an optional `note`. Exact shape, the one batch question and the `BUSINESS.md` mirror are in `owner-interview.md`. Values are plain text in the owner's words with no `[placeholder]`; links are `http(s)`; `logo` and `photo` are local paths inside the site folder. They are the owner's statements, never evidence. With a `name` saved, `landing.html` is built ready to use (no bracket placeholders), and every Marketing Copy page shows the details it uses, linked to `business.html`.
 
 ### `data/owner.js`
 
@@ -438,7 +443,7 @@ Every `ca-*` own quote and external link must record both a public `url` and a `
   }
   ```
   `landing.html` renders the major beats in exact order (`headline`, `opener`, `cost`, `market-gap`, `better-way`, `clarity`, `benefits`, `offer-1`, `features`, `plan`, `offer-2`, `guarantee`, optional `urgency`, `faq`, `letter`, `offer-final`), marked with invisible `data-beat="<id>"` attributes, with at least 3 `"YES! I want my ..."` buttons, `[TESTIMONIAL]`, `[IMAGE]`, `[DEMONSTRATION VIDEO]`/`[IMAGE]`, and `[TESTIMONIAL SECTION]` placeholders, and `<form method="post">` (no `action`) with `connectNote` inside an HTML comment only. `landing.html` shows NO framework-label headings, NO platform/source tags, NO quote IDs, NO `"Confirm before publishing"` text, NO visible `"Before you publish"` box, and NO em-dashes or en-dashes used as dashes. Outside `[TESTIMONIAL]`/`[TESTIMONIAL SECTION]` placeholders, never use `"testimonial"`, `"testimonials"`, `"our customers"`, or `"reviews"`. Every quoted phrase in a paragraph must appear verbatim in its `quoteRefs` (buyer or prospect voice), and unstated prices, guarantees, results, and names use short inline bracket placeholders listed in `beforePublish`.
-  The rendered `copy-landing.html` page links directly to `landing.html` and shows ONE short `"Before you publish"` checklist plus `"Paragraph-to-quote traceability"` (every paragraph, with clickable quote pills for backed paragraphs and `"No buyer quote: your claim, confirm it"` for unbacked ones); the sidebar has a single `"Sales page"` link under Marketing Copy with no outline sub-links. `landing.html` is standalone with inline CSS, zero scripts, zero external requests, and no footer credit.
+  The rendered `copy-landing.html` page links directly to `landing.html` and shows ONE short `"Before you publish"` checklist plus `"Paragraph-to-quote traceability"` (every paragraph, with clickable quote pills for backed paragraphs and `"No buyer quote: your claim, confirm it"` for unbacked ones); the sidebar has a single `"Sales page"` link under Marketing Copy with no outline sub-links. `landing.html` is standalone with inline CSS, zero scripts, zero external requests, and no footer credit. With `data/business.js` saved it is built ready to use: no bracket placeholders or placeholder blocks, every button goes to the owner's booking page (else landing page), the form is replaced by the owner's contact details, and links out go only to the owner's own pages, `tel:` and `mailto:`.
 - **`mc-posts`**: a top-level `"posts"` array of exactly 7 posts: one per `POST_FORMATS` entry plus a second `seven-question` post on a different myth. Each post is `{ "format": "<id>", "title": "...", "outline": [7 strings] (seven-question only; the 4th is a two-line objection and `Yea but` reply), "parts": [{ "part": "<id>", "text": "..." }], "quoteRefs": [...], "flag": "..." }`, with `parts` in the format's exact order. Posts follow the voice checklist in `../marketing/method.md` (no em-dashes, no AI tells, at most 1 emoji and 3 end-of-post hashtags, no paragraph over 2 sentences, Unicode bold only on the hook and one other line), and the owner's own qualifications and stories carry `[Confirm before publishing: ...]` unless stated. `quoteRefs` is non-empty in map mode.
 - **`mc-emails`**: `cards` block with 3 to 5 items titled `"Email N: <subject>"`, `tag` set to a `STAGES` name, `meta` holding the single CTA line. The first email is tagged `"Problem Aware"`, the last is tagged `"Offer Aware"`, and stages never go backwards.
 
@@ -451,6 +456,7 @@ Every `ca-*` own quote and external link must record both a public `url` and a `
 - `EmpathyMap.overview(d)` stores `d` on `EmpathyMap.overviewData`.
 - `EmpathyMap.marketing(d)` stores `d` on `EmpathyMap.marketingData` (`{}` when absent).
 - `EmpathyMap.page(d)` stores `d` on `EmpathyMap.pages[d.id]`.
+- `EmpathyMap.business(d)` stores `d` on `EmpathyMap.businessData`; `EmpathyMap.businessInfo()` returns a `BusinessInfo` for it.
 
 ### `EmpathySiteKit`
 
@@ -463,6 +469,7 @@ Every `ca-*` own quote and external link must record both a public `url` and a `
 - `CREDIT`: `{ href, text }` for the site footer credit (rendered once on every site page, omitted on `landing.html`).
 - `MapStore`: state container class for `overviewData`, `marketingData`, `pages`, and cross-page quote lookup.
 - `EmpathySite`: renderer class; `new EmpathySite(store, {}).render(id)` returns the complete HTML body for page `id`, including the left sidebar nav (Overview, then the Customer avatar link, then the four area groups as collapsible `<details>` with only the current page's group open, `aria-current="page"` on the current link, the same links on every page with no duplicates) and the narrow-screen Menu button that opens it as a drawer and the single unchanged footer credit.
+- `BUSINESS_FIELDS`: the 21 Business page fields in order as `{ key, label, type? }`; `BusinessInfo`: lookups, safe links and `fill(text)`, which fills the short placeholders in `BusinessInfo.FILLS` (`[Company]`, `[Your name]`, `[Your title]`, `[Your city]`, `[Your price]`, `[Your guarantee]`, `[Your phone]`, `[Your email]` and a few more) and drops any other.
 - `LandingPage`: standalone landing-page renderer class; `new LandingPage(store).render()` returns the complete `landing.html` document string.
 - `VOICES`: `['buyer', 'prospect', 'competitor', 'data']`.
 - `NavDrawer` (internal, not exported): wires the Menu button, Close button, overlay, and Escape key to open and close the sidebar drawer on screens 800px wide or narrower.

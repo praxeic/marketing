@@ -33,15 +33,22 @@ EmpathyMap.page({
       "paragraphs": [
         {
           "text": "\"I was reviewing daily numbers just now while at a hockey rink waiting for a game to start, when I started this review!\"",
-          "quoteRefs": ["bj-10 Q01"]
+          "quoteRefs": [
+            "bj-10 Q01"
+          ]
         },
         {
           "text": "Even away from the counter, the numbers can be on your mind. A report may show sales or payroll without answering the question you care about: did the shop cover your own pay?",
-          "quoteRefs": ["bj-05 Q08"]
+          "quoteRefs": [
+            "bj-05 Q08"
+          ]
         },
         {
           "text": "The problem is not you. You are already looking for the answer. The problem is having to piece together reports that do not put the weekly picture in plain words. You opened the shop for the coffee, the regulars, and the work you love, not another shift with the books.",
-          "quoteRefs": ["bj-03 Q06", "bj-04 Q03"]
+          "quoteRefs": [
+            "bj-03 Q06",
+            "bj-04 Q03"
+          ]
         }
       ],
       "pullQuotes": [
@@ -63,12 +70,18 @@ EmpathyMap.page({
       "subhead": "You shouldn’t have to choose between keeping the shop open and paying yourself.",
       "paragraphs": [
         {
-          "text": "Six months from now, if the same blind spots are still there, you may still be sorting through late numbers after close to work out whether the shop covered your pay. [Your stat]",
-          "quoteRefs": ["bj-05 Q07", "bj-05 Q08"]
+          "text": "Six months from now, if the same blind spots are still there, you may still be sorting through late numbers after close to work out whether the shop covered your pay.",
+          "quoteRefs": [
+            "bj-05 Q07",
+            "bj-05 Q08"
+          ]
         },
         {
-          "text": "At the six-year mark, the same question could still be waiting for an answer unless the way you see the numbers changes. [Your stat]",
-          "quoteRefs": ["bj-05 Q06", "bj-08 Q01"]
+          "text": "At the six-year mark, the same question could still be waiting for an answer unless the way you see the numbers changes.",
+          "quoteRefs": [
+            "bj-05 Q06",
+            "bj-08 Q01"
+          ]
         }
       ]
     },
@@ -76,16 +89,24 @@ EmpathyMap.page({
       "subhead": "",
       "paragraphs": [
         {
-          "text": "At [Company], we believe a shop owner should be able to see a plain weekly picture without taking on a second shift of bookkeeping. [Your experience]",
-          "quoteRefs": ["bj-01 Q01", "bj-05 Q08"]
+          "text": "At [Company], we believe a shop owner should be able to see a plain weekly picture without taking on a second shift of bookkeeping.",
+          "quoteRefs": [
+            "bj-01 Q01",
+            "bj-05 Q08"
+          ]
         },
         {
           "text": "A POS report can still leave you guessing. One owner reviewing a dashboard wrote: “They just updated it and now the chart no longer has the dollar amounts in $100s along the y axis. It just labels the biggest hour of the day and you are supposed to infer or intuit what the smaller lines are.”",
-          "quoteRefs": ["bj-11 Q05"]
+          "quoteRefs": [
+            "bj-11 Q05"
+          ]
         },
         {
           "text": "It is not your fault. If a chart leaves you trying to infer what the smaller lines mean, the missing explanation is not a personal failure.",
-          "quoteRefs": ["bj-11 Q05", "bj-05 Q08"]
+          "quoteRefs": [
+            "bj-11 Q05",
+            "bj-05 Q08"
+          ]
         }
       ]
     },
@@ -94,21 +115,31 @@ EmpathyMap.page({
       "paragraphs": [
         {
           "text": "Unlike reports you have to decode or a year-end summary that arrives after a slow stretch, the Monday note is built read-only from the POS and payroll you already use. It gives one plain-words note each Monday with three answers: is the shop OK, did last week cover your pay, and what is the one thing to watch?",
-          "quoteRefs": ["bj-05 Q07", "bj-11 Q05"]
+          "quoteRefs": [
+            "bj-05 Q07",
+            "bj-11 Q05"
+          ]
         }
       ],
       "imagine": [
         {
           "text": "Imagine opening a Monday note that puts the shop’s numbers into plain words.",
-          "quoteRefs": ["bj-11 Q05"]
+          "quoteRefs": [
+            "bj-11 Q05"
+          ]
         },
         {
           "text": "Imagine seeing whether last week covered your own pay in the same note as the shop’s weekly picture.",
-          "quoteRefs": ["bj-05 Q08"]
+          "quoteRefs": [
+            "bj-05 Q08"
+          ]
         },
         {
           "text": "Imagine checking the numbers from wherever you are, then getting back to the people and work you opened the shop for.",
-          "quoteRefs": ["bj-10 Q01", "bj-03 Q06"]
+          "quoteRefs": [
+            "bj-10 Q01",
+            "bj-03 Q06"
+          ]
         }
       ]
     },
@@ -118,7 +149,10 @@ EmpathyMap.page({
       "paragraphs": [
         {
           "text": "The Monday note is a weekly money check for independent coffee shop owners who want to know whether the shop is OK and can pay them.",
-          "quoteRefs": ["bj-01 Q01", "bj-05 Q08"]
+          "quoteRefs": [
+            "bj-01 Q01",
+            "bj-05 Q08"
+          ]
         }
       ],
       "perfectFor": [
@@ -143,7 +177,10 @@ EmpathyMap.page({
       {
         "text": "See whether last week covered your pay and what to watch",
         "aside": "so the key questions are in one note",
-        "quoteRefs": ["bj-05 Q08", "bj-11 Q05"],
+        "quoteRefs": [
+          "bj-05 Q08",
+          "bj-11 Q05"
+        ],
         "flag": "inference"
       }
     ],
@@ -155,18 +192,18 @@ EmpathyMap.page({
       "items": [
         {
           "item": "One plain-words note every Monday",
-          "elsewhere": "[What others charge]"
+          "elsewhere": ""
         },
         {
           "item": "A read-only view of the POS and payroll you already use",
-          "elsewhere": "[What others charge]"
+          "elsewhere": ""
         },
         {
           "item": "Three answers: shop status, whether last week covered your pay, and one thing to watch",
-          "elsewhere": "[What others charge]"
+          "elsewhere": ""
         }
       ],
-      "elsewhereTotal": "[Total value]",
+      "elsewhereTotal": "",
       "yourPrice": "[Your price]"
     },
     "features": {
@@ -199,7 +236,7 @@ EmpathyMap.page({
           "quoteRefs": []
         },
         {
-          "text": "[Your setup process] connects those tools read-only for the Monday note.",
+          "text": "One short setup call connects those tools read-only for the Monday note.",
           "quoteRefs": []
         },
         {
@@ -217,43 +254,40 @@ EmpathyMap.page({
         }
       ]
     },
-    "urgency": {
-      "subhead": "Why now",
-      "paragraphs": [
-        {
-          "text": "[Your reason to act now]",
-          "quoteRefs": []
-        }
-      ]
-    },
+    "urgency": null,
     "faq": [
       {
         "stage": "Problem Aware",
         "question": "Does the Monday note replace my accountant?",
-        "answer": "The stated offer is one plain-words note from the POS and payroll you already use. [Your scope]",
-        "quoteRefs": ["bj-11 Q03"],
+        "answer": "The stated offer is one plain-words note from the POS and payroll you already use.",
+        "quoteRefs": [
+          "bj-11 Q03"
+        ],
         "flag": ""
       },
       {
         "stage": "Solution Aware",
         "question": "What does the note tell me?",
         "answer": "It is described as three answers: whether the shop is OK, whether last week covered your pay, and the one thing to watch.",
-        "quoteRefs": ["bj-05 Q08", "bj-11 Q05"],
+        "quoteRefs": [
+          "bj-05 Q08",
+          "bj-11 Q05"
+        ],
         "flag": ""
       },
       {
         "stage": "Niche Aware",
         "question": "How are my POS and payroll used?",
-        "answer": "The offer describes a read-only connection to the POS and payroll you already use. [Your connection process]",
+        "answer": "The offer describes a read-only connection to the POS and payroll you already use.",
         "quoteRefs": [],
         "flag": "inference"
       },
       {
         "stage": "Offer Aware",
         "question": "What does it cost, and when can it start?",
-        "answer": "[Your price and setup terms] [Your timeline]",
+        "answer": "It is [Your price]. It starts once one short setup call connects your POS and payroll read-only.",
         "quoteRefs": [],
-        "flag": "unproven"
+        "flag": "from your answers"
       }
     ],
     "letter": {
@@ -261,14 +295,20 @@ EmpathyMap.page({
       "paragraphs": [
         {
           "text": "You opened a coffee shop for the coffee, the people, and the work you care about, not to spend every evening translating reports.",
-          "quoteRefs": ["bj-03 Q06", "bj-04 Q03"]
+          "quoteRefs": [
+            "bj-03 Q06",
+            "bj-04 Q03"
+          ]
         },
         {
-          "text": "Owners have described wondering whether the shop could pay them and seeing the numbers too late. [Your experience]",
-          "quoteRefs": ["bj-05 Q07", "bj-05 Q08"]
+          "text": "Owners have described wondering whether the shop could pay them and seeing the numbers too late.",
+          "quoteRefs": [
+            "bj-05 Q07",
+            "bj-05 Q08"
+          ]
         },
         {
-          "text": "If a plain weekly note would help, tell us which POS and payroll your shop uses below.",
+          "text": "If a plain weekly note would help, book the setup call below and tell us which POS and payroll your shop uses.",
           "quoteRefs": []
         }
       ],
@@ -279,26 +319,37 @@ EmpathyMap.page({
     },
     "form": {
       "fields": [
-        { "name": "name", "label": "Your name", "type": "text" },
-        { "name": "shop", "label": "Your shop", "type": "text" },
-        { "name": "email", "label": "Email address", "type": "email" },
-        { "name": "tools", "label": "Which POS and payroll do you use?", "type": "text" },
-        { "name": "message", "label": "Anything we should know?", "type": "textarea" }
+        {
+          "name": "name",
+          "label": "Your name",
+          "type": "text"
+        },
+        {
+          "name": "shop",
+          "label": "Your shop",
+          "type": "text"
+        },
+        {
+          "name": "email",
+          "label": "Email address",
+          "type": "email"
+        },
+        {
+          "name": "tools",
+          "label": "Which POS and payroll do you use?",
+          "type": "text"
+        },
+        {
+          "name": "message",
+          "label": "Anything we should know?",
+          "type": "textarea"
+        }
       ],
       "button": "YES! I want my Monday note"
     },
     "connectNote": "Connect this form before publishing: set the form action attribute to your form handler or email tool, then send one test submission.",
     "beforePublish": [
-      "Replace [Company] with your business name.",
-      "Replace [Your stat] with a sourced figure, or remove it.",
-      "Replace [Your experience] with the owner's own background, or remove it.",
-      "Replace [What others charge], [Total value], and [Your price] with real amounts.",
-      "Replace [Your setup process], [Your scope], [Your connection process], and [Your timeline] with owner-confirmed details.",
-      "Replace [Your price and setup terms] with owner-confirmed terms.",
-      "Replace [Your guarantee] with an owner-confirmed promise, or remove it.",
-      "Replace [Your reason to act now] with a true seasonal or capacity reason; leave the placeholder if none is stated.",
-      "Replace [Your name], [Your city], and [Your title] in the closing letter.",
-      "Replace [TESTIMONIAL], [IMAGE], [DEMONSTRATION VIDEO], and [TESTIMONIAL SECTION] with real assets, or remove any you do not have yet."
+      "Check that every paragraph marked No buyer quote below is true for your business, or remove it."
     ]
   }
 });

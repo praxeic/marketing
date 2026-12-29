@@ -35,7 +35,7 @@ Routing:
 
 ## What you need from the user: the owner interview
 
-When no research exists yet, read `owner-interview.md` in this skill's folder and follow it: open with its exact message, ask its seven questions one at a time, and save every answer to `site/data/owner.js` and `OWNER.md`. There is no quick mode; the research starts when the interview ends. When `site/data/owner.js` already exists, reuse it and don't ask again. If the user also mentions where they sell, known competitors, or where their customers talk online, use it in the research and record it in `bj-01` `notes`; flag estimated profile details as `"estimate"`.
+When no research exists yet, read `owner-interview.md` in this skill's folder and follow it: open with its exact message, ask its seven questions one at a time, and save every answer to `site/data/owner.js` and `OWNER.md`. When it ends, start `site/data/business.js` and `BUSINESS.md` from its answers ("The business details" in `owner-interview.md`; the one short batch for the rest waits for `/marketing`). There is no quick mode; the research starts when the interview ends. When `site/data/owner.js` already exists, reuse it and don't ask again. If the user also mentions where they sell, known competitors, or where their customers talk online, use it in the research and record it in `bj-01` `notes`; flag estimated profile details as `"estimate"`.
 
 ## The 14 Buyer's Journey questions
 
@@ -93,13 +93,14 @@ Save everything in the user's current project folder:
 empathy-map/<audience-slug>/
   README.md                overview: audience, industry, offer, area summaries, method, gaps
   OWNER.md                 plain-text mirror of the owner interview (site/data/owner.js): the owner's view, not evidence
+  BUSINESS.md              plain-text mirror of the Business page (site/data/business.js): the owner's statements
   BUYERS-JOURNEY.md        plain-text mirror of av-01 (Customer avatar) and bj-01..bj-14 (statement, quotes, Worth exploring)
   COMPETITIVE-ANALYSIS.md  plain-text mirror of ca-01..ca-08 (written by competitive.md)
   .tools/                  unpacker, fingerprint and landing page tools (see "Unpack the template and tools")
   site/                    local website (open site/index.html)
-    index.html, avatar.html, bj-01-audience.html ... copy-emails.html
+    index.html, avatar.html, business.html, bj-01-audience.html ... copy-emails.html
     assets/site.js, assets/site.css
-    data/owner.js, data/map.js, data/av-01.js, data/bj-01.js ... data/bj-14.js
+    data/owner.js, data/business.js, data/map.js, data/av-01.js, data/bj-01.js ... data/bj-14.js
     data/ca-01.js ... data/ca-08.js  (when competitive research runs)
 ```
 
