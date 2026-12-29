@@ -18,7 +18,7 @@ This skill's folder is the directory that contains this `SKILL.md` (Claude Code 
 
 If the user only typed the command or asked what this does, show this menu and wait:
 
-**Empathy Map: what do you want to do?**
+**Marketing Research: what do you want to do?**
 
 1. **Build a new map (Buyer's Journey + Competitive Analysis).** I interview you first (seven quick questions about your view of your audience), then research the 14 Buyer's Journey questions from real public quotes, build your Customer avatar, research your competitors, and build the local website, where every research page shows what you said, what your audience says and what your competitors say.
 2. **Run competitive research on an existing map.** Research the 8 Competitive Analysis pages (`ca-01` through `ca-08`) from public sources and add them to your saved site.
