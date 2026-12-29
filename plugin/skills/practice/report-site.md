@@ -53,7 +53,7 @@ Every page uses this shape. Replace the bracketed parts; mark the current page i
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>[Menu label] · [/practice-sales-call or /practice-cold-call] · [YYYY-MM-DD]</title>
+  <title>[Menu label] · [Sales-call practice or Cold-call practice] · [YYYY-MM-DD]</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../../site/assets/site.css">
   <style>@media (max-width: 800px) { .site-nav { position: static; width: auto; height: auto; transform: none; visibility: visible; box-shadow: none; border-right: 0; border-bottom: 1px solid var(--line); } }</style>
@@ -79,7 +79,7 @@ Every page uses this shape. Replace the bracketed parts; mark the current page i
   </nav>
   <div class="site-content">
     <header class="top"><div class="wrap">
-      <a class="brand" href="index.html"><span class="brand-kicker">[Practice command] · [YYYY-MM-DD]</span><span class="brand-name">[Audience]</span></a>
+      <a class="brand" href="index.html"><span class="brand-kicker">[Sales-call practice or Cold-call practice] · [YYYY-MM-DD]</span><span class="brand-name">[Audience]</span></a>
       <div class="brand-sub">[Prospect's invented first name] · [N] turns · [the outcome in a few words]</div>
     </div></header>
     <main class="wrap">

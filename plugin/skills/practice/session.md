@@ -70,14 +70,15 @@ Every persona turn must read well on a screen and sound right spoken:
 
 On `pause`, step out of character, answer the user's question or give a one-line hint if asked (name a move, never a meter, wall, or hidden objection), then say `back in` and continue from where it stopped. Record pauses in the transcript. During a pause, never reveal the hidden state.
 
-Follow the selected mode skill for when the session ends. For `/practice-customer`, finish with the plain line `Interview over.` For either call mode, finish out of character with one plain line starting `Call over.` that says how it ended (for example `Call over. They hung up at turn 6.`), so it cannot be mistaken for the prospect speaking.
+Follow the selected mode skill for when the session ends. For `/practice-customer`, finish with the plain line `Interview over.` For either call mode, on `end call`, or after the prospect hangs up, wraps up, books, declines, or the payment step resolves, finish out of character with one plain line starting `Call over.` that says how it ended (for example `Call over. They hung up at turn 6.`), so it cannot be mistaken for the prospect speaking.
 
 ## Transcript, report, and saved sessions
 
 1. Keep the full transcript as it happens, turn by turn, word for word. Number the turns and mark pauses as `Pause:` lines. Customer practice uses `You:` and `Customer:`; calls use `Seller:` and `Prospect:` (`Prospect (<name>):` once a partner joins). Labels belong to the transcript only, never inside a spoken persona turn.
 2. Customer practice has **no report, synthesis, or insights list**. Save the card, full numbered transcript, and improvisation notes to the session file below, then tell the user its path.
 3. For `/practice-cold-call` and `/practice-sales-call`, read `report-format.md` and `report-site.md` in this folder after every call and follow them exactly. Build the website and `REPORT.md` mirror from the transcript and private state lines; do not score, grade, or rank in any way `report-format.md` does not define. Add improvisation notes at the end of `REPORT.md`, then give the user the path to `index.html`.
-4. Save every session in the map folder:
+4. **Improvisation notes** (every mode): list briefly what the persona said that went beyond the research and, for calls, everything in the generated layer, so the user knows which reactions came from real customers and which were made up.
+5. Save every session in the map folder:
 
    ```text
    empathy-map/<audience-slug>/

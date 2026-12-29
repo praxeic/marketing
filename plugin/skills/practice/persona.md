@@ -224,4 +224,4 @@ Real conversations need small details the map does not hold: a first name, what 
 
 ## Part 6: Cards
 
-Show only the card the selected mode's `SKILL.md` gives. The generated layer is revealed in the report, never before. The generated layer is revealed in the report, never before.
+Show only the card the selected mode's `SKILL.md` gives. The generated layer is revealed in the report, never before.
