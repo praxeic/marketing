@@ -1418,8 +1418,6 @@ class LandingFlowQualityCheck {
       LandingFlowQualityCheck.stripPlaceholders(cleanedHtml).replace(LandingFlowQualityCheck.PULL_QUOTE_EL, ' ')
     );
 
-    new LandingQuoteLeadInCheck(r).run(label, cleanedHtml);
-
     // At least 3 "YES! I want my ..." buttons
     const buttons = [...cleanedHtml.matchAll(/<(?:a|button)\b[^>]*\bclass="[^"]*\bbtn\b[^"]*"[^>]*>([\s\S]*?)<\/(?:a|button)>/gi)]
       .map((m) => HtmlUtils.stripTags(m[1]));
@@ -1474,9 +1472,6 @@ class LandingFlowQualityCheck {
     r.check(!/<cite\b|class="[^"]*\bproof-grid\b/i.test(cleanedHtml), `${label}: landing.html must not render <cite> tags or a .proof-grid box`);
     const qidHit = LandingFlowQualityCheck.QUOTE_ID.exec(visibleAll);
     r.check(!qidHit, `${label}: landing.html must not show quote ID "${qidHit && qidHit[0]}" (keep traceability off-page)`);
-    const srcHit = this.sourceChecker.findHit(visibleOriginalCopy);
-    r.check(!srcHit, `${label}: landing.html must not name a source in prose (use a generic role only, and keep source details on the research site and in MARKETING-COPY.md; found "${srcHit}")`);
-
     // Voice rules on landing.html: no em-dashes or en-dashes used as dashes, no AI tells
     const dashHit = LandingFlowQualityCheck.DASH.exec(visibleAll);
     r.check(!dashHit, `${label}: landing.html must not use em-dashes or en-dashes as dashes (found "${dashHit && dashHit[0]}")`);
@@ -1566,6 +1561,52 @@ class ExampleLeakageCheck {
   }
 }
 
+/** Rejects named sources and bare domains in visible sales-letter prose, excluding pull-quote text. */
+class LandingSourceNameCheck {
+  constructor(report, quoteIndex) {
+    this.report = report;
+    this.sourceChecker = new SourceTagChecker(quoteIndex);
+  }
+
+  run(label, html) {
+    const bodyMatch = /<body\b[^>]*>([\s\S]*)<\/body>/i.exec(html);
+    const bodyHtml = bodyMatch ? bodyMatch[1] : html;
+    const cleanedHtml = LandingFlowQualityCheck.stripCommentsAndStyle(bodyHtml);
+    const proseHtml = LandingFlowQualityCheck.stripPlaceholders(cleanedHtml)
+      .replace(LandingFlowQualityCheck.PULL_QUOTE_EL, ' ');
+    const visibleProse = HtmlUtils.stripTags(proseHtml);
+    const source = this.sourceChecker.findHit(visibleProse);
+    this.report.check(!source,
+      `${label}: landing.html must not name a source in prose (use a generic role only, and keep source details on the research site and in MARKETING-COPY.md; found "${source}")`);
+  }
+}
+
+/** Audits unstated commitments on visible landing.html text, using the same term set as data checks. */
+class LandingCommitmentCheck {
+  constructor(report, scanner) {
+    this.report = report;
+    this.scanner = scanner;
+  }
+
+  run(label, html, statedTexts) {
+    const bodyMatch = /<body\b[^>]*>([\s\S]*)<\/body>/i.exec(html);
+    const bodyHtml = bodyMatch ? bodyMatch[1] : html;
+    const cleanedHtml = LandingFlowQualityCheck.stripCommentsAndStyle(bodyHtml);
+    const noPlaceholders = LandingFlowQualityCheck.stripPlaceholders(cleanedHtml);
+    const withoutBlockquotes = noPlaceholders.replace(/<blockquote\b[^>]*>[\s\S]*?<\/blockquote>/gi, ' ');
+    const visibleText = HtmlUtils.stripTags(withoutBlockquotes);
+    const outsideNoBrackets = ConfirmMarker.strip(this.scanner.scan(visibleText).outside)
+      .replace(/\[[^\[\]]+\]/g, ' ');
+    const stated = Array.isArray(statedTexts) ? statedTexts : [];
+
+    for (const match of outsideNoBrackets.matchAll(CommitmentChecks.TERMS)) {
+      const term = this.scanner.normalize(match[0]).toLowerCase();
+      this.report.check(stated.some((text) => text.includes(term)),
+        `${label}: landing.html visible text contains unstated commitment "${match[0]}" (replace it with a short bracket placeholder and add it to copy-landing.html's Before-you-publish checklist, or remove it)`);
+    }
+  }
+}
+
 class LandingPageChecks {
   constructor(repo, report, scanner) {
     this.repo = repo;
@@ -1633,15 +1674,6 @@ class LandingPageChecks {
     const outsideNoBrackets = ConfirmMarker.strip(scanned.outside).replace(/\[[^\[\]]+\]/g, ' ');
     const stated = Array.isArray(statedTexts) ? statedTexts : [];
 
-    // Unstated commitments on visible landing.html text
-    for (const m of outsideNoBrackets.matchAll(CommitmentChecks.TERMS)) {
-      const term = this.scanner.normalize(m[0]).toLowerCase();
-      r.check(
-        stated.some((t) => t.includes(term)),
-        `${label}: landing.html visible text contains unstated commitment "${m[0]}" (replace it with a short bracket placeholder and add it to copy-landing.html's Before-you-publish checklist, or remove it)`
-      );
-    }
-
     // Unquoted stats ($, %, Nx, customer counts) on visible landing.html text
     for (const stat of TextAuditor.STATS) {
       const m = stat.re.exec(outsideNoBrackets);
@@ -1699,6 +1731,9 @@ class LandingPageChecks {
 
     new LandingBeatOrderCheck(r).run(label, html);
     new LandingFlowQualityCheck(r, { quoteIndex }).run(label, html);
+    new LandingQuoteLeadInCheck(r).run(label, html);
+    new LandingSourceNameCheck(r, quoteIndex).run(label, html);
+    new LandingCommitmentCheck(r, this.scanner).run(label, html, statedTexts);
     this.auditVisibleHtml(label, html, { quoteIndex, statedTexts });
 
     if (landingData && typeof landingData === 'object') {

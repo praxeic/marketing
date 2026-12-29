@@ -218,6 +218,12 @@ Apply these principles generically to whatever business and industry the user ru
      - Presents the focused-slice offer (`of-01`) to warm viewers who already engaged. States the low-risk ask, honest exchange, and customer control (as `[Confirm before publishing: ...]` suggestions unless the user stated them), ending with a friend-text CTA.
 - **Map-mode evidence rule:** EVERY card across all three stage blocks MUST have non-empty `quoteRefs` pointing to the `bj-*` / `ca-*` quotes that supply its vivid moment, enemy, and desire.
 
+#### Sales letter integrity
+
+- **Quote lead-ins:** A sentence that introduces a quote (`put it`, `said`, `said it plainly`, `named this ... in N words`, `summed up`, `wrote`, or a quote-introducing colon) must be followed immediately by that quote, inline or in a pull-quote `<figure>` / `<blockquote>`; do not put ordinary prose in between. A step label or list after a colon is not a quote lead-in.
+- **Source names:** Keep source sites, domains, publications, companies, platforms, and authors out of sales-letter prose. Attribute a quote only with a generic role (such as `an owner-operator` or `a SaaS founder`); source names and URLs stay on the research site and in `MARKETING-COPY.md`.
+- **Unstated promises:** Never state terms, timelines, commitments, features, or policies the user did not give as fact anywhere in the letter, including body copy, benefits, and FAQ answers. Use a short bracket placeholder and list each item in `landing.beforePublish` for the `copy-landing.html` checklist.
+
 ### 10. Sales page (`data/mc-landing.js`, `copy-landing.html`, and `landing.html`)
 
 - **Question:** `How does the page turn a visitor into a lead?`
