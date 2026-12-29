@@ -483,7 +483,7 @@ class SkillChecks {
   static SKILLS = 'plugin/skills';
   static BROWSER_FALLBACK = 'marketing-research/browser-fallback.md';
   static OWNER_INTERVIEW = 'marketing-research/owner-interview.md';
-  static OWNER_FILES = ['marketing-research/SKILL.md', 'marketing/SKILL.md', 'marketing-copy/SKILL.md', 'practice/persona.md'];
+  static OWNER_FILES = ['marketing-research/SKILL.md', 'marketing/SKILL.md', 'marketing-copy/SKILL.md', 'practice/session.md'];
   static OPENING = "Awesome. I'm going to do a deep dive on your target audience and your industry to find out exactly what drives your customers. But first I need to interview you as the business owner so I know my research is accurate. Ready for a quick interview?";
   static RESEARCH_FILES = ['marketing-research/SKILL.md', 'marketing-research/method.md', 'marketing-research/competitive.md', 'marketing-copy/SKILL.md', 'marketing/SKILL.md', 'marketing/social.md'];
   constructor(repo, report) { this.repo = repo; this.report = report; }
