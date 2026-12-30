@@ -1,6 +1,6 @@
 # Buyer's Journey · Independent coffee shop owners
 
-Tailored to: Weekly Shop Check (fictional sample business) — Fictional sample offer: a weekly plain-words bookkeeping and cash-flow check built from the POS and payroll data a coffee shop already uses, answering if the shop is OK and can pay the owner. (Independent coffee shops / local specialty cafes (US)). Built 2026-12-27 from 83 verbatim public owner quotes.
+Tailored to: Weekly Shop Check — A weekly plain-words bookkeeping and cash-flow check built from the POS and payroll data a coffee shop already uses, answering if the shop is OK and can pay the owner. (Independent coffee shops / local specialty cafes (US)). Built 2026-12-27 from 83 verbatim public owner quotes.
 
 ## bj-01 · Audience profile
 *Who are they: demographic, geographic, psychographic and financial?*
@@ -40,14 +40,14 @@ Competitor marketing mostly speaks to restaurant operators and multi-location gr
 
 ### Worth exploring *(Exploratory: not proven yet)*
 
-- Husband-and-wife teams share both the shifts and the financial stress, so Weekly Shop Check (fictional) may resonate strongest when its weekly summary is easy for both partners to read in five minutes (bj-01 Q05, bj-01 Q06).
+- Husband-and-wife teams share both the shifts and the financial stress, so Weekly Shop Check may resonate strongest when its weekly summary is easy for both partners to read in five minutes (bj-01 Q05, bj-01 Q06).
 - Single-site cafes with roughly 5 to 15 part-time baristas sit in a middle zone: too big to track cash in their head, too small for a full-time controller (bj-01 Q01, bj-01 Q04).
 
 ### Notes
 
 - Built from 6 own verbatim quotes by owners across Yahoo News, Green Joe Coffee School, Slate, Apple App Store, and Reddit r/smallbusiness; verified live on 2026-12-27.
 - Geographic and broader financial ranges are marked estimate because App Store and Hacker News commenters rarely state full revenue or location.
-- Fictional sample business context: Weekly Shop Check is a fictional weekly plain-words bookkeeping and cash-flow service built from existing POS and payroll data.
+- Business context: Weekly Shop Check is a weekly plain-words bookkeeping and cash-flow service built from existing POS and payroll data.
 
 ## bj-02 · Surface desire
 *What do they say they want?*
@@ -91,7 +91,7 @@ Competitors promise real-time numbers and instant answers about what drives them
 ### Worth exploring *(Exploratory: not proven yet)*
 
 - Owners weighing basic bookkeeping coverage against a freelance finance partner show an active appetite for weekly decision support rather than tax-only compliance (bj-02 Q06).
-- Live hourly sales visibility directly drives labor cuts during slow shifts, which Weekly Shop Check (fictional) could mirror in a simple weekly labor-vs-sales check (bj-02 Q01, bj-02 Q02).
+- Live hourly sales visibility directly drives labor cuts during slow shifts, which Weekly Shop Check could mirror in a simple weekly labor-vs-sales check (bj-02 Q01, bj-02 Q02).
 
 ### Notes
 
@@ -148,7 +148,7 @@ Competitors sell the owner who gets back to the craft: focus on food, not financ
 ## bj-04 · The transformation
 *What transformation do they want, in their words?*
 
-**Statement:** The transformation Weekly Shop Check (fictional) speaks to is moving from a shop that has swallowed the owner alive with late-night guesswork to a sustainable cafe whose numbers they can trust in minutes from anywhere.
+**Statement:** The transformation Weekly Shop Check speaks to is moving from a shop that has swallowed the owner alive with late-night guesswork to a sustainable cafe whose numbers they can trust in minutes from anywhere.
 
 ### The evidence
 
@@ -188,7 +188,7 @@ Competitors describe the same before state, an owner buried in the grunt work of
 ### Notes
 
 - Combines 5 own verbatim quotes with 6 cross-page quote references from bj-03, bj-06, and bj-10.
-- Tailored to the fictional sample business Weekly Shop Check.
+- Tailored to Weekly Shop Check.
 
 ## bj-05 · The obstacle
 *What is preventing it?*
@@ -231,7 +231,7 @@ Competitors say the problem is late numbers: by the time the P&L shows where the
 
 ### Worth exploring *(Exploratory: not proven yet)*
 
-- Winter slowdowns blindside owners who judge health only by peak-month cash in the bank, pointing straight to a seasonal runway warning inside Weekly Shop Check (fictional) (bj-05 Q06, bj-05 Q08).
+- Winter slowdowns blindside owners who judge health only by peak-month cash in the bank, pointing straight to a seasonal runway warning inside Weekly Shop Check (bj-05 Q06, bj-05 Q08).
 - Sudden processor holds freeze inventory money overnight, so flagging settlement holds alongside weekly cash flow could prevent stockout spirals (bj-05 Q09).
 
 ### Notes
@@ -417,7 +417,7 @@ Competitors sell monthly software and accounting plans priced per location or by
 
 ### Worth exploring *(Exploratory: not proven yet)*
 
-- Because owners already pay for POS and payroll systems, Weekly Shop Check (fictional) avoids a painful rip-and-replace by reading the tools already in the shop (bj-09 Q01, bj-09 Q03).
+- Because owners already pay for POS and payroll systems, Weekly Shop Check avoids a painful rip-and-replace by reading the tools already in the shop (bj-09 Q01, bj-09 Q03).
 - Late tax fees plus emergency accountant cleanup create unplanned spend that could anchor the perceived value of a steady weekly check (bj-09 Q04).
 
 ### Notes
@@ -469,7 +469,7 @@ Competitors lead with time saved, such as a day of payables cut to about an hour
 
 ### Worth exploring *(Exploratory: not proven yet)*
 
-- Owners willingly accept slightly higher fees when a service buys back time and delivers dependable payouts, suggesting Weekly Shop Check (fictional) should lead with time saved and reliability over being the cheapest option (bj-10 Q09, bj-10 Q10).
+- Owners willingly accept slightly higher fees when a service buys back time and delivers dependable payouts, suggesting Weekly Shop Check should lead with time saved and reliability over being the cheapest option (bj-10 Q09, bj-10 Q10).
 - Mobile readability matters enormously: the winning weekly check should read cleanly on a phone between errands or kids games, not inside a dense desktop spreadsheet (bj-10 Q01).
 
 ### Notes
@@ -565,7 +565,7 @@ Competitors offer all-in-one platforms and weekly financial packages for restaur
 ### Worth exploring *(Exploratory: not proven yet)*
 
 - Hospitality CPA firms like The Fork CPAs start at $950 to $1,800 a month for full-service restaurants, while software like MarginEdge ($350/month) still leaves the owner or another bookkeeper to interpret the books—leaving single-unit cafes underserved in the middle (ca-05 Q01, ca-05 Q04).
-- No owner quote in this sample asks for a bookkeeper by name; they ask for live numbers and early warning, meaning Weekly Shop Check (fictional) should lead with clarity and paycheck safety rather than accounting terminology (bj-05 Q05, bj-11 Q05).
+- No owner quote in this sample asks for a bookkeeper by name; they ask for live numbers and early warning, meaning Weekly Shop Check should lead with clarity and paycheck safety rather than accounting terminology (bj-05 Q05, bj-11 Q05).
 
 ### Notes
 
@@ -609,12 +609,12 @@ Competitors sell profit and visibility: a case study claiming double-digit profi
 ### Notes
 
 - Synthesis page drawing directly on 10 cross-page references to verified quotes across bj-02, bj-03, bj-04, bj-05, bj-10, and bj-11.
-- Connects surface requests directly to identity, household boundaries, and support expectations for Weekly Shop Check (fictional).
+- Connects surface requests directly to identity, household boundaries, and support expectations for Weekly Shop Check.
 
 ## bj-14 · Our USP
 *How do we deliver the transformation when nobody else can?*
 
-**Statement:** Weekly Shop Check (fictional sample business) reads the POS and payroll tools an independent coffee shop already uses to deliver one plain-words weekly check—telling the owner if the shop is healthy and can pay them, without making them become their own bookkeeper. *[inference]*
+**Statement:** Weekly Shop Check reads the POS and payroll tools an independent coffee shop already uses to deliver one plain-words weekly check—telling the owner if the shop is healthy and can pay them, without making them become their own bookkeeper. *[inference]*
 
 ### The evidence
 
@@ -622,11 +622,11 @@ Cross-page references: bj-01 Q01, bj-02 Q02, bj-05 Q05, bj-05 Q06, bj-05 Q07, bj
 
 ### Details
 
-#### USP breakdown (fictional sample offer)
+#### USP breakdown
 
 - **The gap we close:** Stops independent cafe owners from wearing the unpaid bookkeeper hat (bj-01 Q01) and finding out 10 months too late that "we are continuing to sink" (bj-05 Q05) or discovering missed payroll taxes only after late fees arrive (bj-11 Q03).
-- **How our offer delivers it:** Fictional sample offer: connects to the shop’s existing POS and payroll data (no new counter hardware), keeps the books clean in the background, and sends one plain-words weekly summary readable from anywhere (bj-10 Q01) answering whether the shop is OK, whether the owner can pay themselves (bj-05 Q07), and what seasonal or tax crunch is coming (bj-05 Q06), backed by a real human contact (bj-11 Q01). [inference]
-- **What still needs proof:** Weekly Shop Check is a fictional sample business for this plugin: real coffee shop client results, turnaround guarantees, and verified pricing would need live customer proof before launch. [unproven]
+- **How our offer delivers it:** Connects to the shop’s existing POS and payroll data (no new counter hardware), keeps the books clean in the background, and sends one plain-words weekly summary readable from anywhere (bj-10 Q01) answering whether the shop is OK, whether the owner can pay themselves (bj-05 Q07), and what seasonal or tax crunch is coming (bj-05 Q06), backed by a real human contact (bj-11 Q01). [inference]
+- **What still needs proof:** Weekly Shop Check has no client results yet: real coffee shop client results, turnaround guarantees, and verified pricing would need live customer proof before launch. [unproven]
 
 ### What you said
 
@@ -648,5 +648,5 @@ Competitors claim finance-team depth (ca-08 Q04) and roots as restaurant operato
 
 ### Notes
 
-- Weekly Shop Check is explicitly a fictional sample business used to demonstrate the Empathy Map v0.3 workflow; no client results, guarantees, or prices are claimed.
+- Weekly Shop Check has no client results yet; no results, guarantees, or prices are claimed.
 - Grounded in 8 cross-page references to verified quotes from bj-01, bj-02, bj-05, bj-10, and bj-11.

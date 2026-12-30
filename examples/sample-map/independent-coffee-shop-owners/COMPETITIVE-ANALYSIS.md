@@ -1,6 +1,6 @@
 # Competitive Analysis · Independent coffee shop owners
 
-Tailored to: Weekly Shop Check (fictional sample business) — Fictional sample offer: a weekly plain-words bookkeeping and cash-flow check built from the POS and payroll data a coffee shop already uses, answering if the shop is OK and can pay the owner.. Competitors analyzed: MarginEdge, Restaurant365, RASI (Restaurant Accounting Services, Inc.), and The Fork CPAs. Collected 2026-12-27 from public sources only (40 verbatim competitor quotes).
+Tailored to: Weekly Shop Check — A weekly plain-words bookkeeping and cash-flow check built from the POS and payroll data a coffee shop already uses, answering if the shop is OK and can pay the owner.. Competitors analyzed: MarginEdge, Restaurant365, RASI (Restaurant Accounting Services, Inc.), and The Fork CPAs. Collected 2026-12-27 from public sources only (40 verbatim competitor quotes).
 
 ## Method and guardrails
 - Public pages only; no logins, no CAPTCHA solving, no form submissions, no posting or messaging, slow pace.
@@ -46,7 +46,7 @@ Cross-page references: bj-01 Q01, bj-05 Q05, bj-11 Q13
 ### Worth exploring *(Exploratory: not proven yet)*
 
 - Only Restaurant365 publishes a dedicated coffee-shop page, yet even its proof leans toward scaling multi-location brands rather than a 1-shop owner working the bar (ca-01 Q03, bj-01 Q01).
-- RASI explicitly validates weekly financial reporting for hospitality, which Weekly Shop Check (fictional) can simplify into one plain-words weekly owner check without enterprise ERP weight (ca-01 Q04).
+- RASI explicitly validates weekly financial reporting for hospitality, which Weekly Shop Check can simplify into one plain-words weekly owner check without enterprise ERP weight (ca-01 Q04).
 
 ### Notes
 
@@ -85,7 +85,7 @@ Cross-page references: bj-01 Q01, bj-05 Q05, bj-11 Q13
 
 ### Worth exploring *(Exploratory: not proven yet)*
 
-- RASI’s YouTube library stopped publishing roughly 3 years ago despite steady tutorial views, leaving evergreen plain-English coffee-shop finance videos open for Weekly Shop Check (fictional) (ca-02 Q04).
+- RASI’s YouTube library stopped publishing roughly 3 years ago despite steady tutorial views, leaving evergreen plain-English coffee-shop finance videos open for Weekly Shop Check (ca-02 Q04).
 - Restaurant365’s highest-viewed videos feature 10- to 400-unit chains, leaving single-shop owner stories completely uncrowded (ca-02 Q03).
 
 ### Notes
@@ -129,7 +129,7 @@ Cross-page references: ca-04 Q01, ca-04 Q03, ca-04 Q05, bj-05 Q07
 ### Worth exploring *(Exploratory: not proven yet)*
 
 - The Fork CPAs touches the owner-wage nerve deep inside a long guide ("just a stressful job"), but none of the four competitors puts whether the shop can pay the owner this week into its main headline or ad hook (ca-03 Q05, bj-05 Q07).
-- Restaurant365 contrasts Sunday-night book-closing drudgery against daily visibility, suggesting Weekly Shop Check (fictional) can borrow that lived-moment specificity for 1-shop cafes (ca-03 Q02).
+- Restaurant365 contrasts Sunday-night book-closing drudgery against daily visibility, suggesting Weekly Shop Check can borrow that lived-moment specificity for 1-shop cafes (ca-03 Q02).
 
 ### Notes
 
@@ -163,7 +163,7 @@ Cross-page references: ca-04 Q01, ca-04 Q03, ca-04 Q05, bj-05 Q07
 
 ### Worth exploring *(Exploratory: not proven yet)*
 
-- Neither MarginEdge nor Restaurant365 runs Totally Unaware value-only story ads in Meta Ad Library—opening a clean lane for Weekly Shop Check (fictional) to warm cold coffee shop owners with zero-pitch stories before asking for a demo (ca-04 Q01, ca-04 Q05).
+- Neither MarginEdge nor Restaurant365 runs Totally Unaware value-only story ads in Meta Ad Library—opening a clean lane for Weekly Shop Check to warm cold coffee shop owners with zero-pitch stories before asking for a demo (ca-04 Q01, ca-04 Q05).
 - Restaurant365 actively attacks standalone AP sync tools ("Eliminate the sync") while MarginEdge pushes effortless invoice snapping ("It's that simple!"), proving speed and zero rework are top paid-ad themes (ca-04 Q03, ca-04 Q07).
 
 ### Notes
@@ -210,7 +210,7 @@ Cross-page references: ca-04 Q08
 ### Worth exploring *(Exploratory: not proven yet)*
 
 - None of the four competitors posts a public satisfaction guarantee or low-friction self-serve trial; all four route buyers into a live sales demo or custom quote call (ca-05 Q01, ca-05 Q03, ca-05 Q04).
-- MarginEdge’s Toast pass-through API fee and onboarding fee footnote show how extra charges sneak in even on flat-rate software—a contrast Weekly Shop Check (fictional) can address plainly (ca-05 Q02).
+- MarginEdge’s Toast pass-through API fee and onboarding fee footnote show how extra charges sneak in even on flat-rate software—a contrast Weekly Shop Check can address plainly (ca-05 Q02).
 
 ### Notes
 
@@ -267,7 +267,7 @@ Cross-page references: ca-04 Q03, ca-04 Q08, ca-05 Q01, ca-05 Q03, ca-05 Q04
 
 ### Worth exploring *(Exploratory: not proven yet)*
 
-- Requiring a sales call before an owner can see how their own numbers look adds friction for solo coffee shop owners working 60+ hours behind the bar—making a low-risk sample check a strong differentiator for Weekly Shop Check (fictional) (ca-06 Q01, ca-06 Q03).
+- Requiring a sales call before an owner can see how their own numbers look adds friction for solo coffee shop owners working 60+ hours behind the bar—making a low-risk sample check a strong differentiator for Weekly Shop Check (ca-06 Q01, ca-06 Q03).
 - The Fork CPAs uses a practical QuickBooks template top-of-funnel to earn trust before pitching a monthly retainer ("STARTING AT $950/MONTH"), proving practical financial templates work as a natural bridge (ca-06 Q04, ca-05 Q04).
 
 ### Notes
@@ -314,7 +314,7 @@ Cross-page references: ca-04 Q01, ca-04 Q03, ca-04 Q04, ca-04 Q05
 
 ### Worth exploring *(Exploratory: not proven yet)*
 
-- MarginEdge’s 14- to 21-second vertical clips ("What used to take an entire day now takes about 90 minutes") prove tight, concrete visual transformations beat generic stock office footage—a format Weekly Shop Check (fictional) could mirror with a 20-second phone-screen check at a coffee bar (ca-04 Q03, ca-04 Q04).
+- MarginEdge’s 14- to 21-second vertical clips ("What used to take an entire day now takes about 90 minutes") prove tight, concrete visual transformations beat generic stock office footage—a format Weekly Shop Check could mirror with a 20-second phone-screen check at a coffee bar (ca-04 Q03, ca-04 Q04).
 - Restaurant365’s 426K-view operator documentary proves food-and-craft storytelling draws massive organic reach when the software stays in the background until the numbers moment (ca-07 Q03).
 
 ### Notes
@@ -349,7 +349,7 @@ Cross-page references: bj-02 Q06, bj-05 Q08, bj-10 Q01
 | SEO Blogs, Guides & Templates | All four competitors | High-intent accounting formulas, 2027 industry reports, Financial Success Guide, and QuickBooks Chart of Accounts downloads. | The Fork CPAs https://theforkcpas.com/restaurant-bookkeeping-chart-of-accounts-template/ (accessed 2026-12-27) |
 | Podcasts & Partner Directories | MarginEdge, RASI, Restaurant365 | Science of Service podcast, accounting partner networks (MarginEdge Find Your Accountant), and live events like R365 Transform Discover. | MarginEdge https://www.marginedge.com/science-of-service (accessed 2026-12-27) |
 
-#### Crowded vs open channels for Weekly Shop Check (fictional)
+#### Crowded vs open channels for Weekly Shop Check
 
 - **Crowded:** Crowded: multi-unit restaurant B2B LinkedIn, restaurant-group conferences, and bottom-of-funnel Meta demo ads.
 - **Open:** Open: plain-English coffee-shop owner communities (Reddit r/smallbusiness, local roaster/cafe circles) and cold Problem Aware story ads aimed specifically at 1-location cafe owners using Square or Toast (bj-02 Q06, bj-10 Q01). [inference]
@@ -357,7 +357,7 @@ Cross-page references: bj-02 Q06, bj-05 Q08, bj-10 Q01
 ### Worth exploring *(Exploratory: not proven yet)*
 
 - Independent coffee shop owners openly debate bookkeeping vs finance partners on Reddit r/smallbusiness and review Square/Toast on Trustpilot and the App Store—channels where none of these four competitors appears visibly active (bj-02 Q06, bj-05 Q08).
-- MarginEdge and The Fork CPAs actively cross-pollinate via accountant-partner directories and podcasts, hinting that local coffee roasters and POS setup consultants could be an underused referral channel for Weekly Shop Check (fictional) (ca-08 Q02, ca-08 Q04).
+- MarginEdge and The Fork CPAs actively cross-pollinate via accountant-partner directories and podcasts, hinting that local coffee roasters and POS setup consultants could be an underused referral channel for Weekly Shop Check (ca-08 Q02, ca-08 Q04).
 
 ### Notes
 

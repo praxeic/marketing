@@ -33,23 +33,25 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 /* Header */
 .top { background: var(--paper); border-bottom: 1px solid var(--line); }
 .top .wrap { padding-top: 18px; padding-bottom: 14px; }
+.site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 35; height: 56px; background: var(--paper); border-bottom: 1px solid var(--line); }
 .brand { display: flex; flex-direction: column; text-decoration: none; }
 .brand:hover { background: none; }
 .brand-kicker { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .brand-name { font-family: var(--display); font-size: 24px; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; overflow-wrap: anywhere; }
 .brand-sub { margin-top: 4px; color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
-.header-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 16px; }
+.header-inner { display: flex; align-items: center; gap: 16px; height: 100%; padding: 0 20px; }
+.header-cta { flex: none; padding: 8px 16px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.header-cta:hover { background: var(--ink-2); }
 .site-wordmark { font-family: "Archivo", "Arial Black", "Helvetica Neue", Arial, system-ui, sans-serif; font-size: 22px; font-weight: 800; letter-spacing: -.045em; }
 .top-menu { display: flex; align-items: center; justify-content: center; flex: 1 1 auto; gap: 4px; }
 .top-menu a { padding: 6px 7px; border-radius: 6px; color: var(--ink-2); font-size: 11px; font-weight: 800; letter-spacing: .055em; text-decoration: none; text-transform: uppercase; white-space: nowrap; }
 .top-menu a[aria-current="location"] { color: var(--ink); box-shadow: inset 0 -3px 0 var(--lime); }
-.site-identity { display: flex; flex: 0 1 180px; min-width: 0; flex-direction: column; align-items: flex-end; text-align: right; }
-.site-identity strong { font-size: 14px; line-height: 1.25; overflow-wrap: anywhere; }
-.site-identity .brand-sub { margin-top: 2px; font-size: 11px; line-height: 1.3; }
 
 /* Navigation: current-area pages on desktop; the Menu drawer adds all areas on narrow screens. */
 .site-nav { position: fixed; top: 0; left: 0; bottom: 0; z-index: 30; width: 260px; height: 100vh; overflow-y: auto; overscroll-behavior: contain; background: var(--paper); border-right: 1px solid var(--line); padding: 16px 12px 28px; }
 .site-content { margin-left: 260px; min-width: 0; }
+.site-header ~ .site-nav { top: 56px; height: calc(100vh - 56px); }
+.site-header ~ .site-content { padding-top: 56px; }
 .sidebar-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 10px 10px; }
 .sidebar-title { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .nav-section-label { display: block; padding: 6px 10px 2px; color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
@@ -219,10 +221,12 @@ table.data-table { width: 100%; border-collapse: collapse; font-size: 15px; }
 @media (max-width: 800px) {
   .site-content { margin-left: 0; }
   .top-menu { display: none; }
-  .site-identity { flex-basis: 160px; }
+  .site-header { position: static; }
+  .header-inner { justify-content: space-between; }
+  .site-header ~ .site-content { padding-top: 0; }
   .menu-bar { display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 1px solid var(--line); padding: 8px 16px; }
   .menu-title { font-weight: 700; font-size: 15px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .site-nav { z-index: 40; width: min(300px, 86vw); transform: translateX(-100%); visibility: hidden; transition: transform .2s ease, visibility .2s; box-shadow: 0 0 0 1px var(--line); }
+  .site-header ~ .site-nav, .site-nav { top: 0; height: 100vh; z-index: 40; width: min(300px, 86vw); transform: translateX(-100%); visibility: hidden; transition: transform .2s ease, visibility .2s; box-shadow: 0 0 0 1px var(--line); }
   body.nav-open .site-nav { transform: none; visibility: visible; }
   .drawer-areas { display: block; }
   .nav-close { display: inline-block; }
@@ -436,6 +440,7 @@ File: assets/site.js
   const SITE_LINKS = {
     offer: { href: 'https://free-ai-employee.praxeic.com/', text: 'Get your free AI employee' },
     footer: [['Support', 'https://praxeic.com/support/'], ['Contact', 'https://praxeic.com/contact/'], ['Privacy Policy', 'https://praxeic.com/privacy/']],
+    header: ['Get support', 'https://praxeic.com/services/?utm_source=marketing_site'],
     notice: 'Fill in this tracker to track your social media marketing progress. Want a free AI employee to help fill it in and keep you on a regular cadence of posts?'
   };
 
@@ -1087,16 +1092,11 @@ File: assets/site.js
     }
 
     header(pageId) {
-      const o = this.store.overviewData || {};
-      const m = this.store.marketingData || {};
-      const biz = o.business || m.business || '';
-      const offer = o.offer || m.offer || '';
-      const subject = [o.audience || m.audience || '', offer].filter(Boolean).map(Html.esc).join(' · ');
-      const currentArea = this.navAreaFor(pageId);
-      return `<header class="top"><div class="wrap header-inner">
+      const [text, href] = SITE_LINKS.header;
+      return `<header class="site-header"><div class="header-inner">
   <a class="brand" href="index.html" aria-label="Overview"><span class="px-wordmark site-wordmark">praxe<span class="px-i">ı</span>c</span></a>
-  ${this.topMenu(currentArea)}
-  <div class="site-identity"><strong>${Html.esc(biz || this.title())}</strong>${subject ? `<span class="brand-sub">${subject}</span>` : ''}</div>
+  ${this.topMenu(this.navAreaFor(pageId))}
+  <a class="header-cta" href="${href}" target="_blank" rel="noopener">${text}</a>
 </div></header>`;
     }
 
@@ -2286,7 +2286,7 @@ ${this.bodyFlow(data)}
     /** Returns the full HTML for one page; used by mount() and by scripts/validate.mjs. */
     render(pageId) {
       const body = new PageRenderer(this.store).render(pageId);
-      return `${this.layout.menuBar()}${this.layout.nav(pageId)}<div class="nav-overlay" data-nav-close></div><div class="site-content">${this.layout.header(pageId)}<main class="wrap">${body}${this.layout.pager(pageId)}</main>${this.layout.footer()}</div>`;
+      return `${this.layout.header(pageId)}${this.layout.menuBar()}${this.layout.nav(pageId)}<div class="nav-overlay" data-nav-close></div><div class="site-content"><main class="wrap">${body}${this.layout.pager(pageId)}</main>${this.layout.footer()}</div>`;
     }
 
     mount() {

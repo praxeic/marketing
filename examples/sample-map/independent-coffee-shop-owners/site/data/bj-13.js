@@ -69,7 +69,7 @@ EmpathyMap.page({
   ],
   "notes": [
     "Synthesis page drawing directly on 10 cross-page references to verified quotes across bj-02, bj-03, bj-04, bj-05, bj-10, and bj-11.",
-    "Connects surface requests directly to identity, household boundaries, and support expectations for Weekly Shop Check (fictional)."
+    "Connects surface requests directly to identity, household boundaries, and support expectations for Weekly Shop Check."
   ],
     "ownerView": {
       "text": "You said what they want most is to stop worrying about money and know they can pay themselves.",

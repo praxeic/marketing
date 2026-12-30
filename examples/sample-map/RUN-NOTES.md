@@ -22,7 +22,7 @@ No new browsing: this run reused the 0.6.0 sample's places and quotes, and only 
 
 ## v0.5.1 Business page dry run (2026-12-29)
 
-A dry run of the business-details step on the fictional Weekly Shop Check (every detail invented; `example.com` and 555-01xx numbers are reserved for examples).
+A dry run of the business-details step on the sample Weekly Shop Check (every detail invented; `example.com` and 555-01xx numbers are reserved for examples).
 
 - **From the owner interview, not asked again:** business name `Weekly Shop Check` and "no website" (question 4); the offer (question 5).
 - **The one batch** `/marketing` asked before writing copy:
@@ -34,7 +34,7 @@ A dry run of the business-details step on the fictional Weekly Shop Check (every
 
 ## v0.3.0 run (2026-12-27)
 
-- **Four-area site built:** Buyer's Journey (`bj-01`..`bj-14` + `BUYERS-JOURNEY.md`), Competitive Analysis (`ca-01`..`ca-08` + `COMPETITIVE-ANALYSIS.md`), Offer (`of-01`..`of-03` + `OFFER.md`), and Marketing Copy (`mc-mission`..`mc-emails` + `MARKETING-COPY.md` + standalone `site/landing.html`). Weekly Shop Check is explicitly labelled a fictional sample business.
+- **Four-area site built:** Buyer's Journey (`bj-01`..`bj-14` + `BUYERS-JOURNEY.md`), Competitive Analysis (`ca-01`..`ca-08` + `COMPETITIVE-ANALYSIS.md`), Offer (`of-01`..`of-03` + `OFFER.md`), and Marketing Copy (`mc-mission`..`mc-emails` + `MARKETING-COPY.md` + standalone `site/landing.html`). Weekly Shop Check has no customer track record yet.
 - **Customer avatar (`av-01`) not built for this sample:** the page needs its own gap research (DISC language, who else decides, money sources, public industry data) with every new quote re-checked live, and that research has not been run for this sample, so `data/av-01.js` is left out on purpose. The shells and `assets/` are refreshed, so `avatar.html` and the sidebar link render as "Not built yet".
 - **Research quote counts:** **123 verbatim quotes** verified live on 2026-12-27 — **83 Buyer's Journey quotes** across 38 live URLs (`bj-01`..`bj-14`) and **40 Competitive Analysis quotes** across 20 live URLs (`ca-01`..`ca-08`).
 - **Competitors checked (4):** MarginEdge (~73 active US Meta ads), Restaurant365 (~19 active US Meta ads), RASI (Restaurant Accounting Services, Inc.), and The Fork CPAs.

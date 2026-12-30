@@ -61,7 +61,7 @@ EmpathyMap.page({
   "answerKeys": [],
   "explore": [
     {
-      "text": "MarginEdge’s 14- to 21-second vertical clips (\"What used to take an entire day now takes about 90 minutes\") prove tight, concrete visual transformations beat generic stock office footage—a format Weekly Shop Check (fictional) could mirror with a 20-second phone-screen check at a coffee bar (ca-04 Q03, ca-04 Q04).",
+      "text": "MarginEdge’s 14- to 21-second vertical clips (\"What used to take an entire day now takes about 90 minutes\") prove tight, concrete visual transformations beat generic stock office footage—a format Weekly Shop Check could mirror with a 20-second phone-screen check at a coffee bar (ca-04 Q03, ca-04 Q04).",
       "quoteRefs": [
         "ca-04 Q03",
         "ca-04 Q04"

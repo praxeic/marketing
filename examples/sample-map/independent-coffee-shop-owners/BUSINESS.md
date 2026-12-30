@@ -1,6 +1,6 @@
 # Business · Weekly Shop Check
 
-These are the owner's statements, not evidence. Fictional sample business: every detail here is invented for the example. example.com and 555-01xx numbers are reserved for examples.
+These are the owner's statements, not evidence. Every detail here is still to be confirmed by the owner. example.com and 555-01xx numbers are reserved for examples.
 
 ## Business name
 

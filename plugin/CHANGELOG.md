@@ -3,6 +3,8 @@
 ## 0.6.5 — 2026-12-29
 
 - Generated site pages now have a Praxeic header, seven-area top menu (Research, General, Social Media, Website, Email, Ads, Funnel; Offer pages now under Website, story ads under Ads), area-only sidebar with labelled groups for Research (Customer, Empathy map, Spending, Market gap & USP, Competitors) and Social Media (Strategy, Posts, Conversations, Planning), and Website, Email and Funnel pages/placeholders.
+- The header is one slim full-width row above the sidebar: praxeıc wordmark, the top menu, and a "Get support" button (praxeic.com/services, new tab). The business blurb is gone from the header. Not on `landing.html`.
+- Sites and sample output never call a business or its content "fictional"; `scripts/validate.mjs` fails the word in shipped skill text, the template and the sample.
 - CSS-drawn wordmark uses installed/local fonts only; the site stays fully offline, with zero network requests and no font files shipped.
 - Fixed doubled quote marks in the sample.
 

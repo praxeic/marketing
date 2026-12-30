@@ -1,6 +1,6 @@
 # Marketing Copy · Independent coffee shop owners
 
-Written by /marketing from this map. Weekly Shop Check is a fictional sample business; anything it does is flagged inference. Quotes are verbatim from the Buyer's Journey and Competitive Analysis pages. The publishable sales page is site/landing.html.
+Written by /marketing from this map. Weekly Shop Check has no customer proof yet; anything it does is flagged inference. Quotes are verbatim from the Buyer's Journey and Competitive Analysis pages. The publishable sales page is site/landing.html.
 
 ## Mission statement
 
@@ -44,7 +44,7 @@ _Why does this business exist, in the customer's words?_
 ### Notes
 
 - For the owner only, not customer-facing copy.
-- Weekly Shop Check is a fictional sample business. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result. Trial, setup, contract and feedback terms the sample owner never stated are written as Confirm before publishing suggestions.
+- Weekly Shop Check has no customer track record yet. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result. Trial, setup, contract and feedback terms the sample owner never stated are written as Confirm before publishing suggestions.
 
 ## Elevator pitch
 
@@ -83,7 +83,7 @@ _How do you explain what you do in one sentence?_
 
 ### Notes
 
-- Weekly Shop Check is a fictional sample business. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result. Trial, setup, contract and feedback terms the sample owner never stated are written as Confirm before publishing suggestions.
+- Weekly Shop Check has no customer track record yet. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result. Trial, setup, contract and feedback terms the sample owner never stated are written as Confirm before publishing suggestions.
 
 ## Marketing story
 
@@ -115,7 +115,7 @@ _What story earns trust?_
 
 ### Slots
 
-- **COMPANY:** Weekly Shop Check (fictional sample business) [inference]
+- **COMPANY:** Weekly Shop Check [inference]
 - **DESIRE:** run a coffee shop you are proud of and still have a life outside it (cites bj-03 Q01, bj-04 Q04)
 - **SOLUTION_NEED:** you need to know every week whether the shop is OK and can pay you [inference] (cites bj-05 Q08, bj-02 Q03)
 - **PROBLEM:** the numbers arrive late, buried in reports that stopped being clear, while you carry the books after close (cites bj-05 Q07, bj-11 Q05, bj-06 Q03)
@@ -131,8 +131,8 @@ _What story earns trust?_
 
 ### Notes
 
-- Weekly Shop Check is a fictional sample business. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result. Trial, setup, contract and feedback terms the sample owner never stated are written as Confirm before publishing suggestions.
-- No founder history or track record exists for this fictional business, so none is claimed.
+- Weekly Shop Check has no customer track record yet. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result. Trial, setup, contract and feedback terms the sample owner never stated are written as Confirm before publishing suggestions.
+- No founder history or track record is on file, so none is claimed.
 
 ## Call to action
 
@@ -176,7 +176,7 @@ _What are the three simple steps to get started?_
 
 ### Notes
 
-- Weekly Shop Check is a fictional sample business. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result. Trial, setup, contract and feedback terms the sample owner never stated are written as Confirm before publishing suggestions.
+- Weekly Shop Check has no customer track record yet. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result. Trial, setup, contract and feedback terms the sample owner never stated are written as Confirm before publishing suggestions.
 - Contact path not set: a real business adds its own before publishing.
 
 ## Buyer's journey messaging
@@ -255,7 +255,7 @@ _What do they think and need at each of the five stages?_
 
 ### Notes
 
-- Weekly Shop Check is a fictional sample business. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result. Trial, setup, contract and feedback terms the sample owner never stated are written as Confirm before publishing suggestions.
+- Weekly Shop Check has no customer track record yet. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result. Trial, setup, contract and feedback terms the sample owner never stated are written as Confirm before publishing suggestions.
 - Platform choices are inferred from where quotes were found and where competitors are absent (ca-08); no ad performance data exists.
 
 ## Story ads funnel
@@ -415,7 +415,7 @@ Cites: bj-03 Q06, bj-05 Q06
 
 ### Notes
 
-- Weekly Shop Check is a fictional sample business. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result. Trial, setup, contract and feedback terms the sample owner never stated are written as Confirm before publishing suggestions.
+- Weekly Shop Check has no customer track record yet. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result. Trial, setup, contract and feedback terms the sample owner never stated are written as Confirm before publishing suggestions.
 - Scripts retell public quotes in second person or as one owner's words; no quote is attributed to this business's customers.
 
 ## Sales page
@@ -499,7 +499,7 @@ The business details (name, price, guarantee, sign-off, phone, email and booking
 
 ### Notes
 
-- Weekly Shop Check is a fictional sample business. The sales page uses only the described Monday-note offer and map quotes; unstated commercial terms remain placeholders.
+- Weekly Shop Check has no customer track record yet. The sales page uses only the described Monday-note offer and map quotes; unstated commercial terms remain placeholders.
 - All quoted phrases and pull-quotes on `landing.html` are verbatim buyer or prospect words from the empathy map, traced here and in `copy-landing.html` without source tags or quote IDs on `landing.html`.
 
 ## A week of posts
@@ -759,7 +759,7 @@ _Format: Life-update proof_ [inference] (cites bj-04 Q03)
 ### Notes
 
 - Pain and objection lines come from owner quotes: the late pay discovery (bj-05 Q07), swarmed and struggling months (bj-05 Q08), slower winters than expected (bj-05 Q06), borrowing to get through the winter (bj-08 Q01), working more hours than the staff (bj-06 Q01), charts that hide the numbers (bj-11 Q05), payroll and accountant trouble (bj-11 Q03), POS updates at the counter (bj-11 Q14) and family time (bj-04 Q03).
-- Weekly Shop Check is a fictional sample business with no real history, so every credential, story and milestone is a Confirm before publishing suggestion.
+- Weekly Shop Check has no track record yet, so every credential, story and milestone is a Confirm before publishing suggestion.
 
 ## Welcome emails
 
@@ -848,4 +848,4 @@ Cites: bj-11 Q06, bj-11 Q07
 
 ### Notes
 
-- Weekly Shop Check is a fictional sample business. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result. Trial, setup, contract and feedback terms the sample owner never stated are written as Confirm before publishing suggestions.
+- Weekly Shop Check has no customer track record yet. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result. Trial, setup, contract and feedback terms the sample owner never stated are written as Confirm before publishing suggestions.

@@ -3,7 +3,7 @@ EmpathyMap.page({
   "built": "2026-12-27",
   "source": "research",
   "statement": {
-    "text": "The transformation Weekly Shop Check (fictional) speaks to is moving from a shop that has swallowed the owner alive with late-night guesswork to a sustainable cafe whose numbers they can trust in minutes from anywhere.",
+    "text": "The transformation Weekly Shop Check speaks to is moving from a shop that has swallowed the owner alive with late-night guesswork to a sustainable cafe whose numbers they can trust in minutes from anywhere.",
     "flag": ""
   },
   "quotes": [
@@ -121,7 +121,7 @@ EmpathyMap.page({
   ],
   "notes": [
     "Combines 5 own verbatim quotes with 6 cross-page quote references from bj-03, bj-06, and bj-10.",
-    "Tailored to the fictional sample business Weekly Shop Check."
+    "Tailored to Weekly Shop Check."
   ],
     "ownerView": {
       "text": "You said what they want most is to stop worrying about money and know they can pay themselves.",

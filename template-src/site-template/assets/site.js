@@ -129,6 +129,7 @@
   const SITE_LINKS = {
     offer: { href: 'https://free-ai-employee.praxeic.com/', text: 'Get your free AI employee' },
     footer: [['Support', 'https://praxeic.com/support/'], ['Contact', 'https://praxeic.com/contact/'], ['Privacy Policy', 'https://praxeic.com/privacy/']],
+    header: ['Get support', 'https://praxeic.com/services/?utm_source=marketing_site'],
     notice: 'Fill in this tracker to track your social media marketing progress. Want a free AI employee to help fill it in and keep you on a regular cadence of posts?'
   };
 
@@ -780,16 +781,11 @@
     }
 
     header(pageId) {
-      const o = this.store.overviewData || {};
-      const m = this.store.marketingData || {};
-      const biz = o.business || m.business || '';
-      const offer = o.offer || m.offer || '';
-      const subject = [o.audience || m.audience || '', offer].filter(Boolean).map(Html.esc).join(' · ');
-      const currentArea = this.navAreaFor(pageId);
-      return `<header class="top"><div class="wrap header-inner">
+      const [text, href] = SITE_LINKS.header;
+      return `<header class="site-header"><div class="header-inner">
   <a class="brand" href="index.html" aria-label="Overview"><span class="px-wordmark site-wordmark">praxe<span class="px-i">ı</span>c</span></a>
-  ${this.topMenu(currentArea)}
-  <div class="site-identity"><strong>${Html.esc(biz || this.title())}</strong>${subject ? `<span class="brand-sub">${subject}</span>` : ''}</div>
+  ${this.topMenu(this.navAreaFor(pageId))}
+  <a class="header-cta" href="${href}" target="_blank" rel="noopener">${text}</a>
 </div></header>`;
     }
 
@@ -1979,7 +1975,7 @@ ${this.bodyFlow(data)}
     /** Returns the full HTML for one page; used by mount() and by scripts/validate.mjs. */
     render(pageId) {
       const body = new PageRenderer(this.store).render(pageId);
-      return `${this.layout.menuBar()}${this.layout.nav(pageId)}<div class="nav-overlay" data-nav-close></div><div class="site-content">${this.layout.header(pageId)}<main class="wrap">${body}${this.layout.pager(pageId)}</main>${this.layout.footer()}</div>`;
+      return `${this.layout.header(pageId)}${this.layout.menuBar()}${this.layout.nav(pageId)}<div class="nav-overlay" data-nav-close></div><div class="site-content"><main class="wrap">${body}${this.layout.pager(pageId)}</main>${this.layout.footer()}</div>`;
     }
 
     mount() {

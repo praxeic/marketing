@@ -36,7 +36,7 @@ Before researching the eight pages, build a verified shortlist of real competito
 2. **Search public sources for active sellers.** Run targeted public web searches for the category, problem, and audience (for example, who actively sells solutions to this exact audience in the user's region/market). Look for:
    - **Direct competitors:** businesses selling a comparable solution to the same audience.
    - **Category alternatives:** well-known tools, agencies, services, or substitutes buyers actively weigh against the user's offer.
-3. **Select at least 2 real, active competitors** (aim for 3 to 5 when available so cross-competitor patterns in hooks, ads, offers, funnels, and channels are clear). Never pad the list with inactive, fictional, or unrelated companies.
+3. **Select at least 2 real, active competitors** (aim for 3 to 5 when available so cross-competitor patterns in hooks, ads, offers, funnels, and channels are clear). Never pad the list with inactive, made-up, or unrelated companies.
 4. **Verify each competitor's public footprint.** For every shortlisted competitor, locate and record:
    - Official business name and public website URL
    - Public ad library entries (starting with Meta's public Ad Library, plus any other public ad transparency library relevant to the market)

@@ -120,10 +120,11 @@ class Spec {
   static SITE_LINKS = {
     offer: { href: 'https://free-ai-employee.praxeic.com/', text: 'Get your free AI employee' },
     footer: [['Support', 'https://praxeic.com/support/'], ['Contact', 'https://praxeic.com/contact/'], ['Privacy Policy', 'https://praxeic.com/privacy/']],
+    header: ['Get support', 'https://praxeic.com/services/?utm_source=marketing_site'],
     notice: 'Fill in this tracker to track your social media marketing progress. Want a free AI employee to help fill it in and keep you on a regular cadence of posts?'
   };
 
-  static siteLinkUrls() { return [Spec.CREDIT_URL, Spec.SITE_LINKS.offer.href, ...Spec.SITE_LINKS.footer.map((l) => l[1])]; }
+  static siteLinkUrls() { return [Spec.CREDIT_URL, Spec.SITE_LINKS.offer.href, Spec.SITE_LINKS.header[1], ...Spec.SITE_LINKS.footer.map((l) => l[1])]; }
 
   // Who is speaking in a quote. bj-* and the Offer / Marketing Copy evidence must be buyer or prospect
   // (first-person words of someone in the audience); ca-* may also quote competitor marketing.
@@ -893,7 +894,11 @@ class SidebarChecks {
   checkTopMenu(label, page, html) {
     const r = this.report;
     const where = `${label}: ${page.file} header`;
-    const header = (/<header class="top">[\s\S]*?<\/header>/i.exec(html) || [''])[0];
+    const header = (/<header class="site-header">[\s\S]*?<\/header>/i.exec(html) || [''])[0];
+    const [ctaText, ctaUrl] = Spec.SITE_LINKS.header;
+    r.check(header.includes(`<a class="header-cta" href="${HtmlUtils.escape(ctaUrl)}" target="_blank" rel="noopener">${ctaText}</a>`) && html.split(HtmlUtils.escape(ctaUrl)).length === 2,
+      `${where}: header must end with one "${ctaText}" button to ${ctaUrl} opening in a new tab`);
+    r.check(!/brand-sub|site-identity/.test(header), `${where}: header stays one slim row (no business blurb)`);
     r.check(/<span class="px-wordmark site-wordmark"[^>]*>praxe<span class="px-i">ı<\/span>c<\/span>/.test(header), `${where}: must render the Praxeic wordmark in the generated-site header`);
     const menu = /<nav class="top-menu" aria-label="Site areas">([\s\S]*?)<\/nav>/i.exec(header);
     const links = menu ? [...menu[1].matchAll(/<a\b([^>]*\bhref="([^"#]+)"[^>]*)>([\s\S]*?)<\/a>/gi)] : [];
@@ -2311,6 +2316,16 @@ class LandingFlowQualityCheck {
 }
 
 /** The private sales page framework's worked examples and the post-format source's example posts and personal details never ship. Phrases are stored as SHA-256 hashes so this file does not publish them. */
+/** The plugin never labels a site or its content as fictional (Jonathon, 2026-12-29): shipped skill text, the template and generated sample pages. */
+class FictionalWordCheck {
+  constructor(repo, report) { this.repo = repo; this.report = report; }
+  run() {
+    const files = [...this.repo.files('plugin'), ...this.repo.files('template-src'), ...this.repo.files('examples/sample-map')].filter((f) => /\.(md|json|js|html|bak)$/.test(f));
+    const hits = files.filter((f) => /fictional/i.test(this.repo.read(f)));
+    this.report.check(hits.length === 0, `no shipped skill text or generated site page may say "fictional" (found in: ${hits.join(', ')})`);
+  }
+}
+
 class ExampleLeakageCheck {
   static HASHES = new Set([
     'ce2bf1f4ddd4bda4885b922f7d159ff58542940005df491ab2e1b028f4a674e6',
@@ -4590,6 +4605,7 @@ class Validator {
     new TemplateChecks(this.repo, this.report).run();
     new ExampleSiteChecks(this.repo, this.report).run();
     new ExampleLeakageCheck(this.repo, this.report).run();
+    new FictionalWordCheck(this.repo, this.report).run();
     return this.report.print();
   }
 }

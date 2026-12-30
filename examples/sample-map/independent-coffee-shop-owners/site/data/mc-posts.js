@@ -302,6 +302,6 @@ EmpathyMap.page({
   ],
   "notes": [
     "Pain and objection lines come from owner quotes: the late pay discovery (bj-05 Q07), swarmed and struggling months (bj-05 Q08), slower winters than expected (bj-05 Q06), borrowing to get through the winter (bj-08 Q01), working more hours than the staff (bj-06 Q01), charts that hide the numbers (bj-11 Q05), payroll and accountant trouble (bj-11 Q03), POS updates at the counter (bj-11 Q14) and family time (bj-04 Q03).",
-    "Weekly Shop Check is a fictional sample business with no real history, so every credential, story and milestone is a Confirm before publishing suggestion."
+    "Weekly Shop Check has no track record yet, so every credential, story and milestone is a Confirm before publishing suggestion."
   ]
 });

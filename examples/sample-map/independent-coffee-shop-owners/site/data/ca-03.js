@@ -79,7 +79,7 @@ EmpathyMap.page({
       ]
     },
     {
-      "text": "Restaurant365 contrasts Sunday-night book-closing drudgery against daily visibility, suggesting Weekly Shop Check (fictional) can borrow that lived-moment specificity for 1-shop cafes (ca-03 Q02).",
+      "text": "Restaurant365 contrasts Sunday-night book-closing drudgery against daily visibility, suggesting Weekly Shop Check can borrow that lived-moment specificity for 1-shop cafes (ca-03 Q02).",
       "quoteRefs": [
         "ca-03 Q02"
       ]

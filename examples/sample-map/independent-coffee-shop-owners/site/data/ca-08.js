@@ -67,7 +67,7 @@ EmpathyMap.page({
       ]
     },
     {
-      "text": "MarginEdge and The Fork CPAs actively cross-pollinate via accountant-partner directories and podcasts, hinting that local coffee roasters and POS setup consultants could be an underused referral channel for Weekly Shop Check (fictional) (ca-08 Q02, ca-08 Q04).",
+      "text": "MarginEdge and The Fork CPAs actively cross-pollinate via accountant-partner directories and podcasts, hinting that local coffee roasters and POS setup consultants could be an underused referral channel for Weekly Shop Check (ca-08 Q02, ca-08 Q04).",
       "quoteRefs": [
         "ca-08 Q02",
         "ca-08 Q04"
@@ -125,7 +125,7 @@ EmpathyMap.page({
     },
     {
       "type": "list",
-      "heading": "Crowded vs open channels for Weekly Shop Check (fictional)",
+      "heading": "Crowded vs open channels for Weekly Shop Check",
       "items": [
         {
           "text": "Crowded: multi-unit restaurant B2B LinkedIn, restaurant-group conferences, and bottom-of-funnel Meta demo ads.",

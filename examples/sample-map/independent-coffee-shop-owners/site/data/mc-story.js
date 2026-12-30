@@ -34,7 +34,7 @@ EmpathyMap.page({
       "items": [
         {
           "label": "COMPANY",
-          "text": "Weekly Shop Check (fictional sample business)",
+          "text": "Weekly Shop Check",
           "flag": "inference",
           "quoteRefs": []
         },
@@ -105,7 +105,7 @@ EmpathyMap.page({
     }
   ],
   "notes": [
-    "Weekly Shop Check is a fictional sample business. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result. Trial, setup, contract and feedback terms the sample owner never stated are written as Confirm before publishing suggestions.",
-    "No founder history or track record exists for this fictional business, so none is claimed."
+    "Weekly Shop Check has no customer track record yet. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result. Trial, setup, contract and feedback terms the sample owner never stated are written as Confirm before publishing suggestions.",
+    "No founder history or track record is on file, so none is claimed."
   ]
 });

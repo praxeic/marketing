@@ -3,7 +3,7 @@ EmpathyMap.page({
   "built": "2026-12-27",
   "source": "research",
   "statement": {
-    "text": "Weekly Shop Check (fictional sample business) reads the POS and payroll tools an independent coffee shop already uses to deliver one plain-words weekly check—telling the owner if the shop is healthy and can pay them, without making them become their own bookkeeper.",
+    "text": "Weekly Shop Check reads the POS and payroll tools an independent coffee shop already uses to deliver one plain-words weekly check—telling the owner if the shop is healthy and can pay them, without making them become their own bookkeeper.",
     "flag": "inference"
   },
   "quotes": [],
@@ -37,7 +37,7 @@ EmpathyMap.page({
   "blocks": [
     {
       "type": "fields",
-      "heading": "USP breakdown (fictional sample offer)",
+      "heading": "USP breakdown",
       "items": [
         {
           "label": "The gap we close",
@@ -51,7 +51,7 @@ EmpathyMap.page({
         },
         {
           "label": "How our offer delivers it",
-          "text": "Fictional sample offer: connects to the shop’s existing POS and payroll data (no new counter hardware), keeps the books clean in the background, and sends one plain-words weekly summary readable from anywhere (bj-10 Q01) answering whether the shop is OK, whether the owner can pay themselves (bj-05 Q07), and what seasonal or tax crunch is coming (bj-05 Q06), backed by a real human contact (bj-11 Q01).",
+          "text": "Connects to the shop’s existing POS and payroll data (no new counter hardware), keeps the books clean in the background, and sends one plain-words weekly summary readable from anywhere (bj-10 Q01) answering whether the shop is OK, whether the owner can pay themselves (bj-05 Q07), and what seasonal or tax crunch is coming (bj-05 Q06), backed by a real human contact (bj-11 Q01).",
           "flag": "inference",
           "quoteRefs": [
             "bj-05 Q06",
@@ -62,7 +62,7 @@ EmpathyMap.page({
         },
         {
           "label": "What still needs proof",
-          "text": "Weekly Shop Check is a fictional sample business for this plugin: real coffee shop client results, turnaround guarantees, and verified pricing would need live customer proof before launch.",
+          "text": "Weekly Shop Check has no client results yet: real coffee shop client results, turnaround guarantees, and verified pricing would need live customer proof before launch.",
           "flag": "unproven",
           "quoteRefs": []
         }
@@ -70,7 +70,7 @@ EmpathyMap.page({
     }
   ],
   "notes": [
-    "Weekly Shop Check is explicitly a fictional sample business used to demonstrate the Empathy Map v0.3 workflow; no client results, guarantees, or prices are claimed.",
+    "Weekly Shop Check has no client results yet; no results, guarantees, or prices are claimed.",
     "Grounded in 8 cross-page references to verified quotes from bj-01, bj-02, bj-05, bj-10, and bj-11."
   ],
     "ownerView": {

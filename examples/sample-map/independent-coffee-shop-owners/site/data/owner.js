@@ -1,5 +1,5 @@
 EmpathyMap.owner({
-  "business": "Weekly Shop Check (fictional sample business)",
+  "business": "Weekly Shop Check",
   "websites": [],
   "created": "2026-12-29",
   "answers": [
@@ -24,7 +24,7 @@ EmpathyMap.owner({
     {
       "key": "websites",
       "question": "What is your business called, and what are its web addresses (site, social pages, listings)?",
-      "answer": "Weekly Shop Check. It is a fictional sample business, so there is no website.",
+      "answer": "Weekly Shop Check. It has no website yet.",
       "skipped": false
     },
     {

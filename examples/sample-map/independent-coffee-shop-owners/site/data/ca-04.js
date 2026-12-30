@@ -100,7 +100,7 @@ EmpathyMap.page({
   "answerKeys": [],
   "explore": [
     {
-      "text": "Neither MarginEdge nor Restaurant365 runs Totally Unaware value-only story ads in Meta Ad Library—opening a clean lane for Weekly Shop Check (fictional) to warm cold coffee shop owners with zero-pitch stories before asking for a demo (ca-04 Q01, ca-04 Q05).",
+      "text": "Neither MarginEdge nor Restaurant365 runs Totally Unaware value-only story ads in Meta Ad Library—opening a clean lane for Weekly Shop Check to warm cold coffee shop owners with zero-pitch stories before asking for a demo (ca-04 Q01, ca-04 Q05).",
       "quoteRefs": [
         "ca-04 Q01",
         "ca-04 Q05"
