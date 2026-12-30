@@ -48,7 +48,7 @@ Start from the research's quote sources (`bj-*` platforms, `ca-08`), then search
 
 ## `sm-tracker` (`social-tracker.html`), the one file meant to change
 
-`tracker`: `{ "goal": { "appointmentsPerWeek", "replyRate", "bookingRate", "showRate" }, "rows": [{ "date", "where", "ref", "comments", "friendRequests", "dms", "appointments" }], "blankRows": 12 }`. Goal and counts stay `null` until the user gives them (rates in whole percents); never estimate. One row per calendar post. The page works out conversations to start per week, prints blank rows, and totals group vs profile posts and each place. When the user reports numbers, save `data/sm-tracker.js.bak`, update only those fields, and `node --check` it; repeat runs leave it alone. The site puts a notice at the top of this page; don't add one to the data.
+`tracker`: `{ "goal": { "appointmentsPerWeek", "replyRate", "bookingRate", "showRate" }, "rows": [{ "date", "where", "ref", "comments", "friendRequests", "dms", "appointments" }], "blankRows": 12 }`. Goal and counts stay `null` until the user gives them (rates in whole percents); never estimate. One row per calendar post. The page works out conversations to start per week, prints blank rows, and totals group vs profile posts and each place. When the user reports numbers, save `data/sm-tracker.js.bak`, update only those fields, and `node --check` it; repeat runs leave it alone. The site puts a notice at the top of this page, with a "Make your own copy" link to a Google Sheets version of the tracker; don't add either to the data.
 
 ## Refresh: more posts or a new month
 

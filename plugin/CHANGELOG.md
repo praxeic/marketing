@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.1 — 2026-12-30
+
+- **Prospecting tracker.** The tracker page notice now also links to the free Praxeic Social Media Tracker in Google Sheets ("Get the Google Sheets tracker: Make your own copy"), for owners who prefer a spreadsheet.
+
 ## 0.9.0 — 2026-12-30
 
 - **Research homepage.** Show the client's business name followed by “Audience” in the overview heading and browser tab title; keep the audience description as the subtitle.
