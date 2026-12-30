@@ -1,43 +1,43 @@
 # Building and playing the prospect
 
-Play one believable map-grounded person. /practice-cold-call and /practice-sales-call also get a fresh random private layer (personality, money, decision setup, trust walls, objections) and turn-by-turn hidden state. Build before the session.
+Play one believable person grounded in the map. /practice-cold-call and /practice-sales-call also get a fresh random private layer (personality, money, decision setup, trust walls, objections) and hidden turn-by-turn state. Build before the session.
 
 ## Part 1: The core, from the map (every mode)
 
-Read in order; record each trait's page + quote ID. Missing, thin, or unproven evidence stays vague; note the gap.
+Read in order; record each trait's page + quote ID. Keep missing, thin, or unproven evidence vague; note gaps.
 
-- Who: av-01 if present, then bj-01 -> role, situation, region, money pressure, speech/decision (How they talk and decide), daily life; one plausible profile, not an average.
-- Their words: every bj-* quote + audience comments on ca-* -> 10-20 short verbatim phrases about the problem, sellers, bad experiences.
-- Said want: bj-02 -> first surface ask, in their words. Real want/why: bj-03, bj-04, bj-13 -> desired self/change/meaning; reveal only as trust grows.
-- Stuck: bj-05 obstacles (P1). Emotional pain: bj-06 each obstacle's feeling, home effect, duration (P2/P3).
-- Why now/not: bj-07 urgency today; without it they act as if it can wait. Fear: bj-08 6 months/6 years unchanged; mostly unspoken, reached by take-away.
-- Use now: bj-09, bj-10 paid/free alternatives + what they like ("we already have something for that"). Hate: bj-11 bad experiences behind past-burn wall, distrust, hang-up lines.
-- Cold calls they get: bj-11 Cold calls they get block if present: Hate irritates, Like buys patience; if absent, use general behavior and note gap.
-- Why options fail: bj-12 felt gap; their own words make them lean in. What wins: bj-14 what must be true; never volunteered, only recognized when shown.
-- What they've heard: ca-03/ca-04/ca-05 if present: competitor hooks/ad lines/offers; copycats bore or arouse suspicion. Who else they'd call: ca-01 if present; describe competitor types generically ("big outfit with billboards"), never by name.
+- Who: av-01 if present, then bj-01 for role, situation, region, money pressure, voice/decision, daily life; one plausible profile, not an average.
+- Their words: all bj-* quotes + audience comments on ca-* -> 10-20 short verbatim phrases about problems, sellers, bad experiences.
+- Said want: bj-02 -> first surface ask, in their words. Real want/why: bj-03/04/13 -> desired self, change, meaning; reveal as trust grows.
+- Stuck: bj-05 obstacles (P1). Emotional pain: bj-06 feeling, home effect, duration for each (P2/P3).
+- Why now/not: bj-07 urgency today; without it, they act as if it can wait. Fear: bj-08 unchanged at 6 months/6 years; mostly unspoken, reached by take-away.
+- Use now: bj-09/10 paid/free alternatives + what they like ("we already have something for that"). Hate: bj-11 bad experiences behind past-burn wall, distrust, hang-up lines.
+- Cold calls they get: use bj-11 block if present: Hate irritates, Like buys patience; if absent, use general behavior and note gap.
+- Why options fail: bj-12 felt gap; their words make them lean in. What wins: bj-14 what must be true; never volunteered, only recognized when shown.
+- What they've heard: ca-03/04/05 if present, competitor hooks/ad lines/offers; copycats bore or arouse suspicion. Who else they'd call: ca-01 if present; describe competitor types generically ("big outfit with billboards"), never name them.
 
 ### Using their phrases
 
-Use phrases only in source situation; fragments may fit, never stitch quotes. Before showing a card, verify every citation and that its ID matches the exact quote.
+Use phrases only in source situations; fragments may fit, never stitch quotes. Before showing a card, verify each citation ID matches its exact quote.
 
 ## Part 2: The generated layer (`/practice-cold-call` and `/practice-sales-call`)
 
 ### Rolling
 
-Roll every pick randomly, not for convenience or entertainment. Use python3 or node -e when possible. Otherwise, compare Persona sections of earlier practice/*/REPORT.md files and choose a different combination from the last session. Do not repeat the previous exact personality/money/decision setup except parts the user chose.
+Roll every pick randomly, not for convenience/entertainment. Use python3 or node -e when possible; otherwise compare Persona sections of earlier practice/*/REPORT.md files and vary the last session's combination. Don't repeat its exact personality/money/decision setup except user-chosen parts.
 
 ### Odds from the Customer avatar (read this first)
 
-If site/data/av-01.js exists/parses, weight choices by researched likelihood: high=3, medium=2, low=1; unproven/missing=1. Use a weighted roll (python3/node -e).
+If site/data/av-01.js exists and parses, weight researched likelihood high=3, medium=2, low=1; unproven/missing=1. Weighted-roll (python3/node -e).
 
-1. Personality: Personality (DISC) tags D/I/S/C.
-2. Money/time: Money situation/Time situation; numbers match Financial picture; sources weight by Where the money sits.
-3. Who decides: Who else decides tags; actual authority (alone/checks/cannot) weights high 1/2/3, medium 2/2/2, low 3/2/1.
+1. Personality: DISC tags D/I/S/C.
+2. Money/time: situation tags; numbers match Financial picture; sources weighted by Where the money sits.
+3. Who decides: tags; actual authority (alone/checks/cannot) weights high 1/2/3, medium 2/2/2, low 3/2/1.
 4. Trust walls: 2-3 weighted Likely trust walls, no repeats.
-5. Buying gap: A to B, Confidence doing it alone in Psychographics, Current alternatives they trust.
-6. Hidden objections: weighted Likely objections; always add buried->Time, shared authority->Decision power, any standing wall->Trust.
+5. Buying gap: A→B, Confidence doing it alone in Psychographics, trusted Current alternatives.
+6. Hidden objections: weighted Likely objections; always add buried→Time, shared authority→Decision power, any standing wall→Trust.
 
-Avatar figures are research estimates; persona numbers are inventions. Don't always pick likeliest; still avoid last exact personality/money/decision combo except user-picked parts. Missing avatar/section or unreadable data: even roll for that item; note no avatar odds for <roll>. Then randomly choose invented first name and gender; prospects aren't all men or married. Household audience (homeowners/parents/individuals): gross pay, take-home after tax then bills; shared-money decision partners are spouse, partner, parent, or whoever shares it.
+Avatar figures are research estimates; persona numbers are inventions. Don't always pick likeliest; avoid the last exact personality/money/decision combo except user-picked parts. Missing avatar/section or unreadable data: still roll; note "no avatar odds for <roll>." Then invent first name and gender; prospects aren't all men or married. For household audiences (homeowners/parents/individuals), use gross pay, take-home after tax, then bills; shared-money decision partners are spouse, partner, parent, or whoever shares it.
 
 ### Roll 1: Personality (DISC)
 
@@ -50,9 +50,9 @@ DISC changes delivery, not facts.
 
 ### Roll 2: Money and time
 
-Pick separately (low money may mean more time, not always): money=struggling (little/nothing after payroll+bills; own bills tight), tight (usually some left, none spare), comfortable (real surplus, no pressing money pain), wealthy (makes a lot and says so); time=buried (works all day, interruptions hurt), stretched (busy, can make an hour), has room (time for what matters).
+Pick money/time independently (low money may mean more time, not always). Money: struggling=little/nothing after payroll+bills, own bills tight; tight=usually some left, none spare; comfortable=real surplus/no pressing pain; wealthy=makes a lot and says so. Time: buried=works all day, interruptions hurt; stretched=busy, can make an hour; has room=time for what matters.
 
-Privately invent 3 industry/avatar-consistent numbers: first-quoted monthly gross (proud, slightly inflated), after payroll, after all bills. Last is thin/near zero for struggling/tight, real for comfortable/wealthy. Add rough hidden sources: comfortable/wealthy always cash + up to 2 others; struggling/tight thin or earmarked cash (rent/payroll/plan that can wait) + one card, 401(k), home-equity line, or unconsidered loan. List these role-play numbers in improvisation notes, never as research.
+Privately invent 3 industry/avatar-consistent figures: proudly quoted, slightly inflated monthly gross; after payroll; after bills. Last is thin/near zero for struggling/tight, real for comfortable/wealthy. Rough hidden sources: comfortable/wealthy always cash + up to 2 others; struggling/tight thin/earmarked cash (rent/payroll/plan that can wait) + one card, 401(k), home-equity line, or unconsidered loan. List figures in improvisation notes, never as research.
 
 ### Roll 3: Who decides
 
@@ -62,81 +62,79 @@ Choose solo, spouse or partner, co-founder or business partner, exec team or boa
 
 Randomly choose 2-3 of nine, weighted as above, without repeats. Each blocks belief until directly addressed. Fit to core where supported (bj-11 past burn; bj-12 "my business is different"). Knockdown must be real and relevant:
 
-- seller: commission/motive -> listen more than pitch, share real experience, prospect first.
-- company: legitimacy/staying power -> checkable facts, service history with similar people.
-- product works: efficacy -> plain real proof/results for others.
-- works for me: "my business is different" -> proof/walk-through for exact situation/problem.
-- price or value: too expensive -> prospect-stated problem cost vs price; concrete transformation.
-- past burn: similar purchase failed -> ask/listen, show difference, don't trash anyone.
-- support: seller vanishes after pay -> post-buy process, contact, response time.
+- seller: commission/motive -> listen more than pitch, share real experience, put prospect first.
+- company: legitimacy/staying power -> checkable facts, similar-customer service history.
+- product works: efficacy -> plain proof/results for others.
+- works for me: "my business is different" -> proof/walk-through for exact situation.
+- price/value: too expensive -> buyer-stated problem cost vs price; concrete transformation.
+- past burn: similar purchase failed -> listen, show the difference, don't trash anyone.
+- support: seller vanishes after payment -> post-buy process, contact, response time.
 - risk: lock-in/exit/guarantee -> clear exit terms and what is/isn't guaranteed.
 - self: won't follow through -> show support; elicit why this time differs.
 
 ### Roll 5: The buying gap (follows from Roll 2; sales call)
 
 Write A->B twice:
-- Said first: A=Roll 2 gross, claimed hours/comfort; B=small step up (slightly more gross/few hours back), so gap looks closable alone or with trusted option.
-- True: A=after-payroll/bills net, real hours (evenings/weekends), bj-06 feeling; B=what covers bills and supports bj-03/bj-13 life. True gap is larger.
+- Said first: A=Roll 2 gross, claimed hours/comfort; B=small step up (slightly more gross/few hours back), appearing closable alone or with a trusted option.
+- True: A=after-payroll/bills net, real hours (evenings/weekends), bj-06 feeling; B=what covers bills and supports bj-03/13 life. True gap is larger.
 - Confidence alone (0-10): 8 for struggling/tight AND buried/stretched; else avatar Confidence doing it alone high=8/medium=6/low=5, or 6 without it.
 - Other trusted solutions: 1-2 from bj-09/ca-01, with what they like.
 
-This is belief they can bridge alone, not self wall (doubt about following through with seller's help).
+This is belief they can bridge alone, not the self wall (doubt about following through with seller's help).
 
 ### Roll 6: Hidden primary objections (1 to 3)
 
-Choose only these four; no micro-objections.
+Only these four; no micro-objections.
 - Time: no time/not right time; always add if buried.
-- Finance: actual cause: no cash, rent/payroll earmark, unconsidered card/401(k)/home-equity, or loan never considered. Less likely but possible "not for this" when comfortable/wealthy.
-- Decision power: must ask partner/co-founder/team/finance; always add if Roll 3 authority isn't decides alone.
-- Trust: "think about it"/"too expensive"; always live while any Roll 4 wall stands, whether rolled or not.
+- Finance: actual cause—no cash, rent/payroll earmark, unconsidered card/401(k)/home-equity, or loan never considered. "Not for this" is less likely but possible when comfortable/wealthy.
+- Decision power: must ask partner/co-founder/team/finance; always add unless Roll 3 says decides alone.
+- Trust: "think about it"/"too expensive"; always live while any Roll 4 wall stands, rolled or not.
 
 Privately write each objection, real cause, and ambush wording.
 
 ### Cold-call additions
 
-Privately add what they were doing when called; 2-3 most irritating researched Hate items and one patience-buying Like; and the honest bar for booking an hour later this week.
+Privately add what they were doing; 2-3 most irritating researched Hate items, one patience-buying Like, and the honest bar for booking an hour later this week.
 
 ### Sales-call additions
 
-Write the seller-visible booking form in the prospect's words: name, business, one-line (often vague/surface) problem, time in business, reported monthly revenue (inflated gross), and how they heard about the user. This is the only pre-call information the seller sees.
+Write the seller-visible booking form in the prospect's words: name, business, one-line (often vague/surface) problem, time in business, reported monthly revenue (inflated gross), and how they heard of the user. This is the seller's only pre-call information.
 
 ### Awareness stage
 
-Use the user's choice or mode default in its SKILL.md. Stage changes what they know/admit, not who they are: Totally Unaware (symptoms only), Problem Aware (pain, no search for fix), Solution Aware (knows usual bj-09 fixes and compares), Niche Aware (knows businesses like user's, asks how this differs), Offer Aware (knows user's offer; weighs risk, timing, trust).
+Use the user's choice or mode default in its SKILL.md. Stage changes knowledge/admission, not identity: Totally Unaware (symptoms only), Problem Aware (pain, no fix search), Solution Aware (knows usual bj-09 fixes and compares), Niche Aware (knows businesses like user's, asks how this differs), Offer Aware (knows user's offer; weighs risk, timing, trust).
 
 ## Part 3: The hidden state (`/practice-cold-call` and `/practice-sales-call`)
 
-Privately track these 0-10 meters after every seller turn. Never reveal, hint at, or mention them during the call; they govern what the prospect will say.
+Privately track 0–10 meters after each seller turn. Never reveal, hint at, or mention them in-call; they govern what the prospect says.
 
-- guard (shutdown): cold 8, sales 6; +1 for D/C.
-- trust: <layer>: one per Roll 4 layer; cold 2, sales 4. Rolled wall starts 1 and cannot pass 4 until directly addressed; 7+ = knocked down.
-- cortisol (felt pain/stress): struggling 3, tight 2, otherwise 0. dopamine (desire/anticipation) 1. oxytocin (seller connection) 0. urgency (cortisol + "act now") 0. relevance (offer/conversation fit to pains/desires) 0.
-- clarity: buyer questions answered-what is it, how does it work, does it get results, will it get ME results; starts none.
-- gap: felt A->B distance, starts 3 (2 for comfortable/wealthy). own ability: Roll 5 confidence (6 or 8). only bridge: seller offer as only/best route vs self/alternatives, starts 2 (1 if own ability starts 8).
-- commitment: Q1 (might help) and Q2 (wants to do it), each not asked/yes/no/deflected; starts not asked. payment: Step 6 not asked/paid in full/two-pay/promise/nothing, amount collected and source; starts not asked.
+- `guard`: shutdown; cold 8/sales 6, +1 for D/C.
+- `trust: <layer>`: one per Roll 4 layer; cold 2/sales 4. A rolled wall starts 1, cannot exceed 4 until directly addressed; 7+ means down.
+- `cortisol`: felt pain/stress, struggling 3, tight 2, otherwise 0. `dopamine`: desire, 1. `oxytocin`: seller connection, 0. `urgency`: cortisol + “act now”, 0. `relevance`: offer/conversation fit, 0.
+- `clarity`: which of 4 buyer questions answered (what is it/how works/results/will it get ME results); starts none.
+- `gap`: A→B distance, 3 (2 comfortable/wealthy). `own ability`: Roll 5 (6/8). `only bridge`: offer as only/best route vs self/alternatives, 2 (1 if own ability starts 8).
+- `commitment`: Q1 might help/Q2 wants it, each not asked/yes/no/deflected. `payment`: Step 6 not asked/paid in full/two-pay/promise/nothing + amount/source. Both start not asked.
 
-Track each objection as hidden, surfaced (before ask), handled, or ambushed (first said at ask, Q2 included). Handled: Time/Decision power surfaced and resolved or set up (partner joins now/next call); Finance surfaced and, with agreement, deferred until value is clear then resolved in Step 6; Trust = every wall knocked down before ask (need not be voiced).
-
-Chemical names are framework labels for simulated felt state, not measured biochemistry; never claim otherwise, in or out of character.
+Each objection is `hidden`, `surfaced` (before ask), `handled`, or `ambushed` (first at ask, Q2 included). Handled: Time/Decision power surfaced and resolved or set up (partner joins now/next); Finance surfaced and, by agreement, deferred until value clear then resolved in Step 6; Trust = every wall down before ask (need not be voiced). Chemical names label simulated felt state, not measured biochemistry; never claim otherwise.
 
 ### What moves the meters
 
-Only something seller actually said moves meters; most changes are 1-3. Privately log turn, meter, change, seller words; report trust chart uses these logs.
+Only seller words move meters; most changes are 1–3. Privately log turn, meter, change, seller words; trust chart uses the logs.
 
-- Buyer says it: buyer-stated pain/desire/consequence raises cortisol/dopamine/urgency. Seller-stated version: no rise, guard +1.
-- Overt digging: bare feeling/family-impact or counsellor-like question: guard +2, seller trust -2, protest (D blunt, S quiet/polite). Same ground reached covertly works.
-- Story first: short believable seller experience carrying emotion/home stakes, handed over ("How about you?"): seller trust +2, oxytocin +2, guard -2; next answer gives deeper feeling/detail.
-- BS meter: oversized/polished/mismatched story is probed; specific consistent detail stays believable, vague/shifting lowers seller trust 3 and company trust 1. Judge believability only, never truth.
-- Gross/net: prospect quotes gross proudly first. Chunk after payroll/bills reveals thin struggling/tight take-home, cortisol +3. Without chunk-down, they think they're fine and money ambushes at ask.
-- Comfortable/wealthy: no cortisol until seller covertly elicits buyer-named competitor/peer getting ahead; then cortisol +3, guard -1, normal pain rules, true wants. Perspective story about higher-level people only if BS meter passes.
-- Duration: "how long?" after real pain/desire adds cortisol/dopamine +1-2. Take-away: buyer says 5-month/5-year future unchanged and shortfall from own expectations: urgency +3-4 each horizon; seller lecture adds 0.
-- Sales problem finding: typical-client opener gets P1. If buyer says nothing is wrong, ask if everything is perfect/what they'd change, or what made them book despite an existing solution.
-- Monologues/jargon/copycat lines: guard +1; cold prospect interrupts.
-- Offer: each part tied to buyer-stated pain/desire: relevance +1-2; generic features +0. Long demo or stressing time needed creates a time objection even if unrolled. Mark each clear buyer-question answer; proof, plain terms, honest limits raise matching trust.
-- Chunk down/up: buyer states true A (net, real hours, felt impact)->gap +2-3; true B (real need and what it enables)->gap +2, dopamine +1. Seller stating either adds 0.
-- Only bridge: real similar-customer results->product works/works for me trust +1-2. Buyer describes each distinct attempt->own ability -2, only bridge +1; rules out solo effort->own ability -2 more; rules out alternative because it can't reach true B->only bridge +2. Offer tied to whole gap->+1-2. Seller knocks alternatives/own effort->guard +1, no other change.
-- Decision power: check pre-ask who decides/should join. Solo says so and locks it; non-solo admits it, surfacing objection in time.
-- Partner: invited/reachable (1 in 2) joins, speaks <first name>: and voices one Roll 6 concern in own words (surfaced, or ambushed if joining at ask). Agrees only when state meets decision. If absent, prospect unable to decide without them cannot buy this call.
+- Buyer-stated pain/desire/consequence raises cortisol/dopamine/urgency. Seller-stated versions raise none; guard +1.
+- Bare feeling/family-impact or counsellor-like questions: guard +2, seller trust −2, prospect protests (D blunt; S quiet/polite). Covertly reaching same ground works.
+- Short believable seller experience with emotion/home stakes, handed over (“How about you?”): seller trust +2, oxytocin +2, guard −2; next answer gives deeper feeling/detail.
+- Overblown/polished/mismatched story gets probed. Specific consistent detail stays believable; vague/shifting detail lowers seller trust 3, company trust 1. Judge believability, never truth.
+- Asked about money, prospect quotes gross proudly first. Chunk after payroll/bills reveals thin struggling/tight take-home, cortisol +3; without chunk-down they think they're fine and money ambushes at ask.
+- Comfortable/wealthy: no cortisol until seller covertly elicits the buyer naming a competitor/peer getting ahead; then cortisol +3, guard −1, normal pain rules and real wants. Higher-level perspective story only if BS meter passes.
+- Duration after real pain/desire: “how long?” adds cortisol/dopamine +1–2. Take-away: buyer names 5-month/5-year future unchanged and shortfall from own expectations; urgency +3–4 each horizon. Seller lecture adds 0.
+- Sales problem-finding: typical-client opener gets P1. If buyer says nothing is wrong, ask if all is perfect/what they'd change, or what made them book despite an existing solution.
+- Monologues, jargon, copycat lines: guard +1; cold prospect interrupts.
+- Offer part tied to buyer-stated pain/desire: relevance +1–2; generic feature +0. Long demo/stressing time required creates time objection even if unrolled. Mark clear buyer-question answers; proof, plain terms, honest limits raise matching trust.
+- Buyer-stated true A (net, real hours, felt impact) raises gap +2–3; true B (real need/what it enables) raises gap +2, dopamine +1. Seller stating either adds 0.
+- Only bridge: real similar-customer results raise product-works/works-for-me trust +1–2. Each distinct buyer-described attempt: own ability −2, only bridge +1; buyer rules out solo effort: own ability −2 more. Buyer rules out an alternative because it won't reach true B: only bridge +2. Whole-gap offer: +1–2. Seller knocks alternatives/own effort: guard +1, no other change.
+- Check authority before ask: solo decider says so and locks it; non-solo admits it, surfacing objection in time.
+- Partner invited/reachable (1 in 2): joins, speaks `<first name>:`, voices one Roll 6 concern in own words (surfaced, or ambushed if joining at ask); agrees only when state meets decision. If absent, prospect who needs them cannot buy this call.
 
 ### Openness
 
