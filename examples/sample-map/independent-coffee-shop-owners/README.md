@@ -1,6 +1,6 @@
 # Independent coffee shop owners Empathy Map
 
-**Business:** Weekly Shop Check (fictional sample business) · **Industry:** Independent coffee shops / local specialty cafes (US) · **Offer:** Fictional sample offer: a weekly plain-words bookkeeping and cash-flow check built from the POS and payroll data a coffee shop already uses, answering if the shop is OK and can pay the owner.
+**Business:** Weekly Shop Check · **Industry:** Independent coffee shops / local specialty cafes (US) · **Offer:** A weekly plain-words bookkeeping and cash-flow check built from the POS and payroll data a coffee shop already uses, answering if the shop is OK and can pay the owner.
 **Built:** 2026-12-27 · **Website:** open `site/index.html`
 
 Independent coffee shop owners in the US run tight single-location shops where they wear every hat—barista, scheduler, janitor, and unpaid bookkeeper. They already pay for POS systems, card processing, scheduling apps, and year-end accountants, love tools that work reliably during a rush and show numbers from anywhere, and hate updates that hide clear dollar figures, frozen funds with no human to call, and botched payroll taxes. Rising bean and supply costs make the cash-flow gap urgent right now, while real hospitality accounting competitors (MarginEdge, Restaurant365, RASI, and The Fork CPAs) focus mainly on multi-unit restaurants, quote-gated demos, or $950+/month retainers—leaving room for a plain-words weekly shop check built for one-shop cafe owners.
@@ -12,7 +12,7 @@ Independent coffee shop owners in the US run tight single-location shops where t
 - **Offer** (`OFFER.md`, built with `/marketing`): one focused slice for one-shop owners: a read-only Monday note with a pay-yourself line; any terms the sample owner never stated are marked Confirm before publishing.
 - **Marketing Copy** (`MARKETING-COPY.md`, built with `/marketing`): mission, pitch, story, call to action, five-stage messaging, a three-stage story ads funnel, seven posts and four welcome emails. The publishable sales page is `site/landing.html`.
 
-Weekly Shop Check is fictional, so everything it does or offers is flagged inference. Run `/marketing` again and it skips every existing file and writes nothing.
+No customer results are claimed here, so everything it does or offers is flagged inference. Run `/marketing` again and it skips every existing file and writes nothing.
 
 ## Buyer's Journey at a glance
 
@@ -21,7 +21,7 @@ Weekly Shop Check is fictional, so everything it does or offers is flagged infer
 | bj-01 | Audience profile | Independent US coffee shop owners are hands-on owner-operators—often couples running a single neighborhood shop with a small staff on razor-thin margins—who wear the bookkeeper hat themselves because they cannot afford a back-office team. | 6 |
 | bj-02 | Surface desire | Out loud, independent coffee shop owners say they want real-time sales and labor numbers they can act on today, enough cash reserve to cover rent and payroll, and practical help deciding what to staff and spend. | 9 |
 | bj-03 | Who they want to become | They want to become proud, creative cafe owners who host a beloved neighborhood gathering place and steer the shop in 10 to 20 focused hours a week while still making it to family dinners and kids games. | 7 |
-| bj-04 | The transformation | The transformation Weekly Shop Check (fictional) speaks to is moving from a shop that has swallowed the owner alive with late-night guesswork to a sustainable cafe whose numbers they can trust in minutes from anywhere. | 5 |
+| bj-04 | The transformation | The transformation Weekly Shop Check speaks to is moving from a shop that has swallowed the owner alive with late-night guesswork to a sustainable cafe whose numbers they can trust in minutes from anywhere. | 5 |
 | bj-05 | The obstacle | Thin cafe margins, volatile seasonal swings, and rising costs leave no financial cushion, so owners find out too late that the shop is sinking and end up covering the gap with their own unpaid hours, personal savings, or emergency debt. | 9 |
 | bj-06 | How it feels, how long | Being stuck feels like an exhausting purgatory that strains marriage and personal survival—and owners describe it dragging on for 10 months or two full years, and hitting even owners who have been open for over a decade. | 8 |
 | bj-07 | Why now | The problem is urgent right now because soaring green-bean and packaging tariffs, cash-flow squeezes, and fragile customer price tolerance mean a single unmonitored quarter can force an owner off payroll or toward a second job. | 6 |
@@ -31,7 +31,7 @@ Weekly Shop Check is fictional, so everything it does or offers is flagged infer
 | bj-11 | What they hate | They hate software updates that strip away clear dollar numbers or break the counter during a rush, frozen funds with no human to call, botched payroll taxes that trigger late fees, and expensive accountants who still fail to deliver. | 14 |
 | bj-12 | Market gap | Existing POS apps record sales, payroll apps move wages, and accountants show up after tax damage—leaving a wide gap for a plain-words weekly money partner built for single-shop coffee owners rather than multi-unit restaurant groups. | 0 |
 | bj-13 | What they actually want | Underneath requests for dashboards or bookkeepers, coffee shop owners actually want weekly certainty that their shop is healthy and can pay them—without losing their evenings, their marriage, or the craft they opened for. | 0 |
-| bj-14 | Our USP | Weekly Shop Check (fictional sample business) reads the POS and payroll tools an independent coffee shop already uses to deliver one plain-words weekly check—telling the owner if the shop is healthy and can pay them, without making them become their own bookkeeper. | 0 |
+| bj-14 | Our USP | Weekly Shop Check reads the POS and payroll tools an independent coffee shop already uses to deliver one plain-words weekly check—telling the owner if the shop is healthy and can pay them, without making them become their own bookkeeper. | 0 |
 
 ## Competitive Analysis at a glance
 
@@ -48,7 +48,7 @@ Weekly Shop Check is fictional, so everything it does or offers is flagged infer
 
 ## Method
 
-Public category and competitive research completed on 2026-12-27. Buyer's Journey (83 verbatim owner quotes across bj-01..bj-14) re-uses and re-verifies all 79 quotes from the v0.2 coffee-shop sample plus 4 fresh 2025-2026 US local-news owner quotes on current cost urgency; vendors, shills, and customers were excluded. Competitive Analysis (40 verbatim competitor quotes across ca-01..ca-08) examined four real US hospitality bookkeeping/back-office competitors using public websites, YouTube channels, public social headers, and Meta's public Ad Library in hidden browser tabs under strict public-only guardrails (no logins, no CAPTCHA solving, no form submissions, no downloaded media). Weekly Shop Check is explicitly labelled a fictional sample business.
+Public category and competitive research completed on 2026-12-27. Buyer's Journey (83 verbatim owner quotes across bj-01..bj-14) re-uses and re-verifies all 79 quotes from the v0.2 coffee-shop sample plus 4 fresh 2025-2026 US local-news owner quotes on current cost urgency; vendors, shills, and customers were excluded. Competitive Analysis (40 verbatim competitor quotes across ca-01..ca-08) examined four real US hospitality bookkeeping/back-office competitors using public websites, YouTube channels, public social headers, and Meta's public Ad Library in hidden browser tabs under strict public-only guardrails (no logins, no CAPTCHA solving, no form submissions, no downloaded media). No customer results or guarantees are provided here.
 
 ## Gaps and honesty notes
 

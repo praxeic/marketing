@@ -11,22 +11,34 @@
     'Offer Aware'
   ];
 
-  // Who is speaking in a quote. Buyer's Journey and Offer evidence: buyer or prospect only. Competitive Analysis may also use competitor.
-  // The Customer avatar (av-01) may also quote "data": a verbatim line from a cited public source (official statistics, a trade body, a licensing body).
   const VOICES = ['buyer', 'prospect', 'competitor', 'data'];
 
-  // The Customer avatar sits on its own, as a top-level sidebar link right under Overview (not inside a collapsible group).
   const TOP_AREAS = [
     { id: 'av', title: 'Customer avatar' }
   ];
 
-  const AREAS = [
+  const DATA_AREAS = [
     { id: 'bj', title: "Buyer's Journey" },
     { id: 'ca', title: 'Competitive Analysis' },
     { id: 'offer', title: 'Offer' },
     { id: 'copy', title: 'Marketing Copy' },
     { id: 'social', title: 'Social Media' }
   ];
+
+  const AREAS = [
+    { id: 'research', title: 'Research', groups: [['', 'overview'], ['Customer', 'av-01 bj-01'], ['Empathy map', 'bj-02 bj-03 bj-04 bj-05 bj-06 bj-07 bj-08 bj-13'], ['Spending', 'bj-09 bj-10 bj-11'], ['Market gap & USP', 'bj-12 bj-14'], ['Competitors', 'ca-01 ca-02 ca-03 ca-04 ca-05 ca-06 ca-07 ca-08']] },
+    { id: 'general', title: 'General', pages: 'mc-mission mc-story mc-pitch mc-journey mc-cta'.split(' ') },
+    { id: 'social', title: 'Social Media', groups: [['Strategy', 'sm-strategy sm-places'], ['Posts', 'sm-group-posts sm-profile-posts mc-posts'], ['Conversations', 'sm-scripts'], ['Planning', 'sm-calendar sm-tracker']] },
+    { id: 'website', title: 'Website', pages: 'website-overview mc-landing business of-01 of-02 of-03 website-homepage'.split(' ') },
+    { id: 'email', title: 'Email', pages: 'mc-emails email-drip email-broadcast'.split(' ') },
+    { id: 'ads', title: 'Ads', pages: ['mc-story-ads'] },
+    { id: 'funnel', title: 'Funnel', pages: 'funnel-placeholder'.split(' ') }
+  ].map((a) => {
+    // Long areas are split into labelled sidebar groups; pages is the flat order used by the menu and pager.
+    if (!a.groups) return a;
+    const groups = a.groups.map(([title, ids]) => ({ title, pages: ids.split(' ') }));
+    return { id: a.id, title: a.title, groups, pages: groups.flatMap((g) => g.pages) };
+  });
 
   // Social post formats for the week of posts. Each post lists its parts in exactly this order.
   const POST_FORMATS = [
@@ -83,7 +95,12 @@
     { id: 'sm-profile-posts', area: 'social', file: 'social-profile-posts.html', dataFile: 'data/sm-profile-posts.js', title: 'Profile posts', question: 'Which solution, results and offer posts go on your personal profile?' },
     { id: 'sm-scripts', area: 'social', file: 'social-scripts.html', dataFile: 'data/sm-scripts.js', title: 'DM and pre-call scripts', question: 'What do you say in messages, from friend request to booked call?' },
     { id: 'sm-calendar', area: 'social', file: 'social-calendar.html', dataFile: 'data/sm-calendar.js', title: 'Posting calendar', question: 'What do we post, where, and when?' },
-    { id: 'sm-tracker', area: 'social', file: 'social-tracker.html', dataFile: 'data/sm-tracker.js', title: 'Prospecting tracker', question: 'Which posts and places book appointments?' }
+    { id: 'sm-tracker', area: 'social', file: 'social-tracker.html', dataFile: 'data/sm-tracker.js', title: 'Prospecting tracker', question: 'Which posts and places book appointments?' },
+    { id: 'website-overview', area: '', file: 'website.html', title: 'Website', summary: 'Build a customer-facing website from your sales page and business details. A homepage is coming in a later update.' },
+    { id: 'website-homepage', area: '', file: 'homepage.html', title: 'Homepage', placeholder: true },
+    { id: 'email-drip', area: '', file: 'drip-emails.html', title: 'Drip emails', placeholder: true },
+    { id: 'email-broadcast', area: '', file: 'broadcast-emails.html', title: 'Broadcast emails', placeholder: true },
+    { id: 'funnel-placeholder', area: '', file: 'funnel.html', title: 'Coming later', placeholder: true, placeholderText: 'Coming later' },
   ];
 
   // Social Media area: the post kinds each post page holds, group statuses, and the counts the tracker keeps.
@@ -112,13 +129,12 @@
   const SITE_LINKS = {
     offer: { href: 'https://free-ai-employee.praxeic.com/', text: 'Get your free AI employee' },
     footer: [['Support', 'https://praxeic.com/support/'], ['Contact', 'https://praxeic.com/contact/'], ['Privacy Policy', 'https://praxeic.com/privacy/']],
+    header: ['Get support', 'https://praxeic.com/services/?utm_source=marketing_site'],
     notice: 'Fill in this tracker to track your social media marketing progress. Want a free AI employee to help fill it in and keep you on a regular cadence of posts?'
   };
 
-  // Shared data files every shell gets (besides each page's data/<id>.js). data/owner.js holds the owner interview; data/business.js the business facts.
   const DATA_FILES = ['data/map.js', 'data/marketing.js', 'data/owner.js', 'data/business.js'];
 
-  // The Business page (data/business.js): the owner's own facts, in page order. They fill the sales page and the copy; never evidence.
   const BUSINESS_FIELDS = [
     { key: 'name', label: 'Business name' },
     { key: 'website', label: 'Website', type: 'url' },
@@ -143,16 +159,13 @@
     { key: 'photo', label: 'Photo of you', type: 'path' }
   ];
 
-  // The owner interview, in order. Each answer is the owner's own view: shown on research pages, never used as evidence.
   const OWNER_KEYS = ['audience', 'know', 'target', 'websites', 'offer', 'obstacle', 'desire'];
-  // Pages with the three perspectives (What you said, What your audience says, What your competitors say) and the confirmation read.
   const PERSPECTIVE_AREAS = ['av', 'bj'];
   const VERDICTS = {
     competitors: { confirm: 'Competitors confirm it', contradict: 'Competitors contradict it', mixed: 'Mixed', silent: 'Competitors are silent' },
     owner: { match: 'Your view matches', partial: 'Your view partly matches', miss: 'Your view misses', 'not-said': 'You did not say' }
   };
 
-  // The Customer avatar's required sections, in page order. Lists carry a "likelihood" (high, medium, low) on every item.
   // "tags" are the exact item tags a list must hold, one item each; "labels" are the exact field labels in order.
   const LIKELIHOODS = ['high', 'medium', 'low'];
   const AVATAR_SECTIONS = [
@@ -259,7 +272,6 @@
     }
   }
 
-  /** The owner's business facts from data/business.js: lookups, safe links, and filling short [Your ...] placeholders in sales-page text. */
   class BusinessInfo {
     // Short placeholders (lowercase, no brackets) that a business field fills on the sales page.
     static FILLS = {
@@ -366,7 +378,7 @@
     }
 
     areaMeta(areaId) {
-      return AREAS.find((a) => a.id === String(areaId)) || TOP_AREAS.find((a) => a.id === String(areaId)) || null;
+      return DATA_AREAS.find((a) => a.id === String(areaId)) || TOP_AREAS.find((a) => a.id === String(areaId)) || null;
     }
 
     commandFor(areaId) {
@@ -483,6 +495,8 @@
 
     card(q, options) {
       const opts = options || {};
+      const text = String(q.text || '');
+      const hasOuterQuotes = /^\s*(?:"|“)[\s\S]*(?:"|”)\s*$/u.test(text);
       const url = Html.safeUrl(q.url);
       const meta = [q.platform, q.author, q.date, q.context].filter(Boolean).map(Html.esc).join(' · ');
       const idAttr = opts.anchor ? ` id="${Html.esc(q.id)}"` : '';
@@ -495,7 +509,7 @@
         : '<span class="source missing">No source link</span>';
       return `<article class="quote"${idAttr}>
   <div class="quote-head"><span class="qid">${Html.esc(qidLabel)}</span>${Html.voiceLabel(q.voice)}${originLink}</div>
-  <blockquote>${Html.esc(q.text)}</blockquote>
+  <blockquote${hasOuterQuotes ? ' class="has-outer-quotes"' : ''}>${Html.esc(text)}</blockquote>
   ${meta ? `<div class="quote-meta">${meta}</div>` : ''}
   ${source}
 </article>`;
@@ -733,6 +747,15 @@
       this.store = store;
     }
 
+    pagesForArea(areaId) {
+      const area = AREAS.find((item) => item.id === areaId);
+      return area ? area.pages.map((id) => PAGES.find((page) => page.id === id)).filter(Boolean) : [];
+    }
+
+    sitePages() {
+      return AREAS.flatMap((area) => this.pagesForArea(area.id));
+    }
+
     title() {
       const o = this.store.overviewData || {};
       const m = this.store.marketingData || {};
@@ -740,16 +763,29 @@
       return m.business || m.audience || o.audience || o.business || 'Empathy map';
     }
 
-    header() {
-      const o = this.store.overviewData || {};
-      const m = this.store.marketingData || {};
-      const biz = o.business || m.business || '';
-      const industry = o.industry || m.industry || '';
-      const created = o.created || m.created || '';
-      const sub = [biz, industry, created ? `Built ${created}` : ''].filter(Boolean).map(Html.esc).join(' · ');
-      return `<header class="top"><div class="wrap">
-  <a class="brand" href="index.html"><span class="brand-kicker">Empathy map</span><span class="brand-name">${Html.esc(this.title())}</span></a>
-  ${sub ? `<div class="brand-sub">${sub}</div>` : ''}
+    navAreaFor(pageId) {
+      const area = AREAS.find((item) => item.pages.includes(pageId));
+      return area ? area.id : AREAS[0].id;
+    }
+
+    areaLink(area, currentArea) {
+      const page = this.pagesForArea(area.id)[0];
+      if (!page) return '';
+      const active = area.id === currentArea;
+      return `<a href="${page.file}"${active ? ' class="active" aria-current="location"' : ''}>${Html.esc(area.title)}</a>`;
+    }
+
+    topMenu(currentArea) {
+      const links = AREAS.map((area) => this.areaLink(area, currentArea)).join('');
+      return `<nav class="top-menu" aria-label="Site areas">${links}</nav>`;
+    }
+
+    header(pageId) {
+      const [text, href] = SITE_LINKS.header;
+      return `<header class="site-header"><div class="header-inner">
+  <a class="brand" href="index.html" aria-label="Overview"><span class="px-wordmark site-wordmark">praxe<span class="px-i">ı</span>c</span></a>
+  ${this.topMenu(this.navAreaFor(pageId))}
+  <a class="header-cta" href="${href}" target="_blank" rel="noopener">${text}</a>
 </div></header>`;
     }
 
@@ -758,25 +794,19 @@
       return `<a href="${page.file}"${cls}>${Html.esc(page.title)}</a>`;
     }
 
-    navGroupHeading(area) {
-      return area.title.toUpperCase().replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    }
-
-    /** Left sidebar: Overview first, then the Customer avatar and the Business page as top links, then one collapsible group per area; only the current page's group starts open. */
+    /** The desktop sidebar lists only this page's area; the mobile drawer adds all area links above it. */
     nav(current) {
-      const overviewPage = PAGES[0];
-      const topLinks = PAGES.filter((p) => p.id === 'business' || TOP_AREAS.some((a) => a.id === p.area)).map((p) => this.navLink(p, current)).join('');
-      const currentPage = PAGES.find((p) => p.id === current);
-      const currentArea = currentPage ? currentPage.area : '';
-      const groups = AREAS.map((area) => {
-        const links = PAGES.filter((p) => p.area === area.id).map((p) => `<li>${this.navLink(p, current)}</li>`).join('');
-        const open = area.id === currentArea ? ' open' : '';
-        return `<details class="nav-group" data-area="${Html.esc(area.id)}"${open}><summary class="nav-group-label">${this.navGroupHeading(area)}</summary><ul class="nav-links">${links}</ul></details>`;
-      }).join('\n  ');
+      const currentAreaId = this.navAreaFor(current);
+      const currentArea = AREAS.find((area) => area.id === currentAreaId) || AREAS[0];
+      const areaLinks = AREAS.map((area) => `<li>${this.areaLink(area, currentAreaId)}</li>`).join('');
+      const links = (ids) => `<ul class="nav-links">${ids.map((id) => PAGES.find((p) => p.id === id)).filter(Boolean).map((p) => `<li>${this.navLink(p, current)}</li>`).join('')}</ul>`;
+      const pageLinks = (currentArea.groups || [{ title: '', pages: currentArea.pages }]).map((g) => g.title
+        ? `<details class="nav-group"${g.pages.includes(current) ? ' open' : ''}><summary>${Html.esc(g.title)}</summary>${links(g.pages)}</details>`
+        : links(g.pages)).join('');
       return `<nav class="site-nav" id="site-nav" aria-label="Site navigation">
-  <div class="sidebar-head"><span class="sidebar-title">Empathy map</span><button type="button" class="nav-close" data-nav-close aria-label="Close menu">Close</button></div>
-  <div class="nav-overview">${this.navLink(overviewPage, current)}${topLinks}</div>
-  ${groups}
+  <div class="sidebar-head"><span class="sidebar-title">${Html.esc(currentArea.title)}</span><button type="button" class="nav-close" data-nav-close aria-label="Close menu">Close</button></div>
+  <section class="drawer-areas" aria-label="Site areas"><span class="nav-section-label">Areas</span><ul class="nav-links">${areaLinks}</ul></section>
+  <section class="drawer-pages" aria-label="${Html.esc(currentArea.title)} pages">${pageLinks}</section>
 </nav>`;
     }
 
@@ -786,10 +816,11 @@
     }
 
     pager(current) {
-      const i = PAGES.findIndex((p) => p.id === current);
+      const pages = this.sitePages();
+      const i = pages.findIndex((p) => p.id === current);
       if (i === -1) return '';
-      const prev = PAGES[i - 1];
-      const next = PAGES[i + 1];
+      const prev = pages[i - 1];
+      const next = pages[i + 1];
       const left = prev ? `<a href="${prev.file}">← ${Html.esc(prev.title)}</a>` : '<span></span>';
       const right = next ? `<a href="${next.file}">${Html.esc(next.title)} →</a>` : '<span></span>';
       return `<div class="pager">${left}${right}</div>`;
@@ -813,9 +844,26 @@
     }
 
     render(id) {
+      const page = this.store.pageMeta(id);
+      if (page && page.placeholder) return this.placeholderPage(page);
+      if (page && page.summary) return this.summaryPage(page);
       if (id === 'overview') return this.overview();
       if (id === 'business') return this.businessPage();
       return this.contentPage(id);
+    }
+
+    placeholderPage(page) {
+      const area = AREAS.find((item) => item.pages.includes(page.id)) || AREAS[0];
+      return `<section class="hero"><div class="kicker">${Html.esc(area.title)}</div><h1>${Html.esc(page.title)}</h1></section>
+<section class="card placeholder-card"><p class="muted">${Html.esc(page.placeholderText || 'Coming in the next update')}</p></section>`;
+    }
+
+    summaryPage(page) {
+      const area = AREAS.find((item) => item.pages.includes(page.id)) || AREAS[0];
+      const links = area.pages.map((id) => PAGES.find((item) => item.id === id)).filter((item) => item && item.id !== page.id)
+        .map((item) => `<li><a href="${item.file}">${Html.esc(item.title)}</a></li>`).join('');
+      return `<section class="hero"><div class="kicker">${Html.esc(area.title)}</div><h1>${Html.esc(page.title)}</h1><p class="lead">${Html.esc(page.summary)}</p></section>
+<section class="card"><div class="section-head"><h2>Website pages</h2></div><ul>${links}</ul></section>`;
     }
 
     /** One business fact as a field row: links for URLs, tel: and mailto:, plain text otherwise. */
@@ -896,7 +944,7 @@
       }
 
       const avatarBlock = this.overviewAvatar();
-      const areaBlocks = AREAS.map((area) => {
+      const areaBlocks = DATA_AREAS.map((area) => {
         const areaPages = PAGES.filter((p) => p.area === area.id);
         const areaBuilt = areaPages.filter((p) => Boolean(this.store.getPage(p.id))).length;
         const oneLiner = this.store.areaSummary(area.id);
@@ -957,7 +1005,6 @@ ${gaps}`;
       return `av-${Html.slug(heading)}`;
     }
 
-    /** Customer avatar body: an at-a-glance summary of the most likely traits, a jump list, then every section with its own anchor. */
     avatarBody(data, pageId) {
       const blocks = Array.isArray(data.blocks) ? data.blocks.filter((b) => b && typeof b === 'object') : [];
       const type = String(data.audienceType || '').trim().toLowerCase();
@@ -1069,7 +1116,6 @@ ${exploreHtml}
 ${notesHtml}`;
     }
 
-    /** Wraps a research page's audience content in the three perspectives and the confirmation read. Older pages without them render as before. */
     perspectives(data, pageId, audienceHtml) {
       if (!data.ownerView && !data.competitorView && !data.confirmation) return audienceHtml;
       const notYet = (what) => `<p class="muted">Not added yet. Run <code>/empathy-map</code> to add ${what}.</p>`;
@@ -1113,7 +1159,6 @@ ${notesHtml}`;
 </section>`;
     }
 
-    /** The week of posts: one card per post with its format, the 7-Question outline when present, and the ready-to-publish text. */
     postsSection(posts, pageId) {
       const list = Array.isArray(posts) ? posts.filter((p) => p && typeof p === 'object') : [];
       if (!list.length) return '';
@@ -1151,7 +1196,6 @@ ${cards}
 </section>`;
     }
 
-    /** Off-page traceability for landing.html: lists every paragraph, pull-quote, benefit and FAQ entry with its backing quote IDs or an unbacked-claim tag. */
     landingTraceability(landing, pageId) {
       if (!landing || typeof landing !== 'object') return '';
       const rows = [];
@@ -1325,7 +1369,6 @@ form{display:grid;gap:14px;margin-top:12px}
     // Keys whose strings are never filled: checklist and form notes stay as written for copy-landing.html.
     static KEEP = new Set(['beforePublish', 'connectNote', 'quoteRefs', 'quoteRef', 'introRefs']);
 
-    /** Ready mode: fills every short placeholder from data/business.js and drops the rest, so the page reads with no brackets. */
     prepare(value, key) {
       if (!this.ready || LandingPage.KEEP.has(key)) return value;
       if (typeof value === 'string') return this.biz.fill(value);
@@ -1566,7 +1609,6 @@ ${inner}
       return this.beat('letter', parts.join('\n'), 'closing-letter');
     }
 
-    /** Ready mode with a way to reach the business: the final call to action and every contact detail the owner gave, as real links. */
     contactBlock(btnLabel) {
       const b = this.biz;
       const shown = (u) => Html.esc(String(u).replace(/^https?:\/\//i, '').replace(/\/$/, ''));
@@ -1695,7 +1737,6 @@ ${this.bodyFlow(data)}
     }
   }
 
-  /** Opens and closes the sidebar as a drawer on narrow screens (Menu button, overlay, Close, Escape) and keeps focus sensible. */
   class NavDrawer {
     constructor(doc, win) {
       this.doc = doc;
@@ -1754,7 +1795,6 @@ ${this.bodyFlow(data)}
     }
   }
 
-  /** Social Media pages: places, ready-to-post posts and scripts (each with its own anchor), the posting calendar and the prospecting tracker. */
   class SocialRenderer {
     constructor(store, text) { this.store = store; this.text = text; }
 
@@ -1882,7 +1922,6 @@ ${this.bodyFlow(data)}
       return n >= 1 && n <= 12 ? `${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][n - 1]} ${m.slice(0, 4)}` : m;
     }
 
-    /** The current month (data.current, YYYY-MM) up front, then later months, then History: every earlier month, newest first. Nothing is dropped. */
     calendar(days, current) {
       const all = this.list(days), month = (d) => String(d.date || '').slice(0, 7);
       const cur = /^\d{4}-\d{2}$/.test(String(current || '')) ? current : '';
@@ -1936,7 +1975,7 @@ ${this.bodyFlow(data)}
     /** Returns the full HTML for one page; used by mount() and by scripts/validate.mjs. */
     render(pageId) {
       const body = new PageRenderer(this.store).render(pageId);
-      return `${this.layout.menuBar()}${this.layout.nav(pageId)}<div class="nav-overlay" data-nav-close></div><div class="site-content">${this.layout.header()}<main class="wrap">${body}${this.layout.pager(pageId)}</main>${this.layout.footer()}</div>`;
+      return `${this.layout.header(pageId)}${this.layout.menuBar()}${this.layout.nav(pageId)}<div class="nav-overlay" data-nav-close></div><div class="site-content"><main class="wrap">${body}${this.layout.pager(pageId)}</main>${this.layout.footer()}</div>`;
     }
 
     mount() {
@@ -1952,7 +1991,6 @@ ${this.bodyFlow(data)}
     }
   }
 
-  /** Page shells load only assets/site.js (older shells list some data files too). Adds every missing local data script, then calls back once all have loaded or failed; a file not written yet just fails quietly. */
   class ShellScripts {
     constructor(doc) { this.doc = doc; }
 
@@ -1980,7 +2018,7 @@ ${this.bodyFlow(data)}
 
   const store = new MapStore();
   root.EmpathyMap = store;
-  root.EmpathySiteKit = { AREAS, TOP_AREAS, PAGES, STAGES, VOICES, LIKELIHOODS, AVATAR_SECTIONS, POST_FORMATS, DATA_FILES, OWNER_KEYS, BUSINESS_FIELDS, BusinessInfo, PERSPECTIVE_AREAS, VERDICTS, CREDIT, SITE_LINKS, MapStore, EmpathySite, LandingPage, Html };
+  root.EmpathySiteKit = { AREAS, DATA_AREAS, TOP_AREAS, PAGES, STAGES, VOICES, LIKELIHOODS, AVATAR_SECTIONS, POST_FORMATS, DATA_FILES, OWNER_KEYS, BUSINESS_FIELDS, BusinessInfo, PERSPECTIVE_AREAS, VERDICTS, CREDIT, SITE_LINKS, MapStore, EmpathySite, LandingPage, Html };
   root.EmpathySiteKit.SOCIAL = SOCIAL;
   if (root.document && root.document.addEventListener) {
     root.document.addEventListener('DOMContentLoaded', () => new ShellScripts(root.document).load(() => new EmpathySite(store, root.document).mount()));

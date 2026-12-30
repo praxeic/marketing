@@ -78,7 +78,7 @@ EmpathyMap.page({
   "answerKeys": [],
   "explore": [
     {
-      "text": "Husband-and-wife teams share both the shifts and the financial stress, so Weekly Shop Check (fictional) may resonate strongest when its weekly summary is easy for both partners to read in five minutes (bj-01 Q05, bj-01 Q06).",
+      "text": "Husband-and-wife teams share both the shifts and the financial stress, so Weekly Shop Check may resonate strongest when its weekly summary is easy for both partners to read in five minutes (bj-01 Q05, bj-01 Q06).",
       "quoteRefs": [
         "bj-01 Q05",
         "bj-01 Q06"
@@ -142,7 +142,7 @@ EmpathyMap.page({
   "notes": [
     "Built from 6 own verbatim quotes by owners across Yahoo News, Green Joe Coffee School, Slate, Apple App Store, and Reddit r/smallbusiness; verified live on 2026-12-27.",
     "Geographic and broader financial ranges are marked estimate because App Store and Hacker News commenters rarely state full revenue or location.",
-    "Fictional sample business context: Weekly Shop Check is a fictional weekly plain-words bookkeeping and cash-flow service built from existing POS and payroll data."
+    "Business context: Weekly Shop Check proposes a weekly plain-words bookkeeping and cash-flow service built from existing POS and payroll data."
   ],
     "ownerView": {
       "text": "You said your ideal audience is independent coffee shop owners with one or two shops who do their own books, and that today you go after newer shops in their first two years.",

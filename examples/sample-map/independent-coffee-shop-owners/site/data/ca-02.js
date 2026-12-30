@@ -67,7 +67,7 @@ EmpathyMap.page({
   "answerKeys": [],
   "explore": [
     {
-      "text": "RASI’s YouTube library stopped publishing roughly 3 years ago despite steady tutorial views, leaving evergreen plain-English coffee-shop finance videos open for Weekly Shop Check (fictional) (ca-02 Q04).",
+      "text": "RASI’s YouTube library stopped publishing roughly 3 years ago despite steady tutorial views, leaving evergreen plain-English coffee-shop finance videos open for Weekly Shop Check (ca-02 Q04).",
       "quoteRefs": [
         "ca-02 Q04"
       ]

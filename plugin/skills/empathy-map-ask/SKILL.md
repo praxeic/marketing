@@ -25,7 +25,7 @@ You answer questions, write copy, or review copy using an empathy map the user a
      - `data/ca-05.js`, `data/ca-06.js`, `data/ca-08.js` — Competitor offers, mapped funnels, and distribution channels
    - **The owner interview (`site/data/owner.js`, mirrored in `OWNER.md`) and each page's three perspectives (`ownerView`, `competitorView`, `confirmation` on `av-01` and `bj-*`; see `../empathy-map/owner-interview.md`):** what the owner said, how competitors frame each question, and where the two match or miss what the audience says. The owner's answers are their view, never evidence: label them "you said" and never cite them as a quote.
    - **Offer and Marketing Copy (`site/data/of-*.js`, `site/data/mc-*.js`), if present:** read them when checking consistency with the user's existing offer or copy, while keeping customer claims anchored in `bj-*` and `ca-*` quotes.
-   - **Older v0.2 maps:** if a folder has `site/data/00.js`..`09.js` and no `data/bj-01.js`, read those legacy files (using their quote IDs) and mention that `/empathy-map` can migrate the folder to the v0.3 four-area layout.
+   - **Older v0.2 maps:** if a folder has `site/data/00.js`..`09.js` and no `data/bj-01.js`, read those legacy files (using their quote IDs) and mention that `/empathy-map` can migrate the folder to the current seven-area site layout.
 
 ## Answer a question from the map
 

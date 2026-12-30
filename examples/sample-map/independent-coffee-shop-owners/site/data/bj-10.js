@@ -124,7 +124,7 @@ EmpathyMap.page({
   "answerKeys": [],
   "explore": [
     {
-      "text": "Owners willingly accept slightly higher fees when a service buys back time and delivers dependable payouts, suggesting Weekly Shop Check (fictional) should lead with time saved and reliability over being the cheapest option (bj-10 Q09, bj-10 Q10).",
+      "text": "Owners willingly accept slightly higher fees when a service buys back time and delivers dependable payouts, suggesting Weekly Shop Check should lead with time saved and reliability over being the cheapest option (bj-10 Q09, bj-10 Q10).",
       "quoteRefs": [
         "bj-10 Q09",
         "bj-10 Q10"

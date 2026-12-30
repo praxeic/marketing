@@ -1,13 +1,13 @@
 # Sample run notes: independent coffee shop owners
 
-Acceptance evidence for the Empathy Map plugin sample (`independent-coffee-shop-owners/`). Open `independent-coffee-shop-owners/site/index.html` to browse all four areas, or `independent-coffee-shop-owners/site/landing.html` for the standalone sales page.
+Acceptance evidence for the Empathy Map plugin sample (`independent-coffee-shop-owners/`). Open `independent-coffee-shop-owners/site/index.html` to browse the seven-area menu, or `independent-coffee-shop-owners/site/landing.html` for the standalone sales page.
 
 ## v0.6.2 Social refresh dry run (simulated 2027-02-01)
 
 Sample data only: no web or Facebook browsing. The simulated owner ran `/marketing` again and said "plan February, and here's what I posted in January".
 
 - **Straight to refresh:** no interview, no research; the map, `owner.js`, `business.js` and `sm-places` were reused as they were.
-- **Backups:** `site/data/sm-calendar.js.bak`, `sm-group-posts.js.bak`, `sm-profile-posts.js.bak` and `sm-tracker.js.bak` hold the files as they stood before the refresh (the 0.6.2 first build: every entry `scheduled`, `current` 2027-01). `scripts/validate.mjs` checks the new files are append-only against them.
+- **Backups:** the temporary 0.6.2 `.bak` snapshots used during the refresh are not shipped in the sample; the example folder contains only the current data files.
 - **January kept, with what the owner reported:** G01, S01, G02, G05, S02, O01 and G03 posted; R01 and O02 skipped; G04 not reported, so it stays `scheduled`. The page shows it under History, "January 2027 · 7 posted, 2 skipped, 1 not reported", every entry still linked to its post.
 - **February added** (`current` 2027-02, 2027-02-01 to 2027-02-07): new group posts G06 (booster: working every shift saves the shop) and its value post G07, G08 (waste, in the r/smallbusiness thread) and G09 (how many weeks your reserve covers); new profile posts S03, S04, S05, O03 and O04, all with `"added": "2027-02-01"`. Each uses a myth or hook not used before; `validate.mjs` rejects a repeated hook or title.
 - **Tracker:** all 10 January rows kept; G01 and G02 carry the counts the owner reported; 9 February rows appended with blank counts.
@@ -22,7 +22,7 @@ No new browsing: this run reused the 0.6.0 sample's places and quotes, and only 
 
 ## v0.5.1 Business page dry run (2026-12-29)
 
-A dry run of the business-details step on the fictional Weekly Shop Check (every detail invented; `example.com` and 555-01xx numbers are reserved for examples).
+A dry run of the business-details step on the sample Weekly Shop Check (every detail invented; `example.com` and 555-01xx numbers are reserved for examples).
 
 - **From the owner interview, not asked again:** business name `Weekly Shop Check` and "no website" (question 4); the offer (question 5).
 - **The one batch** `/marketing` asked before writing copy:
@@ -34,7 +34,7 @@ A dry run of the business-details step on the fictional Weekly Shop Check (every
 
 ## v0.3.0 run (2026-12-27)
 
-- **Four-area site built:** Buyer's Journey (`bj-01`..`bj-14` + `BUYERS-JOURNEY.md`), Competitive Analysis (`ca-01`..`ca-08` + `COMPETITIVE-ANALYSIS.md`), Offer (`of-01`..`of-03` + `OFFER.md`), and Marketing Copy (`mc-mission`..`mc-emails` + `MARKETING-COPY.md` + standalone `site/landing.html`). Weekly Shop Check is explicitly labelled a fictional sample business.
+- **Four-area site built:** Buyer's Journey (`bj-01`..`bj-14` + `BUYERS-JOURNEY.md`), Competitive Analysis (`ca-01`..`ca-08` + `COMPETITIVE-ANALYSIS.md`), Offer (`of-01`..`of-03` + `OFFER.md`), and Marketing Copy (`mc-mission`..`mc-emails` + `MARKETING-COPY.md` + standalone `site/landing.html`). Weekly Shop Check has no customer track record yet.
 - **Customer avatar (`av-01`) not built for this sample:** the page needs its own gap research (DISC language, who else decides, money sources, public industry data) with every new quote re-checked live, and that research has not been run for this sample, so `data/av-01.js` is left out on purpose. The shells and `assets/` are refreshed, so `avatar.html` and the sidebar link render as "Not built yet".
 - **Research quote counts:** **123 verbatim quotes** verified live on 2026-12-27 — **83 Buyer's Journey quotes** across 38 live URLs (`bj-01`..`bj-14`) and **40 Competitive Analysis quotes** across 20 live URLs (`ca-01`..`ca-08`).
 - **Competitors checked (4):** MarginEdge (~73 active US Meta ads), Restaurant365 (~19 active US Meta ads), RASI (Restaurant Accounting Services, Inc.), and The Fork CPAs.

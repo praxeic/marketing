@@ -78,7 +78,7 @@ EmpathyMap.page({
       ]
     },
     {
-      "text": "RASI explicitly validates weekly financial reporting for hospitality, which Weekly Shop Check (fictional) can simplify into one plain-words weekly owner check without enterprise ERP weight (ca-01 Q04).",
+      "text": "RASI explicitly validates weekly financial reporting for hospitality, which Weekly Shop Check can simplify into one plain-words weekly owner check without enterprise ERP weight (ca-01 Q04).",
       "quoteRefs": [
         "ca-01 Q04"
       ]
