@@ -2711,8 +2711,9 @@ class SocialRules {
     const label = (l) => (/^(\w+):/.exec(l) || [])[1] || '';
     let at = 0;
     for (const stage of SocialRules.SPIN) {
-      const i = lines.findIndex((l, k) => k >= at && label(l) === stage);
-      if (i < 0) { out.push(`needs a "${stage}:" question after the stages before it`); return out; }
+      // The next SPIN-labelled line must be this stage, so a stray or repeated stage label can't be skipped over.
+      const i = lines.findIndex((l, k) => k >= at && SocialRules.SPIN.includes(label(l)));
+      if (i < 0 || label(lines[i]) !== stage) { out.push(`needs a "${stage}:" question after the stages before it, with no other stage label in between`); return out; }
       let k = i + 1;
       while (k < lines.length && label(lines[k]) === 'Or') k++;
       const alts = lines.slice(i + 1, k);
@@ -2721,8 +2722,10 @@ class SocialRules {
       if (!SocialRules.WAIT.test(lines[k] || '')) out.push(`"${stage}:" is followed by "(wait for their reply)"`);
       at = k + 1;
     }
-    const close = lines.slice(at).join(' ');
-    if (!(close.includes('?') && SocialRules.suggestsTime(close))) out.push('after "Need:", the close suggests a specific day and time for a call, such as "Could we hop on a quick call Thursday at 2?"');
+    const tail = lines.slice(at), close = tail.join(' ');
+    if (tail.some((l) => SocialRules.SPIN.includes(label(l)))) out.push('no SPIN stage label repeats after "Need:"');
+    if (label(tail[0] || '') !== 'Close') out.push('after "Need:" and its wait, the next line starts with "Close:"');
+    if (!(close.includes('?') && /\b(?:call|phone)\b/i.test(close) && SocialRules.suggestsTime(close))) out.push('after "Need:", the close suggests a specific day and time for a call, such as "Could we hop on a quick call Thursday at 2?"');
     return out;
   }
 
@@ -2760,7 +2763,7 @@ class SocialRules {
     report.check(SocialRules.stepProblems('S4', 'Post 1 to 2 times a day on your profile: the solution, results and offers. Never lead with pain, and do not trigger emotions.').length === 0, 'social self-test: a step 4 that rejects pain-led posts passes');
     report.check(SocialRules.stepProblems('S6', 'Ask SPIN questions, then suggest a call Thursday at 2 and book it yourself. Never send a booking page.').length === 0 && SocialRules.stepProblems('S6', 'Ask until they tell you the pain, then suggest a call Thursday at 2.').length > 0, 'social self-test: step 6 names SPIN and rejects booking pages');
     const spin = (o) => SocialRules.SPIN.map((st) => `${st}: ${st} question?\nOr: other ${st}?\n(wait for their reply)`).join('\n\n') + `\n\nClose: Could we hop on a quick call ${o}?`;
-    report.check(SocialRules.spinProblems(spin('Thursday at 2')).length === 0 && SocialRules.spinProblems(spin('soon')).length > 0 && SocialRules.spinProblems(spin('Thursday at 2').replace('Pain: Pain question?', 'Pain: Pain statement.')).length > 0 && SocialRules.spinProblems('That sounds hard.\nCould we hop on a quick call Thursday at 2?').length > 0, 'social self-test: a booking script is SPIN questions in order, then a day+time close');
+    report.check(SocialRules.spinProblems(spin('Thursday at 2')).length === 0 && SocialRules.spinProblems(spin('soon')).length > 0 && SocialRules.spinProblems(spin('Thursday at 2').replace('Pain: Pain question?', 'Pain: Pain statement.')).length > 0 && SocialRules.spinProblems('That sounds hard.\nCould we hop on a quick call Thursday at 2?').length > 0 && SocialRules.spinProblems('Pain: Is that hard?\nOr: Is it a burden?\n(wait for their reply)\n' + spin('Thursday at 2')).length > 0 && SocialRules.spinProblems(spin('Thursday at 2').replace('Close: Could we hop on a quick call Thursday at 2?', 'Would Thursday at 2 work?')).length > 0, 'social self-test: a booking script is SPIN questions in order (no stray stage labels), then a Close: line suggesting a call on a day and time');
     report.check(SocialRules.stepProblems('S2', 'Post daily in groups.').length > 0 && SocialRules.stepProblems('S2', 'Post daily in each group: a booster one day, its value post the next.').length === 0, 'social self-test: step 2 must name value and booster posts');
     report.check(SocialRules.suggestsTime('Could we hop on a quick call Thursday at 2?') && !SocialRules.suggestsTime('Could we talk Thursday?') && !SocialRules.suggestsTime('Could we talk at 2 pm?'), 'social self-test: a booking reply needs a day and a clock time');
     report.check(SocialRules.bookingLinks({ t: 'grab a slot at calendly.com/x' }).length === 1 && SocialRules.bookingLinks({ t: 'cal.com/shop' }).length === 1 && SocialRules.bookingLinks({ t: 'Go to /book to pick a time' }).length === 1 && SocialRules.bookingLinks({ t: 'See example.com/menu or reddit.com/r/smallbusiness' }).length === 0, 'social self-test: bare and relative booking links fail, other links pass');
