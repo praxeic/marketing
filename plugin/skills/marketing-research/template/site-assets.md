@@ -298,6 +298,7 @@ table.data-table { width: 100%; border-collapse: collapse; font-size: 15px; }
 .foot-links { display: flex; flex-wrap: wrap; gap: 6px 16px; width: 100%; font-size: 14px; }
 .tracker-notice { background: var(--lime-soft); border: 1px solid #dcef9c; border-radius: var(--radius); padding: 12px 16px; margin: 0 0 18px; }
 .tracker-notice p, .tl-body h3 { margin: 0; }
+.tracker-notice .tracker-sheet { margin-top: 8px; font-weight: 600; }
 .timeline { list-style: none; margin: 14px 0 0; padding: 0; }
 .tl-step { position: relative; display: flex; gap: 14px; padding-bottom: 18px; }
 .tl-step:not(:last-child)::before { content: ""; position: absolute; left: 14px; top: 34px; bottom: 0; width: 2px; background: var(--line); }
@@ -439,11 +440,12 @@ File: assets/site.js
     ]
   };
 
-  // Generated-site links only (footer, tracker notice).
+  // Generated-site links only (footer, tracker notice, Google Sheets tracker copy).
   const SITE_LINKS = {
     offer: { href: 'https://free-ai-employee.praxeic.com/', text: 'Get your free AI employee' },
     footer: [['Support', 'https://praxeic.com/support/'], ['Contact', 'https://praxeic.com/contact/'], ['Privacy Policy', 'https://praxeic.com/privacy/']],
     header: ['Get support', 'https://praxeic.com/services/?utm_source=marketing_site'],
+    sheet: { href: 'https://docs.google.com/spreadsheets/d/1nRQ_4IPkNxO33dSKGJqeDk9XjnJXIv_OgopoSzWfsc0/copy', label: 'Get the Google Sheets tracker:', text: 'Make your own copy' },
     notice: 'Fill in this tracker to track your social media marketing progress. Want a free AI employee to help fill it in and keep you on a regular cadence of posts?'
   };
 
@@ -2254,7 +2256,7 @@ ${this.bodyFlow(data)}
 
     list(v) { return Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : []; }
 
-    notice() { return `<aside class="notice tracker-notice"><p>${Html.esc(SITE_LINKS.notice)} <a href="${SITE_LINKS.offer.href}" target="_blank" rel="noopener">${Html.esc(SITE_LINKS.offer.text)}</a></p></aside>`; }
+    notice() { return `<aside class="notice tracker-notice"><p>${Html.esc(SITE_LINKS.notice)} <a href="${SITE_LINKS.offer.href}" target="_blank" rel="noopener">${Html.esc(SITE_LINKS.offer.text)}</a></p><p class="tracker-sheet">${Html.esc(SITE_LINKS.sheet.label)} <a href="${SITE_LINKS.sheet.href}" target="_blank" rel="noopener">${Html.esc(SITE_LINKS.sheet.text)}</a></p></aside>`; }
 
     /** A step's page, plus the first post of its kind. */
     stepHref(page, kind) {
