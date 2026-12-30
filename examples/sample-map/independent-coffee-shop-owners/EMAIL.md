@@ -130,7 +130,7 @@ You're behind the counter all day, and the paperwork waits for night.
 
 So sooner or later you start wondering if you should pay someone to help.
 
-One owner was weighing “basic bookkeeping coverage, or from someone who acts like a finance partner.”
+One owner was weighing “basic bookkeeping coverage, or from someone who acts like a finance partner”.
 
 So here are the three options, laid out plainly.
 
