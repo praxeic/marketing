@@ -9,8 +9,9 @@ File: assets/plan.css
 ````
 .hp-ph,.hp-try ul,.hp-st ol,.ir-toc,.ir-list,.ip-steps,.dy-list,.dy-rh{list-style:none;margin:0;padding:0}
 .hp-hero{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:end;padding:20px 0 8px}
-.hp-h1{margin:12px 0 0;font:800 clamp(34px,5.2vw,58px)/1.02 var(--display);letter-spacing:-.04em}
-.hp-h1 span,.hp-sub{margin:16px 0 0;max-width:640px;font-size:18px;line-height:1.5;color:var(--ink-2)}
+.hp-h1{margin:12px 0 0;font:800 clamp(34px,5.2vw,58px)/1.02 var(--display);letter-spacing:-.04em;text-wrap:balance}
+.hp-h1 span,.ir-h1 span{background:linear-gradient(transparent 62%,var(--lime) 62% 92%,transparent 92%)}
+.hp-sub{margin:16px 0 0;max-width:640px;font-size:18px;line-height:1.5;color:var(--ink-2)}
 .hp-prog{padding:20px}
 .hp-big{display:flex;align-items:baseline;gap:8px;margin:6px 0 10px;font:800 40px/1 var(--display);letter-spacing:-.03em}
 .hp-big small{font:500 15px var(--font);color:var(--muted);letter-spacing:0}
@@ -105,7 +106,7 @@ File: assets/plan.css
 .hp-lib{grid-template-columns:1fr}
 }
 .ir-cover{margin-top:14px;padding:40px 44px 34px;border-radius:var(--r-l);background:var(--paper);box-shadow:var(--sh-1),inset 0 0 0 1px var(--line)}
-.ir-h1{margin:14px 0 0;max-width:720px;font:800 clamp(32px,4.6vw,50px)/1.04 var(--display);letter-spacing:-.04em}
+.ir-h1{margin:14px 0 0;max-width:720px;font:800 clamp(32px,4.6vw,50px)/1.04 var(--display);letter-spacing:-.04em;text-wrap:balance}
 .ir-lede{margin:16px 0 0;max-width:660px;font-size:17.5px;line-height:1.55;color:var(--ink-2)}
 .ir-meta{display:flex;flex-wrap:wrap;gap:10px 28px;margin:28px 0 0;padding:18px 0 0;border-top:1px solid var(--line-2)}
 .ir-meta div{font-size:12.5px;color:var(--muted)}
