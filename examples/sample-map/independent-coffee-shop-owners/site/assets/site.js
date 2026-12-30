@@ -130,6 +130,7 @@
     offer: { href: 'https://free-ai-employee.praxeic.com/', text: 'Get your free AI employee' },
     footer: [['Support', 'https://praxeic.com/support/'], ['Contact', 'https://praxeic.com/contact/'], ['Privacy Policy', 'https://praxeic.com/privacy/']],
     header: ['Get support', 'https://praxeic.com/services/?utm_source=marketing_site'],
+    sheet: { href: 'https://docs.google.com/spreadsheets/d/1nRQ_4IPkNxO33dSKGJqeDk9XjnJXIv_OgopoSzWfsc0/copy', label: 'Get the Google Sheets tracker:', text: 'Make your own copy' },
     notice: 'Fill in this tracker to track your social media marketing progress. Want a free AI employee to help fill it in and keep you on a regular cadence of posts?'
   };
 
@@ -1810,7 +1811,7 @@ ${this.bodyFlow(data)}
 
     list(v) { return Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : []; }
 
-    notice() { return `<aside class="notice tracker-notice"><p>${Html.esc(SITE_LINKS.notice)} <a href="${SITE_LINKS.offer.href}" target="_blank" rel="noopener">${Html.esc(SITE_LINKS.offer.text)}</a></p></aside>`; }
+    notice() { return `<aside class="notice tracker-notice"><p>${Html.esc(SITE_LINKS.notice)} <a href="${SITE_LINKS.offer.href}" target="_blank" rel="noopener">${Html.esc(SITE_LINKS.offer.text)}</a></p><p class="tracker-sheet">${Html.esc(SITE_LINKS.sheet.label)} <a href="${SITE_LINKS.sheet.href}" target="_blank" rel="noopener">${Html.esc(SITE_LINKS.sheet.text)}</a></p></aside>`; }
 
     /** A step's page, plus the first post of its kind. */
     stepHref(page, kind) {

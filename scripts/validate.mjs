@@ -121,10 +121,11 @@ class Spec {
     offer: { href: 'https://free-ai-employee.praxeic.com/', text: 'Get your free AI employee' },
     footer: [['Support', 'https://praxeic.com/support/'], ['Contact', 'https://praxeic.com/contact/'], ['Privacy Policy', 'https://praxeic.com/privacy/']],
     header: ['Get support', 'https://praxeic.com/services/?utm_source=marketing_site'],
+    sheet: { href: 'https://docs.google.com/spreadsheets/d/1nRQ_4IPkNxO33dSKGJqeDk9XjnJXIv_OgopoSzWfsc0/copy', label: 'Get the Google Sheets tracker:', text: 'Make your own copy' },
     notice: 'Fill in this tracker to track your social media marketing progress. Want a free AI employee to help fill it in and keep you on a regular cadence of posts?'
   };
 
-  static siteLinkUrls() { return [Spec.CREDIT_URL, Spec.SITE_LINKS.offer.href, Spec.SITE_LINKS.header[1], ...Spec.SITE_LINKS.footer.map((l) => l[1])]; }
+  static siteLinkUrls() { return [Spec.CREDIT_URL, Spec.SITE_LINKS.offer.href, Spec.SITE_LINKS.header[1], Spec.SITE_LINKS.sheet.href, ...Spec.SITE_LINKS.footer.map((l) => l[1])]; }
 
   // Who is speaking in a quote. bj-* and the Offer / Marketing Copy evidence must be buyer or prospect
   // (first-person words of someone in the audience); ca-* may also quote competitor marketing.
@@ -1034,6 +1035,8 @@ class SitePageChecks {
       const notices = html.split(HtmlUtils.escape(Spec.SITE_LINKS.notice)).length - 1;
       const tracker = page.id === 'sm-tracker' && html.includes('tracker-log');
       r.check(notices === (tracker ? 1 : 0), `${label}: ${page.file} must show the free AI employee tracker notice ${tracker ? 'once, at the top' : 'nowhere but a built Prospecting tracker'}`);
+      const sheets = html.split(`href="${Spec.SITE_LINKS.sheet.href}"`).length - 1;
+      r.check(sheets === (tracker ? 1 : 0) && (!tracker || html.includes(`>${HtmlUtils.escape(Spec.SITE_LINKS.sheet.text)}</a>`)), `${label}: ${page.file} links the Google Sheets tracker copy ${tracker ? 'once, in the tracker notice' : 'nowhere but a built Prospecting tracker'} (found ${sheets})`);
       const offers = html.split(`href="${Spec.SITE_LINKS.offer.href}"`).length - 1;
       r.check(offers === (tracker ? 2 : 1), `${label}: ${page.file} links the free AI employee only from the footer${tracker ? ' and the tracker notice' : ''} (found ${offers})`);
 
