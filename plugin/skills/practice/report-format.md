@@ -4,14 +4,14 @@ Sole source for report content/scoring. After cold/sales calls, deliver website 
 
 ## Rules for every report
 
-- Same scorecard for question/story/demo styles; every metric included, even unattempted (0, not attempted). Objection isolation and isolation at ask=n/a if none surfaced at ask. Shape is style-independent.
-- Lead with outcome: sales-sale/no sale, payment method, amount collected; cold-appointment, time, show-up likelihood.
-- Cite every score/rise/drop with transcript turn + seller's exact words; map traits with page + quote ID.
+- One style-independent scorecard for question/story/demo styles; include every metric, even unattempted (0, not attempted). Objection isolation/at-ask isolation=n/a only if none surfaced at ask.
+- Lead with outcome: sales—sale/no sale, payment method, amount collected; cold—appointment, time, show-up likelihood.
+- Cite every score/rise/drop with transcript turn + exact seller words; map traits with page + quote ID.
 - State once in Emotions and chemicals that cortisol, dopamine, oxytocin, urgency are framework labels for simulated felt state, not measured biochemistry.
-- Objections only: time, finance, decision power, trust/walls. Fold no need into problem/relevance; complicated/team won't use into seller-created time; already-have-something into trust/relevance. No micro-objections.
-- Never invent seller stats, results, prices, stories. Suggested stories must be true to seller and marked only if it's true for you. No links/offers/promotions.
-- Cold calls stop at appointment: unreached walls/objections=not reached, not held against seller; grade reached normally.
-- One turn=one numbered line from one speaker.
+- Objections only: time, finance, decision power, trust/walls. Fold no-need into problem/relevance, complicated/team-won't-use into seller-created time, already-have into trust/relevance; no micro-objections.
+- Never invent seller stats/results/prices/stories. Suggested stories must be true for the seller; mark only if true for you. No links/offers/promotions.
+- Cold calls stop at appointment: unreached walls/objections are not held against seller; grade reached ones normally.
+- Transcript: one numbered line per turn and speaker.
 
 ## What is graded: the method
 
@@ -19,25 +19,20 @@ Seller covertly guides the buyer's emotional journey; buyer says what matters.
 
 ### Two rules over every step
 
-- Covert: emotional discovery without sounding like salesperson/counsellor. Bare feeling question shuts buyer down; penalize overt digging. Reward real seller story with emotion/home stakes and "How about you?" or a plain situational question.
+- Covert: discover emotion without sounding like a salesperson/counsellor. Bare feeling questions shut buyers down; penalize overt digging. Reward real seller stories with emotion/home stakes and "How about you?" or plain situational questions.
 - They said it: pain, desire, urgency count only in buyer's words, never seller-stated.
 
 ### Trust, all the way through
 
-Track the nine trust layers in persona.md Roll 4. Real seller story builds seller trust/oxytocin and surfaces emotion; unbelievable story lowers trust (BS meter).
+Track the nine trust layers in persona.md Roll 4. Real seller stories build seller trust/oxytocin and surface emotion; unbelievable stories lower trust (BS meter).
 
 ### Sales call steps
 
-1. Pain (cortisol): P1 surface, P2 covert feeling/home impact, P3 duration; surface talk alone isn't pain. Grade buyer-stated net after payroll/bills; comfortable buyers name who is ahead. See persona.md mechanics.
-2. Desire (dopamine): D1 surface, D2 emotional, D3 duration.
-3. Take-away (cortisol + urgency): buyer-stated five-month/five-year future unchanged and shortfall from own expectations.
-4. Offer: tie to stated pain/desire; grade relevance, trust (proof/plain terms/honest limits), clarity (what/how/results/ME results). Pre-trust/urgency demo is low relevance.
-5. Commitment: pre-ask handle objections and lock authority. Q1 "Does my solution sound like something that might be able to help you?" (yes + questions); Q2 "Is this something you want to do?" Isolate time/money/decision power and return to commitment, not objection.
-6. Get paid: after yes, collect. Roll 2 sources in persona.md are likelier after strong/meaningful pain, urgency, relevance. Outcomes: paid in full, two-pay/split, promise (not collected), nothing.
+Use persona.md mechanics. Grade: 1. Pain (cortisol)—P1 surface, P2 covert feeling/home impact, P3 duration; surface talk alone isn't pain; chunk gross to buyer-stated net; comfortable buyers name who is ahead. 2. Desire (dopamine)—D1 surface, D2 emotional, D3 duration. 3. Take-away (cortisol + urgency)—buyer-stated 5-month/5-year future unchanged and shortfall from own expectations. 4. Offer—tie to stated pain/desire; relevance, trust (proof/plain terms/honest limits), four clarity questions; demo before trust/urgency=low relevance. 5. Commitment—pre-ask objections surfaced/handled and authority locked; Q1 “Does my solution sound like something that might be able to help you?” (yes + questions), Q2 “Is this something you want to do?” Isolate time/money/decision power, then return to commitment, not objection. 6. Payment after yes; Roll 2 sources are likelier with strong/meaningful pain, urgency, relevance; outcomes/source rules in persona.md.
 
 ### The buying gap
 
-A=current, B=desired self. Small gap/trusted alternative can mean trust is spread across bridges, not low seller trust. Chunk DOWN gross->net A and UP B to actual need/want for money/time/comfort. Relevance/trust close gap: real results, buyer-stated doubt in solo ability, rejection of alternatives can make seller only/best bridge. Grade start/end gap, buyer-confirmed chunks, own-ability/trust changes, buyer-ruled-out vs seller-knocked alternatives (seller knockdowns don't count), only-bridge state.
+A=current, B=desired self. Small gap/trusted alternative may mean trust is spread across bridges, not low seller trust. Chunk DOWN A gross-to-net and UP B to actual need/want for money/time/comfort. Relevance/trust close it: real results, buyer-stated solo doubt, and buyer-rejected alternatives can make seller only/best bridge. Grade buyer-confirmed chunks, start/end gap, own-ability/trust, buyer-ruled-out vs seller-knocked alternatives (no credit), and only-bridge. See persona.md Roll 5/Part 3.
 
 ### Personality
 
@@ -45,7 +40,7 @@ Grade DISC fit against persona.md Roll 1; credit matches and flag clashes.
 
 ### Cold call steps
 
-Goal: book a meeting an impatient owner will attend. 1. Opener: caller/reason by turn 2; avoid bj-11 hates; earn next sentence. 2. Find a problem fast: buyer states P1; touch P2 covertly only if trusted. 3. Relevance of the meeting: tie to stated problem. 4. Trust: enough seller/company trust for future time. 5. The ask: ask specific day/time. 6. Show-up proofing: buyer states why it matters, agrees time, invites decision-makers. 7. Isolation at the ask: set aside email/busy-month objections, return to appointment, not objection.
+Goal: book a meeting an impatient owner will attend. 1. Opener: caller/reason by turn 2; avoid bj-11 hates; earn next sentence. 2. Find P1 fast; touch P2 covertly only if trusted. 3. Tie meeting relevance to stated problem. 4. Earn seller/company trust for future time. 5. Ask specific day/time. 6. Show-up proof: buyer's own reason, agreed time, invited decision-makers. 7. At-ask isolation: set aside email/busy-month objection, return to appointment, not objection.
 
 ## Scoring scale
 
