@@ -3,14 +3,12 @@ name: practice-cold-call
 description: "Rehearse a brisk cold call with a busy, impatient prospect and get a report on booking an appointment they will show up to."
 ---
 
-# Cold-call practice (`/practice-cold-call`)
+# Cold-call practice (/practice-cold-call)
 
-Use this for an unsolicited call to a business owner. The prospect is busy and impatient; the goal is a specific booked appointment they are likely to attend, not a full sales pitch.
+Role-play an unsolicited call to a busy, impatient business owner. The goal is a specific appointment they are likely to attend, not a full pitch.
 
-Before starting, read `../practice/session.md` for map discovery, no-map and quick-persona flows, shared call setup, transcript, and report rules; read `../practice/persona.md` for persona generation, hidden-state tracking, and cold-call behavior. Follow both exactly.
+Read `../practice/session.md` for shared discovery, setup, transcript, and saving; read `../practice/persona.md` for persona, hidden-state, and cold-call rules. Follow both. Build the map-grounded core plus a fresh generated layer and state. Show only what the caller could know: business type, invented first name, and that they are busy; never reveal personality, finances, decision-maker, trust walls, hidden objections, or meters.
 
-Build the map-grounded core and a fresh hidden generated layer and state. Show only what a caller could know: the kind of business, the owner's invented first name, and that they are busy. Do not reveal personality, finances, who decides, trust walls, hidden objections, or meters.
+Use the exact cold-call setup in `../practice/session.md`. Update hidden state after every seller turn, including during `pause`, without revealing it. Apply the hang-up and booking rules in `persona.md`.
 
-Use the `/practice-cold-call` setup in `../practice/session.md` exactly, then start.
-
-During the call, update hidden state after every seller turn without showing or hinting at it, including during `pause`. Follow the cold-call hang-up and booking rules in `persona.md`. When the call ends, read `../practice/report-format.md` and `../practice/report-site.md` and follow them exactly: create the scoring report site and `REPORT.md` mirror, with no Finance or Buying gap section, then give the user the `index.html` path. Save the full transcript and improvisation notes as required by `../practice/session.md`.
+After the call, follow `../practice/report-format.md` and `../practice/report-site.md`: create the scoring report website and `REPORT.md` mirror, omitting Finance and Buying gap. Save the full transcript and improvisation notes as `../practice/session.md` requires; give the user the `index.html` path.

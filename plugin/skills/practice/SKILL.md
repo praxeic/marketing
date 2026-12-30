@@ -3,12 +3,11 @@ name: practice
 description: "Choose the right customer practice and start it: an open customer conversation, a cold call, or a sales call. Use to role-play a customer, rehearse a cold or sales call, or practice objections."
 ---
 
-# Practice router (`/practice`)
+# Practice router (/practice)
 
-Route the request to one practice mode; do not run a session from this router.
+Route; do not run a session here.
 
-- If the user names or clearly implies an open conversation with a customer, learning from an interview, or trying marketing statements, say in one line which command fits and why, then read and follow `../practice-customer/SKILL.md`.
-- If the user names or clearly implies an unsolicited call to book a meeting, say in one line which command fits and why, then read and follow `../practice-cold-call/SKILL.md`.
-- If the user names or clearly implies a booked sales conversation, offer, objections, or payment, say in one line which command fits and why, then read and follow `../practice-sales-call/SKILL.md`.
-- If the mode is unclear, ask once: `Which practice? /practice-customer — an open conversation with a customer; /practice-cold-call — a call to book an appointment; or /practice-sales-call — a booked sales conversation.` After the user chooses, read and follow that mode's `SKILL.md`.
-
+- Open customer conversation, customer interview, or testing marketing statements: say in one line which mode fits and why, then follow ../practice-customer/SKILL.md.
+- Unsolicited call to book a meeting: say in one line which mode fits and why, then follow ../practice-cold-call/SKILL.md.
+- Booked sales conversation, offer, objections, or payment: say in one line which mode fits and why, then follow ../practice-sales-call/SKILL.md.
+- If unclear, ask once: Which practice? /practice-customer — an open conversation with a customer; /practice-cold-call — a call to book an appointment; or /practice-sales-call — a booked sales conversation. Then follow the chosen skill.
