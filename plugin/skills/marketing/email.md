@@ -4,53 +4,40 @@ Use `method.md` for the envelope, quote/flag and voice rules; use `../marketing-
 
 ## Pages and flow
 
-- `em-overview`, `email-overview.html`, `data/em-overview.js`, **Email overview**: “How do the drip sequence and the broadcasts work together?” Source is `method`; no `quoteRefs` needed.
-- `em-drip`, `drip-emails.html`, `data/em-drip.js`, **Drip sequence**: “Which 5 emails move a new subscriber from Problem Aware to Offer Aware?” Source is `derived`.
-- `em-broadcasts`, `broadcast-emails.html`, `data/em-broadcasts.js`, **Broadcasts**: “Which one-off emails keep the whole list warm and buying?” Source is `derived`.
+Pages: `em-overview` (`email-overview.html`, Email overview; how drip/broadcasts work; source `method`); `em-drip` (`drip-emails.html`, Drip sequence; five emails from Problem Aware to Offer Aware; `derived`); `em-broadcasts` (`broadcast-emails.html`, Broadcasts; one-off emails to warm/buy; `derived`). Sidebar groups each page by its title. Use normal envelope (`quotes: []`, `answerKeys: []`, 1–3 `explore`); map-mode copy needs page `quoteRefs`. Drip replaces the old welcome sequence.
 
-Sidebar groups: Overview -> `em-overview`, Drip sequence -> `em-drip`, Broadcasts -> `em-broadcasts`. All use the normal envelope (`quotes: []`, `answerKeys: []`, 1-3 `explore` items); map-mode copy needs page-level `quoteRefs`. The drip replaces the former welcome sequence.
-
-Overview `blocks`: exactly one `steps` headed `How the two work together` (join -> five drip emails -> broadcasts; no broadcast during drip; reply handling), one `table` headed `Sending rhythm` (`When | What goes out | Why`), and one sending-rules `list` (own address, plain text, reply to every reply).
+Overview has exactly: `steps` / `How the two work together` (join → five drip emails → broadcasts, no broadcast during drip, reply handling); `table` / `Sending rhythm` (`When | What goes out | Why`); sending-rules `list` (own address, plain text, reply to every reply).
 
 ## Drip sequence
 
-Top-level `emails` has exactly five items in send order. Shape:
+Top-level `emails` has exactly five items, D1–D5 in send order:
 
 ```json
 {"id":"D1","day":0,"stage":"Problem Aware","subject":"...","altSubjects":["...","..."],"preview":"...","body":"...","cta":"...","quoteRefs":["bj-05 Q08"],"flag":"inference"}
 ```
 
-IDs are D1-D5; `day` is an integer, D1 is 0, and days strictly increase. Stages use `Spec.STAGES`, never go backwards, start `Problem Aware`, and end `Offer Aware`.
+`day` is an integer, starts at 0, and strictly increases. `stage` uses `Spec.STAGES`, never regresses, starts Problem Aware, ends Offer Aware. Each item has two distinct alternate subjects, preview ≤110 chars, non-empty plain-text body, one-line CTA, `quoteRefs`, and `flag`. Buyer phrases are verbatim in cited quotes; IDs only in `quoteRefs`.
 
-- **D1, Problem Aware:** recognize the obstacle and how it feels. Use `bj-05`..`bj-07`, `mc-journey`.
-- **D2, suggested Problem Aware:** help the buyer assess current options. Use `bj-09`, `bj-11`, `bj-12`, `mc-journey`.
-- **D3, suggested Solution Aware:** describe what a better approach needs to do. Use `bj-10`, `bj-12`, `bj-14`, `mc-journey`.
-- **D4, next non-decreasing stage:** connect the desired change to the mechanism. Use `bj-13`, `bj-14`, `of-01`, `of-02`, `mc-journey`.
-- **D5, Offer Aware:** state the actual offer and a clear next step. Use `of-01`..`of-03`, `mc-cta`, `mc-journey`.
-
-Each item has exactly two distinct alternate subjects, one-line preview <=110 characters, non-empty plain-text body, one-line CTA, `quoteRefs`, and `flag`. Buyer phrases must be verbatim in cited quotes; ids go only in `quoteRefs`.
+- **D1 (Problem Aware):** obstacle/feeling; use `bj-05`..`bj-07`, `mc-journey`.
+- **D2 (suggested Problem Aware):** assess current options; `bj-09`, `bj-11`, `bj-12`, `mc-journey`.
+- **D3 (suggested Solution Aware):** what a better approach needs; `bj-10`, `bj-12`, `bj-14`, `mc-journey`.
+- **D4 (next non-decreasing stage):** connect desired change to mechanism; `bj-13`, `bj-14`, `of-01`, `of-02`, `mc-journey`.
+- **D5 (Offer Aware):** actual offer/next step; `of-01`..`of-03`, `mc-cta`, `mc-journey`.
 
 ## Broadcasts
 
-Initial `emails` has exactly six items, B1-B6, one of each type in this order:
+Initial `emails` has B1–B6, one each in order: `value` (useful tip/check, spaced between asks); `story` (owner-supplied or researched buyer situation, never invented); `myth-buster` (assumption from `bj-09`, `bj-11`, `bj-12`, `ca-03`); `case-study` (results only from non-empty `business.js` result/outcome/proof/case, flag `from your answers`; else mark every result `[Confirm before publishing: ...]`); `offer` (actual `of-01`, `of-02` benefits, low-pressure CTA); `re-engagement` (invite reply/opt-out, no guilt/fake urgency).
 
-1. `value`: useful tip/check/perspective; space it between asks.
-2. `story`: owner story only if the owner supplied it; otherwise use a researched buyer situation, not an invented anecdote.
-3. `myth-buster`: challenge a researched assumption (`bj-09`, `bj-11`, `bj-12`, `ca-03`).
-4. `case-study`: use results only from a non-empty result, outcome, proof, or case field in `data/business.js`, with `flag: "from your answers"`; otherwise mark every result line `[Confirm before publishing: ...]`.
-5. `offer`: use the actual `of-01` offer, `of-02` benefits, and one low-pressure CTA.
-6. `re-engagement`: invite a quiet contact to reply or opt out, without guilt or fake urgency.
-
-Every item is `{ "id", "type", "title", "when", "purpose", "subject", "altSubjects", "preview", "body", "cta", "quoteRefs", "flag" }`. Use an owner-approved cadence; exclude people mid-drip; keep one purpose per send.
+Shape: `{ "id", "type", "title", "when", "purpose", "subject", "altSubjects", "preview", "body", "cta", "quoteRefs", "flag" }`. Use owner-approved cadence, exclude mid-drip recipients, and give each send one purpose.
 
 ## Copy and links
 
-Apply `method.md`'s voice checklist: one idea per line, blank line between paragraphs, at most two sentences per paragraph; no em-dash or en-dash as punctuation, AI tells, recap ending, hashtags, emoji strings, or Unicode bold/italic letters. Use only supported claims; prices and guarantees need `business.js` facts or confirmation markers. Quote ids stay out of text; buyer/prospect refs resolve in map mode.
+Follow `method.md` voice rules: one idea/line, blank lines between paragraphs, ≤2 sentences/paragraph; no em/en-dash punctuation, AI tells, recap, hashtags, emoji strings, or Unicode bold/italic. Use supported claims; prices/guarantees need owner facts or confirmation markers. Quote IDs stay out of text; map-mode buyer/prospect refs resolve.
 
-No booking or scheduling links anywhere in EMAIL, including `business.js` `bookingUrl` or scheduling-service URLs. CTA asks for a reply or uses only the owner's supplied `landingUrl` or `website`. Never invent promises, results, numbers, guarantees, or prices. Every `[...]` placeholder in an email field must be included verbatim in top-level `beforePublish`, one line per placeholder; every line must refer to a remaining placeholder. Use `[]` when there are none.
+Never use booking/scheduling links, including `business.js` `bookingUrl`. CTAs ask for a reply or use owner-supplied `landingUrl`/`website`. Invent no promises, results, numbers, guarantees, or prices. Every email `[...]` placeholder must appear verbatim in top-level `beforePublish`; each line names a remaining placeholder; use `[]` if none.
 
 ## Mirror and refresh
 
-Write `EMAIL.md` beside `SOCIAL-MEDIA.md`: `# Email`, then `## Overview`, `## Drip sequence`, `## Broadcasts`, `## Before you publish`. Each drip uses `### D1 · Day 0 · <stage>` then Subject, Alternates, Preview, body, CTA, Sources. Each broadcast uses `### B1 · <type> · <title>` then When, Purpose, Subject, Alternates, Preview, body, CTA, Sources.
+Write `EMAIL.md` beside `SOCIAL-MEDIA.md` with `# Email`, then `## Overview`, `## Drip sequence`, `## Broadcasts`, `## Before you publish`. Drips: `### D1 · Day 0 · <stage>`, then Subject, Alternates, Preview, body, CTA, Sources. Broadcasts: `### B1 · <type> · <title>`, then When, Purpose, Subject, Alternates, Preview, body, CTA, Sources.
 
-Refresh: back up `site/data/em-broadcasts.js` to `.bak`, then append B7 onward with `"added": "YYYY-MM-DD"`. Never edit, reorder, delete, or reuse an item. Regenerate `EMAIL.md`.
+Refresh by backing up `site/data/em-broadcasts.js` to `.bak`, appending B7+ with `"added": "YYYY-MM-DD"`; never edit/reorder/delete/reuse items. Regenerate `EMAIL.md`.
