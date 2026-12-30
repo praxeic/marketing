@@ -661,7 +661,7 @@ File: assets/site.js
     }
 
     label(value) {
-      const words = String(value == null ? '' : value).replace(/[^\p{L}\p{N}'’&]+/gu, ' ').trim().split(/\s+/).filter(Boolean);
+      const words = String(value == null ? '' : value).replace(/[^\p{L}\p{N}'’&+\-]+/gu, ' ').trim().split(/\s+/).filter(Boolean);
       if (!words.length) return 'Request';
       const full = words.join(' ');
       if (full.length <= 16) return full;
@@ -810,7 +810,7 @@ File: assets/site.js
     }
 
     areaMeta(areaId) {
-      return AREAS.find((a) => a.id === String(areaId)) || DATA_AREAS.find((a) => a.id === String(areaId)) || TOP_AREAS.find((a) => a.id === String(areaId)) || null;
+      return AREAS.find((a) => a.special && a.id === String(areaId)) || DATA_AREAS.find((a) => a.id === String(areaId)) || TOP_AREAS.find((a) => a.id === String(areaId)) || null;
     }
 
     commandFor(areaId) {
@@ -988,7 +988,8 @@ File: assets/site.js
       }
 
       if (!sections.length) {
-        sections.push('<section class="card evidence-empty"><h2>The evidence</h2><p class="muted">Not enough evidence yet: no quotes are attached to this page.</p></section>');
+        const emptyText = String(pageId || '').startsWith('rq-') ? 'Not enough evidence yet: no quotes are attached to this page.' : 'No quotes attached yet.';
+        sections.push(`<section class="card evidence-empty"><h2>The evidence</h2><p class="muted">${emptyText}</p></section>`);
       }
       return sections.join('\n');
     }
@@ -1384,7 +1385,8 @@ File: assets/site.js
       }
 
       const avatarBlock = this.overviewAvatar();
-      const overviewAreas = AREAS.filter((area) => area.special).concat(DATA_AREAS);
+      const researchCount = DATA_AREAS.filter((area) => area.id === 'av' || area.id === 'bj' || area.id === 'ca').length;
+      const overviewAreas = DATA_AREAS.slice(0, researchCount).concat(AREAS.filter((area) => area.special), DATA_AREAS.slice(researchCount));
       const areaBlocks = overviewAreas.map((area) => {
         const areaPages = PAGES.filter((p) => p.area === area.id);
         const areaBuilt = areaPages.filter((p) => Boolean(this.store.getPage(p.id))).length;
