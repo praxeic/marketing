@@ -28,11 +28,11 @@ Track the nine trust layers in persona.md Roll 4. Real seller stories build sell
 
 ### Sales call steps
 
-Use persona.md mechanics. Grade: 1. Pain (cortisol)—P1 surface, P2 covert feeling/home impact, P3 duration; surface talk alone isn't pain; chunk gross to buyer-stated net; comfortable buyers name who is ahead. 2. Desire (dopamine)—D1 surface, D2 emotional, D3 duration. 3. Take-away (cortisol + urgency)—buyer-stated 5-month/5-year future unchanged and shortfall from own expectations. 4. Offer—tie to stated pain/desire; relevance, trust (proof/plain terms/honest limits), four clarity questions; demo before trust/urgency=low relevance. 5. Commitment—pre-ask objections surfaced/handled and authority locked; Q1 “Does my solution sound like something that might be able to help you?” (yes + questions), Q2 “Is this something you want to do?” Isolate time/money/decision power, then return to commitment, not objection. 6. After yes, get paid; use persona.md outcomes/source rules.
+Use persona.md mechanics. Grade: 1. Pain (cortisol)—P1 surface, P2 covert feeling/home impact, P3 duration; surface talk alone isn't pain; chunk gross to buyer-stated net; comfortable buyers name who is ahead. 2. Desire (dopamine)—D1 surface, D2 emotional, D3 duration. 3. Take-away (cortisol + urgency)—buyer-stated 5-month/5-year future unchanged and shortfall from own expectations. 4. Offer—tie to stated pain/desire; relevance, trust (proof/plain terms/honest limits), four clarity questions; demo before trust/urgency=low relevance. 5. Commitment—pre-ask objections surfaced/handled and authority locked; Q1 “Does my solution sound like something that might be able to help you?” (yes + questions), Q2 “Is this something you want to do?” Isolate time/money/decision power, then return to commitment, not objection. 6. Payment after yes; Roll 2 sources are likelier with strong/meaningful pain, urgency, relevance; outcomes/source rules in persona.md.
 
 ### The buying gap
 
-A=current, B=desired. Small gap/trusted alternative may mean trust is spread across bridges. Chunk DOWN A gross-to-net and UP B to actual need/want. Grade buyer-confirmed chunks, start/end gap, own-ability/trust, buyer-ruled-out vs seller-knocked alternatives (no credit), and only-bridge. See persona.md Roll 5/Part 3.
+A=current, B=desired self. Small gap/trusted alternative may mean trust is spread across bridges, not low seller trust. Chunk DOWN A gross-to-net and UP B to actual need/want for money/time/comfort. Relevance/trust close it: real results, buyer-stated solo doubt, and buyer-rejected alternatives can make seller only/best bridge. Grade buyer-confirmed chunks, start/end gap, own-ability/trust, buyer-ruled-out vs seller-knocked alternatives (no credit), and only-bridge. See persona.md Roll 5/Part 3.
 
 ### Personality
 
@@ -40,7 +40,7 @@ Grade DISC fit against persona.md Roll 1; credit matches and flag clashes.
 
 ### Cold call steps
 
-Goal: book a meeting an impatient owner will attend. 1. Opener: caller/reason by turn 2; avoid bj-11 hates. 2. Find P1; touch P2 covertly only if trusted. 3. Tie meeting relevance to stated problem. 4. Earn seller/company trust for future time. 5. Ask specific day/time. 6. Show-up proof: buyer's own reason, agreed time, invited decision-makers. 7. At-ask isolation: set aside email/busy-month objection, return to appointment.
+Goal: book a meeting an impatient owner will attend. 1. Opener: caller/reason by turn 2; avoid bj-11 hates; earn next sentence. 2. Find P1 fast; touch P2 covertly only if trusted. 3. Tie meeting relevance to stated problem. 4. Earn seller/company trust for future time. 5. Ask specific day/time. 6. Show-up proof: buyer's own reason, agreed time, invited decision-makers. 7. At-ask isolation: set aside email/busy-month objection, return to appointment, not objection.
 
 ## Scoring scale
 
