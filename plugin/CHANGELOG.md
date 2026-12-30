@@ -2,7 +2,7 @@
 
 ## 0.8.0 — 2026-12-30
 
-- **Email area.** Added a method overview, five-email drip sequence, and six broadcast types, with quote-backed copy rules, placeholders, a Markdown mirror, and validation. Welcome emails are folded into the drip.
+- **Email area.** Added a method overview, five-email drip sequence, and six broadcast types, with quote-backed copy rules, placeholders, a Markdown mirror, and validation. The welcome sequence now lives in the drip.
 - **Marketing Copy.** Removed the welcome-email page; EMAIL now owns drip and broadcast content.
 - **Local site.** Replaced the Email placeholders with three data-backed pages and grouped navigation.
 

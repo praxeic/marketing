@@ -500,7 +500,7 @@ class ManifestChecks {
 class SkillChecks {
   static EXPECTED = ['marketing', 'marketing-research', 'marketing-copy', 'practice', 'practice-customer', 'practice-cold-call', 'practice-sales-call'];
   static URL = /(https?:\/\/|\bwww\.|\b[a-z0-9-]+\.(com|io|net|org|ai|app|dev)\b)/i;
-  static PROMO = /(praxeic|free-ai-employee|utm_|ai employee|sign up|subscribe|discount|pricing plan|upgrade|\bsulla\b)/i;
+  static PROMO = /(praxeic|free-ai-employee|utm_|ai employee|sign up|\bsubscribe\b|discount|pricing plan|upgrade|\bsulla\b)/i;
   static SKILLS = 'plugin/skills';
   static BROWSER_FALLBACK = 'marketing-research/browser-fallback.md';
   static OWNER_INTERVIEW = 'marketing-research/owner-interview.md';
@@ -1182,6 +1182,16 @@ class TemplateChecks {
     for (const cls of ['MapStore', 'EmpathySite', 'LandingPage', 'Html', 'BusinessInfo']) {
       r.check(typeof kit[cls] === 'function', `EmpathySiteKit.${cls} must be exported`);
     }
+    const legacyPageIds = { 'email-drip': 'em-drip', 'email-broadcast': 'em-broadcasts', 'mc-emails': 'em-drip' };
+    if (typeof kit.EmpathySite.resolvePageId === 'function') {
+      const legacySite = new kit.EmpathySite(store, {});
+      for (const [oldId, newId] of Object.entries(legacyPageIds)) {
+        const resolved = kit.EmpathySite.resolvePageId(oldId);
+        const html = legacySite.render(resolved);
+        r.check(resolved === newId && Array.isArray(kit.PAGES) && kit.PAGES.some((page) => page.id === resolved) && !html.includes('Page not found'),
+          `template: legacy shell id "${oldId}" must resolve and render the real ${newId} page`);
+      }
+    } else r.check(false, 'EmpathySite must resolve legacy email shell ids before rendering');
     r.check(
       Boolean(kit.CREDIT && kit.CREDIT.href === Spec.CREDIT_URL && kit.CREDIT.text === Spec.CREDIT_TEXT),
       'EmpathySiteKit.CREDIT must preserve exact Praxeic footer text and URL'
@@ -1559,6 +1569,7 @@ class PerspectiveTemplateChecks {
 /** The owner's business facts (data/business.js) as the validator reads them, independent of site.js: values, safe links, and which short placeholders they fill. */
 class BusinessFacts {
   static META_KEYS = ['skipped', 'asked', 'updated', 'note'];
+  static RESULT_FIELD = /result|outcome|proof|case/i;
   static FILLS = {
     'company': 'name', 'your business': 'name', 'your business name': 'name', 'your name': 'ownerName', 'your title': 'ownerTitle',
     'your city': 'city', 'your price': 'offerPrice', 'your guarantee': 'guarantee', 'your phone': 'phone', 'your email': 'email',
@@ -1593,6 +1604,7 @@ class BusinessFacts {
   /** Every fact the owner gave, as plain strings: these are owner statements, so the sales page may state them. */
   values() {
     const out = Spec.BUSINESS_FIELDS.filter((f) => f.type !== 'links').map((f) => this.get(f.key)).filter(Boolean);
+    for (const [key, value] of Object.entries(this.data)) if (BusinessFacts.RESULT_FIELD.test(key) && typeof value === 'string' && value.trim()) out.push(value.trim());
     for (const x of this.social()) out.push(String(x.label || '').trim(), String(x.url).trim());
     return out.filter(Boolean).sort((a, b) => b.length - a.length);
   }
@@ -1621,7 +1633,10 @@ class BusinessChecks {
     const facts = new BusinessFacts(d);
     const keys = Spec.BUSINESS_FIELDS.map((f) => f.key);
     r.check(facts.ready(), `${where}: name (the business name) must be non-empty`);
-    for (const k of Object.keys(d)) r.check(keys.includes(k) || BusinessFacts.META_KEYS.includes(k), `${where}: unknown field "${k}"`);
+    for (const k of Object.keys(d)) r.check(keys.includes(k) || BusinessFacts.META_KEYS.includes(k) || BusinessFacts.RESULT_FIELD.test(k), `${where}: unknown field "${k}"`);
+    for (const [k, v] of Object.entries(d)) if (BusinessFacts.RESULT_FIELD.test(k)) {
+      r.check(typeof v === 'string' && v.trim().length > 0, `${where}: ${k} must be non-empty plain text`);
+    }
     for (const k of ['updated', 'asked']) {
       if (d[k] != null && d[k] !== '') r.check(/^\d{4}-\d{2}-\d{2}$/.test(String(d[k])), `${where}: ${k} must be YYYY-MM-DD`);
     }
@@ -2799,7 +2814,7 @@ class SocialRules {
   static affirmative(text) { return String(text || '').replace(SocialRules.NEGATED, ' '); }
   // A profile post's first line leads with the solution, a result or the offer, never the pain.
   static PAIN_LEAD = /\b(?:struggl\w*|stress\w*|tired|sick of|frustrat\w*|overwhelm\w*|pains?|painful|problems?|worr\w*|afraid|scared|hate|losing|broke|burn(?:ed|t|ing)? out|burnout|exhaust\w*|bottleneck|drowning|nightmare|headache|panic\w*|fear\w*|wears? (?:\w+ )?down|slow weeks?|can'?t afford)\b/i;
-  static BOOKING_URL = /calendly\.com|(?:^|[/.])cal\.com|acuityscheduling|savvycal|tidycal|youcanbook|zcal\.co|hubspot\.com\/meetings|\/(?:book|booking|schedule|appointments?)(?:[/?#.]|$)/i;
+  static BOOKING_URL = /calendly\.com|(?:^|[\/.])cal\.com|acuityscheduling|savvycal|tidycal|youcanbook|zcal\.co|meetings\.hubspot\.com|hubspot\.com\/meetings|calendar\.app\.google|calendar\.google\.com\/calendar\/appointments|setmore\.com|simplybook|booksy\.com|vagaro\.com|fresha\.com|\/(?:book|booking|bookings|schedule|appointments?)(?:[-\/?#.]|$)/i;
   static OFFER_CTA = /\b(?:comment|message me|send me a (?:message|note)|DM me|reply)\b/i;
   // A specific time = a day AND a clock time ("Thursday at 2", "tomorrow at 10:30am").
   static SUGGESTED_DAY = /\b(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|tomorrow|today)\b/i;
@@ -2873,6 +2888,15 @@ class SocialRules {
     report.check(SocialRules.bookingLinks({ t: 'grab a slot at calendly.com/x' }).length === 1 && SocialRules.bookingLinks({ t: 'cal.com/shop' }).length === 1 && SocialRules.bookingLinks({ t: 'Go to /book to pick a time' }).length === 1 && SocialRules.bookingLinks({ t: 'See example.com/menu or reddit.com/r/smallbusiness' }).length === 0, 'social self-test: bare and relative booking links fail, other links pass');
     report.check(SocialRules.painLead('Tired of guessing whether the week paid you?') !== '' && SocialRules.painLead("Here's what I'm working on this month.") === '', 'social self-test: a pain-first profile post fails, a solution-first one passes');
     report.check(SocialRules.bookingLinks({ t: 'Book here: https://calendly.com/x' }).length === 1 && SocialRules.bookingLinks({ t: 'https://example.com/shop/book' }).length === 1 && SocialRules.bookingLinks({ t: 'https://www.reddit.com/r/smallbusiness/' }).length === 0, 'social self-test: booking links fail, other links pass');
+    const schedulerUrls = [
+      'https://meetings.hubspot.com/sam', 'https://calendar.app.google/abc', 'https://sam.setmore.com',
+      'https://booksy.com/x', 'https://outlook.office365.com/owa/calendar/x/bookings/',
+      'https://shop.com/book-a-call', 'https://shop.com/booking-form', 'https://shop.com/schedule-call'
+    ];
+    report.check(schedulerUrls.every((url) => SocialRules.bookingLinks({ url }).length === 1) &&
+      SocialRules.bookingLinks({ text: 'Write a book about scheduling, then plan your calendar.' }).length === 0 &&
+      SocialRules.bookingLinks({ url: 'https://shop.com/menu' }).length === 0,
+      'social self-test: scheduler domains and booking paths fail while ordinary words and links pass');
   }
 }
 
@@ -3092,7 +3116,7 @@ class SocialChecks {
  * The owner interview (data/owner.js) and the three perspectives on every av-01 and bj-* page.
  * The owner's view is shown, never used as evidence; competitor lines are ca-* competitor quotes with a source URL and date.
  */
-/** The Email area: one method overview, five ordered drip emails, and six broadcast formats. */
+/** The Email area: one method overview, five ordered drip emails, and six initial broadcast formats. */
 class EmailChecks {
   static BROADCAST_TYPES = ['value', 'story', 'myth-buster', 'case-study', 'offer', 're-engagement'];
   static EMAIL_FIELDS = ['subject', 'preview', 'body', 'cta'];
@@ -3123,6 +3147,24 @@ class EmailChecks {
     list.forEach((email, i) => {
       if (!Number.isInteger(email && email.day)) errors.push(`email ${i + 1} day must be an integer`);
       if (i > 0 && Number.isInteger(email && email.day) && Number.isInteger(list[i - 1] && list[i - 1].day) && email.day <= list[i - 1].day) errors.push(`email ${i + 1} day must be later than the prior email`);
+    });
+    return errors;
+  }
+
+  static broadcastStructureProblems(emails) {
+    const list = Array.isArray(emails) ? emails : [];
+    const errors = [];
+    if (list.length < EmailChecks.BROADCAST_TYPES.length) errors.push(`requires at least ${EmailChecks.BROADCAST_TYPES.length} broadcasts (found ${list.length})`);
+    list.forEach((email, i) => {
+      const expectedId = `B${i + 1}`;
+      if (!email || email.id !== expectedId) errors.push(`emails[${i}]: id must be ${expectedId}`);
+      if (i < EmailChecks.BROADCAST_TYPES.length) {
+        const expectedType = EmailChecks.BROADCAST_TYPES[i];
+        if (!email || email.type !== expectedType) errors.push(`emails[${i}]: type must be ${expectedType}`);
+      } else {
+        if (!EmailChecks.BROADCAST_TYPES.includes(email && email.type)) errors.push(`emails[${i}]: type must be one of ${EmailChecks.BROADCAST_TYPES.join(', ')}`);
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(String(email && email.added || ''))) errors.push(`emails[${i}].added must be YYYY-MM-DD`);
+      }
     });
     return errors;
   }
@@ -3185,36 +3227,59 @@ class EmailChecks {
 
   broadcasts(prefix, data, context) {
     const emails = this.list(data.emails);
-    this.report.check(emails.length === 6, `${prefix}: requires exactly 6 broadcasts (found ${emails.length})`);
+    for (const problem of EmailChecks.broadcastStructureProblems(emails)) this.report.check(false, `${prefix}: ${problem}`);
     emails.forEach((email, i) => {
-      const expectedId = `B${i + 1}`;
-      const expectedType = EmailChecks.BROADCAST_TYPES[i];
-      this.report.check(email && email.id === expectedId, `${prefix}.emails[${i}]: id must be ${expectedId}`);
-      this.report.check(email && email.type === expectedType, `${prefix}.emails[${i}]: type must be ${expectedType}`);
       for (const key of ['title', 'when', 'purpose']) this.report.check(this.nonEmpty(email && email[key]), `${prefix}.emails[${i}].${key} must be non-empty`);
     });
     emails.forEach((email, i) => this.email(prefix, email, i, 'broadcast', context));
-    const caseStudy = emails.find((email) => email && email.type === 'case-study');
-    if (caseStudy && !this.ownerHasResults(context.owner, context.business)) {
-      this.report.check(/\[Confirm before publishing:[^\]]+\]/.test(String(caseStudy.body || '')), `${prefix}.case-study: result lines need [Confirm before publishing: ...] markers until the owner provides results`);
-    } else if (caseStudy) {
-      this.report.check(caseStudy.flag === 'from your answers', `${prefix}.case-study: owner-provided results must use flag "from your answers"`);
+    const caseStudies = emails.filter((email) => email && email.type === 'case-study');
+    for (const caseStudy of caseStudies) {
+      if (this.ownerHasResults(context.business)) this.report.check(caseStudy.flag === 'from your answers', `${prefix}.case-study: owner-provided results must use flag "from your answers"`);
+      for (const problem of this.caseStudyProblems(caseStudy, context.business)) this.report.check(false, `${prefix}.case-study: ${problem}`);
     }
   }
 
-  ownerHasResults(owner, business) {
-    const facts = [];
+  ownerResultTexts(business) {
     const data = business && business.data;
-    if (data && typeof data === 'object') {
-      for (const [key, value] of Object.entries(data)) if (/result|outcome|proof|case/i.test(key) && this.nonEmpty(value)) facts.push(value);
+    if (!data || typeof data !== 'object' || Array.isArray(data)) return [];
+    return Object.entries(data)
+      .filter(([key, value]) => BusinessFacts.RESULT_FIELD.test(key) && this.nonEmpty(value))
+      .map(([, value]) => this.scanner.normalize(value).toLowerCase());
+  }
+
+  ownerHasResults(business) {
+    return this.ownerResultTexts(business).length > 0;
+  }
+
+  normalizedResultText(text) {
+    return this.scanner.normalize(ConfirmMarker.strip(text)).toLowerCase().replace(/[.!?]+$/, '');
+  }
+
+  numericSentenceSpans(body) {
+    const text = String(body || ''), spans = [];
+    for (const match of text.matchAll(/[^.!?\n]+(?:[.!?]+(?=\s|$)|(?=\n|$))/g)) {
+      const sentence = match[0].trim();
+      if (!/\d/.test(sentence)) continue;
+      const start = match.index + match[0].indexOf(sentence);
+      const core = sentence.replace(/[.!?]+$/, '');
+      spans.push({ start, end: start + core.length, text: core });
     }
-    if (owner && owner.keys instanceof Map) {
-      for (const [key, answer] of owner.keys) {
-        const text = String(answer && answer.answer || '');
-        if (/result|outcome|proof|case/i.test(key) || /\b(?:results?|outcomes?|saved|grew|increased|reduced|improved)\b/i.test(text)) facts.push(text);
-      }
+    return spans;
+  }
+
+  sentenceIsConfirmed(body, span) {
+    return [...String(body || '').matchAll(ConfirmMarker.PATTERN)].some((marker) => span.start >= marker.index && span.end <= marker.index + marker[0].length);
+  }
+
+  caseStudyProblems(caseStudy, business) {
+    const body = String(caseStudy && caseStudy.body || ''), results = this.ownerResultTexts(business), problems = [];
+    if (!results.length && !ConfirmMarker.extract(body).length) problems.push('result lines need [Confirm before publishing: ...] markers until the owner provides results');
+    for (const sentence of this.numericSentenceSpans(body)) {
+      const normalized = this.normalizedResultText(sentence.text);
+      const ownerProvided = normalized && results.some((result) => result.includes(normalized));
+      if (!ownerProvided && !this.sentenceIsConfirmed(body, sentence)) problems.push(`numeric result sentence "${sentence.text}" needs a Confirm marker or must match an owner result`);
     }
-    return facts.some((fact) => this.nonEmpty(fact));
+    return problems;
   }
 
   email(prefix, email, index, kind, context) {
@@ -3278,9 +3343,11 @@ class EmailChecks {
   checkGuarantees(label, text, business) {
     const phrase = /\b(?:guarantee(?:d)?|refund|money[- ]back|risk[- ]free)\b/i;
     const negative = /\b(?:no|without|not)\s+(?:a\s+)?(?:guarantee|refund)\b/i;
-    if (!phrase.test(text) || negative.test(text)) return;
+    const positiveMention = (String(text || '').match(/[^.!?\n]+(?:[.!?]+(?=\s|$)|(?=\n|$))/g) || [])
+      .some((sentence) => phrase.test(sentence) && !negative.test(sentence));
+    if (!positiveMention) return;
     const stated = business && business.get('guarantee');
-    this.report.check(Boolean(stated && text.includes(stated)), `${label}: guarantee or refund terms must match the owner-stated business.js guarantee exactly`);
+    this.report.check(Boolean(stated && String(text || '').includes(stated)), `${label}: guarantee or refund terms must match the owner-stated business.js guarantee exactly`);
   }
 
   checkMirror(repo, mapDir, label, pages) {
@@ -3296,6 +3363,36 @@ class EmailChecks {
   }
 
   static selfTest(report) {
+    const six = EmailChecks.BROADCAST_TYPES.map((type, i) => ({ id: `B${i + 1}`, type }));
+    const appended = [...six, { id: 'B7', type: 'value', added: '2026-12-30' }];
+    report.check(EmailChecks.broadcastStructureProblems(six).length === 0 && EmailChecks.broadcastStructureProblems(appended).length === 0 &&
+      EmailChecks.broadcastStructureProblems([...six, { id: 'B7', type: 'value' }]).length > 0 &&
+      EmailChecks.broadcastStructureProblems([...six, { id: 'B7', type: 'unknown', added: '2026-12-30' }]).length > 0,
+      'email self-test: broadcasts keep B1-B6 types in order and allow dated B7+ additions only');
+    const scanner = { normalize: (value) => String(value || '').normalize('NFC').replace(/\s+/g, ' ').trim() };
+    const checks = new EmailChecks(report, scanner, {});
+    const interviewOnly = { keys: new Map([['audience', { answer: 'They want results without another spreadsheet' }]]) };
+    const noBusinessResults = { data: {} };
+    report.check(interviewOnly.keys.get('audience').answer === 'They want results without another spreadsheet' && !checks.ownerHasResults(noBusinessResults) &&
+      checks.caseStudyProblems({ body: 'They want results without another spreadsheet.' }, noBusinessResults).some((problem) => problem.includes('Confirm before publishing')),
+      'email self-test: an interview answer saying "They want results without another spreadsheet" does not replace Confirm markers');
+    const acceptedBusinessChecks = [];
+    new BusinessChecks({ check: (ok) => acceptedBusinessChecks.push(ok) }, scanner).checkData('email self-test', { name: 'Shop', results: 'The owner cut close time from 3 hours to 20 minutes.' });
+    const rejectedBusinessChecks = [];
+    new BusinessChecks({ check: (ok) => rejectedBusinessChecks.push(ok) }, scanner).checkData('email self-test', { name: 'Shop', results: [] });
+    report.check(acceptedBusinessChecks.length > 0 && acceptedBusinessChecks.every(Boolean) && rejectedBusinessChecks.includes(false),
+      'email self-test: business.js accepts explicit plain-text result fields and rejects malformed result values');
+    const ownerResults = { data: { results: 'A customer used the weekly report.' } };
+    const invented = { body: 'We cut her close time from 3 hours to 20 minutes.' };
+    report.check(checks.ownerHasResults(ownerResults) && checks.caseStudyProblems(invented, ownerResults).some((problem) => problem.includes('3 hours to 20 minutes')) &&
+      checks.caseStudyProblems({ body: '[Confirm before publishing: We cut her close time from 3 hours to 20 minutes]' }, ownerResults).length === 0,
+      'email self-test: an invented numeric case-study result fails unless its full sentence is confirmed');
+    const matchingResults = { data: { outcome: 'We cut her close time from 3 hours to 20 minutes.' } };
+    report.check(checks.caseStudyProblems({ body: 'we cut her close time from 3 hours to 20 minutes' }, matchingResults).length === 0,
+      'email self-test: a numeric case-study sentence matching a normalized owner outcome passes');
+    const guaranteeOutcomes = [];
+    new EmailChecks({ check: (ok) => guaranteeOutcomes.push(ok) }, scanner, {}).checkGuarantees('self-test', 'We offer no refund. A guaranteed result is yours.', { get: () => 'A refund is in the terms.' });
+    report.check(guaranteeOutcomes.length === 1 && guaranteeOutcomes[0] === false, 'email self-test: a negated guarantee only skips its own sentence');
     report.check(EmailChecks.dayProblems([{ day: 0 }, { day: 2 }]).length === 0 && EmailChecks.dayProblems([{ day: 1 }, { day: 1 }]).length > 0, 'email self-test: drip days start at zero and increase strictly');
     report.check(EmailChecks.stageProblems([{ stage: 'Problem Aware' }, { stage: 'Solution Aware' }, { stage: 'Problem Aware' }, { stage: 'Offer Aware' }]).length > 0, 'email self-test: a backward awareness stage fails');
     const voice = EmailChecks.voiceProblems('In summary, this seamless process — #fast.');
