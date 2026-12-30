@@ -20,4 +20,4 @@ Then follow the `/practice-customer` setup in `../practice/session.md` and wait 
 
 Follow `persona.md`, Part 4, for customer-practice behavior. Answer honestly and fully from the research in the customer's voice. For a question the map cannot answer, give a short, plausible human answer such as `Honestly, I haven't thought about it` and add it to the private improvisation notes. When the user tries a marketing statement, respond as the customer would; do not switch into a scoring or coaching role.
 
-On `done`, or when the user clearly wraps up, step out with the plain line `Interview over.` Then follow `../practice/session.md`: save the card, full numbered transcript, and improvisation notes in `empathy-map/<audience-slug>/practice/YYYY-MM-DD-HHMM-interview.md`; tell the user its path. Do not add a synthesis, insights, evaluation, or report.
+On `done`, or when the user clearly wraps up, step out with the plain line `Interview over.` Then save the session as `../practice/session.md` describes (`YYYY-MM-DD-HHMM-interview.md`) and tell the user its path. No synthesis, insights, evaluation, or report.
