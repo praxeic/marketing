@@ -89,13 +89,13 @@ empathy-map/<audience-slug>/
   COMPETITIVE-ANALYSIS.md  plain-text mirror of ca-01..ca-08 (written by competitive.md)
   .tools/                  unpacker, fingerprint and landing page tools (see "Unpack the template and tools")
   site/                    local website (open site/index.html)
-    index.html, avatar.html, business.html, bj-01-audience.html ... copy-emails.html
+    index.html, avatar.html, business.html, bj-01-audience.html ... broadcast-emails.html
     assets/site.js, assets/site.css
     data/owner.js, data/business.js, data/map.js, data/av-01.js, data/bj-01.js ... data/bj-14.js
     data/ca-01.js ... data/ca-08.js  (when competitive research runs)
 ```
 
-`<audience-slug>` is the audience in lowercase ASCII words joined by hyphens, for example `independent-coffee-shop-owners`. `OFFER.md`, `MARKETING-COPY.md`, `site/data/marketing.js`, `site/data/of-*.js`, `site/data/mc-*.js`, and `site/landing.html` live in the same folder when `/marketing` runs; `/marketing-research` never creates or overwrites them.
+`<audience-slug>` is the audience in lowercase ASCII words joined by hyphens, for example `independent-coffee-shop-owners`. `OFFER.md`, `MARKETING-COPY.md`, `EMAIL.md`, `site/data/marketing.js`, `site/data/of-*.js`, `site/data/mc-*.js`, `site/data/em-*.js`, and `site/landing.html` live in the same folder when `/marketing` runs; `/marketing-research` never creates or overwrites them.
 
 ## Existing maps and migrating from v0.2
 
