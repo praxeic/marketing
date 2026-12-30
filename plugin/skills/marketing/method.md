@@ -4,36 +4,20 @@ Read this before writing `data/marketing.js`, any `data/of-*.js`, `data/mc-*.js`
 
 ## Shared page envelope and rules (every `of-*`, `mc-*`, and `em-*` page)
 
-Every file in `site/data/of-*.js`, `site/data/mc-*.js`, and `site/data/em-*.js` makes one `EmpathyMap.page({...});` call using plain text only (no HTML, no Markdown inside JSON strings). Email's page-specific contract is in `email.md`; the shared envelope and voice rules here still apply:
+Each `site/data/of-*.js`, `mc-*.js`, and `em-*.js` file makes one plain-text `EmpathyMap.page({...});` call: no HTML/Markdown in JSON strings. `email.md` owns email-specific rules; this shared envelope/voice still applies:
 
-- `id`: exact page ID (`of-01`..`of-03`, `mc-mission`..`mc-posts`, or `em-overview`..`em-broadcasts`)
-- `built`: `"YYYY-MM-DD"`
-- `source`: `"derived"` (`"answers"` survives only on pages from older quick-interview folders)
-- `statement`: `{ "text": "ONE clear sentence answering the page question, tailored to this business's industry and offer.", "flag": "" }`
-- `quotes`: `[]` (own quotes; Offer and Marketing Copy pages cite quotes from research pages via `quoteRefs` instead of copying them)
-- `quoteRefs`: cross-page quote references formatted `"<pageId> Q01"` (for example `["bj-05 Q01", "bj-14 Q02"]`). Required to have at least one valid reference in map mode (unless `statement.flag` is `"unproven"`). Set to `[]` in interview mode.
+- `id`: exact ID: `of-01`–`of-03`, `mc-mission`–`mc-posts`, or `em-overview`–`em-broadcasts`; `built`: `YYYY-MM-DD`.
+- `source`: `derived` (`answers` only survives on older quick-interview pages); `statement`: `{ "text": "One sentence answering the question, tailored to this business's industry and offer.", "flag": "" }`.
+- `quotes`: `[]`; these pages cite research quotes via `quoteRefs` instead of copying them. Refs use `"<pageId> Q01"`; map mode requires a valid ref unless statement is `unproven`; interview mode uses `[]`.
 - `answerKeys`: `[]`.
-- `explore`: **1 to 3 items**, each `{ "text": "Focused adjacent angle hinted at by the evidence", "quoteRefs": [] }`. Rendered automatically under `"Worth exploring"` with the label `"Exploratory: not proven yet"`. Keep them sharp and relevant — never a rabbit hole.
-- `blocks`: structured content using **only** the 6 block types (`text`, `fields`, `list`, `cards`, `steps`, `table`).
-- `notes`: plain-language notes on evidence limits, missing research pages (for instance when `ca-*` pages have not been built yet), or assumptions.
+- `explore`: 1–3 `{ "text": "...", "quoteRefs": [] }` items, auto-rendered under `Worth exploring` / `Exploratory: not proven yet`; keep focused.
+- `blocks`: only `text`, `fields`, `list`, `cards`, `steps`, `table`.
+- `notes`: plain-language evidence limits, missing research pages, or assumptions.
 
 ### `data/marketing.js`
 
 ```js
-EmpathyMap.marketing({
-  "business": "Business name",
-  "audience": "Who they sell to",
-  "industry": "Industry in plain words",
-  "offer": "Core offer in one line",
-  "contact": "How people get in touch",
-  "source": "map",
-  "created": "YYYY-MM-DD",
-  "areas": {
-    "offer": "One-line summary of the core offer and mechanism.",
-    "copy": "One-line summary of the messaging angle and sales flow."
-  },
-  "answers": []
-});
+EmpathyMap.marketing({"business":"<name>","audience":"<buyer>","industry":"<industry>","offer":"<offer>","contact":"<contact>","source":"map","created":"YYYY-MM-DD","areas":{"offer":"<summary>","copy":"<summary>"},"answers":[]});
 ```
 
 ### Evidence, flag, and honesty rules
@@ -55,30 +39,7 @@ Follow `../marketing-research/data-format.md`: five research-ranked priorities (
 
 ### Quick reference: research pages that feed `/marketing`
 
-| ID | Research page | What it supplies |
-|---|---|---|
-| `bj-01` | Audience profile | Demographic, geographic, psychographic, financial profile; self-identity |
-| `bj-02` | Surface desire | What they say they want; #1/#2 search keywords |
-| `bj-03` | Who they want to become | Identity shift and desired feeling; magic-wand payoff |
-| `bj-04` | The transformation | Before-to-after transformation in their words; #1/#2 results |
-| `bj-05` | The obstacle | Core roadblock and real enemy preventing the transformation |
-| `bj-06` | How it feels, how long | Emotional pain, vivid day-in-the-life moments, duration stuck |
-| `bj-07` | Why now | Urgency triggers in their own words |
-| `bj-08` | Cost of inaction | Fear and stakes at 6 months and 6 years |
-| `bj-09` | What they spend on now | Current spend, workarounds, existing budget categories |
-| `bj-10` | What they love | Features, experiences, and moments they already value |
-| `bj-11` | What they hate | Frustrations, broken promises, lock-in, and hidden costs |
-| `bj-12` | Market gap | How competing options fail to deliver the real transformation |
-| `bj-13` | What they actually want | Deeper core desire under the surface ask |
-| `bj-14` | Our USP | How this business delivers the transformation when nobody else can |
-| `ca-01` | Competitors | Named competitors and their assumptions about the audience |
-| `ca-02` | Social by stage | What competitors post at each awareness stage |
-| `ca-03` | Hooks and angles | Proven hooks/angles in the market and overused angles to beat |
-| `ca-04` | Ad words by stage | Verbatim competitor ad phrasing by awareness stage |
-| `ca-05` | Their offers | Competitor offers, terms, and gaps your focused slice beats |
-| `ca-06` | Funnels mapped | Competitor funnel steps and friction points |
-| `ca-07` | Scroll-stopping media | Visual/story formats that earn attention in this category |
-| `ca-08` | Distribution channels | Exact platforms and communities where buyers already gather |
+Buyer evidence: `bj-01`–`bj-14` (`../marketing-research/method.md`). Competitor evidence: `ca-01`–`ca-08` (`competitive.md`). The slot-to-source mapping below identifies what each output uses.
 
 ---
 
@@ -88,60 +49,46 @@ Build `of-01`, `of-02`, and `of-03` before Marketing Copy so every ad, email, an
 
 ### Design principles for any industry's offer
 
-Apply these principles generically to whatever business and industry the user runs:
-- **One focused slice, not the whole suite:** carve out the single highest-relief, easiest-to-deliver slice of the solution that solves the loudest obstacle first, rather than pitching an overwhelming all-in-one package.
-- **Low-risk, real ask:** lower the barrier with a concrete, believable starting path — such as a no-cost setup, a time-boxed pilot, a capped small cohort, or a short reviewed application instead of an open sales calendar. Unless the user already told you the terms, propose them as `[Confirm before publishing: ...]` suggestions, never as fact.
-- **Honest exchange:** be plain about what both sides give — real use and candid feedback, with a testimonial only if it genuinely works. Never fabricate testimonials or promise guaranteed numbers. The exchange terms are a suggestion to confirm unless the user stated them.
-- **Customer stays in control:** suggest how the customer keeps control (for example no lock-in and an easy exit), as a `[Confirm before publishing: ...]` suggestion unless the user stated it.
+Apply to any industry:
+- **One focused slice:** offer the highest-relief, easiest-to-deliver solution to the loudest obstacle, not the whole suite.
+- **Low-risk, real ask:** use a credible entry (no-cost setup, time-boxed pilot, capped cohort, or reviewed application instead of an open sales calendar). Unstated terms are `[Confirm before publishing: ...]` suggestions, never facts.
+- **Honest exchange:** state what each side gives (real use and candid feedback); use a testimonial only if earned. Never fabricate testimonials or guarantee numbers. Confirm unstated exchange terms.
+- **Customer control:** suggest control/easy exit (for example, no lock-in) with `[Confirm before publishing: ...]` unless user-stated.
 
 ### 1. Core offer (`data/of-01.js`, `offer-01-statement.html`)
 
 - **Question:** `What do we offer, by what mechanism, and how does it work?`
-- **`statement.text`:** ONE clear sentence combining what we offer, the mechanism that makes it work, and the customer outcome, tailored to this industry and audience (the Power Offer "Offer" step).
+- **`statement.text`:** One clear, tailored sentence combining offer, mechanism, and customer outcome (Power Offer "Offer" step).
 - **Required blocks:**
   1. `fields` block with **exact labels**:
-     - `Offer` — the concrete focused slice being offered, plus its suggested low-risk ask, honest exchange, and customer control, each inside `[Confirm before publishing: ...]` unless the user stated it.
-     - `Mechanism` — the distinct new method or vehicle that overcomes the market gap (`bj-12`) where existing options fail.
-     - `How it works` — plain-language walkthrough of what happens step by step once someone says yes.
+     - `Offer` — focused slice plus low-risk ask, honest exchange, and customer control; put each unstated term inside `[Confirm before publishing: ...]`.
+     - `Mechanism` — distinct method/vehicle that closes the `bj-12` gap.
+     - `How it works` — plain step-by-step of what happens after yes.
   2. `text` block with **exact heading** `"Big Domino"`:
      - Fill the Offer Crafting Big Domino belief statement for this business:
        > "If I can make (AUDIENCE) believe the only way to get (DESIRED RESULT) is through (NEW METHOD / MECHANISM), and the only way to do that is through (OUR OFFER / PRODUCT), then every other objection falls away."
-     - Make every slot concrete and specific to this business so the statement names the exact belief that unlocks the sale.
+     - Make each slot concrete and business-specific; name the belief that unlocks the sale.
 
 ### 2. Headlines and benefits (`data/of-02.js`, `offer-02-building-blocks.html`)
 
 - **Question:** `What headlines, benefits and calls to action sell it?`
-- **`statement.text`:** ONE sentence naming the primary transformation promise and angle that ties the headlines, benefits, and CTAs together.
+- **`statement.text`:** One sentence naming the primary transformation promise and shared angle.
 - **Required blocks:**
   1. `fields` block with **exact heading** `"Headline variables"`, containing all 12 items with **exact labels**:
-     - `Audience` — who the buyer calls themselves (`bj-01`)
-     - `#1 keyword` — top phrase they use for their goal or category (`bj-02`, `bj-04`, `ca-04`)
-     - `#2 keyword` — second high-signal phrase from their vocabulary (`bj-02`, `bj-05`, `bj-13`)
-     - `What you sell` — plain-language name of the focused offer (`of-01`)
-     - `What it is` — simple category/format of the deliverable (`of-01`)
-     - `Curiosity word` — a fresh, grounded label for the mechanism that sparks interest without hype (`bj-14`, `of-01`, `ca-03`)
-     - `#1 result` — primary concrete transformation they want (`bj-04`, `bj-13`)
-     - `#2 result` — secondary payoff they care about (`bj-03`, `bj-04`)
-     - `Magic-wand payoff` — who they become and how it feels once solved (`bj-03`, `bj-04`)
-     - `Pain to avoid` — the daily drain, annoyance, or waste they want gone (`bj-05`, `bj-06`, `bj-11`)
-     - `Roadblock (even if...)` — the constraint they think stops them, written as `"even if..."` (`bj-05`, `bj-06`, `bj-11`)
-     - `Timeframe` — honest qualitative horizon for the first win (`bj-07`, `bj-08`; never invent numeric guarantees; flag `"estimate"` or `"inference"` when inferred)
-  2. `list` block with **exact heading** `"Headlines"`: **8 to 10 items**, each with `tag` set to `"hot"`, `"warm"`, or `"cold"`. **All three tags MUST be present.** Compose headlines from the 12 variables above, always transformation-first:
-     - `cold` (2–4 headlines): lead with `Pain to avoid`, `Magic-wand payoff`, `#1 result`, or `Curiosity word` + `Roadblock (even if...)` — zero product jargon.
-     - `warm` (2–4 headlines): pair `#1 result` with `Curiosity word` or `What it is` plus `Roadblock (even if...)` to contrast the new mechanism against old frustrations.
-     - `hot` (2–4 headlines): pair `Audience`, `What you sell`, `#1 result` / `#2 result`, `Timeframe`, and the low-risk starting slice.
-  3. `list` block with **exact heading** `"Benefits"`: **at least 3 items** (recommended 4–6), each turning a part of the mechanism into a felt customer win backed by `quoteRefs` or `flag`.
-  4. `list` block with **exact heading** `"Calls to action"`: **at least 3 items** (recommended 3–5) that **sound like a text to a friend** — short, natural, low-pressure conversation starters tailored to the business's real contact path (never stiff corporate button copy or pushy slogans).
+     - `Audience` (`bj-01`); `#1 keyword` (top goal/category phrase; `bj-02`, `bj-04`, `ca-04`); `#2 keyword` (second high-signal phrase; `bj-02`, `bj-05`, `bj-13`); `What you sell` (plain focused offer name) and `What it is` (deliverable category/format; both `of-01`); `Curiosity word` (fresh, grounded mechanism label, no hype; `bj-14`, `of-01`, `ca-03`); `#1 result` (primary transformation; `bj-04`, `bj-13`); `#2 result` (secondary payoff; `bj-03`, `bj-04`); `Magic-wand payoff` (identity/feeling; `bj-03`, `bj-04`); `Pain to avoid` (daily drain; `bj-05`, `bj-06`, `bj-11`); `Roadblock (even if...)` (their constraint, written `even if...`; `bj-05`, `bj-06`, `bj-11`); `Timeframe` (honest qualitative first-win horizon; `bj-07`, `bj-08`; no invented numeric guarantees; flag inferred values `estimate` or `inference`). All 12 labels are exact.
+  2. `list`, exact heading `Headlines`: **8–10** transformation-first items; each tagged `hot`, `warm`, or `cold`, and all tags appear. Give 2–4 of each: cold leads with pain, magic-wand payoff, result, or curiosity + roadblock, with no product jargon; warm pairs result with curiosity or deliverable + roadblock, contrasting the new mechanism with old frustrations; hot pairs audience, offer, result(s), timeframe, and low-risk entry.
+  3. `list`, exact heading `Benefits`: at least 3 (recommended 4–6) mechanism-to-customer wins, each backed by `quoteRefs` or `flag`.
+  4. `list`, exact heading `Calls to action`: at least 3 (recommended 3–5), short natural low-pressure friend-text openers for the real contact path; no stiff corporate buttons or pushy slogans.
 
 ### 3. Offer drop (`data/of-03.js`, `offer-03-offer-drop.html`)
 
 - **Question:** `What three messages introduce the offer?`
-- **`statement.text`:** ONE sentence explaining how these three short messages open a low-pressure conversation that leads with value and keeps the prospect in control.
+- **`statement.text`:** One sentence on how the three short messages lead with value and keep the prospect in control.
 - **Required block:**
   - `cards` block with **exactly 3 items**, titles **exactly**:
-    1. `"1. Offer drop"` — conversational message covering all six beats in order: **intro** (warm, human opener), **rapport** (recognition of their exact situation), **headline** (transformation-first line from `of-02`), **benefits** (2–3 tight wins from `of-02`), **offer** (the focused slice + low-risk ask + honest exchange from `of-01`), and **CTA** (a friend-text ask from `of-02`).
-    2. `"2. Value drop"` — a standalone useful gift, quick check, template, or fix they can apply in **under 5 minutes** to relieve part of their obstacle right now, with zero pitch.
-    3. `"3. Qualification question"` — **one easy yes/no question** checking whether the problem is active for them right now, worded so saying **"no" leaves them completely in control** with zero guilt or pressure.
+    1. `"1. Offer drop"` — conversational six beats in order: warm **intro**, recognize their situation (**rapport**), transformation-first `of-02` **headline**, 2–3 `of-02` **benefits**, `of-01` focused slice/low-risk ask/honest exchange (**offer**), and friend-text `of-02` **CTA**.
+    2. `"2. Value drop"` — useful gift, quick check, template, or fix usable in **under 5 minutes**, relieving part of the obstacle with no pitch.
+    3. `"3. Qualification question"` — one easy yes/no question asking if the problem is active now; "no" leaves them fully in control, without guilt or pressure.
 
 ---
 
@@ -199,57 +146,50 @@ Apply these principles generically to whatever business and industry the user ru
 ### 9. Story ads funnel (`data/mc-story-ads.js`, `copy-story-ads.html`)
 
 - **Question:** `Which story ads move them from cold to hot?`
-- **`statement.text`:** ONE sentence explaining how this three-stage story-ad sequence earns permission from cold value to warm lead magnet to hot offer.
+- **`statement.text`:** One sentence explaining how cold value earns permission for the warm lead magnet and hot offer.
 - **Core method (encode for ANY industry):**
-  - Each stage earns permission for the next; never skip straight to pitching cold strangers.
-  - Open every script and short copy on a **vivid, concrete moment** straight from the customer quotes (time of day, setting, exact frustration) — never a vague slogan.
-  - **Name the real enemy** (the broken workflow, hidden second shift, lock-in contract, or leaky process keeping them stuck), never blame the customer.
-  - **Contrast the old way with the new mechanism** so the shift feels obvious and relieving.
-  - Build around **one focused slice**, a **low-risk real ask**, an **honest exchange** (real use + feedback; testimonial only if it works, never fake ones), and **customer control** (for example no lock-in). Terms the user never stated go inside `[Confirm before publishing: ...]`.
+- Earn permission at each stage; don't pitch cold strangers.
+- Open every script and short copy on a vivid, concrete quote-grounded moment (time, place, frustration), not a slogan.
+- Name the real enemy (broken workflow, hidden second shift, lock-in, leaky process), never blame the buyer; contrast the old way with the relieving new mechanism.
+- Use one focused slice, low-risk ask, honest exchange (real use + feedback; testimonial only if earned), and customer control (e.g. no lock-in). Put unstated terms in `[Confirm before publishing: ...]`.
 - **Required blocks:**
-  1. `fields` block with **exact heading** `"The slice"`, containing 3 items with **exact labels**:
-     - `Focused slice` — the one narrow, high-relief wedge this funnel promotes (not the whole suite)
-     - `Low-risk ask` — the real, low-friction way in (no-cost setup, time-boxed pilot, capped cohort, or reviewed application instead of an open sales calendar), marked `[Confirm before publishing: ...]` unless the user stated it
-     - `Honest exchange` — what both sides agree to (real use + honest feedback; testimonial only if it earns one; easy exit), marked `[Confirm before publishing: ...]` unless the user stated it
+  1. `fields` heading exactly `The slice`, with exactly `Focused slice` (narrow high-relief wedge), `Low-risk ask` (no-cost setup, time-boxed pilot, capped cohort, or reviewed application rather than open sales calendar), and `Honest exchange` (real use, honest feedback, earned testimonial only, easy exit). Mark the latter two `[Confirm before publishing: ...]` unless user-stated.
   2. `cards` block with **exact heading** `"Stage 1 · Cold: value"`:
-     - **1–2 cards tagged `"Script"`** + **1 card tagged `"Short copy"`**
-     - Pure "what and why" value — **ZERO pitch** (do not pitch the product, price, or offer). Viewers self-qualify on both the pain and the desire. Opens on a vivid moment from cited quotes and names the real enemy.
+     - **1–2 `Script` cards** + **1 `Short copy`**. Give only what/why value: zero product, price, or offer pitch. Viewers self-qualify on pain and desire. Open on a vivid cited moment and name the enemy.
   3. `cards` block with **exact heading** `"Stage 2 · Warm: lead magnet"`:
-     - **1–2 cards tagged `"Script"`** + **1 card tagged `"Short copy"`**
-     - Offers something genuinely useful they can use right away (for example tonight or in minutes). Every `"Script"` card MUST include a **natural suggestion bridge** into the lead magnet (a smooth conversational pivot from the insight to trying the quick resource). Contrasts the old way with the new mechanism.
+     - **1–2 `Script` cards** + **1 `Short copy`**. Offer something useful now (tonight or in minutes). Each `Script` MUST use a natural suggestion bridge from insight to lead magnet, contrasting old way and new mechanism.
   4. `cards` block with **exact heading** `"Stage 3 · Hot: offer"`:
-     - **1–2 cards tagged `"Script"`** + **1 card tagged `"Short copy"`**
-     - Presents the focused-slice offer (`of-01`) to warm viewers who already engaged. States the low-risk ask, honest exchange, and customer control (as `[Confirm before publishing: ...]` suggestions unless the user stated them), ending with a friend-text CTA.
-- **Map-mode evidence rule:** EVERY card across all three stage blocks MUST have non-empty `quoteRefs` pointing to the `bj-*` / `ca-*` quotes that supply its vivid moment, enemy, and desire.
+     - **1–2 `Script` cards** + **1 `Short copy`**. Present `of-01` to engaged warm viewers; state the low-risk ask, honest exchange, and customer control (confirm unstated terms), then end with a friend-text CTA.
+- **Map-mode evidence:** Every card in all three blocks has non-empty `quoteRefs` to `bj-*`/`ca-*` evidence for its vivid moment, enemy, and desire.
 
 ### 10. Sales page (`data/mc-landing.js`, `copy-landing.html`, and `landing.html`)
 
 - **Question:** `How does the page turn a visitor into a lead?`
 - **`statement.text`:** One sentence naming the offer and the letter's movement from recognition to a clear next step.
-- **Canonical shape:** Write one continuous, single-column sales letter. Keep the demo's quiet, narrow letter layout: inline CSS, short paragraphs, no step cards, no navigation, no footer credit, and only a few natural subheads. Do not print framework names such as `Pain`, `Proof`, `Market gap`, `Value stack`, or `Closing letter` as headings.
+- **Canonical shape:** One continuous, single-column sales letter with quiet/narrow layout, inline CSS, short paragraphs, a few natural subheads, and no step cards, navigation, or footer credit. Never use framework names (`Pain`, `Proof`, `Market gap`, `Value stack`, `Closing letter`) as headings.
 
 **Write the beats below in this order.** The slot names describe data only; use the natural customer-facing language shown here, not the slot names.
 
-1. **Headline and subhead.** Headline: `Now you can [desire], even if [obstacle]`. Follow it with a `So that...` subhead naming the result and the pain the offer removes. Do not lead with the product name.
-2. **Open in the middle of a scene.** Start with a time/place moment grounded in the buyer's words. Move into the day-to-day pain in the buyer's language. Use one to three short, verbatim pull-quotes in `<figure class="pull-quote"><blockquote>...</blockquote><figcaption>[generic role]</figcaption></figure>`. Captions name a role only, such as `A shop owner`; never put a source, platform, company, author, or handle there. Every quote lead-in must be immediately followed by the quote, either in that same paragraph or in the next pull-quote figure. Close the opener with the reframe: `The problem is not you...` or equivalent.
+1. **Headline and subhead.** Use `Now you can [desire], even if [obstacle]`; follow with `So that...` naming result and removed pain. Don't lead with product name.
+2. **Open in the middle of a scene.** Start with a buyer-grounded time/place, then their daily pain. Use 1–3 short verbatim pull-quotes in `<figure class="pull-quote"><blockquote>...</blockquote><figcaption>[generic role]</figcaption></figure>`. Captions give a role only (`A shop owner`), never source/platform/company/author/handle. Every quote lead-in is followed immediately by its quote, inline or in the next figure. Close with `The problem is not you...` or equivalent.
 3. **`[TESTIMONIAL]`** placeholder.
-4. **Cost of inaction.** Use a persuasive line such as `You shouldn't have to choose between [this] and [that]`. Write exactly two paragraphs: one for the honest six-month cost and one for the honest six-year cost, separately. If the owner has no sourced stat, leave `[Your stat]`; do not invent amounts or outcomes.
-5. **Belief and market gap.** Write exactly three paragraphs in this order: start with `At [Company], we believe...` and `[Your experience]`; explain what people usually tell the buyer to do and why that advice or those options fail to solve the real problem; then include `It is not your fault.` as the reframe (it may appear anywhere in that third paragraph).
-6. **Better way.** Use the natural subhead `There's a better way.` The first paragraph starts with `Unlike...` and explains the distinct mechanism in contrast with generic competitor categories, not named brands. Follow with exactly three `Imagine...` lines.
-7. **Offer clarity.** Name the offer, give one plain clarity line, then `Perfect for` three specific buyer situations.
-8. **Benefits.** Use `You'll be able to:` and three to five concrete bullets. Pair every benefit with a parenthetical: `(so you can ...)` or `(without ...)`.
-9. **Image and first full value stack.** Put `[IMAGE]` before one table with `Included` and `What others charge` columns. Add `Total value`, `Your price`, and CTA button one: `YES! I want my [offer]`.
-10. **Deliverables.** Use a natural subhead such as `What your setup includes`, then `[DEMONSTRATION VIDEO]` or `[IMAGE]`, concise deliverables, and a clear result. Do not promise a delivery date unless the owner stated it; use `[Your timeline]` otherwise.
-11. **Three-step plan.** Use `Here is how it works` and exactly three short steps. Make each step describe what the buyer does or what the offer does, not an internal framework.
-12. **Repeat the value stack and CTA button two.** Recap the same included items and price in a short offer block, then repeat `YES! I want my [offer]`; do not add a second full table.
-13. **Guarantee and proof.** Use `[Your guarantee]` unless the owner explicitly stated a real promise they will honor. Follow it with `[TESTIMONIAL]`.
-14. **Why now.** Keep this beat. Use only a real seasonal or capacity reason; otherwise use `[Your reason to act now]`. No fabricated scarcity, timers, deadlines, or invented delivery window.
-15. **Common questions.** Answer three to five real objections from the map. Do not invent service, integration, price, timing, contract, or cancellation terms; leave short bracket placeholders when those facts are not stated.
-16. **Closing letter.** Start `From the desk of [Your name], [Your city]`, remind the reader what matters and what waiting may cost, then sign `[Your name], [Your title]`.
+4. **Cost of inaction.** Use a line such as `You shouldn't have to choose between [this] and [that]`, then exactly two paragraphs: honest six-month and six-year costs. Use `[Your stat]` if no sourced stat; invent no amounts/outcomes.
+5. **Belief and market gap.** Exactly three paragraphs: `At [Company], we believe...` plus `[Your experience]`; usual advice/options and why they fail; then the `It is not your fault.` reframe in paragraph three.
+6. **Better way.** Natural subhead `There's a better way.` First paragraph starts `Unlike...` and explains mechanism against generic competitor categories, not brands; follow with exactly three `Imagine...` lines.
+7. **Offer clarity.** Name the offer, give one plain clarity line, then `Perfect for` and three specific buyer situations.
+8. **Benefits.** `You'll be able to:` plus 3–5 concrete bullets; each has `(so you can ...)` or `(without ...)`.
+9. **Image and first full value stack.** `[IMAGE]` before one `Included`/`What others charge` table; add `Total value`, `Your price`, and CTA one: `YES! I want my [offer]`.
+10. **Deliverables.** Natural subhead (e.g. `What your setup includes`), then `[DEMONSTRATION VIDEO]` or `[IMAGE]`, concise deliverables, and result. No unstated delivery date; use `[Your timeline]`.
+11. **Three-step plan.** `Here is how it works` and exactly three short buyer/offer steps, not an internal framework.
+12. **Repeat the value stack and CTA two.** Recap the same items and price in a short offer block; repeat `YES! I want my [offer]`, no second full table.
+13. **Guarantee and proof.** `[Your guarantee]` unless owner explicitly stated a real promise they honor; then `[TESTIMONIAL]`.
+14. **Why now.** Keep beat; use only a real seasonal/capacity reason or `[Your reason to act now]`. No fabricated scarcity, timers, deadlines, or delivery windows.
+15. **Common questions.** Answer 3–5 real map objections. Don't invent service, integration, price, timing, contract, or cancellation terms; use short placeholders if unstated.
+16. **Closing letter.** Start `From the desk of [Your name], [Your city]`, remind what matters and waiting's cost, then sign `[Your name], [Your title]`.
 17. **`[TESTIMONIAL SECTION]`** placeholder.
-18. **Final offer and CTA button three.** Repeat the offer and `Your price`, then end with a lead `<form method="post">` with no `action` and the `YES! I want my [offer]` submit button.
+18. **Final offer and CTA three.** Repeat offer and `Your price`; end with a lead `<form method="post">` with no `action` and `YES! I want my [offer]` submit button.
 
-**Ready to use (when `data/business.js` exists).** The beats above describe the page without business details. With them saved, write the same beats with no placeholder the details cannot fill (SKILL.md rule 9a): beats 3, 13's proof and 17 disappear, beat 9 shows the owner photo or logo when given and drops `What others charge` and `Total value` when no prices were given, beat 13 uses the owner's `guarantee` or is left out, beat 14 is left out (`urgency: null`) without a true reason, beat 16 signs with `ownerName`, `city` and `ownerTitle` (or the business name), and beat 18 becomes the owner's `cta` with the booking link, phone, email, hours and area instead of the form. Every button goes to the booking page, else the landing page.
+**Ready to use (when `data/business.js` exists).** Follow the beats without placeholders business details can fill (SKILL.md rule 9a): omit beats 3, 13's proof, and 17; show owner photo/logo at beat 9 when given, and omit `What others charge`/`Total value` without prices; use owner's `guarantee` at beat 13 or omit it; omit beat 14 (`urgency: null`) without a true reason; sign beat 16 with `ownerName`, `city`, `ownerTitle` (or business name); replace beat 18's form with owner's `cta`, booking link, phone, email, hours, and area. Every button links to booking page, otherwise landing page.
 
 **Evidence and honesty rules:** Use only exact buyer/prospect quotes from this map. Every quoted phrase must appear verbatim in its own `quoteRefs`, and every cited quote must be buyer/prospect voice. List each paragraph, pull-quote, Imagine line, benefit, feature, plan step, and FAQ item on `copy-landing.html` and in `MARKETING-COPY.md`; show quote refs there, or mark a line with no buyer quote as `No buyer quote: your claim, confirm it`. Never present 8+ consecutive words from a map quote as unquoted prose. Keep source IDs, citations, and source tags off `landing.html`. A sentence introducing a quote (`put it`, `said`, `said it plainly`, `named this ... in N words`, `summed up`, `wrote`, or a trailing quote-introducing colon) must be followed immediately by that quote, inline or in the next pull-quote figure; never leave a lead-in hanging before ordinary prose. In the letter, do not name source sites or domains, publications, companies, platforms, competitors, or authors. Attribute only with a generic role (`a shop owner`, `an operator`, `an industry observer`). Never use `testimonial`, `testimonials`, `our customers`, or `reviews` outside the `[TESTIMONIAL]`/`[TESTIMONIAL SECTION]` placeholders. No em-dashes or en-dashes as dashes, no AI tells, no made-up proof, and no promises hidden in parentheticals. Do not state lock-in, contract, cancel-anytime, guarantee, refund, money-back, risk-free, within-N-days/weeks, first-week/month delivery, credit-meter, walk-away, or keep-what-is-yours terms unless the owner explicitly stated them. Otherwise use short inline placeholders such as `[Your terms]`, `[Your timeline]`, `[Your price]`, or `[Your guarantee]` and list them in `landing.beforePublish`. Never put `Confirm before publishing` sentences or a visible `Before you publish` checklist on `landing.html`; `connectNote` belongs inside an HTML comment only.
 
@@ -257,32 +197,23 @@ Apply these principles generically to whatever business and industry the user ru
 
 ```js
 "landing": {
-  "headline": "Now you can [desire], even if [obstacle]",
-  "subhead": "So that [result] without [pain]",
-  "opener": {
-    "paragraphs": [
-      { "text": "Buyer-grounded scene and pain.", "quoteRefs": ["bj-05 Q08"] },
-      { "text": "The problem is not you...", "quoteRefs": [] },
-      { "text": "What the buyer wants.", "quoteRefs": ["bj-04 Q03"] }
-    ],
-    "pullQuotes": [{ "intro": "Lead-in immediately followed by this quote:", "text": "Verbatim buyer words.", "who": "A shop owner", "quoteRef": "bj-05 Q07" }]
-  },
-  "cost": { "subhead": "You shouldn't have to choose between [this] and [that]", "paragraphs": [{ "text": "Six months... [Your stat]", "quoteRefs": [] }, { "text": "Six years...", "quoteRefs": ["bj-08 Q01"] }] },
-  "marketGap": { "subhead": "", "paragraphs": [{ "text": "At [Company]... [Your experience]", "quoteRefs": [] }, { "text": "Why the usual advice fails.", "quoteRefs": ["bj-11 Q05"] }, { "text": "It is not your fault...", "quoteRefs": [] }] },
-  "betterWay": { "subhead": "There's a better way.", "paragraphs": [{ "text": "Unlike [generic competitor categories]...", "quoteRefs": ["bj-05 Q07"] }], "imagine": [{ "text": "Imagine...", "quoteRefs": ["bj-04 Q03"] }, { "text": "Imagine...", "quoteRefs": ["bj-05 Q06"] }, { "text": "Imagine...", "quoteRefs": ["bj-05 Q08"] }] },
-  "clarity": { "name": "[Offer name]", "tagline": "One clear offer line.", "paragraphs": [{ "text": "What it is, for whom, and what it does.", "quoteRefs": [] }], "perfectFor": ["Buyer situation A", "Buyer situation B", "Buyer situation C"] },
-  "benefits": [{ "text": "Concrete outcome", "aside": "so you can...", "quoteRefs": ["bj-05 Q08"], "flag": "" }],
-  "valueStack": { "title": "Everything in [Offer name]", "recapLead": "Ready for [Offer name]?", "recapSummary": "Short recap.", "finalLead": "Start with [Offer name] below.", "items": [{ "item": "Included deliverable", "elsewhere": "[What others charge]" }], "elsewhereTotal": "[Total value]", "yourPrice": "[Your price]" },
-  "features": { "subhead": "What your setup includes", "mediaPlaceholder": "DEMONSTRATION VIDEO", "items": [{ "name": "Deliverable", "description": "What the buyer receives.", "quoteRefs": [] }], "result": "Clear result, no unstated timing promise." },
-  "plan": { "subhead": "Here is how it works", "steps": [{ "text": "Step one.", "quoteRefs": [] }, { "text": "Step two.", "quoteRefs": [] }, { "text": "Step three.", "quoteRefs": [] }] },
-  "guarantee": { "subhead": "", "paragraphs": [{ "text": "[Your guarantee]", "quoteRefs": [] }] },
-  "urgency": { "subhead": "Why now", "paragraphs": [{ "text": "[Your reason to act now]", "quoteRefs": [] }] },
-  "faq": [{ "stage": "Problem Aware", "question": "A real buyer objection?", "answer": "A truthful answer, or [Your terms].", "quoteRefs": [], "flag": "" }],
-  "letter": { "from": "[Your name], [Your city]", "paragraphs": [{ "text": "Personal closing letter.", "quoteRefs": [] }], "signoff": "[Your name], [Your title]" },
-  "cta": { "button": "YES! I want my [offer]" },
-  "form": { "fields": [{ "name": "name", "label": "Your name", "type": "text" }], "button": "YES! I want my [offer]" },
-  "connectNote": "Connect this form before publishing: set its action to your form handler and send one test submission.",
-  "beforePublish": ["Replace each placeholder with an owner-confirmed fact or leave it.", "Replace [TESTIMONIAL], [IMAGE], [DEMONSTRATION VIDEO], and [TESTIMONIAL SECTION] with real assets, or remove them."]
+  "headline": "<headline>", "subhead": "<subhead>",
+  "opener": { "paragraphs": [{ "text": "<text>", "quoteRefs": [] }], "pullQuotes": [{ "intro": "<intro>", "text": "<quote>", "who": "<role>", "quoteRef": "<pageId> Qnn" }] },
+  "cost": { "subhead": "<subhead>", "paragraphs": [{ "text": "<text>", "quoteRefs": [] }] },
+  "marketGap": { "subhead": "", "paragraphs": [{ "text": "<text>", "quoteRefs": [] }] },
+  "betterWay": { "subhead": "<subhead>", "paragraphs": [{ "text": "<text>", "quoteRefs": [] }], "imagine": [{ "text": "<text>", "quoteRefs": [] }] },
+  "clarity": { "name": "<offer>", "tagline": "<tagline>", "paragraphs": [{ "text": "<text>", "quoteRefs": [] }], "perfectFor": ["<situation>"] },
+  "benefits": [{ "text": "<text>", "aside": "<aside>", "quoteRefs": [], "flag": "" }],
+  "valueStack": { "title": "<title>", "recapLead": "<lead>", "recapSummary": "<summary>", "finalLead": "<lead>", "items": [{ "item": "<deliverable>", "elsewhere": "<price>" }], "elsewhereTotal": "<total>", "yourPrice": "<price>" },
+  "features": { "subhead": "<subhead>", "mediaPlaceholder": "<asset>", "items": [{ "name": "<name>", "description": "<description>", "quoteRefs": [] }], "result": "<result>" },
+  "plan": { "subhead": "<subhead>", "steps": [{ "text": "<text>", "quoteRefs": [] }] },
+  "guarantee": { "subhead": "", "paragraphs": [{ "text": "<text>", "quoteRefs": [] }] },
+  "urgency": { "subhead": "<subhead>", "paragraphs": [{ "text": "<text>", "quoteRefs": [] }] },
+  "faq": [{ "stage": "<stage>", "question": "<question>", "answer": "<answer>", "quoteRefs": [], "flag": "" }],
+  "letter": { "from": "<name, city>", "paragraphs": [{ "text": "<text>", "quoteRefs": [] }], "signoff": "<name, title>" },
+  "cta": { "button": "<button>" },
+  "form": { "fields": [{ "name": "<name>", "label": "<label>", "type": "<type>" }], "button": "<button>" },
+  "connectNote": "<connection note>", "beforePublish": ["<check>"]
 }
 ```
 
@@ -292,113 +223,49 @@ Apply these principles generically to whatever business and industry the user ru
 ### 11. A week of posts (`data/mc-posts.js`, `copy-posts.html`)
 
 - **Question:** `What seven posts, one per format, speak to them?`
-- **`statement.text`:** ONE sentence naming the prevailing-knowledge myths the week takes on and who it speaks to.
-- **The seven posts:** one post in each of the six formats below, plus a second 7-Question post on a **different** prevailing-knowledge myth. Fill every slot from the empathy map (buyer or prospect quotes for pain and objections, same voice rules as every page) and from what the user stated. The owner's own qualifications, numbers, clients, struggles, stories and milestones appear only as `[Confirm before publishing: ...]` unless the user stated them.
+- **`statement.text`:** One sentence naming the week's prevailing-knowledge myths and audience.
+- **The seven posts:** one in each of six formats plus a second 7-Question post on a **different** myth. Fill slots from the map (buyer/prospect quotes for pain/objections) and user facts. Owner qualifications, numbers, clients, struggles, stories, and milestones use `[Confirm before publishing: ...]` unless user-stated.
 - **Formats** (`EmpathySiteKit.POST_FORMATS`; each post lists its `parts` in exactly this order):
-  1. **7-Question post** (`seven-question`). Answer the outline first (stored as `outline`, shown on the page as the Outline): what the audience wants; the prevailing knowledge that is wrong; why it is wrong; how people will object (a two-line exchange: their objection in their words, then a line starting `Yea but`); the proper solution; the benefits and desires; the call to action. Then the post: `hook` (styled bold, the promise or contrarian claim) → `credibility` (`I spent [N years] doing [X]...` only if the user gave it) → `problem` (`Everybody wants [Q1].` / `The problem is [Q2/Q3].`) → `fix` (2–4 words in CAPS on its own line) → `benefits` (`Once you start doing this you'll...` then 2–4 benefit lines, each followed by a one-line elaboration) → `perfect-for` (`This is perfect for people who [identity/pain].`) → `spacer` (lines of just `.`) → `switch` (`Here's how you make the switch` then `#1`, `#2`, `#3`, each a short heading and 2–4 lines) → `close` (casual close + the call to action).
-  2. **I had it backwards** (`backwards`): `hook` (styled bold contrarian headline: `[Common thing] is a waste of time, but if you're set on it, do this..`) → `authority` (years, notable results; user-supplied only) → `struggle` (the owner's own struggle; user-supplied or a marker) → `turning-point` (a short punchy line) → `reveal` (styled bold) → `prevailing` (what "they" tell you, with a blunt warning that includes RUN) → `instead` (what to do instead, a short list or 3 lines) → `cta` (generous: help in the comments or send a resource).
-  3. **Problem / Solution / Story** (`problem-solution-story`): `lesson` (the lesson as a title plus a one-line plain definition) → `rollback` (exactly `Let's roll back the clock..`) → `moment` (one specific early mistake, ending on a punchline someone else said; the owner's story, so a marker unless stated) → `realization` (1–2 lines) → `from-then` (`From that point on I...` what the business does differently now, tied to the offer).
-  4. **Here's exactly how I do it** (`tactical`): `hook` (`Here's how to [result]..`) → `why-fail` (why most people fail, explained by how the system or platform works) → `wants` (paired lists `Here's what [X] wants:` / `Here's what they DO NOT want:`) → `process` (a numbered process of 4–6 steps with `I'll break this down in a minute` and a breakdown of the key step) → `signoff` (sign-off plus a `P.S.` with an engagement twist).
-  5. **If you had to...** (`question-hook`): `hook` (a stakes question as the first line, `If you...?`) → `questions` (2–3 follow-up questions naming the bad options buyers actually try, from the research) → `principle` (short one-line sentences) → `ask` (styled bold: ask readers to answer in the comments).
-  6. **Life-update proof** (`life-update`): `headline` (plain news about the owner's milestone; user-supplied, otherwise a fill-in marker) → `story` (3–6 short lines showing the result of the method without selling; marker unless stated) → `close` (a reflective close, no CTA or a soft one).
+  1. **7-Question post** (`seven-question`): First store/show `outline`: audience want; wrong prevailing knowledge; why wrong; objection exchange (their words, then a line starting `Yea but`); proper solution; benefits/desires; CTA. Then parts in order: `hook` (bold promise/contrarian claim); `credibility` (`I spent [N years] doing [X]...` only if user gave it); `problem` (`Everybody wants [Q1].` / `The problem is [Q2/Q3].`); `fix` (2–4 CAPS words, own line); `benefits` (`Once you start doing this you'll...`, then 2–4 benefit lines each with one-line elaboration); `perfect-for` (`This is perfect for people who [identity/pain].`); `spacer` (lines of `.`); `switch` (`Here's how you make the switch`, then `#1`–`#3`, each short heading + 2–4 lines); `close` (casual + CTA).
+  2. **I had it backwards** (`backwards`): parts `hook` (bold contrarian `[Common thing] is a waste of time, but if you're set on it, do this..`); `authority` (user-supplied years/results only); `struggle` (owner-supplied or marker); `turning-point` (short punchy line); `reveal` (bold); `prevailing` (what "they" tell you + blunt warning containing `RUN`); `instead` (short list/3 lines); `cta` (offer help in comments or send a resource).
+  3. **Problem / Solution / Story** (`problem-solution-story`): `lesson` (title + plain one-line definition); `rollback` exactly `Let's roll back the clock..`; `moment` (specific early mistake ending in someone else's punchline; owner story, marker unless supplied); `realization` (1–2 lines); `from-then` (`From that point on I...`, what business now does differently, tied to offer).
+  4. **Here's exactly how I do it** (`tactical`): `hook` (`Here's how to [result]..`); `why-fail` (why people fail, via system/platform); `wants` (paired `Here's what [X] wants:` / `Here's what they DO NOT want:` lists); `process` (numbered 4–6 steps, include `I'll break this down in a minute` and explain key step); `signoff` (sign-off + engagement-twist `P.S.`).
+  5. **If you had to...** (`question-hook`): `hook` first-line stakes question (`If you...?`); `questions` (2–3 research-based bad-option questions); `principle` (short one-line sentences); `ask` (bold comment invitation).
+  6. **Life-update proof** (`life-update`): `headline` plain owner milestone (supplied or marker); `story` 3–6 short lines showing method's result without selling (marker unless supplied); `close` reflective, no CTA or soft CTA.
 - **Voice checklist (every post and email; the validator checks mechanical rules):**
-  - One sentence per line with a blank line between lines; no paragraph longer than 2 sentences. Keep most lines short.
-  - Spoken punctuation (`..`, `…`) and at most 2 fillers (`Haha`, `Yea`, `Ok`, `lol`) per post. One talk-out-loud aside. A casual sign-off (`Hope this helps.`, `Good luck!`, `Do you agree?`).
-  - Posts may use Unicode math sans-serif bold or italic on the hook and one key reveal; emails never use Unicode styled letters.
-  - Concrete specifics from the research or the user, never invented. Admit a struggle before advising, and blame the prevailing knowledge or "the experts", never the reader.
-  - Never: em-dashes (`—`) or an en-dash used as a dash; AI tells (delve, game-changer, unlock, unleash, elevate, landscape, "in today's fast-paced", "it's not just X, it's Y", "let's dive in", "here's the thing:", tapestry, "navigate the complexities", seamless, robust, leverage, "I hope this finds you"); a tidy recap or "In summary" / "In conclusion" ending; more than 1 emoji; more than 3 hashtags on posts, hashtags only on a post's last line, or any hashtags in emails.
-  - Cite the quotes that fed each pain or objection line in the post's `quoteRefs` and in the page `notes`, never inside the post text.
-- **Required structure:** top-level `"posts"` array of exactly 7 objects `{ "format": "<format id>", "title": "Post N: <short name>", "outline": [7 answers] (7-Question posts only), "parts": [{ "part": "<part id>", "text": "..." }], "quoteRefs": ["bj-05 Q01"], "flag": "inference" }`. `quoteRefs` is non-empty in map mode; in interview mode use `[]` with a flag. `blocks` holds a short how-to-use note.
+- One sentence/line, blank line between; max 2 sentences/paragraph, mostly short.
+- Use spoken punctuation (`..`, `…`), max 2 fillers (`Haha`, `Yea`, `Ok`, `lol`) per post, one spoken aside, and a casual sign-off (`Hope this helps.`, `Good luck!`, `Do you agree?`).
+- Posts may style hook and one key reveal in Unicode math sans-serif bold/italic; emails never use Unicode styled letters.
+- Use concrete research/user specifics only. Admit struggle before advising; blame prevailing knowledge/"experts", never the reader.
+- Never use em-dash or en-dash as dash; AI tells (`delve`, `game-changer`, `unlock`, `unleash`, `elevate`, `landscape`, `in today's fast-paced`, `it's not just X, it's Y`, `let's dive in`, `here's the thing:`, `tapestry`, `navigate the complexities`, `seamless`, `robust`, `leverage`, `I hope this finds you`); tidy recap or `In summary`/`In conclusion`; >1 emoji; >3 post hashtags, hashtags except final post line, or any email hashtags.
+- Cite quotes behind every pain/objection in post `quoteRefs` and page `notes`, never post text.
+- **Required structure:** top-level `posts` array of exactly 7 `{ "format": "<format id>", "title": "Post N: <short name>", "outline": [7 answers] (7-Question only), "parts": [{ "part": "<part id>", "text": "..." }], "quoteRefs": ["bj-05 Q01"], "flag": "inference" }`. Map mode requires `quoteRefs`; interview mode uses `[]` and a flag. `blocks` has a short how-to-use note.
 
 ---
 
 ## Slot-to-source mapping table (every `of-*` and `mc-*` page)
 
-Trace every slot, block, and field to its evidence (`quoteRefs`). Older folders built by the retired quick interview keep their `"source": "answers"` pages as they are; every new page is built from the map. The owner's own facts (offer wording, business name) come from `data/owner.js` and `data/marketing.js`.
+Trace every slot/block/field to `quoteRefs`. Keep retired quick-interview `source: "answers"` pages unchanged; build new pages from the map. Owner facts (business name/offer wording) come from `data/owner.js` and `data/marketing.js`. Flags: F=`from your answers`, I=`inference`, E=`estimate`, U=`unproven`.
 
-| Page | Slot / Block / Field | Map mode source (`bj-*` / `ca-*` pages; cite `quoteRefs`) | Default flag when indirect (F=`from your answers`; I=`inference`; E=`estimate`; U=`unproven`) |
-|---|---|---|---|
-| **`of-01`** | `Offer` | `bj-12` (market gap), `bj-14` (USP), `ca-05` (competitor offers), `map.js` offer | `I`, `F` |
-| | `Mechanism` | `bj-12` (market gap), `bj-14` (USP), `bj-10` (loves), `bj-11` (hates) | `I`, `F` |
-| | `How it works` | `bj-14` (USP), `ca-06` (competitor friction to avoid), `map.js` offer | `I`, `F` |
-| | `Big Domino` | `bj-01` (audience), `bj-04`/`bj-13` (result), `bj-12`/`bj-14` (new method) | `I` |
-| **`of-02`** | `Audience` | `bj-01` (audience profile), `map.js` audience | `F` |
-| | `#1 keyword`, `#2 keyword` | `bj-02` (surface desire), `bj-04` (transformation), `bj-05` (obstacle), `ca-04` (ad words) | `I` |
-| | `What you sell`, `What it is` | `of-01` (`Offer`, `Mechanism`), `bj-14` (USP) | `F` |
-| | `Curiosity word` | `bj-14` (USP), `ca-03` (hooks), `of-01` (`Mechanism`) | `I` |
-| | `#1 result`, `#2 result` | `bj-04` (transformation), `bj-13` (actually want), `bj-02` (surface desire) | `F` |
-| | `Magic-wand payoff` | `bj-03` (who they become), `bj-04` (transformation) | `F` |
-| | `Pain to avoid` | `bj-05` (obstacle), `bj-06` (how it feels), `bj-11` (hates) | `F` |
-| | `Roadblock (even if...)` | `bj-05` (obstacle), `bj-06` (stuck), `bj-11` (hates), `ca-05` (offer friction) | `F` |
-| | `Timeframe` | `bj-07` (urgency), `bj-08` (cost of inaction) | `E` or `I` |
-| | `Headlines` (8–10, `hot`/`warm`/`cold`) | Built from the 12 variables + `bj-03`..`bj-07`, `bj-13`, `bj-14`, `ca-03`, `ca-04` | `I` / `F` |
-| | `Benefits` (>=3) | `bj-03`, `bj-04`, `bj-10` (loves), `bj-13`, `bj-14` | `F` / `I` |
-| | `Calls to action` (>=3) | `bj-07` (urgency), `of-01` (low-risk ask), `marketing.js` contact | `F` / `I` |
-| **`of-03`** | `1. Offer drop` | `bj-05`, `bj-06`, `bj-13`, `bj-14`, `of-01`, `of-02` | `I` / `F` |
-| | `2. Value drop` | `bj-05` (obstacle), `bj-12` (market gap), `of-01` (`Mechanism`) | `I` |
-| | `3. Qualification question` | `bj-05`, `bj-07` (urgency), `bj-11` (dislike of pressure) | `I` |
-| **`mc-mission`** | `PROBLEM` | `bj-05` (obstacle), `bj-11` (hates) | `F` |
-| | `AUDIENCE` | `bj-01` (audience), `map.js` audience | `I` (map if no quote), `F` |
-| | `DESIRE` | `bj-03` (who they become), `bj-04` (transformation), `bj-13` (actually want) | `F` |
-| | `EMPATHY` | `bj-06` (how it feels), `bj-03`, `bj-12`, `bj-14` | `I` |
-| **`mc-pitch`** | `AUDIENCE` | `bj-01`, `map.js` audience | `F` |
-| | `DESIRE` | `bj-04`, `bj-13` | `F` |
-| | `PROBLEM` | `bj-05`, `bj-11` | `F` |
-| | `SOLUTION` | `bj-12`, `bj-14`, `of-01` | `I`, `F` |
-| **`mc-story`** | `COMPANY` | `map.js` business / user input | `F` |
-| | `DESIRE` | `bj-03`, `bj-04`, `bj-13` | `F` |
-| | `SOLUTION_NEED` | `bj-12` (market gap), `bj-13` (actually want), `of-01` (`Mechanism`) | `I` |
-| | `PROBLEM` | `bj-05`, `bj-11` | `F` |
-| | `PAIN` | `bj-06` (how it feels, how long) | `F` |
-| | `FEAR` | `bj-08` (cost of inaction), `bj-06`, `bj-07` | `I`, `F` |
-| | `BELIEF` | `bj-12` (market gap), `bj-14` (USP) | `I`, `F` |
-| | `AUTHORITY_SOLUTION` | `bj-14` (USP), `bj-10` (loves), `of-01` | `I`, `F` |
-| **`mc-cta`** | `RESULT` | `bj-04`, `bj-13`, `bj-14` | `F` |
-| | `CONTACT` | `marketing.js` contact / user input | `F` or `U` |
-| | `ACTION` | `of-01` (`How it works`), `bj-14` | `I` / `F` |
-| | `DESIRE` | `bj-03`, `bj-04`, `bj-13` | `F` |
-| | `PAIN` | `bj-06`, `bj-05` | `F` |
-| | 3 `steps` | `of-01` (`How it works`) + `CONTACT` + `DESIRE` | `F` / `I` |
-| **`mc-journey`** | `Mindset` | `bj-05`, `bj-06`, `bj-09`, `bj-11` (doubts/objections by stage), `ca-01` | `I` |
-| | `Info they need` | `bj-07`, `bj-08`, `bj-12`, `bj-13`, `bj-14` | `I` |
-| | `Content to create` | `bj-02`..`bj-08`, `ca-02` (social by stage), `ca-07` (media) | `I` |
-| | `Content to test` | `of-02` (headlines), `ca-03` (hooks), `ca-04` (ad words), `ca-06` (funnels) | `I` |
-| | `Key terms` | Verbatim phrasing from `bj-02`..`bj-13`, `ca-04` | `I` |
-| | `Where to advertise` | `bj-01`, quote platforms across `bj-*`, `ca-08` (distribution channels) | `I` |
-| **`mc-story-ads`** | `Focused slice`, `Low-risk ask`, `Honest exchange` | `of-01`, `bj-11` (lock-in hates), `bj-12`, `bj-14`, `ca-05` | `I` / `F` |
-| | `Stage 1 · Cold: value` (scripts + short copy) | Vivid moments & enemy from `bj-05`, `bj-06`, `bj-07`, `bj-08`, `bj-03`, `bj-04`; hooks from `ca-03`, `ca-04`, `ca-07` | `I` / `F` |
-| | `Stage 2 · Warm: lead magnet` (scripts + short copy) | Old-way pain from `bj-09`, `bj-11`, `bj-12`; mechanism & quick win from `bj-14`, `of-01`, `of-03` | `I` / `F` |
-| | `Stage 3 · Hot: offer` (scripts + short copy) | Offer & low-risk slice from `of-01`, `of-02`, `bj-13`, `bj-14`, `ca-05` | `I` / `F` |
-| **`mc-landing`** | `headline`, `subhead` | `bj-03`, `bj-04`, `bj-13`, `bj-14`, `of-02` | `F` |
-| | `opener` (results + painful situation + inline words + pull-quotes) | `bj-02`..`bj-06`, `mc-story` | `F` |
-| | `cost` | `bj-07`, `bj-08` | `F` / `I` |
-| | `marketGap` (belief, prevailing knowledge, gap, agitation) | `bj-09`, `bj-11`, `bj-12`, `bj-14`, `ca-01`, `ca-05`, `mc-mission` | `I` |
-| | `betterWay`, `clarity`, `benefits`, `features` | `bj-13`, `bj-14`, `of-01`, `of-02` | `F` / `I` |
-| | `faq` | Doubts/frustrations from `bj-09`, `bj-11`, `bj-12`, `ca-05`, `mc-journey` | `I` |
-| | `valueStack` prices, `guarantee`, `urgency`, `letter.from` / `signoff`, `[Owner result]` | the user's own words only (`data/business.js` when saved) | Filled from `data/business.js`; otherwise short inline bracket placeholders (`[Your price]`, `[Your guarantee]`, etc.) + `beforePublish` checklist |
-| | `plan` (3-step plan), `cta.button`, `form`, `connectNote`, `beforePublish` | `mc-cta`, `of-01` (`How it works`), `of-02` CTAs, `marketing.js` contact | `F` |
-| **`mc-posts`** | `outline`, myths (`prevailing`, `problem`), objections (`Yea but`) | `bj-09`, `bj-11`, `bj-12`, `ca-01`, `ca-03`, `ca-04` | `I` |
-| | pain, `questions`, `perfect-for` | `bj-05`..`bj-08`, `bj-01` | `F` / `I` |
-| | `fix`, `switch`, `process`, `benefits` | `bj-13`, `bj-14`, `of-01`, `of-02` | `F` / `I` |
-| | `credibility`, `authority`, `struggle`, `moment`, `headline`, `story` | the user's own words only | `[Confirm before publishing: ...]` otherwise |
-| | `close`, `cta`, `ask` | `mc-cta`, `of-02` CTAs | `I` |
+- **`of-01`** — Offer: `bj-12,bj-14,ca-05,map.js` (I,F); Mechanism: `bj-12,bj-14,bj-10,bj-11` (I,F); How it works: `bj-14,ca-06,map.js` (I,F); Big Domino: `bj-01,bj-04,bj-13,bj-12,bj-14` (I).
+- **`of-02`** — Audience: `bj-01,map.js` (F); #1/#2 keyword: `bj-02,bj-04,bj-05,ca-04` (I); What you sell/What it is: `of-01,bj-14` (F); Curiosity word: `bj-14,ca-03,of-01` (I); #1/#2 result: `bj-04,bj-13,bj-02` (F); Magic-wand payoff: `bj-03,bj-04` (F); Pain to avoid: `bj-05,bj-06,bj-11` (F); Roadblock (even if...): `bj-05,bj-06,bj-11,ca-05` (F); Timeframe: `bj-07,bj-08` (E/I); Headlines (8–10, all hot/warm/cold): 12 variables + `bj-03`–`bj-07,bj-13,bj-14,ca-03,ca-04` (I/F); Benefits (3+): `bj-03,bj-04,bj-10,bj-13,bj-14` (F/I); CTAs (3+): `bj-07,of-01,marketing.js` contact (F/I).
+- **`of-03`** — Offer drop: `bj-05,bj-06,bj-13,bj-14,of-01,of-02` (I/F); Value drop: `bj-05,bj-12,of-01` (I); Qualification question: `bj-05,bj-07,bj-11` (I).
+- **`mc-mission`** — PROBLEM `bj-05,bj-11` (F); AUDIENCE `bj-01,map.js` (I without quote/F); DESIRE `bj-03,bj-04,bj-13` (F); EMPATHY `bj-06,bj-03,bj-12,bj-14` (I).
+- **`mc-pitch`** — AUDIENCE `bj-01,map.js` (F); DESIRE `bj-04,bj-13` (F); PROBLEM `bj-05,bj-11` (F); SOLUTION `bj-12,bj-14,of-01` (I/F).
+- **`mc-story`** — COMPANY `map.js`/user (F); DESIRE `bj-03,bj-04,bj-13` (F); SOLUTION_NEED `bj-12,bj-13,of-01` (I); PROBLEM `bj-05,bj-11` (F); PAIN `bj-06` (F); FEAR `bj-08,bj-06,bj-07` (I/F); BELIEF `bj-12,bj-14` (I/F); AUTHORITY_SOLUTION `bj-14,bj-10,of-01` (I/F).
+- **`mc-cta`** — RESULT `bj-04,bj-13,bj-14` (F); CONTACT `marketing.js`/user (F/U); ACTION `of-01,bj-14` (I/F); DESIRE `bj-03,bj-04,bj-13` (F); PAIN `bj-06,bj-05` (F); 3 steps `of-01` How it works + CONTACT + DESIRE (F/I).
+- **`mc-journey`** — Mindset `bj-05,bj-06,bj-09,bj-11,ca-01`; Info they need `bj-07,bj-08,bj-12`–`bj-14`; Content to create `bj-02`–`bj-08,ca-02,ca-07`; Content to test `of-02,ca-03,ca-04,ca-06`; Key terms `bj-02`–`bj-13,ca-04`; Where to advertise `bj-01,bj-*` platforms, `ca-08` (all I).
+- **`mc-story-ads`** — Slice/ask/exchange: `of-01,bj-11,bj-12,bj-14,ca-05`; Cold: moments/enemy `bj-03`–`bj-08`, hooks `ca-03,ca-04,ca-07`; Warm: old-way pain `bj-09,bj-11,bj-12`, mechanism/quick win `bj-14,of-01,of-03`; Hot: `of-01,of-02,bj-13,bj-14,ca-05` (I/F).
+- **`mc-landing`** — Headline/subhead: `bj-03,bj-04,bj-13,bj-14,of-02` (F); opener `bj-02`–`bj-06,mc-story` (F); cost `bj-07,bj-08` (F/I); marketGap `bj-09,bj-11,bj-12,bj-14,ca-01,ca-05,mc-mission` (I); betterWay/clarity/benefits/features `bj-13,bj-14,of-01,of-02` (F/I); FAQ `bj-09,bj-11,bj-12,ca-05,mc-journey` (I); valueStack prices, guarantee, urgency, letter, owner result = user words from `data/business.js` or placeholders + `beforePublish`; plan/CTA/form/connectNote/beforePublish: `mc-cta,of-01,of-02,marketing.js` contact (F).
+- **`mc-posts`** — outline/myths/objections: `bj-09,bj-11,bj-12,ca-01,ca-03,ca-04` (I); pain/questions/perfect-for: `bj-05`–`bj-08,bj-01` (F/I); fix/switch/process/benefits: `bj-13,bj-14,of-01,of-02` (F/I); credibility/authority/struggle/moment/headline/story: user words or `[Confirm before publishing: ...]`; close/CTA/ask: `mc-cta,of-02` (I).
 
 ---
 
 ## Markdown mirror layout (`OFFER.md` and `MARKETING-COPY.md`)
 
-Write plain-text Markdown mirrors in `empathy-map/<slug>/` (skipping either file if it already exists unless the user explicitly requested a refresh with a `.bak` backup):
+Write plain-text mirrors in `empathy-map/<slug>/`; skip an existing file unless the user requests refresh with a `.bak` backup. `OFFER.md`: `of-01`–`of-03`; `MARKETING-COPY.md`: `mc-mission`, `mc-pitch`, `mc-story`, `mc-cta`, `mc-journey`, `mc-story-ads`, `mc-landing`, `mc-posts`.
 
-- `OFFER.md` covers `of-01`, `of-02`, `of-03` in order.
-- `MARKETING-COPY.md` covers `mc-mission`, `mc-pitch`, `mc-story`, `mc-cta`, `mc-journey`, `mc-story-ads`, `mc-landing`, `mc-posts` in order.
-
-For each page section, include in this exact order:
-1. Heading (`## <Page title>`) and the page question.
-2. **Main statement** (with any non-empty flag noted in brackets).
-3. **The evidence:** each cited quote from `quoteRefs` with verbatim quote text, source link, date, and platform.
-4. **Deliverable content:** the blocks in clean plain Markdown (fields, lists, cards, steps, Big Domino, scripts, posts, emails, or landing summary). Keep every `[Confirm before publishing: ...]` marker word for word; the validator checks the mirror carries each one.
-5. **Worth exploring (Exploratory: not proven yet):** the 1–3 `explore` items.
-6. **Notes** (when present).
+Each page section, in order: `##` title and question; **Main statement** (bracket any non-empty flag); **The evidence** (each cited quote verbatim with source link, date, platform); clean Markdown deliverables (fields/lists/cards/steps/Big Domino/scripts/posts/emails/landing summary); **Worth exploring (Exploratory: not proven yet)** (all 1–3 items); **Notes** when present. Preserve every `[Confirm before publishing: ...]` marker exactly; the validator checks mirror parity.
 
 ---
 
@@ -473,27 +340,27 @@ form{display:grid;gap:14px;margin-top:12px}
       <p class="subhead">So that [result] without [pain].</p>
     </header>
     <div class="beat" data-beat="opener">
-      <p>[Time and place from the buyer's words, opening in the middle of the scene.]</p>
-      <p>[The buyer's pain, in their words.]</p>
+      <p>[Buyer-grounded scene.]</p>
+      <p>[Buyer pain.]</p>
       <p>[What the buyer wants.]</p>
-      <p>[Short quote lead-in, immediately followed by the pull quote below.]</p>
+      <p>[Immediate quote lead-in.]</p>
       <figure class="pull-quote"><blockquote>[Verbatim buyer quote]</blockquote><figcaption>[Generic buyer role]</figcaption></figure>
-      <p>[The problem is not you. Reframe the obstacle without blaming the buyer.]</p>
+      <p>[The problem is not you.]</p>
     </div>
     <p class="placeholder" data-placeholder="TESTIMONIAL">[TESTIMONIAL]</p>
     <div class="beat" data-beat="cost">
       <h2>You shouldn't have to choose between [this] and [that]</h2>
-      <p>Six months from now, [honest cost of waiting]. [Your stat]</p>
-      <p>Six years from now, [honest longer-term cost of waiting].</p>
+      <p>Six months from now, [cost of waiting]. [Your stat]</p>
+      <p>Six years from now, [long-term cost].</p>
     </div>
     <div class="beat" data-beat="market-gap">
       <p>At [Company], we believe [what should be true]. [Your experience]</p>
-      <p>[What everyone tells the buyer to do, and why it does not solve the actual problem.]</p>
-      <p>It is not your fault. [Explain the gap without blaming the buyer.]</p>
+      <p>[Why usual advice fails.]</p>
+      <p>It is not your fault. [Explain the gap.]</p>
     </div>
     <div class="beat" data-beat="better-way">
       <h2>There's a better way.</h2>
-      <p>Unlike [generic competitor categories], [your distinct mechanism and why it works].</p>
+      <p>Unlike [generic competitor categories], [your mechanism].</p>
       <p class="imagine-line">Imagine [first grounded benefit].</p>
       <p class="imagine-line">Imagine [second grounded benefit].</p>
       <p class="imagine-line">Imagine [third grounded benefit].</p>
@@ -501,15 +368,15 @@ form{display:grid;gap:14px;margin-top:12px}
     <div class="beat" data-beat="clarity">
       <p class="offer-name"><strong>[Offer name]</strong></p>
       <p class="tagline">[One clear offer line.]</p>
-      <p>[What it is, for whom, and what it does.]</p>
+      <p>[What it is, who it serves, what it does.]</p>
       <p class="perfect-for"><strong>Perfect for</strong> [buyer situation A], [buyer situation B], and [buyer situation C].</p>
     </div>
     <div class="beat" data-beat="benefits">
       <p><strong>You'll be able to:</strong></p>
       <ul class="benefits">
-        <li>[Concrete outcome] <span class="aside">(so you can [reason])</span></li>
-        <li>[Concrete outcome] <span class="aside">(without [pain])</span></li>
-        <li>[Concrete outcome] <span class="aside">(so you can [reason])</span></li>
+        <li>[Outcome] <span class="aside">(so you can [reason])</span></li>
+        <li>[Outcome] <span class="aside">(without [pain])</span></li>
+        <li>[Outcome] <span class="aside">(so you can [reason])</span></li>
       </ul>
     </div>
     <div class="beat" data-beat="offer-1">
@@ -542,9 +409,9 @@ form{display:grid;gap:14px;margin-top:12px}
     <div class="beat" data-beat="plan">
       <p class="lead-in"><strong>Here is how it works</strong></p>
       <ol class="plan-steps">
-        <li><strong>Step 1:</strong> [First simple action.]</li>
-        <li><strong>Step 2:</strong> [What happens next.]</li>
-        <li><strong>Step 3:</strong> [What the buyer does or receives.]</li>
+        <li><strong>Step 1:</strong> [First action.]</li>
+        <li><strong>Step 2:</strong> [Next.]</li>
+        <li><strong>Step 3:</strong> [Buyer action/result.]</li>
       </ol>
     </div>
     <div class="beat" data-beat="offer-2">
