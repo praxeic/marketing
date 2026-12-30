@@ -1,6 +1,6 @@
 ---
 name: practice
-description: "Route to open-customer, cold-call, or sales-call practice."
+description: "Choose the right customer practice and start it: an open customer conversation, a cold call, or a sales call. Use to role-play a customer, rehearse a cold or sales call, or practice objections."
 ---
 
 # Practice router (/practice)
