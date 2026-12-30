@@ -55,7 +55,7 @@ File: assets/plan.css
 .hp-st ol li{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line-2);font-size:14px}
 .hp-st ol li:last-child{border-bottom:1px solid var(--line-2)}
 .hp-st ol i{font:700 12px var(--font);font-style:normal;color:var(--faint);font-variant-numeric:tabular-nums}
-.hp-st ol span{margin-left:auto;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.hp-st ol span{flex:none;margin-left:auto;max-width:45%;text-align:right;font-size:12.5px;color:var(--muted)}
 .hp-st .px-btn{margin-top:auto;align-self:flex-start}
 .hp-score{padding:20px 22px}
 .hp-cells{display:grid;grid-template-columns:repeat(var(--n,14),minmax(0,1fr));gap:4px;margin:14px 0 10px}
