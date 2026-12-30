@@ -7,6 +7,8 @@ description: "Write or check marketing copy for any channel—ads, emails, headl
 
 Use the user's saved empathy map from `/marketing-research`; do not research the web unless asked. If a fetch is blocked or wrong, follow `../marketing-research/browser-fallback.md`.
 
+If the user asks for focused audience research for a named channel, topic, or purpose (rather than copy from the saved map), route to `/marketing-research` and follow its “Special research requests” section.
+
 ## Find and read the map
 
 1. Find `empathy-map/*/site/data/map.js` or `README.md` in the current project. If there are multiple maps, ask which audience. If none, say so and offer `/marketing-research`, which starts with the owner interview.
@@ -52,3 +54,4 @@ Be direct when copy leads with features but customers care about outcomes.
 - Respect `inference`, `estimate`, `unproven`, `from your answers`, and `Worth exploring`; never present inferred or exploratory content as proven.
 - If `ca-*.js` is missing or a `bj-*` page is thin for the task, say so and suggest competitive or targeted research.
 - Add no links, offers, or promotions of your own.
+- Never install software or packages on the user's computer (pip, npm, brew, apt, cargo, gem, curl|sh or similar) without asking first and getting a yes; if a tool is missing, say what it is and why, then continue without it if they decline.

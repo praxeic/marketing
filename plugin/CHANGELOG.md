@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.0 — 2026-12-30
+
+- **Research homepage.** Show the client's business name followed by “Audience” in the overview heading and browser tab title; keep the audience description as the subtitle.
+- **Special research requests.** Focused channel, topic, and purpose research reuses the existing empathy map method and generic page renderer, with an optional data-driven registry, namespaced pages, grouped navigation, and an evidence-linked takeaway page.
+- **Research site.** Added optional registry loading with legacy-site fallback, responsive horizontal top navigation, empty-evidence honesty, and safe request labels and slugs.
+- **Routing and safeguards.** `/marketing` and `/marketing-copy` route focused research requests to `/marketing-research`; every tool-running skill states the install-with-consent rule.
+
 ## 0.8.0 — 2026-12-30
 
 - **Email area.** Added a method overview, five-email drip sequence, and six broadcast types, with quote-backed copy rules, placeholders, a Markdown mirror, and validation. The welcome sequence now lives in the drip.
