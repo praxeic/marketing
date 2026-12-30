@@ -696,7 +696,7 @@ class PackRoundTripChecks {
   compareTree(label, gotDir, wantRel, files) {
     for (const f of files) {
       const got = join(gotDir, f);
-      const ok = existsSync(got) && this.sha(readFileSync(got)) === this.sha(readFileSync(this.repo.path(join(wantRel, f))));
+      const ok = existsSync(got) && this.sha(readFileSync(got, 'utf8')) === this.sha(this.packs.packedContent(wantRel, f));
       this.report.check(ok, `${label}: unpacked ${f} differs from ${wantRel}/${f}`);
     }
     const extra = this.listAll(gotDir).filter((f) => !files.includes(f));
@@ -719,7 +719,7 @@ class PackRoundTripChecks {
     this.report.check(readFileSync(shell, 'utf8') === 'edited by the user\n' && readFileSync(asset, 'utf8') === 'old asset\n', `${label}: default unpack must not overwrite existing files`);
     this.unpack(cmd, script, 'site', siteDir, ['--assets']);
     this.report.check(readFileSync(shell, 'utf8') === 'edited by the user\n', `${label}: --assets must never overwrite an .html shell`);
-    this.report.check(readFileSync(asset, 'utf8') === this.repo.read(join(TemplatePackSet.TEMPLATE_DIR, 'assets/site.css')), `${label}: --assets must refresh a differing asset`);
+    this.report.check(readFileSync(asset, 'utf8') === this.packs.packedContent(TemplatePackSet.TEMPLATE_DIR, 'assets/site.css'), `${label}: --assets must refresh a differing asset`);
     this.report.check(existsSync(`${asset}.bak`) && readFileSync(`${asset}.bak`, 'utf8') === 'old asset\n', `${label}: --assets must save the old asset as .bak first`);
   }
 
@@ -745,6 +745,8 @@ class PackRoundTripChecks {
           this.unpack(cmd, script, 'tools', tools);
         } catch (e) { r.error(`${label}: unpacker failed: ${e.message}`); continue; }
         this.compareTree(`${label} template`, site, TemplatePackSet.TEMPLATE_DIR, templateFiles);
+        try { new vm.Script(readFileSync(join(site, 'assets/site.js'), 'utf8'), { filename: 'packed assets/site.js' }); }
+        catch (e) { r.error(`${label}: packed site.js does not parse: ${e.message}`); }
         this.compareTree(`${label} tools`, tools, TemplatePackSet.TOOLS_DIR, TemplatePackSet.TOOL_FILES);
         this.checkFlags(label, cmd, script, site);
       }
