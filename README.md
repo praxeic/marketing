@@ -2,7 +2,7 @@
 
 **Know exactly what to say to get your customers to want to buy your stuff.**
 
-This repository holds the Read Your Customers' Minds plugin for Claude and for ChatGPT / Codex. Its local site includes an Email area with an overview, a five-email drip sequence, and broadcasts. The installable plugin is the [`plugin/`](plugin/) folder; its README is [`plugin/README.md`](plugin/README.md) and the full guide is [`docs/GUIDE.md`](docs/GUIDE.md).
+This repository holds the Read Your Customers' Minds plugin for Claude and for ChatGPT / Codex. Its local site includes an Email area with an overview, a five-email drip sequence, and broadcasts, plus focused research areas when a user asks about a named channel, topic, or purpose. The installable plugin is the [`plugin/`](plugin/) folder; its README is [`plugin/README.md`](plugin/README.md) and the full guide is [`docs/GUIDE.md`](docs/GUIDE.md).
 
 ## Install
 

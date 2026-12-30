@@ -2,6 +2,8 @@
 
 This is the single rule for what to do when a website rejects automated collection. It applies to every page you open for research in this plugin: every Buyer's Journey page (`bj-01` through `bj-14`), every Competitive Analysis page (`ca-01` through `ca-08`), the URL re-check steps, any web research `/marketing` or `/marketing-copy` does when the user asks for it, and any other skill in this plugin that opens web pages. Helpers you hand page reading to follow it too.
 
+Never install software or packages on the user's computer (pip, npm, brew, apt, cargo, gem, curl|sh or similar) without asking first and getting a yes; if a tool is missing, say what it is and why, then continue without it if they decline.
+
 ## 1. When to switch to the browser
 
 Switch to the browser for a page as soon as any fetch tool, web tool, API call, or script you used on it gives you any of these:
