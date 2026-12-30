@@ -1,20 +1,20 @@
 # The owner interview and the three perspectives
 
-The single rule for how `/marketing-research` and `/marketing` start a new map, and for the three perspectives every research page shows. `/practice` and `/marketing-copy` read the saved answers. There is no quick mode: no map is built, and no Offer or Marketing Copy is written, without the research.
+Use this when `/marketing-research` or `/marketing` starts a map. `/practice` and `/marketing-copy` read saved answers. No quick mode: research precedes the map, Offer, and Copy.
 
 ## When to run it
 
-Run the interview when the user starts `/marketing` or `/marketing-research` (menu option 1) and no research exists yet: no `empathy-map/*/site/data/bj-01.js`. Skip it when `site/data/owner.js` already exists for that map; reuse those answers. When an existing map has research but no `site/data/owner.js`, offer the interview once ("so every page can show what you said next to what your audience and competitors say"), then add the three perspectives to its pages.
+Run when `/marketing` or `/marketing-research` starts (menu option 1) and there is no `empathy-map/*/site/data/bj-01.js`. Skip and reuse answers if that map has `site/data/owner.js`. For an existing researched map without it, offer the interview once ("so every page can show what you said next to what your audience and competitors say"), then add the perspectives.
 
 ## The opening (say it as written)
 
 > Awesome. I'm going to do a deep dive on your target audience and your industry to find out exactly what drives your customers. But first I need to interview you as the business owner so I know my research is accurate. Ready for a quick interview?
 
-If they say yes (or anything like it), start question 1. If they would rather not, say in one line that every research page compares their view with what their audience and competitors say, so the research starts after the interview, and wait. A reply of `skip` to any single question is fine.
+If yes, start question 1. If not, say in one line that each page compares their view with audience and competitors and research starts after the interview; wait. `skip` is allowed for any question.
 
 ## The questions
 
-Ask ONE question per message, in this order, in plain words. These ask for the owner's own view, not research, so never correct or argue with an answer and never research before the interview ends.
+Ask ONE plain-language question per message, in order. These ask for the owner's view: don't correct or argue, and don't research before the interview ends.
 
 | # | key | question |
 |---|---|---|
@@ -26,12 +26,12 @@ Ask ONE question per message, in this order, in plain words. These ask for the o
 | 6 | `obstacle` | In your view, what's the big obstacle that keeps them from what they want? |
 | 7 | `desire` | And what do they want most? |
 
-A one-line acknowledgement before the next question is fine ("Got it."). Never add a question. Record what they say; ask a follow-up only when an answer is empty or unreadable.
+One-line acknowledgement is fine ("Got it."). Don't add questions. Record answers; follow up only if empty or unreadable.
 
 ## Saving after every answer
 
-- **After question 1**, compute `<audience-slug>` from the audience in two to five words (lowercase ASCII words joined by hyphens, for example `independent-coffee-shop-owners`, at most 40 characters, `my-audience` if empty; append `-2`, `-3` when the folder is taken), create `empathy-map/<audience-slug>/`, unpack the tools and the site template (see "Unpack the template and tools" in `SKILL.md`), and write `site/data/owner.js`.
-- **After every answer**, rewrite `site/data/owner.js` and `OWNER.md` so stopping mid-interview loses nothing. A later run that finds fewer than 7 answers resumes at the next question.
+- **After question 1**, make `<audience-slug>` from 2–5 lowercase ASCII words joined by hyphens (max 40 chars; `my-audience` if empty; append `-2`, `-3` if taken), create `empathy-map/<audience-slug>/`, unpack tools/template per `SKILL.md` "Unpack the template and tools", and write `site/data/owner.js`.
+- **After every answer**, rewrite `site/data/owner.js` and `OWNER.md`; a later run resumes at the next question when fewer than 7 answers exist.
 - `site/data/owner.js` (exact shape; strings stored verbatim with `JSON.stringify`):
 
 ```js
@@ -45,27 +45,27 @@ EmpathyMap.owner({
 });
 ```
 
-- `answers` holds all 7 keys in table order once the interview is done. A skipped or empty reply is `"answer": "", "skipped": true`.
-- `OWNER.md` is the plain-text mirror: a `# What you said · <business>` title, the line `These are the owner's answers: the owner's view, not evidence.`, then each question as a `##` heading with the answer verbatim (or `Skipped`). Regenerate it from `owner.js`; never edit it separately.
-- When the interview ends, continue straight into the research (`SKILL.md`, "How to run it"). `/marketing` continues there too, then builds Offer and Marketing Copy from the finished map. Use the answers for the research brief: `offer` and `websites` say what the business sells, `audience` and `target` say who to research. Research the category, never the owner's own brand, and never quote the owner's own websites as audience or competitor evidence.
-- **Older folders from the retired 10-question interview** (`site/data/marketing.js` with `"source": "answers"`): copy the answers it shares into `owner.js` (`audience` to `audience`, `desire` to `desire`, `problem` to `obstacle`, `offer` to `offer`, the business name into `business`), ask only the missing questions, then run the research. Keep its existing pages as they are.
+- `answers` holds all 7 table keys in order when complete. Skipped/empty replies use `"answer": "", "skipped": true`.
+- `OWNER.md` mirrors owner.js: `# What you said · <business>`, `These are the owner's answers: the owner's view, not evidence.`, then each question as a `##` with its verbatim answer or `Skipped`. Regenerate; don't edit separately.
+- When complete, go straight to research (`SKILL.md`, "How to run it"); `/marketing` then builds Offer/Copy from the map. Use `offer`/`websites` for what the business sells and `audience`/`target` for who to research. Research the category, never the owner brand or its sites as audience/competitor evidence.
+- **Retired 10-question folders** (`site/data/marketing.js`, `"source": "answers"`): transfer shared answers (`audience`, `desire`, `problem`→`obstacle`, `offer`, business name), ask only missing questions, then research. Keep existing pages unchanged.
 
 ## The three perspectives on every research page
 
-Every Buyer's Journey page (`bj-01`..`bj-14`) and the Customer avatar (`av-01`) shows, in order:
+Every Buyer's Journey page (`bj-01`–`bj-14`) and Customer avatar (`av-01`) shows, in order:
 
 1. **What you said**: the owner's view from the interview (`ownerView`).
 2. **What your audience says**: the page's statement, verbatim audience quotes and blocks, exactly as before.
 3. **What your competitors say**: how competitors describe and address this audience on this page's question (`competitorView`), with their quotes.
 
-Then a short **Confirmation read** (`confirmation`): where competitors confirm or contradict the audience, and where the owner's view matches or misses. The gaps are the insight, so name them plainly.
+Then a short **Confirmation read** (`confirmation`) states where competitors confirm/contradict buyers and where the owner matches/misses; name the gaps plainly.
 
-Write these after Competitive Analysis (`competitive.md`), because the competitor side cites `ca-*` quotes. Page fields (exact shapes are in `data-format.md`):
+Write these after Competitive Analysis (`competitive.md`) so competitor views can cite `ca-*` quotes. Exact shapes: `data-format.md`.
 
-- `ownerView`: `{ "text", "answerKeys" }`. One or two sentences in second person ("You said...") from the answers in `answerKeys`. Quote the owner only with words from their answers. Never cite a quote here: the owner's view is never evidence.
-- `competitorView`: `{ "text", "quoteRefs", "flag" }`. How competitors frame this page's question, citing `ca-* Qnn` competitor-voice quotes (each has its source URL and date). If a competitor line you need is not saved yet, add it to the matching `ca-*` page first (verbatim, re-checked, fingerprinted, following `browser-fallback.md` when a fetch is blocked), then cite it. When no competitor addresses the question, write that, leave `quoteRefs` empty and use the `silent` verdict.
+- `ownerView`: `{ "text", "answerKeys" }`; 1–2 second-person sentences ("You said...") from those answers. Quote only their words; never cite quotes because owner views aren't evidence.
+- `competitorView`: `{ "text", "quoteRefs", "flag" }`; frame the question with dated/URL-backed competitor-voice `ca-* Qnn` quotes. If needed text is missing, add/recheck/fingerprint it in its `ca-*` page first, following `browser-fallback.md` on fetch blocks. If competitors are silent, say so, use empty refs, and set the verdict `silent`.
 - `confirmation.competitors`: `{ "verdict": "confirm | contradict | mixed | silent", "text" }`.
-- `confirmation.owner`: `{ "verdict": "match | partial | miss | not-said", "text" }`; `not-said` only when every answer behind `ownerView` was skipped.
+- `confirmation.owner`: `{ "verdict": "match | partial | miss | not-said", "text" }`; `not-said` only if all `ownerView` answers were skipped.
 
 Which answers feed which page:
 
@@ -77,18 +77,18 @@ Which answers feed which page:
 | `bj-09`, `bj-10`, `bj-11` | `know`, `offer` |
 | `bj-12`, `bj-14` | `offer`, `websites` |
 
-Add each page's three perspectives to its section in `BUYERS-JOURNEY.md` under `### What you said`, `### What your competitors say` and `### Confirmation read` (verdict word, then text), word for word as in the data.
+In each `BUYERS-JOURNEY.md` section, mirror `### What you said`, `### What your competitors say`, and `### Confirmation read` (verdict then text) word for word from data.
 
 ## The business details (`data/business.js`)
 
-The Business page (`business.html`) holds the owner's own facts so the sales page, the copy and the posts come out ready to use: name, website, phone, email, address, city or service area, hours, license or qualifications, offer name and price, guarantee, landing and booking page links, social profiles, logo and photo paths, and the primary call to action. They are the owner's statements, shown as such, never evidence. There is no second interview.
+The Business page (`business.html`) stores owner facts used by sales page/copy/posts. They are statements, never evidence; don't run a second interview. Its exact fields are below.
 
-- **From the interview, never asked again.** When the interview ends, write `site/data/business.js` and `BUSINESS.md`: `name` from question 4, the addresses from question 4 sorted into `website`, `bookingUrl`, `landingUrl` and `social` (a booking or scheduling link is `bookingUrl`; a social profile or listing goes in `social`), and `offerName` from question 5 only if the owner named the offer.
-- **One short batch, once, before any copy.** Before `/marketing` writes Offer or Marketing Copy, list only the fields that are still missing and not in `skipped`, in ONE message, and say they can answer any of them or say skip:
+- **From the interview, never ask again.** On completion write `site/data/business.js` and `BUSINESS.md`: question 4's name and URLs sorted into `website`, `bookingUrl`, `landingUrl`, and `social` (booking/scheduling link → `bookingUrl`; profile/listing → `social`); question 5's `offerName` only if named.
+- **One short batch, once, before any copy.** Before `/marketing` writes Offer or Marketing Copy, list only missing fields not in `skipped` in ONE message; say they may answer any or say skip:
 
-> Before I write your sales page, a few business details so it's ready to publish. Answer any you like in one reply, or say skip: [only the missing ones, for example: phone, email, booking or appointment page, hours, your city or service area, license or qualifications, your name and title, offer name and price, any guarantee, the one thing a reader should do (call, book, buy), logo or photo file in the site folder].
+> Before I write your sales page, share any missing details you'd like: [missing field names]. Answer any in one reply, or say skip.
 
-  Save what they give in their words; every field they skip or leave out is `""` and listed in `skipped`. Set `asked` to today. Once `asked` is set, never ask again; update a field only when the user gives it.
+  Save their words; unanswered/skipped fields are `""` and listed in `skipped`. Set `asked` to today. Never ask again after `asked` is set; update only on user-provided changes.
 - **Never invent a detail.** No made-up phone, address, price, guarantee, qualification or link. Images are file paths inside the site folder (for example a file the owner put in `site/assets/`), never a web address.
 - `site/data/business.js` (exact shape; strings verbatim with `JSON.stringify`; every field a string except `social`):
 
@@ -101,4 +101,4 @@ EmpathyMap.business({
 });
 ```
 
-- `BUSINESS.md` is the plain-text mirror: a `# Business · <name>` title, the line `These are the owner's statements, not evidence.`, then each field label from the Business page as a `##` heading with its value (`Skipped` or `Not given yet` when empty; social profiles as `- <label>: <url>` lines). Regenerate it from `business.js`; never edit it separately.
+- `BUSINESS.md` mirrors `business.js`: `# Business · <name>`, `These are the owner's statements, not evidence.`, then each Business-page field as a `##` and its value (`Skipped`/`Not given yet` if empty; social as `- <label>: <url>`). Regenerate; don't edit separately.

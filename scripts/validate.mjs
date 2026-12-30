@@ -35,19 +35,23 @@ class Spec {
   ];
 
   static AREAS = [
+    { id: 'plan', title: 'Plan', navHeading: 'PLAN', groups: [['Your plan', ['implementation-report', 'implementation-plan', 'daily']]] },
     { id: 'research', title: 'Research', navHeading: 'RESEARCH', groups: [['', ['overview']], ['Customer', ['av-01', 'bj-01']], ['Empathy map', ['bj-02', 'bj-03', 'bj-04', 'bj-05', 'bj-06', 'bj-07', 'bj-08', 'bj-13']], ['Spending', ['bj-09', 'bj-10', 'bj-11']], ['Market gap & USP', ['bj-12', 'bj-14']], ['Competitors', ['ca-01', 'ca-02', 'ca-03', 'ca-04', 'ca-05', 'ca-06', 'ca-07', 'ca-08']]] },
-    { id: 'general', title: 'General', pages: ['mc-mission', 'mc-story', 'mc-pitch', 'mc-journey', 'mc-cta'], navHeading: 'GENERAL' },
+    { id: 'general', title: 'General', navHeading: 'GENERAL', groups: [['Your words', ['mc-mission', 'mc-story', 'mc-pitch', 'mc-journey', 'mc-cta']]] },
     { id: 'social', title: 'Social Media', navHeading: 'SOCIAL MEDIA', groups: [['Strategy', ['sm-strategy', 'sm-places']], ['Posts', ['sm-group-posts', 'sm-profile-posts', 'mc-posts']], ['Conversations', ['sm-scripts']], ['Planning', ['sm-calendar', 'sm-tracker']]] },
-    { id: 'website', title: 'Website', pages: ['website-overview', 'mc-landing', 'business', 'of-01', 'of-02', 'of-03', 'website-homepage'], navHeading: 'WEBSITE' },
-    { id: 'email', title: 'Email', navHeading: 'EMAIL', groups: [['Overview', ['em-overview']], ['Drip sequence', ['em-drip']], ['Broadcasts', ['em-broadcasts']]] },
-    { id: 'ads', title: 'Ads', pages: ['mc-story-ads'], navHeading: 'ADS' },
-    { id: 'funnel', title: 'Funnel', pages: ['funnel-placeholder'], navHeading: 'FUNNEL' }
+    { id: 'website', title: 'Website', navHeading: 'WEBSITE', groups: [['Your site', ['website-overview', 'mc-landing', 'business']], ['Your offer', ['of-01', 'of-02', 'of-03']], ['Coming later', ['website-homepage']]] },
+    { id: 'email', title: 'Email', navHeading: 'EMAIL', pages: ['em-overview', 'em-drip', 'em-broadcasts'] },
+    { id: 'ads', title: 'Ads', navHeading: 'ADS', pages: ['mc-story-ads'] },
+    { id: 'funnel', title: 'Funnel', navHeading: 'FUNNEL', pages: ['funnel-placeholder'] }
   ].map((a) => (a.groups ? { ...a, groups: a.groups.map(([title, pages]) => ({ title, pages })), pages: a.groups.flatMap((g) => g[1]) } : a));
 
   static PAGES = [
     { id: 'overview', area: '', file: 'index.html', dataFile: 'data/map.js', title: 'Overview', question: '' },
+    { id: 'implementation-report', area: 'plan', file: 'implementation-report.html', dataFile: 'data/implementation-report.js', title: 'Your focus report', question: 'What matters most, in order, and what to do about it.', optional: true },
+    { id: 'implementation-plan', area: 'plan', file: 'implementation-plan.html', dataFile: 'data/implementation-plan.js', title: 'Implementation plan', question: 'Every step, in order, each linked to the page it uses.', optional: true },
+    { id: 'daily', area: 'plan', file: 'daily.html', dataFile: '', title: 'Daily marketing', question: 'What to do today, from your calendar and strategy.' },
     { id: 'av-01', area: 'av', file: 'avatar.html', dataFile: 'data/av-01.js', title: 'Customer avatar', question: 'Who exactly is this buyer: profile, personality, money, who else decides, and what stops them buying?' },
-    { id: 'business', area: '', file: 'business.html', dataFile: 'data/business.js', title: 'Business', question: 'Who you are, how people reach you, and what you ask them to do.' },
+    { id: 'business', area: '', file: 'business.html', title: 'Business details', question: 'Who you are, how people reach you, and what you ask them to do.' },
     { id: 'bj-01', area: 'bj', file: 'bj-01-audience.html', dataFile: 'data/bj-01.js', title: 'Audience profile', question: 'Who are they: demographic, geographic, psychographic and financial?' },
     { id: 'bj-02', area: 'bj', file: 'bj-02-surface-desire.html', dataFile: 'data/bj-02.js', title: 'Surface desire', question: 'What do they say they want?' },
     { id: 'bj-03', area: 'bj', file: 'bj-03-who-they-become.html', dataFile: 'data/bj-03.js', title: 'Who they want to become', question: 'Who do they want to become, and how would that feel?' },
@@ -62,8 +66,8 @@ class Spec {
     { id: 'bj-12', area: 'bj', file: 'bj-12-market-gap.html', dataFile: 'data/bj-12.js', title: 'Market gap', question: 'How do competing solutions fail to deliver the transformation?' },
     { id: 'bj-13', area: 'bj', file: 'bj-13-actually-want.html', dataFile: 'data/bj-13.js', title: 'What they actually want', question: 'What do they actually want?' },
     { id: 'bj-14', area: 'bj', file: 'bj-14-usp.html', dataFile: 'data/bj-14.js', title: 'Our USP', question: 'How do we deliver the transformation when nobody else can?' },
-    { id: 'ca-01', area: 'ca', file: 'ca-01-competitors.html', dataFile: 'data/ca-01.js', title: 'Competitors', question: "Who are the competitors, and how do they answer the Buyer's Journey questions?" },
-    { id: 'ca-02', area: 'ca', file: 'ca-02-social.html', dataFile: 'data/ca-02.js', title: 'Social by stage', question: "What do they post for each buyer's-journey stage?" },
+    { id: 'ca-01', area: 'ca', file: 'ca-01-competitors.html', dataFile: 'data/ca-01.js', title: 'Competitors', question: 'Who are the competitors, and how do they answer the Buyer\'s Journey questions?' },
+    { id: 'ca-02', area: 'ca', file: 'ca-02-social.html', dataFile: 'data/ca-02.js', title: 'Social by stage', question: 'What do they post for each buyer\'s-journey stage?' },
     { id: 'ca-03', area: 'ca', file: 'ca-03-hooks.html', dataFile: 'data/ca-03.js', title: 'Hooks and angles', question: 'What hooks and angles do they use?' },
     { id: 'ca-04', area: 'ca', file: 'ca-04-ad-words.html', dataFile: 'data/ca-04.js', title: 'Ad words by stage', question: 'What words do their paid ads use at each awareness stage?' },
     { id: 'ca-05', area: 'ca', file: 'ca-05-offers.html', dataFile: 'data/ca-05.js', title: 'Their offers', question: 'What offers do they make?' },
@@ -73,11 +77,11 @@ class Spec {
     { id: 'of-01', area: 'offer', file: 'offer-01-statement.html', dataFile: 'data/of-01.js', title: 'Core offer', question: 'What do we offer, by what mechanism, and how does it work?' },
     { id: 'of-02', area: 'offer', file: 'offer-02-building-blocks.html', dataFile: 'data/of-02.js', title: 'Headlines and benefits', question: 'What headlines, benefits and calls to action sell it?' },
     { id: 'of-03', area: 'offer', file: 'offer-03-offer-drop.html', dataFile: 'data/of-03.js', title: 'Offer drop', question: 'What three messages introduce the offer?' },
-    { id: 'mc-mission', area: 'copy', file: 'copy-mission.html', dataFile: 'data/mc-mission.js', title: 'Mission statement', question: "Why does this business exist, in the customer's words?" },
+    { id: 'mc-mission', area: 'copy', file: 'copy-mission.html', dataFile: 'data/mc-mission.js', title: 'Mission statement', question: 'Why does this business exist, in the customer\'s words?' },
     { id: 'mc-pitch', area: 'copy', file: 'copy-pitch.html', dataFile: 'data/mc-pitch.js', title: 'Elevator pitch', question: 'How do you explain what you do in one sentence?' },
     { id: 'mc-story', area: 'copy', file: 'copy-story.html', dataFile: 'data/mc-story.js', title: 'Marketing story', question: 'What story earns trust?' },
     { id: 'mc-cta', area: 'copy', file: 'copy-cta.html', dataFile: 'data/mc-cta.js', title: 'Call to action', question: 'What are the three simple steps to get started?' },
-    { id: 'mc-journey', area: 'copy', file: 'copy-journey.html', dataFile: 'data/mc-journey.js', title: "Buyer's journey messaging", question: 'What do they think and need at each of the five stages?' },
+    { id: 'mc-journey', area: 'copy', file: 'copy-journey.html', dataFile: 'data/mc-journey.js', title: 'Buyer\'s journey messaging', question: 'What do they think and need at each of the five stages?' },
     { id: 'mc-story-ads', area: 'copy', file: 'copy-story-ads.html', dataFile: 'data/mc-story-ads.js', title: 'Story ads funnel', question: 'Which story ads move them from cold to hot?' },
     { id: 'mc-landing', area: 'copy', file: 'copy-landing.html', dataFile: 'data/mc-landing.js', title: 'Sales page', question: 'How does the page turn a visitor into a lead?' },
     { id: 'mc-posts', area: 'copy', file: 'copy-posts.html', dataFile: 'data/mc-posts.js', title: 'A week of posts', question: 'What seven posts, one per format, speak to them?' },
@@ -89,11 +93,11 @@ class Spec {
     { id: 'sm-calendar', area: 'social', file: 'social-calendar.html', dataFile: 'data/sm-calendar.js', title: 'Posting calendar', question: 'What do we post, where, and when?' },
     { id: 'sm-tracker', area: 'social', file: 'social-tracker.html', dataFile: 'data/sm-tracker.js', title: 'Prospecting tracker', question: 'Which posts and places book appointments?' },
     { id: 'website-overview', area: '', file: 'website.html', title: 'Website', summary: 'Build a customer-facing website from your sales page and business details. A homepage is coming in a later update.' },
-    { id: 'website-homepage', area: '', file: 'homepage.html', title: 'Homepage', placeholder: true },
+    { id: 'website-homepage', area: '', file: 'homepage.html', title: 'Homepage', placeholder: true, placeholderText: 'Coming later' },
     { id: 'em-overview', area: 'email', file: 'email-overview.html', dataFile: 'data/em-overview.js', title: 'Email overview', question: 'How do the drip sequence and the broadcasts work together?' },
     { id: 'em-drip', area: 'email', file: 'drip-emails.html', dataFile: 'data/em-drip.js', title: 'Drip sequence', question: 'Which 5 emails move a new subscriber from Problem Aware to Offer Aware?' },
     { id: 'em-broadcasts', area: 'email', file: 'broadcast-emails.html', dataFile: 'data/em-broadcasts.js', title: 'Broadcasts', question: 'Which one-off emails keep the whole list warm and buying?' },
-    { id: 'funnel-placeholder', area: '', file: 'funnel.html', title: 'Coming later', placeholder: true, placeholderText: 'Coming later' },
+    { id: 'funnel-placeholder', area: '', file: 'funnel.html', title: 'Funnel', placeholder: true, placeholderText: 'Coming later' }
   ];
 
   // Social Media area (must equal EmpathySiteKit.SOCIAL). sm-strategy, sm-calendar and sm-tracker are the method, not evidence.
@@ -116,16 +120,19 @@ class Spec {
     ]
   };
 
-  // The only offer and Praxeic links: the generated site's footer (every page) and the tracker notice (sm-tracker). Must equal EmpathySiteKit.SITE_LINKS.
+  // Every external URL the generated site emits (must equal EmpathySiteKit.SITE_LINKS). Informational only: the footer and the
+  // tracker notice link About Praxeic AI Employees; youtube ships empty and the Plan area shows its card only when it is set.
   static SITE_LINKS = {
-    offer: { href: 'https://free-ai-employee.praxeic.com/', text: 'Get your free AI employee' },
+    offer: { href: 'https://praxeic.com/services/', text: 'About Praxeic AI Employees' },
     footer: [['Support', 'https://praxeic.com/support/'], ['Contact', 'https://praxeic.com/contact/'], ['Privacy Policy', 'https://praxeic.com/privacy/']],
     header: ['Get support', 'https://praxeic.com/services/?utm_source=marketing_site'],
+    credit: { href: 'https://praxeic.com/', text: "Made with Read Your Customers' Minds by Praxeic" },
+    youtube: '',
     sheet: { href: 'https://docs.google.com/spreadsheets/d/1nRQ_4IPkNxO33dSKGJqeDk9XjnJXIv_OgopoSzWfsc0/copy', label: 'Get the Google Sheets tracker:', text: 'Make your own copy' },
-    notice: 'Fill in this tracker to track your social media marketing progress. Want a free AI employee to help fill it in and keep you on a regular cadence of posts?'
+    notice: 'Fill in a row after each post to see which places and posts lead to booked calls.'
   };
 
-  static siteLinkUrls() { return [Spec.CREDIT_URL, Spec.SITE_LINKS.offer.href, Spec.SITE_LINKS.header[1], Spec.SITE_LINKS.sheet.href, ...Spec.SITE_LINKS.footer.map((l) => l[1])]; }
+  static siteLinkUrls() { return [Spec.CREDIT_URL, Spec.SITE_LINKS.offer.href, Spec.SITE_LINKS.header[1], Spec.SITE_LINKS.sheet.href, ...Spec.SITE_LINKS.footer.map((l) => l[1]), Spec.SITE_LINKS.youtube].filter(Boolean); }
 
   // Who is speaking in a quote. bj-* and the Offer / Marketing Copy evidence must be buyer or prospect
   // (first-person words of someone in the audience); ca-* may also quote competitor marketing.
@@ -169,6 +176,8 @@ class Spec {
 
   // The owner interview (data/owner.js) and the three perspectives on every av-01 and bj-* page.
   static DATA_FILES = ['data/map.js', 'data/marketing.js', 'data/owner.js', 'data/business.js'];
+  // Optional Plan data, loaded after DATA_FILES; a missing file is fine (must equal EmpathySiteKit.PLAN_FILES).
+  static PLAN_FILES = ['data/implementation-plan.js', 'data/implementation-report.js', 'data/practice-customer.js'];
   // The Business page (data/business.js): the owner's own facts. They fill the sales page and the copy and never count as evidence.
   static BUSINESS_FIELDS = [
     { key: 'name', label: 'Business name' },
@@ -199,7 +208,7 @@ class Spec {
     competitors: { confirm: 'Competitors confirm it', contradict: 'Competitors contradict it', mixed: 'Mixed', silent: 'Competitors are silent' },
     owner: { match: 'Your view matches', partial: 'Your view partly matches', miss: 'Your view misses', 'not-said': 'You did not say' }
   };
-  static PERSPECTIVE_HEADINGS = ['What you said', 'What your audience says', 'What your competitors say', 'Confirmation read'];
+  static PERSPECTIVE_HEADINGS = ['What you said', 'Your audience says', 'Competitors say', 'What this means'];
   static perspectivePages() { return Spec.PAGES.filter((p) => Spec.PERSPECTIVE_AREAS.includes(p.area)); }
 
   static CONFIRM_LABEL = 'Confirm before publishing';
@@ -268,7 +277,8 @@ class Spec {
   ];
   static LANDING_OPTIONAL_BEATS = new Set();
 
-  static contentPages() { return Spec.PAGES.filter((p) => p.area !== ''); }
+  // Research and library pages with their own data file; the Plan pages read the optional plan data files instead.
+  static contentPages() { return Spec.PAGES.filter((p) => p.area !== '' && p.area !== 'plan'); }
   static pagesInArea(area) { return Spec.PAGES.filter((p) => p.area === area); }
   static pagesInNavArea(areaId) {
     const area = Spec.AREAS.find((item) => item.id === areaId);
@@ -277,8 +287,10 @@ class Spec {
   static areaForPage(pageId) { return Spec.AREAS.find((area) => area.pages.includes(pageId)) || null; }
   static pageById(id) { return Spec.PAGES.find((p) => p.id === id) || null; }
   // Shells load only the shared script; site.js adds Spec.DATA_FILES and every page's data file itself.
-  static expectedScripts() { return ['assets/site.js']; }
-  static allDataFiles() { return [...Spec.DATA_FILES, 'data/requests.js', ...Spec.contentPages().map((p) => p.dataFile)]; }
+  /** Plan pages (home + Plan area) load assets/plan.js after site.js; every other shell loads site.js only. */
+  static expectedScripts(page) { return Spec.loadsPlan(page) ? ['assets/site.js', 'assets/plan.js'] : ['assets/site.js']; }
+  static loadsPlan(page) { return Boolean(page) && (page.id === 'overview' || page.area === 'plan'); }
+  static allDataFiles() { return [...Spec.DATA_FILES, ...Spec.PLAN_FILES, 'data/requests.js', ...Spec.contentPages().map((p) => p.dataFile)]; }
   static commandFor(area) { return (area === 'av' || area === 'bj' || area === 'ca') ? '/marketing-research' : '/marketing'; }
 }
 
@@ -696,7 +708,7 @@ class PackRoundTripChecks {
   compareTree(label, gotDir, wantRel, files) {
     for (const f of files) {
       const got = join(gotDir, f);
-      const ok = existsSync(got) && this.sha(readFileSync(got)) === this.sha(readFileSync(this.repo.path(join(wantRel, f))));
+      const ok = existsSync(got) && this.sha(readFileSync(got, 'utf8')) === this.sha(this.packs.packedContent(wantRel, f));
       this.report.check(ok, `${label}: unpacked ${f} differs from ${wantRel}/${f}`);
     }
     const extra = this.listAll(gotDir).filter((f) => !files.includes(f));
@@ -719,7 +731,7 @@ class PackRoundTripChecks {
     this.report.check(readFileSync(shell, 'utf8') === 'edited by the user\n' && readFileSync(asset, 'utf8') === 'old asset\n', `${label}: default unpack must not overwrite existing files`);
     this.unpack(cmd, script, 'site', siteDir, ['--assets']);
     this.report.check(readFileSync(shell, 'utf8') === 'edited by the user\n', `${label}: --assets must never overwrite an .html shell`);
-    this.report.check(readFileSync(asset, 'utf8') === this.repo.read(join(TemplatePackSet.TEMPLATE_DIR, 'assets/site.css')), `${label}: --assets must refresh a differing asset`);
+    this.report.check(readFileSync(asset, 'utf8') === this.packs.packedContent(TemplatePackSet.TEMPLATE_DIR, 'assets/site.css'), `${label}: --assets must refresh a differing asset`);
     this.report.check(existsSync(`${asset}.bak`) && readFileSync(`${asset}.bak`, 'utf8') === 'old asset\n', `${label}: --assets must save the old asset as .bak first`);
   }
 
@@ -745,6 +757,8 @@ class PackRoundTripChecks {
           this.unpack(cmd, script, 'tools', tools);
         } catch (e) { r.error(`${label}: unpacker failed: ${e.message}`); continue; }
         this.compareTree(`${label} template`, site, TemplatePackSet.TEMPLATE_DIR, templateFiles);
+        try { new vm.Script(readFileSync(join(site, 'assets/site.js'), 'utf8'), { filename: 'packed assets/site.js' }); }
+        catch (e) { r.error(`${label}: packed site.js does not parse: ${e.message}`); }
         this.compareTree(`${label} tools`, tools, TemplatePackSet.TOOLS_DIR, TemplatePackSet.TOOL_FILES);
         this.checkFlags(label, cmd, script, site);
       }
@@ -914,82 +928,85 @@ class TextAuditor {
   }
 }
 
-/** The generated site has seven core areas, a current-area-only sidebar, and a horizontally scrollable mobile top menu. */
+/** The 0.10.0 menu: a slim header with the area menu, a grouped always-open sidebar, and a phone drawer with area chips. */
 class SidebarChecks {
-  static WIDTH = '260px';
-  static BREAKPOINT = /@media\s*\(max-width:\s*800px\)\s*\{([\s\S]*?)\n\}/;
+  static WIDTH = '--sb';
+  // The phone layout: the top menu hides, the Menu button and area chips show, and the sidebar becomes a drawer (covers <= 720px).
+  static BREAKPOINT = /@media\s*\(max-width:\s*(\d+)px\)\s*\{([\s\S]*?)\n\}/g;
 
   constructor(report) { this.report = report; }
 
-  checkPage(label, page, html, navHtml) {
+  // An area's menu link goes to its first built page (the overview is the home, not Research's first page).
+  static areaFirst(area) {
+    const pages = Spec.pagesInNavArea(area.id);
+    return pages.find((p) => !p.placeholder && p.id !== 'overview') || pages[0] || null;
+  }
+
+  static links(html) { return [...(html || '').matchAll(/<a\b([^>]*\bhref="([^"#]+)"[^>]*)>([\s\S]*?)<\/a>/gi)]; }
+
+  checkPage(label, page, html, sbHtml) {
     const r = this.report;
     const where = `${label}: ${page.file} sidebar`;
-    r.check(/<nav\b[^>]*\bclass="site-nav"[^>]*\bid="site-nav"/.test(navHtml), `${where}: <nav class="site-nav" id="site-nav"> missing`);
-    const area = Spec.areaForPage(page.id);
-    const areaSection = /<section class="drawer-areas"[^>]*>([\s\S]*?)<\/section>/i.exec(navHtml);
-    const pageSection = /<section class="drawer-pages"[^>]*>([\s\S]*?)<\/section>/i.exec(navHtml);
-    const links = (section) => [...(section || '').matchAll(/<a\b([^>]*\bhref="([^"#]+)"[^>]*)>([\s\S]*?)<\/a>/gi)];
-    const areaLinks = links(areaSection ? areaSection[1] : '');
-    const pageLinks = links(pageSection ? pageSection[1] : '');
-    const expectedAreas = Spec.AREAS.map((item) => ({ item, page: Spec.pagesInNavArea(item.id)[0] }));
-    r.check(Boolean(areaSection) && areaLinks.length === expectedAreas.length && expectedAreas.every(({ item, page: first }, i) =>
-      first && areaLinks[i] && areaLinks[i][2] === first.file && HtmlUtils.stripTags(areaLinks[i][3]) === item.title),
-      `${where}: drawer must show the seven areas in order, each linking to its first page`);
-    const expectedPages = area ? Spec.pagesInNavArea(area.id) : [];
-    r.check(Boolean(area) && Boolean(pageSection) && pageLinks.length === expectedPages.length && expectedPages.every((expected, i) =>
-      pageLinks[i] && pageLinks[i][2] === expected.file && HtmlUtils.stripTags(pageLinks[i][3]) === expected.title),
-      `${where}: sidebar must list only the ${area ? area.title : 'current'} area pages in area order`);
-    const groups = [...(pageSection ? pageSection[1] : '').matchAll(/<details class="nav-group"( open)?><summary>([^<]*)<\/summary>/g)];
-    const wantGroups = area && area.groups ? area.groups.filter((g) => g.title) : [];
-    r.check(groups.length === wantGroups.length && wantGroups.every((g, i) => HtmlUtils.stripTags(groups[i][2]).replace(/&amp;/g, '&') === g.title && Boolean(groups[i][1]) === g.pages.includes(page.id)),
-      `${where}: sidebar groups must be labelled in order, with only the current page's group open`);
-    const current = pageLinks.filter((link) => /\baria-current="page"/.test(link[1])).map((link) => link[2]);
+    const area = page.id === 'overview' ? null : Spec.areaForPage(page.id);
+    const chips = /<div class="px-areas">[\s\S]*?<nav>([\s\S]*?)<\/nav>/i.exec(sbHtml);
+    const chipLinks = SidebarChecks.links(chips ? chips[1] : '');
+    const want = [{ title: 'Home', file: 'index.html', area: null }, ...Spec.AREAS.map((a) => ({ title: a.title, file: (SidebarChecks.areaFirst(a) || {}).file, area: a }))];
+    r.check(Boolean(chips) && chipLinks.length === want.length && want.every((w, i) => chipLinks[i][2] === w.file && HtmlUtils.stripTags(chipLinks[i][3]) === w.title),
+      `${where}: phone area switcher must show Home and the ${Spec.AREAS.length} areas in order, each linking to its first page`);
+    const curChip = chipLinks.filter((l) => /\baria-current="page"/.test(l[1]));
+    r.check(curChip.length === 1 && HtmlUtils.stripTags(curChip[0][3]) === (area ? area.title : 'Home'), `${where}: area switcher must mark the current area`);
+    r.check(/<button\b[^>]*data-nav-close/.test(sbHtml) && /<div class="px-scrim"/.test(html), `${where}: drawer needs a Close button and a scrim`);
+    r.check(/<button class="px-mb"[^>]*aria-expanded="false"[^>]*aria-controls="px-sb"/.test(html), `${where}: needs a Menu button with aria-controls="px-sb" aria-expanded="false"`);
+    r.check(/<div class="px-shell">/.test(html), `${where}: page content must sit in .px-shell beside the sidebar`);
+    if (!area) return;
+    const pageLinks = [...sbHtml.matchAll(/<a class="px-pg"([^>]*\bhref="([^"#]+)"[^>]*)>([\s\S]*?)<\/a>/gi)];
+    const expected = Spec.pagesInNavArea(area.id);
+    const name = (p) => (p.id === 'overview' ? 'Research overview' : p.title);
+    r.check(pageLinks.length === expected.length && expected.every((p, i) => pageLinks[i][2] === p.file && HtmlUtils.stripTags(pageLinks[i][3]).replace(/\s*Coming later$/, '').trim() === name(p)),
+      `${where}: sidebar must list only the ${area.title} area pages in area order`);
+    const groups = [...sbHtml.matchAll(/<div class="px-grp"><h4>([^<]*)</g)].map((m) => HtmlUtils.stripTags(m[1]).replace(/&amp;/g, '&'));
+    const wantGroups = area.id === 'plan' || !area.groups ? [] : area.groups.filter((g) => g.title).map((g) => g.title);
+    r.check(JSON.stringify(groups) === JSON.stringify(wantGroups), `${where}: sidebar groups must be labelled in order (always open)`);
+    const current = pageLinks.filter((l) => /\baria-current="page"/.test(l[1])).map((l) => l[2]);
     r.check(current.length === 1 && current[0] === page.file, `${where}: exactly one current-area page link, to ${page.file}, must have aria-current="page"`);
-    const activeArea = areaLinks.filter((link) => /\baria-current="location"/.test(link[1])).map((link) => link[2]);
-    const expectedFirst = area ? Spec.pagesInNavArea(area.id)[0] : null;
-    r.check(activeArea.length === 1 && expectedFirst && activeArea[0] === expectedFirst.file, `${where}: drawer must mark the current top-level area`);
-    r.check(/<button\b[^>]*class="menu-toggle"[^>]*aria-controls="site-nav"[^>]*aria-expanded="false"/.test(html), `${where}: needs a Menu button with aria-controls="site-nav" aria-expanded="false"`);
-    r.check(/class="nav-close"/.test(navHtml) && /class="nav-overlay"/.test(html), `${where}: drawer needs a Close button and an overlay`);
-    r.check(/<div class="site-content">/.test(html), `${where}: page content must sit in .site-content beside the sidebar`);
   }
 
   checkTopMenu(label, page, html) {
     const r = this.report;
     const where = `${label}: ${page.file} header`;
-    const header = (/<header class="site-header">[\s\S]*?<\/header>/i.exec(html) || [''])[0];
+    const header = (/<header class="px-hd">[\s\S]*?<\/header>/i.exec(html) || [''])[0];
     const [ctaText, ctaUrl] = Spec.SITE_LINKS.header;
-    r.check(header.includes(`<a class="header-cta" href="${HtmlUtils.escape(ctaUrl)}" target="_blank" rel="noopener">${ctaText}</a>`) && html.split(HtmlUtils.escape(ctaUrl)).length === 2,
+    r.check(header.includes(`<a class="px-sup" href="${HtmlUtils.escape(ctaUrl)}" target="_blank" rel="noopener">${ctaText}</a>`) && html.split(HtmlUtils.escape(ctaUrl)).length === 2,
       `${where}: header must end with one "${ctaText}" button to ${ctaUrl} opening in a new tab`);
     r.check(!/brand-sub|site-identity/.test(header), `${where}: header stays one slim row (no business blurb)`);
-    r.check(/<span class="px-wordmark site-wordmark"[^>]*>praxe<span class="px-i">ı<\/span>c<\/span>/.test(header), `${where}: must render the Praxeic wordmark in the generated-site header`);
-    const menu = /<nav class="top-menu" aria-label="Site areas">([\s\S]*?)<\/nav>/i.exec(header);
-    const links = menu ? [...menu[1].matchAll(/<a\b([^>]*\bhref="([^"#]+)"[^>]*)>([\s\S]*?)<\/a>/gi)] : [];
-    const area = Spec.areaForPage(page.id);
-    const expected = Spec.AREAS.map((item) => ({ area: item, page: Spec.pagesInNavArea(item.id)[0] }));
-    r.check(Boolean(menu) && links.length === expected.length && expected.every(({ area, page: first }, i) =>
-      first && links[i] && links[i][2] === first.file && HtmlUtils.stripTags(links[i][3]).toUpperCase() === area.navHeading),
-      `${where}: top menu must link the seven areas in order to each area's first page`);
-    const current = links.filter((link) => /\bclass="active"/.test(link[1]) && /\baria-current="location"/.test(link[1])).map((link) => link[2]);
-    const first = area ? Spec.pagesInNavArea(area.id)[0] : null;
-    r.check(current.length === 1 && first && current[0] === first.file, `${where}: top menu must mark the current page's area`);
+    r.check(/<a class="px-wm"[^>]*>praxe<span class="px-i">ı<\/span>c<\/a>/.test(header), `${where}: must render the Praxeic wordmark in the generated-site header`);
+    const menu = /<nav class="px-top" aria-label="Areas">([\s\S]*?)<\/nav>/i.exec(header);
+    const links = SidebarChecks.links(menu ? menu[1] : '');
+    const area = page.id === 'overview' ? null : Spec.areaForPage(page.id);
+    r.check(Boolean(menu) && links.length === Spec.AREAS.length && Spec.AREAS.every((a, i) => {
+      const first = SidebarChecks.areaFirst(a);
+      return first && links[i][2] === first.file && HtmlUtils.stripTags(links[i][3]).toUpperCase() === a.navHeading;
+    }), `${where}: top menu must link the ${Spec.AREAS.length} areas (Plan first) in order to each area's first page`);
+    const current = links.filter((l) => /\baria-current="page"/.test(l[1])).map((l) => l[2]);
+    const first = area ? SidebarChecks.areaFirst(area) : null;
+    r.check(area ? current.length === 1 && first && current[0] === first.file : current.length === 0, `${where}: top menu must mark the current page's area${area ? '' : ' (none on the home page)'}`);
   }
 
   checkCss(label, css) {
     const r = this.report;
-    const navRule = (/\.site-nav\s*\{([^}]*)\}/.exec(css) || [])[1] || '';
-    r.check(/position:\s*fixed/.test(navRule) && /overflow-y:\s*auto/.test(navRule) && /height:\s*100vh/.test(navRule) && navRule.includes(`width: ${SidebarChecks.WIDTH}`),
-      `${label}: site.css .site-nav must be a fixed ${SidebarChecks.WIDTH} sidebar, height 100vh, with its own overflow-y: auto`);
-    r.check(new RegExp(`\\.site-content\\s*\\{[^}]*margin-left:\\s*${SidebarChecks.WIDTH}`).test(css), `${label}: site.css .site-content must be offset by the sidebar width`);
-    r.check(/\.site-wordmark\s*\{[^}]*font-family:\s*"Archivo"\s*,\s*"Arial Black"\s*,\s*"Helvetica Neue"/s.test(css), `${label}: header wordmark must prefer installed Archivo and local heavy fallbacks`);
-    r.check(/\.px-wordmark\s+\.px-i::after\s*\{[^}]*width:\s*\.27em[^}]*height:\s*\.27em[^}]*background:\s*var\(--lime\)/s.test(css), `${label}: Praxeic wordmark must draw the i-dot as a lime square`);
+    const sb = (/\.px-sb\s*\{([^}]*)\}/.exec(css) || [])[1] || '';
+    r.check(/position:\s*fixed/.test(sb) && /overflow-y:\s*auto/.test(sb) && /width:\s*var\(--sb\)/.test(sb), `${label}: site.css .px-sb must be a fixed var(--sb) sidebar with its own overflow-y: auto`);
+    r.check(/\.px-main\s*\{[^}]*margin-left:\s*var\(--sb\)/.test(css), `${label}: site.css .px-main must be offset by the sidebar width`);
+    r.check(/--display:\s*Archivo\b/.test(css) && /\.px-wm\s*\{[^}]*font:\s*800\b[^}]*var\(--display\)/s.test(css), `${label}: header wordmark must prefer installed Archivo at weight 800`);
+    r.check(/\.px-i:{1,2}after\s*\{[^}]*width:\s*\.27em[^}]*height:\s*\.27em[^}]*background:\s*var\(--lime\)/s.test(css), `${label}: Praxeic wordmark must draw the i-dot as a lime square`);
     r.check(!/@font-face|url\s*\(/i.test(css), `${label}: site.css must not load a remote or packaged font`);
-    const mq = SidebarChecks.BREAKPOINT.exec(css);
-    r.check(Boolean(mq && /\.menu-bar\s*\{[^}]*display:\s*flex/.test(mq[1]) && /\.top-menu\s*\{[^}]*display:\s*flex[^}]*overflow-x:\s*auto/.test(mq[1]) && /\.drawer-areas\s*\{[^}]*display:\s*block/.test(mq[1]) && /body\.nav-open\s+\.site-nav/.test(mq[1])),
-      `${label}: site.css needs @media (max-width: 800px) to keep the top menu horizontally scrollable, show the Menu button and area links, and open the drawer`);
+    const phone = [...css.matchAll(SidebarChecks.BREAKPOINT)].find((m) => +m[1] >= 720 && /\.px-top\s*\{[^}]*display:\s*none/.test(m[2]));
+    r.check(Boolean(phone && /\.px-mb\s*\{[^}]*display:\s*inline-flex/.test(phone[2]) && /\.px-areas\s*\{[^}]*display:\s*block/.test(phone[2]) && /body\.px-open\s+\.px-sb/.test(phone[2])),
+      `${label}: site.css needs a phone @media (max-width >= 720px) that hides the top menu, shows the Menu button and area switcher, and opens the drawer`);
   }
 
   checkScript(label, js) {
-    this.report.check(/class NavDrawer\b/.test(js) && /'Escape'/.test(js), `${label}: site.js must ship the NavDrawer class (Menu drawer that Escape closes)`);
+    this.report.check(/class SiteUi\b/.test(js) && /drawer\(\)/.test(js) && /'Escape'/.test(js) && /#menu/.test(js), `${label}: site.js must ship SiteUi.drawer (Menu drawer that Escape closes, opened by #menu)`);
   }
 }
 
@@ -1005,9 +1022,9 @@ class SitePageChecks {
     r.check(Boolean(bodyMatch && bodyMatch[1] === page.id), `${label}: ${page.file} must have <body data-page="${page.id}">`);
 
     const scripts = [...html.matchAll(/<script\b[^>]*\bsrc="([^"]*)"[^>]*>/gi)].map((m) => m[1]);
-    const expected = Spec.expectedScripts();
+    const expected = Spec.expectedScripts(page);
     const sameOrder = scripts.length === expected.length && expected.every((s, i) => scripts[i] === s);
-    r.check(sameOrder, `${label}: ${page.file} must load only assets/site.js, which adds the data files itself (found ${scripts.length} scripts)`);
+    r.check(sameOrder, `${label}: ${page.file} must load ${expected.join(' then ')} only; site.js adds the data files itself (found ${scripts.length} scripts)`);
 
     const refs = [...html.matchAll(/\b(?:src|href)="([^"]*)"/gi)].map((x) => x[1]);
     r.check(refs.every((u) => !/^(https?:)?\/\//i.test(u)), `${label}: ${page.file} loads something from the network`);
@@ -1040,8 +1057,8 @@ class SitePageChecks {
       const offers = html.split(`href="${Spec.SITE_LINKS.offer.href}"`).length - 1;
       r.check(offers === (tracker ? 2 : 1), `${label}: ${page.file} links the free AI employee only from the footer${tracker ? ' and the tracker notice' : ''} (found ${offers})`);
 
-      const navMatch = /<nav\b[^>]*\bclass="site-nav"[^>]*>[\s\S]*?<\/nav>/i.exec(html);
-      if (r.check(Boolean(navMatch), `${label}: ${page.file} must contain a <nav>`)) {
+      const navMatch = /<aside class="px-sb[^"]*" id="px-sb"[^>]*>[\s\S]*?<\/aside>/i.exec(html);
+      if (r.check(Boolean(navMatch), `${label}: ${page.file} must contain the sidebar <aside id="px-sb">`)) {
         this.sidebar.checkPage(label, page, html, navMatch[0]);
       }
       this.sidebar.checkTopMenu(label, page, html);
@@ -1268,7 +1285,7 @@ class TemplateChecks {
     const page = site.render('mc-landing');
     r.check(page.includes(span) && page.includes(Spec.CONFIRM_LABEL), `template: site pages must render confirm markers as <span ${span}>`);
     r.check(page.includes('Before you publish') && page.includes('Replace [Your price]'), 'template: copy-landing must show the Before you publish checklist');
-    r.check(page.includes('Paragraph-to-quote traceability') && page.includes('bj-05 Q01'), 'template: copy-landing must show off-page paragraph-to-quote traceability');
+    r.check(page.includes('Where each paragraph comes from') && page.includes('bj-05·Q01'), 'template: copy-landing must show off-page paragraph-to-quote traceability');
     r.check(page.includes('No buyer quote: your claim, confirm it'), 'template: copy-landing traceability must list unbacked paragraphs with "No buyer quote: your claim, confirm it"');
     r.check(!page.includes('id="ppd-headline"') && !page.includes('id="ppd-offer-final"'), 'template: copy-landing must not show a ppd framework outline');
     const landing = new fx.EmpathySiteKit.LandingPage(fx.EmpathyMap).render();
@@ -1410,7 +1427,7 @@ class AvatarTemplateChecks {
       a current shell lists only assets/site.js and must get every data file added. */
   checkOlderShell(t) {
     const older = ['assets/site.js', 'data/map.js', 'data/marketing.js', ...Spec.contentPages().filter((p) => p.id !== Spec.AVATAR_ID).map((p) => p.dataFile)];
-    const want = ['data/owner.js', 'data/business.js', 'data/requests.js', 'data/av-01.js'];
+    const want = ['data/owner.js', 'data/business.js', ...Spec.PLAN_FILES, 'data/requests.js', 'data/av-01.js'];
     const got = this.shellLoad(t, older);
     this.report.check(JSON.stringify(got.added) === JSON.stringify(want), `template: on an older shell site.js must add exactly [${want.join(', ')}] (added [${got.added.join(', ')}])`);
     this.report.check(got.html.includes('href="avatar.html"') && got.hasAvatar, 'template: an older shell must render the Customer avatar link and load its data');
@@ -1428,14 +1445,16 @@ class AvatarTemplateChecks {
     const added = [];
     let ordered = true;
     let ready = null;
-    const app = { innerHTML: '' };
+    const app = { innerHTML: '', querySelector: () => null, querySelectorAll: () => [] };
+    // Enough of a browser document for mount(): page behaviour binds to stubs that do nothing.
+    const stub = () => ({ setAttribute() {}, addEventListener() {}, append() {}, style: { setProperty() {} }, classList: { add() {}, remove() {}, toggle() {}, contains: () => false }, dataset: {} });
     const doc = {
       title: '',
-      body: { getAttribute: () => 'bj-05', appendChild: (el) => { added.push(el.src); if (el.async !== false) ordered = false; if (el.src === 'data/av-01.js') vm.runInContext(`EmpathyMap.page(${avatar});`, ctx); if (el.src === 'data/requests.js') el.onerror(); else el.onload(); } },
+      body: { ...stub(), getAttribute: () => 'bj-05', appendChild: (el) => { added.push(el.src); if (el.async !== false) ordered = false; if (el.src === 'data/av-01.js') vm.runInContext(`EmpathyMap.page(${avatar});`, ctx); if (el.src === 'data/requests.js') el.onerror(); else el.onload(); } },
       addEventListener: (name, fn) => { if (name === 'DOMContentLoaded') ready = fn; },
       querySelectorAll: (sel) => (sel === 'script[src]' ? listed.map((src) => ({ getAttribute: () => src })) : []),
       querySelector: () => null,
-      createElement: () => ({}),
+      createElement: () => stub(),
       getElementById: (id) => (id === 'app' ? app : null)
     };
     const ctx = { console, document: doc, location: { hash: '' } };
@@ -1462,8 +1481,8 @@ class AvatarTemplateChecks {
     const flat = HtmlUtils.collapse(html);
     r.check(flat.indexOf('Personality (DISC)') !== -1 && flat.indexOf('Personality (DISC)') < flat.indexOf('The evidence'), 'template: avatar sections must come before the evidence they cite');
     const overview = site.render('overview');
-    r.check(/class="card overview-area overview-avatar"[\s\S]*href="avatar\.html"/.test(overview) && overview.includes('decides with a spouse'), 'template: Overview must show the Customer avatar card with its statement and link');
-    r.check(overview.indexOf('overview-avatar') < overview.indexOf('id="area-bj"'), 'template: the Customer avatar card must sit above the four area summaries on the Overview');
+    r.check(/class="[^"]*overview-avatar"[\s\S]*href="avatar\.html"/.test(overview) && overview.includes('decides with a spouse'), 'template: Overview must show the Customer avatar card with its statement and link');
+    r.check(overview.indexOf('overview-avatar') !== -1 && overview.indexOf('overview-avatar') < overview.indexOf('class="px-li"'), 'template: the Customer avatar card must sit above the area list on the Overview');
 
     const okErrs = this.failures(t, good);
     r.check(okErrs.length === 0, `template avatar check: a complete business avatar must pass (got ${okErrs.join(' | ')})`);
@@ -1547,7 +1566,7 @@ class PerspectiveTemplateChecks {
     r.check(good.errors.length === 0, `template perspective check: a complete page must pass (got ${good.errors.join(' | ')})`);
     const flat = HtmlUtils.collapse(good.html || '');
     r.check(flat.includes('Owner answer about') === false && flat.includes('They hate bookkeeping'), 'template: What you said must show the owner answers behind the page');
-    r.check(flat.includes('From Hooks and angles') && flat.includes('voice-competitor'), 'template: What your competitors say must render the cited competitor quote cards with their source');
+    r.check(flat.includes('From Hooks and angles') && flat.includes('voice-competitor'), 'template: Competitors say must render the cited competitor quote cards with their source');
     const old = new SiteRenderer(this.repo.path(t)).load(`EmpathyMap.page(${JSON.stringify(this.avatar.bjPage())});`);
     const oldHtml = new old.EmpathySiteKit.EmpathySite(old.EmpathyMap, {}).render('bj-05');
     r.check(!oldHtml.includes('What you said') && oldHtml.includes('The evidence'), 'template: an older page without the perspectives must render as before');
@@ -3520,9 +3539,10 @@ class PerspectiveChecks {
     const flat = HtmlUtils.collapse(html);
     const pos = Spec.PERSPECTIVE_HEADINGS.map((h) => flat.indexOf(h));
     r.check(pos.every((p, i) => p !== -1 && (i === 0 || p > pos[i - 1])), `${prefix}: rendered page must show ${Spec.PERSPECTIVE_HEADINGS.map((h) => `"${h}"`).join(', ')} in that order`);
-    r.check(flat.includes('Your view, not evidence'), `${prefix}: rendered page must label What you said as "Your view, not evidence"`);
+    r.check(html.includes('<div class="rp-col you"><h3>What you said'), `${prefix}: rendered page must keep the owner's view in its own "What you said" column`);
+    // 0.10.0 layout: the three perspectives sit side by side, then the audience quotes follow as "The evidence".
     const ev = flat.indexOf('The evidence');
-    r.check(ev === -1 || (ev > pos[1] && (pos[2] === -1 || ev < pos[2])), `${prefix}: the audience evidence must sit inside What your audience says`);
+    r.check(ev === -1 || ev > pos[1], `${prefix}: the audience evidence must follow Your audience says`);
     const c = d.confirmation || {};
     for (const kind of ['competitors', 'owner']) {
       const label = c[kind] && Spec.VERDICTS[kind][c[kind].verdict];
@@ -3737,17 +3757,17 @@ class PageDataChecks {
     // Rendered page checks (A3)
     if (renderedHtml) {
       r.check(!renderedHtml.includes('Not built yet'), `${prefix}: built page still renders "Not built yet"`);
-      r.check(renderedHtml.includes('Worth exploring'), `${prefix}: rendered page must show "Worth exploring"`);
-      r.check(renderedHtml.includes('Exploratory: not proven yet'), `${prefix}: rendered page must label explore section "Exploratory: not proven yet"`);
+      r.check(renderedHtml.includes('Ideas worth testing'), `${prefix}: rendered page must show "Ideas worth testing"`);
+      r.check(renderedHtml.includes('Not proven yet.'), `${prefix}: rendered page must label the ideas section "Not proven yet."`);
       const flat = HtmlUtils.collapse(renderedHtml);
       const qPos = flat.indexOf(HtmlUtils.collapse(HtmlUtils.escape(pageMeta.question)));
       const sPos = stmtOk ? flat.indexOf(HtmlUtils.collapse(HtmlUtils.escape(stmt.text))) : -1;
       const evPos = flat.indexOf('The evidence') !== -1 ? flat.indexOf('The evidence') : flat.indexOf('From your answers');
-      const exPos = flat.indexOf('Worth exploring');
+      const exPos = flat.indexOf('Ideas worth testing');
       if (qPos !== -1 && sPos !== -1 && exPos !== -1) {
-        r.check(qPos < sPos && sPos < exPos, `${prefix}: render order must be question -> statement -> Worth exploring`);
+        r.check(qPos < sPos && sPos < exPos, `${prefix}: render order must be question -> statement -> Ideas worth testing`);
         if (evPos !== -1) {
-          r.check(sPos < evPos && evPos < exPos, `${prefix}: render order must place evidence between statement and Worth exploring`);
+          r.check(sPos < evPos && evPos < exPos, `${prefix}: render order must place evidence between statement and Ideas worth testing`);
         }
       }
       if (id === 'mc-landing') {
@@ -4551,6 +4571,262 @@ class CommitmentChecks {
   }
 }
 
+/** Optional redesign data is checked against saved research and generated copy, never against fresh web results. */
+class GeneratedPlanChecks {
+  static FILES = ['implementation-plan', 'implementation-report', 'practice-customer'];
+  static REDESIGN_PAGES = new Set(['implementation-report', 'implementation-plan', 'daily', 'practice-customer']);
+  static INTERNAL_COPY_ID = /\b(?:av|bj|ca|of|mc|em|sm)-\d{2}\b|\b[A-Z]{1,2}\d{2}\b/;
+
+  constructor(repo, report, scanner, auditor, commitmentChecks) {
+    this.repo = repo;
+    this.report = report;
+    this.scanner = scanner;
+    this.auditor = auditor;
+    this.commitmentChecks = commitmentChecks;
+    this.claimAuditor = new LandingClaimAuditor(report, scanner);
+  }
+
+  nonEmpty(value) { return typeof value === 'string' && value.trim().length > 0; }
+
+  date(value) {
+    return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(`${value}T00:00:00Z`));
+  }
+
+  pageIds(pages) {
+    const researchRequests = Object.keys(pages || {}).filter((id) => /^rq-[a-z0-9-]+-\d{2}$/.test(id));
+    return new Set([...Spec.PAGES.map((page) => page.id), ...GeneratedPlanChecks.REDESIGN_PAGES, ...researchRequests]);
+  }
+
+  pageReference(label, id, pageIds) {
+    this.report.check(this.nonEmpty(id) && pageIds.has(id), `${label}: page id "${id}" is not registered in the site page registry`);
+  }
+
+  quote(label, value, quoteIndex) {
+    const r = this.report;
+    if (!r.check(Array.isArray(value) && value.length === 3, `${label} must be [verbatim text, author, research ref]`)) return;
+    const [text, author, ref] = value;
+    const source = typeof ref === 'string' ? quoteIndex.get(ref.trim()) : null;
+    const refPage = typeof ref === 'string' ? ref.trim().split(/\s+/)[0] : '';
+    const research = /^(?:bj|ca)-\d{2}$/.test(refPage);
+    if (!r.check(Boolean(source) && research, `${label}: research quote ref "${ref}" does not resolve to a bj-* or ca-* quote`)) return;
+    r.check(typeof source.voice === 'string' && ['buyer', 'prospect'].includes(source.voice), `${label}: "${ref}" must be buyer or prospect voice`);
+    const fingerprintMatches = typeof text === 'string' && QuoteFingerprint.compute(text, source.url) === source.fingerprint &&
+      QuoteFingerprint.matches(Object.assign({}, source, { text }));
+    r.check(fingerprintMatches, `${label}: quote text does not fingerprint-match research quote "${ref}"`);
+    r.check(typeof author === 'string' && QuoteFingerprint.normalizeText(author) === QuoteFingerprint.normalizeText(source.author), `${label}: author does not match research quote "${ref}"`);
+  }
+
+  textValues(value, path = '', out = []) {
+    if (typeof value === 'string') out.push({ path, text: value });
+    else if (Array.isArray(value)) value.forEach((item, index) => this.textValues(item, `${path}[${index}]`, out));
+    else if (value && typeof value === 'object') {
+      for (const [key, item] of Object.entries(value)) this.textValues(item, path ? `${path}.${key}` : key, out);
+    }
+    return out;
+  }
+
+  auditText(label, data, quoteIndex, statedText) {
+    const allRefs = [...quoteIndex.keys()];
+    for (const entry of this.textValues(data)) {
+      this.auditor.audit(`${label}.${entry.path}`, entry.text, {
+        quoteIndex, citedRefs: allRefs, fallbackSources: [], checkBannedAndStats: true
+      });
+      this.claimAuditor.check(`${label}.${entry.path}`, this.scanner.scan(entry.text).outside, [statedText]);
+    }
+    this.commitmentChecks.checkPage(label, 'generated', data, statedText);
+  }
+
+  plainCopy(label, value) {
+    if (typeof value !== 'string') return;
+    const hit = GeneratedPlanChecks.INTERNAL_COPY_ID.exec(value);
+    this.report.check(!hit, `${label}: owner-facing text must not include internal id "${hit && hit[0]}"`);
+    this.report.check(!/<\/?[a-z][^>]*>/i.test(value), `${label}: owner-facing text must not contain HTML tags`);
+  }
+
+  noReportMeta(label, value) {
+    if (typeof value !== 'string') return;
+    const count = '(?:\\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty)';
+    const pattern = new RegExp(`\\b${count}\\s+(?:(?:owner|buyer|customer|competitor|rival)\\s+)?quotes?\\b|\\b${count}\\s+(?:competitors?|rivals?)\\b|\\b${count}\\s+of\\s+${count}\\s+(?:matched|matches|match)\\b`, 'i');
+    this.report.check(!pattern.test(value), `${label}: report totals/counts are derived by the page and must not be stored`);
+  }
+
+  verbatimText(value) {
+    return String(value == null ? '' : value).normalize('NFC').replace(/\s+/g, ' ').trim();
+  }
+
+  checkPlan(label, data, pages, quoteIndex, statedText, pageIds) {
+    const r = this.report;
+    const prefix = `${label}: implementation-plan`;
+    if (!r.check(Boolean(data && data.id === 'implementation-plan'), `${prefix}.js must register id "implementation-plan"`)) return;
+    r.check(this.date(data.built), `${prefix}.built must be YYYY-MM-DD`);
+    r.check(this.date(data.today), `${prefix}.today must be YYYY-MM-DD`);
+    for (const key of ['read', 'readTime', 'readMinutes']) r.check(!Object.prototype.hasOwnProperty.call(data, key), `${prefix}.${key} is computed and must not be stored`);
+    const stepIds = new Set();
+    if (r.check(Array.isArray(data.phases) && data.phases.length === 3, `${prefix}.phases must contain the three plan phases`)) {
+      const phaseIds = new Set();
+      data.phases.forEach((phase, phaseIndex) => {
+        const where = `${prefix}.phases[${phaseIndex}]`;
+        r.check(Boolean(phase && typeof phase === 'object'), `${where} must be an object`);
+        if (!phase || typeof phase !== 'object') return;
+        r.check(this.nonEmpty(phase.id) && !phaseIds.has(phase.id), `${where}.id must be non-empty and unique`);
+        phaseIds.add(phase.id);
+        for (const key of ['t', 'd', 'goal']) r.check(this.nonEmpty(phase[key]), `${where}.${key} must be non-empty`);
+        for (const key of ['t', 'd', 'goal']) this.plainCopy(`${where}.${key}`, phase[key]);
+        r.check(Array.isArray(phase.steps) && phase.steps.length > 0, `${where}.steps must be a non-empty array`);
+        for (const [stepIndex, step] of (Array.isArray(phase.steps) ? phase.steps : []).entries()) {
+          const stepLabel = `${where}.steps[${stepIndex}]`;
+          r.check(Boolean(step && typeof step === 'object'), `${stepLabel} must be an object`);
+          if (!step || typeof step !== 'object') continue;
+          r.check(this.nonEmpty(step.id) && !stepIds.has(step.id), `${stepLabel}.id must be non-empty and unique`);
+          stepIds.add(step.id);
+          for (const key of ['t', 'why', 'x']) r.check(this.nonEmpty(step[key]), `${stepLabel}.${key} must be non-empty`);
+          r.check(typeof step.m === 'number' && Number.isFinite(step.m) && step.m > 0, `${stepLabel}.m must be a positive minutes estimate`);
+          r.check(step.d === '' || this.date(step.d), `${stepLabel}.d must be a YYYY-MM-DD doneOn date or an empty string`);
+          this.pageReference(`${stepLabel}.a`, step.a, pageIds);
+        }
+      });
+    }
+    if (r.check(Boolean(data.daily && Array.isArray(data.daily.counters)), `${prefix}.daily.counters must be an array`)) {
+      const counterIds = new Set();
+      data.daily.counters.forEach((counter, index) => {
+        const where = `${prefix}.daily.counters[${index}]`;
+        r.check(Boolean(counter && typeof counter === 'object'), `${where} must be an object`);
+        if (!counter || typeof counter !== 'object') return;
+        r.check(this.nonEmpty(counter.id) && !counterIds.has(counter.id), `${where}.id must be non-empty and unique`);
+        counterIds.add(counter.id);
+        r.check(this.nonEmpty(counter.t) && this.nonEmpty(counter.why), `${where}.t and why must be non-empty`);
+        r.check(Number.isFinite(counter.min) && counter.min >= 0, `${where}.min must be a non-negative number`);
+        r.check(Number.isFinite(counter.max) && counter.max > 0 && counter.max >= counter.min, `${where}.max must be a positive number at least min`);
+        this.plainCopy(`${where}.t`, counter.t);
+        this.plainCopy(`${where}.why`, counter.why);
+      });
+    }
+    for (const phase of Array.isArray(data.phases) ? data.phases : []) {
+      this.plainCopy(`${prefix}.${phase.id}.t`, phase.t);
+      this.plainCopy(`${prefix}.${phase.id}.goal`, phase.goal);
+      for (const [index, step] of (Array.isArray(phase.steps) ? phase.steps : []).entries()) {
+        for (const key of ['t', 'why', 'x']) this.plainCopy(`${prefix}.${phase.id}.steps[${index}].${key}`, step && step[key]);
+      }
+    }
+    this.auditText(prefix, data, quoteIndex, statedText);
+  }
+
+  checkReport(label, data, pages, quoteIndex, statedText, pageIds) {
+    const r = this.report;
+    const prefix = `${label}: implementation-report`;
+    if (!r.check(Boolean(data && data.id === 'implementation-report'), `${prefix}.js must register id "implementation-report"`)) return;
+    r.check(this.date(data.built), `${prefix}.built must be YYYY-MM-DD`);
+    const thesis = data.thesis;
+    r.check(Boolean(thesis && ['t', 'lede', 'insight', 'sub'].every((key) => this.nonEmpty(thesis[key]))), `${prefix}.thesis must have non-empty t, lede, insight, and sub text`);
+    for (const key of ['t', 'lede', 'insight', 'sub']) {
+      this.plainCopy(`${prefix}.thesis.${key}`, thesis && thesis[key]);
+      this.noReportMeta(`${prefix}.thesis.${key}`, thesis && thesis[key]);
+    }
+    if (r.check(Array.isArray(data.priorities) && data.priorities.length === 5, `${prefix}.priorities must contain five ranked items`)) {
+      data.priorities.forEach((priority, index) => {
+        const where = `${prefix}.priorities[${index}]`;
+        r.check(Boolean(priority && typeof priority === 'object'), `${where} must be an object`);
+        if (!priority || typeof priority !== 'object') return;
+        for (const key of ['t', 's', 'why', 'usp']) r.check(this.nonEmpty(priority[key]), `${where}.${key} must be non-empty`);
+        r.check(!/^why(?: it['’]s| this is)\s+(?:first|second|third|fourth|fifth)\s*:/i.test(String(priority.why || '')), `${where}.why must not include a "Why it's first:" label`);
+        r.check(Number.isInteger(priority.str) && priority.str >= 1 && priority.str <= 5, `${where}.str must be an evidence score from 1 to 5`);
+        this.quote(`${where}.q`, priority.q, quoteIndex);
+        r.check(Array.isArray(priority.you) && priority.you.length === 3 && ['ok', 'partial', 'bad'].includes(priority.you[0]) && this.nonEmpty(priority.you[1]) && this.nonEmpty(priority.you[2]), `${where}.you must be [ok|partial|bad, label, plain text]`);
+        r.check(Array.isArray(priority.comp) && priority.comp.length === 2 && this.nonEmpty(priority.comp[0]) && this.nonEmpty(priority.comp[1]), `${where}.comp must be [label, competitor gap]`);
+        this.pageReference(`${where}.page`, priority.page, pageIds);
+        const researchPage = typeof priority.page === 'string' && /^(?:bj|ca)-\d{2}$/.test(priority.page) && Boolean(pages && pages[priority.page]);
+        r.check(researchPage, `${where}.page must be an existing bj-* or ca-* research page`);
+        const ownerVerdict = researchPage && pages[priority.page].confirmation && pages[priority.page].confirmation.owner && pages[priority.page].confirmation.owner.verdict;
+        const verdicts = { match: 'ok', partial: 'partial', miss: 'bad', 'not-said': 'partial' };
+        r.check(Boolean(ownerVerdict && verdicts[ownerVerdict] === (Array.isArray(priority.you) ? priority.you[0] : null)), `${where}.you[0] must match the saved confirmation.owner verdict`);
+        r.check(Array.isArray(priority.do) && priority.do.length > 0, `${where}.do must contain at least one [label, pageId] link`);
+        for (const [linkIndex, link] of (Array.isArray(priority.do) ? priority.do : []).entries()) {
+          const linkLabel = `${where}.do[${linkIndex}]`;
+          r.check(Array.isArray(link) && link.length === 2 && this.nonEmpty(link[0]), `${linkLabel} must be [owner-facing label, pageId]`);
+          if (Array.isArray(link) && link.length === 2) this.pageReference(`${linkLabel}[1]`, link[1], pageIds);
+        }
+        for (const key of ['t', 's', 'why', 'usp']) {
+          this.plainCopy(`${where}.${key}`, priority[key]);
+          this.noReportMeta(`${where}.${key}`, priority[key]);
+        }
+        if (Array.isArray(priority.you)) for (const key of [1, 2]) {
+          this.plainCopy(`${where}.you[${key}]`, priority.you[key]);
+          this.noReportMeta(`${where}.you[${key}]`, priority.you[key]);
+        }
+        if (Array.isArray(priority.comp)) for (const key of [0, 1]) {
+          this.plainCopy(`${where}.comp[${key}]`, priority.comp[key]);
+          this.noReportMeta(`${where}.comp[${key}]`, priority.comp[key]);
+        }
+        for (const [j, link] of (Array.isArray(priority.do) ? priority.do : []).entries()) {
+          this.plainCopy(`${where}.do[${j}][0]`, Array.isArray(link) ? link[0] : null);
+          this.noReportMeta(`${where}.do[${j}][0]`, Array.isArray(link) ? link[0] : null);
+        }
+      });
+    }
+    for (const key of ['right', 'stop']) {
+      r.check(Array.isArray(data[key]) && data[key].length > 0, `${prefix}.${key} must be a non-empty array`);
+      for (const [index, item] of (Array.isArray(data[key]) ? data[key] : []).entries()) {
+        const where = `${prefix}.${key}[${index}]`;
+        r.check(Array.isArray(item) && item.length === 2 && this.nonEmpty(item[0]) && this.nonEmpty(item[1]), `${where} must be [title, text]`);
+        if (Array.isArray(item)) for (const [i, value] of item.entries()) {
+          this.plainCopy(`${where}[${i}]`, value);
+          this.noReportMeta(`${where}[${i}]`, value);
+        }
+      }
+    }
+    r.check(this.nonEmpty(data.proof), `${prefix}.proof must be a non-empty plain string`);
+    this.plainCopy(`${prefix}.proof`, data.proof);
+    this.noReportMeta(`${prefix}.proof`, data.proof);
+    this.auditText(prefix, data, quoteIndex, statedText);
+    this.commitmentChecks.checkPage(prefix, 'generated', { proofText: data.proof }, statedText);
+  }
+
+  checkPractice(label, data, pages, quoteIndex, statedText, pageIds) {
+    const r = this.report;
+    const prefix = `${label}: practice-customer`;
+    if (!r.check(Boolean(data && data.id === 'practice-customer'), `${prefix}.js must register id "practice-customer"`)) return;
+    r.check(this.date(data.built), `${prefix}.built must be YYYY-MM-DD`);
+    const persona = data.persona;
+    r.check(Boolean(persona && this.nonEmpty(persona.name) && this.nonEmpty(persona.role) && this.nonEmpty(persona.situation)), `${prefix}.persona needs name, role and situation`);
+    r.check(Boolean(persona && /^[A-Z][a-z]+(?:['-][A-Z]?[a-z]+)?$/.test(persona.name)), `${prefix}.persona.name must be one invented first name`);
+    if (persona && persona.quote) this.quote(`${prefix}.persona.quote`, persona.quote, quoteIndex);
+    else r.check(false, `${prefix}.persona.quote must be [verbatim text, author, research ref]`);
+    if (r.check(Array.isArray(data.lines) && data.lines.length === 3, `${prefix}.lines must contain exactly three copy lines`)) {
+      data.lines.forEach((line, index) => {
+        const where = `${prefix}.lines[${index}]`;
+        r.check(Array.isArray(line) && line.length === 3 && this.nonEmpty(line[0]) && this.nonEmpty(line[1]), `${where} must be [verbatim copy, owner-facing label, pageId]`);
+        if (!Array.isArray(line) || line.length !== 3) return;
+        this.pageReference(`${where}[2]`, line[2], pageIds);
+        const source = pages && pages[line[2]];
+        const sourceText = this.textValues(source).map((item) => this.verbatimText(item.text)).join('\n');
+        r.check(Boolean(source && sourceText.includes(this.verbatimText(line[0]))), `${where}[0] must appear verbatim in the cited page data (${line[2]})`);
+        this.plainCopy(`${where}[0]`, line[0]);
+        this.plainCopy(`${where}[1]`, line[1]);
+      });
+    }
+    this.plainCopy(`${prefix}.persona.role`, persona && persona.role);
+    this.plainCopy(`${prefix}.persona.situation`, persona && persona.situation);
+    this.auditText(prefix, data, quoteIndex, statedText);
+  }
+
+  run(label, siteRel, pages, quoteIndex, statedText) {
+    const pageIds = this.pageIds(pages);
+    const pathFor = (id) => join(siteRel, 'data', `${id}.js`);
+    const data = {
+      'implementation-plan': pages['implementation-plan'],
+      'implementation-report': pages['implementation-report'],
+      'practice-customer': pages['practice-customer']
+    };
+    for (const id of GeneratedPlanChecks.FILES) {
+      if (!this.repo.exists(pathFor(id))) continue;
+      if (!this.report.check(Boolean(data[id]), `${label}: data/${id}.js did not register EmpathyMap.page({...})`)) continue;
+      if (id === 'implementation-plan') this.checkPlan(label, data[id], pages, quoteIndex, statedText, pageIds);
+      if (id === 'implementation-report') this.checkReport(label, data[id], pages, quoteIndex, statedText, pageIds);
+      if (id === 'practice-customer') this.checkPractice(label, data[id], pages, quoteIndex, statedText, pageIds);
+    }
+  }
+}
+
 /** Cross-checks the plain-text Markdown mirrors against the site data they mirror. */
 class MirrorChecks {
   static RESEARCH_MIRRORS = [
@@ -4705,6 +4981,7 @@ class ExampleSiteChecks {
     this.voiceChecks = new EvidenceVoiceChecks(report);
     this.noteCountChecks = new NoteCountChecks(report);
     this.commitmentChecks = new CommitmentChecks(report, this.scanner);
+    this.generatedPlanChecks = new GeneratedPlanChecks(repo, report, this.scanner, this.dataChecks.auditor, this.commitmentChecks);
   }
 
   run() {
@@ -4850,6 +5127,7 @@ class ExampleSiteChecks {
     const landingRel = join(siteRel, 'landing.html');
     this.commitmentChecks.run(label, pages, ctx.EmpathyMap.marketingData, renderedById,
       this.repo.exists(landingRel) ? this.repo.read(landingRel) : null, business);
+    this.generatedPlanChecks.run(label, siteRel, pages, quoteIndex, statedText);
   }
 }
 
