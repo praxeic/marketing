@@ -347,7 +347,7 @@
     }
 
     label(value) {
-      const words = String(value == null ? '' : value).replace(/[^A-Za-z0-9]+/g, ' ').trim().split(/\s+/).filter(Boolean);
+      const words = String(value == null ? '' : value).replace(/[^\p{L}\p{N}'’&]+/gu, ' ').trim().split(/\s+/).filter(Boolean);
       if (!words.length) return 'Request';
       const full = words.join(' ');
       if (full.length <= 16) return full;

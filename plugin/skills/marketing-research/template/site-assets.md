@@ -43,7 +43,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 .header-cta { flex: none; padding: 8px 16px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap; }
 .header-cta:hover { background: var(--ink-2); }
 .site-wordmark { font-family: "Archivo", "Arial Black", "Helvetica Neue", Arial, system-ui, sans-serif; font-size: 22px; font-weight: 800; letter-spacing: -.045em; }
-.top-menu { display: flex; align-items: center; justify-content: center; flex: 1 1 auto; gap: 4px; }
+.top-menu { display: flex; align-items: center; justify-content: safe center; flex: 1 1 auto; gap: 4px; min-width: 0; overflow-x: auto; scrollbar-width: thin; }
 .top-menu a { padding: 6px 7px; border-radius: 6px; color: var(--ink-2); font-size: 11px; font-weight: 800; letter-spacing: .055em; text-decoration: none; text-transform: uppercase; white-space: nowrap; }
 .top-menu a[aria-current="location"] { color: var(--ink); box-shadow: inset 0 -3px 0 var(--lime); }
 
@@ -661,7 +661,7 @@ File: assets/site.js
     }
 
     label(value) {
-      const words = String(value == null ? '' : value).replace(/[^A-Za-z0-9]+/g, ' ').trim().split(/\s+/).filter(Boolean);
+      const words = String(value == null ? '' : value).replace(/[^\p{L}\p{N}'’&]+/gu, ' ').trim().split(/\s+/).filter(Boolean);
       if (!words.length) return 'Request';
       const full = words.join(' ');
       if (full.length <= 16) return full;
