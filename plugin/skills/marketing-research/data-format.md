@@ -6,7 +6,7 @@ The site template ships only the HTML shells and `assets/` (`site.js` and `site.
 
 ## Site map and files
 
-The generated site has seven top-menu areas: **RESEARCH**, **GENERAL**, **SOCIAL MEDIA**, **WEBSITE**, **EMAIL**, **ADS**, and **FUNNEL**. `index.html` (`id: "overview"`) is the first Research page, backed by `data/map.js` and `data/marketing.js`; the Customer avatar (`avatar.html`, `id: "av-01"`) follows it. The Business page (`business.html`, `id: "business"`, backed by shared `data/business.js`) and the Offer pages are in Website. The 42 data-backed content pages keep their existing IDs and matching `data/<id>.js` files; Website overview, Homepage, Drip emails, Broadcast emails, and Funnel render without data files.
+The generated site has seven top-menu areas: **RESEARCH**, **GENERAL**, **SOCIAL MEDIA**, **WEBSITE**, **EMAIL**, **ADS**, and **FUNNEL**. `index.html` (`id: "overview"`) is the first Research page, backed by `data/map.js` and `data/marketing.js`; the Customer avatar (`avatar.html`, `id: "av-01"`) follows it. The Business page (`business.html`, `id: "business"`, backed by shared `data/business.js`) and the Offer pages are in Website. The 44 data-backed content pages each have a matching `data/<id>.js` file; Website overview, Homepage, and Funnel render without data files.
 
 | Navigation area | Page ID | HTML shell | Data file | Built by |
 |---|---|---|---|---|
@@ -49,13 +49,17 @@ The generated site has seven top-menu areas: **RESEARCH**, **GENERAL**, **SOCIAL
 | Website | `of-02` | `offer-02-building-blocks.html` | `data/of-02.js` | `/marketing` |
 | Website | `of-03` | `offer-03-offer-drop.html` | `data/of-03.js` | `/marketing` |
 | Website | `website-homepage` | `homepage.html` | — | Template placeholder |
-| Email | `mc-emails` | `copy-emails.html` | `data/mc-emails.js` | `/marketing` |
-| Email | `email-drip` | `drip-emails.html` | — | Template placeholder |
-| Email | `email-broadcast` | `broadcast-emails.html` | — | Template placeholder |
+| Email · Overview | `em-overview` | `email-overview.html` | `data/em-overview.js` | `/marketing` |
+| Email · Drip sequence | `em-drip` | `drip-emails.html` | `data/em-drip.js` | `/marketing` |
+| Email · Broadcasts | `em-broadcasts` | `broadcast-emails.html` | `data/em-broadcasts.js` | `/marketing` |
 | Ads | `mc-story-ads` | `copy-story-ads.html` | `data/mc-story-ads.js` | `/marketing` |
 | Funnel | `funnel-placeholder` | `funnel.html` | — | Template placeholder |
 
-There is no separate All quotes page. Every shell loads only `assets/site.js`; `site.js` then adds `data/map.js`, `data/marketing.js`, `data/owner.js`, `data/business.js` and all 42 `data/<id>.js` scripts in table order before it renders, and a file not written yet just shows as "Not built yet". An older shell that still lists data files works the same way: `site.js` adds only the missing ones.
+There is no separate All quotes page. Every shell loads only `assets/site.js`; `site.js` then adds `data/map.js`, `data/marketing.js`, `data/owner.js`, `data/business.js` and all 44 `data/<id>.js` scripts in table order before it renders, and a file not written yet just shows as "Not built yet". An older shell that still lists data files works the same way: `site.js` adds only the missing ones.
+
+### Email (`em-overview`, `em-drip`, `em-broadcasts`)
+
+These three pages are built by `/marketing`; `email.md` defines their data shapes and voice. The overview is method-only; drip and broadcast copy are derived pages with one email-level `quoteRefs` array per item and a top-level `beforePublish` list.
 
 ## General text, quote, and flag rules
 
@@ -370,7 +374,7 @@ Every `ca-*` own quote and external link must record both a public `url` and a `
   - `list` block with heading `"Calls to action"`: at least 3 items written to sound like a text to a friend.
 - **`of-03`**: `cards` block with exactly 3 items titled `"1. Offer drop"`, `"2. Value drop"`, and `"3. Qualification question"`. The offer drop covers intro, rapport, headline, benefits, offer, and CTA; the value drop gives something useful in under 5 minutes; the qualification question is one easy yes/no where "no" leaves them in control.
 
-### Marketing Copy (`mc-mission` to `mc-emails`)
+### Marketing Copy (`mc-mission` to `mc-posts`)
 
 - **`mc-mission`**, **`mc-pitch`**, **`mc-story`**, **`mc-cta`**: `statement.text` holds the filled workbook template, plus a `fields` block with heading `"Slots"` containing one item per slot:
   - `mc-mission` slots: `PROBLEM`, `AUDIENCE`, `DESIRE`, `EMPATHY`
@@ -450,7 +454,7 @@ Every `ca-*` own quote and external link must record both a public `url` and a `
   `landing.html` renders the major beats in exact order (`headline`, `opener`, `cost`, `market-gap`, `better-way`, `clarity`, `benefits`, `offer-1`, `features`, `plan`, `offer-2`, `guarantee`, optional `urgency`, `faq`, `letter`, `offer-final`), marked with invisible `data-beat="<id>"` attributes, with at least 3 `"YES! I want my ..."` buttons, `[TESTIMONIAL]`, `[IMAGE]`, `[DEMONSTRATION VIDEO]`/`[IMAGE]`, and `[TESTIMONIAL SECTION]` placeholders, and `<form method="post">` (no `action`) with `connectNote` inside an HTML comment only. `landing.html` shows NO framework-label headings, NO platform/source tags, NO quote IDs, NO `"Confirm before publishing"` text, NO visible `"Before you publish"` box, and NO em-dashes or en-dashes used as dashes. Outside `[TESTIMONIAL]`/`[TESTIMONIAL SECTION]` placeholders, never use `"testimonial"`, `"testimonials"`, `"our customers"`, or `"reviews"`. Every quoted phrase in a paragraph must appear verbatim in its `quoteRefs` (buyer or prospect voice), and unstated prices, guarantees, results, and names use short inline bracket placeholders listed in `beforePublish`.
   The rendered `copy-landing.html` page links directly to `landing.html` and shows ONE short `"Before you publish"` checklist plus `"Paragraph-to-quote traceability"` (every paragraph, with clickable quote pills for backed paragraphs and `"No buyer quote: your claim, confirm it"` for unbacked ones); the sidebar has a single `"Sales page"` link under Marketing Copy with no outline sub-links. `landing.html` is standalone with inline CSS, zero scripts, zero external requests, and no footer credit. With `data/business.js` saved it is built ready to use: no bracket placeholders or placeholder blocks, every button goes to the owner's booking page (else landing page), the form is replaced by the owner's contact details, and links out go only to the owner's own pages, `tel:` and `mailto:`.
 - **`mc-posts`**: a top-level `"posts"` array of exactly 7 posts: one per `POST_FORMATS` entry plus a second `seven-question` post on a different myth. Each post is `{ "format": "<id>", "title": "...", "outline": [7 strings] (seven-question only; the 4th is a two-line objection and `Yea but` reply), "parts": [{ "part": "<id>", "text": "..." }], "quoteRefs": [...], "flag": "..." }`, with `parts` in the format's exact order. Posts follow the voice checklist in `../marketing/method.md` (no em-dashes, no AI tells, at most 1 emoji and 3 end-of-post hashtags, no paragraph over 2 sentences, Unicode bold only on the hook and one other line), and the owner's own qualifications and stories carry `[Confirm before publishing: ...]` unless stated. `quoteRefs` is non-empty in map mode.
-- **`mc-emails`**: `cards` block with 3 to 5 items titled `"Email N: <subject>"`, `tag` set to a `STAGES` name, `meta` holding the single CTA line. The first email is tagged `"Problem Aware"`, the last is tagged `"Offer Aware"`, and stages never go backwards.
+
 
 ## Pinned site kit API (`assets/site.js`)
 

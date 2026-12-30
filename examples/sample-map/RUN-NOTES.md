@@ -2,6 +2,12 @@
 
 Acceptance evidence for the Empathy Map plugin sample (`independent-coffee-shop-owners/`). Open `independent-coffee-shop-owners/site/index.html` to browse the seven-area menu, or `independent-coffee-shop-owners/site/landing.html` for the standalone sales page.
 
+## v0.8.0 Email area (2026-12-30)
+
+- EMAIL now has Overview, a five-email drip sequence, and six broadcast types; welcome emails are folded into the drip. Email copy never uses a booking URL.
+- MARKETING-COPY.md no longer carries the welcome-email section; EMAIL.md is the separate mirror.
+- Sample site/data/*.js.bak snapshots are not shipped; only current data files remain.
+
 ## v0.6.2 Social refresh dry run (simulated 2027-02-01)
 
 Sample data only: no web or Facebook browsing. The simulated owner ran `/marketing` again and said "plan February, and here's what I posted in January".
