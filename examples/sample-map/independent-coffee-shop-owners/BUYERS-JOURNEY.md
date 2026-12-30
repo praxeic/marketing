@@ -47,7 +47,7 @@ Competitor marketing mostly speaks to restaurant operators and multi-location gr
 
 - Built from 6 own verbatim quotes by owners across Yahoo News, Green Joe Coffee School, Slate, Apple App Store, and Reddit r/smallbusiness; verified live on 2026-12-27.
 - Geographic and broader financial ranges are marked estimate because App Store and Hacker News commenters rarely state full revenue or location.
-- Business context: Weekly Shop Check is a weekly plain-words bookkeeping and cash-flow service built from existing POS and payroll data.
+- Business context: Weekly Shop Check proposes a weekly plain-words bookkeeping and cash-flow service built from existing POS and payroll data.
 
 ## bj-02 · Surface desire
 *What do they say they want?*
@@ -626,7 +626,7 @@ Cross-page references: bj-01 Q01, bj-02 Q02, bj-05 Q05, bj-05 Q06, bj-05 Q07, bj
 
 - **The gap we close:** Stops independent cafe owners from wearing the unpaid bookkeeper hat (bj-01 Q01) and finding out 10 months too late that "we are continuing to sink" (bj-05 Q05) or discovering missed payroll taxes only after late fees arrive (bj-11 Q03).
 - **How our offer delivers it:** Connects to the shop’s existing POS and payroll data (no new counter hardware), keeps the books clean in the background, and sends one plain-words weekly summary readable from anywhere (bj-10 Q01) answering whether the shop is OK, whether the owner can pay themselves (bj-05 Q07), and what seasonal or tax crunch is coming (bj-05 Q06), backed by a real human contact (bj-11 Q01). [inference]
-- **What still needs proof:** Weekly Shop Check has no client results yet: real coffee shop client results, turnaround guarantees, and verified pricing would need live customer proof before launch. [unproven]
+- **What still needs proof:** No client results are claimed here: real coffee shop client results, turnaround guarantees, and verified pricing would need live customer proof before launch. [unproven]
 
 ### What you said
 
@@ -648,5 +648,5 @@ Competitors claim finance-team depth (ca-08 Q04) and roots as restaurant operato
 
 ### Notes
 
-- Weekly Shop Check has no client results yet; no results, guarantees, or prices are claimed.
+- No client results, guarantees, or prices are claimed here.
 - Grounded in 8 cross-page references to verified quotes from bj-01, bj-02, bj-05, bj-10, and bj-11.

@@ -1,6 +1,6 @@
 # Offer · Independent coffee shop owners
 
-Written by /marketing from this map. Weekly Shop Check has no customer proof yet; anything it does is flagged inference. Quotes are verbatim from the Buyer's Journey and Competitive Analysis pages.
+Written by /marketing from this map. No customer results are claimed here; anything it does is flagged inference. Quotes are verbatim from the Buyer's Journey and Competitive Analysis pages.
 
 ## Core offer
 
@@ -59,7 +59,7 @@ If I can make independent coffee shop owners believe the only way to know every 
 
 ### Notes
 
-- Weekly Shop Check has no customer track record yet. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result. Trial, setup, contract and feedback terms the sample owner never stated are written as Confirm before publishing suggestions.
+- No customer results or guarantees are provided here. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result. Trial, setup, contract and feedback terms the sample owner never stated are written as Confirm before publishing suggestions.
 - This sample sets no cost for the offer. Competitor terms on ca-05 are their own published terms, cited only as item-level competitor context, never as buyer evidence.
 
 ## Headlines and benefits
@@ -159,7 +159,7 @@ _What headlines, benefits and calls to action sell it?_
 
 ### Notes
 
-- Weekly Shop Check has no customer track record yet. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result. Trial, setup, contract and feedback terms the sample owner never stated are written as Confirm before publishing suggestions.
+- No customer results or guarantees are provided here. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result. Trial, setup, contract and feedback terms the sample owner never stated are written as Confirm before publishing suggestions.
 - Keywords are taken from owners' own wording; no search-volume data was collected, so keyword ranking is a judgement call.
 
 ## Offer drop
@@ -235,4 +235,4 @@ Cites: bj-11 Q02
 
 ### Notes
 
-- Weekly Shop Check has no customer track record yet. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result. Trial, setup, contract and feedback terms the sample owner never stated are written as Confirm before publishing suggestions.
+- No customer results or guarantees are provided here. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result. Trial, setup, contract and feedback terms the sample owner never stated are written as Confirm before publishing suggestions.

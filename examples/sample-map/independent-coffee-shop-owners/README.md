@@ -12,7 +12,7 @@ Independent coffee shop owners in the US run tight single-location shops where t
 - **Offer** (`OFFER.md`, built with `/marketing`): one focused slice for one-shop owners: a read-only Monday note with a pay-yourself line; any terms the sample owner never stated are marked Confirm before publishing.
 - **Marketing Copy** (`MARKETING-COPY.md`, built with `/marketing`): mission, pitch, story, call to action, five-stage messaging, a three-stage story ads funnel, seven posts and four welcome emails. The publishable sales page is `site/landing.html`.
 
-Weekly Shop Check has no customer proof yet, so everything it does or offers is flagged inference. Run `/marketing` again and it skips every existing file and writes nothing.
+No customer results are claimed here, so everything it does or offers is flagged inference. Run `/marketing` again and it skips every existing file and writes nothing.
 
 ## Buyer's Journey at a glance
 
@@ -48,7 +48,7 @@ Weekly Shop Check has no customer proof yet, so everything it does or offers is 
 
 ## Method
 
-Public category and competitive research completed on 2026-12-27. Buyer's Journey (83 verbatim owner quotes across bj-01..bj-14) re-uses and re-verifies all 79 quotes from the v0.2 coffee-shop sample plus 4 fresh 2025-2026 US local-news owner quotes on current cost urgency; vendors, shills, and customers were excluded. Competitive Analysis (40 verbatim competitor quotes across ca-01..ca-08) examined four real US hospitality bookkeeping/back-office competitors using public websites, YouTube channels, public social headers, and Meta's public Ad Library in hidden browser tabs under strict public-only guardrails (no logins, no CAPTCHA solving, no form submissions, no downloaded media). Weekly Shop Check has no customer track record yet.
+Public category and competitive research completed on 2026-12-27. Buyer's Journey (83 verbatim owner quotes across bj-01..bj-14) re-uses and re-verifies all 79 quotes from the v0.2 coffee-shop sample plus 4 fresh 2025-2026 US local-news owner quotes on current cost urgency; vendors, shills, and customers were excluded. Competitive Analysis (40 verbatim competitor quotes across ca-01..ca-08) examined four real US hospitality bookkeeping/back-office competitors using public websites, YouTube channels, public social headers, and Meta's public Ad Library in hidden browser tabs under strict public-only guardrails (no logins, no CAPTCHA solving, no form submissions, no downloaded media). No customer results or guarantees are provided here.
 
 ## Gaps and honesty notes
 

@@ -62,7 +62,7 @@ EmpathyMap.page({
         },
         {
           "label": "What still needs proof",
-          "text": "Weekly Shop Check has no client results yet: real coffee shop client results, turnaround guarantees, and verified pricing would need live customer proof before launch.",
+          "text": "No client results are claimed here: real coffee shop client results, turnaround guarantees, and verified pricing would need live customer proof before launch.",
           "flag": "unproven",
           "quoteRefs": []
         }
@@ -70,7 +70,7 @@ EmpathyMap.page({
     }
   ],
   "notes": [
-    "Weekly Shop Check has no client results yet; no results, guarantees, or prices are claimed.",
+    "No client results, guarantees, or prices are claimed here.",
     "Grounded in 8 cross-page references to verified quotes from bj-01, bj-02, bj-05, bj-10, and bj-11."
   ],
     "ownerView": {

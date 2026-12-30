@@ -142,7 +142,7 @@ EmpathyMap.page({
   "notes": [
     "Built from 6 own verbatim quotes by owners across Yahoo News, Green Joe Coffee School, Slate, Apple App Store, and Reddit r/smallbusiness; verified live on 2026-12-27.",
     "Geographic and broader financial ranges are marked estimate because App Store and Hacker News commenters rarely state full revenue or location.",
-    "Business context: Weekly Shop Check is a weekly plain-words bookkeeping and cash-flow service built from existing POS and payroll data."
+    "Business context: Weekly Shop Check proposes a weekly plain-words bookkeeping and cash-flow service built from existing POS and payroll data."
   ],
     "ownerView": {
       "text": "You said your ideal audience is independent coffee shop owners with one or two shops who do their own books, and that today you go after newer shops in their first two years.",
