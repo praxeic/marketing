@@ -9,8 +9,9 @@ File: assets/plan.css
 ````
 .hp-ph,.hp-try ul,.hp-st ol,.ir-toc,.ir-list,.ip-steps,.dy-list,.dy-rh{list-style:none;margin:0;padding:0}
 .hp-hero{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:end;padding:20px 0 8px}
-.hp-h1{margin:12px 0 0;font:800 clamp(34px,5.2vw,58px)/1.02 var(--display);letter-spacing:-.04em}
-.hp-h1 span,.hp-sub{margin:16px 0 0;max-width:640px;font-size:18px;line-height:1.5;color:var(--ink-2)}
+.hp-h1{margin:12px 0 0;font:800 clamp(34px,5.2vw,58px)/1.02 var(--display);letter-spacing:-.04em;text-wrap:balance}
+.hp-h1 span,.ir-h1 span{background:linear-gradient(transparent 62%,var(--lime) 62% 92%,transparent 92%)}
+.hp-sub{margin:16px 0 0;max-width:640px;font-size:18px;line-height:1.5;color:var(--ink-2)}
 .hp-prog{padding:20px}
 .hp-big{display:flex;align-items:baseline;gap:8px;margin:6px 0 10px;font:800 40px/1 var(--display);letter-spacing:-.03em}
 .hp-big small{font:500 15px var(--font);color:var(--muted);letter-spacing:0}
@@ -30,7 +31,7 @@ File: assets/plan.css
 .hp-pr{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);overflow:hidden;scroll-margin-top:84px}
 .hp-pr-l{position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:28px 30px;background:color-mix(in oklab,var(--lime-soft) 70%,var(--paper))}
 .hp-num{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:var(--ink);color:var(--paper);font:700 14px var(--font)}
-.hp-pr-l h3{margin:14px 0 0;font:800 clamp(24px,2.6vw,30px)/1.12 var(--display);letter-spacing:-.03em}
+.hp-pr-l h3{margin:14px 0 0;font:800 clamp(24px,2.6vw,30px)/1.12 var(--display);letter-spacing:-.03em;text-wrap:balance}
 .hp-pr-l p{margin:10px 0 24px;max-width:460px;font-size:15.5px;color:var(--ink-2)}
 .hp-pr-l .px-kbd{margin-top:auto}
 .hp-pr-l small{display:block;margin-top:10px;font-size:12.5px;color:var(--muted)}
@@ -52,10 +53,10 @@ File: assets/plan.css
 .hp-st h3{margin:12px 0 0;font:800 21px/1.2 var(--display);letter-spacing:-.025em}
 .hp-st>p{margin:6px 0 0;font-size:14.5px;color:var(--ink-2)}
 .hp-st ol{margin:14px 0 18px}
-.hp-st ol li{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line-2);font-size:14px}
+.hp-st ol li{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line-2);font-size:14px}
 .hp-st ol li:last-child{border-bottom:1px solid var(--line-2)}
 .hp-st ol i{font:700 12px var(--font);font-style:normal;color:var(--faint);font-variant-numeric:tabular-nums}
-.hp-st ol span{margin-left:auto;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.hp-st ol span{flex:none;margin-left:auto;max-width:45%;text-align:right;font-size:12.5px;color:var(--muted)}
 .hp-st .px-btn{margin-top:auto;align-self:flex-start}
 .hp-score{padding:20px 22px}
 .hp-cells{display:grid;grid-template-columns:repeat(var(--n,14),minmax(0,1fr));gap:4px;margin:14px 0 10px}
@@ -105,7 +106,7 @@ File: assets/plan.css
 .hp-lib{grid-template-columns:1fr}
 }
 .ir-cover{margin-top:14px;padding:40px 44px 34px;border-radius:var(--r-l);background:var(--paper);box-shadow:var(--sh-1),inset 0 0 0 1px var(--line)}
-.ir-h1{margin:14px 0 0;max-width:720px;font:800 clamp(32px,4.6vw,50px)/1.04 var(--display);letter-spacing:-.04em}
+.ir-h1{margin:14px 0 0;max-width:720px;font:800 clamp(32px,4.6vw,50px)/1.04 var(--display);letter-spacing:-.04em;text-wrap:balance}
 .ir-lede{margin:16px 0 0;max-width:660px;font-size:17.5px;line-height:1.55;color:var(--ink-2)}
 .ir-meta{display:flex;flex-wrap:wrap;gap:10px 28px;margin:28px 0 0;padding:18px 0 0;border-top:1px solid var(--line-2)}
 .ir-meta div{font-size:12.5px;color:var(--muted)}
@@ -416,7 +417,7 @@ class PlanView {
 constructor(ctx) {
 this.full = !!this.constructor.full; this.wide = !!this.constructor.wide;
 this.c = ctx; this.store = ctx.store; this.plan = ctx.plan; this.doc = ctx.doc; this.win = ctx.doc.defaultView || root;
-this.today = T.iso(new Date());
+this.today = ctx.kit.Day ? ctx.kit.Day.at(this.get('implementation-plan')) : T.iso(new Date());
 let ls; try { ls = this.win.localStorage; } catch (e) { ls = null; }
 this.log = new DayLog(ls || { getItem: () => null, setItem: () => {} }, this.doc);
 const ip = this.get('implementation-plan');
@@ -544,7 +545,7 @@ const go = this.url(this.links.offer), yt = this.url(this.links.youtube);
 const card = yt ? `<div class="px-panel hp-card"><b><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="6" fill="var(--ink)"/><path d="M11.5 6.2v7.6l6.4-3.8z" fill="var(--lime)"/></svg>Learn the method on YouTube</b><p>Short videos from Praxeic on the marketing method behind this plan.</p><a class="px-btn sm" href="${T.esc(yt)}" target="_blank" rel="noopener">Watch</a></div>` : '';
 return `<section class="px-sec hp-px"><div><div class="px-eyebrow">Who built this plan</div><h2>Praxeic: marketing that works for small businesses, and the AI employees that help run it.</h2><p>This plan comes from Read Your Customers’ Minds, the Praxeic marketing research plugin. It reads what your customers already say in public and turns it into words, posts and steps you can use this week.</p>
 <dl><div><dt>Marketing that starts with the customer</dt><dd>Your copy is traced to real customer quotes, and anything without one is marked for you to confirm.</dd></div><div><dt>AI employees for the daily work</dt><dd>Praxeic sets up AI employees that take repeat work off a small team’s plate.</dd></div></dl></div>
-<div class="hp-side"><div class="px-panel hp-card"><div class="px-eyebrow">AI employees</div><b>Your first AI employee setup</b><p>Praxeic sets up a first AI employee for a repeat job like follow-ups or replies, at no cost.</p>${go ? `<a class="px-btn sm" href="${T.esc(go)}">About AI employees ${T.ic('arrow')}</a>` : ''}</div>${card}</div></section>`;
+<div class="hp-side"><div class="px-panel hp-card"><div class="px-eyebrow">AI employees</div><b>Your first AI employee setup</b><p>Praxeic sets up a first AI employee for a repeat job like follow-ups or replies.</p>${go ? `<a class="px-btn sm" href="${T.esc(go)}">About AI employees ${T.ic('arrow')}</a>` : ''}</div>${card}</div></section>`;
 }
 }
 /** The focus report: thesis cover, ranked priorities with buyer evidence, right / stop / proof, Save as PDF. */
@@ -563,7 +564,7 @@ return `${this.crumb(r.built ? 'Prepared ' + T.f(r.built, { month: 'short', day:
 <header class="ir-cover"><div class="px-eyebrow">Focus report · ${T.esc(this.biz('name'))}${own ? ' · for ' + T.esc(own) : ''}</div><h1 class="ir-h1">${T.marks(t.t || pr[0].t)}</h1>${t.lede || t.d ? `<p class="ir-lede">${T.esc(t.lede || t.d)}</p>` : ''}
 <div class="ir-meta">${meta.map((m) => `<div><b>${m[0]}</b>${m[1]}</div>`).join('')}</div><div class="ir-act px-noprint"><a class="px-btn pri" href="${plan}">Go to your plan ${T.ic('arrow')}</a><button class="px-btn" type="button" data-print>${T.ic('print')}Save as PDF</button></div></header>
 <section class="px-sec"><div class="px-sec-hd"><div><h2 class="px-h2">Your ${T.num(pr.length)} priorities</h2><p>Ranked by how much each one changes what you say first, and how strong the evidence is.</p></div></div>
-<ol class="px-panel ir-toc">${pr.map((p, i) => `<li><a href="#ir-${i + 1}"><span class="n">0${i + 1}</span><span><b>${T.esc(p.t)}</b><small>${T.esc(p.s)}</small></span><span class="ir-str" aria-label="Evidence ${+p.str || 0} of 5"><i>${[1, 2, 3, 4, 5].map((k) => `<span class="${k <= p.str ? 'on' : ''}"></span>`).join('')}</i>Evidence</span>${T.ic('arrow')}</a></li>`).join('')}</ol></section>
+<ol class="px-panel ir-toc">${pr.map((p, i) => `<li><a class="ir-a" href="#ir-${i + 1}"><span class="n">0${i + 1}</span><span><b>${T.esc(p.t)}</b><small>${T.esc(p.s)}</small></span><span class="ir-str" aria-label="Evidence ${+p.str || 0} of 5"><i>${[1, 2, 3, 4, 5].map((k) => `<span class="${k <= p.str ? 'on' : ''}"></span>`).join('')}</i>Evidence</span>${T.ic('arrow')}</a></li>`).join('')}</ol></section>
 ${pr.map((p, i) => this.item(p, i)).join('')}
 <section class="px-sec">${`<div class="ir-cols">${col(r.right, 'ok', 'Where you were right', 'Keep these. They match what customers say.')}${col(r.stop, 'bad', 'What to stop saying', 'Lines that point at the wrong problem.')}</div>`}${r.proof ? `<div class="px-note">${T.ic('info')}<span><b>Still needs proof:</b> ${T.esc(r.proof)}</span></div>` : ''}</section>
 <div class="ir-end"><div><h2>Now put it to work.</h2><p>Every priority above is already a step in your plan, with the post, script or page it needs.</p></div><a class="px-btn pri" href="${plan}">Open your implementation plan ${T.ic('arrow')}</a></div>
@@ -812,8 +813,9 @@ body.px-open .px-scrim{opacity:1;pointer-events:auto}
 .px-qt figcaption{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px;font-size:12.5px;color:var(--muted)}
 .px-qt figcaption a{color:var(--ink-2);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 .px-qt figcaption a:hover{text-decoration-color:var(--ink)}
-.px-qt code{font:600 11px var(--mono);color:var(--faint)}
+.px-qt code{font:600 11px var(--mono);color:var(--faint);background:none;padding:0}
 .px-qt[hidden]{display:none}
+.px-qt [class^=voice-]:not(.voice-data){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .px-top a.plan i{width:8px;height:8px}
 .px-pg[data-s=plan] .px-st{box-shadow:inset 0 0 0 1.5px var(--line)}
 .px-next b span{min-width:0}
@@ -938,6 +940,7 @@ code{font:12px var(--mono);padding:1px 5px;border-radius:5px;background:var(--su
 .px-sec .gp-cta{margin-top:0}
 .gp-cta p{margin:0;flex:1;min-width:240px;font-size:16px;font-weight:600}
 .gp-cta small{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+.px-wrap .gp-cta small a{text-decoration:none}
 .sp-post{padding:16px 20px;margin-top:12px}
 .sp-post:target{box-shadow:var(--sh-1),inset 0 0 0 2px var(--ink)}
 .sp-hd{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
@@ -1954,12 +1957,12 @@ const coLead = ev.find((e) => e.k.includes('co'));
 const who = (e) => [e.h.quote.author, e.h.quote.platform].filter(Boolean).join(', ');
 const audClaim = f.top.length ? `${f.top.map((it) => it.tag).join(', ').replace(/, ([^,]*)$/, ' and $1')}.` : (this.text.sentences((data.statement && data.statement.text) || data.statement)[0] || '');
 const mean = this.text.sentences(v('owner').text), strong = mean.pop();
-const meaning = strong || v('competitors').text ? `<div class="rp-mean"><span class="px-eyebrow">Confirmation read · What this means</span><p>${mean.length ? `${Html.text(mean.join(' '))} ` : ''}${strong ? `<strong>${Html.text(strong)}</strong> ` : ''}${this.text.inline(v('competitors').text)}</p></div>` : '';
+const meaning = strong || v('competitors').text ? `<div class="rp-mean"><span class="px-eyebrow">What this means</span><p>${mean.length ? `${Html.text(mean.join(' '))} ` : ''}${strong ? `<strong>${Html.text(strong)}</strong> ` : ''}${this.text.inline(v('competitors').text)}</p></div>` : '';
 return `<section class="px-sec" aria-labelledby="rp-pv">${Html.hd('Three points of view', 'Where you, your customers and your competitors agree, and where they don’t.', '', 'rp-pv')}
 <div class="px-panel"><div class="rp-pv">
-<div class="rp-col you"><h3>What you said ${Html.verdict('owner', v('owner').verdict)}</h3><span class="px-tag plain">Your view, not evidence</span>${ov ? `<p>${this.text.inline(ov.text)}</p>${ans ? quote(ans.answer, 'Your interview answer') : ''}` : notYet('the owner interview')}</div>
-<div class="rp-col"><h3>What your audience says <span class="px-tag plain px-n">${Html.plural(aud.length, 'quote')}</span></h3><p>${Html.esc(audClaim)}</p>${lead ? quote(lead.h.quote.text, who(lead)) : ''}</div>
-<div class="rp-col"><h3>What your competitors say ${Html.verdict('competitors', v('competitors').verdict)}</h3>${cv ? `<p>${this.text.inline(cv.text)}</p>${coLead ? quote(coLead.h.quote.text, who(coLead)) : ''}` : notYet('competitor research')}</div>
+<div class="rp-col you"><h3>What you said ${Html.verdict('owner', v('owner').verdict)}</h3>${ov ? `<p>${this.text.inline(ov.text)}</p>${ans ? quote(ans.answer, 'Your interview answer') : ''}` : notYet('the owner interview')}</div>
+<div class="rp-col"><h3>Your audience says <span class="px-tag plain px-n">${Html.plural(aud.length, 'quote')}</span></h3><p>${Html.esc(audClaim)}</p>${lead ? quote(lead.h.quote.text, who(lead)) : ''}</div>
+<div class="rp-col"><h3>Competitors say ${Html.verdict('competitors', v('competitors').verdict)}</h3>${cv ? `<p>${this.text.inline(cv.text)}</p>${coLead ? quote(coLead.h.quote.text, who(coLead)) : ''}` : notYet('competitor research')}</div>
 </div>${meaning}</div></section>`;
 }
 evidence(f, ev) {
@@ -1974,6 +1977,7 @@ return `<section class="px-sec" aria-labelledby="rp-ev"><div class="px-sec-hd"><
 class CopyPage {
 static SLOTS = { audience: 'Who', desire: 'What they want', problem: 'What’s in the way', solution: 'How you fix it' };
 static SHORT = /^A short(?:er)?\b[^:]*:\s*(.+)$/i;
+static COPY = { 'mc-pitch': 'Copy pitch' };
 constructor(r) { this.r = r; this.text = r.text; this.quotes = r.quotes; }
 short(data) {
 if (typeof data.short === 'string' && data.short.trim()) return data.short.trim();
@@ -1994,8 +1998,8 @@ const slots = slotBlock ? (slotBlock.items || []).filter((i) => Html.obj(i)) : [
 const words = (t) => (t.match(/\S+/g) || []).length;
 const checks = slots.filter((s) => s.flag === 'inference');
 const sheet = full ? `<section class="px-panel gp-sheet" aria-label="Your words" data-sheet>
-<div class="gp-bar">${short ? `<div class="px-seg" data-ver role="group" aria-label="Version"><button data-v="full" aria-pressed="true">Full version</button><button data-v="short">Short, said out loud</button></div>` : '<span class="px-eyebrow">In one sentence</span>'}
-<button class="px-btn lime" data-copy="#gp-full">${Html.icon('copy')}Copy</button></div>
+<div class="gp-bar">${short ? `<div class="px-seg" data-ver role="group" aria-label="Version"><button data-v="full" aria-pressed="true">Full sentence</button><button data-v="short">Short, said out loud</button></div>` : '<span class="px-eyebrow">In one sentence</span>'}
+<button class="px-btn lime" data-copy="#gp-full">${Html.icon('copy')}${CopyPage.COPY[page.id] || 'Copy'}</button></div>
 <p class="gp-txt" id="gp-full" contenteditable="true" spellcheck="false">${slots.length ? this.marked(full, slots) : Html.text(full)}</p>${short ? `<p class="gp-txt" id="gp-short" contenteditable="true" spellcheck="false" hidden>${Html.esc(short)}</p>` : ''}
 <div class="gp-ft"><span><b class="px-n" data-wc>${Html.plural(words(full), 'word')}</b> · <span class="px-n" data-sec>about ${Math.max(2, Math.round(words(full) / 2.5))} seconds</span> out loud</span><span>Click the text to change the wording, then copy.</span></div></section>` : '';
 const note = checks.length || (data.statement && data.statement.flag === 'inference')
@@ -2003,14 +2007,15 @@ const note = checks.length || (data.statement && data.statement.flag === 'infere
 const why = slots.length ? `<section class="px-sec" aria-labelledby="gp-hb">${Html.hd('Why it’s worded this way', 'Each part answers one question, using your customers’ own words. Point at a part to see it in the sentence.', '', 'gp-hb')}
 <ul class="px-panel gp-slots">${slots.map((s, i) => `<li class="gp-slot" data-s="s${i}" tabindex="0"><span>${Html.esc(CopyPage.SLOTS[String(s.label).toLowerCase()] || s.label)}</span><p>${this.text.inline(s.text)}${s.flag === 'inference' ? ' <span class="px-tag warn">Check this</span>' : ''}</p>${this.quotes.sources(s.quoteRefs, page.id, 'Why: see the quote')}</li>`).join('')}</ul></section>` : '';
 const others = this.r.blocks.renderAll(blocks.filter((b) => b !== slotBlock), page.id, true);
-return `${sheet}${note}${page.area === 'copy' ? this.r.businessStrip() : ''}${why}${others}${this.r.extras(page, data)}${this.quotes.sources(data.quoteRefs, page.id, 'The research behind this page')}${this.ask()}${this.r.ideas(data, page.id)}`;
+return `${sheet}${note}${why}${others}${this.r.extras(page, data)}${this.quotes.sources(data.quoteRefs, page.id, 'The research behind this page')}${this.ask(page)}${this.r.ideas(data, page.id)}`;
 }
-ask() {
+ask(page) {
 const info = this.r.store.businessInfo(), cta = info.get('cta');
-if (!cta) return '';
-const where = [Html.hostOf(info.url('bookingUrl')) && info.url('bookingUrl').replace(/^https?:\/\/(www\.)?/, ''), info.get('phone')].filter(Boolean).join(' · ');
+if (!info.ready() || !cta) return page.area === 'copy' ? this.r.businessStrip() : '';
+const book = info.url('bookingUrl'), tel = info.tel(), ph = info.get('phone');
+const where = [book && `<a href="${Html.esc(book)}"${Html.EXT}>${Html.esc(book.replace(/^https?:\/\/(www\.)?/, ''))}</a>`, ph && (tel ? `<a href="${Html.esc(tel)}">${Html.esc(ph)}</a>` : Html.esc(ph))].filter(Boolean).join(' · ');
 return `<section class="px-sec">${Html.hd('End with one ask', 'From your business details. Say it straight after.')}
-<div class="px-panel gp-cta"><p id="gp-ask">${Html.esc(cta)}${where ? `<small>${Html.esc(where)}</small>` : ''}</p><button class="px-btn sm" data-copy="#gp-ask">Copy</button><a class="px-btn sm" href="business.html">Edit business details</a></div></section>`;
+<div class="px-panel gp-cta business-strip" aria-label="Business details used in this copy"><p><span id="gp-ask">${Html.esc(cta)}</span>${where ? `<small>${where}</small>` : ''}</p><button class="px-btn sm" data-copy="#gp-ask">Copy</button><a class="px-btn sm" href="business.html">Edit business details</a></div></section>`;
 }
 }
 class PageRenderer {
@@ -2057,7 +2062,7 @@ return st.text ? `<section class="rp-ess"><div class="px-eyebrow">${label} ${Htm
 }
 ideas(data, pageId) {
 const items = Html.arr(data.explore).filter(Boolean).map((x) => (typeof x === 'string' ? { text: x } : x));
-return items.length ? `<section class="px-sec" aria-labelledby="rp-id">${Html.hd('Worth exploring', '<span class="px-tag warn">Exploratory: not proven yet</span> Hunches from the research to test.', '', 'rp-id')}
+return items.length ? `<section class="px-sec" aria-labelledby="rp-id">${Html.hd('Ideas worth testing', 'Hunches from the research. Not proven yet.', '', 'rp-id')}
 <ul class="rp-ideas">${items.map((x) => `<li>${Html.icon('bulb')}<div>${this.text.inline(x.text)}${this.quotes.sources(x.quoteRefs, pageId)}</div></li>`).join('')}</ul></section>` : '';
 }
 summaryPage(page) {
@@ -2139,6 +2144,7 @@ return `<article class="px-panel sp-post"><div class="sp-hd"><h3>${Html.esc(p.ti
 class Day {
 static iso(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
 static today() { return Day.iso(new Date()); }
+static at(d) { return [Day.today(), d && d.built, d && d.today].filter((x) => /^\d{4}-\d{2}-\d{2}$/.test(x || '')).sort().pop(); }
 static of(s) { return new Date(`${s}T12:00:00`); }
 static add(s, n) { const d = Day.of(s); d.setDate(d.getDate() + n); return Day.iso(d); }
 static monday(s) { return Day.add(s, -((Day.of(s).getDay() + 6) % 7)); }
@@ -2156,8 +2162,8 @@ render(pageId, data) {
 if (pageId === 'sm-strategy') return this.cover(data.plan || {}) + this.r.blocks.renderAll(data.blocks, pageId);
 if (pageId === 'sm-places') return this.places(data.places, pageId);
 if (SOCIAL.kinds[pageId]) return this.posts(data.posts, pageId);
-if (pageId === 'sm-calendar') return new CalendarView(this, data, Day.today()).render();
-if (pageId === 'sm-tracker') return new TrackerView(this, data, Day.today()).render();
+if (pageId === 'sm-calendar') return new CalendarView(this, data, Day.at(data)).render();
+if (pageId === 'sm-tracker') return new TrackerView(this, data, Day.at(data)).render();
 return '';
 }
 list(v) { return Array.isArray(v) ? v.filter((x) => Html.obj(x)) : []; }
@@ -2899,7 +2905,7 @@ return { pageId, page: this.store.pageMeta(pageId), store: this.store, data: thi
 render(pageId) {
 const View = this.store.views.get(pageId), L = this.layout;
 this.view = View ? new View(this.context(pageId)) : null;
-const body = this.view ? this.view.render() : new PageRenderer(this.store, L).render(pageId);
+const body = this.view ? this.view.render() + (this.view.full ? '' : L.pager(pageId)) : new PageRenderer(this.store, L).render(pageId);
 const full = this.view && this.view.full, wide = this.view ? this.view.wide : SocialRenderer.TOOLS[pageId];
 return `${L.header(pageId)}${L.sidebar(pageId)}<div class="px-scrim" data-nav-close></div><div class="px-shell"><main class="px-main${full ? ' full' : ''}"><div class="px-wrap${wide ? ' wide' : ''}">${body}</div>${L.footer()}</main></div>`;
 }
@@ -2913,8 +2919,8 @@ if (this.view && typeof this.view.mount === 'function') this.view.mount(app);
 if (this.view && typeof this.view.title === 'function') this.doc.title = this.view.title();
 if (!this.view) {
 const social = new SocialRenderer(new PageRenderer(this.store, this.layout)), data = this.store.getPage(pageId);
-if (pageId === 'sm-calendar' && data) new CalendarView(social, data, Day.today()).mount(app);
-if (pageId === 'sm-tracker' && data) new TrackerView(social, data, Day.today()).mount(app);
+if (pageId === 'sm-calendar' && data) new CalendarView(social, data, Day.at(data)).mount(app);
+if (pageId === 'sm-tracker' && data) new TrackerView(social, data, Day.at(data)).mount(app);
 new CopySheet(app).mount();
 }
 this.ui.bind();

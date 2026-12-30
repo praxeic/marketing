@@ -751,12 +751,12 @@ const coLead = ev.find((e) => e.k.includes('co'));
 const who = (e) => [e.h.quote.author, e.h.quote.platform].filter(Boolean).join(', ');
 const audClaim = f.top.length ? `${f.top.map((it) => it.tag).join(', ').replace(/, ([^,]*)$/, ' and $1')}.` : (this.text.sentences((data.statement && data.statement.text) || data.statement)[0] || '');
 const mean = this.text.sentences(v('owner').text), strong = mean.pop();
-const meaning = strong || v('competitors').text ? `<div class="rp-mean"><span class="px-eyebrow">Confirmation read · What this means</span><p>${mean.length ? `${Html.text(mean.join(' '))} ` : ''}${strong ? `<strong>${Html.text(strong)}</strong> ` : ''}${this.text.inline(v('competitors').text)}</p></div>` : '';
+const meaning = strong || v('competitors').text ? `<div class="rp-mean"><span class="px-eyebrow">What this means</span><p>${mean.length ? `${Html.text(mean.join(' '))} ` : ''}${strong ? `<strong>${Html.text(strong)}</strong> ` : ''}${this.text.inline(v('competitors').text)}</p></div>` : '';
 return `<section class="px-sec" aria-labelledby="rp-pv">${Html.hd('Three points of view', 'Where you, your customers and your competitors agree, and where they don’t.', '', 'rp-pv')}
 <div class="px-panel"><div class="rp-pv">
-<div class="rp-col you"><h3>What you said ${Html.verdict('owner', v('owner').verdict)}</h3><span class="px-tag plain">Your view, not evidence</span>${ov ? `<p>${this.text.inline(ov.text)}</p>${ans ? quote(ans.answer, 'Your interview answer') : ''}` : notYet('the owner interview')}</div>
-<div class="rp-col"><h3>What your audience says <span class="px-tag plain px-n">${Html.plural(aud.length, 'quote')}</span></h3><p>${Html.esc(audClaim)}</p>${lead ? quote(lead.h.quote.text, who(lead)) : ''}</div>
-<div class="rp-col"><h3>What your competitors say ${Html.verdict('competitors', v('competitors').verdict)}</h3>${cv ? `<p>${this.text.inline(cv.text)}</p>${coLead ? quote(coLead.h.quote.text, who(coLead)) : ''}` : notYet('competitor research')}</div>
+<div class="rp-col you"><h3>What you said ${Html.verdict('owner', v('owner').verdict)}</h3>${ov ? `<p>${this.text.inline(ov.text)}</p>${ans ? quote(ans.answer, 'Your interview answer') : ''}` : notYet('the owner interview')}</div>
+<div class="rp-col"><h3>Your audience says <span class="px-tag plain px-n">${Html.plural(aud.length, 'quote')}</span></h3><p>${Html.esc(audClaim)}</p>${lead ? quote(lead.h.quote.text, who(lead)) : ''}</div>
+<div class="rp-col"><h3>Competitors say ${Html.verdict('competitors', v('competitors').verdict)}</h3>${cv ? `<p>${this.text.inline(cv.text)}</p>${coLead ? quote(coLead.h.quote.text, who(coLead)) : ''}` : notYet('competitor research')}</div>
 </div>${meaning}</div></section>`;
 }
 evidence(f, ev) {
@@ -771,6 +771,7 @@ return `<section class="px-sec" aria-labelledby="rp-ev"><div class="px-sec-hd"><
 class CopyPage {
 static SLOTS = { audience: 'Who', desire: 'What they want', problem: 'What’s in the way', solution: 'How you fix it' };
 static SHORT = /^A short(?:er)?\b[^:]*:\s*(.+)$/i;
+static COPY = { 'mc-pitch': 'Copy pitch' };
 constructor(r) { this.r = r; this.text = r.text; this.quotes = r.quotes; }
 short(data) {
 if (typeof data.short === 'string' && data.short.trim()) return data.short.trim();
@@ -791,8 +792,8 @@ const slots = slotBlock ? (slotBlock.items || []).filter((i) => Html.obj(i)) : [
 const words = (t) => (t.match(/\S+/g) || []).length;
 const checks = slots.filter((s) => s.flag === 'inference');
 const sheet = full ? `<section class="px-panel gp-sheet" aria-label="Your words" data-sheet>
-<div class="gp-bar">${short ? `<div class="px-seg" data-ver role="group" aria-label="Version"><button data-v="full" aria-pressed="true">Full version</button><button data-v="short">Short, said out loud</button></div>` : '<span class="px-eyebrow">In one sentence</span>'}
-<button class="px-btn lime" data-copy="#gp-full">${Html.icon('copy')}Copy</button></div>
+<div class="gp-bar">${short ? `<div class="px-seg" data-ver role="group" aria-label="Version"><button data-v="full" aria-pressed="true">Full sentence</button><button data-v="short">Short, said out loud</button></div>` : '<span class="px-eyebrow">In one sentence</span>'}
+<button class="px-btn lime" data-copy="#gp-full">${Html.icon('copy')}${CopyPage.COPY[page.id] || 'Copy'}</button></div>
 <p class="gp-txt" id="gp-full" contenteditable="true" spellcheck="false">${slots.length ? this.marked(full, slots) : Html.text(full)}</p>${short ? `<p class="gp-txt" id="gp-short" contenteditable="true" spellcheck="false" hidden>${Html.esc(short)}</p>` : ''}
 <div class="gp-ft"><span><b class="px-n" data-wc>${Html.plural(words(full), 'word')}</b> · <span class="px-n" data-sec>about ${Math.max(2, Math.round(words(full) / 2.5))} seconds</span> out loud</span><span>Click the text to change the wording, then copy.</span></div></section>` : '';
 const note = checks.length || (data.statement && data.statement.flag === 'inference')
@@ -800,14 +801,15 @@ const note = checks.length || (data.statement && data.statement.flag === 'infere
 const why = slots.length ? `<section class="px-sec" aria-labelledby="gp-hb">${Html.hd('Why it’s worded this way', 'Each part answers one question, using your customers’ own words. Point at a part to see it in the sentence.', '', 'gp-hb')}
 <ul class="px-panel gp-slots">${slots.map((s, i) => `<li class="gp-slot" data-s="s${i}" tabindex="0"><span>${Html.esc(CopyPage.SLOTS[String(s.label).toLowerCase()] || s.label)}</span><p>${this.text.inline(s.text)}${s.flag === 'inference' ? ' <span class="px-tag warn">Check this</span>' : ''}</p>${this.quotes.sources(s.quoteRefs, page.id, 'Why: see the quote')}</li>`).join('')}</ul></section>` : '';
 const others = this.r.blocks.renderAll(blocks.filter((b) => b !== slotBlock), page.id, true);
-return `${sheet}${note}${page.area === 'copy' ? this.r.businessStrip() : ''}${why}${others}${this.r.extras(page, data)}${this.quotes.sources(data.quoteRefs, page.id, 'The research behind this page')}${this.ask()}${this.r.ideas(data, page.id)}`;
+return `${sheet}${note}${why}${others}${this.r.extras(page, data)}${this.quotes.sources(data.quoteRefs, page.id, 'The research behind this page')}${this.ask(page)}${this.r.ideas(data, page.id)}`;
 }
-ask() {
+ask(page) {
 const info = this.r.store.businessInfo(), cta = info.get('cta');
-if (!cta) return '';
-const where = [Html.hostOf(info.url('bookingUrl')) && info.url('bookingUrl').replace(/^https?:\/\/(www\.)?/, ''), info.get('phone')].filter(Boolean).join(' · ');
+if (!info.ready() || !cta) return page.area === 'copy' ? this.r.businessStrip() : '';
+const book = info.url('bookingUrl'), tel = info.tel(), ph = info.get('phone');
+const where = [book && `<a href="${Html.esc(book)}"${Html.EXT}>${Html.esc(book.replace(/^https?:\/\/(www\.)?/, ''))}</a>`, ph && (tel ? `<a href="${Html.esc(tel)}">${Html.esc(ph)}</a>` : Html.esc(ph))].filter(Boolean).join(' · ');
 return `<section class="px-sec">${Html.hd('End with one ask', 'From your business details. Say it straight after.')}
-<div class="px-panel gp-cta"><p id="gp-ask">${Html.esc(cta)}${where ? `<small>${Html.esc(where)}</small>` : ''}</p><button class="px-btn sm" data-copy="#gp-ask">Copy</button><a class="px-btn sm" href="business.html">Edit business details</a></div></section>`;
+<div class="px-panel gp-cta business-strip" aria-label="Business details used in this copy"><p><span id="gp-ask">${Html.esc(cta)}</span>${where ? `<small>${where}</small>` : ''}</p><button class="px-btn sm" data-copy="#gp-ask">Copy</button><a class="px-btn sm" href="business.html">Edit business details</a></div></section>`;
 }
 }
 class PageRenderer {
@@ -854,7 +856,7 @@ return st.text ? `<section class="rp-ess"><div class="px-eyebrow">${label} ${Htm
 }
 ideas(data, pageId) {
 const items = Html.arr(data.explore).filter(Boolean).map((x) => (typeof x === 'string' ? { text: x } : x));
-return items.length ? `<section class="px-sec" aria-labelledby="rp-id">${Html.hd('Worth exploring', '<span class="px-tag warn">Exploratory: not proven yet</span> Hunches from the research to test.', '', 'rp-id')}
+return items.length ? `<section class="px-sec" aria-labelledby="rp-id">${Html.hd('Ideas worth testing', 'Hunches from the research. Not proven yet.', '', 'rp-id')}
 <ul class="rp-ideas">${items.map((x) => `<li>${Html.icon('bulb')}<div>${this.text.inline(x.text)}${this.quotes.sources(x.quoteRefs, pageId)}</div></li>`).join('')}</ul></section>` : '';
 }
 summaryPage(page) {
@@ -936,6 +938,7 @@ return `<article class="px-panel sp-post"><div class="sp-hd"><h3>${Html.esc(p.ti
 class Day {
 static iso(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
 static today() { return Day.iso(new Date()); }
+static at(d) { return [Day.today(), d && d.built, d && d.today].filter((x) => /^\d{4}-\d{2}-\d{2}$/.test(x || '')).sort().pop(); }
 static of(s) { return new Date(`${s}T12:00:00`); }
 static add(s, n) { const d = Day.of(s); d.setDate(d.getDate() + n); return Day.iso(d); }
 static monday(s) { return Day.add(s, -((Day.of(s).getDay() + 6) % 7)); }
@@ -953,8 +956,8 @@ render(pageId, data) {
 if (pageId === 'sm-strategy') return this.cover(data.plan || {}) + this.r.blocks.renderAll(data.blocks, pageId);
 if (pageId === 'sm-places') return this.places(data.places, pageId);
 if (SOCIAL.kinds[pageId]) return this.posts(data.posts, pageId);
-if (pageId === 'sm-calendar') return new CalendarView(this, data, Day.today()).render();
-if (pageId === 'sm-tracker') return new TrackerView(this, data, Day.today()).render();
+if (pageId === 'sm-calendar') return new CalendarView(this, data, Day.at(data)).render();
+if (pageId === 'sm-tracker') return new TrackerView(this, data, Day.at(data)).render();
 return '';
 }
 list(v) { return Array.isArray(v) ? v.filter((x) => Html.obj(x)) : []; }
@@ -1696,7 +1699,7 @@ return { pageId, page: this.store.pageMeta(pageId), store: this.store, data: thi
 render(pageId) {
 const View = this.store.views.get(pageId), L = this.layout;
 this.view = View ? new View(this.context(pageId)) : null;
-const body = this.view ? this.view.render() : new PageRenderer(this.store, L).render(pageId);
+const body = this.view ? this.view.render() + (this.view.full ? '' : L.pager(pageId)) : new PageRenderer(this.store, L).render(pageId);
 const full = this.view && this.view.full, wide = this.view ? this.view.wide : SocialRenderer.TOOLS[pageId];
 return `${L.header(pageId)}${L.sidebar(pageId)}<div class="px-scrim" data-nav-close></div><div class="px-shell"><main class="px-main${full ? ' full' : ''}"><div class="px-wrap${wide ? ' wide' : ''}">${body}</div>${L.footer()}</main></div>`;
 }
@@ -1710,8 +1713,8 @@ if (this.view && typeof this.view.mount === 'function') this.view.mount(app);
 if (this.view && typeof this.view.title === 'function') this.doc.title = this.view.title();
 if (!this.view) {
 const social = new SocialRenderer(new PageRenderer(this.store, this.layout)), data = this.store.getPage(pageId);
-if (pageId === 'sm-calendar' && data) new CalendarView(social, data, Day.today()).mount(app);
-if (pageId === 'sm-tracker' && data) new TrackerView(social, data, Day.today()).mount(app);
+if (pageId === 'sm-calendar' && data) new CalendarView(social, data, Day.at(data)).mount(app);
+if (pageId === 'sm-tracker' && data) new TrackerView(social, data, Day.at(data)).mount(app);
 new CopySheet(app).mount();
 }
 this.ui.bind();
