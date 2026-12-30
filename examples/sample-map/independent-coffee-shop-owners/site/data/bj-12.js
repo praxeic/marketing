@@ -27,7 +27,7 @@ EmpathyMap.page({
       ]
     },
     {
-      "text": "No owner quote in this sample asks for a bookkeeper by name; they ask for live numbers and early warning, meaning Weekly Shop Check (fictional) should lead with clarity and paycheck safety rather than accounting terminology (bj-05 Q05, bj-11 Q05).",
+      "text": "No owner quote in this sample asks for a bookkeeper by name; they ask for live numbers and early warning, meaning Weekly Shop Check should lead with clarity and paycheck safety rather than accounting terminology (bj-05 Q05, bj-11 Q05).",
       "quoteRefs": [
         "bj-05 Q05",
         "bj-11 Q05"

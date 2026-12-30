@@ -111,7 +111,7 @@ EmpathyMap.page({
   "answerKeys": [],
   "explore": [
     {
-      "text": "Winter slowdowns blindside owners who judge health only by peak-month cash in the bank, pointing straight to a seasonal runway warning inside Weekly Shop Check (fictional) (bj-05 Q06, bj-05 Q08).",
+      "text": "Winter slowdowns blindside owners who judge health only by peak-month cash in the bank, pointing straight to a seasonal runway warning inside Weekly Shop Check (bj-05 Q06, bj-05 Q08).",
       "quoteRefs": [
         "bj-05 Q06",
         "bj-05 Q08"

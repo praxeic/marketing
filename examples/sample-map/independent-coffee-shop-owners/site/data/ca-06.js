@@ -62,7 +62,7 @@ EmpathyMap.page({
   "answerKeys": [],
   "explore": [
     {
-      "text": "Requiring a sales call before an owner can see how their own numbers look adds friction for solo coffee shop owners working 60+ hours behind the bar—making a low-risk sample check a strong differentiator for Weekly Shop Check (fictional) (ca-06 Q01, ca-06 Q03).",
+      "text": "Requiring a sales call before an owner can see how their own numbers look adds friction for solo coffee shop owners working 60+ hours behind the bar—making a low-risk sample check a strong differentiator for Weekly Shop Check (ca-06 Q01, ca-06 Q03).",
       "quoteRefs": [
         "ca-06 Q01",
         "ca-06 Q03"

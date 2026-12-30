@@ -3,7 +3,7 @@ EmpathyMap.page({
   "built": "2026-12-27",
   "source": "derived",
   "statement": {
-    "text": "Weekly Shop Check (fictional) gives an independent coffee shop owner one plain-words note every Monday, built read-only from the POS and payroll they already use, that says whether the shop is OK, whether last week covered their own pay, and the one thing to watch, so they stop finding out months too late.",
+    "text": "Weekly Shop Check gives an independent coffee shop owner one plain-words note every Monday, built read-only from the POS and payroll they already use, that says whether the shop is OK, whether last week covered their own pay, and the one thing to watch, so they stop finding out months too late.",
     "flag": "inference"
   },
   "quotes": [],
@@ -77,7 +77,7 @@ EmpathyMap.page({
     }
   ],
   "notes": [
-    "Weekly Shop Check is a fictional sample business. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result. Trial, setup, contract and feedback terms the sample owner never stated are written as Confirm before publishing suggestions.",
+    "No customer results or guarantees are provided here. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result. Trial, setup, contract and feedback terms the sample owner never stated are written as Confirm before publishing suggestions.",
     "This sample sets no cost for the offer. Competitor terms on ca-05 are their own published terms, cited only as item-level competitor context, never as buyer evidence."
   ]
 });

@@ -32,5 +32,5 @@ EmpathyMap.business({
   ],
   "asked": "2026-12-29",
   "updated": "2026-12-29",
-  "note": "Fictional sample business: every detail here is invented for the example. example.com and 555-01xx numbers are reserved for examples."
+  "note": "Every detail here is still to be confirmed by the owner. example.com and 555-01xx numbers are reserved for examples."
 });

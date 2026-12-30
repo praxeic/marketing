@@ -69,6 +69,6 @@ EmpathyMap.page({
   ],
   "notes": [
     "For the owner only, not customer-facing copy.",
-    "Weekly Shop Check is a fictional sample business. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result. Trial, setup, contract and feedback terms the sample owner never stated are written as Confirm before publishing suggestions."
+    "No customer results or guarantees are provided here. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result. Trial, setup, contract and feedback terms the sample owner never stated are written as Confirm before publishing suggestions."
   ]
 });

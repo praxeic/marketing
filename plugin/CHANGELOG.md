@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.5 — 2026-12-29
+
+- Generated site pages now have a Praxeic header, seven-area top menu (Research, General, Social Media, Website, Email, Ads, Funnel; Offer pages now under Website, story ads under Ads), area-only sidebar with labelled groups for Research (Customer, Empathy map, Spending, Market gap & USP, Competitors) and Social Media (Strategy, Posts, Conversations, Planning), and Website, Email and Funnel pages/placeholders.
+- The header is one slim full-width row above the sidebar: praxeıc wordmark, the top menu, and a "Get support" button (praxeic.com/services, new tab). The business blurb is gone from the header. Not on `landing.html`.
+- Sites and sample output never carry a "not a real business" disclaimer; `scripts/validate.mjs` fails that wording in shipped skill text, the template and the sample.
+- CSS-drawn wordmark uses installed/local fonts only; the site stays fully offline, with zero network requests and no font files shipped.
+- Fixed doubled quote marks in the sample.
+
 ## 0.6.4 — 2026-12-29
 
 - **Booking DMs use SPIN:** Situation, Pain, Implication and Need questions, one short message each (1 to 2 other wordings, then wait for their reply), then a day and time for a call you book by hand. `scripts/validate.mjs` checks the order, the questions and the close. Sample regenerated.

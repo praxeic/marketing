@@ -117,7 +117,7 @@ EmpathyMap.page({
       ]
     },
     {
-      "text": "Live hourly sales visibility directly drives labor cuts during slow shifts, which Weekly Shop Check (fictional) could mirror in a simple weekly labor-vs-sales check (bj-02 Q01, bj-02 Q02).",
+      "text": "Live hourly sales visibility directly drives labor cuts during slow shifts, which Weekly Shop Check could mirror in a simple weekly labor-vs-sales check (bj-02 Q01, bj-02 Q02).",
       "quoteRefs": [
         "bj-02 Q01",
         "bj-02 Q02"

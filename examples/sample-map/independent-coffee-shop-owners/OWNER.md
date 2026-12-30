@@ -1,6 +1,6 @@
-# What you said · Weekly Shop Check (fictional sample business)
+# What you said · Weekly Shop Check
 
-These are the owner's answers: the owner's view, not evidence. This sample owner is fictional, like the business.
+These are the owner's answers: the owner's view, not evidence.
 
 ## Who is your ideal audience?
 
@@ -16,7 +16,7 @@ Newer shops in their first two years, mostly through local coffee groups and a c
 
 ## What is your business called, and what are its web addresses (site, social pages, listings)?
 
-Weekly Shop Check. It is a fictional sample business, so there is no website.
+Weekly Shop Check. It has no website yet.
 
 ## What do you offer them?
 

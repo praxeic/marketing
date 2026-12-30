@@ -95,7 +95,7 @@ EmpathyMap.page({
   "answerKeys": [],
   "explore": [
     {
-      "text": "Because owners already pay for POS and payroll systems, Weekly Shop Check (fictional) avoids a painful rip-and-replace by reading the tools already in the shop (bj-09 Q01, bj-09 Q03).",
+      "text": "Because owners already pay for POS and payroll systems, Weekly Shop Check avoids a painful rip-and-replace by reading the tools already in the shop (bj-09 Q01, bj-09 Q03).",
       "quoteRefs": [
         "bj-09 Q01",
         "bj-09 Q03"

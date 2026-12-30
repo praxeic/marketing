@@ -77,7 +77,7 @@ EmpathyMap.page({
       ]
     },
     {
-      "text": "MarginEdge’s Toast pass-through API fee and onboarding fee footnote show how extra charges sneak in even on flat-rate software—a contrast Weekly Shop Check (fictional) can address plainly (ca-05 Q02).",
+      "text": "MarginEdge’s Toast pass-through API fee and onboarding fee footnote show how extra charges sneak in even on flat-rate software—a contrast Weekly Shop Check can address plainly (ca-05 Q02).",
       "quoteRefs": [
         "ca-05 Q02"
       ]
