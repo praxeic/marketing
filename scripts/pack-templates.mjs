@@ -22,6 +22,36 @@ export class TemplatePack {
   }
 }
 
+/** Shrinks shipped .js and .css on the way into the pack (sources stay readable in template-src/).
+    JS keeps every line and its order: only leading indentation, blank lines and whole-line // comments
+    outside template literals go. CSS loses comments and the spaces around { } ; , outside strings. */
+export class SourceCompactor {
+  compact(path, content) {
+    if (path.endsWith('.js') || path.endsWith('.mjs')) return path.startsWith('assets/') ? this.js(content) : content;
+    if (path.endsWith('.css')) return this.css(content);
+    return content;
+  }
+
+  js(src) {
+    const out = [];
+    let ticks = 0;
+    for (const raw of src.split('\n')) {
+      const line = ticks % 2 ? raw : raw.trim();
+      const inTemplate = ticks % 2 === 1;
+      ticks += (raw.replace(/\\./g, '').match(/`/g) || []).length;
+      if (!inTemplate && (line === '' || line.startsWith('//'))) continue;
+      out.push(inTemplate ? raw.trimStart() : line);
+    }
+    return out.join('\n') + '\n';
+  }
+
+  css(src) {
+    const parts = src.replace(/\/\*[\s\S]*?\*\//g, '').split(/("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')/);
+    const body = parts.map((p, i) => (i % 2 ? p : p.replace(/\s+/g, ' ').replace(/\s*([{};,])\s*/g, '$1').replace(/;}/g, '}'))).join('');
+    return body.trim().replace(/}/g, '}\n').replace(/\n+$/, '') + '\n';
+  }
+}
+
 /** Renders one pack as Markdown: prose first, then a "File:" line and an exact fenced block per file. */
 export class MarkdownPacker {
   static MIN_FENCE = 4;
@@ -40,10 +70,12 @@ export class MarkdownPacker {
     if (!/^[A-Za-z0-9._/-]+$/.test(path)) throw new Error(`${path}: target paths may use only letters, digits, ".", "_", "-" and "/"`);
   }
 
+  constructor(compactor = new SourceCompactor()) { this.compactor = compactor; }
+
   render(pack, readFile) {
     const parts = [`# ${pack.title}`, '', pack.intro.trim(), ''];
     for (const rel of pack.files) {
-      const content = readFile(rel);
+      const content = this.compactor.compact(rel, readFile(rel));
       this.checkPackable(rel, content);
       const fence = this.fenceFor(content);
       parts.push(`File: ${rel}`, '', fence, content.slice(0, -1), fence, '');
@@ -105,6 +137,9 @@ export class TemplatePackSet {
       })
     ];
   }
+
+  /** The exact bytes the unpacker writes for one source file. */
+  packedContent(dir, rel) { return this.packer.compactor.compact(rel, readFileSync(join(this.root, dir, rel), 'utf8')); }
 
   render(pack) {
     return this.packer.render(pack, (rel) => readFileSync(join(this.root, pack.sourceDir, rel), 'utf8'));
