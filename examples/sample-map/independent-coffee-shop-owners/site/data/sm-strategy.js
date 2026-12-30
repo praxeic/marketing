@@ -40,7 +40,7 @@ EmpathyMap.page({
       },
       {
         "id": "S6",
-        "text": "Ask questions until they tell you what's hard right now. Then suggest a time to talk by phone, such as \"Could we hop on a quick call Thursday at 2?\", and put the call in your own calendar yourself.",
+        "text": "Use SPIN, one short question per message, waiting for each reply: Situation (how they track the week now), Pain (what's hard right now), Implication (what it costs if it keeps going), Need (what knowing every Monday would mean). Then suggest a time to talk by phone, such as \"Could we hop on a quick call Thursday at 2?\", and put the call in your own calendar yourself.",
         "done": false,
         "doneOn": ""
       },
@@ -92,8 +92,8 @@ EmpathyMap.page({
           "flag": ""
         },
         {
-          "label": "6. In those conversations, book the call yourself",
-          "text": "Ask questions until they tell you what's hard for them. Then suggest a specific time to talk by phone, such as asking if they could hop on a quick call Thursday at 2, and put it in your own calendar.",
+          "label": "6. In those conversations, book the call yourself with SPIN",
+          "text": "Ask the SPIN questions in D03, one message at a time: Situation, Pain, Implication, Need. Then suggest a specific time to talk by phone, such as asking if they could hop on a quick call Thursday at 2, and put it in your own calendar.",
           "flag": ""
         },
         {

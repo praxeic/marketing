@@ -2686,7 +2686,7 @@ class SocialRules {
     S3: { must: [/\b(?:friend|follow\w*|connect\w*)\b/i] },
     S4: { must: [/\bprofile\b/i, /\b(?:solution|results?|offers?)\b/i], not: /\b(?:trigger\w*|emotions?|pains?)\b/i },
     S5: { must: [/\b(?:messages?|messenger|conversations?|DMs?)\b/i, /\bfriend\w*\b/i] },
-    S6: { must: [/\b(?:call|phone)\b/i, /\b(?:time|day|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b/i], not: /\bprofile\b|booking (?:page|link)|scheduling|https?:\/\//i },
+    S6: { must: [/\bSPIN\b/, /\b(?:call|phone)\b/i, /\b(?:time|day|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b/i], not: /\bprofile\b|booking (?:page|link)|scheduling|https?:\/\//i },
     S7: { must: [/\bbook\w*\b/i, /\b(?:landing|sales page|video)\b/i] }
   };
   static EMOTION_STEP = /\btrigger\w*\s+(?:\w+\s+){0,2}emotions?\b/i;
@@ -2701,6 +2701,30 @@ class SocialRules {
   static SUGGESTED_DAY = /\b(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|tomorrow|today)\b/i;
   static SUGGESTED_CLOCK = /\bat\s+\d{1,2}(?::\d{2})?\b|\b\d{1,2}(?::\d{2})?\s*(?:am|pm)\b|\bnoon\b/i;
   static suggestsTime(text) { return SocialRules.SUGGESTED_DAY.test(text) && SocialRules.SUGGESTED_CLOCK.test(text); }
+  // The booking script is SPIN: Situation, Pain, Implication, Need questions, each with 1 to 2 "Or:" wordings and a wait, then the day+time close.
+  static SPIN = ['Situation', 'Pain', 'Implication', 'Need'];
+  static WAIT = /^\(?wait for their reply\)?\.?$/i;
+
+  /** The problems with a booking script (empty when it is SPIN in order, then the close). */
+  static spinProblems(text) {
+    const lines = String(text || '').split('\n').map((l) => l.trim()).filter(Boolean), out = [];
+    const label = (l) => (/^(\w+):/.exec(l) || [])[1] || '';
+    let at = 0;
+    for (const stage of SocialRules.SPIN) {
+      const i = lines.findIndex((l, k) => k >= at && label(l) === stage);
+      if (i < 0) { out.push(`needs a "${stage}:" question after the stages before it`); return out; }
+      let k = i + 1;
+      while (k < lines.length && label(lines[k]) === 'Or') k++;
+      const alts = lines.slice(i + 1, k);
+      if (![lines[i], ...alts].every((l) => /\?$/.test(l))) out.push(`"${stage}:" and its "Or:" wordings each end with a question`);
+      if (alts.length < 1 || alts.length > 2) out.push(`"${stage}:" needs 1 to 2 "Or:" alternative wordings (found ${alts.length})`);
+      if (!SocialRules.WAIT.test(lines[k] || '')) out.push(`"${stage}:" is followed by "(wait for their reply)"`);
+      at = k + 1;
+    }
+    const close = lines.slice(at).join(' ');
+    if (!(close.includes('?') && SocialRules.suggestsTime(close))) out.push('after "Need:", the close suggests a specific day and time for a call, such as "Could we hop on a quick call Thursday at 2?"');
+    return out;
+  }
 
   /** The problems with one timeline step's text (empty when it means its step). */
   static stepProblems(id, text) {
@@ -2734,7 +2758,9 @@ class SocialRules {
     report.check(SocialRules.stepProblems('S4', 'Post 1 to 2 times a day on your profile: what you solved, results and offers.').length === 0, 'social self-test: a solution-focused step 4 passes');
     report.check(SocialRules.stepProblems('S6', 'Post an offer on your profile with your booking link').length > 0, 'social self-test: a step 6 about the profile or a booking link fails');
     report.check(SocialRules.stepProblems('S4', 'Post 1 to 2 times a day on your profile: the solution, results and offers. Never lead with pain, and do not trigger emotions.').length === 0, 'social self-test: a step 4 that rejects pain-led posts passes');
-    report.check(SocialRules.stepProblems('S6', 'Ask until they tell you the pain, then suggest a call Thursday at 2 and book it yourself. Never send a booking page.').length === 0, 'social self-test: a step 6 that rejects booking pages passes');
+    report.check(SocialRules.stepProblems('S6', 'Ask SPIN questions, then suggest a call Thursday at 2 and book it yourself. Never send a booking page.').length === 0 && SocialRules.stepProblems('S6', 'Ask until they tell you the pain, then suggest a call Thursday at 2.').length > 0, 'social self-test: step 6 names SPIN and rejects booking pages');
+    const spin = (o) => SocialRules.SPIN.map((st) => `${st}: ${st} question?\nOr: other ${st}?\n(wait for their reply)`).join('\n\n') + `\n\nClose: Could we hop on a quick call ${o}?`;
+    report.check(SocialRules.spinProblems(spin('Thursday at 2')).length === 0 && SocialRules.spinProblems(spin('soon')).length > 0 && SocialRules.spinProblems(spin('Thursday at 2').replace('Pain: Pain question?', 'Pain: Pain statement.')).length > 0 && SocialRules.spinProblems('That sounds hard.\nCould we hop on a quick call Thursday at 2?').length > 0, 'social self-test: a booking script is SPIN questions in order, then a day+time close');
     report.check(SocialRules.stepProblems('S2', 'Post daily in groups.').length > 0 && SocialRules.stepProblems('S2', 'Post daily in each group: a booster one day, its value post the next.').length === 0, 'social self-test: step 2 must name value and booster posts');
     report.check(SocialRules.suggestsTime('Could we hop on a quick call Thursday at 2?') && !SocialRules.suggestsTime('Could we talk Thursday?') && !SocialRules.suggestsTime('Could we talk at 2 pm?'), 'social self-test: a booking reply needs a day and a clock time');
     report.check(SocialRules.bookingLinks({ t: 'grab a slot at calendly.com/x' }).length === 1 && SocialRules.bookingLinks({ t: 'cal.com/shop' }).length === 1 && SocialRules.bookingLinks({ t: 'Go to /book to pick a time' }).length === 1 && SocialRules.bookingLinks({ t: 'See example.com/menu or reddit.com/r/smallbusiness' }).length === 0, 'social self-test: bare and relative booking links fail, other links pass');
@@ -2867,7 +2893,10 @@ class SocialChecks {
       }
       if (p.kind === 'offer') r.check(SocialRules.OFFER_CTA.test(text), `${pl}: an offer asks them to comment or message you (no booking link)`);
       if (p.kind === 'dm-opener') r.check(text.includes('?'), `${pl}: a DM opener asks a question to find what they are dealing with`);
-      if (p.kind === 'booking') r.check(text.includes('?') && SocialRules.suggestsTime(text), `${pl}: the booking reply suggests a specific time to talk, such as "Could we hop on a quick call Thursday at 2?"`);
+      if (p.kind === 'booking') {
+        for (const msg of SocialRules.spinProblems(text)) r.check(false, `${pl}: the booking script is SPIN (step 6): ${msg}`);
+        r.check(!PostChecks.DASH.test(text) && !PostChecks.AI_TELLS.test(this.scanner.normalize(text).replace(/’/g, "'")), `${pl}: booking messages follow the voice checklist (no em-dashes or AI tells)`);
+      }
       for (const k of ['title', 'text', 'image']) if (this.nonEmpty(p[k])) ctx.audit(`${pl}.${k}`, p[k], refs);
       if (id === 'sm-group-posts') {
         r.check(!/https?:\/\//.test(text), `${pl}: group posts carry no links (groups ban promotion and the platform buries link posts)`);

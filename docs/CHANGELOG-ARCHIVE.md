@@ -1,6 +1,6 @@
 # Changelog archive
 
-Full release notes for 0.6.0, and all notes for 0.5.1 and earlier,, moved out of `plugin/CHANGELOG.md` in 0.4.2, 0.6.0 and 0.6.1 to keep the plugin folder under its 500 KiB limit. Newer releases are in `plugin/CHANGELOG.md`.
+Full release notes for 0.6.0, and all notes for 0.5.1 and earlier, moved out of `plugin/CHANGELOG.md` in 0.4.2, 0.6.0, 0.6.1 and 0.6.4 to keep the plugin folder under its 500 KiB limit. Newer releases are in `plugin/CHANGELOG.md`.
 
 ## 0.6.0 — 2026-12-29
 

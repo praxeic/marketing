@@ -17,14 +17,14 @@ The 7 steps, in this order (the site prints each title; `text` says how for this
 3. **Make connections:** friend requests and follows, up to 100 a day. Facebook: a friend request from the personal profile, never a business page (almost no reach). Give the fitting move per platform, within each group's rules.
 4. **Post on your personal profile 1 to 2 times a day:** solution (what you're working on and how it's solved), results (what it got) and offers. **Solution-focused only:** a profile post never leads with the problem or the pain.
 5. **Start 10 to 20 new Messenger conversations a day,** only with people you've friended.
-6. **In those conversations, book the appointment yourself:** ask questions until they tell you the pain they're dealing with, then suggest a specific time to talk by phone ("Could we hop on a quick call Thursday at 2?") and put it in your own calendar. Never send a booking page or scheduling link. This step is about the conversation, never the profile.
+6. **In those conversations, book the appointment yourself with SPIN:** one short question per message, waiting for each reply: **Situation** (their setup or day, `bj-01`, `bj-09`), **Pain** (what's hard right now, `bj-05`, `bj-06`), **Implication** (what it costs if it keeps going, `bj-07`, `bj-08`), **Need** (what solving it would mean to them, `bj-03`, `bj-04`, `bj-13`). Then suggest a specific day and time to talk by phone ("Could we hop on a quick call Thursday at 2?") and put it in your own calendar. Never send a booking page or scheduling link; this step is the conversation, never the profile.
 7. **After booking, send them your landing page video** before the call, so the call is about their pain, desire and commitment.
 
 The plugin only tells the user what to do: **the user does every friend request, post and message by hand; never automate them.**
 
 Blocks: the same 7 steps as a `steps` block (exactly 7 items, in this order, no others), a per-platform `table` (where they gather, the move to your audience, where offers go), and a rhythm `list`.
 
-Default rhythm: two weeks written ahead; **1 to 2 profile posts every day** (solution, results or offer); one post a day in each "Active posting" group (a booster, then its value post the next day); daily comments in "Active commenting" groups; up to 100 friend requests and 10 to 20 new conversations a day; reply to every comment within the hour.
+Default rhythm: two weeks written ahead; steps 2 to 5 daily (a booster, then its value post the next day, in each "Active posting" group; comments in "Active commenting" groups); reply to every comment within the hour.
 
 ## `sm-places` (`social-places.html`)
 
@@ -40,11 +40,11 @@ Start from the research's quote sources (`bj-*` platforms, `ca-08`), then search
 
 - **`sm-group-posts`:** kinds `booster` and `value`. No links; `image` names the photo; each booster ends on its question and names its value post in `next`; both cite quotes. Value posts mirror their exact words, give one specific useful thing, end with a question.
 - **`sm-profile-posts`:** at least one `solution` (cites quotes), `results` (confirm marker unless given) and `offer`. Every post is solution-focused: the first line is what you're working on, a result or the offer, never the pain or problem. Offers end with "comment WORD" or "message me", never a link to book.
-- **`sm-scripts`:** at least one `friend-request`, `dm-opener` (a question that finds the pain they're dealing with), `booking` (suggests a specific day and time for a quick call, booked by hand, no link) and `pre-call` (the landing page video), short, with `{first name}` fill-ins.
+- **`sm-scripts`:** at least one `friend-request`, `dm-opener` (a question about what they're dealing with), `booking` and `pre-call` (the landing page video), short, with `{first name}` fill-ins. **`booking` is SPIN** (step 6) in buyer language: lines `Situation:`, `Pain:`, `Implication:`, `Need:` in order, each one or two short lines ending in a question, in the voice checklist, then 1 to 2 `Or:` alternative wordings and a `(wait for their reply)` line; last, `Close:` suggests a day and clock time for a quick phone call, booked by hand, no link.
 
 ## `sm-calendar` (`social-calendar.html`)
 
-`current`: the month in progress, `"YYYY-MM"`. `calendar`: 7+ days from `current` on, dates going forward: `[{ "date", "day", "posts": [{ "time", "where", "ref": "sm-group-posts G01", "status": "scheduled" }], "agenda": [...] }]`. `status` is `scheduled` until the user says it was `posted` or `skipped`; never `posted` on a future date. Every `ref` resolves to a post; each booster is followed later by its `next` post in the same `where`. Plan 1 to 2 profile posts on every day. The agenda lists the day's tasks (post, reply, friend requests, DMs, suggest call times, log the tracker). The site shows `current` first, then later months, then History: earlier months, each entry with its status and post link.
+`current`: the month in progress, `"YYYY-MM"`. `calendar`: 7+ days from `current` on, dates going forward: `[{ "date", "day", "posts": [{ "time", "where", "ref": "sm-group-posts G01", "status": "scheduled" }], "agenda": [...] }]`. `status` stays `scheduled` until the user says `posted` or `skipped` (never `posted` on a future date). Every `ref` resolves to a post; each booster is followed later by its `next` post in the same `where`. Plan 1 to 2 profile posts on every day. The agenda lists the day's tasks (post, reply, friend requests, DMs, suggest call times, log the tracker). The site shows `current` first, then later months, then History: earlier months, each entry with its status and post link.
 
 ## `sm-tracker` (`social-tracker.html`), the one file meant to change
 
@@ -52,16 +52,16 @@ Start from the research's quote sources (`bj-*` platforms, `ca-08`), then search
 
 ## Refresh: more posts or a new month
 
-When the `sm-*` pages exist and the user asks for more posts, next week's posts, or the calendar for this or next month ("more posts", "plan this month", "update my calendar for January"), go straight to refresh. Reuse the map, `owner.js`, `business.js` and `sm-places`: no interview and no new research unless asked (then follow the browser-fallback and Facebook rules above).
+When the `sm-*` pages exist and the user asks for more posts or a month's calendar ("plan January"), go straight to refresh. Reuse the map, `owner.js`, `business.js` and `sm-places`: no interview and no new research unless asked (then follow the browser-fallback and Facebook rules above).
 
-1. **Ask once what happened** to entries before today that are still `scheduled`: posted or skipped, plus any counts for the tracker. Anything not answered stays `scheduled`.
-2. **Read the history first:** every post on the three post pages and `mc-posts`, and the whole calendar. New posts use a new myth or angle and a new hook and title; never repeat one.
+1. **Ask once** whether past `scheduled` entries were posted or skipped, plus tracker counts; unanswered ones stay `scheduled`.
+2. **Read the history first** (the three post pages, `mc-posts`, the calendar): new posts use a new angle, hook and title.
 3. **Back up, then append only.** Copy each file you will change to `data/<id>.js.bak`, write with `JSON.stringify`, then `node --check`.
-   - Posts: add after the existing ones with the next free id per letter (`G06` after `G05`) and `"added": "YYYY-MM-DD"`. Never edit, delete or reuse a written post; same rules as above (booster then value, quotes, voice checklist, no group links, ready to post).
-   - Calendar: keep every day, agenda and entry. Set the statuses the user reported, add new days (or entries after a day's existing ones) as `scheduled`, set `current` to this month, and plan at least 7 days from it at the default rhythm (1 to 2 profile posts a day). To change a planned post, mark it `skipped` and add the new one after it.
+   - Posts: append with the next free id per letter (`G06` after `G05`) and `"added": "YYYY-MM-DD"`, same rules as above. Never edit, delete or reuse a written post.
+   - Calendar: keep every day, agenda and entry; set reported statuses, add new days or entries as `scheduled`, set `current` to this month and plan 7+ days at the default rhythm. To change a planned post, mark it `skipped` and add the new one after it.
    - Tracker: keep every row and count; add one row per new calendar entry.
 4. Update those pages' `statement` and `notes`, regenerate `SOCIAL-MEDIA.md`, and leave `sm-strategy` and `sm-places` alone unless asked (a dead place becomes `Archived`, never deleted).
-5. Report the new post ids, the new dates, the statuses you marked, and the `.bak` files.
+5. Report new post ids, dates, statuses marked and `.bak` files.
 
 ## Mirror and report
 
