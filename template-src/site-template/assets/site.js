@@ -130,13 +130,16 @@
     ]
   };
 
-  // Generated-site links only (footer, tracker notice, Google Sheets tracker copy).
+  // Every external URL the generated site emits lives here, and nowhere else. Informational only: no pricing, sign-up or urgency.
+  // youtube stays empty until the channel exists; the Plan area shows its card only when it is set.
   const SITE_LINKS = {
-    offer: { href: 'https://free-ai-employee.praxeic.com/', text: 'Get your free AI employee' },
+    offer: { href: 'https://praxeic.com/services/', text: 'About Praxeic AI Employees' },
     footer: [['Support', 'https://praxeic.com/support/'], ['Contact', 'https://praxeic.com/contact/'], ['Privacy Policy', 'https://praxeic.com/privacy/']],
     header: ['Get support', 'https://praxeic.com/services/?utm_source=marketing_site'],
+    credit: { href: 'https://praxeic.com/', text: "Made with Read Your Customers' Minds by Praxeic" },
+    youtube: '',
     sheet: { href: 'https://docs.google.com/spreadsheets/d/1nRQ_4IPkNxO33dSKGJqeDk9XjnJXIv_OgopoSzWfsc0/copy', label: 'Get the Google Sheets tracker:', text: 'Make your own copy' },
-    notice: 'Fill in this tracker to track your social media marketing progress. Want a free AI employee to help fill it in and keep you on a regular cadence of posts?'
+    notice: 'Fill in a row after each post to see which places and posts lead to booked calls.'
   };
 
   const DATA_FILES = ['data/map.js', 'data/marketing.js', 'data/owner.js', 'data/business.js'];
@@ -198,10 +201,7 @@
       household: { type: 'text' } }
   ];
 
-  const CREDIT = {
-    href: 'https://praxeic.com/',
-    text: "Made with Read Your Customers' Minds by Praxeic"
-  };
+  const CREDIT = SITE_LINKS.credit;
 
   class Html {
     static CONFIRM_LABEL = 'Confirm before publishing';
@@ -1145,7 +1145,7 @@ ${items.length ? `<section class="px-sec"><div class="px-sec-hd"><h2 class="px-h
 
     list(v) { return Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : []; }
 
-    // The tracker notice, with the free AI employee offer and the Google Sheets tracker copy link (0.9.1).
+    // The tracker notice: a neutral note, the About Praxeic AI Employees link and the Google Sheets tracker copy link (0.9.1).
     notice() {
       return `<aside class="sc-note tracker-notice"><span>${Html.esc(SITE_LINKS.notice)} <a href="${SITE_LINKS.offer.href}" target="_blank" rel="noopener">${Html.esc(SITE_LINKS.offer.text)} →</a></span><span class="tracker-sheet">${Html.esc(SITE_LINKS.sheet.label)} <a href="${SITE_LINKS.sheet.href}" target="_blank" rel="noopener">${Html.esc(SITE_LINKS.sheet.text)}</a></span></aside>`;
     }
@@ -1353,7 +1353,7 @@ ${f('appointmentsPerWeek', 'Appointments per week', 'Booked calls you want', thi
       const card = (title, grp, list) => {
         const s = this.sum(list), places = [...new Set(list.map((r) => r.where || ''))], n = list.filter((r) => this.logged(r)).length;
         return `<div class="px-panel tr-src"><div class="tr-src-hd"><h3 class="tr-h3"><i class="sc-pl${grp ? '' : ' p'}"></i>${title}</h3><span class="tr-booked">${s[3]}<small>booked</small></span></div>
-<table class="tr-mini"><thead><tr><th>Place</th><th>Posts</th><th>Comments</th><th>Requests</th><th>DMs</th><th>Booked</th></tr></thead><tbody>${places.map((p) => { const l = list.filter((r) => (r.where || '') === p); return `<tr><td>${this.s.text.inline(p)}</td><td>${l.length}</td>${this.sum(l).map((x) => `<td>${x}</td>`).join('')}</tr>`; }).join('')}${places.length > 1 ? `<tr class="tot"><td>All ${title.toLowerCase()}</td><td>${list.length}</td>${s.map((x) => `<td>${x}</td>`).join('')}</tr>` : ''}</tbody></table>
+<div class="px-tw"><table class="tr-mini"><thead><tr><th>Place</th><th>Posts</th><th>Comments</th><th>Requests</th><th>DMs</th><th>Booked</th></tr></thead><tbody>${places.map((p) => { const l = list.filter((r) => (r.where || '') === p); return `<tr><td>${this.s.text.inline(p)}</td><td>${l.length}</td>${this.sum(l).map((x) => `<td>${x}</td>`).join('')}</tr>`; }).join('')}${places.length > 1 ? `<tr class="tot"><td>All ${title.toLowerCase()}</td><td>${list.length}</td>${s.map((x) => `<td>${x}</td>`).join('')}</tr>` : ''}</tbody></table></div>
 <div class="tr-cov"><span>${n} of ${list.length} logged</span><span class="px-meter"><i style="--p:${list.length ? (n / list.length) * 100 : 0}%"></i></span></div></div>`;
       };
       return card('Group posts', true, this.rows.filter((r) => r.e.grp)) + card('Profile posts', false, this.rows.filter((r) => !r.e.grp));

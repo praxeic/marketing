@@ -395,7 +395,7 @@ a.sc-ttl{text-decoration:underline;text-decoration-color:var(--lime);text-decora
 .tr-kpi dd small{margin-left:3px;font:500 13px var(--font);color:var(--muted)}
 .tr-kpi.key .k{box-shadow:inset 0 -5px 0 var(--lime)}
 .tr-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:12px}
-.tr-src{padding:18px 20px}
+.tr-src{padding:18px 20px;min-width:0}
 .tr-src-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
 .tr-booked{font:700 34px/1 var(--display);font-variant-numeric:tabular-nums}
 .tr-booked small{margin-left:4px;font:500 13px var(--font);color:var(--muted)}
@@ -628,11 +628,13 @@ plan: [
 ]
 };
 const SITE_LINKS = {
-offer: { href: 'https://free-ai-employee.praxeic.com/', text: 'Get your free AI employee' },
+offer: { href: 'https://praxeic.com/services/', text: 'About Praxeic AI Employees' },
 footer: [['Support', 'https://praxeic.com/support/'], ['Contact', 'https://praxeic.com/contact/'], ['Privacy Policy', 'https://praxeic.com/privacy/']],
 header: ['Get support', 'https://praxeic.com/services/?utm_source=marketing_site'],
+credit: { href: 'https://praxeic.com/', text: "Made with Read Your Customers' Minds by Praxeic" },
+youtube: '',
 sheet: { href: 'https://docs.google.com/spreadsheets/d/1nRQ_4IPkNxO33dSKGJqeDk9XjnJXIv_OgopoSzWfsc0/copy', label: 'Get the Google Sheets tracker:', text: 'Make your own copy' },
-notice: 'Fill in this tracker to track your social media marketing progress. Want a free AI employee to help fill it in and keep you on a regular cadence of posts?'
+notice: 'Fill in a row after each post to see which places and posts lead to booked calls.'
 };
 const DATA_FILES = ['data/map.js', 'data/marketing.js', 'data/owner.js', 'data/business.js'];
 const PLAN_FILES = ['data/implementation-plan.js', 'data/implementation-report.js', 'data/practice-customer.js'];
@@ -687,10 +689,7 @@ const AVATAR_SECTIONS = [
 { heading: 'Industry avatar', type: 'fields', labels: ['Industry size', 'Typical revenue', 'Typical margins', 'Seasonality', 'Regulation and licensing', 'Tech adoption', 'Trends and threats', 'Typical team size', 'Buying cycle'],
 household: { type: 'text' } }
 ];
-const CREDIT = {
-href: 'https://praxeic.com/',
-text: "Made with Read Your Customers' Minds by Praxeic"
-};
+const CREDIT = SITE_LINKS.credit;
 class Html {
 static CONFIRM_LABEL = 'Confirm before publishing';
 static CONFIRM_CLASS = 'confirm-before-publishing';
@@ -1644,7 +1643,7 @@ split() {
 const card = (title, grp, list) => {
 const s = this.sum(list), places = [...new Set(list.map((r) => r.where || ''))], n = list.filter((r) => this.logged(r)).length;
 return `<div class="px-panel tr-src"><div class="tr-src-hd"><h3 class="tr-h3"><i class="sc-pl${grp ? '' : ' p'}"></i>${title}</h3><span class="tr-booked">${s[3]}<small>booked</small></span></div>
-<table class="tr-mini"><thead><tr><th>Place</th><th>Posts</th><th>Comments</th><th>Requests</th><th>DMs</th><th>Booked</th></tr></thead><tbody>${places.map((p) => { const l = list.filter((r) => (r.where || '') === p); return `<tr><td>${this.s.text.inline(p)}</td><td>${l.length}</td>${this.sum(l).map((x) => `<td>${x}</td>`).join('')}</tr>`; }).join('')}${places.length > 1 ? `<tr class="tot"><td>All ${title.toLowerCase()}</td><td>${list.length}</td>${s.map((x) => `<td>${x}</td>`).join('')}</tr>` : ''}</tbody></table>
+<div class="px-tw"><table class="tr-mini"><thead><tr><th>Place</th><th>Posts</th><th>Comments</th><th>Requests</th><th>DMs</th><th>Booked</th></tr></thead><tbody>${places.map((p) => { const l = list.filter((r) => (r.where || '') === p); return `<tr><td>${this.s.text.inline(p)}</td><td>${l.length}</td>${this.sum(l).map((x) => `<td>${x}</td>`).join('')}</tr>`; }).join('')}${places.length > 1 ? `<tr class="tot"><td>All ${title.toLowerCase()}</td><td>${list.length}</td>${s.map((x) => `<td>${x}</td>`).join('')}</tr>` : ''}</tbody></table></div>
 <div class="tr-cov"><span>${n} of ${list.length} logged</span><span class="px-meter"><i style="--p:${list.length ? (n / list.length) * 100 : 0}%"></i></span></div></div>`;
 };
 return card('Group posts', true, this.rows.filter((r) => r.e.grp)) + card('Profile posts', false, this.rows.filter((r) => !r.e.grp));
