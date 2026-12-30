@@ -11,11 +11,8 @@
     'Offer Aware'
   ];
 
-  // Who is speaking in a quote. Buyer's Journey and Offer evidence: buyer or prospect only. Competitive Analysis may also use competitor.
-  // The Customer avatar (av-01) may also quote "data": a verbatim line from a cited public source (official statistics, a trade body, a licensing body).
   const VOICES = ['buyer', 'prospect', 'competitor', 'data'];
 
-  // Customer avatar is a top-level research page, while its original data area remains available for validation and summaries.
   const TOP_AREAS = [
     { id: 'av', title: 'Customer avatar' }
   ];
@@ -29,14 +26,19 @@
   ];
 
   const AREAS = [
-    { id: 'research', title: 'Research', pages: 'overview av-01 bj-01 bj-02 bj-03 bj-04 bj-05 bj-06 bj-07 bj-08 bj-09 bj-10 bj-11 bj-12 bj-13 bj-14 ca-01 ca-02 ca-03 ca-04 ca-05 ca-06 ca-07 ca-08'.split(' ') },
+    { id: 'research', title: 'Research', groups: [['', 'overview'], ['Customer', 'av-01 bj-01'], ['Empathy map', 'bj-02 bj-03 bj-04 bj-05 bj-06 bj-07 bj-08 bj-13'], ['Spending', 'bj-09 bj-10 bj-11'], ['Market gap & USP', 'bj-12 bj-14'], ['Competitors', 'ca-01 ca-02 ca-03 ca-04 ca-05 ca-06 ca-07 ca-08']] },
     { id: 'general', title: 'General', pages: 'mc-mission mc-story mc-pitch mc-journey mc-cta'.split(' ') },
-    { id: 'social', title: 'Social Media', pages: 'sm-strategy sm-places sm-group-posts sm-profile-posts mc-posts sm-scripts sm-calendar sm-tracker'.split(' ') },
+    { id: 'social', title: 'Social Media', groups: [['Strategy', 'sm-strategy sm-places'], ['Posts', 'sm-group-posts sm-profile-posts mc-posts'], ['Conversations', 'sm-scripts'], ['Planning', 'sm-calendar sm-tracker']] },
     { id: 'website', title: 'Website', pages: 'website-overview mc-landing business of-01 of-02 of-03 website-homepage'.split(' ') },
     { id: 'email', title: 'Email', pages: 'mc-emails email-drip email-broadcast'.split(' ') },
     { id: 'ads', title: 'Ads', pages: ['mc-story-ads'] },
     { id: 'funnel', title: 'Funnel', pages: 'funnel-placeholder'.split(' ') }
-  ];
+  ].map((a) => {
+    // Long areas are split into labelled sidebar groups; pages is the flat order used by the menu and pager.
+    if (!a.groups) return a;
+    const groups = a.groups.map(([title, ids]) => ({ title, pages: ids.split(' ') }));
+    return { id: a.id, title: a.title, groups, pages: groups.flatMap((g) => g.pages) };
+  });
 
   // Social post formats for the week of posts. Each post lists its parts in exactly this order.
   const POST_FORMATS = [
@@ -130,10 +132,8 @@
     notice: 'Fill in this tracker to track your social media marketing progress. Want a free AI employee to help fill it in and keep you on a regular cadence of posts?'
   };
 
-  // Shared data files every shell gets (besides each page's data/<id>.js). data/owner.js holds the owner interview; data/business.js the business facts.
   const DATA_FILES = ['data/map.js', 'data/marketing.js', 'data/owner.js', 'data/business.js'];
 
-  // The Business page (data/business.js): the owner's own facts, in page order. They fill the sales page and the copy; never evidence.
   const BUSINESS_FIELDS = [
     { key: 'name', label: 'Business name' },
     { key: 'website', label: 'Website', type: 'url' },
@@ -158,16 +158,13 @@
     { key: 'photo', label: 'Photo of you', type: 'path' }
   ];
 
-  // The owner interview, in order. Each answer is the owner's own view: shown on research pages, never used as evidence.
   const OWNER_KEYS = ['audience', 'know', 'target', 'websites', 'offer', 'obstacle', 'desire'];
-  // Pages with the three perspectives (What you said, What your audience says, What your competitors say) and the confirmation read.
   const PERSPECTIVE_AREAS = ['av', 'bj'];
   const VERDICTS = {
     competitors: { confirm: 'Competitors confirm it', contradict: 'Competitors contradict it', mixed: 'Mixed', silent: 'Competitors are silent' },
     owner: { match: 'Your view matches', partial: 'Your view partly matches', miss: 'Your view misses', 'not-said': 'You did not say' }
   };
 
-  // The Customer avatar's required sections, in page order. Lists carry a "likelihood" (high, medium, low) on every item.
   // "tags" are the exact item tags a list must hold, one item each; "labels" are the exact field labels in order.
   const LIKELIHOODS = ['high', 'medium', 'low'];
   const AVATAR_SECTIONS = [
@@ -274,7 +271,6 @@
     }
   }
 
-  /** The owner's business facts from data/business.js: lookups, safe links, and filling short [Your ...] placeholders in sales-page text. */
   class BusinessInfo {
     // Short placeholders (lowercase, no brackets) that a business field fills on the sales page.
     static FILLS = {
@@ -791,7 +787,7 @@
       const subject = [o.audience || m.audience || '', offer].filter(Boolean).map(Html.esc).join(' · ');
       const currentArea = this.navAreaFor(pageId);
       return `<header class="top"><div class="wrap header-inner">
-  <a class="brand" href="index.html" aria-label="Praxeic home"><span class="px-wordmark site-wordmark">praxe<span class="px-i">ı</span>c</span></a>
+  <a class="brand" href="index.html" aria-label="Overview"><span class="px-wordmark site-wordmark">praxe<span class="px-i">ı</span>c</span></a>
   ${this.topMenu(currentArea)}
   <div class="site-identity"><strong>${Html.esc(biz || this.title())}</strong>${subject ? `<span class="brand-sub">${subject}</span>` : ''}</div>
 </div></header>`;
@@ -807,11 +803,14 @@
       const currentAreaId = this.navAreaFor(current);
       const currentArea = AREAS.find((area) => area.id === currentAreaId) || AREAS[0];
       const areaLinks = AREAS.map((area) => `<li>${this.areaLink(area, currentAreaId)}</li>`).join('');
-      const pageLinks = this.pagesForArea(currentAreaId).map((page) => `<li>${this.navLink(page, current)}</li>`).join('');
+      const links = (ids) => `<ul class="nav-links">${ids.map((id) => PAGES.find((p) => p.id === id)).filter(Boolean).map((p) => `<li>${this.navLink(p, current)}</li>`).join('')}</ul>`;
+      const pageLinks = (currentArea.groups || [{ title: '', pages: currentArea.pages }]).map((g) => g.title
+        ? `<details class="nav-group"${g.pages.includes(current) ? ' open' : ''}><summary>${Html.esc(g.title)}</summary>${links(g.pages)}</details>`
+        : links(g.pages)).join('');
       return `<nav class="site-nav" id="site-nav" aria-label="Site navigation">
   <div class="sidebar-head"><span class="sidebar-title">${Html.esc(currentArea.title)}</span><button type="button" class="nav-close" data-nav-close aria-label="Close menu">Close</button></div>
   <section class="drawer-areas" aria-label="Site areas"><span class="nav-section-label">Areas</span><ul class="nav-links">${areaLinks}</ul></section>
-  <section class="drawer-pages" aria-label="${Html.esc(currentArea.title)} pages"><ul class="nav-links">${pageLinks}</ul></section>
+  <section class="drawer-pages" aria-label="${Html.esc(currentArea.title)} pages">${pageLinks}</section>
 </nav>`;
     }
 
@@ -1010,7 +1009,6 @@ ${gaps}`;
       return `av-${Html.slug(heading)}`;
     }
 
-    /** Customer avatar body: an at-a-glance summary of the most likely traits, a jump list, then every section with its own anchor. */
     avatarBody(data, pageId) {
       const blocks = Array.isArray(data.blocks) ? data.blocks.filter((b) => b && typeof b === 'object') : [];
       const type = String(data.audienceType || '').trim().toLowerCase();
@@ -1122,7 +1120,6 @@ ${exploreHtml}
 ${notesHtml}`;
     }
 
-    /** Wraps a research page's audience content in the three perspectives and the confirmation read. Older pages without them render as before. */
     perspectives(data, pageId, audienceHtml) {
       if (!data.ownerView && !data.competitorView && !data.confirmation) return audienceHtml;
       const notYet = (what) => `<p class="muted">Not added yet. Run <code>/empathy-map</code> to add ${what}.</p>`;
@@ -1166,7 +1163,6 @@ ${notesHtml}`;
 </section>`;
     }
 
-    /** The week of posts: one card per post with its format, the 7-Question outline when present, and the ready-to-publish text. */
     postsSection(posts, pageId) {
       const list = Array.isArray(posts) ? posts.filter((p) => p && typeof p === 'object') : [];
       if (!list.length) return '';
@@ -1204,7 +1200,6 @@ ${cards}
 </section>`;
     }
 
-    /** Off-page traceability for landing.html: lists every paragraph, pull-quote, benefit and FAQ entry with its backing quote IDs or an unbacked-claim tag. */
     landingTraceability(landing, pageId) {
       if (!landing || typeof landing !== 'object') return '';
       const rows = [];
@@ -1378,7 +1373,6 @@ form{display:grid;gap:14px;margin-top:12px}
     // Keys whose strings are never filled: checklist and form notes stay as written for copy-landing.html.
     static KEEP = new Set(['beforePublish', 'connectNote', 'quoteRefs', 'quoteRef', 'introRefs']);
 
-    /** Ready mode: fills every short placeholder from data/business.js and drops the rest, so the page reads with no brackets. */
     prepare(value, key) {
       if (!this.ready || LandingPage.KEEP.has(key)) return value;
       if (typeof value === 'string') return this.biz.fill(value);
@@ -1619,7 +1613,6 @@ ${inner}
       return this.beat('letter', parts.join('\n'), 'closing-letter');
     }
 
-    /** Ready mode with a way to reach the business: the final call to action and every contact detail the owner gave, as real links. */
     contactBlock(btnLabel) {
       const b = this.biz;
       const shown = (u) => Html.esc(String(u).replace(/^https?:\/\//i, '').replace(/\/$/, ''));
@@ -1748,7 +1741,6 @@ ${this.bodyFlow(data)}
     }
   }
 
-  /** Opens and closes the sidebar as a drawer on narrow screens (Menu button, overlay, Close, Escape) and keeps focus sensible. */
   class NavDrawer {
     constructor(doc, win) {
       this.doc = doc;
@@ -1807,7 +1799,6 @@ ${this.bodyFlow(data)}
     }
   }
 
-  /** Social Media pages: places, ready-to-post posts and scripts (each with its own anchor), the posting calendar and the prospecting tracker. */
   class SocialRenderer {
     constructor(store, text) { this.store = store; this.text = text; }
 
@@ -1935,7 +1926,6 @@ ${this.bodyFlow(data)}
       return n >= 1 && n <= 12 ? `${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][n - 1]} ${m.slice(0, 4)}` : m;
     }
 
-    /** The current month (data.current, YYYY-MM) up front, then later months, then History: every earlier month, newest first. Nothing is dropped. */
     calendar(days, current) {
       const all = this.list(days), month = (d) => String(d.date || '').slice(0, 7);
       const cur = /^\d{4}-\d{2}$/.test(String(current || '')) ? current : '';
@@ -2005,7 +1995,6 @@ ${this.bodyFlow(data)}
     }
   }
 
-  /** Page shells load only assets/site.js (older shells list some data files too). Adds every missing local data script, then calls back once all have loaded or failed; a file not written yet just fails quietly. */
   class ShellScripts {
     constructor(doc) { this.doc = doc; }
 

@@ -2,7 +2,7 @@
 
 ## 0.6.5 — 2026-12-29
 
-- Generated site pages now have a Praxeic header, seven-area top menu, area-only sidebar, and Website, Email, and Funnel pages/placeholders.
+- Generated site pages now have a Praxeic header, seven-area top menu (Research, General, Social Media, Website, Email, Ads, Funnel; Offer pages now under Website, story ads under Ads), area-only sidebar with labelled groups for Research (Customer, Empathy map, Spending, Market gap & USP, Competitors) and Social Media (Strategy, Posts, Conversations, Planning), and Website, Email and Funnel pages/placeholders.
 - CSS-drawn wordmark uses installed/local fonts only; the site stays fully offline, with zero network requests and no font files shipped.
 - Fixed doubled quote marks in the sample.
 

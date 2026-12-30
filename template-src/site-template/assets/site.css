@@ -53,6 +53,11 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 .site-nav a:hover { background: var(--bg); }
 .site-nav a.active, .site-nav a[aria-current="page"] { background: var(--ink); color: #fff; }
 .nav-group { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 4px; }
+.nav-group > summary { display: flex; justify-content: space-between; padding: 8px 10px; border-radius: 8px; cursor: pointer; list-style: none; background: var(--bg); color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.nav-group > summary::-webkit-details-marker { display: none; }
+.nav-group > summary::after { content: "+"; }
+.nav-group[open] > summary { color: var(--ink); }
+.nav-group[open] > summary::after { content: "\2212"; }
 .nav-links { list-style: none; margin: 2px 0 6px; padding: 0; }
 .post-card .post-text { margin-top: 10px; }
 .post-card .post-text p { margin: 0 0 10px; white-space: pre-wrap; }

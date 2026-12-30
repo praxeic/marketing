@@ -40,19 +40,19 @@ The generated site has seven top-menu areas: **RESEARCH**, **GENERAL**, **SOCIAL
 | General | `mc-pitch` | `copy-pitch.html` | `data/mc-pitch.js` | `/marketing` |
 | General | `mc-journey` | `copy-journey.html` | `data/mc-journey.js` | `/marketing` |
 | General | `mc-cta` | `copy-cta.html` | `data/mc-cta.js` | `/marketing` |
-| General | `of-01` | `offer-01-statement.html` | `data/of-01.js` | `/marketing` |
-| General | `of-02` | `offer-02-building-blocks.html` | `data/of-02.js` | `/marketing` |
-| General | `of-03` | `offer-03-offer-drop.html` | `data/of-03.js` | `/marketing` |
-| General | `mc-story-ads` | `copy-story-ads.html` | `data/mc-story-ads.js` | `/marketing` |
-| General | `mc-posts` | `copy-posts.html` | `data/mc-posts.js` | `/marketing` |
 | Social Media | `sm-strategy`, `sm-places`, `sm-group-posts`, `sm-profile-posts`, `sm-scripts`, `sm-calendar`, `sm-tracker` | `social-strategy.html` .. `social-tracker.html` | `data/sm-*.js` | `/marketing` (shapes in `../marketing/social.md`) |
+| Social Media | `mc-posts` | `copy-posts.html` | `data/mc-posts.js` | `/marketing` |
 | Website | `website-overview` | `website.html` | — | Template |
 | Website | `mc-landing` | `copy-landing.html` | `data/mc-landing.js` | `/marketing` |
 | Website | `business` | `business.html` | `data/business.js` | Both commands (`owner-interview.md`, "The business details") |
+| Website | `of-01` | `offer-01-statement.html` | `data/of-01.js` | `/marketing` |
+| Website | `of-02` | `offer-02-building-blocks.html` | `data/of-02.js` | `/marketing` |
+| Website | `of-03` | `offer-03-offer-drop.html` | `data/of-03.js` | `/marketing` |
 | Website | `website-homepage` | `homepage.html` | — | Template placeholder |
 | Email | `mc-emails` | `copy-emails.html` | `data/mc-emails.js` | `/marketing` |
 | Email | `email-drip` | `drip-emails.html` | — | Template placeholder |
 | Email | `email-broadcast` | `broadcast-emails.html` | — | Template placeholder |
+| Ads | `mc-story-ads` | `copy-story-ads.html` | `data/mc-story-ads.js` | `/marketing` |
 | Funnel | `funnel-placeholder` | `funnel.html` | — | Template placeholder |
 
 There is no separate All quotes page. Every shell loads only `assets/site.js`; `site.js` then adds `data/map.js`, `data/marketing.js`, `data/owner.js`, `data/business.js` and all 42 `data/<id>.js` scripts in table order before it renders, and a file not written yet just shows as "Not built yet". An older shell that still lists data files works the same way: `site.js` adds only the missing ones.
