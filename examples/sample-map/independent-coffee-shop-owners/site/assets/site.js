@@ -52,60 +52,61 @@
     { id: 'life-update', title: 'Life-update proof', parts: ['headline', 'story', 'close'] }
   ];
 
+  // dataFile defaults to data/<id>.js for every page with an area (daily has none: it is derived).
   const PAGES = [
     { id: 'overview', area: '', file: 'index.html', dataFile: 'data/map.js', title: 'Overview', question: '' },
-    { id: 'implementation-report', area: 'plan', file: 'implementation-report.html', dataFile: 'data/implementation-report.js', title: 'Your focus report', question: 'What matters most, in order, and what to do about it.', optional: true },
-    { id: 'implementation-plan', area: 'plan', file: 'implementation-plan.html', dataFile: 'data/implementation-plan.js', title: 'Implementation plan', question: 'Every step, in order, each linked to the page it uses.', optional: true },
-    { id: 'daily', area: 'plan', file: 'daily.html', title: 'Daily marketing', question: 'What to do today, from your calendar and strategy.' },
-    { id: 'av-01', area: 'av', file: 'avatar.html', dataFile: 'data/av-01.js', title: 'Customer avatar', question: 'Who exactly is this buyer: profile, personality, money, who else decides, and what stops them buying?' },
-    { id: 'business', area: '', file: 'business.html', dataFile: 'data/business.js', title: 'Business details', question: 'Who you are, how people reach you, and what you ask them to do.' },
-    { id: 'bj-01', area: 'bj', file: 'bj-01-audience.html', dataFile: 'data/bj-01.js', title: 'Audience profile', question: 'Who are they: demographic, geographic, psychographic and financial?' },
-    { id: 'bj-02', area: 'bj', file: 'bj-02-surface-desire.html', dataFile: 'data/bj-02.js', title: 'Surface desire', question: 'What do they say they want?' },
-    { id: 'bj-03', area: 'bj', file: 'bj-03-who-they-become.html', dataFile: 'data/bj-03.js', title: 'Who they want to become', question: 'Who do they want to become, and how would that feel?' },
-    { id: 'bj-04', area: 'bj', file: 'bj-04-transformation.html', dataFile: 'data/bj-04.js', title: 'The transformation', question: 'What transformation do they want, in their words?' },
-    { id: 'bj-05', area: 'bj', file: 'bj-05-obstacle.html', dataFile: 'data/bj-05.js', title: 'The obstacle', question: 'What is preventing it?' },
-    { id: 'bj-06', area: 'bj', file: 'bj-06-stuck.html', dataFile: 'data/bj-06.js', title: 'How it feels, how long', question: 'How does the obstacle feel, and how long have they been stuck?' },
-    { id: 'bj-07', area: 'bj', file: 'bj-07-urgency.html', dataFile: 'data/bj-07.js', title: 'Why now', question: 'Why is it urgent right now, in their words?' },
-    { id: 'bj-08', area: 'bj', file: 'bj-08-cost-of-inaction.html', dataFile: 'data/bj-08.js', title: 'Cost of inaction', question: 'Where will they be in 6 months and in 6 years if nothing changes?' },
-    { id: 'bj-09', area: 'bj', file: 'bj-09-spend.html', dataFile: 'data/bj-09.js', title: 'What they spend on now', question: 'What do they spend money on now to get past the obstacle?' },
-    { id: 'bj-10', area: 'bj', file: 'bj-10-loves.html', dataFile: 'data/bj-10.js', title: 'What they love', question: 'What do they love about those purchases?' },
-    { id: 'bj-11', area: 'bj', file: 'bj-11-hates.html', dataFile: 'data/bj-11.js', title: 'What they hate', question: 'What do they hate about those purchases?' },
-    { id: 'bj-12', area: 'bj', file: 'bj-12-market-gap.html', dataFile: 'data/bj-12.js', title: 'Market gap', question: 'How do competing solutions fail to deliver the transformation?' },
-    { id: 'bj-13', area: 'bj', file: 'bj-13-actually-want.html', dataFile: 'data/bj-13.js', title: 'What they actually want', question: 'What do they actually want?' },
-    { id: 'bj-14', area: 'bj', file: 'bj-14-usp.html', dataFile: 'data/bj-14.js', title: 'Our USP', question: 'How do we deliver the transformation when nobody else can?' },
-    { id: 'ca-01', area: 'ca', file: 'ca-01-competitors.html', dataFile: 'data/ca-01.js', title: 'Competitors', question: "Who are the competitors, and how do they answer the Buyer's Journey questions?" },
-    { id: 'ca-02', area: 'ca', file: 'ca-02-social.html', dataFile: 'data/ca-02.js', title: 'Social by stage', question: "What do they post for each buyer's-journey stage?" },
-    { id: 'ca-03', area: 'ca', file: 'ca-03-hooks.html', dataFile: 'data/ca-03.js', title: 'Hooks and angles', question: 'What hooks and angles do they use?' },
-    { id: 'ca-04', area: 'ca', file: 'ca-04-ad-words.html', dataFile: 'data/ca-04.js', title: 'Ad words by stage', question: 'What words do their paid ads use at each awareness stage?' },
-    { id: 'ca-05', area: 'ca', file: 'ca-05-offers.html', dataFile: 'data/ca-05.js', title: 'Their offers', question: 'What offers do they make?' },
-    { id: 'ca-06', area: 'ca', file: 'ca-06-funnels.html', dataFile: 'data/ca-06.js', title: 'Funnels mapped', question: 'How do their funnels work, step by step?' },
-    { id: 'ca-07', area: 'ca', file: 'ca-07-media.html', dataFile: 'data/ca-07.js', title: 'Scroll-stopping media', question: 'What media stops the scroll?' },
-    { id: 'ca-08', area: 'ca', file: 'ca-08-channels.html', dataFile: 'data/ca-08.js', title: 'Distribution channels', question: 'Where do they distribute?' },
-    { id: 'of-01', area: 'offer', file: 'offer-01-statement.html', dataFile: 'data/of-01.js', title: 'Core offer', question: 'What do we offer, by what mechanism, and how does it work?' },
-    { id: 'of-02', area: 'offer', file: 'offer-02-building-blocks.html', dataFile: 'data/of-02.js', title: 'Headlines and benefits', question: 'What headlines, benefits and calls to action sell it?' },
-    { id: 'of-03', area: 'offer', file: 'offer-03-offer-drop.html', dataFile: 'data/of-03.js', title: 'Offer drop', question: 'What three messages introduce the offer?' },
-    { id: 'mc-mission', area: 'copy', file: 'copy-mission.html', dataFile: 'data/mc-mission.js', title: 'Mission statement', question: "Why does this business exist, in the customer's words?" },
-    { id: 'mc-pitch', area: 'copy', file: 'copy-pitch.html', dataFile: 'data/mc-pitch.js', title: 'Elevator pitch', question: 'How do you explain what you do in one sentence?' },
-    { id: 'mc-story', area: 'copy', file: 'copy-story.html', dataFile: 'data/mc-story.js', title: 'Marketing story', question: 'What story earns trust?' },
-    { id: 'mc-cta', area: 'copy', file: 'copy-cta.html', dataFile: 'data/mc-cta.js', title: 'Call to action', question: 'What are the three simple steps to get started?' },
-    { id: 'mc-journey', area: 'copy', file: 'copy-journey.html', dataFile: 'data/mc-journey.js', title: "Buyer's journey messaging", question: 'What do they think and need at each of the five stages?' },
-    { id: 'mc-story-ads', area: 'copy', file: 'copy-story-ads.html', dataFile: 'data/mc-story-ads.js', title: 'Story ads funnel', question: 'Which story ads move them from cold to hot?' },
-    { id: 'mc-landing', area: 'copy', file: 'copy-landing.html', dataFile: 'data/mc-landing.js', title: 'Sales page', question: 'How does the page turn a visitor into a lead?' },
-    { id: 'mc-posts', area: 'copy', file: 'copy-posts.html', dataFile: 'data/mc-posts.js', title: 'A week of posts', question: 'What seven posts, one per format, speak to them?' },
-    { id: 'sm-strategy', area: 'social', file: 'social-strategy.html', dataFile: 'data/sm-strategy.js', title: 'Social strategy', question: 'How do we turn organic social into booked appointments?' },
-    { id: 'sm-places', area: 'social', file: 'social-places.html', dataFile: 'data/sm-places.js', title: 'Where to post', question: 'Where does this audience already gather, and what does each place allow?' },
-    { id: 'sm-group-posts', area: 'social', file: 'social-group-posts.html', dataFile: 'data/sm-group-posts.js', title: 'Group posts', question: 'Which booster and value posts earn trust in the groups?' },
-    { id: 'sm-profile-posts', area: 'social', file: 'social-profile-posts.html', dataFile: 'data/sm-profile-posts.js', title: 'Profile posts', question: 'Which solution, results and offer posts go on your personal profile?' },
-    { id: 'sm-scripts', area: 'social', file: 'social-scripts.html', dataFile: 'data/sm-scripts.js', title: 'DM and pre-call scripts', question: 'What do you say in messages, from friend request to booked call?' },
-    { id: 'sm-calendar', area: 'social', file: 'social-calendar.html', dataFile: 'data/sm-calendar.js', title: 'Posting calendar', question: 'What do we post, where, and when?' },
-    { id: 'sm-tracker', area: 'social', file: 'social-tracker.html', dataFile: 'data/sm-tracker.js', title: 'Prospecting tracker', question: 'Which posts and places book appointments?' },
+    { id: 'implementation-report', area: 'plan', file: 'implementation-report.html', title: 'Your focus report', question: 'What matters most, in order, and what to do about it.', optional: true },
+    { id: 'implementation-plan', area: 'plan', file: 'implementation-plan.html', title: 'Implementation plan', question: 'Every step, in order, each linked to the page it uses.', optional: true },
+    { id: 'daily', area: 'plan', file: 'daily.html', dataFile: '', title: 'Daily marketing', question: 'What to do today, from your calendar and strategy.' },
+    { id: 'av-01', area: 'av', file: 'avatar.html', title: 'Customer avatar', question: 'Who exactly is this buyer: profile, personality, money, who else decides, and what stops them buying?' },
+    { id: 'business', area: '', file: 'business.html', title: 'Business details', question: 'Who you are, how people reach you, and what you ask them to do.' },
+    { id: 'bj-01', area: 'bj', file: 'bj-01-audience.html', title: 'Audience profile', question: 'Who are they: demographic, geographic, psychographic and financial?' },
+    { id: 'bj-02', area: 'bj', file: 'bj-02-surface-desire.html', title: 'Surface desire', question: 'What do they say they want?' },
+    { id: 'bj-03', area: 'bj', file: 'bj-03-who-they-become.html', title: 'Who they want to become', question: 'Who do they want to become, and how would that feel?' },
+    { id: 'bj-04', area: 'bj', file: 'bj-04-transformation.html', title: 'The transformation', question: 'What transformation do they want, in their words?' },
+    { id: 'bj-05', area: 'bj', file: 'bj-05-obstacle.html', title: 'The obstacle', question: 'What is preventing it?' },
+    { id: 'bj-06', area: 'bj', file: 'bj-06-stuck.html', title: 'How it feels, how long', question: 'How does the obstacle feel, and how long have they been stuck?' },
+    { id: 'bj-07', area: 'bj', file: 'bj-07-urgency.html', title: 'Why now', question: 'Why is it urgent right now, in their words?' },
+    { id: 'bj-08', area: 'bj', file: 'bj-08-cost-of-inaction.html', title: 'Cost of inaction', question: 'Where will they be in 6 months and in 6 years if nothing changes?' },
+    { id: 'bj-09', area: 'bj', file: 'bj-09-spend.html', title: 'What they spend on now', question: 'What do they spend money on now to get past the obstacle?' },
+    { id: 'bj-10', area: 'bj', file: 'bj-10-loves.html', title: 'What they love', question: 'What do they love about those purchases?' },
+    { id: 'bj-11', area: 'bj', file: 'bj-11-hates.html', title: 'What they hate', question: 'What do they hate about those purchases?' },
+    { id: 'bj-12', area: 'bj', file: 'bj-12-market-gap.html', title: 'Market gap', question: 'How do competing solutions fail to deliver the transformation?' },
+    { id: 'bj-13', area: 'bj', file: 'bj-13-actually-want.html', title: 'What they actually want', question: 'What do they actually want?' },
+    { id: 'bj-14', area: 'bj', file: 'bj-14-usp.html', title: 'Our USP', question: 'How do we deliver the transformation when nobody else can?' },
+    { id: 'ca-01', area: 'ca', file: 'ca-01-competitors.html', title: 'Competitors', question: "Who are the competitors, and how do they answer the Buyer's Journey questions?" },
+    { id: 'ca-02', area: 'ca', file: 'ca-02-social.html', title: 'Social by stage', question: "What do they post for each buyer's-journey stage?" },
+    { id: 'ca-03', area: 'ca', file: 'ca-03-hooks.html', title: 'Hooks and angles', question: 'What hooks and angles do they use?' },
+    { id: 'ca-04', area: 'ca', file: 'ca-04-ad-words.html', title: 'Ad words by stage', question: 'What words do their paid ads use at each awareness stage?' },
+    { id: 'ca-05', area: 'ca', file: 'ca-05-offers.html', title: 'Their offers', question: 'What offers do they make?' },
+    { id: 'ca-06', area: 'ca', file: 'ca-06-funnels.html', title: 'Funnels mapped', question: 'How do their funnels work, step by step?' },
+    { id: 'ca-07', area: 'ca', file: 'ca-07-media.html', title: 'Scroll-stopping media', question: 'What media stops the scroll?' },
+    { id: 'ca-08', area: 'ca', file: 'ca-08-channels.html', title: 'Distribution channels', question: 'Where do they distribute?' },
+    { id: 'of-01', area: 'offer', file: 'offer-01-statement.html', title: 'Core offer', question: 'What do we offer, by what mechanism, and how does it work?' },
+    { id: 'of-02', area: 'offer', file: 'offer-02-building-blocks.html', title: 'Headlines and benefits', question: 'What headlines, benefits and calls to action sell it?' },
+    { id: 'of-03', area: 'offer', file: 'offer-03-offer-drop.html', title: 'Offer drop', question: 'What three messages introduce the offer?' },
+    { id: 'mc-mission', area: 'copy', file: 'copy-mission.html', title: 'Mission statement', question: "Why does this business exist, in the customer's words?" },
+    { id: 'mc-pitch', area: 'copy', file: 'copy-pitch.html', title: 'Elevator pitch', question: 'How do you explain what you do in one sentence?' },
+    { id: 'mc-story', area: 'copy', file: 'copy-story.html', title: 'Marketing story', question: 'What story earns trust?' },
+    { id: 'mc-cta', area: 'copy', file: 'copy-cta.html', title: 'Call to action', question: 'What are the three simple steps to get started?' },
+    { id: 'mc-journey', area: 'copy', file: 'copy-journey.html', title: "Buyer's journey messaging", question: 'What do they think and need at each of the five stages?' },
+    { id: 'mc-story-ads', area: 'copy', file: 'copy-story-ads.html', title: 'Story ads funnel', question: 'Which story ads move them from cold to hot?' },
+    { id: 'mc-landing', area: 'copy', file: 'copy-landing.html', title: 'Sales page', question: 'How does the page turn a visitor into a lead?' },
+    { id: 'mc-posts', area: 'copy', file: 'copy-posts.html', title: 'A week of posts', question: 'What seven posts, one per format, speak to them?' },
+    { id: 'sm-strategy', area: 'social', file: 'social-strategy.html', title: 'Social strategy', question: 'How do we turn organic social into booked appointments?' },
+    { id: 'sm-places', area: 'social', file: 'social-places.html', title: 'Where to post', question: 'Where does this audience already gather, and what does each place allow?' },
+    { id: 'sm-group-posts', area: 'social', file: 'social-group-posts.html', title: 'Group posts', question: 'Which booster and value posts earn trust in the groups?' },
+    { id: 'sm-profile-posts', area: 'social', file: 'social-profile-posts.html', title: 'Profile posts', question: 'Which solution, results and offer posts go on your personal profile?' },
+    { id: 'sm-scripts', area: 'social', file: 'social-scripts.html', title: 'DM and pre-call scripts', question: 'What do you say in messages, from friend request to booked call?' },
+    { id: 'sm-calendar', area: 'social', file: 'social-calendar.html', title: 'Posting calendar', question: 'What do we post, where, and when?' },
+    { id: 'sm-tracker', area: 'social', file: 'social-tracker.html', title: 'Prospecting tracker', question: 'Which posts and places book appointments?' },
     { id: 'website-overview', area: '', file: 'website.html', title: 'Website', summary: 'Build a customer-facing website from your sales page and business details. A homepage is coming in a later update.' },
     { id: 'website-homepage', area: '', file: 'homepage.html', title: 'Homepage', placeholder: true },
-    { id: 'em-overview', area: 'email', file: 'email-overview.html', dataFile: 'data/em-overview.js', title: 'Email overview', question: 'How do the drip sequence and the broadcasts work together?' },
-    { id: 'em-drip', area: 'email', file: 'drip-emails.html', dataFile: 'data/em-drip.js', title: 'Drip sequence', question: 'Which 5 emails move a new subscriber from Problem Aware to Offer Aware?' },
-    { id: 'em-broadcasts', area: 'email', file: 'broadcast-emails.html', dataFile: 'data/em-broadcasts.js', title: 'Broadcasts', question: 'Which one-off emails keep the whole list warm and buying?' },
+    { id: 'em-overview', area: 'email', file: 'email-overview.html', title: 'Email overview', question: 'How do the drip sequence and the broadcasts work together?' },
+    { id: 'em-drip', area: 'email', file: 'drip-emails.html', title: 'Drip sequence', question: 'Which 5 emails move a new subscriber from Problem Aware to Offer Aware?' },
+    { id: 'em-broadcasts', area: 'email', file: 'broadcast-emails.html', title: 'Broadcasts', question: 'Which one-off emails keep the whole list warm and buying?' },
     { id: 'funnel-placeholder', area: '', file: 'funnel.html', title: 'Funnel', placeholder: true },
-  ];
+  ].map((p) => (p.area && !('dataFile' in p) ? Object.assign({ id: p.id, area: p.area, file: p.file, dataFile: `data/${p.id}.js` }, p) : p));
 
   // Social Media area: the post kinds each post page holds, group statuses, and the counts the tracker keeps.
   // sm-strategy, sm-calendar and sm-tracker are the method (source "method"), not evidence.
@@ -241,13 +242,13 @@
       return m ? m[1].replace(/^www\./, '') : '';
     }
 
-    /** Turns escaped "[Confirm before publishing: ...]" markers into a visible highlighted span. */
+    // Turns escaped "[Confirm before publishing: ...]" markers into a visible highlighted span.
     static confirmMarkers(escaped) {
       return String(escaped == null ? '' : escaped).replace(Html.CONFIRM_MARKER, (all, body) =>
         `<span class="${Html.CONFIRM_CLASS}"><strong>${Html.CONFIRM_LABEL}:</strong> ${body.trim()}</span>`);
     }
 
-    /** Escapes plain text, then renders confirm markers. */
+    // Escapes plain text, then renders confirm markers.
     static text(value) {
       return Html.confirmMarkers(Html.esc(value));
     }
@@ -279,7 +280,7 @@
 
     static MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
-    /** "2026-01-22" -> "Jan 22, 2026"; anything else is returned as given. */
+    // "2026-01-22" -> "Jan 22, 2026"; anything else is returned as given.
     static date(value) {
       const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(value || ''));
       return m ? `${Html.MONTHS[+m[2] - 1].slice(0, 3)} ${+m[3]}, ${m[1]}` : String(value || '');
@@ -288,6 +289,8 @@
     static ICONS = { menu: 'M4 7h16M4 12h16M4 17h10', x: 'M6 6l12 12M18 6 6 18', arrow: 'M5 12h14M13 6l6 6-6 6', copy: 'M8 8h12v12H8zM16 8V4H4v12h4',
       bulb: 'M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z', warn: 'M12 9v4M12 17h.01M10.3 3.9 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z',
       prev: 'm15 6-6 6 6 6', next: 'm9 6 6 6-6 6', print: 'M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z', check: 'M5 12l5 5 9-10' };
+
+    static arr(v) { return Array.isArray(v) ? v : []; }
 
     static icon(name) {
       return `<svg class="px-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${Html.ICONS[name]}"/></svg>`;
@@ -307,7 +310,7 @@
       this.data = data && typeof data === 'object' && !Array.isArray(data) ? data : {};
     }
 
-    /** Ready mode: a business.js with a name was saved, so the sales page carries no placeholders. */
+    // Ready mode: a business.js with a name was saved, so the sales page carries no placeholders.
     ready() { return Boolean(this.get('name')); }
 
     get(key) {
@@ -316,14 +319,14 @@
     }
 
     social() {
-      return (Array.isArray(this.data.social) ? this.data.social : [])
+      return Html.arr(this.data.social)
         .filter((s) => s && typeof s === 'object' && Html.safeUrl(s.url))
         .map((s) => ({ label: String(s.label || Html.hostOf(s.url)).trim(), url: Html.safeUrl(s.url) }));
     }
 
     url(key) { return Html.safeUrl(this.get(key)); }
 
-    /** A local image path (no scheme, no leading slash, no ".."), or ''. */
+    // A local image path (no scheme, no leading slash, no ".."), or ''.
     path(key) {
       const v = this.get(key);
       return v && !/^[a-z][a-z0-9+.-]*:|^\/|(?:^|\/)\.\.(?:\/|$)/i.test(v) ? v : '';
@@ -338,12 +341,12 @@
       return /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(this.get('email')) ? `mailto:${this.get('email')}` : '';
     }
 
-    /** Where every "YES!" button goes: the booking page, else the landing page, else the contact block. */
+    // Where every "YES!" button goes: the booking page, else the landing page, else the contact block.
     actionHref() { return this.url('bookingUrl') || this.url('landingUrl') || '#get-started'; }
 
     hasChannel() { return Boolean(this.url('bookingUrl') || this.url('landingUrl') || this.tel() || this.mailto()); }
 
-    /** Fills known short placeholders, drops any left over, and tidies the spacing they leave behind. */
+    // Fills known short placeholders, drops any left over, and tidies the spacing they leave behind.
     fill(text) {
       const filled = String(text == null ? '' : text).replace(/\[([^\[\]]+)\]/g, (all, inner) => {
         const key = BusinessInfo.FILLS[inner.trim().toLowerCase()];
@@ -353,7 +356,7 @@
     }
   }
 
-  /** Validates and merges request-specific research areas without changing the core site registry. */
+  // Validates and merges request-specific research areas without changing the core site registry.
   class SpecialRequests {
     constructor(areas, pages) {
       this.areas = areas;
@@ -389,7 +392,7 @@
     groupsFor(entry, pageIds) {
       const allowed = new Set(pageIds);
       const grouped = new Set();
-      const groups = (Array.isArray(entry.groups) ? entry.groups : []).map((group) => {
+      const groups = Html.arr(entry.groups).map((group) => {
         const title = Array.isArray(group) ? group[0] : group && group.title;
         const rawPages = Array.isArray(group) ? group[1] : group && group.pages;
         const ids = (Array.isArray(rawPages) ? rawPages : String(rawPages || '').split(/\s+/))
@@ -403,7 +406,7 @@
     }
 
     register(entries) {
-      const ordered = (Array.isArray(entries) ? entries : []).map((entry, index) => ({ entry, index }))
+      const ordered = Html.arr(entries).map((entry, index) => ({ entry, index }))
         .sort((a, b) => Number(a.entry && a.entry.order || 0) - Number(b.entry && b.entry.order || 0) || a.index - b.index);
       const areas = this.baseAreas.slice();
       const pages = this.basePages.slice();
@@ -466,14 +469,14 @@
     }
   }
 
-  /** Page views that a later script (assets/plan.js) plugs in: EmpathyMap.views.register(pageId, ViewClass). */
+  // Page views that a later script (assets/plan.js) plugs in: EmpathyMap.views.register(pageId, ViewClass).
   class ViewRegistry {
     constructor() { this.views = {}; }
     register(pageId, ViewClass) { if (pageId && typeof ViewClass === 'function') this.views[String(pageId)] = ViewClass; }
     get(pageId) { return this.views[String(pageId)] || null; }
   }
 
-  /** The owner's plan: data/implementation-plan.js is the source of truth; ticks are a localStorage overlay (px-plan). */
+  // The owner's plan: data/implementation-plan.js is the source of truth; ticks are a localStorage overlay (px-plan).
   class PlanState {
     static KEY = 'px-plan';
 
@@ -482,7 +485,7 @@
       this.storage = storage || null;
       const d = new Date();
       this.today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-      this.steps = this.data ? this.data.phases.flatMap((ph) => (Array.isArray(ph.steps) ? ph.steps : []).filter((st) => st && st.id).map((st) => Object.assign({}, st, { ph }))) : [];
+      this.steps = this.data ? this.data.phases.flatMap((ph) => Html.arr(ph.steps).filter((st) => st && st.id).map((st) => Object.assign({}, st, { ph }))) : [];
       this.over = this.read();
     }
 
@@ -558,10 +561,6 @@
       return PAGES.find((p) => p.id === String(id)) || null;
     }
 
-    areaMeta(areaId) {
-      return AREAS.find((a) => a.special && a.id === String(areaId)) || DATA_AREAS.find((a) => a.id === String(areaId)) || TOP_AREAS.find((a) => a.id === String(areaId)) || null;
-    }
-
     commandFor(areaId) {
       return (areaId === 'av' || areaId === 'bj' || areaId === 'ca' || String(areaId || '').startsWith('rq-')) ? '/marketing-research' : '/marketing';
     }
@@ -621,7 +620,7 @@
     }
   }
 
-  /** Prose helpers. Internal quote refs ("(bj-05 Q01, bj-05 Q02)") are stripped from prose; each quote carries its ref as a quiet tag instead. */
+  // Prose helpers. Internal quote refs ("(bj-05 Q01, bj-05 Q02)") are stripped from prose; each quote carries its ref as a quiet tag instead.
   class TextRenderer {
     static REF = '(?:(?:av|bj|ca|of|mc|sm|em)-[a-z0-9-]+\\s+Q\\d{1,3}|rq-[a-z0-9-]+-\\d{2}\\s+Q\\d{1,3}|Q\\d{1,3})';
     static GROUP = new RegExp(`\\s*\\((?:\\s*(?:see|e\\.g\\.)?\\s*${TextRenderer.REF}\\s*(?:[,;]|and)?)+\\s*\\)`, 'gi');
@@ -637,19 +636,19 @@
       return String(text || '').split(/\n\s*\n/).filter((p) => p.trim()).map((p) => `<p>${this.inline(p).replace(/\n/g, '<br>')}</p>`).join('');
     }
 
-    /** Sentences of a stripped text, for leads such as "What this means". */
+    // Sentences of a stripped text, for leads such as "What this means".
     sentences(text) { return this.strip(text).match(/[^.!?]+[.!?]+["”’)]*|[^.!?]+$/g) || []; }
   }
 
-  /** Quotes as figures (mockup .px-qt): verbatim text, who, where, when, source link and a quiet mono ref tag. */
+  // Quotes as figures (mockup .px-qt): verbatim text, who, where, when, source link and a quiet mono ref tag.
   class QuoteRenderer {
     constructor(store, text) { this.store = store; this.text = text; }
 
-    /** Every quote a page shows: its own, then its quoteRefs, then any extra refs; de-duplicated, each tagged with its page. */
+    // Every quote a page shows: its own, then its quoteRefs, then any extra refs; de-duplicated, each tagged with its page.
     collect(pageId, data, extraRefs) {
       const seen = new Set(), out = [];
       const add = (hit) => { const key = `${hit.pageId} ${hit.quote.id}`; if (!seen.has(key)) { seen.add(key); out.push(hit); } };
-      (Array.isArray(data.quotes) ? data.quotes : []).filter((q) => q && typeof q === 'object').forEach((q) => add({ pageId, quote: q, own: true }));
+      Html.arr(data.quotes).filter((q) => q && typeof q === 'object').forEach((q) => add({ pageId, quote: q, own: true }));
       [].concat(data.quoteRefs || [], extraRefs || []).forEach((ref) => { const hit = this.store.resolveQuote(ref, pageId); if (hit) add(hit); });
       return out;
     }
@@ -666,9 +665,9 @@
       return `<figure class="px-qt ${voice === 'competitor' ? 'co' : (voice === 'data' ? 'da' : 'au')}"${hit.own ? ` id="${Html.esc(q.id)}"` : ''}${attrs || ''}><blockquote>${Html.esc(text)}</blockquote><figcaption>${cap}</figcaption></figure>`;
     }
 
-    /** "Based on N quotes": the cited quotes behind a disclosure, replacing the old ref pills. */
+    // "Based on N quotes": the cited quotes behind a disclosure, replacing the old ref pills.
     sources(refs, pageId, label) {
-      const hits = (Array.isArray(refs) ? refs : []).map((r) => this.store.resolveQuote(r, pageId)).filter(Boolean);
+      const hits = Html.arr(refs).map((r) => this.store.resolveQuote(r, pageId)).filter(Boolean);
       return hits.length ? `<details class="px-src"><summary>${label || `Based on ${Html.plural(hits.length, 'quote')}`}</summary>${hits.map((h) => this.figure(h)).join('')}</details>` : '';
     }
 
@@ -682,12 +681,12 @@
     }
   }
 
-  /** Generic data blocks (text, fields, list, cards, steps, table) in the shared panel style. Copy mode adds a Copy button per item. */
+  // Generic data blocks (text, fields, list, cards, steps, table) in the shared panel style. Copy mode adds a Copy button per item.
   class BlockRenderer {
     constructor(text, quotes) { this.text = text; this.quotes = quotes; this.n = 0; }
 
     renderAll(blocks, pageId, copy) {
-      return (Array.isArray(blocks) ? blocks : []).map((b) => this.render(b, pageId, copy)).join('');
+      return Html.arr(blocks).map((b) => this.render(b, pageId, copy)).join('');
     }
 
     render(b, pageId, copy) {
@@ -701,7 +700,7 @@
       return `<section class="px-sec">${head}<div class="px-panel px-blk px-blk-${Html.esc(b.type)}">${body}</div></section>`;
     }
 
-    copyBtn(id) { return `<button class="px-btn sm" type="button" data-copy="#${id}">${Html.icon('copy')}Copy</button>`; }
+    copyBtn(id) { return `<button class="px-btn sm" data-copy="#${id}">${Html.icon('copy')}Copy</button>`; }
 
     fields(items, pageId) {
       return items.length ? `<dl class="px-fl">${items.map((i) => `<div><dt>${Html.esc(i.label || '')} ${Html.badge(i.flag)}</dt><dd>${this.text.paragraphs(i.text)}${this.quotes.sources(i.quoteRefs, pageId)}</dd></div>`).join('')}</dl>` : '';
@@ -719,7 +718,7 @@
     cards(items, pageId, copy) {
       return items.length ? `<div class="px-cards">${items.map((i) => {
         const id = `cp-${(this.n += 1)}`;
-        const links = (Array.isArray(i.links) ? i.links : []).filter((l) => l && Html.safeUrl(l.url))
+        const links = Html.arr(i.links).filter((l) => l && Html.safeUrl(l.url))
           .map((l) => `<a href="${Html.esc(Html.safeUrl(l.url))}" target="_blank" rel="noopener">${Html.esc(l.label || Html.hostOf(l.url))}</a>`).join(' · ');
         return `<article class="px-card"><div class="px-card-hd">${i.title ? `<h3>${Html.esc(i.title)}</h3>` : ''}${i.tag ? `<span class="px-tag plain">${Html.esc(i.tag)}</span>` : ''}${Html.badge(i.flag)}</div>
 <div id="${id}">${this.text.paragraphs(i.body)}</div>${i.meta ? `<p class="px-muted">${this.text.inline(i.meta)}</p>` : ''}${links ? `<p class="px-links">${links}</p>` : ''}${copy ? this.copyBtn(id) : ''}${this.quotes.sources(i.quoteRefs, pageId)}</article>`;
@@ -745,7 +744,7 @@
     }
   }
 
-  /** Library read ticks ("Mark as read / used"): a localStorage overlay under px-done, never the headline progress. */
+  // Library read ticks ("Mark as read / used"): a localStorage overlay under px-done, never the headline progress.
   class ReadState {
     static KEY = 'px-done';
     constructor(storage) {
@@ -760,7 +759,7 @@
     }
   }
 
-  /** Shared chrome: header, top menu, sidebar (with the drawer's area chips), breadcrumb, pager, Mark as read, footer, titles. */
+  // Shared chrome: header, top menu, sidebar (with the drawer's area chips), breadcrumb, pager, Mark as read, footer, titles.
   class Layout {
     constructor(store, plan, read) { this.store = store; this.plan = plan; this.read = read; }
 
@@ -768,7 +767,7 @@
     href(id) { const p = id === 'home' ? null : this.meta(id); return p ? p.file : 'index.html'; }
     pagesForArea(areaId) { const a = AREAS.find((x) => x.id === areaId); return a ? a.pages.map((id) => this.meta(id)).filter(Boolean) : []; }
     real(area) { return this.pagesForArea(area.id).filter((p) => !p.placeholder && p.id !== 'overview'); }
-    /** The home (overview) belongs to no area, as in the approved mockup. */
+    // The home (overview) belongs to no area, as in the approved mockup.
     areaOf(id) { return id === 'overview' ? null : AREAS.find((a) => a.pages.includes(id)) || null; }
     groupOf(area, id) { return (area.groups || []).find((g) => g.pages.includes(id)) || null; }
     areaHref(area) { const first = this.real(area)[0] || this.pagesForArea(area.id)[0]; return first ? first.file : 'index.html'; }
@@ -780,11 +779,11 @@
 
     homeTitle() { const name = this.store.businessInfo().get('name'); return name ? `${name} Audience` : 'Your Audience'; }
 
-    /** "<page> · <area> · <business>"; the home keeps "<Company> Audience". */
+    // "<page> · <area> · <business>"; the home keeps "<Company> Audience".
     title(id) {
       const page = this.meta(id), area = this.areaOf(id);
       if (!page || id === 'overview') return this.homeTitle();
-      return [page.title, area ? area.titleText || area.title : '', this.business()].filter(Boolean).join(' · ');
+      return [...new Set([page.title, area ? area.titleText || area.title : '', this.business()])].filter(Boolean).join(' · ');
     }
 
     planLine() { return this.plan.has() ? `${this.plan.count()} of ${this.plan.steps.length} done` : 'Not built yet'; }
@@ -797,7 +796,7 @@
         return `<a href="${this.areaHref(a)}" class="${soon ? 'soon' : ''}${plan ? ' plan' : ''}"${a === cur ? ' aria-current="page"' : ''} title="${Html.esc(tip)}">${plan ? `<i class="${p === 100 ? 'd' : 'p'}" data-plan-pip style="--p:${p}%"></i>` : ''}${Html.esc(a.title)}</a>`;
       }).join('');
       return `<header class="px-hd"><div class="px-hd-in"><a class="px-wm" href="index.html" aria-label="Home">praxe<span class="px-i">ı</span>c</a>
-<button class="px-mb" type="button" aria-expanded="false" aria-controls="px-sb">${Html.icon('menu')}<b>${cur ? Html.esc(cur.title) : 'Menu'}</b><span>${cur && page ? Html.esc(page.title) : 'Home'}</span></button>
+<button class="px-mb" aria-expanded="false" aria-controls="px-sb">${Html.icon('menu')}<b>${cur ? Html.esc(cur.title) : 'Menu'}</b><span>${cur && page ? Html.esc(page.title) : 'Home'}</span></button>
 <nav class="px-top" aria-label="Areas">${top}</nav><span class="px-sp"></span><a class="px-sup" href="${href}" target="_blank" rel="noopener">${text}</a></div></header>`;
     }
 
@@ -805,7 +804,7 @@
 
     sidebar(id) {
       const area = this.areaOf(id);
-      const chips = `<div class="px-areas"><div class="px-areas-hd"><span class="px-eyebrow">Areas</span><button class="px-x" type="button" data-nav-close aria-label="Close menu">${Html.icon('x')}</button></div>
+      const chips = `<div class="px-areas"><div class="px-areas-hd"><span class="px-eyebrow">Areas</span><button class="px-x" data-nav-close aria-label="Close menu">${Html.icon('x')}</button></div>
 <nav><a href="index.html"${area ? '' : ' aria-current="page"'}>Home</a>${AREAS.map((a) => `<a href="${this.areaHref(a)}"${this.real(a).length ? '' : ' class="soon"'}${a === area ? ' aria-current="page"' : ''}>${Html.esc(a.title)}</a>`).join('')}</nav></div>`;
       if (!area) return `<aside class="px-sb home" id="px-sb" aria-label="Areas">${chips}${this.nextCard(id)}</aside>`;
       const plan = area.id === 'plan';
@@ -820,7 +819,7 @@
       return `<aside class="px-sb" id="px-sb" aria-label="${Html.esc(area.title)} pages">${chips}${head}${groups}${this.nextCard(id)}</aside>`;
     }
 
-    /** Next open plan step; with no plan data, the next unread library page (Up next). */
+    // Next open plan step; with no plan data, the next unread library page (Up next).
     nextCard(id) {
       const st = this.plan.next();
       if (st) return `<div class="px-next"><a href="${this.href(st.a)}" data-next-step><span class="px-eyebrow">Next in your plan${st.ph && st.ph.t ? ` · ${Html.esc(st.ph.t)}` : ''}</span><b><span>${Html.esc(st.t)}</span> ${Html.icon('arrow')}</b></a></div>`;
@@ -837,7 +836,7 @@
       return `<div class="px-crumb"><a href="${this.areaHref(area)}">${Html.esc(area.titleText || area.title)}</a>${g && g.title ? `<span class="sep">/</span><span>${Html.esc(g.title)}</span>` : ''}${i > -1 ? `<span class="pos">Page ${i + 1} of ${real.length}</span>` : ''}</div>`;
     }
 
-    /** Breadcrumb, title and the page's question. */
+    // Breadcrumb, title and the page's question.
     head(id, question, tools) {
       const page = this.meta(id) || { title: '' };
       const h = `<h1 class="px-h1">${Html.esc(page.title)}</h1>${question || page.question ? `<p class="px-q">${Html.esc(question || page.question)}</p>` : ''}`;
@@ -852,10 +851,10 @@
       return `<nav class="px-pager" aria-label="Previous and next page">${prev ? `<a href="${prev.file}"><small>← Previous</small><b>${Html.esc(prev.title)}</b></a>` : '<span></span>'}${next ? `<a class="nx" href="${next.file}"><small>Next →</small><b>${Html.esc(next.title)}</b></a>` : ''}</nav>`;
     }
 
-    /** "Mark as read" (research) or "Mark as used" (copy) at the foot of a library page. */
+    // "Mark as read" (research) or "Mark as used" (copy) at the foot of a library page.
     done(id, use) {
       const on = this.read.has(id), label = use ? 'Mark as used' : 'Mark as read', state = use ? 'In use' : 'Read';
-      return `<div class="px-done"><p>${use ? 'Using it somewhere? Tick it off so you know what’s live.' : 'Read it? Tick it off and the sidebar keeps your place.'}</p><button class="px-btn pri" type="button" data-mark="${id}" data-label="${label}" data-on="${state}" aria-pressed="${on}">${on ? `✓ ${state}` : label}</button></div>`;
+      return `<div class="px-done"><p>${use ? 'Using it somewhere? Tick it off so you know what’s live.' : 'Read it? Tick it off and the sidebar keeps your place.'}</p><button class="px-btn pri" data-mark="${id}" data-label="${label}" data-on="${state}" aria-pressed="${on}">${on ? `✓ ${state}` : label}</button></div>`;
     }
 
     footer() {
@@ -864,11 +863,11 @@
     }
   }
 
-  /** Research pages (avatar, buyer's journey, competitors, special requests): the point first, then findings, views and evidence. */
+  // Research pages (avatar, buyer's journey, competitors, special requests): the point first, then findings, views and evidence.
   class ResearchPage {
     constructor(r) { this.r = r; this.text = r.text; this.quotes = r.quotes; }
 
-    /** The first three tagged items of blocks[0], by quote count. */
+    // The first three tagged items of blocks[0], by quote count.
     findings(data) {
       const b = Array.isArray(data.blocks) ? data.blocks[0] : null;
       const items = b && b.type === 'list' && Array.isArray(b.items) ? b.items.filter((i) => i && typeof i === 'object' && i.tag) : [];
@@ -884,15 +883,15 @@
       const ev = hits.map((h) => ({ h, k: keysOf(h) }));
       const top = f.top.length ? `<div class="rp-top" role="list" aria-label="Top findings">${f.top.map((it, i) => {
         const n = ev.filter((e) => e.k.includes(Html.slug(it.tag))).length;
-        return `<div class="rp-f" role="listitem"><b><em>${i + 1}</em>${Html.esc(it.tag)}</b><p>${this.text.inline(it.text)}</p>${n ? `<button type="button" data-jump="${Html.slug(it.tag)}">See ${Html.plural(n, 'quote')}</button>` : ''}</div>`;
+        return `<div class="rp-f" role="listitem"><b><em>${i + 1}</em>${Html.esc(it.tag)}</b><p>${this.text.inline(it.text)}</p>${n ? `<button data-jump="${Html.slug(it.tag)}">See ${Html.plural(n, 'quote')}</button>` : ''}</div>`;
       }).join('')}</div>` : '';
-      const rest = (Array.isArray(data.blocks) ? data.blocks : []).filter((b) => b !== f.block);
+      const rest = Html.arr(data.blocks).filter((b) => b !== f.block);
       const body = page.area === 'av' ? this.r.avatarBody(data, page.id) : this.r.blocks.renderAll(rest, page.id);
       const answerKeys = Array.isArray(data.answerKeys) ? data.answerKeys.filter(Boolean) : [];
       return `${this.r.statement(data, 'In one sentence')}${top}${this.views(page, data, f, ev, cv)}${body}${this.evidence(f, ev)}${data.source === 'answers' || answerKeys.length ? this.quotes.answers(answerKeys) : ''}${this.r.ideas(data, page.id)}`;
     }
 
-    /** Owner, audience and competitors side by side, each with a verdict tag, then "What this means". */
+    // Owner, audience and competitors side by side, each with a verdict tag, then "What this means".
     views(page, data, f, ev, cv) {
       const ov = data.ownerView && typeof data.ownerView === 'object' ? data.ownerView : null, c = data.confirmation && typeof data.confirmation === 'object' ? data.confirmation : {};
       if (!ov && !cv && !data.confirmation) return '';
@@ -919,13 +918,13 @@
       if (!ev.length) return `<section class="px-sec"><div class="px-sec-hd"><h2 class="px-h2">The evidence</h2></div><p class="px-muted">No quotes are attached to this page yet.</p></section>`;
       const chips = f.items.map((it) => [Html.slug(it.tag), it.tag]).concat([['co', 'Competitors']])
         .map(([k, t]) => [k, t, ev.filter((e) => e.k.includes(k)).length]).filter((x) => x[2]);
-      const seg = chips.length ? `<div class="px-seg" data-target="#rp-list" role="group" aria-label="Filter quotes"><button type="button" data-v="all" aria-pressed="true">All<span>${ev.length}</span></button>${chips.map(([k, t, n]) => `<button type="button" data-v="${k}">${Html.esc(t)}<span>${n}</span></button>`).join('')}</div>` : '';
+      const seg = chips.length ? `<div class="px-seg" data-target="#rp-list" role="group" aria-label="Filter quotes"><button data-v="all" aria-pressed="true">All<span>${ev.length}</span></button>${chips.map(([k, t, n]) => `<button data-v="${k}">${Html.esc(t)}<span>${n}</span></button>`).join('')}</div>` : '';
       return `<section class="px-sec" aria-labelledby="rp-ev"><div class="px-sec-hd"><div><h2 class="px-h2" id="rp-ev">The evidence, in their own words</h2><p>Every quote is copied exactly and links to where it was said.</p></div>${seg}</div>
 <div class="px-panel rp-ev" id="rp-list">${ev.map((e) => this.quotes.figure(e.h, ` data-k="${e.k.join(' ') || 'none'}"`)).join('')}</div></section>`;
     }
   }
 
-  /** Copy pages (General, offer, sales page, posts): a copy sheet with Copy, Full/Short, word count, and why it's worded this way. */
+  // Copy pages (General, offer, sales page, posts): a copy sheet with Copy, Full/Short, word count, and why it's worded this way.
   class CopyPage {
     static SLOTS = { audience: 'Who', desire: 'What they want', problem: 'What’s in the way', solution: 'How you fix it' };
     static SHORT = /^A short(?:er)?\b[^:]*:\s*(.+)$/i;
@@ -934,11 +933,11 @@
 
     short(data) {
       if (typeof data.short === 'string' && data.short.trim()) return data.short.trim();
-      const hit = (Array.isArray(data.explore) ? data.explore : []).map((x) => this.text.strip(typeof x === 'string' ? x : x && x.text)).map((t) => CopyPage.SHORT.exec(t)).find(Boolean);
+      const hit = Html.arr(data.explore).map((x) => this.text.strip(typeof x === 'string' ? x : x && x.text)).map((t) => CopyPage.SHORT.exec(t)).find(Boolean);
       return hit ? hit[1].trim() : '';
     }
 
-    /** Wraps each slot's words, where they appear in the sentence, in a <mark> the slot list can light up. */
+    // Wraps each slot's words, where they appear in the sentence, in a <mark> the slot list can light up.
     marked(full, slots) {
       let out = '', at = 0;
       slots.map((s, i) => ({ s, i, at: full.toLowerCase().indexOf(String(s.text || '').toLowerCase()) })).filter((x) => x.at > -1 && x.s.text).sort((a, z) => a.at - z.at)
@@ -954,8 +953,8 @@
       const words = (t) => (t.match(/\S+/g) || []).length;
       const checks = slots.filter((s) => s.flag === 'inference');
       const sheet = full ? `<section class="px-panel gp-sheet" aria-label="Your words" data-sheet>
-<div class="gp-bar">${short ? `<div class="px-seg" data-ver role="group" aria-label="Version"><button type="button" data-v="full" aria-pressed="true">Full version</button><button type="button" data-v="short">Short, said out loud</button></div>` : '<span class="px-eyebrow">In one sentence</span>'}
-<button class="px-btn lime" type="button" data-copy="#gp-full">${Html.icon('copy')}Copy</button></div>
+<div class="gp-bar">${short ? `<div class="px-seg" data-ver role="group" aria-label="Version"><button data-v="full" aria-pressed="true">Full version</button><button data-v="short">Short, said out loud</button></div>` : '<span class="px-eyebrow">In one sentence</span>'}
+<button class="px-btn lime" data-copy="#gp-full">${Html.icon('copy')}Copy</button></div>
 <p class="gp-txt" id="gp-full" contenteditable="true" spellcheck="false">${slots.length ? this.marked(full, slots) : Html.text(full)}</p>${short ? `<p class="gp-txt" id="gp-short" contenteditable="true" spellcheck="false" hidden>${Html.esc(short)}</p>` : ''}
 <div class="gp-ft"><span><b class="px-n" data-wc>${Html.plural(words(full), 'word')}</b> · <span class="px-n" data-sec>about ${Math.max(2, Math.round(words(full) / 2.5))} seconds</span> out loud</span><span>Click the text to change the wording, then copy.</span></div></section>` : '';
       const note = checks.length || (data.statement && data.statement.flag === 'inference')
@@ -966,17 +965,17 @@
       return `${sheet}${note}${page.area === 'copy' ? this.r.businessStrip() : ''}${why}${others}${this.r.extras(page, data)}${this.quotes.sources(data.quoteRefs, page.id, 'The research behind this page')}${this.ask()}${this.r.ideas(data, page.id, CopyPage.SHORT)}`;
     }
 
-    /** "End with one ask", straight from the business details. */
+    // "End with one ask", straight from the business details.
     ask() {
       const info = this.r.store.businessInfo(), cta = info.get('cta');
       if (!cta) return '';
       const where = [Html.hostOf(info.url('bookingUrl')) && info.url('bookingUrl').replace(/^https?:\/\/(www\.)?/, ''), info.get('phone')].filter(Boolean).join(' · ');
       return `<section class="px-sec"><div class="px-sec-hd"><div><h2 class="px-h2">End with one ask</h2><p>From your business details. Say it straight after.</p></div></div>
-<div class="px-panel gp-cta"><p id="gp-ask">${Html.esc(cta)}${where ? `<small>${Html.esc(where)}</small>` : ''}</p><button class="px-btn sm" type="button" data-copy="#gp-ask">Copy</button><a class="px-btn sm" href="business.html">Edit business details</a></div></section>`;
+<div class="px-panel gp-cta"><p id="gp-ask">${Html.esc(cta)}${where ? `<small>${Html.esc(where)}</small>` : ''}</p><button class="px-btn sm" data-copy="#gp-ask">Copy</button><a class="px-btn sm" href="business.html">Edit business details</a></div></section>`;
     }
   }
 
-  /** Picks the page type and assembles its body; shared sections (statement, ideas, notes, business) live here. */
+  // Picks the page type and assembles its body; shared sections (statement, ideas, notes, business) live here.
   class PageRenderer {
     constructor(store, layout) {
       this.store = store;
@@ -1012,7 +1011,7 @@
       return `<div class="px-panel px-empty"><p>Not built yet. Run <code>${Html.esc(cmd)}</code> ${what}.</p></div>`;
     }
 
-    /** Minimal home when no home view is registered (assets/plan.js missing). */
+    // Minimal home when no home view is registered (assets/plan.js missing).
     overview() {
       const areas = AREAS.filter((a) => this.layout.real(a).length).map((a) => `<li><a href="${this.layout.areaHref(a)}">${Html.esc(a.titleText || a.title)}</a></li>`).join('');
       return `<h1 class="px-h1">${Html.esc(this.layout.homeTitle())}</h1><p class="px-q">${Html.esc((this.store.overviewData || {}).audience || '')}</p><div class="px-panel px-blk"><ul class="px-li">${areas}</ul></div>`;
@@ -1025,7 +1024,7 @@
     }
 
     ideas(data, pageId, skip) {
-      const items = (Array.isArray(data.explore) ? data.explore : []).filter(Boolean).map((x) => (typeof x === 'string' ? { text: x } : x))
+      const items = Html.arr(data.explore).filter(Boolean).map((x) => (typeof x === 'string' ? { text: x } : x))
         .filter((x) => !(skip && skip.test(this.text.strip(x.text))));
       return items.length ? `<section class="px-sec" aria-labelledby="rp-id"><div class="px-sec-hd"><div><h2 class="px-h2" id="rp-id">Ideas worth testing</h2><p>Hunches from the research. Not proven yet.</p></div></div>
 <ul class="rp-ideas">${items.map((x) => `<li>${Html.icon('bulb')}<div>${this.text.inline(x.text)}${this.quotes.sources(x.quoteRefs, pageId)}</div></li>`).join('')}</ul></section>` : '';
@@ -1047,14 +1046,14 @@
     }
 
     businessPage() {
-      const info = this.store.businessInfo(), d = info.data, skipped = new Set(Array.isArray(d.skipped) ? d.skipped : []);
+      const info = this.store.businessInfo(), d = info.data, skipped = new Set(Html.arr(d.skipped));
       if (!info.ready()) return this.notBuilt('/marketing', 'to save your business details from the owner interview');
       const rows = BUSINESS_FIELDS.map((f) => `<div><dt>${Html.esc(f.label)}</dt><dd>${this.businessValue(info, f) || `<span class="px-muted">${skipped.has(f.key) ? 'Skipped' : 'Not given yet'}</span>`}</dd></div>`).join('');
       return `${d.note ? `<div class="px-note">${Html.icon('warn')}<span><b>Check your details.</b> ${Html.esc(d.note)}</span></div>` : ''}
 <section class="px-sec" id="business-details"><div class="px-sec-hd"><div><h2 class="px-h2">${Html.esc(info.get('name'))}</h2><p>Your own statements, as you gave them${d.updated ? ` · updated ${Html.esc(Html.date(d.updated))}` : ''}. The sales page, copy and posts use them. Change them in <code>data/business.js</code>, then rebuild <code>landing.html</code>.</p></div></div><div class="px-panel px-blk"><dl class="px-fl">${rows}</dl></div></section>`;
     }
 
-    /** Copy pages: the contact details and call to action this copy uses. */
+    // Copy pages: the contact details and call to action this copy uses.
     businessStrip() {
       const info = this.store.businessInfo();
       if (!info.ready()) return '<div class="px-note">' + Html.icon('warn') + '<span>No business details yet, so this copy may still hold placeholders. Run <code>/marketing</code> to add them on the <a href="business.html">Business details</a> page.</span></div>';
@@ -1062,7 +1061,7 @@
     }
 
     avatarBody(data, pageId) {
-      const blocks = (Array.isArray(data.blocks) ? data.blocks : []).filter((b) => b && typeof b === 'object');
+      const blocks = Html.arr(data.blocks).filter((b) => b && typeof b === 'object');
       const anchor = (h) => `av-${Html.slug(h)}`;
       const glance = AVATAR_SECTIONS.filter((s) => s.tags).map((s) => {
         const b = blocks.find((x) => x.type === s.type && x.heading === s.heading);
@@ -1074,11 +1073,11 @@
 ${toc ? `<nav class="px-toc" aria-label="On this page">${toc}</nav>` : ''}${blocks.map((b) => (b.heading ? `<div id="${anchor(b.heading)}">${this.blocks.render(b, pageId)}</div>` : this.blocks.render(b, pageId))).join('')}`;
     }
 
-    /** Sales page export + checklist + where each paragraph comes from; the week of posts. */
+    // Sales page export + checklist + where each paragraph comes from; the week of posts.
     extras(page, data) {
       if (page.id === 'mc-posts') return this.posts(data.posts, page.id);
       if (page.id !== 'mc-landing' || !data.landing || typeof data.landing !== 'object') return '';
-      const l = data.landing, items = (Array.isArray(l.beforePublish) ? l.beforePublish : []).map((x) => String(x || '').trim()).filter(Boolean);
+      const l = data.landing, items = Html.arr(l.beforePublish).map((x) => String(x || '').trim()).filter(Boolean);
       if (l.connectNote && !items.some((i) => i.includes(l.connectNote))) items.push(String(l.connectNote));
       return `<div class="px-panel gp-cta"><p>Your standalone sales page<small>One page with inline styles, no scripts and no outside requests, ready to publish.</small></p><a class="px-btn pri sm" href="landing.html">Open landing.html</a></div>
 ${items.length ? `<section class="px-sec"><div class="px-sec-hd"><h2 class="px-h2">Before you publish</h2></div><div class="px-panel px-blk"><ul class="px-li">${items.map((i) => `<li><p>${this.text.inline(i)}</p></li>`).join('')}</ul></div></section>` : ''}${this.trace(l, page.id)}`;
@@ -1093,28 +1092,28 @@ ${items.length ? `<section class="px-sec"><div class="px-sec-hd"><h2 class="px-h
       paras('Cost of inaction', l.cost); paras('Why usual fixes miss', l.marketGap); paras('A better way', l.betterWay);
       (obj(l.betterWay) && Array.isArray(l.betterWay.imagine) ? l.betterWay.imagine : []).forEach((m, i) => add(`Imagine ${i + 1}`, obj(m) ? m.text : m, obj(m) ? m.quoteRefs : []));
       paras('Clarity', l.clarity);
-      (Array.isArray(l.benefits) ? l.benefits : []).filter(obj).forEach((b, i) => add(`Benefit ${i + 1}`, b.aside ? `${b.text || ''} (${b.aside})` : b.text, b.quoteRefs));
+      Html.arr(l.benefits).filter(obj).forEach((b, i) => add(`Benefit ${i + 1}`, b.aside ? `${b.text || ''} (${b.aside})` : b.text, b.quoteRefs));
       (obj(l.features) && Array.isArray(l.features.items) ? l.features.items : []).filter(obj).forEach((f, i) => add(`Feature ${i + 1}`, `${f.name || ''}: ${f.description || ''}`, f.quoteRefs));
       (obj(l.plan) && Array.isArray(l.plan.steps) ? l.plan.steps : []).forEach((s, i) => add(`Step ${i + 1}`, obj(s) ? s.text : s, obj(s) ? s.quoteRefs : []));
       paras('Guarantee', l.guarantee); paras('Why now', l.urgency);
-      (Array.isArray(l.faq) ? l.faq : []).filter(obj).forEach((q, i) => add(`FAQ ${i + 1}`, `${q.question || ''} ${q.answer || ''}`.trim(), q.quoteRefs));
+      Html.arr(l.faq).filter(obj).forEach((q, i) => add(`FAQ ${i + 1}`, `${q.question || ''} ${q.answer || ''}`.trim(), q.quoteRefs));
       paras('Closing letter', l.letter);
       return rows.length ? `<section class="px-sec"><div class="px-sec-hd"><div><h2 class="px-h2">Where each paragraph comes from</h2><p>The buyer quotes behind landing.html, paragraph by paragraph.</p></div></div><div class="px-panel px-blk"><ul class="px-li">${rows.map(([label, text, refs]) =>
         `<li><div class="px-li-hd"><b>${Html.esc(label)}</b></div><p>${Html.esc(this.text.strip(text))}</p>${this.quotes.sources(refs, pageId) || '<span class="px-tag warn">No buyer quote: your claim, confirm it</span>'}</li>`).join('')}</ul></div></section>` : '';
     }
 
     posts(posts, pageId) {
-      const list = (Array.isArray(posts) ? posts : []).filter((p) => p && typeof p === 'object');
+      const list = Html.arr(posts).filter((p) => p && typeof p === 'object');
       return list.length ? `<section class="px-sec"><div class="px-sec-hd"><h2 class="px-h2">The posts</h2></div>${list.map((p, i) => {
         const format = POST_FORMATS.find((f) => f.id === p.format), id = `post-${i + 1}`;
-        const text = (Array.isArray(p.parts) ? p.parts : []).map((x) => String(x && x.text || '')).join('\n\n');
-        return `<article class="px-panel sp-post"><div class="sp-hd"><h3>${Html.esc(p.title || '')}</h3>${format ? `<span class="px-tag plain">${Html.esc(format.title)}</span>` : ''}${Html.badge(p.flag)}<button class="px-btn sm" type="button" data-copy="#${id}">${Html.icon('copy')}Copy</button></div>
+        const text = Html.arr(p.parts).map((x) => String(x && x.text || '')).join('\n\n');
+        return `<article class="px-panel sp-post"><div class="sp-hd"><h3>${Html.esc(p.title || '')}</h3>${format ? `<span class="px-tag plain">${Html.esc(format.title)}</span>` : ''}${Html.badge(p.flag)}<button class="px-btn sm" data-copy="#${id}">${Html.icon('copy')}Copy</button></div>
 <div class="sp-txt" id="${id}">${text.split('\n').map((line) => (line.trim() ? `<p>${this.text.inline(line)}</p>` : '')).join('')}</div>${this.quotes.sources(p.quoteRefs, pageId)}</article>`;
       }).join('')}</section>` : '';
     }
   }
 
-  /** Local calendar dates as "YYYY-MM-DD" strings; weeks start on Monday. */
+  // Local calendar dates as "YYYY-MM-DD" strings; weeks start on Monday.
   class Day {
     static iso(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
     static today() { return Day.iso(new Date()); }
@@ -1126,11 +1125,11 @@ ${items.length ? `<section class="px-sec"><div class="px-sec-hd"><h2 class="px-h
     static month(m) { return `${Html.MONTHS[+m.slice(5, 7) - 1] || ''} ${m.slice(0, 4)}`; }
   }
 
-  /** Social Media pages: strategy steps, places, posts and scripts with Copy, plus the calendar and tracker. */
+  // Social Media pages: strategy steps, places, posts and scripts with Copy, plus the calendar and tracker.
   class SocialRenderer {
     static TOOLS = {
-      'sm-calendar': `<div class="px-seg" data-cal-view role="group" aria-label="View"><button type="button" data-v="month" aria-pressed="true">Month</button><button type="button" data-v="week">Week</button></div><button class="px-btn sm" type="button" data-print>${Html.icon('print')}Print</button>`,
-      'sm-tracker': `<a class="px-btn sm" href="social-calendar.html">Calendar</a><button class="px-btn sm" type="button" data-print>${Html.icon('print')}Print worksheet</button>`
+      'sm-calendar': `<div class="px-seg" data-cal-view role="group" aria-label="View"><button data-v="month" aria-pressed="true">Month</button><button data-v="week">Week</button></div><button class="px-btn sm" data-print>${Html.icon('print')}Print</button>`,
+      'sm-tracker': `<a class="px-btn sm" href="social-calendar.html">Calendar</a><button class="px-btn sm" data-print>${Html.icon('print')}Print worksheet</button>`
     };
 
     constructor(r) { this.r = r; this.store = r.store; this.text = r.text; }
@@ -1146,7 +1145,7 @@ ${items.length ? `<section class="px-sec"><div class="px-sec-hd"><h2 class="px-h
 
     list(v) { return Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : []; }
 
-    /** The tracker notice, with the free AI employee offer and the Google Sheets tracker copy link (0.9.1). */
+    // The tracker notice, with the free AI employee offer and the Google Sheets tracker copy link (0.9.1).
     notice() {
       return `<aside class="sc-note tracker-notice"><span>${Html.esc(SITE_LINKS.notice)} <a href="${SITE_LINKS.offer.href}" target="_blank" rel="noopener">${Html.esc(SITE_LINKS.offer.text)} →</a></span><span class="tracker-sheet">${Html.esc(SITE_LINKS.sheet.label)} <a href="${SITE_LINKS.sheet.href}" target="_blank" rel="noopener">${Html.esc(SITE_LINKS.sheet.text)}</a></span></aside>`;
     }
@@ -1157,7 +1156,7 @@ ${items.length ? `<section class="px-sec"><div class="px-sec-hd"><h2 class="px-h
       return meta ? (hit ? `${meta.file}#${hit.id}` : meta.file) : '';
     }
 
-    /** Ticks live in data/sm-strategy.js (plan.steps[].done); the AI edits that file. */
+    // Ticks live in data/sm-strategy.js (plan.steps[].done); the AI edits that file.
     cover(plan) {
       const by = new Map(this.list(plan.steps).map((s) => [s.id, s]));
       const done = SOCIAL.plan.filter((p) => (by.get(p[0]) || {}).done === true).length;
@@ -1169,7 +1168,7 @@ ${items.length ? `<section class="px-sec"><div class="px-sec-hd"><h2 class="px-h
     }
 
     places(places, pageId) {
-      const rows = (p) => [['Size', p.size], ['Activity', p.activity], ['Self-promotion rules', p.rules], ['Posts that fit', (Array.isArray(p.fits) ? p.fits : []).map((k) => SOCIAL.labels[k] || k).join(', ')], ['Move them to your audience', p.move], ['Checked', p.checked]]
+      const rows = (p) => [['Size', p.size], ['Activity', p.activity], ['Self-promotion rules', p.rules], ['Posts that fit', Html.arr(p.fits).map((k) => SOCIAL.labels[k] || k).join(', ')], ['Move them to your audience', p.move], ['Checked', p.checked]]
         .filter((x) => String(x[1] || '').trim()).map((x) => `<div><dt>${x[0]}</dt><dd>${this.text.inline(x[1])}</dd></div>`).join('');
       const cards = this.list(places).map((p) => {
         const url = Html.safeUrl(p.url);
@@ -1183,13 +1182,13 @@ ${url ? `<p class="px-links"><a href="${Html.esc(url)}" target="_blank" rel="noo
       const cards = this.list(posts).map((p) => {
         const id = Html.esc(p.id || ''), meta = [['Where', p.where], ['Image', p.image]].filter((x) => String(x[1] || '').trim()).map((x) => `<span><b>${x[0]}</b> ${this.text.inline(x[1])}</span>`).join('') +
           (p.next ? `<span><b>Then post</b> <a href="#${Html.esc(p.next)}">${Html.esc(p.next)}</a></span>` : '');
-        return `<article class="px-panel sp-post" id="${id}"><div class="sp-hd"><h3><code>${id}</code>${Html.esc(p.title || '')}</h3><span class="px-tag plain">${Html.esc(SOCIAL.labels[p.kind] || p.kind || '')}</span>${Html.badge(p.flag)}<button class="px-btn sm" type="button" data-copy="#t-${id}">${Html.icon('copy')}Copy</button></div>
+        return `<article class="px-panel sp-post" id="${id}"><div class="sp-hd"><h3><code>${id}</code>${Html.esc(p.title || '')}</h3><span class="px-tag plain">${Html.esc(SOCIAL.labels[p.kind] || p.kind || '')}</span>${Html.badge(p.flag)}<button class="px-btn sm" data-copy="#t-${id}">${Html.icon('copy')}Copy</button></div>
 ${meta ? `<p class="sp-meta">${meta}</p>` : ''}<div class="sp-txt" id="t-${id}">${String(p.text || '').split('\n').map((l) => (l.trim() ? `<p>${this.text.inline(l)}</p>` : '')).join('')}</div>${this.r.quotes.sources(p.quoteRefs, pageId)}</article>`;
       }).join('');
       return cards ? `<section class="px-sec"><div class="px-sec-hd"><h2 class="px-h2">${pageId === 'sm-scripts' ? 'The scripts' : 'The posts'}</h2></div>${cards}</section>` : '';
     }
 
-    /** "sm-group-posts G01" -> the post, its page file and whether it is a group or profile post. */
+    // "sm-group-posts G01" -> the post, its page file and whether it is a group or profile post.
     entry(ref) {
       const [pageId, id] = String(ref || '').trim().split(/\s+/), meta = this.store.pageMeta(pageId);
       const post = this.list((this.store.getPage(pageId) || {}).posts).find((p) => p.id === id) || {};
@@ -1199,7 +1198,7 @@ ${meta ? `<p class="sp-meta">${meta}</p>` : ''}<div class="sp-txt" id="t-${id}">
     link(e) { return e.file ? `<a class="sc-ttl" href="${e.file}"><code>${Html.esc(e.id)}</code>${Html.esc(e.title)}</a>` : `<span class="sc-ttl">${Html.esc(e.id)}</span>`; }
   }
 
-  /** Posting calendar (social-calendar-design.html): day panel, month/week grid, coming up, history by month. */
+  // Posting calendar (social-calendar-design.html): day panel, month/week grid, coming up, history by month.
   class CalendarView {
     static STATUS = { scheduled: 'Scheduled', posted: 'Posted', skipped: 'Skipped', unreported: 'Not reported' };
 
@@ -1225,7 +1224,7 @@ ${meta ? `<p class="sp-meta">${meta}</p>` : ''}<div class="sp-txt" id="t-${id}">
     render() {
       if (!this.days.length) return this.s.r.notBuilt('/marketing', 'to plan your posting calendar');
       return `<div class="sc-plan"><aside class="sc-day" data-cal-day aria-live="polite">${this.dayPanel()}</aside>
-<section class="px-panel sc-sheet"><div class="sc-sheet-hd"><h2 class="sc-month" data-cal-title>${this.title()}</h2><div class="sc-pn"><button type="button" data-d="-1" aria-label="Previous">${Html.icon('prev')}</button><button type="button" data-d="1" aria-label="Next">${Html.icon('next')}</button></div></div>
+<section class="px-panel sc-sheet"><div class="sc-sheet-hd"><h2 class="sc-month" data-cal-title>${this.title()}</h2><div class="sc-pn"><button data-d="-1" aria-label="Previous">${Html.icon('prev')}</button><button data-d="1" aria-label="Next">${Html.icon('next')}</button></div></div>
 <div data-cal-grid>${this.grid()}</div><div class="sc-legend"><span><i class="sc-pl"></i>Group post</span><span><i class="sc-pl p"></i>Profile post</span><span><i class="sc-pl wk"></i>This week</span>${this.ahead()}</div></section></div>
 ${this.upcoming()}${this.history()}`;
     }
@@ -1245,7 +1244,7 @@ ${this.upcoming()}${this.history()}`;
         const s = Day.add(start, i), out = s.slice(0, 7) !== this.month, day = this.by.get(s);
         if (i === 35 && out) break;
         const cls = ['sc-cell', out ? 'out' : '', !out && Day.monday(s) === wk ? 'wk' : '', s === this.today ? 'today' : '', s === this.sel && !out ? 'sel' : ''].filter(Boolean).join(' ');
-        h += `<button type="button" class="${cls}" data-date="${s}"${out ? ' tabindex="-1" aria-hidden="true"' : ` aria-label="${Day.short(s)}, ${day ? Html.plural(this.posts(day).length, 'post') : 'nothing planned'}"`}><span class="sc-dn"><b>${+s.slice(8)}</b></span>${out ? '' : `<span class="sc-evs">${this.posts(day).map(({ e, k }) => `<span class="sc-ev" data-s="${k}">${this.pl(e)}<b>${Html.esc(e.id)}</b><span>${Html.esc(e.title)}</span></span>`).join('')}</span>`}</button>`;
+        h += `<button class="${cls}" data-date="${s}"${out ? ' tabindex="-1" aria-hidden="true"' : ` aria-label="${Day.short(s)}, ${day ? Html.plural(this.posts(day).length, 'post') : 'nothing planned'}"`}><span class="sc-dn"><b>${+s.slice(8)}</b></span>${out ? '' : `<span class="sc-evs">${this.posts(day).map(({ e, k }) => `<span class="sc-ev" data-s="${k}">${this.pl(e)}<b>${Html.esc(e.id)}</b><span>${Html.esc(e.title)}</span></span>`).join('')}</span>`}</button>`;
       }
       return `${h}</div>`;
     }
@@ -1254,7 +1253,7 @@ ${this.upcoming()}${this.history()}`;
       const a = Day.monday(this.sel);
       return `<div class="sc-week">${[0, 1, 2, 3, 4, 5, 6].map((i) => {
         const s = Day.add(a, i), day = this.by.get(s), list = this.posts(day);
-        return `<button type="button" class="sc-wd${s === this.today ? ' today' : ''}${s === this.sel ? ' sel' : ''}" data-date="${s}"><h4>${Day.wd(s)}<b>${Day.short(s).slice(4)}</b></h4>${list.map(({ p, e, k }) => `<div class="sc-wc"><small>${this.pl(e)}${Html.esc(p.time || '')} · ${Html.esc(e.grp ? p.where || '' : 'Profile')}</small><b>${Html.esc(e.id)}</b> ${Html.esc(e.title)}<div>${this.st(k)}</div></div>`).join('')}<div class="sc-wa">${day ? Html.plural((day.agenda || []).length, 'task') : 'Nothing planned'}</div></button>`;
+        return `<button class="sc-wd${s === this.today ? ' today' : ''}${s === this.sel ? ' sel' : ''}" data-date="${s}"><h4>${Day.wd(s)}<b>${Day.short(s).slice(4)}</b></h4>${list.map(({ p, e, k }) => `<div class="sc-wc"><small>${this.pl(e)}${Html.esc(p.time || '')} · ${Html.esc(e.grp ? p.where || '' : 'Profile')}</small><b>${Html.esc(e.id)}</b> ${Html.esc(e.title)}<div>${this.st(k)}</div></div>`).join('')}<div class="sc-wa">${day ? Html.plural((day.agenda || []).length, 'task') : 'Nothing planned'}</div></button>`;
       }).join('')}</div>`;
     }
 
@@ -1262,7 +1261,7 @@ ${this.upcoming()}${this.history()}`;
       const s = this.sel, day = this.by.get(s), rel = s === this.today ? '<span class="sc-pill now">Today</span>' : `<span class="sc-pill">${s < this.today ? 'Past' : 'Upcoming'}</span>`;
       const hd = `<div class="sc-day-hd"><div class="px-eyebrow">${Day.wd(s)} ${rel}</div><h3>${Html.esc(Html.date(s))}</h3></div>`;
       if (!day) return `${hd}<div class="sc-empty">Nothing planned for this day. Ask your AI to plan the week.</div>`;
-      const agenda = (Array.isArray(day.agenda) ? day.agenda : []).map((a, i) => `<li><label><input type="checkbox" data-tick="${s}-${i}"${this.ticks[`${s}-${i}`] ? ' checked' : ''}><span>${this.s.text.inline(a).replace(/\b([GSROD]\d\d)\b/g, '<b>$1</b>')}</span></label></li>`).join('');
+      const agenda = Html.arr(day.agenda).map((a, i) => `<li><label><input type="checkbox" data-tick="${s}-${i}"${this.ticks[`${s}-${i}`] ? ' checked' : ''}><span>${this.s.text.inline(a).replace(/\b([GSROD]\d\d)\b/g, '<b>$1</b>')}</span></label></li>`).join('');
       return `${hd}<ul class="sc-posts">${this.posts(day).map(({ p, e, k }) => `<li class="sc-post"><span class="sc-time">${Html.esc(p.time || '')}</span><div><div class="sc-where"><span>${this.s.text.inline(p.where || '')}</span><span class="sc-tag">${e.grp ? 'Group' : 'Profile'}</span></div>${this.s.link(e)}${this.st(k)} <span class="px-muted">· ${Html.esc(e.kind)}</span></div></li>`).join('')}</ul>
 <div class="sc-agenda"><h4>${s === this.today ? 'Today’s list' : 'That day’s list'}</h4><ul>${agenda}</ul></div><div class="sc-day-ft"><a href="social-tracker.html">Log results on the tracker</a><a href="social-scripts.html">DM scripts</a></div>`;
     }
@@ -1309,7 +1308,7 @@ ${this.upcoming()}${this.history()}`;
     }
   }
 
-  /** Prospecting tracker (social-tracker-design.html): weekly goal and funnel, totals, where calls come from, and the post log. */
+  // Prospecting tracker (social-tracker-design.html): weekly goal and funnel, totals, where calls come from, and the post log.
   class TrackerView {
     constructor(social, data, today) {
       this.s = social;
@@ -1330,7 +1329,7 @@ ${f('appointmentsPerWeek', 'Appointments per week', 'Booked calls you want', thi
 <div class="tr-gr"><h2 class="tr-h3">What that takes each week</h2><div data-funnel>${this.funnel()}</div><div class="tr-goal-ft">Tell your AI your numbers and it saves them in <code>data/sm-tracker.js</code>.</div></div></section>
 <dl class="tr-kpis" data-kpis>${this.kpis()}</dl>
 <section class="px-sec"><div class="sc-sec-hd"><h2 class="px-h2">Where appointments come from</h2><span class="px-muted">Totals update as you fill in the log.</span></div><div class="tr-split" data-split>${this.split()}</div></section>
-<section class="px-sec"><div class="sc-sec-hd"><h2 class="px-h2">Post log</h2><span class="px-muted">Fill in a row after each post. Blank rows are for printing.</span></div><div class="px-panel"><table class="tr-log" data-log>${this.log()}</table></div></section>`;
+<section class="px-sec"><div class="sc-sec-hd"><h2 class="px-h2">Post log</h2><span class="px-muted">Fill in a row after each post. Blank rows are for printing.</span></div><div class="px-panel px-tw"><table class="tr-log" data-log>${this.log()}</table></div></section>`;
     }
 
     goal() { return ['appointmentsPerWeek', 'replyRate', 'bookingRate', 'showRate'].map((k) => this.num(this.g[k])); }
@@ -1362,8 +1361,8 @@ ${f('appointmentsPerWeek', 'Appointments per week', 'Booked calls you want', thi
 
     log() {
       const C = SOCIAL.counts.map((c, i) => [c[0], ['Comments', 'Friend req.', 'DMs', 'Booked'][i] || c[1]]), weeks = [...new Set(this.rows.map((r) => Day.monday(String(r.date || this.today))))];
-      const cell = (r, i, c) => { const v = this.num(r[c[0]]); return `<td class="n" data-l="${c[1]}"><input class="tr-c${v !== null ? ' set' : ''}" type="number" min="0" inputmode="numeric" aria-label="${c[1]} for ${Html.esc(r.e.id)}" data-r="${i}" data-c="${c[0]}" value="${v === null ? '' : v}" placeholder="·"></td>`; };
-      const tot = (list) => this.sum(list).map((x, i) => `<td class="n" data-l="${C[i][1]}">${x}</td>`).join('');
+      const cell = (r, i, c) => { const v = this.num(r[c[0]]); return `<td class="n"><input class="tr-c${v !== null ? ' set' : ''}" type="number" min="0" inputmode="numeric" aria-label="${c[1]} for ${Html.esc(r.e.id)}" data-r="${i}" data-c="${c[0]}" value="${v === null ? '' : v}" placeholder="·"></td>`; };
+      const tot = (list) => this.sum(list).map((x, i) => `<td class="n">${x}</td>`).join('');
       let h = `<thead><tr><th>Date</th><th>Where</th><th>Post</th>${C.map((c) => `<th class="n">${c[1]}</th>`).join('')}</tr></thead><tbody>`;
       weeks.forEach((w) => {
         const list = this.rows.map((r, i) => [r, i]).filter(([r]) => Day.monday(String(r.date || this.today)) === w);
@@ -1372,7 +1371,7 @@ ${f('appointmentsPerWeek', 'Appointments per week', 'Booked calls you want', thi
         h += `<tr class="sub"><td class="lbl" colspan="3">Week total</td>${tot(list.map(([r]) => r))}</tr>`;
       });
       const blanks = Math.min(this.num(this.t.blankRows) || 0, 40);
-      if (blanks) h += `<tr class="bl-hd"><td colspan="7">Extra rows · write in posts you add</td></tr>${'<tr class="bl"><td></td><td></td><td></td>'.concat(C.map((c) => `<td class="n" data-l="${c[1]}"></td>`).join(''), '</tr>').repeat(blanks)}`;
+      if (blanks) h += `<tr class="bl-hd"><td colspan="7">Extra rows · write in posts you add</td></tr>${'<tr class="bl"><td></td><td></td><td></td>'.concat(C.map((c) => `<td class="n"></td>`).join(''), '</tr>').repeat(blanks)}`;
       return `${h}</tbody><tfoot><tr><td class="lbl" colspan="3">All posts</td>${tot(this.rows)}</tr></tfoot>`;
     }
 
@@ -1386,13 +1385,13 @@ ${f('appointmentsPerWeek', 'Appointments per week', 'Booked calls you want', thi
     }
   }
 
-  /** Email pages: each email as a card with its subject lines, body, call to action and a Copy button. */
+  // Email pages: each email as a card with its subject lines, body, call to action and a Copy button.
   class EmailRenderer {
     constructor(r) { this.r = r; this.text = r.text; }
 
     render(pageId, data) {
-      const emails = (Array.isArray(data.emails) ? data.emails : []).filter((e) => e && typeof e === 'object');
-      const before = (Array.isArray(data.beforePublish) ? data.beforePublish : []).map((x) => String(x || '').trim()).filter(Boolean);
+      const emails = Html.arr(data.emails).filter((e) => e && typeof e === 'object');
+      const before = Html.arr(data.beforePublish).map((x) => String(x || '').trim()).filter(Boolean);
       return `${emails.length ? `<section class="px-sec"><div class="px-sec-hd"><h2 class="px-h2">${pageId === 'em-drip' ? 'The drip sequence' : 'Broadcast emails'}</h2></div>${emails.map((e) => this.card(pageId, e)).join('')}</section>` : ''}${before.length ? `<section class="px-sec"><div class="px-sec-hd"><h2 class="px-h2">Before you publish</h2></div><div class="px-panel px-blk"><ul class="px-li">${before.map((i) => `<li><p>${this.text.inline(i)}</p></li>`).join('')}</ul></div></section>` : ''}`;
     }
 
@@ -1400,7 +1399,7 @@ ${f('appointmentsPerWeek', 'Appointments per week', 'Booked calls you want', thi
       const drip = pageId === 'em-drip', id = Html.esc(e.id || '');
       const rows = [['Subject', e.subject], ['Other subjects', Array.isArray(e.altSubjects) ? e.altSubjects.join(' · ') : ''], ['Preview', e.preview]].concat(drip ? [] : [['When', e.when], ['Purpose', e.purpose]])
         .filter((x) => String(x[1] || '').trim()).map((x) => `<div><dt>${x[0]}</dt><dd>${this.text.inline(x[1])}</dd></div>`).join('');
-      return `<article class="px-panel sp-post" id="${id}"><div class="sp-hd"><h3>${Html.esc(drip ? `Day ${e.day} · ${e.stage || ''}` : `${e.type || ''} · ${e.title || ''}`)}</h3>${Html.badge(e.flag)}<button class="px-btn sm" type="button" data-copy="#b-${id}">${Html.icon('copy')}Copy</button></div>
+      return `<article class="px-panel sp-post" id="${id}"><div class="sp-hd"><h3>${Html.esc(drip ? `Day ${e.day} · ${e.stage || ''}` : `${e.type || ''} · ${e.title || ''}`)}</h3>${Html.badge(e.flag)}<button class="px-btn sm" data-copy="#b-${id}">${Html.icon('copy')}Copy</button></div>
 <dl class="px-fl">${rows}</dl><div class="sp-txt" id="b-${id}">${this.text.paragraphs(e.body || '')}</div>${e.cta ? `<p class="sp-meta"><span><b>Call to action</b> ${this.text.inline(e.cta)}</span></p>` : ''}${this.r.quotes.sources(e.quoteRefs, pageId)}</article>`;
     }
   }
@@ -1763,7 +1762,7 @@ ${inner}
 </div>`;
     }
 
-    /** Ready mode: the owner's own guarantee from business.js when the copy left only a placeholder. */
+    // Ready mode: the owner's own guarantee from business.js when the copy left only a placeholder.
     guaranteeSection(guarantee) {
       const g = this.obj(guarantee);
       if (!this.ready || this.paragraphs(g.paragraphs) || !this.biz.get('guarantee')) return g;
@@ -1842,7 +1841,7 @@ ${this.bodyFlow(data)}
   }
 
 
-  /** Page behaviour bound after render: drawer (+ #menu, scrim, Esc), segmented filters, Copy, Mark as read, toast, plan repaint. */
+  // Page behaviour bound after render: drawer (+ #menu, scrim, Esc), segmented filters, Copy, Mark as read, toast, plan repaint.
   class SiteUi {
     constructor(doc, win, layout) { this.doc = doc; this.win = win; this.layout = layout; this.timer = 0; }
 
@@ -1853,7 +1852,7 @@ ${this.bodyFlow(data)}
       clearTimeout(this.timer); this.timer = setTimeout(() => t.classList.remove('on'), 1800);
     }
 
-    /** Copies text (clipboard API, else a hidden textarea) and confirms on the button and in the toast. */
+    // Copies text (clipboard API, else a hidden textarea) and confirms on the button and in the toast.
     copy(text, btn) {
       const done = () => {
         if (btn) { const o = btn.innerHTML; btn.innerHTML = '✓ Copied'; setTimeout(() => { btn.innerHTML = o; }, 1400); }
@@ -1878,7 +1877,7 @@ ${this.bodyFlow(data)}
       if (this.win.location && this.win.location.hash === '#menu') set(true);
     }
 
-    /** Segmented controls with a sliding pill; data-target filters [data-k] items; a "pick" event carries the value. */
+    // Segmented controls with a sliding pill; data-target filters [data-k] items; a "pick" event carries the value.
     seg(seg) {
       const pill = this.doc.createElement('i'), btns = [...seg.querySelectorAll('button')];
       seg.prepend(pill);
@@ -1926,7 +1925,7 @@ ${this.bodyFlow(data)}
     }
   }
 
-  /** The copy sheet: Full/Short switch, live word count and spoken time, and slot highlighting. */
+  // The copy sheet: Full/Short switch, live word count and spoken time, and slot highlighting.
   class CopySheet {
     constructor(root) { this.root = root; }
 
@@ -1964,12 +1963,12 @@ ${this.bodyFlow(data)}
       this.ui = new SiteUi(doc, root, this.layout);
     }
 
-    /** What a registered view gets: new ViewClass(context).render() returns the page body HTML; view.mount(appEl) runs after it is in the page. */
+    // What a registered view gets: new ViewClass(context).render() returns the page body HTML; view.mount(appEl) runs after it is in the page.
     context(pageId) {
       return { pageId, page: this.store.pageMeta(pageId), store: this.store, data: this.store.getPage(pageId), business: this.store.businessInfo(), html: Html, layout: this.layout, kit: root.EmpathySiteKit, plan: this.plan, ui: this.ui, doc: this.doc };
     }
 
-    /** Returns the full HTML for one page; used by mount() and by scripts/validate.mjs. */
+    // Returns the full HTML for one page; used by mount() and by scripts/validate.mjs.
     render(pageId) {
       const View = this.store.views.get(pageId), L = this.layout;
       this.view = View ? new View(this.context(pageId)) : null;
@@ -2007,7 +2006,7 @@ ${this.bodyFlow(data)}
       return files.filter((src) => src && !have.has(src));
     }
 
-    /** Loads scripts in order; a missing file (an older site, an optional plan file) settles like a loaded one. */
+    // Loads scripts in order; a missing file (an older site, an optional plan file) settles like a loaded one.
     loadFiles(files, done) {
       const list = this.missing(files);
       let left = list.length;
