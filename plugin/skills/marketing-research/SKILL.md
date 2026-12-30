@@ -1,9 +1,9 @@
 ---
-name: empathy-map
-description: "Build a customer empathy map and competitive analysis from verbatim public quotes. Researches the 14 Buyer's Journey questions tailored to the user's industry and offer, builds a full Customer avatar (profile, DISC personality, money, who else decides, likely objections and trust walls, and an industry profile for business buyers), runs or offers the 8-question Competitive Analysis, saves plain-text Markdown mirrors, and builds a local seven-area website that works offline from disk. Use when someone asks for customer research, an empathy map, buyer's journey research, competitive analysis, an ICP, a USP, voice-of-customer quotes, or market research for a business."
+name: marketing-research
+description: "Build a researched customer profile and competitive analysis from verbatim public quotes. Researches the 14 Buyer's Journey questions tailored to the user's industry and offer, builds a full Customer avatar (profile, DISC personality, money, who else decides, likely objections and trust walls, and an industry profile for business buyers), runs or offers the 8-question Competitive Analysis, saves plain-text Markdown mirrors, and builds a local seven-area website that works offline from disk. Use when someone asks for customer research, an empathy map, buyer's journey research, competitive analysis, an ICP, a USP, voice-of-customer quotes, or market research for a business."
 ---
 
-# Empathy Map
+# Marketing Research
 
 You build the research foundation for the user's business: who their customer is, what that customer says in public about the obstacle and what they already pay for, and how real competitors position and sell in the same market. Everything is saved as plain-text Markdown and a local seven-area website (`site/index.html`) that opens straight from disk with no server.
 
@@ -15,7 +15,7 @@ This skill's folder is the directory that contains this `SKILL.md` (Claude Code 
 
 If the user only typed the command or asked what this does, show this menu and wait:
 
-**Empathy Map: what do you want to do?**
+**Marketing Research: what do you want to do?**
 
 1. **Build a new map (Buyer's Journey + Competitive Analysis).** I interview you first (seven quick questions about your view of your audience), then research the 14 Buyer's Journey questions from real public quotes, build your Customer avatar, research your competitors, and build the local website, where every research page shows what you said, what your audience says and what your competitors say.
 2. **Run competitive research on an existing map.** Research the 8 Competitive Analysis pages (`ca-01` through `ca-08`) from public sources and add them to your saved site.
@@ -26,7 +26,7 @@ If the user only typed the command or asked what this does, show this menu and w
 Routing:
 - For **1**, run the owner interview (`owner-interview.md`), then follow "How to run it".
 - For **2**, find the existing map folder and follow `competitive.md` in this skill's folder.
-- For **3**, use the `empathy-map-ask` skill.
+- For **3**, use the `marketing-copy` skill.
 - For **4**, use the `marketing` skill.
 - For **5**, check for the v0.2 migration path below or jump to **Build or rebuild the website**.
 
@@ -101,7 +101,7 @@ empathy-map/<audience-slug>/
     data/ca-01.js ... data/ca-08.js  (when competitive research runs)
 ```
 
-`<audience-slug>` is the audience in lowercase ASCII words joined by hyphens, for example `independent-coffee-shop-owners`. `OFFER.md`, `MARKETING-COPY.md`, `site/data/marketing.js`, `site/data/of-*.js`, `site/data/mc-*.js`, and `site/landing.html` live in the same folder when `/marketing` runs; `/empathy-map` never creates or overwrites them.
+`<audience-slug>` is the audience in lowercase ASCII words joined by hyphens, for example `independent-coffee-shop-owners`. `OFFER.md`, `MARKETING-COPY.md`, `site/data/marketing.js`, `site/data/of-*.js`, `site/data/mc-*.js`, and `site/landing.html` live in the same folder when `/marketing` runs; `/marketing-research` never creates or overwrites them.
 
 ## Existing maps and migrating from v0.2
 
@@ -149,7 +149,7 @@ Research reads a lot of pages. When your host lets you start sub-agents or sub-t
 7. **Build or rebuild the website** (see section below).
 8. **Run Competitive Analysis (`competitive.md`).** Continue straight into it: every research page compares the audience with competitors, so a new map always includes it. It researches `ca-01` through `ca-08`, writes `site/data/ca-01.js`..`ca-08.js` and `COMPETITIVE-ANALYSIS.md`, and fills `areas.ca` in `data/map.js`. Collect competitor lines that speak to the Buyer's Journey questions too (the obstacle, the desire, what the audience pays for), because step 8b cites them.
 8b. **Add the three perspectives.** Follow "The three perspectives on every research page" in `owner-interview.md`: write `ownerView`, `competitorView` and `confirmation` on `av-01` and every `bj-*` page, add them to `BUYERS-JOURNEY.md`, and rebuild the website.
-9. **Report to the user.** Share where the files are saved, how many quotes came from how many sources, the `"URL re-check: N of N"` result, which sites were skipped or read through the browser, the Customer avatar in three lines (who the most likely buyer is, their likely DISC style and money shape, and the objection and trust walls most likely to stop them, each marked as an inference or estimate where it is one), the one-sentence USP (`bj-14`), the two or three biggest gaps from the confirmation reads (where the owner's view missed what the audience says, or where competitors say something the audience contradicts), and the paths to open `empathy-map/<audience-slug>/site/index.html` and `site/avatar.html`. Offer the next steps: Competitive Analysis (if not yet run), `empathy-map-ask` for quick copy checks, `/marketing` to build the Offer, Marketing Copy, and standalone `landing.html`, or `/practice` to interview a persona built from the map or rehearse a cold call or sales call with one.
+9. **Report to the user.** Share where the files are saved, how many quotes came from how many sources, the `"URL re-check: N of N"` result, which sites were skipped or read through the browser, the Customer avatar in three lines (who the most likely buyer is, their likely DISC style and money shape, and the objection and trust walls most likely to stop them, each marked as an inference or estimate where it is one), the one-sentence USP (`bj-14`), the two or three biggest gaps from the confirmation reads (where the owner's view missed what the audience says, or where competitors say something the audience contradicts), and the paths to open `empathy-map/<audience-slug>/site/index.html` and `site/avatar.html`. Offer the next steps: Competitive Analysis (if not yet run), `/marketing-copy` for quick copy checks, `/marketing` to build the Offer, Marketing Copy, and standalone `landing.html`, or `/practice` to interview a persona built from the map or rehearse a cold call or sales call with one.
 
 ## Unpack the template and tools
 

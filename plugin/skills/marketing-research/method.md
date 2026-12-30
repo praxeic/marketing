@@ -2,7 +2,7 @@
 
 Read this before starting Buyer's Journey research. It explains how every page is structured, what each of the 14 questions looks for, the required blocks enforced by the validator, how to verify every URL, and how to write both `site/data/*.js` and the plain-text Markdown mirrors (`BUYERS-JOURNEY.md` and `README.md`).
 
-It also covers the **Customer avatar** (`av-01`, see "The Customer avatar" below), which you build right after `bj-14` from the Buyer's Journey quotes plus a few targeted searches. For Competitive Analysis (`ca-01` through `ca-08`), read `competitive.md` in this skill's folder. For full JavaScript data-format details across all four areas, read `data-format.md`.
+It also covers the **Customer avatar** (`av-01`, see "The Customer avatar" below), which you build right after `bj-14` from the Buyer's Journey quotes plus a few targeted searches. For Competitive Analysis (`ca-01` through `ca-08`), read `competitive.md` in this skill's folder. For full JavaScript data-format details across every site area, read `data-format.md`.
 
 ## Core rule for every page
 
@@ -334,7 +334,7 @@ The three perspective headings appear once the map has an owner interview (`owne
 
 - **Customer avatar** (`site/avatar.html`, first section of `BUYERS-JOURNEY.md`): <the av-01 statement>
 - **Buyer's Journey** (`BUYERS-JOURNEY.md`): <areas.bj>
-- **Competitive Analysis** (`COMPETITIVE-ANALYSIS.md`): <areas.ca or "Not built yet — run competitive research via /empathy-map">
+- **Competitive Analysis** (`COMPETITIVE-ANALYSIS.md`): <areas.ca or "Not built yet — run competitive research via /marketing-research">
 - **Offer & Marketing Copy** (`OFFER.md`, `MARKETING-COPY.md`): built with `/marketing`
 
 ## Buyer's Journey at a glance

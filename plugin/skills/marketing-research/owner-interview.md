@@ -1,10 +1,10 @@
 # The owner interview and the three perspectives
 
-The single rule for how `/empathy-map` and `/marketing` start a new map, and for the three perspectives every research page shows. `/practice` and `/empathy-map-ask` read the saved answers. There is no quick mode: no map is built, and no Offer or Marketing Copy is written, without the research.
+The single rule for how `/marketing-research` and `/marketing` start a new map, and for the three perspectives every research page shows. `/practice` and `/marketing-copy` read the saved answers. There is no quick mode: no map is built, and no Offer or Marketing Copy is written, without the research.
 
 ## When to run it
 
-Run the interview when the user starts `/marketing` or `/empathy-map` (menu option 1) and no research exists yet: no `empathy-map/*/site/data/bj-01.js`. Skip it when `site/data/owner.js` already exists for that map; reuse those answers. When an existing map has research but no `site/data/owner.js`, offer the interview once ("so every page can show what you said next to what your audience and competitors say"), then add the three perspectives to its pages.
+Run the interview when the user starts `/marketing` or `/marketing-research` (menu option 1) and no research exists yet: no `empathy-map/*/site/data/bj-01.js`. Skip it when `site/data/owner.js` already exists for that map; reuse those answers. When an existing map has research but no `site/data/owner.js`, offer the interview once ("so every page can show what you said next to what your audience and competitors say"), then add the three perspectives to its pages.
 
 ## The opening (say it as written)
 
