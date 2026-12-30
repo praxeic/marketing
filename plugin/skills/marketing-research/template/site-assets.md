@@ -1077,6 +1077,11 @@ File: assets/site.js
       return m.business || m.audience || o.audience || o.business || 'Empathy map';
     }
 
+    homeTitle() {
+      const name = this.store.businessInfo().get('name');
+      return name ? `${name} Audience` : 'Your Audience';
+    }
+
     navAreaFor(pageId) {
       const area = AREAS.find((item) => item.pages.includes(pageId));
       return area ? area.id : AREAS[0].id;
@@ -1150,8 +1155,9 @@ File: assets/site.js
   }
 
   class PageRenderer {
-    constructor(store) {
+    constructor(store, layout) {
       this.store = store;
+      this.layout = layout;
       this.text = new TextRenderer(store);
       this.quotes = new QuoteRenderer(store);
       this.blocks = new BlockRenderer(store, this.text);
@@ -1248,6 +1254,7 @@ File: assets/site.js
       const business = o.business || m.business || '';
       const industry = o.industry || m.industry || '';
       const offer = o.offer || m.offer || '';
+      const audience = o.audience || m.audience || business || 'Empathy map';
       const pills = [];
       if (business) pills.push(`<span><b>Business</b> ${Html.esc(business)}</span>`);
       if (industry) pills.push(`<span><b>Industry</b> ${Html.esc(industry)}</span>`);
@@ -1289,7 +1296,8 @@ File: assets/site.js
 
       return `<section class="hero">
   <div class="kicker">Overview</div>
-  <h1>${Html.esc(o.audience || m.audience || business || 'Empathy map')}</h1>
+  <h1>${Html.esc(this.layout.homeTitle())}</h1>
+  <p class="page-question">${Html.esc(audience)}</p>
   ${o.intro ? `<p class="lead">${this.text.inline(o.intro)}</p>` : ''}
   <div class="stats">${pills.join('')}</div>
 </section>
@@ -2334,7 +2342,7 @@ ${this.bodyFlow(data)}
 
     /** Returns the full HTML for one page; used by mount() and by scripts/validate.mjs. */
     render(pageId) {
-      const body = new PageRenderer(this.store).render(pageId);
+      const body = new PageRenderer(this.store, this.layout).render(pageId);
       return `${this.layout.header(pageId)}${this.layout.menuBar()}${this.layout.nav(pageId)}<div class="nav-overlay" data-nav-close></div><div class="site-content"><main class="wrap">${body}${this.layout.pager(pageId)}</main>${this.layout.footer()}</div>`;
     }
 
@@ -2344,7 +2352,9 @@ ${this.bodyFlow(data)}
       const app = this.doc.getElementById('app');
       app.innerHTML = this.render(pageId);
       const page = PAGES.find((p) => p.id === pageId);
-      this.doc.title = `${page && page.id !== 'overview' ? page.title + ' · ' : ''}${this.layout.title()} · Empathy map`;
+      this.doc.title = page && page.id === 'overview'
+        ? this.layout.homeTitle()
+        : `${page && page.id !== 'overview' ? page.title + ' · ' : ''}${this.layout.title()} · Empathy map`;
       new NavDrawer(this.doc, root).bind();
       const hash = (root.location && root.location.hash || '').slice(1);
       const target = hash && this.doc.getElementById(decodeURIComponent(hash));

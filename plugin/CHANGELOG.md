@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Research homepage.** Show the client's business name followed by “Audience” in the overview heading and browser tab title; keep the audience description as the subtitle.
+
 ## 0.8.0 — 2026-12-30
 
 - **Email area.** Added a method overview, five-email drip sequence, and six broadcast types, with quote-backed copy rules, placeholders, a Markdown mirror, and validation. The welcome sequence now lives in the drip.
