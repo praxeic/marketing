@@ -340,7 +340,7 @@ static marks(v) { return T.esc(v).replace(/\*([^*]+)\*/g, '<span>$1</span>').rep
 static a(v) { return Array.isArray(v) ? v : []; }
 static iso(d) { return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); }
 static day(iso) { return new Date(iso + 'T12:00:00'); }
-static f(iso, o) { return /^\d{4}-\d\d-\d\d$/.test(iso || '') ? T.day(iso).toLocaleDateString('en-US', o || { month: 'short', day: 'numeric' }) : ''; }
+static f(iso, o) { return /^\d{4}-\d\d-\d\d$/.test(iso || '') && !isNaN(T.day(iso)) ? T.day(iso).toLocaleDateString('en-US', o || { month: 'short', day: 'numeric' }) : ''; }
 static long(iso) { return T.f(iso, { weekday: 'long', month: 'short', day: 'numeric' }); }
 static wd(iso) { return T.f(iso, { weekday: 'long' }); }
 static W = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' ');
@@ -367,7 +367,7 @@ count(date, i, v) { this.put(date, i.id + '#n', Math.max(0, Math.min(i.max, v | 
 class DailyPlan {
 static KIND = { 'sm-group-posts': 'Group post', 'sm-profile-posts': 'Profile post' };
 constructor(cal, strategy, counters, today) {
-this.days = T.a(cal && cal.calendar).filter((d) => d && /^\d{4}-\d\d-\d\d$/.test(d.date)).sort((a, b) => (a.date < b.date ? -1 : 1));
+this.days = T.a(cal && cal.calendar).filter((d) => d && /^\d{4}-\d\d-\d\d$/.test(d.date) && !isNaN(T.day(d.date))).sort((a, b) => (a.date < b.date ? -1 : 1));
 this.counters = T.a(counters).filter((c) => c && c.id && +c.max > 0).map((c) => ({ id: String(c.id), t: String(c.t || ''), min: +c.min || 0, max: +c.max, why: String(c.why || ''), talk: /conversation|message|\bdm/i.test(c.id + ' ' + c.t) }));
 const rh = T.a(strategy && strategy.blocks).find((b) => b && /rhythm/i.test(b.heading || ''));
 this.rhythm = T.a(rh && rh.items).map((i) => String((i && i.text) || ''));
@@ -576,7 +576,6 @@ return `<section class="ir-f" id="ir-${i + 1}"><div class="ir-f-hd"><span class=
 ${cell('You vs. them', y[1] ? `<span class="px-tag ${ReportView.TAG[y[0]] || 'plain'}">${T.esc(y[1])}</span>` : '', T.marks(y[2]))}${cell('Competitors', c[0] ? `<span class="px-tag plain">${T.esc(c[0])}</span>` : '', T.esc(c[1]))}${cell('How your offer answers it', '', T.esc(p.usp))}</div>
 <div class="ir-do"><b>Do this</b>${T.a(p.do).map((d) => `<a class="px-chip" href="${this.href(d[1])}">${T.esc(d[0])}</a>`).join('')}${p.page ? `<a class="px-chip" href="${this.href(p.page)}">See the research</a>` : ''}</div></section>`;
 }
-bind() { const b = this.q('[data-print]'); if (b) b.onclick = () => this.win.print(); }
 }
 /** The implementation plan: progress ring, phase rail, All / To do / Done filter and ticked steps. */
 class ImplementationPlanView extends HomeView {

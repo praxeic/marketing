@@ -8,57 +8,77 @@ The site template ships only the HTML shells and `assets/` (`site.js` and `site.
 
 The redesigned site adds **PLAN** first to the existing seven top-menu areas. Its report and implementation plan have optional data files; the daily page reads the plan counters and existing social strategy/calendar. Special research request areas, when registered, appear after RESEARCH. `index.html` (`id: "overview"`) stays the home page, backed by `data/map.js` and `data/marketing.js`; it also shows the practice-customer card from `data/practice-customer.js` when present. The Business page (`business.html`, `id: "business"`, backed by shared `data/business.js`) and the Offer pages are in Website. A missing redesign data file is an ordinary older-site fallback, never a broken page.
 
-| Navigation area | Page ID | HTML shell | Data file | Built by |
-|---|---|---|---|---|
-| Shared data | owner interview | none | `data/owner.js` | Both commands (`owner-interview.md`) |
-| Research | `overview` | `index.html` | `data/map.js`, `data/marketing.js` | Both commands |
-| Research | `av-01` | `avatar.html` | `data/av-01.js` | `/marketing-research` |
-| Research | `bj-01` | `bj-01-audience.html` | `data/bj-01.js` | `/marketing-research` |
-| Research | `bj-02` | `bj-02-surface-desire.html` | `data/bj-02.js` | `/marketing-research` |
-| Research | `bj-03` | `bj-03-who-they-become.html` | `data/bj-03.js` | `/marketing-research` |
-| Research | `bj-04` | `bj-04-transformation.html` | `data/bj-04.js` | `/marketing-research` |
-| Research | `bj-05` | `bj-05-obstacle.html` | `data/bj-05.js` | `/marketing-research` |
-| Research | `bj-06` | `bj-06-stuck.html` | `data/bj-06.js` | `/marketing-research` |
-| Research | `bj-07` | `bj-07-urgency.html` | `data/bj-07.js` | `/marketing-research` |
-| Research | `bj-08` | `bj-08-cost-of-inaction.html` | `data/bj-08.js` | `/marketing-research` |
-| Research | `bj-09` | `bj-09-spend.html` | `data/bj-09.js` | `/marketing-research` |
-| Research | `bj-10` | `bj-10-loves.html` | `data/bj-10.js` | `/marketing-research` |
-| Research | `bj-11` | `bj-11-hates.html` | `data/bj-11.js` | `/marketing-research` |
-| Research | `bj-12` | `bj-12-market-gap.html` | `data/bj-12.js` | `/marketing-research` |
-| Research | `bj-13` | `bj-13-actually-want.html` | `data/bj-13.js` | `/marketing-research` |
-| Research | `bj-14` | `bj-14-usp.html` | `data/bj-14.js` | `/marketing-research` |
-| Research | `ca-01` | `ca-01-competitors.html` | `data/ca-01.js` | `/marketing-research` |
-| Research | `ca-02` | `ca-02-social.html` | `data/ca-02.js` | `/marketing-research` |
-| Research | `ca-03` | `ca-03-hooks.html` | `data/ca-03.js` | `/marketing-research` |
-| Research | `ca-04` | `ca-04-ad-words.html` | `data/ca-04.js` | `/marketing-research` |
-| Research | `ca-05` | `ca-05-offers.html` | `data/ca-05.js` | `/marketing-research` |
-| Research | `ca-06` | `ca-06-funnels.html` | `data/ca-06.js` | `/marketing-research` |
-| Research | `ca-07` | `ca-07-media.html` | `data/ca-07.js` | `/marketing-research` |
-| Research | `ca-08` | `ca-08-channels.html` | `data/ca-08.js` | `/marketing-research` |
-| Plan | `implementation-report` | `implementation-report.html` | `data/implementation-report.js` | Both commands (research report) |
-| Plan | `implementation-plan` | `implementation-plan.html` | `data/implementation-plan.js` | `/marketing` |
-| Plan | `daily` | `daily.html` | derived from `sm-calendar`, `sm-strategy`, and plan counters | `/marketing` |
-| Home card | `practice-customer` | `index.html` card | `data/practice-customer.js` | `/marketing` |
-| General | `mc-mission` | `copy-mission.html` | `data/mc-mission.js` | `/marketing` |
-| General | `mc-story` | `copy-story.html` | `data/mc-story.js` | `/marketing` |
-| General | `mc-pitch` | `copy-pitch.html` | `data/mc-pitch.js` | `/marketing` |
-| General | `mc-journey` | `copy-journey.html` | `data/mc-journey.js` | `/marketing` |
-| General | `mc-cta` | `copy-cta.html` | `data/mc-cta.js` | `/marketing` |
-| Social Media | `sm-strategy`, `sm-places`, `sm-group-posts`, `sm-profile-posts`, `sm-scripts`, `sm-calendar`, `sm-tracker` | `social-strategy.html` .. `social-tracker.html` | `data/sm-*.js` | `/marketing` (shapes in `../marketing/social.md`) |
-| Social Media | `mc-posts` | `copy-posts.html` | `data/mc-posts.js` | `/marketing` |
-| Website | `website-overview` | `website.html` | — | Template |
-| Website | `mc-landing` | `copy-landing.html` | `data/mc-landing.js` | `/marketing` |
-| Website | `business` | `business.html` | `data/business.js` | Both commands (`owner-interview.md`, "The business details") |
-| Website | `of-01` | `offer-01-statement.html` | `data/of-01.js` | `/marketing` |
-| Website | `of-02` | `offer-02-building-blocks.html` | `data/of-02.js` | `/marketing` |
-| Website | `of-03` | `offer-03-offer-drop.html` | `data/of-03.js` | `/marketing` |
-| Website | `website-homepage` | `homepage.html` | — | Template placeholder |
-| Email · Overview | `em-overview` | `email-overview.html` | `data/em-overview.js` | `/marketing` |
-| Email · Drip sequence | `em-drip` | `drip-emails.html` | `data/em-drip.js` | `/marketing` |
-| Email · Broadcasts | `em-broadcasts` | `broadcast-emails.html` | `data/em-broadcasts.js` | `/marketing` |
-| Ads | `mc-story-ads` | `copy-story-ads.html` | `data/mc-story-ads.js` | `/marketing` |
-| Funnel | `funnel-placeholder` | `funnel.html` | — | Template placeholder |
+**Routes** (shell paths are relative to `site/`; data-backed page IDs use `data/<id>.js` unless noted):
 
+- **Shared (owner interview; both commands)**:
+  - `data/owner.js` (no shell).
+
+- **Research (`/marketing-research`)**:
+  - `overview` → `index.html`.
+  - `av-01` → `avatar.html`.
+  - `bj-01` → `bj-01-audience.html`.
+  - `bj-02` → `bj-02-surface-desire.html`.
+  - `bj-03` → `bj-03-who-they-become.html`.
+  - `bj-04` → `bj-04-transformation.html`.
+  - `bj-05` → `bj-05-obstacle.html`.
+  - `bj-06` → `bj-06-stuck.html`.
+  - `bj-07` → `bj-07-urgency.html`.
+  - `bj-08` → `bj-08-cost-of-inaction.html`.
+  - `bj-09` → `bj-09-spend.html`.
+  - `bj-10` → `bj-10-loves.html`.
+  - `bj-11` → `bj-11-hates.html`.
+  - `bj-12` → `bj-12-market-gap.html`.
+  - `bj-13` → `bj-13-actually-want.html`.
+  - `bj-14` → `bj-14-usp.html`.
+  - `ca-01` → `ca-01-competitors.html`.
+  - `ca-02` → `ca-02-social.html`.
+  - `ca-03` → `ca-03-hooks.html`.
+  - `ca-04` → `ca-04-ad-words.html`.
+  - `ca-05` → `ca-05-offers.html`.
+  - `ca-06` → `ca-06-funnels.html`.
+  - `ca-07` → `ca-07-media.html`.
+  - `ca-08` → `ca-08-channels.html`.
+
+- **Plan (`/marketing`; report may also be built by `/marketing-research`)**:
+  - `implementation-report` → `implementation-report.html`.
+  - `implementation-plan` → `implementation-plan.html`.
+  - `daily` → `daily.html`.
+
+- **Home card (`/marketing`)**:
+  - `practice-customer` → `index.html` card.
+
+- **General (`/marketing`)**:
+  - `mc-mission` → `copy-mission.html`.
+  - `mc-story` → `copy-story.html`.
+  - `mc-pitch` → `copy-pitch.html`.
+  - `mc-journey` → `copy-journey.html`.
+  - `mc-cta` → `copy-cta.html`.
+
+- **Social Media (`/marketing`; shapes in `../marketing/social.md`)**:
+  - `sm-strategy`, `sm-places`, `sm-group-posts`, `sm-profile-posts`, `sm-scripts`, `sm-calendar`, `sm-tracker` → `social-strategy.html` .. `social-tracker.html`.
+  - `mc-posts` → `copy-posts.html`.
+
+- **Website (`/marketing`, except template-only pages)**:
+  - `website-overview` → `website.html`.
+  - `mc-landing` → `copy-landing.html`.
+  - `business` → `business.html`.
+  - `of-01` → `offer-01-statement.html`.
+  - `of-02` → `offer-02-building-blocks.html`.
+  - `of-03` → `offer-03-offer-drop.html`.
+  - `website-homepage` → `homepage.html`.
+
+- **Email (`/marketing`; shapes in `../marketing/email.md`)**:
+  - `em-overview` → `email-overview.html`.
+  - `em-drip` → `drip-emails.html`.
+  - `em-broadcasts` → `broadcast-emails.html`.
+
+- **Ads (`/marketing`)**:
+  - `mc-story-ads` → `copy-story-ads.html`.
+
+- **Funnel (template)**:
+  - `funnel-placeholder` → `funnel.html`.
+
+Exceptions: `overview` uses `data/map.js` and `data/marketing.js`; `daily` is derived from the calendar, strategy and plan counters; template-only pages have no data file. The owner interview and optional research-request registry are shared data, not page data.
 There is no separate All quotes page. Every shell loads only `assets/site.js`; `site.js` then adds `data/map.js`, `data/marketing.js`, `data/owner.js`, `data/business.js`, the optional `data/requests.js`, and each registered page's data script before it renders. A missing optional registry means no special areas. A missing page data file just shows "Not built yet". An older shell that still lists data files works the same way: `site.js` adds only the missing ones.
 
 ### Special research request registry
@@ -215,29 +235,28 @@ Field notes:
 
 ## Optional Plan and practice data
 
-All three files below use `EmpathyMap.page({...})`. Each is optional: old sites keep rendering; when one is absent, the matching page/card shows a friendly `/marketing` fallback. Dates are `YYYY-MM-DD`; owner-facing text contains no internal page IDs or research jargon.
+All files are optional `EmpathyMap.page({...})` registrations. A missing file uses the friendly page/card fallback; it must not break an older site. Store only evidence-backed, owner-facing text; structural IDs are not prose. Dates use `YYYY-MM-DD`.
 
 ### `data/implementation-report.js`
 
 ```js
 EmpathyMap.page({
   "id": "implementation-report", "built": "YYYY-MM-DD",
-  "thesis": { "t": "Short report title", "d": "Evidence-based summary" },
+  "thesis": { "t": "Stop selling time saved. Sell the *Monday answer*.", "lede": "Paragraph", "insight": "Coffee shop owners find out *too late* that the shop stopped paying them.", "sub": "One sentence" },
   "priorities": [{
-    "t": "Priority", "s": "Short category", "str": 1,
-    "why": "Why it matters", "q": ["Full verbatim quote", "Exact author", "bj-05 Q01"],
-    "you": ["partial", "Partly matches", "Owner-facing explanation from confirmation.owner"],
-    "comp": ["Open gap", "What ca-* research shows competitors miss"],
-    "usp": "Offer answer derived from bj-14", "page": "bj-05",
-    "do": [["Owner-facing asset label", "sm-group-posts"]]
+    "t": "Priority", "s": "Short subtitle", "str": 1, "why": "Plain reason, no Why-it-is-first prefix",
+    "q": ["Full verbatim buyer/prospect quote", "Exact author", "bj-05 Q01"],
+    "you": ["partial", "Partly matches", "Plain explanation; ~~only these words~~ are struck through"],
+    "comp": ["Gap label", "Research-backed competitor gap"], "usp": "Offer answer from bj-14",
+    "page": "bj-05", "do": [["Owner-facing asset label", "sm-group-posts"]]
   }],
-  "right": [{ "t": "What you got right", "d": "Evidence-based explanation" }],
-  "stop": [{ "t": "What to stop leading with", "d": "Evidence-based explanation" }],
-  "proof": "Unconfirmed proof or offer terms, marked for confirmation"
+  "right": [["Title", "Evidence-backed explanation"]],
+  "stop": [["Title", "Evidence-backed explanation"]],
+  "proof": "Unconfirmed proof or terms, stated plainly"
 });
 ```
 
-`str` is an evidence score from 1–5. `q` is the whole research quote, exact author, and exact quote ref; no excerpts or reconstructed quotes. Its normalized text and source fingerprint must match that research quote. `you[0]` maps `confirmation.owner.verdict` (`match` → `ok`, `partial` → `partial`, `miss` → `bad`; `not-said` → `partial` with a clear label). `comp` comes from `ca-*`, `usp` from `bj-14`, and `page` is the research page. Every `do[][1]` is an existing page id; its label is plain owner-facing language. `right` and `stop` entries use `{t,d}`; `proof` is a string.
+Unlike the shared plain-text rule above, the Plan renderer intentionally supports `*highlight*` in `thesis.t`/`thesis.insight` and `~~strike-through~~` in `you[2]`; do not use other markup. Use five ranked priorities from the full research. `q` must be an unchanged quote, author, and ref whose fingerprint matches that same `bj-*`/`ca-*` research quote. Derive `you[0]` from `confirmation.owner.verdict` (`match` → `ok`, `partial` → `partial`, `miss` → `bad`; `not-said` → `partial` with a clear label). Keep `why` unprefixed, `you[2]` plain text (use `~~words~~` for strike-through), `comp` grounded in `ca-*`, `usp` grounded in `bj-14`, and `page` a research page. Every `do[][1]` is a registered page ID. Do not store report totals or quote/competitor counts; the page derives them from research.
 
 ### `data/implementation-plan.js`
 
@@ -245,15 +264,12 @@ EmpathyMap.page({
 EmpathyMap.page({
   "id": "implementation-plan", "built": "YYYY-MM-DD", "today": "YYYY-MM-DD",
   "phases": [{ "id": "week-one", "t": "Week 1", "d": "Date range", "goal": "Phase goal",
-    "steps": [{ "id": "step-one", "t": "Action", "why": "Why it matters",
-      "a": "sm-group-posts", "x": "Group posts", "m": 15, "d": "" }] }],
-  "daily": { "counters": [
-    { "id": "friend-requests", "t": "Friend requests", "min": 0, "max": 100, "why": "Daily target from sm-strategy Rhythm" }
-  ] }
+    "steps": [{ "id": "step-one", "t": "Action", "why": "Why it matters", "a": "sm-group-posts", "x": "Group posts", "m": 15, "d": "" }] }],
+  "daily": { "counters": [{ "id": "friend-requests", "t": "Friend requests", "min": 0, "max": 100, "why": "Target from sm-strategy Rhythm" }] }
 });
 ```
 
-Use three phases. Each step links `a` to a page that exists in this site, gives the owner-facing asset label in `x`, a positive minutes estimate in `m`, and either its `doneOn` date in `d` or `""`. Seed a completed date only from existing recorded progress, never from a mockup. Counter bounds come from the `sm-strategy` Rhythm block; for example, friend requests are 0–100 and conversations 10–20, always by hand.
+Generate three phases and about 18 one-time steps. Each `a` is a registered asset-page ID; `overview` links to the home practice card. `m` is a positive minutes estimate and step `d` is a recorded `doneOn` date or `""`; never seed completion from a mockup. Do not store a read time: the page computes it. Counter `id`, `t`, `min`, `max`, and `why` come from the `sm-strategy` Rhythm block; `min: 0` means tick-only, otherwise the count completes at `min`. Keep IDs stable: `px-day` stores the owner’s counts by counter ID, as an overlay rather than a rewrite of this file. Keep friend requests at up to 100 and conversations at 10–20, done by hand.
 
 ### `data/practice-customer.js`
 
@@ -262,17 +278,13 @@ EmpathyMap.page({
   "id": "practice-customer", "built": "YYYY-MM-DD",
   "persona": { "name": "Maya", "role": "Owner-facing role", "situation": "Research-grounded situation",
     "quote": ["Full verbatim buyer quote", "Exact author", "bj-05 Q01"] },
-  "lines": [
-    ["Exact copy line", "First booster post", "sm-group-posts"],
-    ["Exact copy line", "Conversation opener", "sm-scripts"],
-    ["Exact copy line", "Elevator pitch", "mc-pitch"]
-  ]
+  "lines": [["Exact copy", "First booster post", "sm-group-posts"], ["Exact copy", "Conversation opener", "sm-scripts"], ["Exact copy", "Elevator pitch", "mc-pitch"]]
 });
 ```
 
-`persona.name` is an invented first name; `situation` is grounded in the map. The quote must fingerprint-match a buyer/prospect quote and its author/ref. `lines` has exactly three strings copied from the cited generated page data (a group booster, DM opener, and elevator pitch); every `lines[][2]` must be an existing page id. `/practice-customer` may reuse this card as its persona seed.
+Use an invented first name, research-grounded situation, and one fingerprint-matching buyer/prospect quote. `lines` contains exactly three owner-copy strings copied verbatim from their cited page data: the first group booster, DM opener, and elevator pitch. `/practice-customer` can reuse the saved persona card.
 
-`/marketing-research` writes or refreshes only the report after the owner interview and enough `bj-*`/`ca-*` research exist to support all fields. It does not build the implementation plan or practice card, which require the generated marketing kit. `/marketing` writes all three missing files after building the kit; refresh existing files only on an explicit refresh request and save a `.bak` first. After writing, parse-check each new file and verify quote refs, page links, and practice-line source text.
+`/marketing-research` writes or refreshes only the report after enough verified research exists. `/marketing` writes missing report, plan, and practice files after the kit exists; refresh existing files only on explicit request and after a `.bak`. Parse-check the files and verify quote fingerprints, registry links, and practice-line sources.
 
 ### The three perspectives (`av-01` and `bj-*`)
 

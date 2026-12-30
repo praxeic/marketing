@@ -4598,7 +4598,7 @@ class GeneratedPlanChecks {
   }
 
   pageReference(label, id, pageIds) {
-    this.report.check(this.nonEmpty(id) && pageIds.has(id), `${label}: page id "${id}" does not exist`);
+    this.report.check(this.nonEmpty(id) && pageIds.has(id), `${label}: page id "${id}" is not registered in the site page registry`);
   }
 
   quote(label, value, quoteIndex) {
@@ -4640,6 +4640,18 @@ class GeneratedPlanChecks {
     if (typeof value !== 'string') return;
     const hit = GeneratedPlanChecks.INTERNAL_COPY_ID.exec(value);
     this.report.check(!hit, `${label}: owner-facing text must not include internal id "${hit && hit[0]}"`);
+    this.report.check(!/<\/?[a-z][^>]*>/i.test(value), `${label}: owner-facing text must not contain HTML tags`);
+  }
+
+  noReportMeta(label, value) {
+    if (typeof value !== 'string') return;
+    const count = '(?:\\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty)';
+    const pattern = new RegExp(`\\b${count}\\s+(?:(?:owner|buyer|customer|competitor|rival)\\s+)?quotes?\\b|\\b${count}\\s+(?:competitors?|rivals?)\\b|\\b${count}\\s+of\\s+${count}\\s+(?:matched|matches|match)\\b`, 'i');
+    this.report.check(!pattern.test(value), `${label}: report totals/counts are derived by the page and must not be stored`);
+  }
+
+  verbatimText(value) {
+    return String(value == null ? '' : value).normalize('NFC').replace(/\s+/g, ' ').trim();
   }
 
   checkPlan(label, data, pages, quoteIndex, statedText, pageIds) {
@@ -4648,6 +4660,7 @@ class GeneratedPlanChecks {
     if (!r.check(Boolean(data && data.id === 'implementation-plan'), `${prefix}.js must register id "implementation-plan"`)) return;
     r.check(this.date(data.built), `${prefix}.built must be YYYY-MM-DD`);
     r.check(this.date(data.today), `${prefix}.today must be YYYY-MM-DD`);
+    for (const key of ['read', 'readTime', 'readMinutes']) r.check(!Object.prototype.hasOwnProperty.call(data, key), `${prefix}.${key} is computed and must not be stored`);
     const stepIds = new Set();
     if (r.check(Array.isArray(data.phases) && data.phases.length === 3, `${prefix}.phases must contain the three plan phases`)) {
       const phaseIds = new Set();
@@ -4658,6 +4671,7 @@ class GeneratedPlanChecks {
         r.check(this.nonEmpty(phase.id) && !phaseIds.has(phase.id), `${where}.id must be non-empty and unique`);
         phaseIds.add(phase.id);
         for (const key of ['t', 'd', 'goal']) r.check(this.nonEmpty(phase[key]), `${where}.${key} must be non-empty`);
+        for (const key of ['t', 'd', 'goal']) this.plainCopy(`${where}.${key}`, phase[key]);
         r.check(Array.isArray(phase.steps) && phase.steps.length > 0, `${where}.steps must be a non-empty array`);
         for (const [stepIndex, step] of (Array.isArray(phase.steps) ? phase.steps : []).entries()) {
           const stepLabel = `${where}.steps[${stepIndex}]`;
@@ -4682,7 +4696,9 @@ class GeneratedPlanChecks {
         counterIds.add(counter.id);
         r.check(this.nonEmpty(counter.t) && this.nonEmpty(counter.why), `${where}.t and why must be non-empty`);
         r.check(Number.isFinite(counter.min) && counter.min >= 0, `${where}.min must be a non-negative number`);
-        r.check(Number.isFinite(counter.max) && counter.max >= counter.min, `${where}.max must be a number at least min`);
+        r.check(Number.isFinite(counter.max) && counter.max > 0 && counter.max >= counter.min, `${where}.max must be a positive number at least min`);
+        this.plainCopy(`${where}.t`, counter.t);
+        this.plainCopy(`${where}.why`, counter.why);
       });
     }
     for (const phase of Array.isArray(data.phases) ? data.phases : []) {
@@ -4700,44 +4716,67 @@ class GeneratedPlanChecks {
     const prefix = `${label}: implementation-report`;
     if (!r.check(Boolean(data && data.id === 'implementation-report'), `${prefix}.js must register id "implementation-report"`)) return;
     r.check(this.date(data.built), `${prefix}.built must be YYYY-MM-DD`);
-    r.check(Boolean(data.thesis && this.nonEmpty(data.thesis.t) && this.nonEmpty(data.thesis.d)), `${prefix}.thesis must have non-empty t and d text`);
+    const thesis = data.thesis;
+    r.check(Boolean(thesis && ['t', 'lede', 'insight', 'sub'].every((key) => this.nonEmpty(thesis[key]))), `${prefix}.thesis must have non-empty t, lede, insight, and sub text`);
+    for (const key of ['t', 'lede', 'insight', 'sub']) {
+      this.plainCopy(`${prefix}.thesis.${key}`, thesis && thesis[key]);
+      this.noReportMeta(`${prefix}.thesis.${key}`, thesis && thesis[key]);
+    }
     if (r.check(Array.isArray(data.priorities) && data.priorities.length === 5, `${prefix}.priorities must contain five ranked items`)) {
       data.priorities.forEach((priority, index) => {
         const where = `${prefix}.priorities[${index}]`;
         r.check(Boolean(priority && typeof priority === 'object'), `${where} must be an object`);
         if (!priority || typeof priority !== 'object') return;
         for (const key of ['t', 's', 'why', 'usp']) r.check(this.nonEmpty(priority[key]), `${where}.${key} must be non-empty`);
+        r.check(!/^why(?: it['’]s| this is)\s+(?:first|second|third|fourth|fifth)\s*:/i.test(String(priority.why || '')), `${where}.why must not include a "Why it's first:" label`);
         r.check(Number.isInteger(priority.str) && priority.str >= 1 && priority.str <= 5, `${where}.str must be an evidence score from 1 to 5`);
         this.quote(`${where}.q`, priority.q, quoteIndex);
-        r.check(Array.isArray(priority.you) && priority.you.length === 3 && ['ok', 'partial', 'bad'].includes(priority.you[0]) && this.nonEmpty(priority.you[1]) && this.nonEmpty(priority.you[2]), `${where}.you must be [verdict, label, owner-facing explanation]`);
+        r.check(Array.isArray(priority.you) && priority.you.length === 3 && ['ok', 'partial', 'bad'].includes(priority.you[0]) && this.nonEmpty(priority.you[1]) && this.nonEmpty(priority.you[2]), `${where}.you must be [ok|partial|bad, label, plain text]`);
         r.check(Array.isArray(priority.comp) && priority.comp.length === 2 && this.nonEmpty(priority.comp[0]) && this.nonEmpty(priority.comp[1]), `${where}.comp must be [label, competitor gap]`);
         this.pageReference(`${where}.page`, priority.page, pageIds);
+        const researchPage = typeof priority.page === 'string' && /^(?:bj|ca)-\d{2}$/.test(priority.page) && Boolean(pages && pages[priority.page]);
+        r.check(researchPage, `${where}.page must be an existing bj-* or ca-* research page`);
+        const ownerVerdict = researchPage && pages[priority.page].confirmation && pages[priority.page].confirmation.owner && pages[priority.page].confirmation.owner.verdict;
+        const verdicts = { match: 'ok', partial: 'partial', miss: 'bad', 'not-said': 'partial' };
+        r.check(Boolean(ownerVerdict && verdicts[ownerVerdict] === (Array.isArray(priority.you) ? priority.you[0] : null)), `${where}.you[0] must match the saved confirmation.owner verdict`);
         r.check(Array.isArray(priority.do) && priority.do.length > 0, `${where}.do must contain at least one [label, pageId] link`);
         for (const [linkIndex, link] of (Array.isArray(priority.do) ? priority.do : []).entries()) {
           const linkLabel = `${where}.do[${linkIndex}]`;
           r.check(Array.isArray(link) && link.length === 2 && this.nonEmpty(link[0]), `${linkLabel} must be [owner-facing label, pageId]`);
           if (Array.isArray(link) && link.length === 2) this.pageReference(`${linkLabel}[1]`, link[1], pageIds);
         }
+        for (const key of ['t', 's', 'why', 'usp']) {
+          this.plainCopy(`${where}.${key}`, priority[key]);
+          this.noReportMeta(`${where}.${key}`, priority[key]);
+        }
+        if (Array.isArray(priority.you)) for (const key of [1, 2]) {
+          this.plainCopy(`${where}.you[${key}]`, priority.you[key]);
+          this.noReportMeta(`${where}.you[${key}]`, priority.you[key]);
+        }
+        if (Array.isArray(priority.comp)) for (const key of [0, 1]) {
+          this.plainCopy(`${where}.comp[${key}]`, priority.comp[key]);
+          this.noReportMeta(`${where}.comp[${key}]`, priority.comp[key]);
+        }
+        for (const [j, link] of (Array.isArray(priority.do) ? priority.do : []).entries()) {
+          this.plainCopy(`${where}.do[${j}][0]`, Array.isArray(link) ? link[0] : null);
+          this.noReportMeta(`${where}.do[${j}][0]`, Array.isArray(link) ? link[0] : null);
+        }
       });
     }
     for (const key of ['right', 'stop']) {
       r.check(Array.isArray(data[key]) && data[key].length > 0, `${prefix}.${key} must be a non-empty array`);
       for (const [index, item] of (Array.isArray(data[key]) ? data[key] : []).entries()) {
-        r.check(Boolean(item && this.nonEmpty(item.t) && this.nonEmpty(item.d)), `${prefix}.${key}[${index}] must have non-empty t and d text`);
+        const where = `${prefix}.${key}[${index}]`;
+        r.check(Array.isArray(item) && item.length === 2 && this.nonEmpty(item[0]) && this.nonEmpty(item[1]), `${where} must be [title, text]`);
+        if (Array.isArray(item)) for (const [i, value] of item.entries()) {
+          this.plainCopy(`${where}[${i}]`, value);
+          this.noReportMeta(`${where}[${i}]`, value);
+        }
       }
     }
-    r.check(this.nonEmpty(data.proof), `${prefix}.proof must be non-empty`);
-    for (const key of ['t', 'd']) this.plainCopy(`${prefix}.thesis.${key}`, data.thesis && data.thesis[key]);
-    for (const [index, priority] of (Array.isArray(data.priorities) ? data.priorities : []).entries()) {
-      for (const key of ['t', 's', 'why', 'usp']) this.plainCopy(`${prefix}.priorities[${index}].${key}`, priority && priority[key]);
-      for (const key of [1, 2]) this.plainCopy(`${prefix}.priorities[${index}].you[${key}]`, priority && Array.isArray(priority.you) ? priority.you[key] : null);
-      for (const key of [0, 1]) this.plainCopy(`${prefix}.priorities[${index}].comp[${key}]`, priority && Array.isArray(priority.comp) ? priority.comp[key] : null);
-      for (const [j, link] of (Array.isArray(priority && priority.do) ? priority.do : []).entries()) this.plainCopy(`${prefix}.priorities[${index}].do[${j}][0]`, Array.isArray(link) ? link[0] : null);
-    }
-    for (const key of ['right', 'stop']) for (const [index, item] of (Array.isArray(data[key]) ? data[key] : []).entries()) {
-      this.plainCopy(`${prefix}.${key}[${index}].t`, item && item.t);
-      this.plainCopy(`${prefix}.${key}[${index}].d`, item && item.d);
-    }
+    r.check(this.nonEmpty(data.proof), `${prefix}.proof must be a non-empty plain string`);
+    this.plainCopy(`${prefix}.proof`, data.proof);
+    this.noReportMeta(`${prefix}.proof`, data.proof);
     this.auditText(prefix, data, quoteIndex, statedText);
     this.commitmentChecks.checkPage(prefix, 'generated', { proofText: data.proof }, statedText);
   }
@@ -4759,8 +4798,8 @@ class GeneratedPlanChecks {
         if (!Array.isArray(line) || line.length !== 3) return;
         this.pageReference(`${where}[2]`, line[2], pageIds);
         const source = pages && pages[line[2]];
-        const sourceText = this.textValues(source).map((item) => QuoteFingerprint.normalizeText(item.text)).join('\n');
-        r.check(Boolean(source && sourceText.includes(QuoteFingerprint.normalizeText(line[0]))), `${where}[0] must appear verbatim in the cited page data (${line[2]})`);
+        const sourceText = this.textValues(source).map((item) => this.verbatimText(item.text)).join('\n');
+        r.check(Boolean(source && sourceText.includes(this.verbatimText(line[0]))), `${where}[0] must appear verbatim in the cited page data (${line[2]})`);
         this.plainCopy(`${where}[0]`, line[0]);
         this.plainCopy(`${where}[1]`, line[1]);
       });

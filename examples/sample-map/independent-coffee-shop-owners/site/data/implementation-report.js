@@ -2,8 +2,10 @@ EmpathyMap.page({
   "id": "implementation-report",
   "built": "2026-12-30",
   "thesis": {
-    "t": "Put the money question first",
-    "d": "The owner interview named time and software. Buyer research points to thin margins and finding out too late whether the shop can pay its owner. Start there, then follow the strongest evidence."
+    "t": "Stop selling time saved. Sell the *Monday answer*.",
+    "lede": "Buyer research points to thin margins and late warning—not just time spent on the books. The five priorities below turn that evidence into what to say first, what to improve, and what to leave out.",
+    "insight": "Coffee shop owners find out *too late* that the shop stopped paying them.",
+    "sub": "Use the evidence to put the weekly money question ahead of a broad time-saving message."
   },
   "priorities": [
     {
@@ -19,13 +21,13 @@ EmpathyMap.page({
       "you": [
         "partial",
         "Partly matches",
-        "You named time and the wrong software; the audience names thin margins and finding out too late. Time is real, but the obstacle they talk about is money."
+        "You named ~~time~~ and the wrong software; buyers name thin margins and finding out too late. Time is real, but the obstacle they describe is money."
       ],
       "comp": [
         "Open space",
         "Competitors talk about delayed numbers, manual work and food-cost visibility while leaving the owner’s own pay largely out of the story."
       ],
-      "usp": "Weekly Shop Check reads the POS and payroll tools an independent coffee shop already uses to deliver one plain-words weekly check—telling the owner if the shop is healthy and can pay them, without making them become their own bookkeeper.",
+      "usp": "For a one-shop owner, Weekly Shop Check turns existing sales and payroll records into one plain-language weekly answer about the shop and the owner’s pay—without another evening of bookkeeping.",
       "page": "bj-05",
       "do": [
         [
@@ -61,7 +63,7 @@ EmpathyMap.page({
         "Mixed",
         "Competitor offers center restaurant groups and back-office systems; the research leaves room for a plain weekly answer for a single shop."
       ],
-      "usp": "Weekly Shop Check reads the POS and payroll tools an independent coffee shop already uses to deliver one plain-words weekly check—telling the owner if the shop is healthy and can pay them, without making them become their own bookkeeper.",
+      "usp": "For a one-shop owner, Weekly Shop Check turns existing sales and payroll records into one plain-language weekly answer about the shop and the owner’s pay—without another evening of bookkeeping.",
       "page": "bj-12",
       "do": [
         [
@@ -97,7 +99,7 @@ EmpathyMap.page({
         "Underused",
         "Competitor messages lean on margins and operational efficiency; the owner-pay angle appears much less often."
       ],
-      "usp": "Weekly Shop Check reads the POS and payroll tools an independent coffee shop already uses to deliver one plain-words weekly check—telling the owner if the shop is healthy and can pay them, without making them become their own bookkeeper.",
+      "usp": "For a one-shop owner, Weekly Shop Check turns existing sales and payroll records into one plain-language weekly answer about the shop and the owner’s pay—without another evening of bookkeeping.",
       "page": "bj-07",
       "do": [
         [
@@ -133,7 +135,7 @@ EmpathyMap.page({
         "Different fit",
         "The competitors mostly lead with restaurant-group systems and demo-led sales, not a small shop owner’s everyday question."
       ],
-      "usp": "Weekly Shop Check reads the POS and payroll tools an independent coffee shop already uses to deliver one plain-words weekly check—telling the owner if the shop is healthy and can pay them, without making them become their own bookkeeper.",
+      "usp": "For a one-shop owner, Weekly Shop Check turns existing sales and payroll records into one plain-language weekly answer about the shop and the owner’s pay—without another evening of bookkeeping.",
       "page": "bj-11",
       "do": [
         [
@@ -169,7 +171,7 @@ EmpathyMap.page({
         "Broader opening",
         "Competitor positioning often centers restaurant groups; the research also includes independent owners with long-running shops."
       ],
-      "usp": "Weekly Shop Check reads the POS and payroll tools an independent coffee shop already uses to deliver one plain-words weekly check—telling the owner if the shop is healthy and can pay them, without making them become their own bookkeeper.",
+      "usp": "For a one-shop owner, Weekly Shop Check turns existing sales and payroll records into one plain-language weekly answer about the shop and the owner’s pay—without another evening of bookkeeping.",
       "page": "bj-01",
       "do": [
         [
@@ -184,32 +186,32 @@ EmpathyMap.page({
     }
   ],
   "right": [
-    {
-      "t": "The gap is real",
-      "d": "Sales tools, payroll and year-end accounting each cover a piece; research points to a missing plain-words weekly answer for a single shop."
-    },
-    {
-      "t": "The owner’s pay matters",
-      "d": "Owners describe busy months that still leave them struggling to pay themselves."
-    },
-    {
-      "t": "The offer direction fits",
-      "d": "A weekly note built from the shop’s existing POS and payroll matches the gap found in the research."
-    }
+    [
+      "The gap is real",
+      "Sales tools, payroll and year-end accounting each cover a piece; research points to a missing plain-words weekly answer for a single shop."
+    ],
+    [
+      "The owner’s pay matters",
+      "Owners describe busy months that still leave them struggling to pay themselves."
+    ],
+    [
+      "The offer direction fits",
+      "A weekly note built from the shop’s existing POS and payroll matches the gap found in the research."
+    ]
   ],
   "stop": [
-    {
-      "t": "Leading with time saved",
-      "d": "Time is part of the burden, but buyer research points first to thin margins and delayed warning."
-    },
-    {
-      "t": "Leading with dashboards",
-      "d": "Some owners say updates hide clear dollar amounts. Explain the answer in plain words instead."
-    },
-    {
-      "t": "Claiming results you cannot show",
-      "d": "No customer result is confirmed in this sample. Leave results out until there is real customer evidence."
-    }
+    [
+      "Leading with time saved",
+      "Time is part of the burden, but buyer research points first to thin margins and delayed warning."
+    ],
+    [
+      "Leading with dashboards",
+      "Some owners say updates hide clear dollar amounts. Explain the answer in plain words instead."
+    ],
+    [
+      "Claiming results you cannot show",
+      "No customer result is confirmed in this sample. Leave results out until there is real customer evidence."
+    ]
   ],
   "proof": "Real customer results are not verified. [Confirm before publishing: any stated price or refund terms] in Business details before using an offer."
 });
