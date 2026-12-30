@@ -320,15 +320,13 @@ I keep thinking about one line an owner wrote online.
 
 “I ate expired soup through January because no one bought it, and I couldn’t afford to throw it away.”
 
-Read that again slowly.
-
-That's someone who opened a shop because they loved it, then had to treat every leftover as money they couldn't lose.
+That's an owner treating every leftover as money they couldn't lose.
 
 Another owner put the feeling into words: “It’s a special type of purgatory to come to loathe your dream because it has taken your life.”
 
 I don't think either of them did anything wrong.
 
-January came, and nobody warned them how thin it would be.
+They knew winter would be slow. They didn't know how slow.
 
 The soup is the part that shows.
 
@@ -342,9 +340,9 @@ It just means January doesn't get to surprise you.
 
 If you've had your own soup moment, I'd like to hear it.
 
-Hit reply, and I'll keep it between us.
+Hit reply if you'd like to tell me about your own soup moment.
 
-**CTA:** Hit reply and tell me about your own soup moment. I'll keep it between us.
+**CTA:** Reply if you'd like to tell me about your own soup moment.
 
 **Sources:** bj-06 Q04, bj-06 Q02
 
@@ -374,7 +372,7 @@ Time is the one thing a small shop is shortest on, next to cash.
 
 One owner found out what waiting costs: “The little savings I had was quickly wiped out and I was forced to either get a loan (something I despised) or close my doors.”
 
-Their coffee wasn't the problem.
+Good coffee and a good spot still don't tell you whether last week paid you.
 
 Waiting to find out was.
 
@@ -494,7 +492,7 @@ If you'd still like the occasional note about whether your week paid you, reply 
 
 If not, you don't have to do anything.
 
-I'll take you off this list in a couple of weeks, and no hard feelings at all.
+I'll take you off this list, and no hard feelings at all.
 
 Either way, I hope the shop is busy and the line is paying you.
 
