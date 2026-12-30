@@ -26,6 +26,7 @@
   ];
 
   const AREAS = [
+    { id: 'plan', title: 'Plan', groups: [['Your plan', 'implementation-report implementation-plan daily']] },
     { id: 'research', title: 'Research', groups: [['', 'overview'], ['Customer', 'av-01 bj-01'], ['Empathy map', 'bj-02 bj-03 bj-04 bj-05 bj-06 bj-07 bj-08 bj-13'], ['Spending', 'bj-09 bj-10 bj-11'], ['Market gap & USP', 'bj-12 bj-14'], ['Competitors', 'ca-01 ca-02 ca-03 ca-04 ca-05 ca-06 ca-07 ca-08']] },
     { id: 'general', title: 'General', pages: 'mc-mission mc-story mc-pitch mc-journey mc-cta'.split(' ') },
     { id: 'social', title: 'Social Media', groups: [['Strategy', 'sm-strategy sm-places'], ['Posts', 'sm-group-posts sm-profile-posts mc-posts'], ['Conversations', 'sm-scripts'], ['Planning', 'sm-calendar sm-tracker']] },
@@ -53,6 +54,9 @@
 
   const PAGES = [
     { id: 'overview', area: '', file: 'index.html', dataFile: 'data/map.js', title: 'Overview', question: '' },
+    { id: 'implementation-report', area: 'plan', file: 'implementation-report.html', dataFile: 'data/implementation-report.js', title: 'Your focus report', question: 'What matters most, in order, and what to do about it.', optional: true },
+    { id: 'implementation-plan', area: 'plan', file: 'implementation-plan.html', dataFile: 'data/implementation-plan.js', title: 'Implementation plan', question: 'Every step, in order, each linked to the page it uses.', optional: true },
+    { id: 'daily', area: 'plan', file: 'daily.html', title: 'Daily marketing', question: 'What to do today, from your calendar and strategy.' },
     { id: 'av-01', area: 'av', file: 'avatar.html', dataFile: 'data/av-01.js', title: 'Customer avatar', question: 'Who exactly is this buyer: profile, personality, money, who else decides, and what stops them buying?' },
     { id: 'business', area: '', file: 'business.html', dataFile: 'data/business.js', title: 'Business', question: 'Who you are, how people reach you, and what you ask them to do.' },
     { id: 'bj-01', area: 'bj', file: 'bj-01-audience.html', dataFile: 'data/bj-01.js', title: 'Audience profile', question: 'Who are they: demographic, geographic, psychographic and financial?' },
@@ -135,6 +139,8 @@
   };
 
   const DATA_FILES = ['data/map.js', 'data/marketing.js', 'data/owner.js', 'data/business.js'];
+  // Optional plan data (0.10.0); older sites have none, and a missing file is not an error.
+  const PLAN_FILES = ['data/implementation-plan.js', 'data/implementation-report.js', 'data/practice-customer.js'];
 
   const BUSINESS_FIELDS = [
     { key: 'name', label: 'Business name' },
@@ -445,6 +451,45 @@
     }
   }
 
+  /** Page views that a later script (assets/plan.js) plugs in: EmpathyMap.views.register(pageId, ViewClass). */
+  class ViewRegistry {
+    constructor() { this.views = {}; }
+    register(pageId, ViewClass) { if (pageId && typeof ViewClass === 'function') this.views[String(pageId)] = ViewClass; }
+    get(pageId) { return this.views[String(pageId)] || null; }
+  }
+
+  /** The owner's plan: data/implementation-plan.js is the source of truth; ticks are a localStorage overlay (px-plan). */
+  class PlanState {
+    static KEY = 'px-plan';
+
+    constructor(data, storage) {
+      this.data = data && Array.isArray(data.phases) ? data : null;
+      this.storage = storage || null;
+      this.today = this.data && /^\d{4}-\d{2}-\d{2}$/.test(String(this.data.today || '')) ? this.data.today : new Date().toISOString().slice(0, 10);
+      this.steps = this.data ? this.data.phases.flatMap((ph) => (Array.isArray(ph.steps) ? ph.steps : []).filter((st) => st && st.id).map((st) => Object.assign({}, st, { ph }))) : [];
+      this.over = this.read();
+    }
+
+    read() {
+      try { const v = JSON.parse(this.storage && this.storage.getItem(PlanState.KEY) || '{}'); return v && typeof v === 'object' ? v : {}; } catch (e) { return {}; }
+    }
+
+    has() { return this.steps.length > 0; }
+    isDone(step) { return step.id in this.over ? Boolean(this.over[step.id]) : Boolean(step.d); }
+    doneOn(step) { return (step.id in this.over ? this.over[step.id] : step.d) || ''; }
+    count(list) { return (list || this.steps).filter((st) => this.isDone(st)).length; }
+    pct() { return this.steps.length ? Math.round((this.count() / this.steps.length) * 100) : 0; }
+    next() { return this.steps.find((st) => !this.isDone(st)) || null; }
+
+    set(id, value, doc) {
+      const step = this.steps.find((st) => st.id === id);
+      if (!step) return;
+      if (Boolean(value) === Boolean(step.d)) delete this.over[id]; else this.over[id] = value ? this.today : '';
+      try { if (this.storage) this.storage.setItem(PlanState.KEY, JSON.stringify(this.over)); } catch (e) { /* private mode: ticks last for this visit */ }
+      if (doc && doc.dispatchEvent && typeof CustomEvent === 'function') doc.dispatchEvent(new CustomEvent('px-plan'));
+    }
+  }
+
   class MapStore {
     constructor() {
       this.overviewData = {};
@@ -453,6 +498,7 @@
       this.businessData = {};
       this.pages = {};
       this.specialRequests = new SpecialRequests(AREAS, PAGES);
+      this.views = new ViewRegistry();
     }
 
     business(data) {
@@ -974,9 +1020,16 @@
       const page = this.store.pageMeta(id);
       if (page && page.placeholder) return this.placeholderPage(page);
       if (page && page.summary) return this.summaryPage(page);
+      if (page && page.area === 'plan') return this.planFallback(page);
       if (id === 'overview') return this.overview();
       if (id === 'business') return this.businessPage();
       return this.contentPage(id);
+    }
+
+    /** A Plan page with no plan view loaded (older site, or assets/plan.js missing). */
+    planFallback(page) {
+      return `<section class="hero"><div class="kicker">Plan</div><h1>${Html.esc(page.title)}</h1><p class="page-question">${Html.esc(page.question)}</p></section>
+<section class="card not-built"><p class="muted">Not built yet. Run <code>/marketing</code> to build your plan.</p></section>`;
     }
 
     placeholderPage(page) {
@@ -2149,9 +2202,20 @@ ${this.bodyFlow(data)}
       this.layout = new Layout(store);
     }
 
+    static storage() {
+      try { return root.localStorage || null; } catch (e) { return null; }
+    }
+
+    /** What a registered view gets: new ViewClass(context).render() returns the page body HTML; view.mount(appEl) runs after it is in the page. */
+    context(pageId) {
+      return { pageId, page: this.store.pageMeta(pageId), store: this.store, data: this.store.getPage(pageId), business: this.store.businessInfo(), html: Html, layout: this.layout, kit: root.EmpathySiteKit, plan: new PlanState(this.store.getPage('implementation-plan'), EmpathySite.storage()), doc: this.doc };
+    }
+
     /** Returns the full HTML for one page; used by mount() and by scripts/validate.mjs. */
     render(pageId) {
-      const body = new PageRenderer(this.store, this.layout).render(pageId);
+      const View = this.store.views.get(pageId);
+      this.view = View ? new View(this.context(pageId)) : null;
+      const body = this.view ? this.view.render() : new PageRenderer(this.store, this.layout).render(pageId);
       return `${this.layout.header(pageId)}${this.layout.menuBar()}${this.layout.nav(pageId)}<div class="nav-overlay" data-nav-close></div><div class="site-content"><main class="wrap">${body}${this.layout.pager(pageId)}</main>${this.layout.footer()}</div>`;
     }
 
@@ -2160,6 +2224,7 @@ ${this.bodyFlow(data)}
       const pageId = EmpathySite.resolvePageId(rawPageId);
       const app = this.doc.getElementById('app');
       app.innerHTML = this.render(pageId);
+      if (this.view && typeof this.view.mount === 'function') this.view.mount(app);
       const page = PAGES.find((p) => p.id === pageId);
       this.doc.title = page && page.id === 'overview'
         ? this.layout.homeTitle()
@@ -2208,7 +2273,7 @@ ${this.bodyFlow(data)}
     }
 
     load(done) {
-      this.loadFiles(DATA_FILES, () => this.loadRequests(() => {
+      this.loadFiles(DATA_FILES.concat(PLAN_FILES), () => this.loadRequests(() => {
         const pageFiles = PAGES.filter((page) => page.area).map((page) => page.dataFile);
         this.loadFiles(pageFiles, done);
       }));
@@ -2217,7 +2282,7 @@ ${this.bodyFlow(data)}
 
   const store = new MapStore();
   root.EmpathyMap = store;
-  root.EmpathySiteKit = { AREAS, DATA_AREAS, TOP_AREAS, PAGES, STAGES, VOICES, LIKELIHOODS, AVATAR_SECTIONS, POST_FORMATS, DATA_FILES, OWNER_KEYS, BUSINESS_FIELDS, BusinessInfo, SpecialRequests, PERSPECTIVE_AREAS, VERDICTS, CREDIT, SITE_LINKS, MapStore, EmpathySite, LandingPage, Html };
+  root.EmpathySiteKit = { AREAS, DATA_AREAS, TOP_AREAS, PAGES, STAGES, VOICES, LIKELIHOODS, AVATAR_SECTIONS, POST_FORMATS, DATA_FILES, PLAN_FILES, OWNER_KEYS, BUSINESS_FIELDS, BusinessInfo, PlanState, ViewRegistry, SpecialRequests, PERSPECTIVE_AREAS, VERDICTS, CREDIT, SITE_LINKS, MapStore, EmpathySite, LandingPage, Html };
   root.EmpathySiteKit.SOCIAL = SOCIAL;
   if (root.document && root.document.addEventListener) {
     root.document.addEventListener('DOMContentLoaded', () => new ShellScripts(root.document).load(() => new EmpathySite(store, root.document).mount()));
