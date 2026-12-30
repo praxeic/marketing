@@ -39,7 +39,7 @@ class Spec {
     { id: 'general', title: 'General', pages: ['mc-mission', 'mc-story', 'mc-pitch', 'mc-journey', 'mc-cta'], navHeading: 'GENERAL' },
     { id: 'social', title: 'Social Media', navHeading: 'SOCIAL MEDIA', groups: [['Strategy', ['sm-strategy', 'sm-places']], ['Posts', ['sm-group-posts', 'sm-profile-posts', 'mc-posts']], ['Conversations', ['sm-scripts']], ['Planning', ['sm-calendar', 'sm-tracker']]] },
     { id: 'website', title: 'Website', pages: ['website-overview', 'mc-landing', 'business', 'of-01', 'of-02', 'of-03', 'website-homepage'], navHeading: 'WEBSITE' },
-    { id: 'email', title: 'Email', pages: ['mc-emails', 'email-drip', 'email-broadcast'], navHeading: 'EMAIL' },
+    { id: 'email', title: 'Email', navHeading: 'EMAIL', groups: [['Overview', ['em-overview']], ['Drip sequence', ['em-drip']], ['Broadcasts', ['em-broadcasts']]] },
     { id: 'ads', title: 'Ads', pages: ['mc-story-ads'], navHeading: 'ADS' },
     { id: 'funnel', title: 'Funnel', pages: ['funnel-placeholder'], navHeading: 'FUNNEL' }
   ].map((a) => (a.groups ? { ...a, groups: a.groups.map(([title, pages]) => ({ title, pages })), pages: a.groups.flatMap((g) => g[1]) } : a));
@@ -81,7 +81,6 @@ class Spec {
     { id: 'mc-story-ads', area: 'copy', file: 'copy-story-ads.html', dataFile: 'data/mc-story-ads.js', title: 'Story ads funnel', question: 'Which story ads move them from cold to hot?' },
     { id: 'mc-landing', area: 'copy', file: 'copy-landing.html', dataFile: 'data/mc-landing.js', title: 'Sales page', question: 'How does the page turn a visitor into a lead?' },
     { id: 'mc-posts', area: 'copy', file: 'copy-posts.html', dataFile: 'data/mc-posts.js', title: 'A week of posts', question: 'What seven posts, one per format, speak to them?' },
-    { id: 'mc-emails', area: 'copy', file: 'copy-emails.html', dataFile: 'data/mc-emails.js', title: 'Welcome emails', question: 'How do we move a new contact from Problem Aware to Offer Aware?' },
     { id: 'sm-strategy', area: 'social', file: 'social-strategy.html', dataFile: 'data/sm-strategy.js', title: 'Social strategy', question: 'How do we turn organic social into booked appointments?' },
     { id: 'sm-places', area: 'social', file: 'social-places.html', dataFile: 'data/sm-places.js', title: 'Where to post', question: 'Where does this audience already gather, and what does each place allow?' },
     { id: 'sm-group-posts', area: 'social', file: 'social-group-posts.html', dataFile: 'data/sm-group-posts.js', title: 'Group posts', question: 'Which booster and value posts earn trust in the groups?' },
@@ -91,8 +90,9 @@ class Spec {
     { id: 'sm-tracker', area: 'social', file: 'social-tracker.html', dataFile: 'data/sm-tracker.js', title: 'Prospecting tracker', question: 'Which posts and places book appointments?' },
     { id: 'website-overview', area: '', file: 'website.html', title: 'Website', summary: 'Build a customer-facing website from your sales page and business details. A homepage is coming in a later update.' },
     { id: 'website-homepage', area: '', file: 'homepage.html', title: 'Homepage', placeholder: true },
-    { id: 'email-drip', area: '', file: 'drip-emails.html', title: 'Drip emails', placeholder: true },
-    { id: 'email-broadcast', area: '', file: 'broadcast-emails.html', title: 'Broadcast emails', placeholder: true },
+    { id: 'em-overview', area: 'email', file: 'email-overview.html', dataFile: 'data/em-overview.js', title: 'Email overview', question: 'How do the drip sequence and the broadcasts work together?' },
+    { id: 'em-drip', area: 'email', file: 'drip-emails.html', dataFile: 'data/em-drip.js', title: 'Drip sequence', question: 'Which 5 emails move a new subscriber from Problem Aware to Offer Aware?' },
+    { id: 'em-broadcasts', area: 'email', file: 'broadcast-emails.html', dataFile: 'data/em-broadcasts.js', title: 'Broadcasts', question: 'Which one-off emails keep the whole list warm and buying?' },
     { id: 'funnel-placeholder', area: '', file: 'funnel.html', title: 'Coming later', placeholder: true, placeholderText: 'Coming later' },
   ];
 
@@ -851,7 +851,7 @@ class ConfirmMarker {
 
 class TextAuditor {
   static INLINE_REF = /\(([a-z]{2}-[a-z0-9-]+)\s+(Q\d+)\)/g;
-  static BANNED = /(praxeic|\bsulla\b|ai\s+employee|utm_|free-ai-employee)/i;
+  static BANNED = new RegExp(`(praxeic|\\bsulla\\b|ai\\s+employee|utm_|free-ai-employee|${['fict', 'ional'].join('')})`, 'i');
   static STATS = [
     { name: 'percentage (%)', re: /%/ },
     { name: 'multiplier (Nx/N×)', re: /\b\d+(?:\.\d+)?[x×]\b/i },
@@ -3092,6 +3092,222 @@ class SocialChecks {
  * The owner interview (data/owner.js) and the three perspectives on every av-01 and bj-* page.
  * The owner's view is shown, never used as evidence; competitor lines are ca-* competitor quotes with a source URL and date.
  */
+/** The Email area: one method overview, five ordered drip emails, and six broadcast formats. */
+class EmailChecks {
+  static BROADCAST_TYPES = ['value', 'story', 'myth-buster', 'case-study', 'offer', 're-engagement'];
+  static EMAIL_FIELDS = ['subject', 'preview', 'body', 'cta'];
+  static PLACEHOLDER = /\[[^\[\]]+\]/g;
+
+  constructor(report, scanner, auditor) { this.report = report; this.scanner = scanner; this.auditor = auditor; }
+
+  nonEmpty(value) { return typeof value === 'string' && value.trim().length > 0; }
+  list(value) { return Array.isArray(value) ? value : []; }
+
+  static stageProblems(emails) {
+    const list = Array.isArray(emails) ? emails : [];
+    const stages = list.map((email) => Spec.STAGES.indexOf(email && email.stage));
+    const errors = [];
+    if (list.length && (!list[0] || list[0].stage !== 'Problem Aware')) errors.push('first drip email must be Problem Aware');
+    if (list.length && (!list[list.length - 1] || list[list.length - 1].stage !== 'Offer Aware')) errors.push('last drip email must be Offer Aware');
+    stages.forEach((stage, i) => {
+      if (stage < 0) errors.push(`email ${i + 1} has an invalid stage`);
+      if (i > 0 && stage >= 0 && stages[i - 1] >= 0 && stage < stages[i - 1]) errors.push(`email ${i + 1} moves backwards`);
+    });
+    return errors;
+  }
+
+  static dayProblems(emails) {
+    const list = Array.isArray(emails) ? emails : [];
+    const errors = [];
+    if (list.length && (!Number.isInteger(list[0] && list[0].day) || list[0].day !== 0)) errors.push('D1 day must be integer 0');
+    list.forEach((email, i) => {
+      if (!Number.isInteger(email && email.day)) errors.push(`email ${i + 1} day must be an integer`);
+      if (i > 0 && Number.isInteger(email && email.day) && Number.isInteger(list[i - 1] && list[i - 1].day) && email.day <= list[i - 1].day) errors.push(`email ${i + 1} day must be later than the prior email`);
+    });
+    return errors;
+  }
+
+  static voiceProblems(text, bodyText = text) {
+    const body = String(text || '');
+    const plain = ConfirmMarker.strip(body);
+    const issues = [];
+    if (PostChecks.DASH.test(body)) issues.push('contains an em dash or dash-used en dash');
+    if (PostChecks.AI_TELLS.test(plain)) issues.push('contains an AI-tell phrase');
+    if ((body.match(PostChecks.EMOJI) || []).length > 1) issues.push('contains more than one emoji');
+    if (new RegExp(PostChecks.HASHTAG.source).test(body)) issues.push('contains a hashtag');
+    if (PostChecks.STYLED.test(body)) issues.push('contains Unicode bold or italic letters');
+    if (TextAuditor.INLINE_REF.test(body)) issues.push('contains an inline quote id');
+    TextAuditor.INLINE_REF.lastIndex = 0;
+    ConfirmMarker.strip(bodyText).split(/\n\s*\n/).forEach((paragraph, i) => {
+      const sentences = paragraph.trim().match(PostChecks.SENTENCE_END) || [];
+      if (sentences.length > 2) issues.push(`paragraph ${i + 1} has more than two sentences`);
+    });
+    return issues;
+  }
+
+  run(prefix, id, data, context) {
+    const r = this.report;
+    const isOverview = id === 'em-overview';
+    r.check(data.source === (isOverview ? 'method' : 'derived'), `${prefix}: source must be "${isOverview ? 'method' : 'derived'}"`);
+    const booking = SocialRules.bookingLinks(data);
+    r.check(booking.length === 0, `${prefix}: no booking or scheduling links in EMAIL (found ${booking.join(', ')})`);
+    const businessBooking = context.business && context.business.get('bookingUrl');
+    r.check(!businessBooking || !JSON.stringify(data).includes(businessBooking), `${prefix}: must not include the business.js bookingUrl`);
+    if (isOverview) this.overview(prefix, data);
+    else if (id === 'em-drip') this.drip(prefix, data, context);
+    else this.broadcasts(prefix, data, context);
+    if (!isOverview) this.beforePublish(prefix, data);
+  }
+
+  overview(prefix, data) {
+    const blocks = this.list(data.blocks);
+    const types = blocks.map((block) => block && block.type);
+    this.report.check(JSON.stringify(types) === JSON.stringify(['steps', 'table', 'list']), `${prefix}: requires exactly one steps, one table and one list block, in that order`);
+    const steps = blocks.find((block) => block && block.type === 'steps');
+    const rhythm = blocks.find((block) => block && block.type === 'table');
+    const rules = blocks.find((block) => block && block.type === 'list');
+    this.report.check(Boolean(steps && steps.heading === 'How the two work together'), `${prefix}: steps block heading must be "How the two work together"`);
+    this.report.check(Boolean(rhythm && rhythm.heading === 'Sending rhythm' && JSON.stringify(rhythm.columns) === JSON.stringify(['When', 'What goes out', 'Why'])), `${prefix}: table block must be "Sending rhythm" with columns When | What goes out | Why`);
+    this.report.check(Boolean(rules && this.nonEmpty(rules.heading)), `${prefix}: list block must have a sending-rules heading`);
+  }
+
+  drip(prefix, data, context) {
+    const emails = this.list(data.emails);
+    this.report.check(emails.length === 5, `${prefix}: requires exactly 5 drip emails (found ${emails.length})`);
+    emails.forEach((email, i) => {
+      const expected = `D${i + 1}`;
+      this.report.check(email && email.id === expected, `${prefix}.emails[${i}]: id must be ${expected}`);
+    });
+    for (const problem of EmailChecks.dayProblems(emails)) this.report.check(false, `${prefix}.emails: ${problem}`);
+    for (const problem of EmailChecks.stageProblems(emails)) this.report.check(false, `${prefix}.emails: ${problem}`);
+    emails.forEach((email, i) => this.email(prefix, email, i, 'drip', context));
+  }
+
+  broadcasts(prefix, data, context) {
+    const emails = this.list(data.emails);
+    this.report.check(emails.length === 6, `${prefix}: requires exactly 6 broadcasts (found ${emails.length})`);
+    emails.forEach((email, i) => {
+      const expectedId = `B${i + 1}`;
+      const expectedType = EmailChecks.BROADCAST_TYPES[i];
+      this.report.check(email && email.id === expectedId, `${prefix}.emails[${i}]: id must be ${expectedId}`);
+      this.report.check(email && email.type === expectedType, `${prefix}.emails[${i}]: type must be ${expectedType}`);
+      for (const key of ['title', 'when', 'purpose']) this.report.check(this.nonEmpty(email && email[key]), `${prefix}.emails[${i}].${key} must be non-empty`);
+    });
+    emails.forEach((email, i) => this.email(prefix, email, i, 'broadcast', context));
+    const caseStudy = emails.find((email) => email && email.type === 'case-study');
+    if (caseStudy && !this.ownerHasResults(context.owner, context.business)) {
+      this.report.check(/\[Confirm before publishing:[^\]]+\]/.test(String(caseStudy.body || '')), `${prefix}.case-study: result lines need [Confirm before publishing: ...] markers until the owner provides results`);
+    } else if (caseStudy) {
+      this.report.check(caseStudy.flag === 'from your answers', `${prefix}.case-study: owner-provided results must use flag "from your answers"`);
+    }
+  }
+
+  ownerHasResults(owner, business) {
+    const facts = [];
+    const data = business && business.data;
+    if (data && typeof data === 'object') {
+      for (const [key, value] of Object.entries(data)) if (/result|outcome|proof|case/i.test(key) && this.nonEmpty(value)) facts.push(value);
+    }
+    if (owner && owner.keys instanceof Map) {
+      for (const [key, answer] of owner.keys) {
+        const text = String(answer && answer.answer || '');
+        if (/result|outcome|proof|case/i.test(key) || /\b(?:results?|outcomes?|saved|grew|increased|reduced|improved)\b/i.test(text)) facts.push(text);
+      }
+    }
+    return facts.some((fact) => this.nonEmpty(fact));
+  }
+
+  email(prefix, email, index, kind, context) {
+    const r = this.report;
+    const label = `${prefix}.emails[${index}]`;
+    const refs = context.checkRefs(`${label}.quoteRefs`, email && email.quoteRefs, context.quoteIndex);
+    if (context.source !== 'method') r.check(refs.length > 0, `${label}: map-mode email requires non-empty quoteRefs`);
+    r.check(Array.isArray(email && email.altSubjects) && email.altSubjects.length === 2, `${label}.altSubjects must have exactly 2 alternatives`);
+    const alternates = this.list(email && email.altSubjects);
+    for (const value of alternates) r.check(this.nonEmpty(value), `${label}.altSubjects entries must be non-empty`);
+    const distinct = [email && email.subject, ...alternates].map((x) => String(x || '').trim().toLowerCase());
+    r.check(new Set(distinct).size === distinct.length, `${label}: subject and altSubjects must be distinct`);
+    for (const key of EmailChecks.EMAIL_FIELDS) r.check(this.nonEmpty(email && email[key]), `${label}.${key} must be non-empty`);
+    for (const key of ['subject', 'preview', 'cta', ...alternates.map((_, i) => `altSubjects[${i}]`)]) {
+      const value = key.startsWith('altSubjects[') ? alternates[Number(/\d+/.exec(key)[0])] : (email && email[key]);
+      r.check(!String(value || '').includes('\n') && !String(value || '').includes('\r'), `${label}.${key} must be one line`);
+    }
+    const preview = String(email && email.preview || '');
+    r.check(preview.length <= 110, `${label}.preview must be <= 110 characters (found ${preview.length})`);
+    if (kind === 'drip') {
+      r.check(Number.isInteger(email && email.day), `${label}.day must be an integer`);
+      r.check(Spec.STAGES.includes(email && email.stage), `${label}.stage must be one of STAGES`);
+    }
+    r.check(typeof (email && email.flag) === 'string' && Spec.VALID_FLAGS.has(email.flag), `${label}.flag must be a valid flag`);
+
+    const texts = [email && email.subject, ...alternates, email && email.preview, email && email.body, email && email.cta].map((x) => String(x || ''));
+    const joined = texts.join('\n');
+    for (const issue of EmailChecks.voiceProblems(joined, email && email.body)) r.check(false, `${label}: ${issue}`);
+    for (const key of ['subject', ...alternates.map((_, i) => `altSubjects[${i}]`), 'preview', 'body', 'cta']) {
+      const value = key.startsWith('altSubjects[') ? alternates[Number(/\d+/.exec(key)[0])] : (email && email[key]);
+      this.auditor.audit(`${label}.${key}`, value, {
+        quoteIndex: context.quoteIndex, citedRefs: [...context.pagePool, ...refs], fallbackSources: context.fallbackSources,
+        checkBannedAndStats: true
+      });
+    }
+    const booking = SocialRules.bookingLinks(email);
+    r.check(booking.length === 0, `${label}: no booking or scheduling links are allowed (found ${booking.join(', ')})`);
+    const bookingUrl = context.business && context.business.get('bookingUrl');
+    r.check(!bookingUrl || !joined.includes(bookingUrl), `${label}: must not use the business.js bookingUrl`);
+    const replyCta = /\b(?:reply|write back|hit reply|email me)\b/i.test(String(email && email.cta || ''));
+    const ownerLinks = context.business ? [context.business.get('landingUrl'), context.business.get('website')].filter(Boolean) : [];
+    const ownedLinkCta = ownerLinks.some((url) => String(email && email.cta || '').includes(url));
+    r.check(replyCta || ownedLinkCta, `${label}.cta must ask for a reply or use the owner's landingUrl or website`);
+    this.checkGuarantees(label, joined, context.business);
+  }
+
+  beforePublish(prefix, data) {
+    const r = this.report;
+    const lines = data.beforePublish;
+    const expected = [...new Set(this.list(data.emails).flatMap((email) => [email && email.title, email && email.when, email && email.purpose, email && email.subject, ...this.list(email && email.altSubjects), email && email.preview, email && email.body, email && email.cta]
+      .flatMap((value) => [...String(value || '').matchAll(EmailChecks.PLACEHOLDER)].map((match) => match[0]))))];
+    r.check(Array.isArray(lines), `${prefix}: requires top-level beforePublish array`);
+    const items = this.list(lines);
+    expected.forEach((marker) => r.check(items.some((line) => String(line || '').includes(marker)), `${prefix}: placeholder ${marker} must appear in beforePublish`));
+    items.forEach((line, i) => {
+      r.check(this.nonEmpty(line), `${prefix}.beforePublish[${i}] must be non-empty`);
+      r.check(expected.some((marker) => String(line || '').includes(marker)), `${prefix}.beforePublish[${i}] must quote a placeholder that remains in an email`);
+    });
+  }
+
+  checkGuarantees(label, text, business) {
+    const phrase = /\b(?:guarantee(?:d)?|refund|money[- ]back|risk[- ]free)\b/i;
+    const negative = /\b(?:no|without|not)\s+(?:a\s+)?(?:guarantee|refund)\b/i;
+    if (!phrase.test(text) || negative.test(text)) return;
+    const stated = business && business.get('guarantee');
+    this.report.check(Boolean(stated && text.includes(stated)), `${label}: guarantee or refund terms must match the owner-stated business.js guarantee exactly`);
+  }
+
+  checkMirror(repo, mapDir, label, pages) {
+    const path = join(mapDir, 'EMAIL.md');
+    if (!this.report.check(repo.exists(path), `${label}: EMAIL.md is missing (mirror of the Email area)`)) return;
+    const md = repo.read(path);
+    for (const id of ['em-drip', 'em-broadcasts']) {
+      const data = pages && pages[id];
+      for (const email of this.list(data && data.emails)) {
+        this.report.check(this.nonEmpty(email.subject) && md.includes(email.subject), `${label}: EMAIL.md is missing subject line "${email.subject || ''}"`);
+      }
+    }
+  }
+
+  static selfTest(report) {
+    report.check(EmailChecks.dayProblems([{ day: 0 }, { day: 2 }]).length === 0 && EmailChecks.dayProblems([{ day: 1 }, { day: 1 }]).length > 0, 'email self-test: drip days start at zero and increase strictly');
+    report.check(EmailChecks.stageProblems([{ stage: 'Problem Aware' }, { stage: 'Solution Aware' }, { stage: 'Problem Aware' }, { stage: 'Offer Aware' }]).length > 0, 'email self-test: a backward awareness stage fails');
+    const voice = EmailChecks.voiceProblems('In summary, this seamless process — #fast.');
+    report.check(voice.some((issue) => issue.includes('AI-tell')) && voice.some((issue) => issue.includes('dash')) && voice.some((issue) => issue.includes('hashtag')), 'email self-test: AI tells, dashes and hashtags fail');
+    const fields = 'Subject one.\nAlternate one.\nAlternate two.\nPreview line.\nHi there.\n\nThanks for reading.\nReply if useful.';
+    // risk: voice compliance; subject and preview lines must not inflate body paragraph counts.
+    report.check(!EmailChecks.voiceProblems(fields, 'Hi there.\n\nThanks for reading.\nReply if useful.').some((issue) => issue.includes('paragraph') && issue.includes('sentences')), 'email self-test: only body paragraphs count toward the two-sentence limit');
+    // risk: voice compliance; a real three-sentence body paragraph must be rejected.
+    report.check(EmailChecks.voiceProblems('Subject line.', 'One. Two. Three.').some((issue) => issue.includes('paragraph') && issue.includes('sentences')), 'email self-test: a three-sentence body paragraph fails');
+  }
+}
+
 class PerspectiveChecks {
   constructor(report, scanner) {
     this.report = report;
@@ -3332,12 +3548,12 @@ class PageDataChecks {
     const { label, quoteIndex, answerKeys: validAnswerKeys, answerTexts, renderedHtml, marketing } = ctx;
     const id = pageMeta.id;
     const prefix = `${label}: ${id}`;
-    const isMarketingArea = pageMeta.area === 'offer' || pageMeta.area === 'copy' || pageMeta.area === 'social';
+    const isMarketingArea = pageMeta.area === 'offer' || pageMeta.area === 'copy' || pageMeta.area === 'social' || pageMeta.area === 'email';
 
     if (!r.check(Boolean(d && d.id === id), `${prefix}: data/${id}.js did not register id "${id}"`)) return;
     r.check(this.nonEmpty(d.built) && /^\d{4}-\d{2}-\d{2}$/.test(d.built), `${prefix}: built must be YYYY-MM-DD (found "${d.built}")`);
     r.check(Spec.VALID_SOURCES.has(d.source), `${prefix}: source must be research | answers | derived | method (found "${d.source}")`);
-    r.check(d.source !== 'method' || Spec.SOCIAL.methodPages.includes(id), `${prefix}: source "method" is only for ${Spec.SOCIAL.methodPages.join(', ')}`);
+    r.check(d.source !== 'method' || [...Spec.SOCIAL.methodPages, 'em-overview'].includes(id), `${prefix}: source "method" is only for ${[...Spec.SOCIAL.methodPages, 'em-overview'].join(', ')}`);
 
     const stmt = d.statement;
     const stmtOk = r.check(Boolean(stmt && typeof stmt === 'object' && this.nonEmpty(stmt.text)), `${prefix}: statement.text must be non-empty`);
@@ -3661,26 +3877,11 @@ class PageDataChecks {
     } else if (id === 'mc-posts') {
       const audit = (lbl, txt, refs) => this.auditor.audit(lbl, txt, { quoteIndex, citedRefs: [...pagePool, ...(refs || [])], fallbackSources, checkBannedAndStats: true });
       new PostChecks(r, this.auditor, this.scanner).run(prefix, d, audit, statedTexts || [], quoteIndex, (lbl, refs, qi) => this.checkRefs(lbl, refs, qi));
-    } else if (id === 'mc-emails') {
-      const cb = this.findBlock(blocks, 'cards');
-      const items = cb && Array.isArray(cb.items) ? cb.items : [];
-      if (r.check(items.length >= 3 && items.length <= 5, `${prefix}: requires cards block with 3 to 5 emails (found ${items.length})`)) {
-        let prevStageIdx = -1;
-        items.forEach((it, i) => {
-          const eLabel = `${prefix}.emails[${i}]`;
-          const titleRe = new RegExp(`^Email\\s+${i + 1}:\\s+\\S`);
-          r.check(Boolean(it && typeof it.title === 'string' && titleRe.test(it.title)), `${eLabel}: title must match "Email ${i + 1}: <subject>" (found "${it && it.title}")`);
-          const stageIdx = Spec.STAGES.indexOf(it && it.tag);
-          r.check(stageIdx !== -1, `${eLabel}: tag "${it && it.tag}" must be one of STAGES`);
-          if (i === 0) r.check(it && it.tag === 'Problem Aware', `${eLabel}: first email tag must be "Problem Aware" (found "${it && it.tag}")`);
-          if (i === items.length - 1) r.check(it && it.tag === 'Offer Aware', `${eLabel}: last email tag must be "Offer Aware" (found "${it && it.tag}")`);
-          if (stageIdx !== -1 && prevStageIdx !== -1) {
-            r.check(stageIdx >= prevStageIdx, `${eLabel}: stage "${it.tag}" goes backwards after "${items[i - 1].tag}"`);
-          }
-          if (stageIdx !== -1) prevStageIdx = stageIdx;
-          r.check(this.nonEmpty(it && it.meta) && !it.meta.trim().includes('\n'), `${eLabel}: meta must be a single non-empty CTA line`);
-        });
-      }
+    } else if (Spec.pageById(id).area === 'email') {
+      new EmailChecks(r, this.scanner, this.auditor).run(prefix, id, d, {
+        quoteIndex, pagePool, fallbackSources, business, owner: ctx.owner, source: d.source,
+        checkRefs: (lbl, refs) => this.checkRefs(lbl, refs, quoteIndex)
+      });
     }
   }
 
@@ -4471,7 +4672,7 @@ class ExampleSiteChecks {
     }
 
     if (hasMkt) {
-      for (const p of [...Spec.pagesInArea('offer'), ...Spec.pagesInArea('copy')]) {
+      for (const p of [...Spec.pagesInArea('offer'), ...Spec.pagesInArea('copy'), ...Spec.pagesInArea('email')]) {
         r.check(this.repo.exists(join(siteRel, p.dataFile)), `${label}: has data/marketing.js so ${p.dataFile} is required`);
       }
       r.check(this.repo.exists(join(siteRel, 'landing.html')), `${label}: has data/marketing.js so landing.html is required`);
@@ -4539,9 +4740,11 @@ class ExampleSiteChecks {
     }
 
     this.checkSocialMirror(siteRel, mapDir, label, pages);
+    new EmailChecks(r, this.scanner, this.dataChecks.auditor).checkMirror(this.repo, mapDir, label, pages);
     new SocialHistoryChecks(this.report).run(label, this.repo.path(siteRel), pages);
     SocialHistoryChecks.selfTest(this.report, pages);
     SocialRules.selfTest(this.report);
+    EmailChecks.selfTest(this.report);
     this.voiceChecks.run(label, pages, quoteIndex);
     this.noteCountChecks.run(label, pages, ctx.EmpathyMap.overviewData);
     const landingRel = join(siteRel, 'landing.html');

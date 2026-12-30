@@ -97,7 +97,7 @@ File: bj-14-usp.html
 File: broadcast-emails.html
 
 ````
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Broadcast emails</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="email-broadcast"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Broadcasts</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="em-broadcasts"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
 ````
 
 File: business.html
@@ -160,12 +160,6 @@ File: copy-cta.html
 <!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Empathy map</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="mc-cta"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
 ````
 
-File: copy-emails.html
-
-````
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Empathy map</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="mc-emails"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
-````
-
 File: copy-journey.html
 
 ````
@@ -224,7 +218,13 @@ File: copy-story.html
 File: drip-emails.html
 
 ````
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Drip emails</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="email-drip"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Drip sequence</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="em-drip"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
+````
+
+File: email-overview.html
+
+````
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Email overview</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="em-overview"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
 ````
 
 File: funnel.html
