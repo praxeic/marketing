@@ -62,6 +62,7 @@ Before generating or editing anything, verify every existing `.js` file in `site
 
 - Unpack the tools and the site template exactly as in "Unpack the template and tools" in `../marketing-research/SKILL.md` (write the unpacker into `empathy-map/<slug>/.tools/` first if it is not there). With `--assets`, the unpacker writes `site/assets/site.js` and `site/assets/site.css` **only** when missing or different from the template, saving a differing old copy as `site/assets/<name>.bak` first (for example `site/assets/site.js.bak`), and skips a file that already matches so repeat runs write nothing.
 - The same run adds only **missing** `.html` shells to `site/` and never overwrites an existing `.html` file, so user edits survive. Never touch user data files.
+- The old `copy-emails.html` and `data/mc-emails.js` are superseded by the Email area; leave them in place and regenerate `MARKETING-COPY.md` once to remove its old Welcome emails section.
 
 ### 3c. Business details, once, before any copy
 

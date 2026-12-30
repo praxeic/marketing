@@ -93,6 +93,7 @@ main { padding-top: 24px; padding-bottom: 36px; }
 .card p { margin: 0 0 10px; }
 .card p:last-child { margin-bottom: 0; }
 .section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.email-body { white-space: pre-line; }
 .honesty { border-left: 4px solid #f59e0b; }
 
 /* Badges & tags */

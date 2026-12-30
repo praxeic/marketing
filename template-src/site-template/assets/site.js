@@ -2006,6 +2006,12 @@ ${this.bodyFlow(data)}
   }
 
   class EmpathySite {
+    static LEGACY_PAGE_IDS = Object.freeze({ 'email-drip': 'em-drip', 'email-broadcast': 'em-broadcasts', 'mc-emails': 'em-drip' });
+
+    static resolvePageId(rawPageId) {
+      return EmpathySite.LEGACY_PAGE_IDS[rawPageId] || rawPageId;
+    }
+
     constructor(store, doc) {
       this.store = store;
       this.doc = doc;
@@ -2019,7 +2025,8 @@ ${this.bodyFlow(data)}
     }
 
     mount() {
-      const pageId = this.doc.body.getAttribute('data-page') || 'overview';
+      const rawPageId = this.doc.body.getAttribute('data-page') || 'overview';
+      const pageId = EmpathySite.resolvePageId(rawPageId);
       const app = this.doc.getElementById('app');
       app.innerHTML = this.render(pageId);
       const page = PAGES.find((p) => p.id === pageId);

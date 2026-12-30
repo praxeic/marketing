@@ -141,7 +141,7 @@ Apply these principles generically to whatever business and industry the user ru
 
 ---
 
-## Area 4: MARKETING COPY (9 pages + `landing.html`)
+## Area 4: MARKETING COPY (8 pages + `landing.html`)
 
 ### 4. Mission statement (`data/mc-mission.js`, `copy-mission.html`)
 
@@ -302,7 +302,7 @@ Apply these principles generically to whatever business and industry the user ru
   - Spoken punctuation (`..`, `…`) and at most 2 fillers (`Haha`, `Yea`, `Ok`, `lol`) per post. One talk-out-loud aside. A casual sign-off (`Hope this helps.`, `Good luck!`, `Do you agree?`).
   - Posts may use Unicode math sans-serif bold or italic on the hook and one key reveal; emails never use Unicode styled letters.
   - Concrete specifics from the research or the user, never invented. Admit a struggle before advising, and blame the prevailing knowledge or "the experts", never the reader.
-  - Never: em-dashes (`—`) or an en-dash used as a dash; AI tells (delve, game-changer, unlock, unleash, elevate, landscape, "in today's fast-paced", "it's not just X, it's Y", "let's dive in", "here's the thing:", tapestry, "navigate the complexities", seamless, robust, leverage, "I hope this finds you"); a tidy recap or "In summary" / "In conclusion" ending; more than 1 emoji; more than 3 hashtags, and hashtags only on the last line.
+  - Never: em-dashes (`—`) or an en-dash used as a dash; AI tells (delve, game-changer, unlock, unleash, elevate, landscape, "in today's fast-paced", "it's not just X, it's Y", "let's dive in", "here's the thing:", tapestry, "navigate the complexities", seamless, robust, leverage, "I hope this finds you"); a tidy recap or "In summary" / "In conclusion" ending; more than 1 emoji; more than 3 hashtags on posts, hashtags only on a post's last line, or any hashtags in emails.
   - Cite the quotes that fed each pain or objection line in the post's `quoteRefs` and in the page `notes`, never inside the post text.
 - **Required structure:** top-level `"posts"` array of exactly 7 objects `{ "format": "<format id>", "title": "Post N: <short name>", "outline": [7 answers] (7-Question posts only), "parts": [{ "part": "<part id>", "text": "..." }], "quoteRefs": ["bj-05 Q01"], "flag": "inference" }`. `quoteRefs` is non-empty in map mode; in interview mode use `[]` with a flag. `blocks` holds a short how-to-use note.
 
