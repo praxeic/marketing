@@ -27,10 +27,7 @@ Never install software or packages on the user's computer (pip, npm, brew, apt, 
 
 Look inside `empathy-map/*/` in the current project folder.
 
-**First, parse-check every existing `site/data/*.js` file** in any folder found before classifying it (`node --check` on each file if Node is available; otherwise read each file carefully and confirm it is a single valid function call with valid JSON inside):
-
-- **Corrupt research data (`site/data/map.js`, `site/data/bj-01.js`..`bj-14.js`, `site/data/ca-01.js`..`ca-08.js`):** report the exact file that failed and **stop** for that folder. Offer to rebuild the map website first using the `marketing-research` skill. Never guess or patch around corrupt research data.
-- **Corrupt offer or copy data (`site/data/marketing.js`, `site/data/of-01.js`..`of-03.js`, `site/data/mc-*.js`):** report that exact file as `"corrupt, not touched"`, do **not** overwrite it automatically, and offer to refresh it (saving a `.bak` backup first only after the user says yes). Never treat a folder with a corrupt `site/data/marketing.js` as "no map": if the folder has a valid real map, continue at **Step 3** for missing deliverables that do not depend on the broken file; if there is no real map and `site/data/marketing.js` is corrupt, stop and ask whether the user wants to back up and refresh it.
+Before classifying any folder, parse-check every existing `site/data/*.js` as in Step 3a. Apply its corruption rules: report the exact file, stop and offer rebuild for corrupt research, and never overwrite corrupt copy data automatically (refresh only after explicit yes and `.bak`). If `marketing.js` is corrupt and no real map exists, stop and ask; with a real map, continue only for independent missing deliverables.
 
 **Social refresh first.** If the folder already has its `site/data/sm-*.js` pages and the user asks for more posts or a new or updated posting calendar ("more posts", "new posts for next week", "plan this month", "update my calendar for January"), do only that: run the parse check above and Step 3b (so the site can show History), then follow "Refresh: more posts or a new month" in `social.md`. No interview, no new research, and no other deliverable unless asked.
 
@@ -74,7 +71,7 @@ Follow "The business details" in `../marketing-research/owner-interview.md`. If 
 ### 3d. Never-overwrite logic (idempotent on repeat runs)
 
 - Write `site/data/marketing.js` only when missing. Use `business`, `audience`, `industry`, and `offer` from `site/data/map.js` plus the owner's wording in `site/data/owner.js`; `contact` comes from `site/data/business.js` (booking page, phone, or email), or exactly `"[Not answered yet: how people contact you]"` when none was given.
-- Check 3 **OFFER** pages (`of-01`..`of-03`), 8 **MARKETING COPY** pages (`mc-mission`, `mc-pitch`, `mc-story`, `mc-cta`, `mc-journey`, `mc-story-ads`, `mc-landing`, `mc-posts`), 3 **EMAIL** pages (`em-overview`, `em-drip`, `em-broadcasts`), then 7 **SOCIAL MEDIA** pages (`sm-strategy`, `sm-places`, `sm-group-posts`, `sm-profile-posts`, `sm-scripts`, `sm-calendar`, `sm-tracker`). Read `email.md` before `em-*` and `social.md` before social pages. Existing data files are skipped byte-identically and listed; build missing pages from saved map research and mirrors using `method.md`, `email.md`, `social.md`, and `../marketing-research/data-format.md`.
+- Build the missing Offer, Marketing Copy, Email, then Social Media pages in the exact order and with the IDs listed in `../marketing-research/data-format.md`. Read `email.md` and `social.md` before their areas. Preserve existing data byte-identically and list it as skipped; build missing pages from saved research using `method.md` and those area guides.
 - Mirrors follow data, never the other way around. An `of-*`, `mc-*`, or `em-*` change regenerates its full current mirror (`OFFER.md`, `MARKETING-COPY.md`, or `EMAIL.md`); include skipped pages. Otherwise leave the mirror byte-identical. Regeneration never rewrites data or HTML.
 - Skip existing `site/landing.html` byte-identically. If it is missing and `mc-landing.js` exists, generate it in Step 4.
 - A second consecutive `/marketing` run writes nothing, adds no duplicate nav links, and reports all existing deliverables as skipped. Social refresh is append-only per `social.md` (`.bak` first, then `node --check`). Any user-requested refresh, including a corrupt file, requires explicit yes and a `<filename>.bak` backup before overwrite.
@@ -85,11 +82,7 @@ Follow `method.md` for every page's required blocks, exact headings, exact field
 
 ### Shared copy and evidence rules
 
-Read `method.md` in full before writing: it is authoritative for page envelopes and structures, exact labels/counts, slot mapping, quoteRefs and verbatim quote rules, flags, buyer-voice evidence, commitment markers, headlines, posts, sales-page beats, and Markdown mirrors. Read `email.md` before any `em-*` work and `social.md` before any `sm-*` work.
-
-Build `of-*` before `mc-*`, then EMAIL and SOCIAL MEDIA. In map mode, every email cites resolved buyer/prospect quotes. Never leave a text field empty. Write data files with `JSON.stringify` (Node) or `json.dumps` (Python), then `node --check` every `.js` file written. Never add promotional wording, pricing, upsells, tracking parameters, or extra links to any data file, Markdown mirror, or page.
-
-**With `site/data/business.js`:** Use owner details only as given. Non-email CTAs may use a supplied booking or landing link; EMAIL CTAs ask for a reply or use the owner's supplied `landingUrl`/`website`, never `bookingUrl`. Use phone/email wherever contact is invited, `license` for qualifications, and `offerName`, `offerPrice`, or `guarantee` only when stated. Social `sm-*` pages never carry booking links. On rendered `landing.html`, use no bracket placeholders: fill only details provided, omit unsupported assets/claims, and write around missing facts. Without prices keep `elsewhere`, `elsewhereTotal`, and `yourPrice` `""`; without a real reason to act now use `urgency: null`; without an owner guarantee leave `guarantee.paragraphs` empty. Every landing CTA button points to the booking page, or the landing page if no booking page exists; include phone, email, hours, and area as supplied, and the owner photo/logo only when a path is given. Treat owner details as owner statements, not research evidence.
+Apply `method.md` for copy decisions and voice, `../marketing-research/data-format.md` for exact shapes and shared evidence/claim rules, and `email.md` / `social.md` for their area-specific contracts. Keep every cited phrase verbatim, use only supported claims, and follow the owner-confirmation markers in the data format.
 
 ### Generating `site/landing.html`
 
@@ -101,13 +94,13 @@ It uses the local template/data with no dependencies or network and writes only 
 
 ### Build the Plan data
 
-After the research-backed copy and social kit are ready, use the exact contracts in `../marketing-research/data-format.md` to write missing `data/implementation-report.js`, `data/implementation-plan.js`, and `data/practice-customer.js`. Use saved research/assets only; never invent quotes, results, terms, or completed actions.
+After research-backed copy and the social kit exist, write each missing Plan file from saved research/assets using the exact `../marketing-research/data-format.md` shapes. Keep prose owner-facing; never invent quotes, results, prices, guarantees, or completed actions.
 
-- Report: five ranked priorities from the full research; full buyer quotes and exact refs, owner verdicts from `confirmation.owner`, competitor gaps from `ca-*`, offer direction from `bj-14`, and links to existing asset pages. Keep IDs out of prose.
-- Plan: three phases and about 18 one-time steps, each linked to an existing asset with a minutes estimate. Seed done dates only from recorded progress. Derive daily counters from `sm-strategy` Rhythm (up to 100 friend requests; 10–20 conversations, by hand).
-- Practice card: invented first name, research-grounded situation, one full cited quote, and exactly three verbatim owner-copy lines from the first group booster, conversation opener, and elevator pitch, each linked to its page.
+- **Report:** five ranked priorities from the full research; exact cited quotes; owner verdicts from `confirmation.owner`; competitor gaps from `ca-*`; USP from `bj-14`; and registered `do` links. Use the four thesis fields from the contract and omit totals the page computes. `/marketing-research` may create or refresh only this report when the research and linked assets exist; refresh only on request with `.bak`.
+- **Plan:** three phases, about 18 one-time steps linked to registered assets (`overview` links to the home practice card), positive minutes, recorded completion dates only, and no stored read time. Daily counters use `id`, `t`, `min`, `max`, and `why` from `sm-strategy` Rhythm (up to 100 friend requests; 10–20 conversations, by hand).
+- **Practice:** invented first name, research-grounded situation, one exact cited buyer quote, and three verbatim owner-copy lines (first group booster, DM opener, elevator pitch), each linked to its source. `/practice-customer` may reuse this persona.
 
-`/marketing-research` builds or refreshes only the report after enough research exists; it cannot make the kit-dependent plan or practice card. `/marketing` creates all missing files; refresh existing files only on explicit request and after saving `.bak`. `/practice-customer` reuses the saved persona. Run `node --check` on every new file and verify its quotes, page links, copy-line sources, and completed dates (or make these checks manually if Node is unavailable).
+`/marketing` creates all three missing files after the kit; refresh existing files only on explicit request after `.bak`. Run `node --check` on each, then verify shape, quote fingerprint/ref, registry links, and exact practice-line source matches (manually if Node is unavailable). Apply the shared claim and owner-confirmation safeguards from `data-format.md` to every field.
 
 ## Step 5: Report to the user
 

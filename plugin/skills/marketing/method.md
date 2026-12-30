@@ -4,83 +4,15 @@ Read this before writing `data/marketing.js`, any `data/of-*.js`, `data/mc-*.js`
 
 ## Shared page envelope and rules (every `of-*`, `mc-*`, and `em-*` page)
 
-Every file in `site/data/of-*.js`, `site/data/mc-*.js`, and `site/data/em-*.js` makes one `EmpathyMap.page({...});` call using plain text only (no HTML, no Markdown inside JSON strings). Email's page-specific contract is in `email.md`; the shared envelope and voice rules here still apply:
-
-- `id`: exact page ID (`of-01`..`of-03`, `mc-mission`..`mc-posts`, or `em-overview`..`em-broadcasts`)
-- `built`: `"YYYY-MM-DD"`
-- `source`: `"derived"` (`"answers"` survives only on pages from older quick-interview folders)
-- `statement`: `{ "text": "ONE clear sentence answering the page question, tailored to this business's industry and offer.", "flag": "" }`
-- `quotes`: `[]` (own quotes; Offer and Marketing Copy pages cite quotes from research pages via `quoteRefs` instead of copying them)
-- `quoteRefs`: cross-page quote references formatted `"<pageId> Q01"` (for example `["bj-05 Q01", "bj-14 Q02"]`). Required to have at least one valid reference in map mode (unless `statement.flag` is `"unproven"`). Set to `[]` in interview mode.
-- `answerKeys`: `[]`.
-- `explore`: **1 to 3 items**, each `{ "text": "Focused adjacent angle hinted at by the evidence", "quoteRefs": [] }`. Rendered automatically under `"Worth exploring"` with the label `"Exploratory: not proven yet"`. Keep them sharp and relevant — never a rabbit hole.
-- `blocks`: structured content using **only** the 6 block types (`text`, `fields`, `list`, `cards`, `steps`, `table`).
-- `notes`: plain-language notes on evidence limits, missing research pages (for instance when `ca-*` pages have not been built yet), or assumptions.
-
-### `data/marketing.js`
-
-```js
-EmpathyMap.marketing({
-  "business": "Business name",
-  "audience": "Who they sell to",
-  "industry": "Industry in plain words",
-  "offer": "Core offer in one line",
-  "contact": "How people get in touch",
-  "source": "map",
-  "created": "YYYY-MM-DD",
-  "areas": {
-    "offer": "One-line summary of the core offer and mechanism.",
-    "copy": "One-line summary of the messaging angle and sales flow."
-  },
-  "answers": []
-});
-```
-
-### Evidence, flag, and honesty rules
-
-- **Allowed `flag` values anywhere:** `""`, `"inference"`, `"from your answers"`, `"estimate"`, `"unproven"`.
-- **Never-empty rule:** never leave any statement, field, card, step, or item text empty. When a detail the owner never gave is needed, write `"[Not answered yet: <missing detail in plain words>]"` with `"flag": "unproven"`.
-- **Inline citations:** write `(bj-05 Q01)` or `(ca-04 Q02)` in prose to link directly to that quote.
-- **Verbatim quoted phrases:** any phrase wrapped in `"..."`, `“...”`, `„…“`, `«…»`, or `「…」` in any text field MUST appear verbatim inside a quote cited by that item or page (own `quotes`, page `quoteRefs`, or item `quoteRefs`), compared after Unicode NFC normalization, whitespace collapsing, and converting curly apostrophes to straight apostrophes. Never leave an odd count of straight double quotes (`"`) in any text field. Keep non-English quotes in their original language.
-- **Evidence is buyer voice.** Every quote you cite as evidence (page `quoteRefs`, sales-page paragraph/pull-quote/benefit/FAQ `quoteRefs`, post `quoteRefs`) must be a `buyer` or `prospect` quote: first-person words of someone in the audience. Never use a `competitor` quote, a journalist's narration, an editorial line, or vendor, consultant, or blog advice as proof of what buyers think. A `competitor` quote may be cited only in an item's own `quoteRefs` (or an `explore` item) as competitor context, for example where competitors advertise. If too few buyer-voice quotes back a page, cite fewer and flag the statement rather than padding it.
-- **Confirm before publishing.** Never state a guarantee, risk reversal, trial, price, timeframe, contract or cancellation term, feature, or policy the user did not give you (in `data/marketing.js` `business`, `offer`, `contact`, or `answers`). Across Offer pages and other Marketing Copy pages, write it as a suggestion inside `[Confirm before publishing: <suggestion>]`, for example `[Confirm before publishing: a four-week trial, cancel anytime]`, with no `]` inside the marker, and keep the identical marker in `OFFER.md` and `MARKETING-COPY.md`. On the sales page (`mc-landing` `landing` and `landing.html`), this applies to every body paragraph, benefit, feature, step, and FAQ answer: do not state unstated commitments as facts; use short bracket placeholders such as `[Your terms]` or `[Your timeline]` (or specific placeholders like `[Your guarantee]`) instead of long `"Confirm before publishing: ..."` sentences, and list every placeholder or claim to confirm in `landing.beforePublish` so it appears in ONE short `"Before you publish"` checklist on `copy-landing.html` and in `MARKETING-COPY.md`. Do not claim unprovided contract or cancellation terms, guarantees, refunds, lock-in, credit meters, timelines, or other promises. The validator fails unmarked commitment words unless they appear in the user's own words.
-- **Counts come from the data.** Any count in `notes` (quotes cited, pages used) is written from the finished data, never estimated beforehand.
-- **No invented numbers or fake proof:** outside a verbatim quoted phrase from a cited quote, never write percentages, multipliers, currency amounts, or customer/client/people/user counts. Never invent testimonials, reviews, or contact details.
-- **Transformation-first headlines:** lead with who the customer becomes or what changes in their life/work, never a feature list.
-- **Tailor every page:** anchor every sentence in this specific business's industry, audience, and offer — never generic marketing boilerplate.
+Use `../marketing-research/data-format.md` for exact page envelopes, block shapes, flags, quote rules, evidence voice, and owner-confirmation/claim safeguards. `email.md` adds the email-specific contract. This method keeps only offer and copy decisions that are not part of that shared data contract.
 
 ## Plan, focus report, and practice card
 
-Follow `../marketing-research/data-format.md`: five research-ranked priorities (full quote, saved owner verdict, competitor gap, USP, asset links); three phases of linked steps (recorded done dates; counters from strategy Rhythm); and a cited synthetic persona with three exact copy lines. Research writes only the complete-research report; `/marketing` writes all missing files after the kit; `/practice-customer` reuses the persona.
+For `/marketing` generation, follow the **Build the Plan data** subsection in `SKILL.md`; `../marketing-research/data-format.md` is the single field contract.
 
-### Quick reference: research pages that feed `/marketing`
+### Research inputs
 
-| ID | Research page | What it supplies |
-|---|---|---|
-| `bj-01` | Audience profile | Demographic, geographic, psychographic, financial profile; self-identity |
-| `bj-02` | Surface desire | What they say they want; #1/#2 search keywords |
-| `bj-03` | Who they want to become | Identity shift and desired feeling; magic-wand payoff |
-| `bj-04` | The transformation | Before-to-after transformation in their words; #1/#2 results |
-| `bj-05` | The obstacle | Core roadblock and real enemy preventing the transformation |
-| `bj-06` | How it feels, how long | Emotional pain, vivid day-in-the-life moments, duration stuck |
-| `bj-07` | Why now | Urgency triggers in their own words |
-| `bj-08` | Cost of inaction | Fear and stakes at 6 months and 6 years |
-| `bj-09` | What they spend on now | Current spend, workarounds, existing budget categories |
-| `bj-10` | What they love | Features, experiences, and moments they already value |
-| `bj-11` | What they hate | Frustrations, broken promises, lock-in, and hidden costs |
-| `bj-12` | Market gap | How competing options fail to deliver the real transformation |
-| `bj-13` | What they actually want | Deeper core desire under the surface ask |
-| `bj-14` | Our USP | How this business delivers the transformation when nobody else can |
-| `ca-01` | Competitors | Named competitors and their assumptions about the audience |
-| `ca-02` | Social by stage | What competitors post at each awareness stage |
-| `ca-03` | Hooks and angles | Proven hooks/angles in the market and overused angles to beat |
-| `ca-04` | Ad words by stage | Verbatim competitor ad phrasing by awareness stage |
-| `ca-05` | Their offers | Competitor offers, terms, and gaps your focused slice beats |
-| `ca-06` | Funnels mapped | Competitor funnel steps and friction points |
-| `ca-07` | Scroll-stopping media | Visual/story formats that earn attention in this category |
-| `ca-08` | Distribution channels | Exact platforms and communities where buyers already gather |
-
----
+Use the page IDs and research meanings in `../marketing-research/data-format.md`. Its site map replaces the repeated page list; the slot-to-source table later in this file remains the copy-specific evidence map.
 
 ## Area 3: OFFER (3 pages — build these first)
 
@@ -253,38 +185,8 @@ Apply these principles generically to whatever business and industry the user ru
 
 **Evidence and honesty rules:** Use only exact buyer/prospect quotes from this map. Every quoted phrase must appear verbatim in its own `quoteRefs`, and every cited quote must be buyer/prospect voice. List each paragraph, pull-quote, Imagine line, benefit, feature, plan step, and FAQ item on `copy-landing.html` and in `MARKETING-COPY.md`; show quote refs there, or mark a line with no buyer quote as `No buyer quote: your claim, confirm it`. Never present 8+ consecutive words from a map quote as unquoted prose. Keep source IDs, citations, and source tags off `landing.html`. A sentence introducing a quote (`put it`, `said`, `said it plainly`, `named this ... in N words`, `summed up`, `wrote`, or a trailing quote-introducing colon) must be followed immediately by that quote, inline or in the next pull-quote figure; never leave a lead-in hanging before ordinary prose. In the letter, do not name source sites or domains, publications, companies, platforms, competitors, or authors. Attribute only with a generic role (`a shop owner`, `an operator`, `an industry observer`). Never use `testimonial`, `testimonials`, `our customers`, or `reviews` outside the `[TESTIMONIAL]`/`[TESTIMONIAL SECTION]` placeholders. No em-dashes or en-dashes as dashes, no AI tells, no made-up proof, and no promises hidden in parentheticals. Do not state lock-in, contract, cancel-anytime, guarantee, refund, money-back, risk-free, within-N-days/weeks, first-week/month delivery, credit-meter, walk-away, or keep-what-is-yours terms unless the owner explicitly stated them. Otherwise use short inline placeholders such as `[Your terms]`, `[Your timeline]`, `[Your price]`, or `[Your guarantee]` and list them in `landing.beforePublish`. Never put `Confirm before publishing` sentences or a visible `Before you publish` checklist on `landing.html`; `connectNote` belongs inside an HTML comment only.
 
-**`data/mc-landing.js` shape:** Keep all customer-facing copy generic to the current map; the builder must not contain any one business's copy. The existing `landing` schema already supports this flow:
+**`data/mc-landing.js` shape:** Use the exact schema in `../marketing-research/data-format.md`; the beat order and writing rules above are specific to this method.
 
-```js
-"landing": {
-  "headline": "Now you can [desire], even if [obstacle]",
-  "subhead": "So that [result] without [pain]",
-  "opener": {
-    "paragraphs": [
-      { "text": "Buyer-grounded scene and pain.", "quoteRefs": ["bj-05 Q08"] },
-      { "text": "The problem is not you...", "quoteRefs": [] },
-      { "text": "What the buyer wants.", "quoteRefs": ["bj-04 Q03"] }
-    ],
-    "pullQuotes": [{ "intro": "Lead-in immediately followed by this quote:", "text": "Verbatim buyer words.", "who": "A shop owner", "quoteRef": "bj-05 Q07" }]
-  },
-  "cost": { "subhead": "You shouldn't have to choose between [this] and [that]", "paragraphs": [{ "text": "Six months... [Your stat]", "quoteRefs": [] }, { "text": "Six years...", "quoteRefs": ["bj-08 Q01"] }] },
-  "marketGap": { "subhead": "", "paragraphs": [{ "text": "At [Company]... [Your experience]", "quoteRefs": [] }, { "text": "Why the usual advice fails.", "quoteRefs": ["bj-11 Q05"] }, { "text": "It is not your fault...", "quoteRefs": [] }] },
-  "betterWay": { "subhead": "There's a better way.", "paragraphs": [{ "text": "Unlike [generic competitor categories]...", "quoteRefs": ["bj-05 Q07"] }], "imagine": [{ "text": "Imagine...", "quoteRefs": ["bj-04 Q03"] }, { "text": "Imagine...", "quoteRefs": ["bj-05 Q06"] }, { "text": "Imagine...", "quoteRefs": ["bj-05 Q08"] }] },
-  "clarity": { "name": "[Offer name]", "tagline": "One clear offer line.", "paragraphs": [{ "text": "What it is, for whom, and what it does.", "quoteRefs": [] }], "perfectFor": ["Buyer situation A", "Buyer situation B", "Buyer situation C"] },
-  "benefits": [{ "text": "Concrete outcome", "aside": "so you can...", "quoteRefs": ["bj-05 Q08"], "flag": "" }],
-  "valueStack": { "title": "Everything in [Offer name]", "recapLead": "Ready for [Offer name]?", "recapSummary": "Short recap.", "finalLead": "Start with [Offer name] below.", "items": [{ "item": "Included deliverable", "elsewhere": "[What others charge]" }], "elsewhereTotal": "[Total value]", "yourPrice": "[Your price]" },
-  "features": { "subhead": "What your setup includes", "mediaPlaceholder": "DEMONSTRATION VIDEO", "items": [{ "name": "Deliverable", "description": "What the buyer receives.", "quoteRefs": [] }], "result": "Clear result, no unstated timing promise." },
-  "plan": { "subhead": "Here is how it works", "steps": [{ "text": "Step one.", "quoteRefs": [] }, { "text": "Step two.", "quoteRefs": [] }, { "text": "Step three.", "quoteRefs": [] }] },
-  "guarantee": { "subhead": "", "paragraphs": [{ "text": "[Your guarantee]", "quoteRefs": [] }] },
-  "urgency": { "subhead": "Why now", "paragraphs": [{ "text": "[Your reason to act now]", "quoteRefs": [] }] },
-  "faq": [{ "stage": "Problem Aware", "question": "A real buyer objection?", "answer": "A truthful answer, or [Your terms].", "quoteRefs": [], "flag": "" }],
-  "letter": { "from": "[Your name], [Your city]", "paragraphs": [{ "text": "Personal closing letter.", "quoteRefs": [] }], "signoff": "[Your name], [Your title]" },
-  "cta": { "button": "YES! I want my [offer]" },
-  "form": { "fields": [{ "name": "name", "label": "Your name", "type": "text" }], "button": "YES! I want my [offer]" },
-  "connectNote": "Connect this form before publishing: set its action to your form handler and send one test submission.",
-  "beforePublish": ["Replace each placeholder with an owner-confirmed fact or leave it.", "Replace [TESTIMONIAL], [IMAGE], [DEMONSTRATION VIDEO], and [TESTIMONIAL SECTION] with real assets, or remove them."]
-}
-```
 
 - `copy-landing.html` is the working copy and traceability view. It renders the one `Before you publish` checklist from `landing.beforePublish`, plus paragraph/quote traceability. Keep those checklists and source IDs off the standalone `landing.html`.
 - Standalone `landing.html` must use one inline `<style>`, zero `<script>` tags, zero external `src` or `href` (with `data/business.js` saved, the only links out are the owner's own booking, landing, website and social pages from it, plus `tel:` and `mailto:`; nothing loads from the network), no footer credit, no nav, no framework-label headings, no quote IDs/source tags, and invisible `data-beat` markers in the order `headline`, `opener`, `cost`, `market-gap`, `better-way`, `clarity`, `benefits`, `offer-1`, `features`, `plan`, `offer-2`, `guarantee`, `urgency`, `faq`, `letter`, `offer-final`. Render at least three `YES! I want my ...` buttons and keep the no-action `method="post"` form inside `offer-final`. It must stay a continuous single-column letter, responsive from 390px to 1440px with no horizontal scroll, no fake urgency, and no invented promises.
@@ -316,56 +218,56 @@ Apply these principles generically to whatever business and industry the user ru
 
 Trace every slot, block, and field to its evidence (`quoteRefs`). Older folders built by the retired quick interview keep their `"source": "answers"` pages as they are; every new page is built from the map. The owner's own facts (offer wording, business name) come from `data/owner.js` and `data/marketing.js`.
 
-| Page | Slot / Block / Field | Map mode source (`bj-*` / `ca-*` pages; cite `quoteRefs`) | Default flag when indirect (F=`from your answers`; I=`inference`; E=`estimate`; U=`unproven`) |
+| Page | Slot / Block / Field | Research / owner source IDs (see site map) | Flag (F / I / E / U) |
 |---|---|---|---|
-| **`of-01`** | `Offer` | `bj-12` (market gap), `bj-14` (USP), `ca-05` (competitor offers), `map.js` offer | `I`, `F` |
-| | `Mechanism` | `bj-12` (market gap), `bj-14` (USP), `bj-10` (loves), `bj-11` (hates) | `I`, `F` |
-| | `How it works` | `bj-14` (USP), `ca-06` (competitor friction to avoid), `map.js` offer | `I`, `F` |
-| | `Big Domino` | `bj-01` (audience), `bj-04`/`bj-13` (result), `bj-12`/`bj-14` (new method) | `I` |
-| **`of-02`** | `Audience` | `bj-01` (audience profile), `map.js` audience | `F` |
-| | `#1 keyword`, `#2 keyword` | `bj-02` (surface desire), `bj-04` (transformation), `bj-05` (obstacle), `ca-04` (ad words) | `I` |
-| | `What you sell`, `What it is` | `of-01` (`Offer`, `Mechanism`), `bj-14` (USP) | `F` |
-| | `Curiosity word` | `bj-14` (USP), `ca-03` (hooks), `of-01` (`Mechanism`) | `I` |
-| | `#1 result`, `#2 result` | `bj-04` (transformation), `bj-13` (actually want), `bj-02` (surface desire) | `F` |
-| | `Magic-wand payoff` | `bj-03` (who they become), `bj-04` (transformation) | `F` |
-| | `Pain to avoid` | `bj-05` (obstacle), `bj-06` (how it feels), `bj-11` (hates) | `F` |
-| | `Roadblock (even if...)` | `bj-05` (obstacle), `bj-06` (stuck), `bj-11` (hates), `ca-05` (offer friction) | `F` |
-| | `Timeframe` | `bj-07` (urgency), `bj-08` (cost of inaction) | `E` or `I` |
+| **`of-01`** | `Offer` | `bj-12`, `bj-14`, `ca-05`, `map.js` offer | `I`, `F` |
+| | `Mechanism` | `bj-12`, `bj-14`, `bj-10`, `bj-11` | `I`, `F` |
+| | `How it works` | `bj-14`, `ca-06`, `map.js` offer | `I`, `F` |
+| | `Big Domino` | `bj-01`, `bj-04`/`bj-13`, `bj-12`/`bj-14` | `I` |
+| **`of-02`** | `Audience` | `bj-01`, `map.js` audience | `F` |
+| | `#1 keyword`, `#2 keyword` | `bj-02`, `bj-04`, `bj-05`, `ca-04` | `I` |
+| | `What you sell`, `What it is` | `of-01` (`Offer`, `Mechanism`), `bj-14` | `F` |
+| | `Curiosity word` | `bj-14`, `ca-03`, `of-01` (`Mechanism`) | `I` |
+| | `#1 result`, `#2 result` | `bj-04`, `bj-13`, `bj-02` | `F` |
+| | `Magic-wand payoff` | `bj-03`, `bj-04` | `F` |
+| | `Pain to avoid` | `bj-05`, `bj-06`, `bj-11` | `F` |
+| | `Roadblock (even if...)` | `bj-05`, `bj-06`, `bj-11`, `ca-05` | `F` |
+| | `Timeframe` | `bj-07`, `bj-08` | `E` or `I` |
 | | `Headlines` (8–10, `hot`/`warm`/`cold`) | Built from the 12 variables + `bj-03`..`bj-07`, `bj-13`, `bj-14`, `ca-03`, `ca-04` | `I` / `F` |
-| | `Benefits` (>=3) | `bj-03`, `bj-04`, `bj-10` (loves), `bj-13`, `bj-14` | `F` / `I` |
-| | `Calls to action` (>=3) | `bj-07` (urgency), `of-01` (low-risk ask), `marketing.js` contact | `F` / `I` |
+| | `Benefits` (>=3) | `bj-03`, `bj-04`, `bj-10`, `bj-13`, `bj-14` | `F` / `I` |
+| | `Calls to action` (>=3) | `bj-07`, `of-01` (low-risk ask), `marketing.js` contact | `F` / `I` |
 | **`of-03`** | `1. Offer drop` | `bj-05`, `bj-06`, `bj-13`, `bj-14`, `of-01`, `of-02` | `I` / `F` |
-| | `2. Value drop` | `bj-05` (obstacle), `bj-12` (market gap), `of-01` (`Mechanism`) | `I` |
-| | `3. Qualification question` | `bj-05`, `bj-07` (urgency), `bj-11` (dislike of pressure) | `I` |
-| **`mc-mission`** | `PROBLEM` | `bj-05` (obstacle), `bj-11` (hates) | `F` |
-| | `AUDIENCE` | `bj-01` (audience), `map.js` audience | `I` (map if no quote), `F` |
-| | `DESIRE` | `bj-03` (who they become), `bj-04` (transformation), `bj-13` (actually want) | `F` |
-| | `EMPATHY` | `bj-06` (how it feels), `bj-03`, `bj-12`, `bj-14` | `I` |
+| | `2. Value drop` | `bj-05`, `bj-12`, `of-01` (`Mechanism`) | `I` |
+| | `3. Qualification question` | `bj-05`, `bj-07`, `bj-11` | `I` |
+| **`mc-mission`** | `PROBLEM` | `bj-05`, `bj-11` | `F` |
+| | `AUDIENCE` | `bj-01`, `map.js` audience | `I` (map if no quote), `F` |
+| | `DESIRE` | `bj-03`, `bj-04`, `bj-13` | `F` |
+| | `EMPATHY` | `bj-06`, `bj-03`, `bj-12`, `bj-14` | `I` |
 | **`mc-pitch`** | `AUDIENCE` | `bj-01`, `map.js` audience | `F` |
 | | `DESIRE` | `bj-04`, `bj-13` | `F` |
 | | `PROBLEM` | `bj-05`, `bj-11` | `F` |
 | | `SOLUTION` | `bj-12`, `bj-14`, `of-01` | `I`, `F` |
 | **`mc-story`** | `COMPANY` | `map.js` business / user input | `F` |
 | | `DESIRE` | `bj-03`, `bj-04`, `bj-13` | `F` |
-| | `SOLUTION_NEED` | `bj-12` (market gap), `bj-13` (actually want), `of-01` (`Mechanism`) | `I` |
+| | `SOLUTION_NEED` | `bj-12`, `bj-13`, `of-01` (`Mechanism`) | `I` |
 | | `PROBLEM` | `bj-05`, `bj-11` | `F` |
-| | `PAIN` | `bj-06` (how it feels, how long) | `F` |
-| | `FEAR` | `bj-08` (cost of inaction), `bj-06`, `bj-07` | `I`, `F` |
-| | `BELIEF` | `bj-12` (market gap), `bj-14` (USP) | `I`, `F` |
-| | `AUTHORITY_SOLUTION` | `bj-14` (USP), `bj-10` (loves), `of-01` | `I`, `F` |
+| | `PAIN` | `bj-06` | `F` |
+| | `FEAR` | `bj-08`, `bj-06`, `bj-07` | `I`, `F` |
+| | `BELIEF` | `bj-12`, `bj-14` | `I`, `F` |
+| | `AUTHORITY_SOLUTION` | `bj-14`, `bj-10`, `of-01` | `I`, `F` |
 | **`mc-cta`** | `RESULT` | `bj-04`, `bj-13`, `bj-14` | `F` |
 | | `CONTACT` | `marketing.js` contact / user input | `F` or `U` |
 | | `ACTION` | `of-01` (`How it works`), `bj-14` | `I` / `F` |
 | | `DESIRE` | `bj-03`, `bj-04`, `bj-13` | `F` |
 | | `PAIN` | `bj-06`, `bj-05` | `F` |
 | | 3 `steps` | `of-01` (`How it works`) + `CONTACT` + `DESIRE` | `F` / `I` |
-| **`mc-journey`** | `Mindset` | `bj-05`, `bj-06`, `bj-09`, `bj-11` (doubts/objections by stage), `ca-01` | `I` |
+| **`mc-journey`** | `Mindset` | `bj-05`, `bj-06`, `bj-09`, `bj-11`, `ca-01` | `I` |
 | | `Info they need` | `bj-07`, `bj-08`, `bj-12`, `bj-13`, `bj-14` | `I` |
-| | `Content to create` | `bj-02`..`bj-08`, `ca-02` (social by stage), `ca-07` (media) | `I` |
-| | `Content to test` | `of-02` (headlines), `ca-03` (hooks), `ca-04` (ad words), `ca-06` (funnels) | `I` |
+| | `Content to create` | `bj-02`..`bj-08`, `ca-02`, `ca-07` | `I` |
+| | `Content to test` | `of-02` (headlines), `ca-03`, `ca-04`, `ca-06` | `I` |
 | | `Key terms` | Verbatim phrasing from `bj-02`..`bj-13`, `ca-04` | `I` |
-| | `Where to advertise` | `bj-01`, quote platforms across `bj-*`, `ca-08` (distribution channels) | `I` |
-| **`mc-story-ads`** | `Focused slice`, `Low-risk ask`, `Honest exchange` | `of-01`, `bj-11` (lock-in hates), `bj-12`, `bj-14`, `ca-05` | `I` / `F` |
+| | `Where to advertise` | `bj-01`, quote platforms across `bj-*`, `ca-08` | `I` |
+| **`mc-story-ads`** | `Focused slice`, `Low-risk ask`, `Honest exchange` | `of-01`, `bj-11`, `bj-12`, `bj-14`, `ca-05` | `I` / `F` |
 | | `Stage 1 · Cold: value` (scripts + short copy) | Vivid moments & enemy from `bj-05`, `bj-06`, `bj-07`, `bj-08`, `bj-03`, `bj-04`; hooks from `ca-03`, `ca-04`, `ca-07` | `I` / `F` |
 | | `Stage 2 · Warm: lead magnet` (scripts + short copy) | Old-way pain from `bj-09`, `bj-11`, `bj-12`; mechanism & quick win from `bj-14`, `of-01`, `of-03` | `I` / `F` |
 | | `Stage 3 · Hot: offer` (scripts + short copy) | Offer & low-risk slice from `of-01`, `of-02`, `bj-13`, `bj-14`, `ca-05` | `I` / `F` |
