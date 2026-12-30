@@ -1,6 +1,6 @@
 # Sample run notes: independent coffee shop owners
 
-Acceptance evidence for the Empathy Map plugin sample (`independent-coffee-shop-owners/`). Open `independent-coffee-shop-owners/site/index.html` to browse the six-area menu, or `independent-coffee-shop-owners/site/landing.html` for the standalone sales page.
+Acceptance evidence for the Empathy Map plugin sample (`independent-coffee-shop-owners/`). Open `independent-coffee-shop-owners/site/index.html` to browse the seven-area menu, or `independent-coffee-shop-owners/site/landing.html` for the standalone sales page.
 
 ## v0.6.2 Social refresh dry run (simulated 2027-02-01)
 

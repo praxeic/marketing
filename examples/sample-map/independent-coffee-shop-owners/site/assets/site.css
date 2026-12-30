@@ -38,7 +38,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 .site-identity strong { font-size: 14px; line-height: 1.25; overflow-wrap: anywhere; }
 .site-identity .brand-sub { margin-top: 2px; font-size: 11px; line-height: 1.3; }
 
-/* Navigation: current-area pages on desktop; the Menu drawer adds all six areas on narrow screens. */
+/* Navigation: current-area pages on desktop; the Menu drawer adds all areas on narrow screens. */
 .site-nav { position: fixed; top: 0; left: 0; bottom: 0; z-index: 30; width: 260px; height: 100vh; overflow-y: auto; overscroll-behavior: contain; background: var(--paper); border-right: 1px solid var(--line); padding: 16px 12px 28px; }
 .site-content { margin-left: 260px; min-width: 0; }
 .sidebar-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 10px 10px; }

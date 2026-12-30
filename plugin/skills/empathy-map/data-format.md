@@ -6,7 +6,7 @@ The site template ships only the HTML shells and `assets/` (`site.js` and `site.
 
 ## Site map and files
 
-The generated site has six top-menu areas: **RESEARCH**, **GENERAL**, **SOCIAL MEDIA**, **WEBSITE**, **EMAIL**, and **FUNNEL**. `index.html` (`id: "overview"`) is the first Research page, backed by `data/map.js` and `data/marketing.js`; the Customer avatar (`avatar.html`, `id: "av-01"`) follows it. The Business page (`business.html`, `id: "business"`, backed by shared `data/business.js`) is in Website. The 42 data-backed content pages keep their existing IDs and matching `data/<id>.js` files; Website overview, Homepage, Drip emails, Broadcast emails, and Funnel render without data files.
+The generated site has seven top-menu areas: **RESEARCH**, **GENERAL**, **SOCIAL MEDIA**, **WEBSITE**, **EMAIL**, **ADS**, and **FUNNEL**. `index.html` (`id: "overview"`) is the first Research page, backed by `data/map.js` and `data/marketing.js`; the Customer avatar (`avatar.html`, `id: "av-01"`) follows it. The Business page (`business.html`, `id: "business"`, backed by shared `data/business.js`) and the Offer pages are in Website. The 42 data-backed content pages keep their existing IDs and matching `data/<id>.js` files; Website overview, Homepage, Drip emails, Broadcast emails, and Funnel render without data files.
 
 | Navigation area | Page ID | HTML shell | Data file | Built by |
 |---|---|---|---|---|
@@ -465,7 +465,7 @@ Every `ca-*` own quote and external link must record both a public `url` and a `
 
 ### `EmpathySiteKit`
 
-- `AREAS`: the six top-menu areas in order, each with an ordered `pages` ID list; every shell is assigned exactly once.
+- `AREAS`: the seven top-menu areas in order, each with an ordered `pages` ID list; every shell is assigned exactly once.
 - `DATA_AREAS`: the five existing content-data areas (`bj`, `ca`, `offer`, `copy`, and `social`); these stay separate from navigation so research and copy behavior do not change.
 - `TOP_AREAS`: `[{ id: 'av', title: 'Customer avatar' }]`, kept for the Customer avatar summary on the Overview page.
 - `PAGES`: all site shells as `{ id, area, file, dataFile?, title, question?, placeholder?, placeholderText?, summary? }`; the old content `area` remains independent of the new site navigation map.
@@ -474,7 +474,7 @@ Every `ca-*` own quote and external link must record both a public `url` and a `
 - `POST_FORMATS`: the six social post formats, `[{ id, title, parts }]` (the 7-Question format also has its 7 `outline` questions).
 - `CREDIT`: `{ href, text }` for the site footer credit (rendered once on every site page, omitted on `landing.html`).
 - `MapStore`: state container class for `overviewData`, `marketingData`, `pages`, and cross-page quote lookup.
-- `EmpathySite`: renderer class; `new EmpathySite(store, {}).render(id)` returns the complete HTML body for page `id`, including the wordmark header and six-area top menu, a sidebar listing only the current area's pages with the current page marked, the narrow-screen Menu drawer with all areas above the current area's pages, and the unchanged footer credit.
+- `EmpathySite`: renderer class; `new EmpathySite(store, {}).render(id)` returns the complete HTML body for page `id`, including the wordmark header and seven-area top menu, a sidebar listing only the current area's pages with the current page marked, the narrow-screen Menu drawer with all areas above the current area's pages, and the unchanged footer credit.
 - `BUSINESS_FIELDS`: the 21 Business page fields in order as `{ key, label, type? }`; `BusinessInfo`: lookups, safe links and `fill(text)`, which fills the short placeholders in `BusinessInfo.FILLS` (`[Company]`, `[Your name]`, `[Your title]`, `[Your city]`, `[Your price]`, `[Your guarantee]`, `[Your phone]`, `[Your email]` and a few more) and drops any other.
 - `LandingPage`: standalone landing-page renderer class; `new LandingPage(store).render()` returns the complete `landing.html` document string.
 - `VOICES`: `['buyer', 'prospect', 'competitor', 'data']`.

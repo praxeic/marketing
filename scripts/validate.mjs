@@ -36,10 +36,11 @@ class Spec {
 
   static AREAS = [
     { id: 'research', title: 'Research', pages: ['overview', 'av-01', 'bj-01', 'bj-02', 'bj-03', 'bj-04', 'bj-05', 'bj-06', 'bj-07', 'bj-08', 'bj-09', 'bj-10', 'bj-11', 'bj-12', 'bj-13', 'bj-14', 'ca-01', 'ca-02', 'ca-03', 'ca-04', 'ca-05', 'ca-06', 'ca-07', 'ca-08'], navHeading: 'RESEARCH' },
-    { id: 'general', title: 'General', pages: ['mc-mission', 'mc-story', 'mc-pitch', 'mc-journey', 'mc-cta', 'of-01', 'of-02', 'of-03', 'mc-story-ads', 'mc-posts'], navHeading: 'GENERAL' },
-    { id: 'social', title: 'Social Media', pages: ['sm-strategy', 'sm-places', 'sm-group-posts', 'sm-profile-posts', 'sm-scripts', 'sm-calendar', 'sm-tracker'], navHeading: 'SOCIAL MEDIA' },
-    { id: 'website', title: 'Website', pages: ['website-overview', 'mc-landing', 'business', 'website-homepage'], navHeading: 'WEBSITE' },
+    { id: 'general', title: 'General', pages: ['mc-mission', 'mc-story', 'mc-pitch', 'mc-journey', 'mc-cta'], navHeading: 'GENERAL' },
+    { id: 'social', title: 'Social Media', pages: ['sm-strategy', 'sm-places', 'sm-group-posts', 'sm-profile-posts', 'mc-posts', 'sm-scripts', 'sm-calendar', 'sm-tracker'], navHeading: 'SOCIAL MEDIA' },
+    { id: 'website', title: 'Website', pages: ['website-overview', 'mc-landing', 'business', 'of-01', 'of-02', 'of-03', 'website-homepage'], navHeading: 'WEBSITE' },
     { id: 'email', title: 'Email', pages: ['mc-emails', 'email-drip', 'email-broadcast'], navHeading: 'EMAIL' },
+    { id: 'ads', title: 'Ads', pages: ['mc-story-ads'], navHeading: 'ADS' },
     { id: 'funnel', title: 'Funnel', pages: ['funnel-placeholder'], navHeading: 'FUNNEL' }
   ];
 
@@ -850,7 +851,7 @@ class TextAuditor {
   }
 }
 
-/** The generated site has a six-area top menu, a current-area-only sidebar, and a Menu drawer on narrow screens. */
+/** The generated site has a seven-area top menu, a current-area-only sidebar, and a Menu drawer on narrow screens. */
 class SidebarChecks {
   static WIDTH = '260px';
   static BREAKPOINT = /@media\s*\(max-width:\s*800px\)\s*\{([\s\S]*?)\n\}/;
@@ -870,7 +871,7 @@ class SidebarChecks {
     const expectedAreas = Spec.AREAS.map((item) => ({ item, page: Spec.pagesInNavArea(item.id)[0] }));
     r.check(Boolean(areaSection) && areaLinks.length === expectedAreas.length && expectedAreas.every(({ item, page: first }, i) =>
       first && areaLinks[i] && areaLinks[i][2] === first.file && HtmlUtils.stripTags(areaLinks[i][3]) === item.title),
-      `${where}: drawer must show the six areas in order, each linking to its first page`);
+      `${where}: drawer must show the seven areas in order, each linking to its first page`);
     const expectedPages = area ? Spec.pagesInNavArea(area.id) : [];
     r.check(Boolean(area) && Boolean(pageSection) && pageLinks.length === expectedPages.length && expectedPages.every((expected, i) =>
       pageLinks[i] && pageLinks[i][2] === expected.file && HtmlUtils.stripTags(pageLinks[i][3]) === expected.title),
@@ -896,7 +897,7 @@ class SidebarChecks {
     const expected = Spec.AREAS.map((item) => ({ area: item, page: Spec.pagesInNavArea(item.id)[0] }));
     r.check(Boolean(menu) && links.length === expected.length && expected.every(({ area, page: first }, i) =>
       first && links[i] && links[i][2] === first.file && HtmlUtils.stripTags(links[i][3]).toUpperCase() === area.navHeading),
-      `${where}: top menu must link the six areas in order to each area's first page`);
+      `${where}: top menu must link the seven areas in order to each area's first page`);
     const current = links.filter((link) => /\bclass="active"/.test(link[1]) && /\baria-current="location"/.test(link[1])).map((link) => link[2]);
     const first = area ? Spec.pagesInNavArea(area.id)[0] : null;
     r.check(current.length === 1 && first && current[0] === first.file, `${where}: top menu must mark the current page's area`);
@@ -1123,7 +1124,7 @@ class TemplateChecks {
     r.check(
       Array.isArray(kit.AREAS) && kit.AREAS.length === Spec.AREAS.length &&
       Spec.AREAS.every((a, i) => kit.AREAS[i] && kit.AREAS[i].id === a.id && kit.AREAS[i].title === a.title && JSON.stringify(kit.AREAS[i].pages) === JSON.stringify(a.pages)),
-      'EmpathySiteKit.AREAS must match the six site navigation areas in order'
+      'EmpathySiteKit.AREAS must match the seven site navigation areas in order'
     );
     r.check(
       Array.isArray(kit.STAGES) && kit.STAGES.length === Spec.STAGES.length &&
@@ -1139,7 +1140,7 @@ class TemplateChecks {
     r.check(pagesOk, 'EmpathySiteKit.PAGES must match the complete template page spec in order');
     const siteAreas = Spec.AREAS.flatMap((a) => a.pages);
     r.check(Spec.PAGES.every((p) => siteAreas.filter((id) => id === p.id).length === 1) && siteAreas.length === Spec.PAGES.length && siteAreas.every((id) => Spec.pageById(id)) && new Set(siteAreas).size === Spec.PAGES.length,
-      'every site page must be reachable from exactly one of the six navigation areas');
+      'every site page must be reachable from exactly one of the seven navigation areas');
     r.check(JSON.stringify(kit.AVATAR_SECTIONS) === JSON.stringify(Spec.AVATAR_SECTIONS) && JSON.stringify(kit.LIKELIHOODS) === JSON.stringify(Spec.LIKELIHOODS) &&
       JSON.stringify(kit.TOP_AREAS) === JSON.stringify(Spec.TOP_AREAS),
       'EmpathySiteKit.AVATAR_SECTIONS, LIKELIHOODS and TOP_AREAS must match the Customer avatar spec in scripts/validate.mjs');
@@ -2944,7 +2945,7 @@ class SocialChecks {
   /** Resolves "sm-group-posts G01" against the site's post pages. */
   post(ref, pages) {
     const [pageId, id] = String(ref || '').trim().split(/\s+/);
-    if (!['sm-group-posts', 'sm-profile-posts', 'sm-scripts'].includes(pageId)) return null;
+    if (!['sm-group-posts', 'sm-profile-posts', 'mc-posts', 'sm-scripts'].includes(pageId)) return null;
     const d = pages[pageId];
     return d ? this.list(d.posts).find((p) => p && p.id === id) || null : null;
   }
@@ -4474,7 +4475,7 @@ class ExampleSiteChecks {
  * every tracker row stays in order with any count already reported.
  */
 class SocialHistoryChecks {
-  static PAGES = ['sm-group-posts', 'sm-profile-posts', 'sm-scripts', 'sm-calendar', 'sm-tracker'];
+  static PAGES = ['sm-group-posts', 'sm-profile-posts', 'mc-posts', 'sm-scripts', 'sm-calendar', 'sm-tracker'];
 
   constructor(report) { this.report = report; }
 

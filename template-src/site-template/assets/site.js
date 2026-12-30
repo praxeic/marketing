@@ -30,10 +30,11 @@
 
   const AREAS = [
     { id: 'research', title: 'Research', pages: 'overview av-01 bj-01 bj-02 bj-03 bj-04 bj-05 bj-06 bj-07 bj-08 bj-09 bj-10 bj-11 bj-12 bj-13 bj-14 ca-01 ca-02 ca-03 ca-04 ca-05 ca-06 ca-07 ca-08'.split(' ') },
-    { id: 'general', title: 'General', pages: 'mc-mission mc-story mc-pitch mc-journey mc-cta of-01 of-02 of-03 mc-story-ads mc-posts'.split(' ') },
-    { id: 'social', title: 'Social Media', pages: ['sm-strategy', 'sm-places', 'sm-group-posts', 'sm-profile-posts', 'sm-scripts', 'sm-calendar', 'sm-tracker'] },
-    { id: 'website', title: 'Website', pages: 'website-overview mc-landing business website-homepage'.split(' ') },
+    { id: 'general', title: 'General', pages: 'mc-mission mc-story mc-pitch mc-journey mc-cta'.split(' ') },
+    { id: 'social', title: 'Social Media', pages: 'sm-strategy sm-places sm-group-posts sm-profile-posts mc-posts sm-scripts sm-calendar sm-tracker'.split(' ') },
+    { id: 'website', title: 'Website', pages: 'website-overview mc-landing business of-01 of-02 of-03 website-homepage'.split(' ') },
     { id: 'email', title: 'Email', pages: 'mc-emails email-drip email-broadcast'.split(' ') },
+    { id: 'ads', title: 'Ads', pages: ['mc-story-ads'] },
     { id: 'funnel', title: 'Funnel', pages: 'funnel-placeholder'.split(' ') }
   ];
 
@@ -801,7 +802,7 @@
       return `<a href="${page.file}"${cls}>${Html.esc(page.title)}</a>`;
     }
 
-    /** The desktop sidebar lists only this page's area; the mobile drawer adds all six area links above it. */
+    /** The desktop sidebar lists only this page's area; the mobile drawer adds all area links above it. */
     nav(current) {
       const currentAreaId = this.navAreaFor(current);
       const currentArea = AREAS.find((area) => area.id === currentAreaId) || AREAS[0];
