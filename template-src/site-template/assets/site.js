@@ -496,7 +496,7 @@
     }
 
     read() {
-      try { const v = JSON.parse(this.storage && this.storage.getItem(PlanState.KEY) || '{}'); return Html.obj(v) ? v : {}; } catch (e) { return {}; }
+      try { const v = JSON.parse(this.storage && this.storage.getItem(PlanState.KEY) || '{}'); return Html.obj(v) && !Array.isArray(v) ? v : {}; } catch (e) { return {}; }
     }
 
     has() { return this.steps.length > 0; }
