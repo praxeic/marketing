@@ -355,11 +355,11 @@ static P = { arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>', copy: '<rect x="8" y="8
 class DayLog {
 constructor(storage, doc) { this.s = storage; this.doc = doc; this.days = this.read(); }
 read() { try { const v = JSON.parse(this.s.getItem('px-day') || '{}'); return v && typeof v === 'object' ? v : {}; } catch (e) { return {}; } }
-get(date) { return this.days[date] || {}; }
+get(date) { const d = this.days[date]; return d && typeof d === 'object' && !Array.isArray(d) ? d : {}; }
 n(date, i) { return +this.get(date)[i.id + '#n'] || 0; }
 done(date, i) { const d = this.get(date); return (i.id in d ? !!d[i.id] : !!i.posted) || (i.min > 0 && this.n(date, i) >= i.min); }
 doneN(day) { return day.items.filter((i) => this.done(day.date, i)).length; }
-put(date, k, v) { (this.days[date] = this.days[date] || {})[k] = v; try { this.s.setItem('px-day', JSON.stringify(this.days)); } catch (e) { /* private mode */ } this.doc.dispatchEvent(new CustomEvent('px-day')); }
+put(date, k, v) { (this.days[date] = this.get(date))[k] = v; try { this.s.setItem('px-day', JSON.stringify(this.days)); } catch (e) { /* private mode */ } this.doc.dispatchEvent(new CustomEvent('px-day')); }
 tick(date, i, on) { this.put(date, i.id, on); if (!on && i.min > 0 && this.n(date, i) >= i.min) this.put(date, i.id + '#n', i.min - 1); }
 count(date, i, v) { this.put(date, i.id + '#n', Math.max(0, Math.min(i.max, v | 0))); }
 }
@@ -456,7 +456,7 @@ static LIB = { research: 'Who your customers are, what stops them, and what your
 title() { return `Your marketing plan · ${this.biz('name')}`; }
 render() {
 const s = this.stats(), th = (this.report && this.report.thesis) || {}, [h1, ...rest] = String((this.store.overviewData.areas || {}).bj || '').split(/;\s*/);
-const h = th.insight || (h1 ? h1.replace(/\.?$/, '.') : `Your marketing plan for ${this.biz('name')}.`), sub = th.insight ? th.sub || '' : rest.join('; ').replace(/^./, (x) => x.toUpperCase());
+const ti = th.insight || th.t, h = ti || (h1 ? h1.replace(/\.?$/, '.') : `Your marketing plan for ${this.biz('name')}.`), sub = ti ? th.sub || th.d || '' : rest.join('; ').replace(/^./, (x) => x.toUpperCase());
 const lead = s.all ? `That’s the one thing to know from ${s.buyer} customer quotes${s.rivals ? ` and ${s.rivals} competitors` : ''}. ` : '', t = this.daily.talkStart;
 return `<section class="hp-hero"><div><div class="px-eyebrow">Your marketing plan · ${T.esc(this.biz('name'))}</div><h1 class="hp-h1">${T.marks(h)}</h1><p class="hp-sub">${T.esc(lead + String(sub).replace(/[*~]/g, ''))}${lead ? ' Everything in this plan is built on it.' : ''}</p></div>${this.progress()}</section>
 <section class="px-sec"><div class="px-sec-hd"><div><h2 class="px-h2">Start here</h2><p>${t >= this.today ? `Three things before ${T.wd(t)}, when your first real conversations start.` : 'Three things to do first.'}</p></div></div><div class="hp-start">${this.practiceCard()}<div class="hp-two">${this.reportCard()}${this.planCard()}</div></div></section>
@@ -543,8 +543,8 @@ html() {
 const go = this.url(this.links.offer), yt = this.url(this.links.youtube);
 const card = yt ? `<div class="px-panel hp-card"><b><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="6" fill="var(--ink)"/><path d="M11.5 6.2v7.6l6.4-3.8z" fill="var(--lime)"/></svg>Learn the method on YouTube</b><p>Short videos from Praxeic on the marketing method behind this plan.</p><a class="px-btn sm" href="${T.esc(yt)}" target="_blank" rel="noopener">Watch</a></div>` : '';
 return `<section class="px-sec hp-px"><div><div class="px-eyebrow">Who built this plan</div><h2>Praxeic: marketing that works for small businesses, and the AI employees that help run it.</h2><p>This plan comes from Read Your Customers’ Minds, the Praxeic marketing research plugin. It reads what your customers already say in public and turns it into words, posts and steps you can use this week.</p>
-<dl><div><dt>Marketing that starts with the customer</dt><dd>Every line in your plan is traced to a real quote, so you’re never guessing what to say.</dd></div><div><dt>AI employees for the daily work</dt><dd>Praxeic sets up AI employees that take repeat work off a small team’s plate.</dd></div></dl></div>
-<div class="hp-side"><div class="px-panel hp-card"><div class="px-eyebrow">AI employees</div><b>A first AI employee, set up free</b><p>Praxeic can set up a first AI employee for repeat work like posting, replies or keeping the tracker. The first setup is free.</p>${go ? `<a class="px-btn sm" href="${T.esc(go)}">About AI employees ${T.ic('arrow')}</a>` : ''}</div>${card}</div></section>`;
+<dl><div><dt>Marketing that starts with the customer</dt><dd>Your copy is traced to real customer quotes, and anything without one is marked for you to confirm.</dd></div><div><dt>AI employees for the daily work</dt><dd>Praxeic sets up AI employees that take repeat work off a small team’s plate.</dd></div></dl></div>
+<div class="hp-side"><div class="px-panel hp-card"><div class="px-eyebrow">AI employees</div><b>Your first AI employee setup</b><p>Praxeic sets up a first AI employee for a repeat job like follow-ups or replies, at no cost.</p>${go ? `<a class="px-btn sm" href="${T.esc(go)}">About AI employees ${T.ic('arrow')}</a>` : ''}</div>${card}</div></section>`;
 }
 }
 /** The focus report: thesis cover, ranked priorities with buyer evidence, right / stop / proof, Save as PDF. */
