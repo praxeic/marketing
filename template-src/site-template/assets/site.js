@@ -30,7 +30,7 @@
     { id: 'general', title: 'General', pages: 'mc-mission mc-story mc-pitch mc-journey mc-cta'.split(' ') },
     { id: 'social', title: 'Social Media', groups: [['Strategy', 'sm-strategy sm-places'], ['Posts', 'sm-group-posts sm-profile-posts mc-posts'], ['Conversations', 'sm-scripts'], ['Planning', 'sm-calendar sm-tracker']] },
     { id: 'website', title: 'Website', pages: 'website-overview mc-landing business of-01 of-02 of-03 website-homepage'.split(' ') },
-    { id: 'email', title: 'Email', pages: 'mc-emails email-drip email-broadcast'.split(' ') },
+    { id: 'email', title: 'Email', groups: [['Overview', 'em-overview'], ['Drip sequence', 'em-drip'], ['Broadcasts', 'em-broadcasts']] },
     { id: 'ads', title: 'Ads', pages: ['mc-story-ads'] },
     { id: 'funnel', title: 'Funnel', pages: 'funnel-placeholder'.split(' ') }
   ].map((a) => {
@@ -88,7 +88,6 @@
     { id: 'mc-story-ads', area: 'copy', file: 'copy-story-ads.html', dataFile: 'data/mc-story-ads.js', title: 'Story ads funnel', question: 'Which story ads move them from cold to hot?' },
     { id: 'mc-landing', area: 'copy', file: 'copy-landing.html', dataFile: 'data/mc-landing.js', title: 'Sales page', question: 'How does the page turn a visitor into a lead?' },
     { id: 'mc-posts', area: 'copy', file: 'copy-posts.html', dataFile: 'data/mc-posts.js', title: 'A week of posts', question: 'What seven posts, one per format, speak to them?' },
-    { id: 'mc-emails', area: 'copy', file: 'copy-emails.html', dataFile: 'data/mc-emails.js', title: 'Welcome emails', question: 'How do we move a new contact from Problem Aware to Offer Aware?' },
     { id: 'sm-strategy', area: 'social', file: 'social-strategy.html', dataFile: 'data/sm-strategy.js', title: 'Social strategy', question: 'How do we turn organic social into booked appointments?' },
     { id: 'sm-places', area: 'social', file: 'social-places.html', dataFile: 'data/sm-places.js', title: 'Where to post', question: 'Where does this audience already gather, and what does each place allow?' },
     { id: 'sm-group-posts', area: 'social', file: 'social-group-posts.html', dataFile: 'data/sm-group-posts.js', title: 'Group posts', question: 'Which booster and value posts earn trust in the groups?' },
@@ -98,8 +97,9 @@
     { id: 'sm-tracker', area: 'social', file: 'social-tracker.html', dataFile: 'data/sm-tracker.js', title: 'Prospecting tracker', question: 'Which posts and places book appointments?' },
     { id: 'website-overview', area: '', file: 'website.html', title: 'Website', summary: 'Build a customer-facing website from your sales page and business details. A homepage is coming in a later update.' },
     { id: 'website-homepage', area: '', file: 'homepage.html', title: 'Homepage', placeholder: true },
-    { id: 'email-drip', area: '', file: 'drip-emails.html', title: 'Drip emails', placeholder: true },
-    { id: 'email-broadcast', area: '', file: 'broadcast-emails.html', title: 'Broadcast emails', placeholder: true },
+    { id: 'em-overview', area: 'email', file: 'email-overview.html', dataFile: 'data/em-overview.js', title: 'Email overview', question: 'How do the drip sequence and the broadcasts work together?' },
+    { id: 'em-drip', area: 'email', file: 'drip-emails.html', dataFile: 'data/em-drip.js', title: 'Drip sequence', question: 'Which 5 emails move a new subscriber from Problem Aware to Offer Aware?' },
+    { id: 'em-broadcasts', area: 'email', file: 'broadcast-emails.html', dataFile: 'data/em-broadcasts.js', title: 'Broadcasts', question: 'Which one-off emails keep the whole list warm and buying?' },
     { id: 'funnel-placeholder', area: '', file: 'funnel.html', title: 'Coming later', placeholder: true, placeholderText: 'Coming later' },
   ];
 
@@ -1075,6 +1075,7 @@ ${gaps}`;
       const exploreHtml = this.exploreSection(data.explore, page.id);
       const notesHtml = this.notesSection(data.notes);
       const social = page.area === 'social' ? new SocialRenderer(this.store, this.text) : null;
+      const email = page.area === 'email' ? new EmailRenderer(this.text) : null;
       const head = `<section class="hero">
   <div class="kicker">${Html.esc(kicker)}</div>
   <h1>${Html.esc(page.title)}</h1>
@@ -1112,6 +1113,7 @@ ${page.id === 'mc-landing' ? this.landingTraceability(data.landing, page.id) : '
 ${this.blocks.renderAll(data.blocks, page.id)}
 ${page.id === 'mc-posts' ? this.postsSection(data.posts, page.id) : ''}
 ${social ? social.render(page.id, data) : ''}
+${email ? email.render(page.id, data) : ''}
 ${exploreHtml}
 ${notesHtml}`;
     }
@@ -1965,7 +1967,51 @@ ${this.bodyFlow(data)}
     }
   }
 
+  class EmailRenderer {
+    constructor(text) { this.text = text; }
+
+    render(pageId, data) {
+      const emails = Array.isArray(data.emails) ? data.emails.filter((e) => e && typeof e === 'object') : [];
+      const cards = emails.map((email) => this.card(pageId, email)).join('\n');
+      const heading = pageId === 'em-drip' ? 'The drip sequence' : 'Broadcast emails';
+      const section = cards ? `<section class="emails-section" aria-labelledby="emails-heading"><h2 id="emails-heading" class="section-title">${heading}</h2>${cards}</section>` : '';
+      const before = Array.isArray(data.beforePublish) ? data.beforePublish.map((x) => String(x || '').trim()).filter(Boolean) : [];
+      const checklist = before.length
+        ? `<section class="card honesty before-publish-checklist" aria-labelledby="email-before-publish-heading"><div class="section-head"><h2 id="email-before-publish-heading">Before you publish</h2></div><ul class="notes-list">${before.map((item) => `<li>${this.text.inline(item)}</li>`).join('')}</ul></section>`
+        : '';
+      return section + checklist;
+    }
+
+    card(pageId, email) {
+      const isDrip = pageId === 'em-drip';
+      const title = isDrip ? `Day ${email.day} · ${email.stage || ''}` : `${email.type || ''} · ${email.title || ''}`;
+      const fields = [
+        ['Subject', email.subject],
+        ['Alternates', Array.isArray(email.altSubjects) ? email.altSubjects.join(' · ') : ''],
+        ['Preview', email.preview]
+      ];
+      if (!isDrip) fields.push(['When', email.when], ['Purpose', email.purpose]);
+      const rows = fields.filter(([, value]) => String(value || '').trim()).map(([label, value]) =>
+        `<div class="field-row"><div class="field-label"><span class="label">${label}</span></div><div class="field-value"><p>${this.text.inline(value)}</p></div></div>`).join('\n');
+      const body = this.text.paragraphs(email.body || '');
+      const sources = this.text.quoteRefPills(email.quoteRefs, pageId);
+      return `<article class="card email-card" id="${Html.esc(email.id || '')}">
+  <div class="section-head"><h3>${Html.esc(title)}</h3>${!isDrip ? Html.badge(email.type) : ''}${Html.badge(email.flag)}</div>
+  <div class="fields-list">${rows}</div>
+  <div class="email-body">${body}</div>
+  <div class="email-cta"><span class="label">CTA</span><p>${this.text.inline(email.cta || '')}</p></div>
+  ${sources ? `<div class="email-sources"><span class="label">Sources</span>${sources}</div>` : ''}
+</article>`;
+    }
+  }
+
   class EmpathySite {
+    static LEGACY_PAGE_IDS = Object.freeze({ 'email-drip': 'em-drip', 'email-broadcast': 'em-broadcasts', 'mc-emails': 'em-drip' });
+
+    static resolvePageId(rawPageId) {
+      return EmpathySite.LEGACY_PAGE_IDS[rawPageId] || rawPageId;
+    }
+
     constructor(store, doc) {
       this.store = store;
       this.doc = doc;
@@ -1979,7 +2025,8 @@ ${this.bodyFlow(data)}
     }
 
     mount() {
-      const pageId = this.doc.body.getAttribute('data-page') || 'overview';
+      const rawPageId = this.doc.body.getAttribute('data-page') || 'overview';
+      const pageId = EmpathySite.resolvePageId(rawPageId);
       const app = this.doc.getElementById('app');
       app.innerHTML = this.render(pageId);
       const page = PAGES.find((p) => p.id === pageId);

@@ -1,12 +1,12 @@
 # Offer and Marketing Copy Method
 
-Read this before writing `data/marketing.js`, any `data/of-*.js` or `data/mc-*.js` file, `OFFER.md`, `MARKETING-COPY.md`, or `landing.html`. For the exact JavaScript envelope and block schemas, read `../marketing-research/data-format.md`.
+Read this before writing `data/marketing.js`, any `data/of-*.js`, `data/mc-*.js` or `data/em-*.js` file, `OFFER.md`, `MARKETING-COPY.md`, `EMAIL.md`, or `landing.html`. For the exact JavaScript envelope and block schemas, read `../marketing-research/data-format.md`.
 
-## Shared page envelope and rules (every `of-*` and `mc-*` page)
+## Shared page envelope and rules (every `of-*`, `mc-*`, and `em-*` page)
 
-Every file in `site/data/of-*.js` and `site/data/mc-*.js` makes one `EmpathyMap.page({...});` call using plain text only (no HTML, no Markdown inside JSON strings):
+Every file in `site/data/of-*.js`, `site/data/mc-*.js`, and `site/data/em-*.js` makes one `EmpathyMap.page({...});` call using plain text only (no HTML, no Markdown inside JSON strings). Email's page-specific contract is in `email.md`; the shared envelope and voice rules here still apply:
 
-- `id`: exact page ID (`of-01`..`of-03`, `mc-mission`..`mc-emails`)
+- `id`: exact page ID (`of-01`..`of-03`, `mc-mission`..`mc-posts`, or `em-overview`..`em-broadcasts`)
 - `built`: `"YYYY-MM-DD"`
 - `source`: `"derived"` (`"answers"` survives only on pages from older quick-interview folders)
 - `statement`: `{ "text": "ONE clear sentence answering the page question, tailored to this business's industry and offer.", "flag": "" }`
@@ -141,7 +141,7 @@ Apply these principles generically to whatever business and industry the user ru
 
 ---
 
-## Area 4: MARKETING COPY (9 pages + `landing.html`)
+## Area 4: MARKETING COPY (8 pages + `landing.html`)
 
 ### 4. Mission statement (`data/mc-mission.js`, `copy-mission.html`)
 
@@ -297,25 +297,14 @@ Apply these principles generically to whatever business and industry the user ru
   4. **Here's exactly how I do it** (`tactical`): `hook` (`Here's how to [result]..`) → `why-fail` (why most people fail, explained by how the system or platform works) → `wants` (paired lists `Here's what [X] wants:` / `Here's what they DO NOT want:`) → `process` (a numbered process of 4–6 steps with `I'll break this down in a minute` and a breakdown of the key step) → `signoff` (sign-off plus a `P.S.` with an engagement twist).
   5. **If you had to...** (`question-hook`): `hook` (a stakes question as the first line, `If you...?`) → `questions` (2–3 follow-up questions naming the bad options buyers actually try, from the research) → `principle` (short one-line sentences) → `ask` (styled bold: ask readers to answer in the comments).
   6. **Life-update proof** (`life-update`): `headline` (plain news about the owner's milestone; user-supplied, otherwise a fill-in marker) → `story` (3–6 short lines showing the result of the method without selling; marker unless stated) → `close` (a reflective close, no CTA or a soft one).
-- **Voice checklist (every post; the validator checks the mechanical ones):**
+- **Voice checklist (every post and email; the validator checks mechanical rules):**
   - One sentence per line with a blank line between lines; no paragraph longer than 2 sentences. Keep most lines short.
   - Spoken punctuation (`..`, `…`) and at most 2 fillers (`Haha`, `Yea`, `Ok`, `lol`) per post. One talk-out-loud aside. A casual sign-off (`Hope this helps.`, `Good luck!`, `Do you agree?`).
-  - Unicode math sans-serif bold or italic only on the hook line and at most one key reveal line; CAPS for single emphasis words or the short fix.
+  - Posts may use Unicode math sans-serif bold or italic on the hook and one key reveal; emails never use Unicode styled letters.
   - Concrete specifics from the research or the user, never invented. Admit a struggle before advising, and blame the prevailing knowledge or "the experts", never the reader.
-  - Never: em-dashes (`—`) or an en-dash used as a dash; AI tells (delve, game-changer, unlock, unleash, elevate, landscape, "in today's fast-paced", "it's not just X, it's Y", "let's dive in", "here's the thing:", tapestry, "navigate the complexities", seamless, robust, leverage, "I hope this finds you"); a tidy recap or "In summary" / "In conclusion" ending; more than 1 emoji; more than 3 hashtags, and hashtags only on the last line.
+  - Never: em-dashes (`—`) or an en-dash used as a dash; AI tells (delve, game-changer, unlock, unleash, elevate, landscape, "in today's fast-paced", "it's not just X, it's Y", "let's dive in", "here's the thing:", tapestry, "navigate the complexities", seamless, robust, leverage, "I hope this finds you"); a tidy recap or "In summary" / "In conclusion" ending; more than 1 emoji; more than 3 hashtags on posts, hashtags only on a post's last line, or any hashtags in emails.
   - Cite the quotes that fed each pain or objection line in the post's `quoteRefs` and in the page `notes`, never inside the post text.
 - **Required structure:** top-level `"posts"` array of exactly 7 objects `{ "format": "<format id>", "title": "Post N: <short name>", "outline": [7 answers] (7-Question posts only), "parts": [{ "part": "<part id>", "text": "..." }], "quoteRefs": ["bj-05 Q01"], "flag": "inference" }`. `quoteRefs` is non-empty in map mode; in interview mode use `[]` with a flag. `blocks` holds a short how-to-use note.
-
-### 12. Welcome emails (`data/mc-emails.js`, `copy-emails.html`)
-
-- **Question:** `How do we move a new contact from Problem Aware to Offer Aware?`
-- **`statement.text`:** ONE sentence describing how the welcome sequence earns trust from Problem Aware to Offer Aware.
-- **Required block:** `cards` block with **3 to 5 items**:
-  - `title`: `"Email N: <subject>"` (for example `"Email 1: ..."`, `"Email 2: ..."`, ...)
-  - `tag`: one of the 5 awareness stages (`STAGES`). The **first email MUST be `"Problem Aware"`**, the **last email MUST be `"Offer Aware"`**, and **stages MUST NEVER move backwards**.
-  - `body`: helpful plain-text email grounded in the map, leading with recognition and practical help before presenting the focused offer.
-  - `meta`: **the one CTA line** (single line, no newline; conversational tone from `of-02`).
-  - `quoteRefs` / `flag`: cited `<pageId> Qnn` references, or an explicit flag.
 
 ---
 
@@ -389,7 +378,6 @@ Trace every slot, block, and field to its evidence (`quoteRefs`). Older folders 
 | | `fix`, `switch`, `process`, `benefits` | `bj-13`, `bj-14`, `of-01`, `of-02` | `F` / `I` |
 | | `credibility`, `authority`, `struggle`, `moment`, `headline`, `story` | the user's own words only | `[Confirm before publishing: ...]` otherwise |
 | | `close`, `cta`, `ask` | `mc-cta`, `of-02` CTAs | `I` |
-| **`mc-emails`** | `Email 1`..`Email N` (`Problem Aware` → `Offer Aware`) | `bj-05`..`bj-14`, `of-01`..`of-03`, `mc-cta`, `mc-journey` | `I` / `F` |
 
 ---
 
@@ -398,7 +386,7 @@ Trace every slot, block, and field to its evidence (`quoteRefs`). Older folders 
 Write plain-text Markdown mirrors in `empathy-map/<slug>/` (skipping either file if it already exists unless the user explicitly requested a refresh with a `.bak` backup):
 
 - `OFFER.md` covers `of-01`, `of-02`, `of-03` in order.
-- `MARKETING-COPY.md` covers `mc-mission`, `mc-pitch`, `mc-story`, `mc-cta`, `mc-journey`, `mc-story-ads`, `mc-landing`, `mc-posts`, `mc-emails` in order.
+- `MARKETING-COPY.md` covers `mc-mission`, `mc-pitch`, `mc-story`, `mc-cta`, `mc-journey`, `mc-story-ads`, `mc-landing`, `mc-posts` in order.
 
 For each page section, include in this exact order:
 1. Heading (`## <Page title>`) and the page question.

@@ -31,7 +31,7 @@ Use the user's saved empathy map from `/marketing-research`; do not research the
 2. Ground claims in the map: lead with transformation (`bj-03`, `bj-04`, `bj-13`); use pain/stakes from `bj-05`–`bj-08`, `bj-11`; position from `bj-09`, `bj-10`, `bj-12`, `bj-14`. When `ca-*.js` exists, avoid clichés in `ca-03`/`ca-04` and differentiate from offers/funnels in `ca-01`, `ca-05`, `ca-06`.
 3. After the copy, add a short **Why this works** list: each key phrase/claim, exact citation, and verbatim quote, e.g. `"<verbatim phrase>" — (bj-04 Q02)`.
 4. Never promise anything flagged `unproven` or outside the user's offer. If a needed claim lacks evidence, flag it as unproven.
-5. For a full Offer, 5-stage messaging, story ads funnel, posts, welcome emails, and standalone `landing.html`, say `/marketing` builds the full set in the same website.
+5. For a full Offer, 5-stage messaging, story ads funnel, posts, a drip sequence, broadcasts, and standalone `landing.html`, say `/marketing` builds the full set in the same website.
 
 ## Check copy
 

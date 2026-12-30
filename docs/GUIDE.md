@@ -6,7 +6,7 @@ by Praxeic · installs as `praxeic-marketing@praxeic`
 
 **Know exactly what to say to get your customers to want to buy your stuff.**
 
-Read Your Customers' Minds (plugin name `praxeic-marketing`) is a plugin for Claude and for ChatGPT / Codex. Tell it who you sell to and what you offer. Its local website covers **Buyer's Journey**, **Competitive Analysis**, **Offer**, **Marketing Copy**, and **Social Media**, grounded in verbatim public quotes with a link and date on every source, plus plain-text Markdown mirrors and a publishable standalone sales landing page.
+Read Your Customers' Minds (plugin name `praxeic-marketing`) is a plugin for Claude and for ChatGPT / Codex. Tell it who you sell to and what you offer. Its local website covers **Buyer's Journey**, **Competitive Analysis**, **Offer**, **Marketing Copy**, **Email**, and **Social Media**, grounded in verbatim public quotes with a link and date on every source, plus plain-text Markdown mirrors and a publishable standalone sales landing page.
 
 Every content page follows the same rule:
 - **One main statement first:** a single clear sentence answering that page's question, tailored to your industry and offer.
@@ -25,7 +25,8 @@ No account, no sign-in, no server, no tracking. Everything stays in your project
 | **BUYER'S JOURNEY** (14 pages) | `/marketing-research` | Audience profile (demographic, geographic, psychographic, financial), surface desire, who they want to become, the transformation, the obstacle, how it feels and how long stuck, why now, cost of inaction (6 months and 6 years), current spend, what they love, what they hate, market gap, what they actually want, and our USP. |
 | **COMPETITIVE ANALYSIS** (8 pages) | `/marketing-research` | Real competitors and how they answer the Buyer's Journey, social posts by awareness stage, hooks and angles, verbatim paid ad words by stage, competitor offers, step-by-step mapped funnels (Ad → Page → Opt-in → Follow-up → Offer), scroll-stopping media (described and linked, never re-hosted), and distribution channels. |
 | **OFFER** (3 pages) | `/marketing` | Core offer statement (offer, mechanism, how it works) + Big Domino belief statement; Headline Generator variables, 8–10 headlines across hot/warm/cold audiences, benefits, and friend-text CTAs; and a 3-message offer drop (offer drop, under-5-minute value drop, and yes/no qualification question). |
-| **MARKETING COPY** (9 pages + `landing.html`) | `/marketing` | Mission statement, elevator pitch, marketing story, 3-step call to action, 5-stage buyer's journey messaging, 3-stage story ads funnel (cold value → warm lead magnet → hot offer), sales landing page preview + standalone `landing.html` (laid out section by section on the Perfect Product Descriptions framework), a week of 7 social posts in six proven post formats (7-Question, I had it backwards, Problem / Solution / Story, tactical how-I-do-it, If you had to..., life-update proof), and 3–5 welcome emails (Problem Aware → Offer Aware). |
+| **MARKETING COPY** (8 pages + `landing.html`) | `/marketing` | Mission statement, elevator pitch, marketing story, 3-step call to action, 5-stage buyer's journey messaging, 3-stage story ads funnel, sales landing page preview + standalone `landing.html`, and a week of 7 social posts in six formats. |
+| **EMAIL** (3 pages) | `/marketing` | Email overview, five-email Problem Aware to Offer Aware drip sequence (the welcome sequence is folded in), and six broadcast types: value, story, myth-buster, case-study, offer, and re-engagement. `EMAIL.md` mirrors all copy. |
 | **SOCIAL MEDIA** (7 pages) | `/marketing` | A done-for-you plan to book appointments from organic social: the strategy, verified places to post with their self-promotion rules, booster and value group posts, personal-profile solution, results and offer posts, DM and pre-call scripts, a posting calendar linked to each post, and a printable prospecting tracker that shows whether appointments come from group or profile posts. Run `/marketing` again for more posts or next month's calendar: new posts and dates are added and History keeps every past month with what was posted, skipped or scheduled. |
 
 ## Install
@@ -78,7 +79,7 @@ Then start Codex in your project folder. In ChatGPT, the plugin will appear in t
 - **Claude Code:** run **`/praxeic-marketing:marketing`** (short: `/marketing`).
 - **ChatGPT / Codex:** invoke the **`praxeic-marketing:marketing`** skill, or ask *"Write my offer and marketing copy from my saved research."*
 
-It builds the **Offer** area first (`of-01` through `of-03`) so every downstream piece pulls from one consistent focused-slice offer, then builds all 9 **Marketing Copy** pages (`mc-mission` through `mc-emails`) and generates a standalone **`site/landing.html`** with inline CSS, zero external requests, lead-form markup, and a "Before you publish" connect note. It also builds the Social Media area and can refresh posts or the calendar without redoing research.
+It builds the **Offer** area first (`of-01` through `of-03`) so every downstream piece pulls from one consistent focused-slice offer, then builds all 8 **Marketing Copy** pages (`mc-mission` through `mc-posts`), the 3-page **Email** area, and generates a standalone **`site/landing.html`** with inline CSS, zero external requests, lead-form markup, and a "Before you publish" connect note. It also builds the Social Media area and can refresh posts or the calendar without redoing research.
 
 **No map yet?** `/marketing` starts with the owner interview and full research before writing copy, so every claim can cite real public quotes.
 
@@ -126,7 +127,8 @@ empathy-map/independent-coffee-shop-owners/
   BUYERS-JOURNEY.md         plain-text mirror of the Customer avatar and all 14 Buyer's Journey pages
   COMPETITIVE-ANALYSIS.md   plain-text mirror of all 8 Competitive Analysis pages
   OFFER.md                  plain-text mirror of all 3 Offer pages (written by /marketing)
-  MARKETING-COPY.md         plain-text mirror of all 9 Marketing Copy pages (written by /marketing)
+  MARKETING-COPY.md         plain-text mirror of all 8 Marketing Copy pages (written by /marketing)
+  EMAIL.md                  plain-text mirror of the Email area (written by /marketing)
   SOCIAL-MEDIA.md           plain-text mirror of the 7 Social Media pages (written by /marketing)
   practice/                 transcripts and reports of your practice sessions (written by /practice)
   site/index.html           local four-area website (double-click to open; no server needed)

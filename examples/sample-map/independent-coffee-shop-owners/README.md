@@ -10,9 +10,9 @@ Independent coffee shop owners in the US run tight single-location shops where t
 - **Buyer's Journey** (`BUYERS-JOURNEY.md`): Owners become the unpaid cushion because margins are thin and warnings arrive months too late; they want weekly clarity that the shop is healthy and can pay them, without giving up their evenings or love of the craft.
 - **Competitive Analysis** (`COMPETITIVE-ANALYSIS.md`): Four real US hospitality competitors (MarginEdge, Restaurant365, RASI, The Fork CPAs) target growing restaurant groups via demo-gated funnels and food-cost ads, leaving single-unit coffee shop owners and the owner-paycheck angle open.
 - **Offer** (`OFFER.md`, built with `/marketing`): one focused slice for one-shop owners: a read-only Monday note with a pay-yourself line; any terms the sample owner never stated are marked Confirm before publishing.
-- **Marketing Copy** (`MARKETING-COPY.md`, built with `/marketing`): mission, pitch, story, call to action, five-stage messaging, a three-stage story ads funnel, seven posts and four welcome emails. The publishable sales page is `site/landing.html`.
+- **Marketing Copy** (`MARKETING-COPY.md`, built with `/marketing`): eight pages: mission, pitch, story, call to action, five-stage messaging, story ads, sales page, and posts. Email is separate: a five-email drip sequence and broadcasts in EMAIL.md. The publishable sales page is `site/landing.html`.
 
-No customer results are claimed here, so everything it does or offers is flagged inference. Run `/marketing` again and it skips every existing file and writes nothing.
+No customer results are claimed here, so email case-study results stay marked for owner confirmation. Run `/marketing` again and it skips every existing file and writes nothing.
 
 ## Buyer's Journey at a glance
 

@@ -2,6 +2,12 @@
 
 Acceptance evidence for the Empathy Map plugin sample (`independent-coffee-shop-owners/`). Open `independent-coffee-shop-owners/site/index.html` to browse the seven-area menu, or `independent-coffee-shop-owners/site/landing.html` for the standalone sales page.
 
+## v0.8.0 Email area (2026-12-30)
+
+- EMAIL now has Overview, a five-email drip sequence, and six broadcast types; the welcome sequence is folded into the drip. Email copy never uses a booking URL.
+- MARKETING-COPY.md no longer carries the welcome-email section; EMAIL.md is the separate mirror.
+- Sample site/data/*.js.bak snapshots are not shipped; only current data files remain.
+
 ## v0.6.2 Social refresh dry run (simulated 2027-02-01)
 
 Sample data only: no web or Facebook browsing. The simulated owner ran `/marketing` again and said "plan February, and here's what I posted in January".
@@ -34,7 +40,8 @@ A dry run of the business-details step on the sample Weekly Shop Check (every de
 
 ## v0.3.0 run (2026-12-27)
 
-- **Four-area site built:** Buyer's Journey (`bj-01`..`bj-14` + `BUYERS-JOURNEY.md`), Competitive Analysis (`ca-01`..`ca-08` + `COMPETITIVE-ANALYSIS.md`), Offer (`of-01`..`of-03` + `OFFER.md`), and Marketing Copy (`mc-mission`..`mc-emails` + `MARKETING-COPY.md` + standalone `site/landing.html`). Weekly Shop Check has no customer track record yet.
+- **Four-area site built:** Buyer's Journey (`bj-01`..`bj-14` + `BUYERS-JOURNEY.md`), Competitive Analysis (`ca-01`..`ca-08` + `COMPETITIVE-ANALYSIS.md`), Offer (`of-01`..`of-03` + `OFFER.md`), and Marketing Copy (`mc-mission`..`mc-posts` + `MARKETING-COPY.md` + standalone `site/landing.html`). Weekly Shop Check has no customer track record yet.
+- **Email area built:** `em-*` + `EMAIL.md`.
 - **Customer avatar (`av-01`) not built for this sample:** the page needs its own gap research (DISC language, who else decides, money sources, public industry data) with every new quote re-checked live, and that research has not been run for this sample, so `data/av-01.js` is left out on purpose. The shells and `assets/` are refreshed, so `avatar.html` and the sidebar link render as "Not built yet".
 - **Research quote counts:** **123 verbatim quotes** verified live on 2026-12-27 — **83 Buyer's Journey quotes** across 38 live URLs (`bj-01`..`bj-14`) and **40 Competitive Analysis quotes** across 20 live URLs (`ca-01`..`ca-08`).
 - **Competitors checked (4):** MarginEdge (~73 active US Meta ads), Restaurant365 (~19 active US Meta ads), RASI (Restaurant Accounting Services, Inc.), and The Fork CPAs.
