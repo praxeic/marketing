@@ -1,5 +1,5 @@
 /* Empathy Map local website. Works from file:// with no server, no network and no dependencies.
-   Every page shell loads only assets/site.js; site.js then adds data/map.js, data/marketing.js, data/owner.js, data/business.js and every data/<id>.js itself. */
+   Every page shell loads only assets/site.js; site.js loads core data, the optional request registry, then every registered data/<id>.js itself. */
 (function (root) {
   'use strict';
 
@@ -331,6 +331,119 @@
     }
   }
 
+  /** Validates and merges request-specific research areas without changing the core site registry. */
+  class SpecialRequests {
+    constructor(areas, pages) {
+      this.areas = areas;
+      this.pages = pages;
+      this.baseAreas = areas.slice();
+      this.basePages = pages.slice();
+    }
+
+    slug(value) {
+      const normalized = String(value == null ? '' : value).toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 24).replace(/-+$/g, '');
+      return normalized || 'request';
+    }
+
+    label(value) {
+      const words = String(value == null ? '' : value).replace(/[^A-Za-z0-9]+/g, ' ').trim().split(/\s+/).filter(Boolean);
+      if (!words.length) return 'Request';
+      const full = words.join(' ');
+      if (full.length <= 16) return full;
+      const limit = 15;
+      let short = '';
+      for (const word of words) {
+        const next = short ? `${short} ${word}` : word;
+        if (next.length <= limit) short = next;
+        else {
+          if (!short) short = word.slice(0, limit);
+          break;
+        }
+      }
+      return `${short.replace(/\s+$/g, '')}…`;
+    }
+
+    groupsFor(entry, pageIds) {
+      const allowed = new Set(pageIds);
+      const grouped = new Set();
+      const groups = (Array.isArray(entry.groups) ? entry.groups : []).map((group) => {
+        const title = Array.isArray(group) ? group[0] : group && group.title;
+        const rawPages = Array.isArray(group) ? group[1] : group && group.pages;
+        const ids = (Array.isArray(rawPages) ? rawPages : String(rawPages || '').split(/\s+/))
+          .map((id) => String(id || '').trim()).filter((id) => allowed.has(id) && !grouped.has(id));
+        ids.forEach((id) => grouped.add(id));
+        return { title: String(title || ''), pages: ids };
+      }).filter((group) => group.pages.length);
+      const ungrouped = pageIds.filter((id) => !grouped.has(id));
+      if (ungrouped.length) groups.push({ title: groups.length ? 'More' : '', pages: ungrouped });
+      return groups;
+    }
+
+    register(entries) {
+      const ordered = (Array.isArray(entries) ? entries : []).map((entry, index) => ({ entry, index }))
+        .sort((a, b) => Number(a.entry && a.entry.order || 0) - Number(b.entry && b.entry.order || 0) || a.index - b.index);
+      const areas = this.baseAreas.slice();
+      const pages = this.basePages.slice();
+      const areaIds = new Set(areas.map((area) => area.id));
+      const pageIds = new Set(pages.map((page) => page.id));
+      const files = new Set(pages.map((page) => page.file));
+      const dataFiles = new Set(pages.map((page) => page.dataFile).filter(Boolean));
+      const slugs = new Set();
+      const requests = [];
+
+      for (const { entry } of ordered) {
+        if (!entry || typeof entry !== 'object') continue;
+        const name = String(entry.name || '').trim() || 'Request';
+        const order = Number(entry.order);
+        const slug = this.slug(entry.slug || name);
+        const areaId = `rq-${slug}`;
+        const rawPages = Array.isArray(entry.pages) ? entry.pages : [];
+        const nextPageIds = rawPages.map((page) => page && String(page.id || '')).filter(Boolean);
+        if (!Number.isInteger(order) || order < 1 || rawPages.length < 3 || rawPages.length > 7
+          || slugs.has(slug) || areaIds.has(areaId) || nextPageIds.length !== rawPages.length) continue;
+        const localIds = new Set();
+        const localFiles = new Set();
+        const localDataFiles = new Set();
+        const cleanPages = [];
+        let invalid = false;
+        for (const page of rawPages) {
+          const id = String(page.id || '');
+          const file = String(page.file || '');
+          const dataFile = String(page.dataFile || '');
+          const pagePrefix = `rq-${slug}-`;
+          if (!id.startsWith(pagePrefix) || !/^\d{2}$/.test(id.slice(pagePrefix.length))
+            || !new RegExp(`^${pagePrefix}[0-9]{2}-[a-z0-9-]+\\.html$`).test(file)
+            || dataFile !== `data/${id}.js` || pageIds.has(id) || files.has(file) || dataFiles.has(dataFile)
+            || localIds.has(id) || localFiles.has(file) || localDataFiles.has(dataFile)) {
+            invalid = true;
+            break;
+          }
+          localIds.add(id);
+          localFiles.add(file);
+          localDataFiles.add(dataFile);
+          cleanPages.push({ id, area: areaId, file, dataFile, title: String(page.title || id), question: String(page.question || '') });
+        }
+        if (invalid) continue;
+        const groups = this.groupsFor(entry, nextPageIds);
+        const title = this.label(entry.label || name);
+        const area = { id: areaId, title, titleText: name, special: true, groups, pages: groups.flatMap((group) => group.pages) };
+        if (!area.pages.length || area.pages.length !== cleanPages.length) continue;
+        areas.splice(areas.findIndex((item) => item.id === 'research') + 1 + requests.length, 0, area);
+        pages.push(...cleanPages);
+        areaIds.add(areaId);
+        cleanPages.forEach((page) => { pageIds.add(page.id); files.add(page.file); dataFiles.add(page.dataFile); });
+        slugs.add(slug);
+        requests.push({ slug, name, label: title, order, built: String(entry.built || ''), areaId, pages: cleanPages });
+      }
+
+      this.areas.splice(0, this.areas.length, ...areas);
+      this.pages.splice(0, this.pages.length, ...pages);
+      this.entries = requests;
+      return requests;
+    }
+  }
+
   class MapStore {
     constructor() {
       this.overviewData = {};
@@ -338,6 +451,7 @@
       this.ownerData = {};
       this.businessData = {};
       this.pages = {};
+      this.specialRequests = new SpecialRequests(AREAS, PAGES);
     }
 
     business(data) {
@@ -365,6 +479,10 @@
       this.marketingData = data && typeof data === 'object' ? data : {};
     }
 
+    requests(data) {
+      this.specialRequests.register(data);
+    }
+
     page(data) {
       if (data && data.id) this.pages[String(data.id)] = data;
     }
@@ -378,11 +496,11 @@
     }
 
     areaMeta(areaId) {
-      return DATA_AREAS.find((a) => a.id === String(areaId)) || TOP_AREAS.find((a) => a.id === String(areaId)) || null;
+      return AREAS.find((a) => a.id === String(areaId)) || DATA_AREAS.find((a) => a.id === String(areaId)) || TOP_AREAS.find((a) => a.id === String(areaId)) || null;
     }
 
     commandFor(areaId) {
-      return (areaId === 'av' || areaId === 'bj' || areaId === 'ca') ? '/marketing-research' : '/marketing';
+      return (areaId === 'av' || areaId === 'bj' || areaId === 'ca' || String(areaId || '').startsWith('rq-')) ? '/marketing-research' : '/marketing';
     }
 
     ownQuotes(pageId) {
@@ -461,7 +579,7 @@
 
     /** Escapes plain text and turns cross-page (bj-05 Q01) references into links. */
     inline(text) {
-      return Html.text(text).replace(/\b((?:av|bj|ca|of|mc)-[a-z0-9-]+)\s+(Q\d{1,3})\b/g, (all, pageId, qid) => {
+      return Html.text(text).replace(/\b((?:av|bj|ca|of|mc)-[a-z0-9-]+|rq-[a-z0-9-]+-\d{2})\s+(Q\d{1,3})\b/g, (all, pageId, qid) => {
         const page = this.pageById[pageId];
         return page ? `<a class="ref" href="${page.file}#${Html.esc(qid)}">${Html.esc(pageId)} ${Html.esc(qid)}</a>` : all;
       });
@@ -556,7 +674,7 @@
       }
 
       if (!sections.length) {
-        sections.push('<section class="card evidence-empty"><h2>The evidence</h2><p class="muted">No quotes attached yet.</p></section>');
+        sections.push('<section class="card evidence-empty"><h2>The evidence</h2><p class="muted">Not enough evidence yet: no quotes are attached to this page.</p></section>');
       }
       return sections.join('\n');
     }
@@ -777,7 +895,8 @@
       const page = this.pagesForArea(area.id)[0];
       if (!page) return '';
       const active = area.id === currentArea;
-      return `<a href="${page.file}"${active ? ' class="active" aria-current="location"' : ''}>${Html.esc(area.title)}</a>`;
+      const title = area.titleText ? ` title="${Html.esc(area.titleText)}"` : '';
+      return `<a href="${page.file}"${active ? ' class="active" aria-current="location"' : ''}${title}>${Html.esc(area.title)}</a>`;
     }
 
     topMenu(currentArea) {
@@ -951,10 +1070,11 @@
       }
 
       const avatarBlock = this.overviewAvatar();
-      const areaBlocks = DATA_AREAS.map((area) => {
+      const overviewAreas = AREAS.filter((area) => area.special).concat(DATA_AREAS);
+      const areaBlocks = overviewAreas.map((area) => {
         const areaPages = PAGES.filter((p) => p.area === area.id);
         const areaBuilt = areaPages.filter((p) => Boolean(this.store.getPage(p.id))).length;
-        const oneLiner = this.store.areaSummary(area.id);
+        const oneLiner = area.special ? `Special research request: ${area.titleText}` : this.store.areaSummary(area.id);
         const cmd = this.store.commandFor(area.id);
         const rows = areaPages.map((p) => {
           const data = this.store.getPage(p.id);
@@ -2051,14 +2171,13 @@ ${this.bodyFlow(data)}
   class ShellScripts {
     constructor(doc) { this.doc = doc; }
 
-    missing() {
+    missing(files) {
       const have = new Set(Array.from(this.doc.querySelectorAll('script[src]')).map((el) => el.getAttribute('src')));
-      const wanted = [...DATA_FILES, ...PAGES.filter((p) => p.area).map((p) => p.dataFile)];
-      return wanted.filter((src) => !have.has(src));
+      return files.filter((src) => src && !have.has(src));
     }
 
-    load(done) {
-      const list = this.missing();
+    loadFiles(files, done) {
+      const list = this.missing(files);
       let left = list.length;
       if (!left) { done(); return; }
       const settle = () => { left -= 1; if (left === 0) done(); };
@@ -2071,11 +2190,31 @@ ${this.bodyFlow(data)}
         this.doc.body.appendChild(el);
       }
     }
+
+    loadRequests(done) {
+      const src = 'data/requests.js';
+      const list = this.missing([src]);
+      if (!list.length) { done(); return; }
+      const el = this.doc.createElement('script');
+      el.src = src;
+      el.async = false;
+      el.onload = done;
+      // A pre-v0.9 site has no registry; absence is an ordinary empty registry.
+      el.onerror = done;
+      this.doc.body.appendChild(el);
+    }
+
+    load(done) {
+      this.loadFiles(DATA_FILES, () => this.loadRequests(() => {
+        const pageFiles = PAGES.filter((page) => page.area).map((page) => page.dataFile);
+        this.loadFiles(pageFiles, done);
+      }));
+    }
   }
 
   const store = new MapStore();
   root.EmpathyMap = store;
-  root.EmpathySiteKit = { AREAS, DATA_AREAS, TOP_AREAS, PAGES, STAGES, VOICES, LIKELIHOODS, AVATAR_SECTIONS, POST_FORMATS, DATA_FILES, OWNER_KEYS, BUSINESS_FIELDS, BusinessInfo, PERSPECTIVE_AREAS, VERDICTS, CREDIT, SITE_LINKS, MapStore, EmpathySite, LandingPage, Html };
+  root.EmpathySiteKit = { AREAS, DATA_AREAS, TOP_AREAS, PAGES, STAGES, VOICES, LIKELIHOODS, AVATAR_SECTIONS, POST_FORMATS, DATA_FILES, OWNER_KEYS, BUSINESS_FIELDS, BusinessInfo, SpecialRequests, PERSPECTIVE_AREAS, VERDICTS, CREDIT, SITE_LINKS, MapStore, EmpathySite, LandingPage, Html };
   root.EmpathySiteKit.SOCIAL = SOCIAL;
   if (root.document && root.document.addEventListener) {
     root.document.addEventListener('DOMContentLoaded', () => new ShellScripts(root.document).load(() => new EmpathySite(store, root.document).mount()));

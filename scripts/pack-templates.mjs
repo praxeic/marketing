@@ -99,7 +99,7 @@ export class TemplatePackSet {
       new TemplatePack({
         output: `${TemplatePackSet.SKILL_DIR}/tools/tools.md`,
         title: 'Map tools',
-        intro: `This file holds the two small zero-dependency Node tools the skills run on the user's machine, packed as text: the quote fingerprint stamper and the standalone landing page builder. The unpacker writes them into the map's \`.tools/\` folder (next to \`site/\`, never inside it). Neither makes a network request.\n\n${TemplatePackSet.UNPACK_NOTE}`,
+        intro: `This file holds the two small zero-dependency Node tools the skills run on the user's machine, packed as text: the quote fingerprint stamper and the standalone landing page builder. The unpacker writes them into the map's \`.tools/\` folder (next to \`site/\`, never inside it). Neither makes a network request.\n\nNever install software or packages on the user's computer (pip, npm, brew, apt, cargo, gem, curl|sh or similar) without asking first and getting a yes; if a tool is missing, say what it is and why, then continue without it if they decline.\n\n${TemplatePackSet.UNPACK_NOTE}`,
         sourceDir: TemplatePackSet.TOOLS_DIR,
         files: TemplatePackSet.TOOL_FILES
       })

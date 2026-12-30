@@ -2,11 +2,11 @@
 
 The local website in `site/` reads its content from plain JavaScript files in `site/data/`. Browsers load these files straight from disk, so the site works offline with no server and no network requests.
 
-The site template ships only the HTML shells and `assets/` (`site.js` and `site.css`). It ships no `data/` files. A missing data file simply does not register and the page renders a clean `"Not built yet"` notice naming the command that builds it (`/marketing-research` or `/marketing`).
+The site template ships only the HTML shells and `assets/` (`site.js` and `site.css`). It ships no `data/` files. A missing data file simply does not register and the page renders a clean `"Not built yet"` notice naming the command that builds it (`/marketing-research` or `/marketing`). A site may also have an optional `data/requests.js` registry for special research areas; older sites without it keep the seven core areas and still render.
 
 ## Site map and files
 
-The generated site has seven top-menu areas: **RESEARCH**, **GENERAL**, **SOCIAL MEDIA**, **WEBSITE**, **EMAIL**, **ADS**, and **FUNNEL**. `index.html` (`id: "overview"`) is the first Research page, backed by `data/map.js` and `data/marketing.js`; the Customer avatar (`avatar.html`, `id: "av-01"`) follows it. The Business page (`business.html`, `id: "business"`, backed by shared `data/business.js`) and the Offer pages are in Website. The 44 data-backed content pages each have a matching `data/<id>.js` file; Website overview, Homepage, and Funnel render without data files.
+The generated site has seven core top-menu areas: **RESEARCH**, **GENERAL**, **SOCIAL MEDIA**, **WEBSITE**, **EMAIL**, **ADS**, and **FUNNEL**. Special research request areas, when registered, appear after RESEARCH. `index.html` (`id: "overview"`) is the first Research page, backed by `data/map.js` and `data/marketing.js`; the Customer avatar (`avatar.html`, `id: "av-01"`) follows it. The Business page (`business.html`, `id: "business"`, backed by shared `data/business.js`) and the Offer pages are in Website. The 44 core data-backed content pages each have a matching `data/<id>.js` file; Website overview, Homepage, and Funnel render without data files.
 
 | Navigation area | Page ID | HTML shell | Data file | Built by |
 |---|---|---|---|---|
@@ -55,7 +55,36 @@ The generated site has seven top-menu areas: **RESEARCH**, **GENERAL**, **SOCIAL
 | Ads | `mc-story-ads` | `copy-story-ads.html` | `data/mc-story-ads.js` | `/marketing` |
 | Funnel | `funnel-placeholder` | `funnel.html` | — | Template placeholder |
 
-There is no separate All quotes page. Every shell loads only `assets/site.js`; `site.js` then adds `data/map.js`, `data/marketing.js`, `data/owner.js`, `data/business.js` and all 44 `data/<id>.js` scripts in table order before it renders, and a file not written yet just shows as "Not built yet". An older shell that still lists data files works the same way: `site.js` adds only the missing ones.
+There is no separate All quotes page. Every shell loads only `assets/site.js`; `site.js` then adds `data/map.js`, `data/marketing.js`, `data/owner.js`, `data/business.js`, the optional `data/requests.js`, and each registered page's data script before it renders. A missing optional registry means no special areas. A missing page data file just shows "Not built yet". An older shell that still lists data files works the same way: `site.js` adds only the missing ones.
+
+### Special research request registry
+
+`data/requests.js` is the shared navigation registry for focused research beyond the standard map. It contains one `EmpathyMap.requests([...])` call. Request page data still uses the ordinary `EmpathyMap.page({...})` envelope below and the existing generic research renderer—there is no request-specific page renderer.
+
+```js
+EmpathyMap.requests([
+  {
+    slug: "youtube-channel",
+    name: "YouTube channel 🎥!",
+    label: "YouTube",
+    order: 1,
+    built: "2026-12-30",
+    groups: [["Audience", "rq-youtube-channel-01 rq-youtube-channel-02"], ["Takeaway", "rq-youtube-channel-03"]],
+    pages: [
+      { "id": "rq-youtube-channel-01", "file": "rq-youtube-channel-01-audience.html", "dataFile": "data/rq-youtube-channel-01.js", "title": "Audience needs", "question": "What does this audience need from a channel?" },
+      { "id": "rq-youtube-channel-02", "file": "rq-youtube-channel-02-trust.html", "dataFile": "data/rq-youtube-channel-02.js", "title": "Trust cues", "question": "What earns trust?" },
+      { "id": "rq-youtube-channel-03", "file": "rq-youtube-channel-03-takeaway.html", "dataFile": "data/rq-youtube-channel-03.js", "title": "What to do with this", "question": "What should the channel do next?" }
+    ]
+  }
+]);
+```
+
+- `slug` is lowercase ASCII words joined by single hyphens, punctuation and emoji dropped, maximum 24 characters; empty normalizes to `request`. `name` is the full request name. `label` is a readable top-menu label, truncated at a word boundary to about 16 characters with an ellipsis; the renderer uses the full `name` in its `title` attribute.
+- `order` is a positive integer used to keep special areas directly after RESEARCH in registry order. The renderer inserts each area as `rq-<slug>` and only accepts 3–7 pages with IDs in the `rq-<slug>-NN` namespace, `rq-<slug>-*.html` shells, and matching `data/rq-<slug>-NN.js` data paths. It skips malformed entries and IDs or paths colliding with core pages or an earlier request.
+- `groups` is an ordered array of `[groupTitle, "pageId pageId"]` pairs. Group page IDs must belong to that entry. The current area's sidebar lists only these request pages and their groups; its pages also appear in the site pager and overview.
+- `pages` is an ordered array of `{ "id", "file", "dataFile", "title", "question" }`. Use 3–7 pages for a request; the final page is the takeaway and links each recommendation to quote IDs.
+- To update the same request, match its full normalized request name and replace that entry and its page list in place. Distinct request names that collide after the 24-character slug cap get stable `-2`, `-3`, … suffixes (shorten the base so the final slug still fits); never add `-v2` pages. On rerun, remove only that request's stale namespaced shells/data and `rq-<slug>.md` mirror.
+- If `data/requests.js` is absent on an older site, `site.js` continues with the core registry. To add a request to that site, refresh `assets/site.js` and `assets/site.css` from the shipped template with the unpacker's `site --assets` mode before writing the new request files.
 
 ### Email (`em-overview`, `em-drip`, `em-broadcasts`)
 
@@ -70,7 +99,7 @@ These three pages are built by `/marketing`; `email.md` defines their data shape
 - **Allowed flags:** Any `flag` field is one of `""`, `"inference"`, `"from your answers"`, `"estimate"`, `"unproven"`.
 - **Never empty:** Every statement, field, and item text must be non-empty. A skipped interview answer uses `"[Not answered yet: <thing in plain words>]"` with `"flag": "unproven"`.
 - **Verbatim quoted phrases:** Text enclosed in double-quote delimiters (`"..."`, `“...”`, `„…“`, `«…»`, `「…」`) must appear verbatim as a substring of a quote cited by that item or page (own `quotes`, page `quoteRefs`, or item `quoteRefs`) after Unicode NFC normalization, collapsing whitespace, and normalizing curly apostrophes to `'`. An odd number of straight double quotes in a field is invalid.
-- **Quote voice:** Every quote carries `voice`, saying who is speaking: `"buyer"` (paid for a product or service in the category and talks about it), `"prospect"` (a member of the audience talking about their own life, problem, or wants), `"competitor"` (a competitor's own marketing), or `"data"` (a verbatim line from a cited public source such as official statistics, a trade association, or a licensing body). `bj-*` quotes are `buyer` or `prospect` only; `ca-*` quotes may also be `competitor`; `av-01` quotes may also be `data` (and `data` is allowed nowhere else). A `data` quote's `context` names the publication, table, or edition it comes from; its card shows a "Public data" label. Journalist narration, editorial lines, and vendor, consultant, or blog advice are none of these and never become quotes. On `of-*` and `mc-*` pages the evidence (page `quoteRefs`, sales-page paragraph/pull-quote/benefit/FAQ `quoteRefs`, and post `quoteRefs`) must resolve to `buyer` or `prospect` quotes; a `competitor` quote may be cited only in an item's own `quoteRefs` or an `explore` item, as competitor context.
+- **Quote voice:** Every quote carries `voice`, saying who is speaking: `"buyer"` (paid for a product or service in the category and talks about it), `"prospect"` (a member of the audience talking about their own life, problem, or wants), `"competitor"` (a competitor's own marketing), or `"data"` (a verbatim line from a cited public source such as official statistics, a trade association, or a licensing body). `bj-*` and `rq-*` quotes are `buyer` or `prospect` only; `ca-*` quotes may also be `competitor`; `av-01` quotes may also be `data` (and `data` is allowed nowhere else). A `data` quote's `context` names the publication, table, or edition it comes from; its card shows a "Public data" label. Journalist narration, editorial lines, and vendor, consultant, or blog advice are none of these and never become quotes. On `of-*` and `mc-*` pages the evidence (page `quoteRefs`, sales-page paragraph/pull-quote/benefit/FAQ `quoteRefs`, and post `quoteRefs`) must resolve to `buyer` or `prospect` quotes; a `competitor` quote may be cited only in an item's own `quoteRefs` or an `explore` item, as competitor context.
 - **Confirm before publishing:** In `of-*`, `mc-*` (except `mc-landing` `landing`), and `data/marketing.js` `areas`, any guarantee, risk reversal, trial, price, timeframe, contract or cancellation term, feature, or policy the user did not state (in `data/marketing.js` `business`, `offer`, `contact`, or `answers`) is written inside the marker `[Confirm before publishing: <suggestion>]`, never as fact. The marker text has no `]` inside it. Site pages render it as `<span class="confirm-before-publishing">` with a visible "Confirm before publishing:" label, and the Markdown mirrors keep the bracketed marker word for word. On the sales page (`mc-landing` `landing` and `landing.html`), use short inline bracket placeholders (`[Your guarantee]`, `[Your price]`, `[What others charge]`, `[Owner result]`, `[Your name]`, `[Your city]`, `[Your title]`) instead of long `"Confirm before publishing: ..."` sentences, and list every placeholder or claim to confirm in `landing.beforePublish` so `copy-landing.html` renders ONE short `"Before you publish"` checklist. The validator fails unmarked commitment words unless the user's own words contain them.
 - **Counts are derived after verification:** Quote counts in `notes`, `gaps`, and the Markdown mirrors are written from the data after the live re-check, never before it. Phrase them as `"N own quotes"` (or `"N own verbatim quotes"`) and `"N cross-page references"`; the validator compares them with `quotes.length` and `quoteRefs.length`, and checks `"URL re-check: N of N"` against the total research quote count.
 - **No invented stats or branding in offer/copy data:** Never place percentages, dollar figures, multipliers (`3x`/`3×`), or customer/user counts outside a verbatim quoted phrase. Never include invented testimonials or personal contact details from source documents.

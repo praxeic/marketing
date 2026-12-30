@@ -277,7 +277,7 @@ class Spec {
   static pageById(id) { return Spec.PAGES.find((p) => p.id === id) || null; }
   // Shells load only the shared script; site.js adds Spec.DATA_FILES and every page's data file itself.
   static expectedScripts() { return ['assets/site.js']; }
-  static allDataFiles() { return [...Spec.DATA_FILES, ...Spec.contentPages().map((p) => p.dataFile)]; }
+  static allDataFiles() { return [...Spec.DATA_FILES, 'data/requests.js', ...Spec.contentPages().map((p) => p.dataFile)]; }
   static commandFor(area) { return (area === 'av' || area === 'bj' || area === 'ca') ? '/marketing-research' : '/marketing'; }
 }
 
@@ -850,7 +850,7 @@ class ConfirmMarker {
 }
 
 class TextAuditor {
-  static INLINE_REF = /\(([a-z]{2}-[a-z0-9-]+)\s+(Q\d+)\)/g;
+  static INLINE_REF = /\(((?:[a-z]{2}-[a-z0-9-]+|rq-[a-z0-9-]+-\d{2}))\s+(Q\d+)\)/g;
   static BANNED = new RegExp(`(praxeic|\\bsulla\\b|ai\\s+employee|utm_|free-ai-employee|${['fict', 'ional'].join('')})`, 'i');
   static STATS = [
     { name: 'percentage (%)', re: /%/ },
@@ -913,7 +913,7 @@ class TextAuditor {
   }
 }
 
-/** The generated site has a seven-area top menu, a current-area-only sidebar, and a Menu drawer on narrow screens. */
+/** The generated site has seven core areas, a current-area-only sidebar, and a horizontally scrollable mobile top menu. */
 class SidebarChecks {
   static WIDTH = '260px';
   static BREAKPOINT = /@media\s*\(max-width:\s*800px\)\s*\{([\s\S]*?)\n\}/;
@@ -983,8 +983,8 @@ class SidebarChecks {
     r.check(/\.px-wordmark\s+\.px-i::after\s*\{[^}]*width:\s*\.27em[^}]*height:\s*\.27em[^}]*background:\s*var\(--lime\)/s.test(css), `${label}: Praxeic wordmark must draw the i-dot as a lime square`);
     r.check(!/@font-face|url\s*\(/i.test(css), `${label}: site.css must not load a remote or packaged font`);
     const mq = SidebarChecks.BREAKPOINT.exec(css);
-    r.check(Boolean(mq && /\.menu-bar\s*\{[^}]*display:\s*flex/.test(mq[1]) && /\.top-menu\s*\{[^}]*display:\s*none/.test(mq[1]) && /\.drawer-areas\s*\{[^}]*display:\s*block/.test(mq[1]) && /body\.nav-open\s+\.site-nav/.test(mq[1])),
-      `${label}: site.css needs @media (max-width: 800px) to hide the top menu, show the Menu button and area links, and open the drawer`);
+    r.check(Boolean(mq && /\.menu-bar\s*\{[^}]*display:\s*flex/.test(mq[1]) && /\.top-menu\s*\{[^}]*display:\s*flex[^}]*overflow-x:\s*auto/.test(mq[1]) && /\.drawer-areas\s*\{[^}]*display:\s*block/.test(mq[1]) && /body\.nav-open\s+\.site-nav/.test(mq[1])),
+      `${label}: site.css needs @media (max-width: 800px) to keep the top menu horizontally scrollable, show the Menu button and area links, and open the drawer`);
   }
 
   checkScript(label, js) {
@@ -1176,10 +1176,10 @@ class TemplateChecks {
     const hasCore = r.check(Boolean(kit && store), 'site.js must expose EmpathySiteKit and EmpathyMap');
     if (!hasCore) return false;
 
-    for (const fn of ['overview', 'marketing', 'owner', 'business', 'page']) {
+    for (const fn of ['overview', 'marketing', 'owner', 'business', 'page', 'requests']) {
       r.check(typeof store[fn] === 'function', `EmpathyMap.${fn} must be a function`);
     }
-    for (const cls of ['MapStore', 'EmpathySite', 'LandingPage', 'Html', 'BusinessInfo']) {
+    for (const cls of ['MapStore', 'EmpathySite', 'LandingPage', 'Html', 'BusinessInfo', 'SpecialRequests']) {
       r.check(typeof kit[cls] === 'function', `EmpathySiteKit.${cls} must be exported`);
     }
     const legacyPageIds = { 'email-drip': 'em-drip', 'email-broadcast': 'em-broadcasts', 'mc-emails': 'em-drip' };
@@ -1407,7 +1407,7 @@ class AvatarTemplateChecks {
       a current shell lists only assets/site.js and must get every data file added. */
   checkOlderShell(t) {
     const older = ['assets/site.js', 'data/map.js', 'data/marketing.js', ...Spec.contentPages().filter((p) => p.id !== Spec.AVATAR_ID).map((p) => p.dataFile)];
-    const want = ['data/owner.js', 'data/business.js', 'data/av-01.js'];
+    const want = ['data/owner.js', 'data/business.js', 'data/requests.js', 'data/av-01.js'];
     const got = this.shellLoad(t, older);
     this.report.check(JSON.stringify(got.added) === JSON.stringify(want), `template: on an older shell site.js must add exactly [${want.join(', ')}] (added [${got.added.join(', ')}])`);
     this.report.check(got.html.includes('href="avatar.html"') && got.hasAvatar, 'template: an older shell must render the Customer avatar link and load its data');
@@ -1428,7 +1428,7 @@ class AvatarTemplateChecks {
     const app = { innerHTML: '' };
     const doc = {
       title: '',
-      body: { getAttribute: () => 'bj-05', appendChild: (el) => { added.push(el.src); if (el.async !== false) ordered = false; if (el.src === 'data/av-01.js') vm.runInContext(`EmpathyMap.page(${avatar});`, ctx); el.onload(); } },
+      body: { getAttribute: () => 'bj-05', appendChild: (el) => { added.push(el.src); if (el.async !== false) ordered = false; if (el.src === 'data/av-01.js') vm.runInContext(`EmpathyMap.page(${avatar});`, ctx); if (el.src === 'data/requests.js') el.onerror(); else el.onload(); } },
       addEventListener: (name, fn) => { if (name === 'DOMContentLoaded') ready = fn; },
       querySelectorAll: (sel) => (sel === 'script[src]' ? listed.map((src) => ({ getAttribute: () => src })) : []),
       querySelector: () => null,

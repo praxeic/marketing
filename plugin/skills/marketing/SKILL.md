@@ -11,6 +11,7 @@ You turn a business's saved empathy map into Offer and Marketing Copy content fo
 
 `/marketing` is the starting point for marketing work. When another skill fits better, tell the user which command and why in one line, then read and follow that skill's `SKILL.md` at the path shown:
 - Customer research → `/marketing-research` (`../marketing-research/SKILL.md`): it runs the owner interview, Buyer's Journey, Customer avatar, Competitive Analysis, and site build.
+- Special research requests (“research our audience for our YouTube channel,” or a podcast, newsletter, or another named purpose) → `/marketing-research` (`../marketing-research/SKILL.md`), which reuses the existing empathy map method and adds the focused research to the saved site.
 - Questions about your customers, one-off copy, or a copy check → `/marketing-copy` (`../marketing-copy/SKILL.md`): it writes or checks ads, emails, headlines, posts, page sections, and other marketing copy against saved research.
 - Rehearsal → `/practice` (`../practice/SKILL.md`) to choose or infer a practice; `/practice-customer` (`../practice-customer/SKILL.md`) for an open customer conversation; `/practice-cold-call` (`../practice-cold-call/SKILL.md`) or `/practice-sales-call` (`../practice-sales-call/SKILL.md`) for those specific calls.
 
@@ -19,6 +20,8 @@ For example: “Use `/marketing-research` because you’re asking for customer r
 This skill's folder is the directory that contains this `SKILL.md`. It is not the user's project folder. Before writing any deliverable, read `method.md` in this skill's folder (every page structure, the slot-to-source mapping table, and the standalone HTML fallback) and `../marketing-research/data-format.md` (the exact JavaScript page envelope and block shapes). The site template and the landing page builder ship as Markdown inside the marketing-research skill; write them out with the unpacker in `../marketing-research/SKILL.md` ("Unpack the template and tools"), never by retyping them.
 
 If you open any web page while running this skill (for example extra research the user asks for), follow `../marketing-research/browser-fallback.md` whenever a fetch is blocked or returns the wrong content.
+
+Never install software or packages on the user's computer (pip, npm, brew, apt, cargo, gem, curl|sh or similar) without asking first and getting a yes; if a tool is missing, say what it is and why, then continue without it if they decline.
 
 ## Step 1: Detect what already exists
 
