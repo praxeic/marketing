@@ -6,7 +6,7 @@ The site template ships only the HTML shells and `assets/` (`site.js` and `site.
 
 ## Site map and files
 
-The generated site has seven core top-menu areas: **RESEARCH**, **GENERAL**, **SOCIAL MEDIA**, **WEBSITE**, **EMAIL**, **ADS**, and **FUNNEL**. Special research request areas, when registered, appear after RESEARCH. `index.html` (`id: "overview"`) is the first Research page, backed by `data/map.js` and `data/marketing.js`; the Customer avatar (`avatar.html`, `id: "av-01"`) follows it. The Business page (`business.html`, `id: "business"`, backed by shared `data/business.js`) and the Offer pages are in Website. The 44 core data-backed content pages each have a matching `data/<id>.js` file; Website overview, Homepage, and Funnel render without data files.
+The redesigned site adds **PLAN** first to the existing seven top-menu areas. Its report and implementation plan have optional data files; the daily page reads the plan counters and existing social strategy/calendar. Special research request areas, when registered, appear after RESEARCH. `index.html` (`id: "overview"`) stays the home page, backed by `data/map.js` and `data/marketing.js`; it also shows the practice-customer card from `data/practice-customer.js` when present. The Business page (`business.html`, `id: "business"`, backed by shared `data/business.js`) and the Offer pages are in Website. A missing redesign data file is an ordinary older-site fallback, never a broken page.
 
 | Navigation area | Page ID | HTML shell | Data file | Built by |
 |---|---|---|---|---|
@@ -35,6 +35,10 @@ The generated site has seven core top-menu areas: **RESEARCH**, **GENERAL**, **S
 | Research | `ca-06` | `ca-06-funnels.html` | `data/ca-06.js` | `/marketing-research` |
 | Research | `ca-07` | `ca-07-media.html` | `data/ca-07.js` | `/marketing-research` |
 | Research | `ca-08` | `ca-08-channels.html` | `data/ca-08.js` | `/marketing-research` |
+| Plan | `implementation-report` | `implementation-report.html` | `data/implementation-report.js` | Both commands (research report) |
+| Plan | `implementation-plan` | `implementation-plan.html` | `data/implementation-plan.js` | `/marketing` |
+| Plan | `daily` | `daily.html` | derived from `sm-calendar`, `sm-strategy`, and plan counters | `/marketing` |
+| Home card | `practice-customer` | `index.html` card | `data/practice-customer.js` | `/marketing` |
 | General | `mc-mission` | `copy-mission.html` | `data/mc-mission.js` | `/marketing` |
 | General | `mc-story` | `copy-story.html` | `data/mc-story.js` | `/marketing` |
 | General | `mc-pitch` | `copy-pitch.html` | `data/mc-pitch.js` | `/marketing` |
@@ -208,6 +212,67 @@ Field notes:
 - `answerKeys` lists keys from `data/marketing.js` `answers` shown under `"From your answers"` in interview mode.
 - `explore` holds 1 to 3 items always rendered under the heading `"Worth exploring"` with the label `"Exploratory: not proven yet"`.
 - `notes` holds optional honesty notes, blocked-source notes, or evidence gaps. Any count in a note is regenerated from the page after verification.
+
+## Optional Plan and practice data
+
+All three files below use `EmpathyMap.page({...})`. Each is optional: old sites keep rendering; when one is absent, the matching page/card shows a friendly `/marketing` fallback. Dates are `YYYY-MM-DD`; owner-facing text contains no internal page IDs or research jargon.
+
+### `data/implementation-report.js`
+
+```js
+EmpathyMap.page({
+  "id": "implementation-report", "built": "YYYY-MM-DD",
+  "thesis": { "t": "Short report title", "d": "Evidence-based summary" },
+  "priorities": [{
+    "t": "Priority", "s": "Short category", "str": 1,
+    "why": "Why it matters", "q": ["Full verbatim quote", "Exact author", "bj-05 Q01"],
+    "you": ["partial", "Partly matches", "Owner-facing explanation from confirmation.owner"],
+    "comp": ["Open gap", "What ca-* research shows competitors miss"],
+    "usp": "Offer answer derived from bj-14", "page": "bj-05",
+    "do": [["Owner-facing asset label", "sm-group-posts"]]
+  }],
+  "right": [{ "t": "What you got right", "d": "Evidence-based explanation" }],
+  "stop": [{ "t": "What to stop leading with", "d": "Evidence-based explanation" }],
+  "proof": "Unconfirmed proof or offer terms, marked for confirmation"
+});
+```
+
+`str` is an evidence score from 1–5. `q` is the whole research quote, exact author, and exact quote ref; no excerpts or reconstructed quotes. Its normalized text and source fingerprint must match that research quote. `you[0]` maps `confirmation.owner.verdict` (`match` → `ok`, `partial` → `partial`, `miss` → `bad`; `not-said` → `partial` with a clear label). `comp` comes from `ca-*`, `usp` from `bj-14`, and `page` is the research page. Every `do[][1]` is an existing page id; its label is plain owner-facing language. `right` and `stop` entries use `{t,d}`; `proof` is a string.
+
+### `data/implementation-plan.js`
+
+```js
+EmpathyMap.page({
+  "id": "implementation-plan", "built": "YYYY-MM-DD", "today": "YYYY-MM-DD",
+  "phases": [{ "id": "week-one", "t": "Week 1", "d": "Date range", "goal": "Phase goal",
+    "steps": [{ "id": "step-one", "t": "Action", "why": "Why it matters",
+      "a": "sm-group-posts", "x": "Group posts", "m": 15, "d": "" }] }],
+  "daily": { "counters": [
+    { "id": "friend-requests", "t": "Friend requests", "min": 0, "max": 100, "why": "Daily target from sm-strategy Rhythm" }
+  ] }
+});
+```
+
+Use three phases. Each step links `a` to a page that exists in this site, gives the owner-facing asset label in `x`, a positive minutes estimate in `m`, and either its `doneOn` date in `d` or `""`. Seed a completed date only from existing recorded progress, never from a mockup. Counter bounds come from the `sm-strategy` Rhythm block; for example, friend requests are 0–100 and conversations 10–20, always by hand.
+
+### `data/practice-customer.js`
+
+```js
+EmpathyMap.page({
+  "id": "practice-customer", "built": "YYYY-MM-DD",
+  "persona": { "name": "Maya", "role": "Owner-facing role", "situation": "Research-grounded situation",
+    "quote": ["Full verbatim buyer quote", "Exact author", "bj-05 Q01"] },
+  "lines": [
+    ["Exact copy line", "First booster post", "sm-group-posts"],
+    ["Exact copy line", "Conversation opener", "sm-scripts"],
+    ["Exact copy line", "Elevator pitch", "mc-pitch"]
+  ]
+});
+```
+
+`persona.name` is an invented first name; `situation` is grounded in the map. The quote must fingerprint-match a buyer/prospect quote and its author/ref. `lines` has exactly three strings copied from the cited generated page data (a group booster, DM opener, and elevator pitch); every `lines[][2]` must be an existing page id. `/practice-customer` may reuse this card as its persona seed.
+
+`/marketing-research` writes or refreshes only the report after the owner interview and enough `bj-*`/`ca-*` research exist to support all fields. It does not build the implementation plan or practice card, which require the generated marketing kit. `/marketing` writes all three missing files after building the kit; refresh existing files only on an explicit refresh request and save a `.bak` first. After writing, parse-check each new file and verify quote refs, page links, and practice-line source text.
 
 ### The three perspectives (`av-01` and `bj-*`)
 
