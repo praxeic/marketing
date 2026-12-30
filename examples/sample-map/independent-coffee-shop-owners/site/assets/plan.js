@@ -89,7 +89,7 @@
     constructor(ctx) {
       this.full = !!this.constructor.full; this.wide = !!this.constructor.wide;
       this.c = ctx; this.store = ctx.store; this.plan = ctx.plan; this.doc = ctx.doc; this.win = ctx.doc.defaultView || root;
-      this.today = T.iso(new Date());
+      this.today = ctx.kit.Day ? ctx.kit.Day.at(this.get('implementation-plan')) : T.iso(new Date());
       let ls; try { ls = this.win.localStorage; } catch (e) { ls = null; }
       this.log = new DayLog(ls || { getItem: () => null, setItem: () => {} }, this.doc);
       const ip = this.get('implementation-plan');
@@ -220,7 +220,7 @@ ${pr.length ? `<ol>${pr.slice(0, 3).map((p, i) => `<li><i>0${i + 1}</i>${T.esc(p
       const card = yt ? `<div class="px-panel hp-card"><b><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="6" fill="var(--ink)"/><path d="M11.5 6.2v7.6l6.4-3.8z" fill="var(--lime)"/></svg>Learn the method on YouTube</b><p>Short videos from Praxeic on the marketing method behind this plan.</p><a class="px-btn sm" href="${T.esc(yt)}" target="_blank" rel="noopener">Watch</a></div>` : '';
       return `<section class="px-sec hp-px"><div><div class="px-eyebrow">Who built this plan</div><h2>Praxeic: marketing that works for small businesses, and the AI employees that help run it.</h2><p>This plan comes from Read Your Customers’ Minds, the Praxeic marketing research plugin. It reads what your customers already say in public and turns it into words, posts and steps you can use this week.</p>
 <dl><div><dt>Marketing that starts with the customer</dt><dd>Your copy is traced to real customer quotes, and anything without one is marked for you to confirm.</dd></div><div><dt>AI employees for the daily work</dt><dd>Praxeic sets up AI employees that take repeat work off a small team’s plate.</dd></div></dl></div>
-<div class="hp-side"><div class="px-panel hp-card"><div class="px-eyebrow">AI employees</div><b>Your first AI employee setup</b><p>Praxeic sets up a first AI employee for a repeat job like follow-ups or replies, at no cost.</p>${go ? `<a class="px-btn sm" href="${T.esc(go)}">About AI employees ${T.ic('arrow')}</a>` : ''}</div>${card}</div></section>`;
+<div class="hp-side"><div class="px-panel hp-card"><div class="px-eyebrow">AI employees</div><b>Your first AI employee setup</b><p>Praxeic sets up a first AI employee for a repeat job like follow-ups or replies.</p>${go ? `<a class="px-btn sm" href="${T.esc(go)}">About AI employees ${T.ic('arrow')}</a>` : ''}</div>${card}</div></section>`;
     }
   }
 
@@ -240,7 +240,7 @@ ${pr.length ? `<ol>${pr.slice(0, 3).map((p, i) => `<li><i>0${i + 1}</i>${T.esc(p
 <header class="ir-cover"><div class="px-eyebrow">Focus report · ${T.esc(this.biz('name'))}${own ? ' · for ' + T.esc(own) : ''}</div><h1 class="ir-h1">${T.marks(t.t || pr[0].t)}</h1>${t.lede || t.d ? `<p class="ir-lede">${T.esc(t.lede || t.d)}</p>` : ''}
 <div class="ir-meta">${meta.map((m) => `<div><b>${m[0]}</b>${m[1]}</div>`).join('')}</div><div class="ir-act px-noprint"><a class="px-btn pri" href="${plan}">Go to your plan ${T.ic('arrow')}</a><button class="px-btn" type="button" data-print>${T.ic('print')}Save as PDF</button></div></header>
 <section class="px-sec"><div class="px-sec-hd"><div><h2 class="px-h2">Your ${T.num(pr.length)} priorities</h2><p>Ranked by how much each one changes what you say first, and how strong the evidence is.</p></div></div>
-<ol class="px-panel ir-toc">${pr.map((p, i) => `<li><a href="#ir-${i + 1}"><span class="n">0${i + 1}</span><span><b>${T.esc(p.t)}</b><small>${T.esc(p.s)}</small></span><span class="ir-str" aria-label="Evidence ${+p.str || 0} of 5"><i>${[1, 2, 3, 4, 5].map((k) => `<span class="${k <= p.str ? 'on' : ''}"></span>`).join('')}</i>Evidence</span>${T.ic('arrow')}</a></li>`).join('')}</ol></section>
+<ol class="px-panel ir-toc">${pr.map((p, i) => `<li><a class="ir-a" href="#ir-${i + 1}"><span class="n">0${i + 1}</span><span><b>${T.esc(p.t)}</b><small>${T.esc(p.s)}</small></span><span class="ir-str" aria-label="Evidence ${+p.str || 0} of 5"><i>${[1, 2, 3, 4, 5].map((k) => `<span class="${k <= p.str ? 'on' : ''}"></span>`).join('')}</i>Evidence</span>${T.ic('arrow')}</a></li>`).join('')}</ol></section>
 ${pr.map((p, i) => this.item(p, i)).join('')}
 <section class="px-sec">${`<div class="ir-cols">${col(r.right, 'ok', 'Where you were right', 'Keep these. They match what customers say.')}${col(r.stop, 'bad', 'What to stop saying', 'Lines that point at the wrong problem.')}</div>`}${r.proof ? `<div class="px-note">${T.ic('info')}<span><b>Still needs proof:</b> ${T.esc(r.proof)}</span></div>` : ''}</section>
 <div class="ir-end"><div><h2>Now put it to work.</h2><p>Every priority above is already a step in your plan, with the post, script or page it needs.</p></div><a class="px-btn pri" href="${plan}">Open your implementation plan ${T.ic('arrow')}</a></div>

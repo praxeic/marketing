@@ -208,7 +208,7 @@ class Spec {
     competitors: { confirm: 'Competitors confirm it', contradict: 'Competitors contradict it', mixed: 'Mixed', silent: 'Competitors are silent' },
     owner: { match: 'Your view matches', partial: 'Your view partly matches', miss: 'Your view misses', 'not-said': 'You did not say' }
   };
-  static PERSPECTIVE_HEADINGS = ['What you said', 'What your audience says', 'What your competitors say', 'Confirmation read'];
+  static PERSPECTIVE_HEADINGS = ['What you said', 'Your audience says', 'Competitors say', 'What this means'];
   static perspectivePages() { return Spec.PAGES.filter((p) => Spec.PERSPECTIVE_AREAS.includes(p.area)); }
 
   static CONFIRM_LABEL = 'Confirm before publishing';
@@ -1566,7 +1566,7 @@ class PerspectiveTemplateChecks {
     r.check(good.errors.length === 0, `template perspective check: a complete page must pass (got ${good.errors.join(' | ')})`);
     const flat = HtmlUtils.collapse(good.html || '');
     r.check(flat.includes('Owner answer about') === false && flat.includes('They hate bookkeeping'), 'template: What you said must show the owner answers behind the page');
-    r.check(flat.includes('From Hooks and angles') && flat.includes('voice-competitor'), 'template: What your competitors say must render the cited competitor quote cards with their source');
+    r.check(flat.includes('From Hooks and angles') && flat.includes('voice-competitor'), 'template: Competitors say must render the cited competitor quote cards with their source');
     const old = new SiteRenderer(this.repo.path(t)).load(`EmpathyMap.page(${JSON.stringify(this.avatar.bjPage())});`);
     const oldHtml = new old.EmpathySiteKit.EmpathySite(old.EmpathyMap, {}).render('bj-05');
     r.check(!oldHtml.includes('What you said') && oldHtml.includes('The evidence'), 'template: an older page without the perspectives must render as before');
@@ -3539,10 +3539,10 @@ class PerspectiveChecks {
     const flat = HtmlUtils.collapse(html);
     const pos = Spec.PERSPECTIVE_HEADINGS.map((h) => flat.indexOf(h));
     r.check(pos.every((p, i) => p !== -1 && (i === 0 || p > pos[i - 1])), `${prefix}: rendered page must show ${Spec.PERSPECTIVE_HEADINGS.map((h) => `"${h}"`).join(', ')} in that order`);
-    r.check(flat.includes('Your view, not evidence'), `${prefix}: rendered page must label What you said as "Your view, not evidence"`);
+    r.check(html.includes('<div class="rp-col you"><h3>What you said'), `${prefix}: rendered page must keep the owner's view in its own "What you said" column`);
     // 0.10.0 layout: the three perspectives sit side by side, then the audience quotes follow as "The evidence".
     const ev = flat.indexOf('The evidence');
-    r.check(ev === -1 || ev > pos[1], `${prefix}: the audience evidence must follow What your audience says`);
+    r.check(ev === -1 || ev > pos[1], `${prefix}: the audience evidence must follow Your audience says`);
     const c = d.confirmation || {};
     for (const kind of ['competitors', 'owner']) {
       const label = c[kind] && Spec.VERDICTS[kind][c[kind].verdict];
@@ -3757,17 +3757,17 @@ class PageDataChecks {
     // Rendered page checks (A3)
     if (renderedHtml) {
       r.check(!renderedHtml.includes('Not built yet'), `${prefix}: built page still renders "Not built yet"`);
-      r.check(renderedHtml.includes('Worth exploring'), `${prefix}: rendered page must show "Worth exploring"`);
-      r.check(renderedHtml.includes('Exploratory: not proven yet'), `${prefix}: rendered page must label explore section "Exploratory: not proven yet"`);
+      r.check(renderedHtml.includes('Ideas worth testing'), `${prefix}: rendered page must show "Ideas worth testing"`);
+      r.check(renderedHtml.includes('Not proven yet.'), `${prefix}: rendered page must label the ideas section "Not proven yet."`);
       const flat = HtmlUtils.collapse(renderedHtml);
       const qPos = flat.indexOf(HtmlUtils.collapse(HtmlUtils.escape(pageMeta.question)));
       const sPos = stmtOk ? flat.indexOf(HtmlUtils.collapse(HtmlUtils.escape(stmt.text))) : -1;
       const evPos = flat.indexOf('The evidence') !== -1 ? flat.indexOf('The evidence') : flat.indexOf('From your answers');
-      const exPos = flat.indexOf('Worth exploring');
+      const exPos = flat.indexOf('Ideas worth testing');
       if (qPos !== -1 && sPos !== -1 && exPos !== -1) {
-        r.check(qPos < sPos && sPos < exPos, `${prefix}: render order must be question -> statement -> Worth exploring`);
+        r.check(qPos < sPos && sPos < exPos, `${prefix}: render order must be question -> statement -> Ideas worth testing`);
         if (evPos !== -1) {
-          r.check(sPos < evPos && evPos < exPos, `${prefix}: render order must place evidence between statement and Worth exploring`);
+          r.check(sPos < evPos && evPos < exPos, `${prefix}: render order must place evidence between statement and Ideas worth testing`);
         }
       }
       if (id === 'mc-landing') {

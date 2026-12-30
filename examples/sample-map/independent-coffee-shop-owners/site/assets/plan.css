@@ -21,7 +21,7 @@
 .hp-pr{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);overflow:hidden;scroll-margin-top:84px}
 .hp-pr-l{position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:28px 30px;background:color-mix(in oklab,var(--lime-soft) 70%,var(--paper))}
 .hp-num{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:var(--ink);color:var(--paper);font:700 14px var(--font)}
-.hp-pr-l h3{margin:14px 0 0;font:800 clamp(24px,2.6vw,30px)/1.12 var(--display);letter-spacing:-.03em}
+.hp-pr-l h3{margin:14px 0 0;font:800 clamp(24px,2.6vw,30px)/1.12 var(--display);letter-spacing:-.03em;text-wrap:balance}
 .hp-pr-l p{margin:10px 0 24px;max-width:460px;font-size:15.5px;color:var(--ink-2)}
 .hp-pr-l .px-kbd{margin-top:auto}
 .hp-pr-l small{display:block;margin-top:10px;font-size:12.5px;color:var(--muted)}
@@ -43,7 +43,7 @@
 .hp-st h3{margin:12px 0 0;font:800 21px/1.2 var(--display);letter-spacing:-.025em}
 .hp-st>p{margin:6px 0 0;font-size:14.5px;color:var(--ink-2)}
 .hp-st ol{margin:14px 0 18px}
-.hp-st ol li{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line-2);font-size:14px}
+.hp-st ol li{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line-2);font-size:14px}
 .hp-st ol li:last-child{border-bottom:1px solid var(--line-2)}
 .hp-st ol i{font:700 12px var(--font);font-style:normal;color:var(--faint);font-variant-numeric:tabular-nums}
 .hp-st ol span{margin-left:auto;font-size:12.5px;color:var(--muted);white-space:nowrap}
