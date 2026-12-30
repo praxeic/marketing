@@ -13,6 +13,8 @@
     static f(iso, o) { return /^\d{4}-\d\d-\d\d$/.test(iso || '') ? T.day(iso).toLocaleDateString('en-US', o || { month: 'short', day: 'numeric' }) : ''; }
     static long(iso) { return T.f(iso, { weekday: 'long', month: 'short', day: 'numeric' }); }
     static wd(iso) { return T.f(iso, { weekday: 'long' }); }
+    static W = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' ');
+    static num(n, cap) { const w = T.W[n] || String(n); return cap ? w[0].toUpperCase() + w.slice(1) : w; }
     static pc(n, of) { return of ? Math.round((n / of) * 100) : 0; }
     static meter(p) { return `<span class="px-meter"><i style="--p:${p}%"></i></span>`; }
     static ic(n) { return `<svg class="px-ic ${n}" viewBox="0 0 24 24" aria-hidden="true">${T.P[n]}</svg>`; }
@@ -151,12 +153,12 @@ ${d ? `<a class="hp-today" href="${this.href('daily')}"><span class="px-ring" da
     }
     reportCard() {
       const pr = T.a(this.report && this.report.priorities), min = Math.max(1, Math.round(JSON.stringify(this.report || '').split(/\s+/).length / 200));
-      return `<article class="px-panel hp-st"><span class="hp-num">2</span><h3>Read your focus report</h3><p>${pr.length ? `All the research, boiled down to the ${pr.length} things ${T.esc(this.biz('name'))} has to get right, in order, each backed by what customers actually said.` : 'The few things that matter most, in order. Run <code>/marketing</code> to build it.'}</p>
+      return `<article class="px-panel hp-st"><span class="hp-num">2</span><h3>Read your focus report</h3><p>${pr.length ? `All the research, boiled down to the ${T.num(pr.length)} things ${T.esc(this.biz('name'))} has to get right, in order, each backed by what customers actually said.` : 'The few things that matter most, in order. Run <code>/marketing</code> to build it.'}</p>
 ${pr.length ? `<ol>${pr.slice(0, 3).map((p, i) => `<li><i>0${i + 1}</i>${T.esc(p.t)}<span>${T.esc(p.s)}</span></li>`).join('')}</ol><a class="px-btn pri sm" href="${this.href('implementation-report')}">Read the report · ${min} min</a>` : ''}</article>`;
     }
     planCard() {
       const p = this.plan, ph = this.phases();
-      return `<article class="px-panel hp-st"><span class="hp-num">3</span><h3>Work your implementation plan</h3><p>${p.has() ? `${p.steps.length} steps in ${ph.length} ${ph.length > 1 ? 'phases' : 'phase'}, each linked to the post, script or page you need. Tick them off as you go.` : 'Phased steps you tick off, each linked to the page it uses. Run <code>/marketing</code> to build it.'}</p>${p.has() ? `<ol data-h="ph2"></ol><a class="px-btn sm" href="${this.href('implementation-plan')}">Open the plan</a>` : ''}</article>`;
+      return `<article class="px-panel hp-st"><span class="hp-num">3</span><h3>Work your implementation plan</h3><p>${p.has() ? `${p.steps.length} steps in ${T.num(ph.length)} ${ph.length > 1 ? 'phases' : 'phase'}, each linked to the post, script or page you need. Tick them off as you go.` : 'Phased steps you tick off, each linked to the page it uses. Run <code>/marketing</code> to build it.'}</p>${p.has() ? `<ol data-h="ph2"></ol><a class="px-btn sm" href="${this.href('implementation-plan')}">Open the plan</a>` : ''}</article>`;
     }
     phases() { return [...new Set(this.plan.steps.map((s) => s.ph))]; }
     library() {
@@ -232,12 +234,12 @@ ${pr.length ? `<ol>${pr.slice(0, 3).map((p, i) => `<li><i>0${i + 1}</i>${T.esc(p
       if (!pr.length) return this.empty('Your focus report', 'it: the few things that matter most, in order, each backed by what your customers said.');
       const t = r.thesis || {}, s = this.stats(), own = this.biz('ownerName'), plan = this.href('implementation-plan');
       const meta = [[s.buyer, 'customer quotes'], [s.comp, 'competitor quotes'], [s.rivals, 'competitors'], [s.v.length && `${s.match} of ${s.v.length}`, 'where you matched them']].filter((m) => m[0]);
-      const li = (rows, ic) => T.a(rows).map((x) => `<li>${T.ic(ic)}<div><b>${T.esc(x[0])}</b>${T.esc(x[1])}</div></li>`).join('');
+      const li = (rows, ic) => T.a(rows).map((x) => (Array.isArray(x) ? x : [x && x.t, x && x.d])).map((x) => `<li>${T.ic(ic)}<div><b>${T.esc(x[0])}</b>${T.esc(x[1])}</div></li>`).join('');
       const col = (rows, ic, h, p) => (T.a(rows).length ? `<div><div class="px-sec-hd"><div><h2 class="px-h2">${h}</h2><p>${p}</p></div></div><ul class="px-panel ir-list">${li(rows, ic)}</ul></div>` : '');
       return `${this.crumb(r.built ? 'Prepared ' + T.f(r.built, { month: 'short', day: 'numeric', year: 'numeric' }) : '')}
-<header class="ir-cover"><div class="px-eyebrow">Focus report · ${T.esc(this.biz('name'))}${own ? ' · for ' + T.esc(own) : ''}</div><h1 class="ir-h1">${T.marks(t.t || pr[0].t)}</h1>${t.lede ? `<p class="ir-lede">${T.esc(t.lede)}</p>` : ''}
+<header class="ir-cover"><div class="px-eyebrow">Focus report · ${T.esc(this.biz('name'))}${own ? ' · for ' + T.esc(own) : ''}</div><h1 class="ir-h1">${T.marks(t.t || pr[0].t)}</h1>${t.lede || t.d ? `<p class="ir-lede">${T.esc(t.lede || t.d)}</p>` : ''}
 <div class="ir-meta">${meta.map((m) => `<div><b>${m[0]}</b>${m[1]}</div>`).join('')}</div><div class="ir-act px-noprint"><a class="px-btn pri" href="${plan}">Go to your plan ${T.ic('arrow')}</a><button class="px-btn" type="button" data-print>${T.ic('print')}Save as PDF</button></div></header>
-<section class="px-sec"><div class="px-sec-hd"><div><h2 class="px-h2">Your ${pr.length} priorities</h2><p>Ranked by how much each one changes what you say first, and how strong the evidence is.</p></div></div>
+<section class="px-sec"><div class="px-sec-hd"><div><h2 class="px-h2">Your ${T.num(pr.length)} priorities</h2><p>Ranked by how much each one changes what you say first, and how strong the evidence is.</p></div></div>
 <ol class="px-panel ir-toc">${pr.map((p, i) => `<li><a href="#ir-${i + 1}"><span class="n">0${i + 1}</span><span><b>${T.esc(p.t)}</b><small>${T.esc(p.s)}</small></span><span class="ir-str" aria-label="Evidence ${+p.str || 0} of 5"><i>${[1, 2, 3, 4, 5].map((k) => `<span class="${k <= p.str ? 'on' : ''}"></span>`).join('')}</i>Evidence</span>${T.ic('arrow')}</a></li>`).join('')}</ol></section>
 ${pr.map((p, i) => this.item(p, i)).join('')}
 <section class="px-sec">${`<div class="ir-cols">${col(r.right, 'ok', 'Where you were right', 'Keep these. They match what customers say.')}${col(r.stop, 'bad', 'What to stop saying', 'Lines that point at the wrong problem.')}</div>`}${r.proof ? `<div class="px-note">${T.ic('info')}<span><b>Still needs proof:</b> ${T.esc(r.proof)}</span></div>` : ''}</section>
@@ -264,7 +266,7 @@ ${cell('You vs. them', y[1] ? `<span class="px-tag ${ReportView.TAG[y[0]] || 'pl
       const p = this.plan, ph = this.phases();
       if (!p.has()) return this.empty('Your implementation plan', 'it: phased steps you tick off, each linked to the page it uses.');
       this.filter = 'all';
-      return `${this.crumb('Today is ' + T.long(this.today))}<header class="ip-hd"><div><h1 class="px-h1">Your implementation plan</h1><p class="px-q">${p.steps.length} steps in ${ph.length} ${ph.length > 1 ? 'phases' : 'phase'}, in the order your focus report puts them. Each step links to the post, script or page it needs. Tick it off when it’s done.</p></div>
+      return `${this.crumb('Today is ' + T.long(this.today))}<header class="ip-hd"><div><h1 class="px-h1">Your implementation plan</h1><p class="px-q">${T.num(p.steps.length, 1)} steps in ${T.num(ph.length)} ${ph.length > 1 ? 'phases' : 'phase'}, in the order your focus report puts them. Each step links to the post, script or page it needs. Tick it off when it’s done.</p></div>
 <div class="px-panel ip-sum"><span class="px-ring" data-p="ring"><span><b class="px-n" data-p="pct"></b><small>done</small></span></span><div><div class="px-eyebrow" data-p="count"></div><b data-p="next"></b><a data-p="go" href="#">Do it now ${T.ic('arrow')}</a></div></div></header>
 <nav class="px-panel ip-rail" aria-label="Phases" data-p="rail"></nav><div class="ip-bar"><div class="px-seg" role="group" aria-label="Show steps">${['All', 'To do', 'Done'].map((l, i) => `<button type="button" data-v="${['all', 'todo', 'done'][i]}" aria-pressed="${!i}">${l}<span class="px-n" data-c="${i}"></span></button>`).join('')}</div><a class="px-btn sm" href="${this.href('implementation-report')}">Why this order: your focus report</a></div>
 ${ph.map((x, i) => `<section class="ip-ph" id="ip-${i + 1}"><div class="ip-ph-hd"><h2>${T.esc(x.t)}${x.goal ? ' · ' + T.esc(x.goal) : ''}</h2><span>${T.esc(x.d)}</span><span class="px-tag" data-tag="${i}"></span></div><div data-daily="${i}"></div>
@@ -309,6 +311,7 @@ ${ph.map((x, i) => `<section class="ip-ph" id="ip-${i + 1}"><div class="ip-ph-hd
 
   /** Today's marketing: the active day's checklist and counters, the week strip, streak and totals. */
   class DailyView extends PlanView {
+    static CHIP = { 'sm-scripts': 'Scripts', 'sm-tracker': 'Tracker', 'sm-places': 'Where to post', 'sm-group-posts': 'Group posts', 'sm-profile-posts': 'Profile posts' };
     get name() { return 'Daily marketing'; }
     render() {
       const d = this.daily;
@@ -332,7 +335,7 @@ ${ph.map((x, i) => `<section class="ip-ph" id="ip-${i + 1}"><div class="ip-ph-hd
       this.set('[data-d=list]', d.items.map((i, k) => {
         const v = L.n(d.date, i), on = L.done(d.date, i);
         const cnt = i.max ? `<div class="dy-cnt"><span class="dy-step"><button type="button" data-n="-1" aria-label="One fewer"${dis}>−</button><input class="px-n" type="number" min="0" max="${i.max}" value="${v}" aria-label="${T.esc(i.t)} today"${dis}><button type="button" data-n="1" aria-label="One more"${dis}>+</button></span>${T.meter(T.pc(v, i.max))}<small>${T.esc(this.cap(i, v))}</small></div>` : '';
-        return `<li><div class="dy-it${on ? ' done' : ''}" style="--i:${k}" data-id="${T.esc(i.id)}">${T.ck(i.t, on, !act)}<div><span class="px-eyebrow">${T.esc(i.k)}${i.w ? ' · ' + T.esc(i.w) : ''}</span><b>${T.esc(i.t)}</b>${cnt}</div><a class="px-chip" href="${this.href(i.a)}">${T.ic('link')}${T.esc(i.ref || (this.meta(i.a) || {}).title || 'Open')}</a></div></li>`;
+        return `<li><div class="dy-it${on ? ' done' : ''}" style="--i:${k}" data-id="${T.esc(i.id)}">${T.ck(i.t, on, !act)}<div><span class="px-eyebrow">${T.esc(i.k)}${i.w ? ' · ' + T.esc(i.w) : ''}</span><b>${T.esc(i.t)}</b>${cnt}</div><a class="px-chip" href="${this.href(i.a)}">${T.ic('link')}${T.esc(i.ref || DailyView.CHIP[i.a] || 'Open')}</a></div></li>`;
       }).join(''));
       const lt = this.q('[data-d=later]'); lt.hidden = !d.later; lt.lastChild.textContent = d.later;
       this.head();
