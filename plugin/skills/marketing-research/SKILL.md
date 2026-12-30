@@ -154,7 +154,7 @@ Research reads a lot of pages. When your host lets you start sub-agents or sub-t
 8. **Build or refresh the site** (below).
 9. **Run Competitive Analysis** using competitive.md. Every new map includes ca-01 through ca-08; collect competitor lines relevant to Journey questions too.
 10. **Add the three perspectives** to av-01 and every bj-* page after Competitive Analysis, per owner-interview.md, then update the mirror and rebuild.
-11. **Report.** Share the save path, quote/source counts and URL re-check, browser-read and skipped sources, avatar summary, USP, confirmation gaps, and site paths. With a full owner interview and enough verified `bj-*`/`ca-*` data, write a missing `implementation-report.js` per `data-format.md`, using whole fingerprint-matching buyer quotes and saved owner verdicts. Refresh it only on request, after `.bak`. This skill does not build the kit-dependent plan or practice card; `/marketing` owns those. Offer Competitive Analysis if missing, `/marketing-copy` for copy checks, `/marketing` for the kit, or `/practice` for rehearsal.
+11. **Report.** Share the save path, verified quote/source counts, URL re-check, read/skipped sources, avatar summary, USP, confirmation gaps, and site paths. With the owner interview and enough verified `bj-*`/`ca-*` data, write a missing focus report using `data-format.md`; it specifies the fields, exact quote refs, and owner verdict source. Refresh only on request, after `.bak`. This skill does not write the kit-dependent plan or practice card; `/marketing` does. Offer Competitive Analysis if missing, `/marketing-copy` for copy checks, `/marketing` for the kit, or `/practice` for rehearsal.
 
 ## Unpack the template and tools
 
