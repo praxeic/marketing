@@ -215,6 +215,12 @@ File: copy-story.html
 <!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Empathy map</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="mc-story"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
 ````
 
+File: daily.html
+
+````
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Your marketing plan</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"><link rel=stylesheet href="assets/plan.css"></head><body data-page="daily"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script><script src="assets/plan.js"></script></body></html>
+````
+
 File: drip-emails.html
 
 ````
@@ -239,10 +245,22 @@ File: homepage.html
 <!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Homepage</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="website-homepage"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
 ````
 
+File: implementation-plan.html
+
+````
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Your marketing plan</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"><link rel=stylesheet href="assets/plan.css"></head><body data-page="implementation-plan"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script><script src="assets/plan.js"></script></body></html>
+````
+
+File: implementation-report.html
+
+````
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Your marketing plan</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"><link rel=stylesheet href="assets/plan.css"></head><body data-page="implementation-report"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script><script src="assets/plan.js"></script></body></html>
+````
+
 File: index.html
 
 ````
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Empathy map</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="overview"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Your marketing plan</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"><link rel=stylesheet href="assets/plan.css"></head><body data-page="overview"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script><script src="assets/plan.js"></script></body></html>
 ````
 
 File: offer-01-statement.html
