@@ -287,7 +287,9 @@ class Spec {
   static areaForPage(pageId) { return Spec.AREAS.find((area) => area.pages.includes(pageId)) || null; }
   static pageById(id) { return Spec.PAGES.find((p) => p.id === id) || null; }
   // Shells load only the shared script; site.js adds Spec.DATA_FILES and every page's data file itself.
-  static expectedScripts() { return ['assets/site.js']; }
+  /** Plan pages (home + Plan area) load assets/plan.js after site.js; every other shell loads site.js only. */
+  static expectedScripts(page) { return Spec.loadsPlan(page) ? ['assets/site.js', 'assets/plan.js'] : ['assets/site.js']; }
+  static loadsPlan(page) { return Boolean(page) && (page.id === 'overview' || page.area === 'plan'); }
   static allDataFiles() { return [...Spec.DATA_FILES, ...Spec.PLAN_FILES, 'data/requests.js', ...Spec.contentPages().map((p) => p.dataFile)]; }
   static commandFor(area) { return (area === 'av' || area === 'bj' || area === 'ca') ? '/marketing-research' : '/marketing'; }
 }
@@ -1020,9 +1022,9 @@ class SitePageChecks {
     r.check(Boolean(bodyMatch && bodyMatch[1] === page.id), `${label}: ${page.file} must have <body data-page="${page.id}">`);
 
     const scripts = [...html.matchAll(/<script\b[^>]*\bsrc="([^"]*)"[^>]*>/gi)].map((m) => m[1]);
-    const expected = Spec.expectedScripts();
+    const expected = Spec.expectedScripts(page);
     const sameOrder = scripts.length === expected.length && expected.every((s, i) => scripts[i] === s);
-    r.check(sameOrder, `${label}: ${page.file} must load only assets/site.js, which adds the data files itself (found ${scripts.length} scripts)`);
+    r.check(sameOrder, `${label}: ${page.file} must load ${expected.join(' then ')} only; site.js adds the data files itself (found ${scripts.length} scripts)`);
 
     const refs = [...html.matchAll(/\b(?:src|href)="([^"]*)"/gi)].map((x) => x[1]);
     r.check(refs.every((u) => !/^(https?:)?\/\//i.test(u)), `${label}: ${page.file} loads something from the network`);
