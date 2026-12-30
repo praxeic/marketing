@@ -355,7 +355,7 @@ static P = { arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>', copy: '<rect x="8" y="8
 /** Daily ticks in localStorage: px-day = { date: { itemId: bool, 'itemId#n': count } }. */
 class DayLog {
 constructor(storage, doc) { this.s = storage; this.doc = doc; this.days = this.read(); }
-read() { try { const v = JSON.parse(this.s.getItem('px-day') || '{}'); return v && typeof v === 'object' ? v : {}; } catch (e) { return {}; } }
+read() { try { const v = JSON.parse(this.s.getItem('px-day') || '{}'); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; } catch (e) { return {}; } }
 get(date) { const d = this.days[date]; return d && typeof d === 'object' && !Array.isArray(d) ? d : {}; }
 n(date, i) { return +this.get(date)[i.id + '#n'] || 0; }
 done(date, i) { const d = this.get(date); return (i.id in d ? !!d[i.id] : !!i.posted) || (i.min > 0 && this.n(date, i) >= i.min); }
@@ -609,7 +609,7 @@ const dn = d && this.log.doneN(d);
 this.set(`[data-daily="${i}"]`, i === ci && d ? `<a class="ip-daily" href="${this.href('daily')}"><span class="px-ring" style="--rp:${T.pc(dn, d.items.length)}"><span><b class="px-n">${dn}/${d.items.length}</b></span></span><div><strong>Runs alongside your plan: your daily marketing.</strong> Posts, replies, friend requests and conversations, every day.</div><span class="px-chip">Today’s list ${T.ic('arrow')}</span></a>` : '');
 });
 p.steps.forEach((s) => {
-const li = this.q(`li[data-id="${s.id}"]`), row = li.firstChild, on = p.isDone(s);
+const li = this.q(`li[data-id="${CSS.escape(s.id)}"]`), row = li.firstChild, on = p.isDone(s);
 row.classList.toggle('done', on); row.classList.toggle('next', s === ns); row.firstChild.setAttribute('aria-checked', on);
 row.lastChild.textContent = on ? ('Done ' + T.f(p.doneOn(s))).trim() : +s.m ? s.m + ' min' : '';
 li.hidden = this.filter === 'todo' ? on : this.filter === 'done' ? !on : false;
@@ -1617,7 +1617,7 @@ this.steps = this.data ? this.data.phases.flatMap((ph) => Html.arr(ph.steps).fil
 this.over = this.read();
 }
 read() {
-try { const v = JSON.parse(this.storage && this.storage.getItem(PlanState.KEY) || '{}'); return Html.obj(v) ? v : {}; } catch (e) { return {}; }
+try { const v = JSON.parse(this.storage && this.storage.getItem(PlanState.KEY) || '{}'); return Html.obj(v) && !Array.isArray(v) ? v : {}; } catch (e) { return {}; }
 }
 has() { return this.steps.length > 0; }
 isDone(step) { return step.id in this.over ? Boolean(this.over[step.id]) : Boolean(step.d); }

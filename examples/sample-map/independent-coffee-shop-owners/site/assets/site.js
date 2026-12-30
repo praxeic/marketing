@@ -411,7 +411,7 @@ this.steps = this.data ? this.data.phases.flatMap((ph) => Html.arr(ph.steps).fil
 this.over = this.read();
 }
 read() {
-try { const v = JSON.parse(this.storage && this.storage.getItem(PlanState.KEY) || '{}'); return Html.obj(v) ? v : {}; } catch (e) { return {}; }
+try { const v = JSON.parse(this.storage && this.storage.getItem(PlanState.KEY) || '{}'); return Html.obj(v) && !Array.isArray(v) ? v : {}; } catch (e) { return {}; }
 }
 has() { return this.steps.length > 0; }
 isDone(step) { return step.id in this.over ? Boolean(this.over[step.id]) : Boolean(step.d); }
