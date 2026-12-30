@@ -6,49 +6,54 @@ The site template ships only the HTML shells and `assets/` (`site.js` and `site.
 
 ## Site map and files
 
-Overview is `index.html` (`id: "overview"`), backed by `data/map.js` and `data/marketing.js`. Right under it sits the **Customer avatar** (`avatar.html`, `id: "av-01"`), its own top-level sidebar link outside the four groups so it is the first thing a reader sees, then the **Business** page (`business.html`, `id: "business"`, backed by `data/business.js`), the owner's own facts. Like Overview, Business is not a content page. The other 41 content pages are split across five areas (`BUYER'S JOURNEY`, `COMPETITIVE ANALYSIS`, `OFFER`, `MARKETING COPY`, `SOCIAL MEDIA`). That makes 42 content pages, and every one has a matching data file at `data/<id>.js`.
+The generated site has six top-menu areas: **RESEARCH**, **GENERAL**, **SOCIAL MEDIA**, **WEBSITE**, **EMAIL**, and **FUNNEL**. `index.html` (`id: "overview"`) is the first Research page, backed by `data/map.js` and `data/marketing.js`; the Customer avatar (`avatar.html`, `id: "av-01"`) follows it. The Business page (`business.html`, `id: "business"`, backed by shared `data/business.js`) is in Website. The 42 data-backed content pages keep their existing IDs and matching `data/<id>.js` files; Website overview, Homepage, Drip emails, Broadcast emails, and Funnel render without data files.
 
-| Area | Page ID | HTML shell | Data file | Built by |
+| Navigation area | Page ID | HTML shell | Data file | Built by |
 |---|---|---|---|---|
-| Overview | `overview` | `index.html` | `data/map.js`, `data/marketing.js` | Both commands |
-| (every page) | owner interview | none | `data/owner.js` | Both commands (`owner-interview.md`) |
-| Business | `business` | `business.html` | `data/business.js` | Both commands (`owner-interview.md`, "The business details") |
-| Customer avatar | `av-01` | `avatar.html` | `data/av-01.js` | `/empathy-map` |
-| Buyer's Journey | `bj-01` | `bj-01-audience.html` | `data/bj-01.js` | `/empathy-map` |
-| Buyer's Journey | `bj-02` | `bj-02-surface-desire.html` | `data/bj-02.js` | `/empathy-map` |
-| Buyer's Journey | `bj-03` | `bj-03-who-they-become.html` | `data/bj-03.js` | `/empathy-map` |
-| Buyer's Journey | `bj-04` | `bj-04-transformation.html` | `data/bj-04.js` | `/empathy-map` |
-| Buyer's Journey | `bj-05` | `bj-05-obstacle.html` | `data/bj-05.js` | `/empathy-map` |
-| Buyer's Journey | `bj-06` | `bj-06-stuck.html` | `data/bj-06.js` | `/empathy-map` |
-| Buyer's Journey | `bj-07` | `bj-07-urgency.html` | `data/bj-07.js` | `/empathy-map` |
-| Buyer's Journey | `bj-08` | `bj-08-cost-of-inaction.html` | `data/bj-08.js` | `/empathy-map` |
-| Buyer's Journey | `bj-09` | `bj-09-spend.html` | `data/bj-09.js` | `/empathy-map` |
-| Buyer's Journey | `bj-10` | `bj-10-loves.html` | `data/bj-10.js` | `/empathy-map` |
-| Buyer's Journey | `bj-11` | `bj-11-hates.html` | `data/bj-11.js` | `/empathy-map` |
-| Buyer's Journey | `bj-12` | `bj-12-market-gap.html` | `data/bj-12.js` | `/empathy-map` |
-| Buyer's Journey | `bj-13` | `bj-13-actually-want.html` | `data/bj-13.js` | `/empathy-map` |
-| Buyer's Journey | `bj-14` | `bj-14-usp.html` | `data/bj-14.js` | `/empathy-map` |
-| Competitive Analysis | `ca-01` | `ca-01-competitors.html` | `data/ca-01.js` | `/empathy-map` |
-| Competitive Analysis | `ca-02` | `ca-02-social.html` | `data/ca-02.js` | `/empathy-map` |
-| Competitive Analysis | `ca-03` | `ca-03-hooks.html` | `data/ca-03.js` | `/empathy-map` |
-| Competitive Analysis | `ca-04` | `ca-04-ad-words.html` | `data/ca-04.js` | `/empathy-map` |
-| Competitive Analysis | `ca-05` | `ca-05-offers.html` | `data/ca-05.js` | `/empathy-map` |
-| Competitive Analysis | `ca-06` | `ca-06-funnels.html` | `data/ca-06.js` | `/empathy-map` |
-| Competitive Analysis | `ca-07` | `ca-07-media.html` | `data/ca-07.js` | `/empathy-map` |
-| Competitive Analysis | `ca-08` | `ca-08-channels.html` | `data/ca-08.js` | `/empathy-map` |
-| Offer | `of-01` | `offer-01-statement.html` | `data/of-01.js` | `/marketing` |
-| Offer | `of-02` | `offer-02-building-blocks.html` | `data/of-02.js` | `/marketing` |
-| Offer | `of-03` | `offer-03-offer-drop.html` | `data/of-03.js` | `/marketing` |
-| Marketing Copy | `mc-mission` | `copy-mission.html` | `data/mc-mission.js` | `/marketing` |
-| Marketing Copy | `mc-pitch` | `copy-pitch.html` | `data/mc-pitch.js` | `/marketing` |
-| Marketing Copy | `mc-story` | `copy-story.html` | `data/mc-story.js` | `/marketing` |
-| Marketing Copy | `mc-cta` | `copy-cta.html` | `data/mc-cta.js` | `/marketing` |
-| Marketing Copy | `mc-journey` | `copy-journey.html` | `data/mc-journey.js` | `/marketing` |
-| Marketing Copy | `mc-story-ads` | `copy-story-ads.html` | `data/mc-story-ads.js` | `/marketing` |
-| Marketing Copy | `mc-landing` | `copy-landing.html` | `data/mc-landing.js` | `/marketing` |
-| Marketing Copy | `mc-posts` | `copy-posts.html` | `data/mc-posts.js` | `/marketing` |
-| Marketing Copy | `mc-emails` | `copy-emails.html` | `data/mc-emails.js` | `/marketing` |
+| Shared data | owner interview | none | `data/owner.js` | Both commands (`owner-interview.md`) |
+| Research | `overview` | `index.html` | `data/map.js`, `data/marketing.js` | Both commands |
+| Research | `av-01` | `avatar.html` | `data/av-01.js` | `/empathy-map` |
+| Research | `bj-01` | `bj-01-audience.html` | `data/bj-01.js` | `/empathy-map` |
+| Research | `bj-02` | `bj-02-surface-desire.html` | `data/bj-02.js` | `/empathy-map` |
+| Research | `bj-03` | `bj-03-who-they-become.html` | `data/bj-03.js` | `/empathy-map` |
+| Research | `bj-04` | `bj-04-transformation.html` | `data/bj-04.js` | `/empathy-map` |
+| Research | `bj-05` | `bj-05-obstacle.html` | `data/bj-05.js` | `/empathy-map` |
+| Research | `bj-06` | `bj-06-stuck.html` | `data/bj-06.js` | `/empathy-map` |
+| Research | `bj-07` | `bj-07-urgency.html` | `data/bj-07.js` | `/empathy-map` |
+| Research | `bj-08` | `bj-08-cost-of-inaction.html` | `data/bj-08.js` | `/empathy-map` |
+| Research | `bj-09` | `bj-09-spend.html` | `data/bj-09.js` | `/empathy-map` |
+| Research | `bj-10` | `bj-10-loves.html` | `data/bj-10.js` | `/empathy-map` |
+| Research | `bj-11` | `bj-11-hates.html` | `data/bj-11.js` | `/empathy-map` |
+| Research | `bj-12` | `bj-12-market-gap.html` | `data/bj-12.js` | `/empathy-map` |
+| Research | `bj-13` | `bj-13-actually-want.html` | `data/bj-13.js` | `/empathy-map` |
+| Research | `bj-14` | `bj-14-usp.html` | `data/bj-14.js` | `/empathy-map` |
+| Research | `ca-01` | `ca-01-competitors.html` | `data/ca-01.js` | `/empathy-map` |
+| Research | `ca-02` | `ca-02-social.html` | `data/ca-02.js` | `/empathy-map` |
+| Research | `ca-03` | `ca-03-hooks.html` | `data/ca-03.js` | `/empathy-map` |
+| Research | `ca-04` | `ca-04-ad-words.html` | `data/ca-04.js` | `/empathy-map` |
+| Research | `ca-05` | `ca-05-offers.html` | `data/ca-05.js` | `/empathy-map` |
+| Research | `ca-06` | `ca-06-funnels.html` | `data/ca-06.js` | `/empathy-map` |
+| Research | `ca-07` | `ca-07-media.html` | `data/ca-07.js` | `/empathy-map` |
+| Research | `ca-08` | `ca-08-channels.html` | `data/ca-08.js` | `/empathy-map` |
+| General | `mc-mission` | `copy-mission.html` | `data/mc-mission.js` | `/marketing` |
+| General | `mc-story` | `copy-story.html` | `data/mc-story.js` | `/marketing` |
+| General | `mc-pitch` | `copy-pitch.html` | `data/mc-pitch.js` | `/marketing` |
+| General | `mc-journey` | `copy-journey.html` | `data/mc-journey.js` | `/marketing` |
+| General | `mc-cta` | `copy-cta.html` | `data/mc-cta.js` | `/marketing` |
+| General | `of-01` | `offer-01-statement.html` | `data/of-01.js` | `/marketing` |
+| General | `of-02` | `offer-02-building-blocks.html` | `data/of-02.js` | `/marketing` |
+| General | `of-03` | `offer-03-offer-drop.html` | `data/of-03.js` | `/marketing` |
+| General | `mc-story-ads` | `copy-story-ads.html` | `data/mc-story-ads.js` | `/marketing` |
+| General | `mc-posts` | `copy-posts.html` | `data/mc-posts.js` | `/marketing` |
 | Social Media | `sm-strategy`, `sm-places`, `sm-group-posts`, `sm-profile-posts`, `sm-scripts`, `sm-calendar`, `sm-tracker` | `social-strategy.html` .. `social-tracker.html` | `data/sm-*.js` | `/marketing` (shapes in `../marketing/social.md`) |
+| Website | `website-overview` | `website.html` | — | Template |
+| Website | `mc-landing` | `copy-landing.html` | `data/mc-landing.js` | `/marketing` |
+| Website | `business` | `business.html` | `data/business.js` | Both commands (`owner-interview.md`, "The business details") |
+| Website | `website-homepage` | `homepage.html` | — | Template placeholder |
+| Email | `mc-emails` | `copy-emails.html` | `data/mc-emails.js` | `/marketing` |
+| Email | `email-drip` | `drip-emails.html` | — | Template placeholder |
+| Email | `email-broadcast` | `broadcast-emails.html` | — | Template placeholder |
+| Funnel | `funnel-placeholder` | `funnel.html` | — | Template placeholder |
 
 There is no separate All quotes page. Every shell loads only `assets/site.js`; `site.js` then adds `data/map.js`, `data/marketing.js`, `data/owner.js`, `data/business.js` and all 42 `data/<id>.js` scripts in table order before it renders, and a file not written yet just shows as "Not built yet". An older shell that still lists data files works the same way: `site.js` adds only the missing ones.
 
@@ -460,15 +465,16 @@ Every `ca-*` own quote and external link must record both a public `url` and a `
 
 ### `EmpathySiteKit`
 
-- `AREAS`: `[{ id: 'bj', title: "Buyer's Journey" }, { id: 'ca', title: 'Competitive Analysis' }, { id: 'offer', title: 'Offer' }, { id: 'copy', title: 'Marketing Copy' }]`
-- `TOP_AREAS`: `[{ id: 'av', title: 'Customer avatar' }]`, pages linked on their own right under Overview instead of inside a collapsible group.
-- `PAGES`: overview plus all 42 content pages as `{ id, area, file, dataFile, title, question }` in table order.
+- `AREAS`: the six top-menu areas in order, each with an ordered `pages` ID list; every shell is assigned exactly once.
+- `DATA_AREAS`: the five existing content-data areas (`bj`, `ca`, `offer`, `copy`, and `social`); these stay separate from navigation so research and copy behavior do not change.
+- `TOP_AREAS`: `[{ id: 'av', title: 'Customer avatar' }]`, kept for the Customer avatar summary on the Overview page.
+- `PAGES`: all site shells as `{ id, area, file, dataFile?, title, question?, placeholder?, placeholderText?, summary? }`; the old content `area` remains independent of the new site navigation map.
 - `AVATAR_SECTIONS`: the 18 Customer avatar sections in order as `{ heading, type, labels | tags | minItems, household? }`; `LIKELIHOODS`: `['high', 'medium', 'low']`.
 - `STAGES`: the 5 awareness stages in order.
 - `POST_FORMATS`: the six social post formats, `[{ id, title, parts }]` (the 7-Question format also has its 7 `outline` questions).
 - `CREDIT`: `{ href, text }` for the site footer credit (rendered once on every site page, omitted on `landing.html`).
 - `MapStore`: state container class for `overviewData`, `marketingData`, `pages`, and cross-page quote lookup.
-- `EmpathySite`: renderer class; `new EmpathySite(store, {}).render(id)` returns the complete HTML body for page `id`, including the left sidebar nav (Overview, then the Customer avatar link, then the four area groups as collapsible `<details>` with only the current page's group open, `aria-current="page"` on the current link, the same links on every page with no duplicates) and the narrow-screen Menu button that opens it as a drawer and the single unchanged footer credit.
+- `EmpathySite`: renderer class; `new EmpathySite(store, {}).render(id)` returns the complete HTML body for page `id`, including the wordmark header and six-area top menu, a sidebar listing only the current area's pages with the current page marked, the narrow-screen Menu drawer with all areas above the current area's pages, and the unchanged footer credit.
 - `BUSINESS_FIELDS`: the 21 Business page fields in order as `{ key, label, type? }`; `BusinessInfo`: lookups, safe links and `fill(text)`, which fills the short placeholders in `BusinessInfo.FILLS` (`[Company]`, `[Your name]`, `[Your title]`, `[Your city]`, `[Your price]`, `[Your guarantee]`, `[Your phone]`, `[Your email]` and a few more) and drops any other.
 - `LandingPage`: standalone landing-page renderer class; `new LandingPage(store).render()` returns the complete `landing.html` document string.
 - `VOICES`: `['buyer', 'prospect', 'competitor', 'data']`.

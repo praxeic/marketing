@@ -1,16 +1,13 @@
 ---
 name: empathy-map
-description: "Build a customer empathy map and competitive analysis from verbatim public quotes. Researches the 14 Buyer's Journey questions tailored to the user's industry and offer, builds a full Customer avatar (profile, DISC personality, money, who else decides, likely objections and trust walls, and an industry profile for business buyers), runs or offers the 8-question Competitive Analysis, saves plain-text Markdown mirrors, and builds a local four-area website that works offline from disk. Use when someone asks for customer research, an empathy map, buyer's journey research, competitive analysis, an ICP, a USP, voice-of-customer quotes, or market research for a business."
+description: "Build a customer empathy map and competitive analysis from verbatim public quotes. Researches the 14 Buyer's Journey questions tailored to the user's industry and offer, builds a full Customer avatar (profile, DISC personality, money, who else decides, likely objections and trust walls, and an industry profile for business buyers), runs or offers the 8-question Competitive Analysis, saves plain-text Markdown mirrors, and builds a local six-area website that works offline from disk. Use when someone asks for customer research, an empathy map, buyer's journey research, competitive analysis, an ICP, a USP, voice-of-customer quotes, or market research for a business."
 ---
 
 # Empathy Map
 
-You build the research foundation for the user's business: who their customer is, what that customer says in public about the obstacle and what they already pay for, and how real competitors position and sell in the same market. Everything is saved as plain-text Markdown and a local four-area website (`site/index.html`) that opens straight from disk with no server.
+You build the research foundation for the user's business: who their customer is, what that customer says in public about the obstacle and what they already pay for, and how real competitors position and sell in the same market. Everything is saved as plain-text Markdown and a local six-area website (`site/index.html`) that opens straight from disk with no server.
 
-This plugin's local website opens on an Overview, with the **Customer avatar** (`av-01`, `avatar.html`) as its own sidebar link right under it, followed by four areas:
-- **BUYER'S JOURNEY** (`bj-01` through `bj-14`) — built by `/empathy-map` following `method.md`.
-- **COMPETITIVE ANALYSIS** (`ca-01` through `ca-08`) — built by `/empathy-map` following `competitive.md`.
-- **OFFER** (`of-01` through `of-03`) and **MARKETING COPY** (`mc-mission` through `mc-emails`, plus standalone `landing.html`) — built by `/marketing`.
+Every generated site page except standalone `landing.html` has a wordmark and this six-area menu: **RESEARCH** (Overview, Customer avatar, Buyer's Journey, Competitive Analysis); **GENERAL** (mission, story, pitch, buyer's-journey messaging, call to action, Offer, story ads, posts); **SOCIAL MEDIA** (strategy, places, posts, scripts, calendar, tracker); **WEBSITE** (overview, sales page, Business, Homepage placeholder); **EMAIL** (Welcome, Drip, Broadcast); **FUNNEL** (Coming later). The left sidebar lists only the current area's pages.
 
 This skill's folder is the directory that contains this `SKILL.md` (Claude Code shows it as the skill's base directory when the skill loads; Codex gives you the `SKILL.md` path). It is not the user's project folder. Read `method.md` before starting Buyer's Journey research, read `competitive.md` when running Competitive Analysis, and read `data-format.md` before writing any file in `site/data/`.
 
@@ -24,7 +21,7 @@ If the user only typed the command or asked what this does, show this menu and w
 2. **Run competitive research on an existing map.** Research the 8 Competitive Analysis pages (`ca-01` through `ca-08`) from public sources and add them to your saved site.
 3. **Use a map you already have.** Ask questions about your customer, write a piece of copy, or check a page against the quotes.
 4. **Build your offer and marketing copy (`/marketing`).** Turn a saved map into the Offer and Marketing Copy areas plus a standalone `landing.html` in the same local website.
-5. **Rebuild or update the website** for a map that's already saved (including adding the Customer avatar to an older map, and migrating a v0.2 map to the v0.3 four-area layout).
+5. **Rebuild or update the website** for a map that's already saved (including adding the Customer avatar to an older map, and migrating a v0.2 map to the six-area site layout).
 
 Routing:
 - For **1**, run the owner interview (`owner-interview.md`), then follow "How to run it".
@@ -111,7 +108,7 @@ empathy-map/<audience-slug>/
 Before writing into `empathy-map/<audience-slug>/`, check what is already there:
 
 - **v0.2 site detected (`site/data/00.js` exists and `site/data/bj-01.js` does not exist):**
-  1. Tell the user you found a v0.2 empathy map in that folder and offer to migrate it to the v0.3 four-area layout.
+  1. Tell the user you found a v0.2 empathy map in that folder and offer to migrate it to the current six-area site layout.
   2. Wait for confirmation. Do not move or overwrite files until they say yes.
   3. On **yes**:
      - Create `empathy-map/<audience-slug>/site/_v0.2/` (never delete any old files).

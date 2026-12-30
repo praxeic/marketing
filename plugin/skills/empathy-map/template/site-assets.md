@@ -38,12 +38,23 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 .brand-kicker { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .brand-name { font-family: var(--display); font-size: 24px; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; overflow-wrap: anywhere; }
 .brand-sub { margin-top: 4px; color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
+.header-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 16px; }
+.site-wordmark { font-family: "Archivo", "Arial Black", "Helvetica Neue", Arial, system-ui, sans-serif; font-size: 22px; font-weight: 800; letter-spacing: -.045em; }
+.top-menu { display: flex; align-items: center; justify-content: center; flex: 1 1 auto; gap: 4px; }
+.top-menu a { padding: 6px 7px; border-radius: 6px; color: var(--ink-2); font-size: 11px; font-weight: 800; letter-spacing: .055em; text-decoration: none; text-transform: uppercase; white-space: nowrap; }
+.top-menu a[aria-current="location"] { color: var(--ink); box-shadow: inset 0 -3px 0 var(--lime); }
+.site-identity { display: flex; flex: 0 1 180px; min-width: 0; flex-direction: column; align-items: flex-end; text-align: right; }
+.site-identity strong { font-size: 14px; line-height: 1.25; overflow-wrap: anywhere; }
+.site-identity .brand-sub { margin-top: 2px; font-size: 11px; line-height: 1.3; }
 
-/* Navigation: left sidebar (Overview + 4 collapsible area groups, same links on every page) */
+/* Navigation: current-area pages on desktop; the Menu drawer adds all six areas on narrow screens. */
 .site-nav { position: fixed; top: 0; left: 0; bottom: 0; z-index: 30; width: 260px; height: 100vh; overflow-y: auto; overscroll-behavior: contain; background: var(--paper); border-right: 1px solid var(--line); padding: 16px 12px 28px; }
 .site-content { margin-left: 260px; min-width: 0; }
 .sidebar-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 10px 10px; }
 .sidebar-title { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.nav-section-label { display: block; padding: 6px 10px 2px; color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.drawer-areas { display: none; }
+.drawer-pages { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 4px; }
 .nav-close, .menu-toggle { font: inherit; font-size: 14px; font-weight: 700; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
 .nav-close:hover, .menu-toggle:hover { background: var(--lime-soft); }
 .nav-close { display: none; }
@@ -51,11 +62,6 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 .site-nav a:hover { background: var(--bg); }
 .site-nav a.active, .site-nav a[aria-current="page"] { background: var(--ink); color: #fff; }
 .nav-group { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 4px; }
-.nav-group > summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 8px; cursor: pointer; list-style: none; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-.nav-group > summary::-webkit-details-marker { display: none; }
-.nav-group > summary::after { content: "+"; font-size: 15px; font-weight: 700; letter-spacing: 0; }
-.nav-group[open] > summary::after { content: "\2212"; }
-.nav-group > summary:hover { background: var(--bg); color: var(--ink); }
 .nav-links { list-style: none; margin: 2px 0 6px; padding: 0; }
 .post-card .post-text { margin-top: 10px; }
 .post-card .post-text p { margin: 0 0 10px; white-space: pre-wrap; }
@@ -107,8 +113,8 @@ main { padding-top: 24px; padding-bottom: 36px; }
 .qid { font-weight: 800; font-size: 12.5px; background: var(--ink); color: #fff; border-radius: 6px; padding: 1px 7px; font-variant-numeric: tabular-nums; }
 .quote-origin { font-size: 13px; color: var(--muted); text-decoration-thickness: 2px; }
 blockquote { margin: 0 0 8px; font-size: 16.5px; line-height: 1.55; }
-blockquote::before { content: "\201C"; }
-blockquote::after { content: "\201D"; }
+blockquote:not(.has-outer-quotes)::before { content: "\201C"; }
+blockquote:not(.has-outer-quotes)::after { content: "\201D"; }
 .quote-meta { font-size: 13px; color: var(--muted); }
 .source { display: inline-block; margin-top: 6px; font-size: 14px; font-weight: 600; }
 .source.missing, .missing { color: #b45309; }
@@ -207,10 +213,13 @@ table.data-table { width: 100%; border-collapse: collapse; font-size: 15px; }
 
 @media (max-width: 800px) {
   .site-content { margin-left: 0; }
+  .top-menu { display: none; }
+  .site-identity { flex-basis: 160px; }
   .menu-bar { display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 1px solid var(--line); padding: 8px 16px; }
   .menu-title { font-weight: 700; font-size: 15px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .site-nav { z-index: 40; width: min(300px, 86vw); transform: translateX(-100%); visibility: hidden; transition: transform .2s ease, visibility .2s; box-shadow: 0 0 0 1px var(--line); }
   body.nav-open .site-nav { transform: none; visibility: visible; }
+  .drawer-areas { display: block; }
   .nav-close { display: inline-block; }
   body.nav-open { overflow: hidden; }
   body.nav-open .nav-overlay { display: block; position: fixed; inset: 0; z-index: 35; background: var(--ink); opacity: .45; }
@@ -308,17 +317,26 @@ File: assets/site.js
   // The Customer avatar (av-01) may also quote "data": a verbatim line from a cited public source (official statistics, a trade body, a licensing body).
   const VOICES = ['buyer', 'prospect', 'competitor', 'data'];
 
-  // The Customer avatar sits on its own, as a top-level sidebar link right under Overview (not inside a collapsible group).
+  // Customer avatar is a top-level research page, while its original data area remains available for validation and summaries.
   const TOP_AREAS = [
     { id: 'av', title: 'Customer avatar' }
   ];
 
-  const AREAS = [
+  const DATA_AREAS = [
     { id: 'bj', title: "Buyer's Journey" },
     { id: 'ca', title: 'Competitive Analysis' },
     { id: 'offer', title: 'Offer' },
     { id: 'copy', title: 'Marketing Copy' },
     { id: 'social', title: 'Social Media' }
+  ];
+
+  const AREAS = [
+    { id: 'research', title: 'Research', pages: 'overview av-01 bj-01 bj-02 bj-03 bj-04 bj-05 bj-06 bj-07 bj-08 bj-09 bj-10 bj-11 bj-12 bj-13 bj-14 ca-01 ca-02 ca-03 ca-04 ca-05 ca-06 ca-07 ca-08'.split(' ') },
+    { id: 'general', title: 'General', pages: 'mc-mission mc-story mc-pitch mc-journey mc-cta of-01 of-02 of-03 mc-story-ads mc-posts'.split(' ') },
+    { id: 'social', title: 'Social Media', pages: ['sm-strategy', 'sm-places', 'sm-group-posts', 'sm-profile-posts', 'sm-scripts', 'sm-calendar', 'sm-tracker'] },
+    { id: 'website', title: 'Website', pages: 'website-overview mc-landing business website-homepage'.split(' ') },
+    { id: 'email', title: 'Email', pages: 'mc-emails email-drip email-broadcast'.split(' ') },
+    { id: 'funnel', title: 'Funnel', pages: 'funnel-placeholder'.split(' ') }
   ];
 
   // Social post formats for the week of posts. Each post lists its parts in exactly this order.
@@ -376,7 +394,12 @@ File: assets/site.js
     { id: 'sm-profile-posts', area: 'social', file: 'social-profile-posts.html', dataFile: 'data/sm-profile-posts.js', title: 'Profile posts', question: 'Which solution, results and offer posts go on your personal profile?' },
     { id: 'sm-scripts', area: 'social', file: 'social-scripts.html', dataFile: 'data/sm-scripts.js', title: 'DM and pre-call scripts', question: 'What do you say in messages, from friend request to booked call?' },
     { id: 'sm-calendar', area: 'social', file: 'social-calendar.html', dataFile: 'data/sm-calendar.js', title: 'Posting calendar', question: 'What do we post, where, and when?' },
-    { id: 'sm-tracker', area: 'social', file: 'social-tracker.html', dataFile: 'data/sm-tracker.js', title: 'Prospecting tracker', question: 'Which posts and places book appointments?' }
+    { id: 'sm-tracker', area: 'social', file: 'social-tracker.html', dataFile: 'data/sm-tracker.js', title: 'Prospecting tracker', question: 'Which posts and places book appointments?' },
+    { id: 'website-overview', area: '', file: 'website.html', title: 'Website', summary: 'Build a customer-facing website from your sales page and business details. A homepage is coming in a later update.' },
+    { id: 'website-homepage', area: '', file: 'homepage.html', title: 'Homepage', placeholder: true },
+    { id: 'email-drip', area: '', file: 'drip-emails.html', title: 'Drip emails', placeholder: true },
+    { id: 'email-broadcast', area: '', file: 'broadcast-emails.html', title: 'Broadcast emails', placeholder: true },
+    { id: 'funnel-placeholder', area: '', file: 'funnel.html', title: 'Coming later', placeholder: true, placeholderText: 'Coming later' },
   ];
 
   // Social Media area: the post kinds each post page holds, group statuses, and the counts the tracker keeps.
@@ -659,7 +682,7 @@ File: assets/site.js
     }
 
     areaMeta(areaId) {
-      return AREAS.find((a) => a.id === String(areaId)) || TOP_AREAS.find((a) => a.id === String(areaId)) || null;
+      return DATA_AREAS.find((a) => a.id === String(areaId)) || TOP_AREAS.find((a) => a.id === String(areaId)) || null;
     }
 
     commandFor(areaId) {
@@ -776,6 +799,8 @@ File: assets/site.js
 
     card(q, options) {
       const opts = options || {};
+      const text = String(q.text || '');
+      const hasOuterQuotes = /^\s*(?:"|“)[\s\S]*(?:"|”)\s*$/u.test(text);
       const url = Html.safeUrl(q.url);
       const meta = [q.platform, q.author, q.date, q.context].filter(Boolean).map(Html.esc).join(' · ');
       const idAttr = opts.anchor ? ` id="${Html.esc(q.id)}"` : '';
@@ -788,7 +813,7 @@ File: assets/site.js
         : '<span class="source missing">No source link</span>';
       return `<article class="quote"${idAttr}>
   <div class="quote-head"><span class="qid">${Html.esc(qidLabel)}</span>${Html.voiceLabel(q.voice)}${originLink}</div>
-  <blockquote>${Html.esc(q.text)}</blockquote>
+  <blockquote${hasOuterQuotes ? ' class="has-outer-quotes"' : ''}>${Html.esc(text)}</blockquote>
   ${meta ? `<div class="quote-meta">${meta}</div>` : ''}
   ${source}
 </article>`;
@@ -1026,6 +1051,15 @@ File: assets/site.js
       this.store = store;
     }
 
+    pagesForArea(areaId) {
+      const area = AREAS.find((item) => item.id === areaId);
+      return area ? area.pages.map((id) => PAGES.find((page) => page.id === id)).filter(Boolean) : [];
+    }
+
+    sitePages() {
+      return AREAS.flatMap((area) => this.pagesForArea(area.id));
+    }
+
     title() {
       const o = this.store.overviewData || {};
       const m = this.store.marketingData || {};
@@ -1033,16 +1067,34 @@ File: assets/site.js
       return m.business || m.audience || o.audience || o.business || 'Empathy map';
     }
 
-    header() {
+    navAreaFor(pageId) {
+      const area = AREAS.find((item) => item.pages.includes(pageId));
+      return area ? area.id : AREAS[0].id;
+    }
+
+    areaLink(area, currentArea) {
+      const page = this.pagesForArea(area.id)[0];
+      if (!page) return '';
+      const active = area.id === currentArea;
+      return `<a href="${page.file}"${active ? ' class="active" aria-current="location"' : ''}>${Html.esc(area.title)}</a>`;
+    }
+
+    topMenu(currentArea) {
+      const links = AREAS.map((area) => this.areaLink(area, currentArea)).join('');
+      return `<nav class="top-menu" aria-label="Site areas">${links}</nav>`;
+    }
+
+    header(pageId) {
       const o = this.store.overviewData || {};
       const m = this.store.marketingData || {};
       const biz = o.business || m.business || '';
-      const industry = o.industry || m.industry || '';
-      const created = o.created || m.created || '';
-      const sub = [biz, industry, created ? `Built ${created}` : ''].filter(Boolean).map(Html.esc).join(' · ');
-      return `<header class="top"><div class="wrap">
-  <a class="brand" href="index.html"><span class="brand-kicker">Empathy map</span><span class="brand-name">${Html.esc(this.title())}</span></a>
-  ${sub ? `<div class="brand-sub">${sub}</div>` : ''}
+      const offer = o.offer || m.offer || '';
+      const subject = [o.audience || m.audience || '', offer].filter(Boolean).map(Html.esc).join(' · ');
+      const currentArea = this.navAreaFor(pageId);
+      return `<header class="top"><div class="wrap header-inner">
+  <a class="brand" href="index.html" aria-label="Praxeic home"><span class="px-wordmark site-wordmark">praxe<span class="px-i">ı</span>c</span></a>
+  ${this.topMenu(currentArea)}
+  <div class="site-identity"><strong>${Html.esc(biz || this.title())}</strong>${subject ? `<span class="brand-sub">${subject}</span>` : ''}</div>
 </div></header>`;
     }
 
@@ -1051,25 +1103,16 @@ File: assets/site.js
       return `<a href="${page.file}"${cls}>${Html.esc(page.title)}</a>`;
     }
 
-    navGroupHeading(area) {
-      return area.title.toUpperCase().replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    }
-
-    /** Left sidebar: Overview first, then the Customer avatar and the Business page as top links, then one collapsible group per area; only the current page's group starts open. */
+    /** The desktop sidebar lists only this page's area; the mobile drawer adds all six area links above it. */
     nav(current) {
-      const overviewPage = PAGES[0];
-      const topLinks = PAGES.filter((p) => p.id === 'business' || TOP_AREAS.some((a) => a.id === p.area)).map((p) => this.navLink(p, current)).join('');
-      const currentPage = PAGES.find((p) => p.id === current);
-      const currentArea = currentPage ? currentPage.area : '';
-      const groups = AREAS.map((area) => {
-        const links = PAGES.filter((p) => p.area === area.id).map((p) => `<li>${this.navLink(p, current)}</li>`).join('');
-        const open = area.id === currentArea ? ' open' : '';
-        return `<details class="nav-group" data-area="${Html.esc(area.id)}"${open}><summary class="nav-group-label">${this.navGroupHeading(area)}</summary><ul class="nav-links">${links}</ul></details>`;
-      }).join('\n  ');
+      const currentAreaId = this.navAreaFor(current);
+      const currentArea = AREAS.find((area) => area.id === currentAreaId) || AREAS[0];
+      const areaLinks = AREAS.map((area) => `<li>${this.areaLink(area, currentAreaId)}</li>`).join('');
+      const pageLinks = this.pagesForArea(currentAreaId).map((page) => `<li>${this.navLink(page, current)}</li>`).join('');
       return `<nav class="site-nav" id="site-nav" aria-label="Site navigation">
-  <div class="sidebar-head"><span class="sidebar-title">Empathy map</span><button type="button" class="nav-close" data-nav-close aria-label="Close menu">Close</button></div>
-  <div class="nav-overview">${this.navLink(overviewPage, current)}${topLinks}</div>
-  ${groups}
+  <div class="sidebar-head"><span class="sidebar-title">${Html.esc(currentArea.title)}</span><button type="button" class="nav-close" data-nav-close aria-label="Close menu">Close</button></div>
+  <section class="drawer-areas" aria-label="Site areas"><span class="nav-section-label">Areas</span><ul class="nav-links">${areaLinks}</ul></section>
+  <section class="drawer-pages" aria-label="${Html.esc(currentArea.title)} pages"><ul class="nav-links">${pageLinks}</ul></section>
 </nav>`;
     }
 
@@ -1079,10 +1122,11 @@ File: assets/site.js
     }
 
     pager(current) {
-      const i = PAGES.findIndex((p) => p.id === current);
+      const pages = this.sitePages();
+      const i = pages.findIndex((p) => p.id === current);
       if (i === -1) return '';
-      const prev = PAGES[i - 1];
-      const next = PAGES[i + 1];
+      const prev = pages[i - 1];
+      const next = pages[i + 1];
       const left = prev ? `<a href="${prev.file}">← ${Html.esc(prev.title)}</a>` : '<span></span>';
       const right = next ? `<a href="${next.file}">${Html.esc(next.title)} →</a>` : '<span></span>';
       return `<div class="pager">${left}${right}</div>`;
@@ -1106,9 +1150,26 @@ File: assets/site.js
     }
 
     render(id) {
+      const page = this.store.pageMeta(id);
+      if (page && page.placeholder) return this.placeholderPage(page);
+      if (page && page.summary) return this.summaryPage(page);
       if (id === 'overview') return this.overview();
       if (id === 'business') return this.businessPage();
       return this.contentPage(id);
+    }
+
+    placeholderPage(page) {
+      const area = AREAS.find((item) => item.pages.includes(page.id)) || AREAS[0];
+      return `<section class="hero"><div class="kicker">${Html.esc(area.title)}</div><h1>${Html.esc(page.title)}</h1></section>
+<section class="card placeholder-card"><p class="muted">${Html.esc(page.placeholderText || 'Coming in the next update')}</p></section>`;
+    }
+
+    summaryPage(page) {
+      const area = AREAS.find((item) => item.pages.includes(page.id)) || AREAS[0];
+      const links = area.pages.map((id) => PAGES.find((item) => item.id === id)).filter((item) => item && item.id !== page.id)
+        .map((item) => `<li><a href="${item.file}">${Html.esc(item.title)}</a></li>`).join('');
+      return `<section class="hero"><div class="kicker">${Html.esc(area.title)}</div><h1>${Html.esc(page.title)}</h1><p class="lead">${Html.esc(page.summary)}</p></section>
+<section class="card"><div class="section-head"><h2>Website pages</h2></div><ul>${links}</ul></section>`;
     }
 
     /** One business fact as a field row: links for URLs, tel: and mailto:, plain text otherwise. */
@@ -1189,7 +1250,7 @@ File: assets/site.js
       }
 
       const avatarBlock = this.overviewAvatar();
-      const areaBlocks = AREAS.map((area) => {
+      const areaBlocks = DATA_AREAS.map((area) => {
         const areaPages = PAGES.filter((p) => p.area === area.id);
         const areaBuilt = areaPages.filter((p) => Boolean(this.store.getPage(p.id))).length;
         const oneLiner = this.store.areaSummary(area.id);
@@ -2229,7 +2290,7 @@ ${this.bodyFlow(data)}
     /** Returns the full HTML for one page; used by mount() and by scripts/validate.mjs. */
     render(pageId) {
       const body = new PageRenderer(this.store).render(pageId);
-      return `${this.layout.menuBar()}${this.layout.nav(pageId)}<div class="nav-overlay" data-nav-close></div><div class="site-content">${this.layout.header()}<main class="wrap">${body}${this.layout.pager(pageId)}</main>${this.layout.footer()}</div>`;
+      return `${this.layout.menuBar()}${this.layout.nav(pageId)}<div class="nav-overlay" data-nav-close></div><div class="site-content">${this.layout.header(pageId)}<main class="wrap">${body}${this.layout.pager(pageId)}</main>${this.layout.footer()}</div>`;
     }
 
     mount() {
@@ -2273,7 +2334,7 @@ ${this.bodyFlow(data)}
 
   const store = new MapStore();
   root.EmpathyMap = store;
-  root.EmpathySiteKit = { AREAS, TOP_AREAS, PAGES, STAGES, VOICES, LIKELIHOODS, AVATAR_SECTIONS, POST_FORMATS, DATA_FILES, OWNER_KEYS, BUSINESS_FIELDS, BusinessInfo, PERSPECTIVE_AREAS, VERDICTS, CREDIT, SITE_LINKS, MapStore, EmpathySite, LandingPage, Html };
+  root.EmpathySiteKit = { AREAS, DATA_AREAS, TOP_AREAS, PAGES, STAGES, VOICES, LIKELIHOODS, AVATAR_SECTIONS, POST_FORMATS, DATA_FILES, OWNER_KEYS, BUSINESS_FIELDS, BusinessInfo, PERSPECTIVE_AREAS, VERDICTS, CREDIT, SITE_LINKS, MapStore, EmpathySite, LandingPage, Html };
   root.EmpathySiteKit.SOCIAL = SOCIAL;
   if (root.document && root.document.addEventListener) {
     root.document.addEventListener('DOMContentLoaded', () => new ShellScripts(root.document).load(() => new EmpathySite(store, root.document).mount()));

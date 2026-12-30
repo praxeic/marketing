@@ -26,12 +26,21 @@ class Spec {
     'Offer Aware'
   ];
 
-  static AREAS = [
+  static DATA_AREAS = [
     { id: 'bj', title: "Buyer's Journey", navHeading: "BUYER'S JOURNEY" },
     { id: 'ca', title: 'Competitive Analysis', navHeading: 'COMPETITIVE ANALYSIS' },
     { id: 'offer', title: 'Offer', navHeading: 'OFFER' },
     { id: 'copy', title: 'Marketing Copy', navHeading: 'MARKETING COPY' },
     { id: 'social', title: 'Social Media', navHeading: 'SOCIAL MEDIA' }
+  ];
+
+  static AREAS = [
+    { id: 'research', title: 'Research', pages: ['overview', 'av-01', 'bj-01', 'bj-02', 'bj-03', 'bj-04', 'bj-05', 'bj-06', 'bj-07', 'bj-08', 'bj-09', 'bj-10', 'bj-11', 'bj-12', 'bj-13', 'bj-14', 'ca-01', 'ca-02', 'ca-03', 'ca-04', 'ca-05', 'ca-06', 'ca-07', 'ca-08'], navHeading: 'RESEARCH' },
+    { id: 'general', title: 'General', pages: ['mc-mission', 'mc-story', 'mc-pitch', 'mc-journey', 'mc-cta', 'of-01', 'of-02', 'of-03', 'mc-story-ads', 'mc-posts'], navHeading: 'GENERAL' },
+    { id: 'social', title: 'Social Media', pages: ['sm-strategy', 'sm-places', 'sm-group-posts', 'sm-profile-posts', 'sm-scripts', 'sm-calendar', 'sm-tracker'], navHeading: 'SOCIAL MEDIA' },
+    { id: 'website', title: 'Website', pages: ['website-overview', 'mc-landing', 'business', 'website-homepage'], navHeading: 'WEBSITE' },
+    { id: 'email', title: 'Email', pages: ['mc-emails', 'email-drip', 'email-broadcast'], navHeading: 'EMAIL' },
+    { id: 'funnel', title: 'Funnel', pages: ['funnel-placeholder'], navHeading: 'FUNNEL' }
   ];
 
   static PAGES = [
@@ -78,7 +87,12 @@ class Spec {
     { id: 'sm-profile-posts', area: 'social', file: 'social-profile-posts.html', dataFile: 'data/sm-profile-posts.js', title: 'Profile posts', question: 'Which solution, results and offer posts go on your personal profile?' },
     { id: 'sm-scripts', area: 'social', file: 'social-scripts.html', dataFile: 'data/sm-scripts.js', title: 'DM and pre-call scripts', question: 'What do you say in messages, from friend request to booked call?' },
     { id: 'sm-calendar', area: 'social', file: 'social-calendar.html', dataFile: 'data/sm-calendar.js', title: 'Posting calendar', question: 'What do we post, where, and when?' },
-    { id: 'sm-tracker', area: 'social', file: 'social-tracker.html', dataFile: 'data/sm-tracker.js', title: 'Prospecting tracker', question: 'Which posts and places book appointments?' }
+    { id: 'sm-tracker', area: 'social', file: 'social-tracker.html', dataFile: 'data/sm-tracker.js', title: 'Prospecting tracker', question: 'Which posts and places book appointments?' },
+    { id: 'website-overview', area: '', file: 'website.html', title: 'Website', summary: 'Build a customer-facing website from your sales page and business details. A homepage is coming in a later update.' },
+    { id: 'website-homepage', area: '', file: 'homepage.html', title: 'Homepage', placeholder: true },
+    { id: 'email-drip', area: '', file: 'drip-emails.html', title: 'Drip emails', placeholder: true },
+    { id: 'email-broadcast', area: '', file: 'broadcast-emails.html', title: 'Broadcast emails', placeholder: true },
+    { id: 'funnel-placeholder', area: '', file: 'funnel.html', title: 'Coming later', placeholder: true, placeholderText: 'Coming later' },
   ];
 
   // Social Media area (must equal EmpathySiteKit.SOCIAL). sm-strategy, sm-calendar and sm-tracker are the method, not evidence.
@@ -121,7 +135,7 @@ class Spec {
     return Spec.AUDIENCE_VOICES;
   }
 
-  // The Customer avatar sits outside the four area groups, as its own sidebar link right under Overview.
+  // The Customer avatar keeps a separate summary block on Overview; navigation membership lives in AREAS.pages.
   static TOP_AREAS = [{ id: 'av', title: 'Customer avatar' }];
   static AVATAR_ID = 'av-01';
   static AUDIENCE_TYPES = new Set(['business', 'household']);
@@ -253,6 +267,11 @@ class Spec {
 
   static contentPages() { return Spec.PAGES.filter((p) => p.area !== ''); }
   static pagesInArea(area) { return Spec.PAGES.filter((p) => p.area === area); }
+  static pagesInNavArea(areaId) {
+    const area = Spec.AREAS.find((item) => item.id === areaId);
+    return area ? area.pages.map((id) => Spec.pageById(id)).filter(Boolean) : [];
+  }
+  static areaForPage(pageId) { return Spec.AREAS.find((area) => area.pages.includes(pageId)) || null; }
   static pageById(id) { return Spec.PAGES.find((p) => p.id === id) || null; }
   // Shells load only the shared script; site.js adds Spec.DATA_FILES and every page's data file itself.
   static expectedScripts() { return ['assets/site.js']; }
@@ -831,7 +850,7 @@ class TextAuditor {
   }
 }
 
-/** The site navigation is a left sidebar: Overview, then 4 collapsible area groups; only the current group starts open; a Menu drawer on narrow screens. */
+/** The generated site has a six-area top menu, a current-area-only sidebar, and a Menu drawer on narrow screens. */
 class SidebarChecks {
   static WIDTH = '260px';
   static BREAKPOINT = /@media\s*\(max-width:\s*800px\)\s*\{([\s\S]*?)\n\}/;
@@ -842,25 +861,45 @@ class SidebarChecks {
     const r = this.report;
     const where = `${label}: ${page.file} sidebar`;
     r.check(/<nav\b[^>]*\bclass="site-nav"[^>]*\bid="site-nav"/.test(navHtml), `${where}: <nav class="site-nav" id="site-nav"> missing`);
-    const groups = [...navHtml.matchAll(/<details\b([^>]*)>\s*<summary\b[^>]*>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/gi)];
-    r.check(groups.length === Spec.AREAS.length && Spec.AREAS.every((a, i) => groups[i] && HtmlUtils.stripTags(groups[i][2]).toUpperCase() === a.navHeading),
-      `${where}: needs ${Spec.AREAS.length} <details> groups labelled ${Spec.AREAS.map((a) => a.navHeading).join(', ')} in order`);
-    const beforeGroups = navHtml.split(/<details\b/i)[0];
-    r.check(/href="index\.html"/.test(beforeGroups), `${where}: Overview link must come before the area groups`);
-    const topFiles = [...beforeGroups.matchAll(/<a\b[^>]*\bhref="([^"#]+)"/g)].map((m) => m[1]);
-    const wantTop = ['index.html', ...Spec.PAGES.filter((p) => p.id === 'business' || Spec.TOP_AREAS.some((a) => a.id === p.area)).map((p) => p.file)];
-    r.check(topFiles.join() === wantTop.join(), `${where}: top links before the area groups must be exactly [${wantTop.join(', ')}] (Customer avatar right under Overview, then Business; found [${topFiles.join(', ')}])`);
-    const current = [...navHtml.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*\baria-current="page"/g)].map((m) => m[1]);
-    r.check(current.length === 1 && current[0] === page.file, `${where}: exactly one link, to ${page.file}, must have aria-current="page"`);
-    groups.forEach((g, i) => {
-      const area = Spec.AREAS[i];
-      if (!area) return;
-      const isOpen = /(?:^|\s)open(?=\s|$)/.test(g[1]);
-      r.check(isOpen === (area.id === page.area), `${where}: group ${area.navHeading} must be ${area.id === page.area ? 'open' : 'collapsed'} on this page`);
-    });
+    const area = Spec.areaForPage(page.id);
+    const areaSection = /<section class="drawer-areas"[^>]*>([\s\S]*?)<\/section>/i.exec(navHtml);
+    const pageSection = /<section class="drawer-pages"[^>]*>([\s\S]*?)<\/section>/i.exec(navHtml);
+    const links = (section) => [...(section || '').matchAll(/<a\b([^>]*\bhref="([^"#]+)"[^>]*)>([\s\S]*?)<\/a>/gi)];
+    const areaLinks = links(areaSection ? areaSection[1] : '');
+    const pageLinks = links(pageSection ? pageSection[1] : '');
+    const expectedAreas = Spec.AREAS.map((item) => ({ item, page: Spec.pagesInNavArea(item.id)[0] }));
+    r.check(Boolean(areaSection) && areaLinks.length === expectedAreas.length && expectedAreas.every(({ item, page: first }, i) =>
+      first && areaLinks[i] && areaLinks[i][2] === first.file && HtmlUtils.stripTags(areaLinks[i][3]) === item.title),
+      `${where}: drawer must show the six areas in order, each linking to its first page`);
+    const expectedPages = area ? Spec.pagesInNavArea(area.id) : [];
+    r.check(Boolean(area) && Boolean(pageSection) && pageLinks.length === expectedPages.length && expectedPages.every((expected, i) =>
+      pageLinks[i] && pageLinks[i][2] === expected.file && HtmlUtils.stripTags(pageLinks[i][3]) === expected.title),
+      `${where}: sidebar must list only the ${area ? area.title : 'current'} area pages in area order`);
+    const current = pageLinks.filter((link) => /\baria-current="page"/.test(link[1])).map((link) => link[2]);
+    r.check(current.length === 1 && current[0] === page.file, `${where}: exactly one current-area page link, to ${page.file}, must have aria-current="page"`);
+    const activeArea = areaLinks.filter((link) => /\baria-current="location"/.test(link[1])).map((link) => link[2]);
+    const expectedFirst = area ? Spec.pagesInNavArea(area.id)[0] : null;
+    r.check(activeArea.length === 1 && expectedFirst && activeArea[0] === expectedFirst.file, `${where}: drawer must mark the current top-level area`);
     r.check(/<button\b[^>]*class="menu-toggle"[^>]*aria-controls="site-nav"[^>]*aria-expanded="false"/.test(html), `${where}: needs a Menu button with aria-controls="site-nav" aria-expanded="false"`);
     r.check(/class="nav-close"/.test(navHtml) && /class="nav-overlay"/.test(html), `${where}: drawer needs a Close button and an overlay`);
     r.check(/<div class="site-content">/.test(html), `${where}: page content must sit in .site-content beside the sidebar`);
+  }
+
+  checkTopMenu(label, page, html) {
+    const r = this.report;
+    const where = `${label}: ${page.file} header`;
+    const header = (/<header class="top">[\s\S]*?<\/header>/i.exec(html) || [''])[0];
+    r.check(/<span class="px-wordmark site-wordmark"[^>]*>praxe<span class="px-i">ı<\/span>c<\/span>/.test(header), `${where}: must render the Praxeic wordmark in the generated-site header`);
+    const menu = /<nav class="top-menu" aria-label="Site areas">([\s\S]*?)<\/nav>/i.exec(header);
+    const links = menu ? [...menu[1].matchAll(/<a\b([^>]*\bhref="([^"#]+)"[^>]*)>([\s\S]*?)<\/a>/gi)] : [];
+    const area = Spec.areaForPage(page.id);
+    const expected = Spec.AREAS.map((item) => ({ area: item, page: Spec.pagesInNavArea(item.id)[0] }));
+    r.check(Boolean(menu) && links.length === expected.length && expected.every(({ area, page: first }, i) =>
+      first && links[i] && links[i][2] === first.file && HtmlUtils.stripTags(links[i][3]).toUpperCase() === area.navHeading),
+      `${where}: top menu must link the six areas in order to each area's first page`);
+    const current = links.filter((link) => /\bclass="active"/.test(link[1]) && /\baria-current="location"/.test(link[1])).map((link) => link[2]);
+    const first = area ? Spec.pagesInNavArea(area.id)[0] : null;
+    r.check(current.length === 1 && first && current[0] === first.file, `${where}: top menu must mark the current page's area`);
   }
 
   checkCss(label, css) {
@@ -869,9 +908,12 @@ class SidebarChecks {
     r.check(/position:\s*fixed/.test(navRule) && /overflow-y:\s*auto/.test(navRule) && /height:\s*100vh/.test(navRule) && navRule.includes(`width: ${SidebarChecks.WIDTH}`),
       `${label}: site.css .site-nav must be a fixed ${SidebarChecks.WIDTH} sidebar, height 100vh, with its own overflow-y: auto`);
     r.check(new RegExp(`\\.site-content\\s*\\{[^}]*margin-left:\\s*${SidebarChecks.WIDTH}`).test(css), `${label}: site.css .site-content must be offset by the sidebar width`);
+    r.check(/\.site-wordmark\s*\{[^}]*font-family:\s*"Archivo"\s*,\s*"Arial Black"\s*,\s*"Helvetica Neue"/s.test(css), `${label}: header wordmark must prefer installed Archivo and local heavy fallbacks`);
+    r.check(/\.px-wordmark\s+\.px-i::after\s*\{[^}]*width:\s*\.27em[^}]*height:\s*\.27em[^}]*background:\s*var\(--lime\)/s.test(css), `${label}: Praxeic wordmark must draw the i-dot as a lime square`);
+    r.check(!/@font-face|url\s*\(/i.test(css), `${label}: site.css must not load a remote or packaged font`);
     const mq = SidebarChecks.BREAKPOINT.exec(css);
-    r.check(Boolean(mq && /\.menu-bar\s*\{[^}]*display:\s*flex/.test(mq[1]) && /body\.nav-open\s+\.site-nav/.test(mq[1])),
-      `${label}: site.css needs @media (max-width: 800px) showing .menu-bar and opening .site-nav as a drawer under body.nav-open`);
+    r.check(Boolean(mq && /\.menu-bar\s*\{[^}]*display:\s*flex/.test(mq[1]) && /\.top-menu\s*\{[^}]*display:\s*none/.test(mq[1]) && /\.drawer-areas\s*\{[^}]*display:\s*block/.test(mq[1]) && /body\.nav-open\s+\.site-nav/.test(mq[1])),
+      `${label}: site.css needs @media (max-width: 800px) to hide the top menu, show the Menu button and area links, and open the drawer`);
   }
 
   checkScript(label, js) {
@@ -909,8 +951,6 @@ class SitePageChecks {
     catch (e) { r.error(`${label}: render threw: ${e.message}`); return null; }
 
     const expectedFiles = Spec.PAGES.map((p) => p.file);
-    const expectedHeadings = Spec.AREAS.map((a) => a.navHeading);
-    let baselineNav = null;
 
     const creditTextHtml = HtmlUtils.escape(Spec.CREDIT_TEXT);
     for (const { page, html } of rendered) {
@@ -926,44 +966,13 @@ class SitePageChecks {
       const offers = html.split(`href="${Spec.SITE_LINKS.offer.href}"`).length - 1;
       r.check(offers === (tracker ? 2 : 1), `${label}: ${page.file} links the free AI employee only from the footer${tracker ? ' and the tracker notice' : ''} (found ${offers})`);
 
-      const navMatch = /<nav\b[^>]*>[\s\S]*?<\/nav>/i.exec(html);
+      const navMatch = /<nav\b[^>]*\bclass="site-nav"[^>]*>[\s\S]*?<\/nav>/i.exec(html);
       if (r.check(Boolean(navMatch), `${label}: ${page.file} must contain a <nav>`)) {
-        const navHtml = navMatch[0];
-        const normNav = HtmlUtils.normalizeNav(navHtml);
-        if (baselineNav === null) {
-          baselineNav = normNav;
-          const navLinks = [...navHtml.matchAll(/<a\b([^>]*)\bhref="([^"#]+)(?:#[^"]*)?"[^>]*>/gi)].map((m) => m[2]);
-          const outline = [...navHtml.matchAll(/nav-sub-link|#ppd-/gi)];
-          r.check(outline.length === 0, `${label}: sidebar must not show a ppd framework outline`);
-          const copyGroup = /<details\b[^>]*data-area="copy"[^>]*>([\s\S]*?)<\/details>/i.exec(navHtml);
-          const landingFile = Spec.pageById('mc-landing').file;
-          const landingLinks = copyGroup
-            ? [...copyGroup[1].matchAll(new RegExp(`<a\\b[^>]*\\bhref="${landingFile.replace('.', '\\.')}"[^>]*>([\\s\\S]*?)</a>`, 'gi'))]
-            : [];
-          r.check(
-            landingLinks.length === 1 && HtmlUtils.stripTags(landingLinks[0][1]) === 'Sales page',
-            `${label}: Marketing Copy sidebar must have exactly one "Sales page" entry pointing to ${landingFile}`
-          );
-          const uniqueLinks = new Set(navLinks);
-          r.check(navLinks.length === uniqueLinks.size, `${label}: nav contains duplicate links`);
-          r.check(
-            navLinks.length === expectedFiles.length && expectedFiles.every((f, i) => navLinks[i] === f),
-            `${label}: nav must list overview + ${Spec.contentPages().length} pages in exact SPEC v2 order (found ${navLinks.length})`
-          );
-
-          const navWithoutLinks = navHtml.replace(/<a\b[^>]*>[\s\S]*?<\/a>/gi, ' ');
-          const navHeadingsUpper = HtmlUtils.stripTags(navWithoutLinks).toUpperCase();
-          let lastPos = -1;
-          for (const heading of expectedHeadings) {
-            const pos = navHeadingsUpper.indexOf(heading, lastPos + 1);
-            r.check(pos !== -1, `${label}: nav missing group heading "${heading}" in order`);
-            if (pos !== -1) lastPos = pos;
-          }
-        } else {
-          r.check(normNav === baselineNav, `${label}: ${page.file} nav differs from ${rendered[0].page.file}`);
-        }
         this.sidebar.checkPage(label, page, html, navMatch[0]);
       }
+      this.sidebar.checkTopMenu(label, page, html);
+      if (page.placeholder) r.check(html.includes(HtmlUtils.escape(page.placeholderText || 'Coming in the next update')) && !html.includes('Not built yet'), `${label}: ${page.file} must render its shared placeholder copy without a data file`);
+      if (page.summary) r.check(html.includes(HtmlUtils.escape(page.summary)), `${label}: ${page.file} must render its short overview copy`);
 
       const localLinks = [...html.matchAll(/href="([^"#]+)(?:#[^"]*)?"/gi)]
         .map((x) => x[1])
@@ -1107,9 +1116,14 @@ class TemplateChecks {
       'EmpathySiteKit.CREDIT must preserve exact Praxeic footer text and URL'
     );
     r.check(
+      Array.isArray(kit.DATA_AREAS) && kit.DATA_AREAS.length === Spec.DATA_AREAS.length &&
+      Spec.DATA_AREAS.every((a, i) => kit.DATA_AREAS[i] && kit.DATA_AREAS[i].id === a.id && kit.DATA_AREAS[i].title === a.title),
+      'EmpathySiteKit.DATA_AREAS must preserve the content-data areas in scripts/validate.mjs'
+    );
+    r.check(
       Array.isArray(kit.AREAS) && kit.AREAS.length === Spec.AREAS.length &&
-      Spec.AREAS.every((a, i) => kit.AREAS[i] && kit.AREAS[i].id === a.id && kit.AREAS[i].title === a.title),
-      'EmpathySiteKit.AREAS must match the 4 areas in SPEC v2 section 6'
+      Spec.AREAS.every((a, i) => kit.AREAS[i] && kit.AREAS[i].id === a.id && kit.AREAS[i].title === a.title && JSON.stringify(kit.AREAS[i].pages) === JSON.stringify(a.pages)),
+      'EmpathySiteKit.AREAS must match the six site navigation areas in order'
     );
     r.check(
       Array.isArray(kit.STAGES) && kit.STAGES.length === Spec.STAGES.length &&
@@ -1119,9 +1133,13 @@ class TemplateChecks {
     const pagesOk = Array.isArray(kit.PAGES) && kit.PAGES.length === Spec.PAGES.length &&
       Spec.PAGES.every((p, i) => {
         const g = kit.PAGES[i];
-        return g && g.id === p.id && g.area === p.area && g.file === p.file && g.title === p.title && g.question === p.question && (!p.area || g.dataFile === p.dataFile);
+        return g && g.id === p.id && g.area === p.area && g.file === p.file && g.title === p.title && g.question === p.question &&
+          g.placeholder === p.placeholder && g.placeholderText === p.placeholderText && g.summary === p.summary && (!p.area || g.dataFile === p.dataFile);
       });
-    r.check(pagesOk, `EmpathySiteKit.PAGES must match overview + ${Spec.contentPages().length} SPEC v2 pages in table order`);
+    r.check(pagesOk, 'EmpathySiteKit.PAGES must match the complete template page spec in order');
+    const siteAreas = Spec.AREAS.flatMap((a) => a.pages);
+    r.check(Spec.PAGES.every((p) => siteAreas.filter((id) => id === p.id).length === 1) && siteAreas.length === Spec.PAGES.length && siteAreas.every((id) => Spec.pageById(id)) && new Set(siteAreas).size === Spec.PAGES.length,
+      'every site page must be reachable from exactly one of the six navigation areas');
     r.check(JSON.stringify(kit.AVATAR_SECTIONS) === JSON.stringify(Spec.AVATAR_SECTIONS) && JSON.stringify(kit.LIKELIHOODS) === JSON.stringify(Spec.LIKELIHOODS) &&
       JSON.stringify(kit.TOP_AREAS) === JSON.stringify(Spec.TOP_AREAS),
       'EmpathySiteKit.AVATAR_SECTIONS, LIKELIHOODS and TOP_AREAS must match the Customer avatar spec in scripts/validate.mjs');
@@ -1310,7 +1328,10 @@ class AvatarTemplateChecks {
     const got = this.shellLoad(t, older);
     this.report.check(JSON.stringify(got.added) === JSON.stringify(want), `template: on an older shell site.js must add exactly [${want.join(', ')}] (added [${got.added.join(', ')}])`);
     this.report.check(got.html.includes('href="avatar.html"') && got.hasAvatar, 'template: an older shell must render the Customer avatar link and load its data');
-    this.report.check(got.html.includes('href="business.html"'), 'template: an older shell must render the Business link once site.js is refreshed');
+    this.report.check(!got.html.includes('href="business.html"'), 'template: an older Research shell must keep Business out of its current-area sidebar');
+    const website = this.load(t, [this.bjPage(), this.avatar()]);
+    const websiteHtml = new website.EmpathySiteKit.EmpathySite(website.EmpathyMap, {}).render('business');
+    this.report.check(websiteHtml.includes('href="business.html"'), 'template: the Website sidebar must list Business');
     const current = this.shellLoad(t, ['assets/site.js']);
     this.report.check(JSON.stringify(current.added) === JSON.stringify(Spec.allDataFiles()) && current.ordered,
       `template: a shell that loads only assets/site.js must get all ${Spec.allDataFiles().length} data files added in order, not async (added ${current.added.length})`);

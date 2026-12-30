@@ -1,6 +1,6 @@
 # Site template: page shells
 
-This file holds the page shells of the local four-area website, packed as text. The unpacker writes them into the user's `site/` folder. Every shell loads the shared assets and the data files; a page whose data file is not written yet shows "Not built yet".
+This file holds the page shells of the local six-area website, packed as text. The unpacker writes them into the user's `site/` folder. Every shell loads the shared assets and the data files; a page whose data file is not written yet shows "Not built yet".
 
 Each `File:` line names a path relative to the folder the unpacker writes into, and the fenced block under it is that file's exact content. Write every block out verbatim with the unpacker described in `../SKILL.md` (section "Unpack the template and tools"); never edit, reformat, summarize or retype the content. If you have neither Node nor Python, create each file with your file-write tool using the block content exactly, ending with one newline. This file is generated from the plugin repository's template sources; do not edit it by hand.
 
@@ -287,6 +287,12 @@ File: bj-14-usp.html
   <script src="assets/site.js"></script>
 </body>
 </html>
+````
+
+File: broadcast-emails.html
+
+````
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Broadcast emails</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="email-broadcast"><div id=app><noscript>Enable JavaScript.</noscript></div><script src="assets/site.js"></script></body></html>
 ````
 
 File: business.html
@@ -631,6 +637,24 @@ File: copy-story.html
 </html>
 ````
 
+File: drip-emails.html
+
+````
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Drip emails</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="email-drip"><div id=app><noscript>Enable JavaScript.</noscript></div><script src="assets/site.js"></script></body></html>
+````
+
+File: funnel.html
+
+````
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Funnel</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="funnel-placeholder"><div id=app><noscript>Enable JavaScript.</noscript></div><script src="assets/site.js"></script></body></html>
+````
+
+File: homepage.html
+
+````
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Homepage</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="website-homepage"><div id=app><noscript>Enable JavaScript.</noscript></div><script src="assets/site.js"></script></body></html>
+````
+
 File: index.html
 
 ````
@@ -838,4 +862,10 @@ File: social-tracker.html
   <script src="assets/site.js"></script>
 </body>
 </html>
+````
+
+File: website.html
+
+````
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Website</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="website-overview"><div id=app><noscript>Enable JavaScript.</noscript></div><script src="assets/site.js"></script></body></html>
 ````

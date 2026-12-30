@@ -85,7 +85,7 @@ export class TemplatePackSet {
       new TemplatePack({
         output: `${TemplatePackSet.SKILL_DIR}/template/pages.md`,
         title: 'Site template: page shells',
-        intro: `This file holds the page shells of the local four-area website, packed as text. The unpacker writes them into the user's \`site/\` folder. Every shell loads the shared assets and the data files; a page whose data file is not written yet shows "Not built yet".\n\n${TemplatePackSet.UNPACK_NOTE}`,
+        intro: `This file holds the page shells of the local six-area website, packed as text. The unpacker writes them into the user's \`site/\` folder. Every shell loads the shared assets and the data files; a page whose data file is not written yet shows "Not built yet".\n\n${TemplatePackSet.UNPACK_NOTE}`,
         sourceDir: t,
         files: templateFiles.filter((f) => !f.includes('/'))
       }),
