@@ -139,7 +139,7 @@ ${new Scorecard(this).html()}${new PraxeicSection(this.c.kit.SITE_LINKS).html()}
     }
     progress() {
       const p = this.plan, d = this.today1();
-      const body = p.has() ? `<div class="hp-big"><span class="px-n" data-h="n"></span><small data-h="of"></small></div><div class="px-meter"><i data-h="m"></i></div><ul class="hp-ph" data-h="ph"></ul>
+      const body = p.has() ? `<div class="hp-big"><span class="px-n" data-h="n"></span><small data-h="of"></small></div><div class="px-meter"><i data-h="bar"></i></div><ul class="hp-ph" data-h="ph"></ul>
 ${d ? `<a class="hp-today" href="${this.href('daily')}"><span class="px-ring" data-h="dr"><span><b class="px-n" data-h="dn"></b></span></span><div><strong>Today’s marketing</strong><small>${T.esc(this.dayLabel())}</small></div>${T.ic('arrow')}</a>` : ''}<a class="px-btn pri" href="${this.href('implementation-plan')}">Open your plan ${T.ic('arrow')}</a>`
         : '<p>Your step-by-step plan isn’t built yet. Run <code>/marketing</code> to build it from this research.</p>';
       return `<aside class="px-panel hp-prog" aria-label="Your progress"><div class="px-eyebrow">Your plan so far</div>${body}</aside>`;
@@ -178,7 +178,7 @@ ${pr.length ? `<ol>${pr.slice(0, 3).map((p, i) => `<li><i>0${i + 1}</i>${T.esc(p
         const p = this.plan, d = this.today1();
         if (!p.has()) return;
         this.set('[data-h=n]', p.count()); this.set('[data-h=of]', `of ${p.steps.length} steps done`);
-        this.q('[data-h=m]').style.setProperty('--p', p.pct() + '%');
+        this.q('[data-h=bar]').style.setProperty('--p', p.pct() + '%');
         this.set('[data-h=ph]', this.phases().map((ph) => `<li><span>${T.esc(ph.t)}</span>${T.meter(T.pc(p.count(ph.steps), ph.steps.length))}<span class="px-n">${p.count(ph.steps)}/${ph.steps.length}</span></li>`).join(''));
         this.set('[data-h=ph2]', this.phases().map((ph, i) => `<li><i>0${i + 1}</i>${T.esc(ph.t)} · ${T.esc(String(ph.goal || '').toLowerCase())}<span class="px-n">${p.count(ph.steps)} of ${ph.steps.length}</span></li>`).join(''));
         if (d) { const n = this.log.doneN(d); this.set('[data-h=dn]', `${n}/${d.items.length}`); this.ring('[data-h=dr]', T.pc(n, d.items.length)); }
