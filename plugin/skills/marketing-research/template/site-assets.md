@@ -215,7 +215,6 @@ code{font:12px var(--mono);padding:1px 5px;border-radius:5px;background:var(--su
 .rp-col{padding:18px 20px 20px;border-right:1px solid var(--line-2);display:flex;flex-direction:column;gap:10px}
 .rp-col:last-child{border-right:0}
 .rp-col h3{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;font-size:12px;font-weight:750;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.rp-col h3 .px-tag{letter-spacing:0;text-transform:none}
 .rp-col>p{margin:0;font-size:16px;line-height:1.45;font-weight:550}
 .rp-col blockquote{margin:auto 0 0;padding:10px 12px;border-radius:var(--r);background:var(--bg);font-size:14px;color:var(--ink-2)}
 .rp-col blockquote small{display:block;margin-top:4px;font-size:12px;color:var(--muted)}
@@ -267,7 +266,11 @@ code{font:12px var(--mono);padding:1px 5px;border-radius:5px;background:var(--su
 .sc-tl li:last-child{border-bottom:0}
 .sc-tl p{margin:4px 0 0;color:var(--ink-2);font-size:14.5px}
 .sc-tl .px-ck{font-size:12px;font-weight:700;color:var(--muted)}
-.sc-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 0}
+.px-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
+.sc-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.px-lead{max-width:820px;margin:16px 0 0;padding:2px 0 2px 14px;border-left:3px solid var(--lime);color:var(--ink-2)}
+.px-pill{display:inline-block;margin-right:6px;padding:1px 8px;border-radius:999px;background:var(--sunk);color:var(--muted);font-size:11px;font-weight:700;vertical-align:1px}
+a.sc-ttl{text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:2px;text-underline-offset:3px}
 .sc-plan{display:flex;flex-direction:column;gap:20px;margin-top:18px}
 .sc-sheet{overflow:hidden}
 .sc-sheet-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 12px 20px;border-bottom:1px solid var(--line)}
@@ -358,7 +361,7 @@ code{font:12px var(--mono);padding:1px 5px;border-radius:5px;background:var(--su
 .sc-counts{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--muted)}
 .sc-counts b{color:var(--ink)}
 .sc-hist .sc-ttl{display:inline;margin:0;font-weight:500}
-.sc-note{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:18px 0 0;padding:9px 16px;border-radius:14px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);font-size:13px;color:var(--muted)}
+.sc-note{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:0 0 18px;padding:9px 16px;border-radius:14px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);font-size:13px;color:var(--muted)}
 .sc-note a{font-weight:650;color:var(--ink)}
 .sc-note>span:first-child{flex:1;min-width:220px}
 .tr-goal{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);margin-top:18px}
@@ -1244,9 +1247,10 @@ const g = this.groupOf(area, id), real = this.real(area), i = real.findIndex((p)
 return `<div class="px-crumb"><a href="${this.areaHref(area)}">${Html.esc(area.titleText || area.title)}</a>${g && g.title ? `<span class="sep">/</span><span>${Html.esc(g.title)}</span>` : ''}${i > -1 ? `<span class="pos">Page ${i + 1} of ${real.length}</span>` : ''}</div>`;
 }
 /** Breadcrumb, title and the page's question. */
-head(id, question) {
+head(id, question, tools) {
 const page = this.meta(id) || { title: '' };
-return `${this.crumb(id)}<h1 class="px-h1">${Html.esc(page.title)}</h1>${question || page.question ? `<p class="px-q">${Html.esc(question || page.question)}</p>` : ''}`;
+const h = `<h1 class="px-h1">${Html.esc(page.title)}</h1>${question || page.question ? `<p class="px-q">${Html.esc(question || page.question)}</p>` : ''}`;
+return `${this.crumb(id)}${tools ? `<div class="px-head"><div>${h}</div><div class="sc-tools">${tools}</div></div>` : h}`;
 }
 pager(id) {
 const area = this.areaOf(id);
@@ -1389,11 +1393,12 @@ else if (id === 'business') body = this.businessPage();
 else if (!data) body = this.notBuilt(this.store.commandFor(page.area), 'to build this page');
 else if (research) body = new ResearchPage(this).render(page, data);
 else if (page.area === 'copy' || page.area === 'offer') body = new CopyPage(this).render(page, data);
-else body = `${this.statement(data, data.source === 'method' ? 'The method' : 'In one sentence')}${page.area === 'social' ? new SocialRenderer(this).render(page.id, data) : ''}${page.area === 'email' ? new EmailRenderer(this).render(page.id, data) : ''}${page.area === 'social' && SOCIAL.methodPages.includes(id) ? '' : this.blocks.renderAll(data.blocks, id)}${this.ideas(data, id)}`;
+else body = `${this.statement(data, 'In one sentence')}${page.area === 'social' ? new SocialRenderer(this).render(page.id, data) : ''}${page.area === 'email' ? new EmailRenderer(this).render(page.id, data) : ''}${page.area === 'social' && SOCIAL.methodPages.includes(id) ? '' : this.blocks.renderAll(data.blocks, id)}${this.ideas(data, id)}`;
 const notes = data && Array.isArray(data.notes) ? data.notes.filter((n) => String(n || '').trim()) : [];
 const built = data && data.built ? `<p class="px-meta">${notes.map((n) => this.text.inline(n)).join(' ')} Built ${Html.esc(Html.date(data.built))}.</p>` : '';
 const use = page.area === 'copy' || page.area === 'offer' || page.area === 'social' || page.area === 'email';
-return `${L.head(id)}${body}${built}${page.placeholder || !page.area || page.area === 'plan' ? '' : L.done(id, use)}${L.pager(id)}`;
+const tools = data && (id === 'sm-calendar' || id === 'sm-tracker') ? SocialRenderer.TOOLS[id] : '';
+return `${id === 'sm-tracker' && data ? new SocialRenderer(this).notice() : ''}${L.head(id, '', tools)}${body}${built}${page.placeholder || !page.area || page.area === 'plan' ? '' : L.done(id, use)}${L.pager(id)}`;
 }
 notBuilt(cmd, what) {
 return `<div class="px-panel px-empty"><p>Not built yet. Run <code>${Html.esc(cmd)}</code> ${what}.</p></div>`;
@@ -1405,6 +1410,7 @@ return `<h1 class="px-h1">${Html.esc(this.layout.homeTitle())}</h1><p class="px-
 }
 statement(data, label) {
 const st = typeof data.statement === 'string' ? { text: data.statement } : (data.statement || {});
+if (st.text && data.source === 'method') return `<p class="px-lead"><span class="px-pill">The method, not evidence</span>${this.text.inline(st.text)}</p>`;
 return st.text ? `<section class="rp-ess"><div class="px-eyebrow">${label} ${Html.badge(st.flag)}</div><p>${this.text.inline(st.text)}</p></section>` : '';
 }
 ideas(data, pageId, skip) {
@@ -1501,6 +1507,10 @@ static month(m) { return `${Html.MONTHS[+m.slice(5, 7) - 1] || ''} ${m.slice(0, 
 }
 /** Social Media pages: strategy steps, places, posts and scripts with Copy, plus the calendar and tracker. */
 class SocialRenderer {
+static TOOLS = {
+'sm-calendar': `<div class="px-seg" data-cal-view role="group" aria-label="View"><button type="button" data-v="month" aria-pressed="true">Month</button><button type="button" data-v="week">Week</button></div><button class="px-btn sm" type="button" data-print>${Html.icon('print')}Print</button>`,
+'sm-tracker': `<a class="px-btn sm" href="social-calendar.html">Calendar</a><button class="px-btn sm" type="button" data-print>${Html.icon('print')}Print worksheet</button>`
+};
 constructor(r) { this.r = r; this.store = r.store; this.text = r.text; }
 render(pageId, data) {
 if (pageId === 'sm-strategy') return this.cover(data.plan || {}) + this.r.blocks.renderAll(data.blocks, pageId);
@@ -1579,8 +1589,7 @@ pl(e) { return `<i class="sc-pl${e.grp ? '' : ' p'}"></i>`; }
 posts(d) { return this.s.list(d && d.posts).map((p) => ({ p, e: this.s.entry(p.ref), k: this.status(p, d.date) })); }
 render() {
 if (!this.days.length) return this.s.r.notBuilt('/marketing', 'to plan your posting calendar');
-return `<div class="sc-tools"><div class="px-seg" data-cal-view role="group" aria-label="View"><button type="button" data-v="month" aria-pressed="true">Month</button><button type="button" data-v="week">Week</button></div><button class="px-btn sm" type="button" data-print>${Html.icon('print')}Print</button></div>
-<div class="sc-plan"><aside class="sc-day" data-cal-day aria-live="polite">${this.dayPanel()}</aside>
+return `<div class="sc-plan"><aside class="sc-day" data-cal-day aria-live="polite">${this.dayPanel()}</aside>
 <section class="px-panel sc-sheet"><div class="sc-sheet-hd"><h2 class="sc-month" data-cal-title>${this.title()}</h2><div class="sc-pn"><button type="button" data-d="-1" aria-label="Previous">${Html.icon('prev')}</button><button type="button" data-d="1" aria-label="Next">${Html.icon('next')}</button></div></div>
 <div data-cal-grid>${this.grid()}</div><div class="sc-legend"><span><i class="sc-pl"></i>Group post</span><span><i class="sc-pl p"></i>Profile post</span><span><i class="sc-pl wk"></i>This week</span>${this.ahead()}</div></section></div>
 ${this.upcoming()}${this.history()}`;
@@ -1640,8 +1649,8 @@ return `<section class="px-sec"><div class="sc-sec-hd"><h2 class="px-h2">History
 }
 mount(root) {
 const q = (s) => root.querySelector(s), paint = () => { q('[data-cal-grid]').innerHTML = this.grid(); q('[data-cal-title]').innerHTML = this.title(); };
-if (!q('[data-cal-grid]')) return;
-q('[data-cal-view]').addEventListener('pick', (e) => { this.view = e.detail; if (this.view === 'month') this.month = this.sel.slice(0, 7); paint(); });
+if (!q('[data-cal-grid]') || !root.querySelector('[data-cal-view]')) return;
+root.querySelector('[data-cal-view]').addEventListener('pick', (e) => { this.view = e.detail; if (this.view === 'month') this.month = this.sel.slice(0, 7); paint(); });
 q('[data-cal-grid]').addEventListener('click', (e) => {
 const c = e.target.closest('[data-date]');
 if (!c || c.classList.contains('out')) return;
@@ -1669,8 +1678,7 @@ sum(list) { return SOCIAL.counts.map((c) => list.reduce((n, r) => n + (this.num(
 logged(r) { return SOCIAL.counts.some((c) => this.num(r[c[0]]) !== null); }
 render() {
 const f = (id, label, sub, v, unit) => `<div class="tr-f"><label for="g-${id}">${label}<small>${sub}</small></label><span class="tr-in"><input id="g-${id}" data-goal="${id}" type="number" min="0" inputmode="numeric" placeholder="—" value="${this.num(v) === null ? '' : v}"><i>${unit}</i></span></div>`;
-return `${this.s.notice()}<div class="sc-tools"><a class="px-btn sm" href="social-calendar.html">Calendar</a><button class="px-btn sm" type="button" data-print>${Html.icon('print')}Print worksheet</button></div>
-<section class="px-panel tr-goal" aria-labelledby="tr-goal"><div class="tr-gl"><h2 class="tr-h3" id="tr-goal">Your weekly goal</h2><div class="px-muted">Set these after your first two weeks.</div><div class="tr-fields">
+return `<section class="px-panel tr-goal" aria-labelledby="tr-goal"><div class="tr-gl"><h2 class="tr-h3" id="tr-goal">Your weekly goal</h2><div class="px-muted">Set these after your first two weeks.</div><div class="tr-fields">
 ${f('appointmentsPerWeek', 'Appointments per week', 'Booked calls you want', this.g.appointmentsPerWeek, '')}${f('replyRate', 'DM reply rate', 'Conversations that reply', this.g.replyRate, '%')}${f('bookingRate', 'Booking rate', 'Replies that book a call', this.g.bookingRate, '%')}${f('showRate', 'Show rate', 'Booked calls that happen', this.g.showRate, '%')}</div></div>
 <div class="tr-gr"><h2 class="tr-h3">What that takes each week</h2><div data-funnel>${this.funnel()}</div><div class="tr-goal-ft">Tell your AI your numbers and it saves them in <code>data/sm-tracker.js</code>.</div></div></section>
 <dl class="tr-kpis" data-kpis>${this.kpis()}</dl>
@@ -1698,10 +1706,10 @@ return `<div class="px-panel tr-src"><div class="tr-src-hd"><h3 class="tr-h3"><i
 <table class="tr-mini"><thead><tr><th>Place</th><th>Posts</th><th>Comments</th><th>Requests</th><th>DMs</th><th>Booked</th></tr></thead><tbody>${places.map((p) => { const l = list.filter((r) => (r.where || '') === p); return `<tr><td>${this.s.text.inline(p)}</td><td>${l.length}</td>${this.sum(l).map((x) => `<td>${x}</td>`).join('')}</tr>`; }).join('')}${places.length > 1 ? `<tr class="tot"><td>All ${title.toLowerCase()}</td><td>${list.length}</td>${s.map((x) => `<td>${x}</td>`).join('')}</tr>` : ''}</tbody></table>
 <div class="tr-cov"><span>${n} of ${list.length} logged</span><span class="px-meter"><i style="--p:${list.length ? (n / list.length) * 100 : 0}%"></i></span></div></div>`;
 };
-return card('Group posts', true, this.rows.filter((r) => r.e.grp)) + card('Other posts', false, this.rows.filter((r) => !r.e.grp));
+return card('Group posts', true, this.rows.filter((r) => r.e.grp)) + card('Profile posts', false, this.rows.filter((r) => !r.e.grp));
 }
 log() {
-const C = SOCIAL.counts, weeks = [...new Set(this.rows.map((r) => Day.monday(String(r.date || this.today))))];
+const C = SOCIAL.counts.map((c, i) => [c[0], ['Comments', 'Friend req.', 'DMs', 'Booked'][i] || c[1]]), weeks = [...new Set(this.rows.map((r) => Day.monday(String(r.date || this.today))))];
 const cell = (r, i, c) => { const v = this.num(r[c[0]]); return `<td class="n" data-l="${c[1]}"><input class="tr-c${v !== null ? ' set' : ''}" type="number" min="0" inputmode="numeric" aria-label="${c[1]} for ${Html.esc(r.e.id)}" data-r="${i}" data-c="${c[0]}" value="${v === null ? '' : v}" placeholder="·"></td>`; };
 const tot = (list) => this.sum(list).map((x, i) => `<td class="n" data-l="${C[i][1]}">${x}</td>`).join('');
 let h = `<thead><tr><th>Date</th><th>Where</th><th>Post</th>${C.map((c) => `<th class="n">${c[1]}</th>`).join('')}</tr></thead><tbody>`;
@@ -2265,7 +2273,7 @@ render(pageId) {
 const View = this.store.views.get(pageId), L = this.layout;
 this.view = View ? new View(this.context(pageId)) : null;
 const body = this.view ? this.view.render() : new PageRenderer(this.store, L).render(pageId);
-const full = this.view && this.view.full, wide = this.view && this.view.wide;
+const full = this.view && this.view.full, wide = this.view ? this.view.wide : SocialRenderer.TOOLS[pageId];
 return `${L.header(pageId)}${L.sidebar(pageId)}<div class="px-scrim" data-nav-close></div><div class="px-shell"><main class="px-main${full ? ' full' : ''}"><div class="px-wrap${wide ? ' wide' : ''}">${body}</div>${L.footer()}</main></div>`;
 }
 mount() {

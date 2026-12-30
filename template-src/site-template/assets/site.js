@@ -838,9 +838,10 @@
     }
 
     /** Breadcrumb, title and the page's question. */
-    head(id, question) {
+    head(id, question, tools) {
       const page = this.meta(id) || { title: '' };
-      return `${this.crumb(id)}<h1 class="px-h1">${Html.esc(page.title)}</h1>${question || page.question ? `<p class="px-q">${Html.esc(question || page.question)}</p>` : ''}`;
+      const h = `<h1 class="px-h1">${Html.esc(page.title)}</h1>${question || page.question ? `<p class="px-q">${Html.esc(question || page.question)}</p>` : ''}`;
+      return `${this.crumb(id)}${tools ? `<div class="px-head"><div>${h}</div><div class="sc-tools">${tools}</div></div>` : h}`;
     }
 
     pager(id) {
@@ -999,11 +1000,12 @@
       else if (!data) body = this.notBuilt(this.store.commandFor(page.area), 'to build this page');
       else if (research) body = new ResearchPage(this).render(page, data);
       else if (page.area === 'copy' || page.area === 'offer') body = new CopyPage(this).render(page, data);
-      else body = `${this.statement(data, data.source === 'method' ? 'The method' : 'In one sentence')}${page.area === 'social' ? new SocialRenderer(this).render(page.id, data) : ''}${page.area === 'email' ? new EmailRenderer(this).render(page.id, data) : ''}${page.area === 'social' && SOCIAL.methodPages.includes(id) ? '' : this.blocks.renderAll(data.blocks, id)}${this.ideas(data, id)}`;
+      else body = `${this.statement(data, 'In one sentence')}${page.area === 'social' ? new SocialRenderer(this).render(page.id, data) : ''}${page.area === 'email' ? new EmailRenderer(this).render(page.id, data) : ''}${page.area === 'social' && SOCIAL.methodPages.includes(id) ? '' : this.blocks.renderAll(data.blocks, id)}${this.ideas(data, id)}`;
       const notes = data && Array.isArray(data.notes) ? data.notes.filter((n) => String(n || '').trim()) : [];
       const built = data && data.built ? `<p class="px-meta">${notes.map((n) => this.text.inline(n)).join(' ')} Built ${Html.esc(Html.date(data.built))}.</p>` : '';
       const use = page.area === 'copy' || page.area === 'offer' || page.area === 'social' || page.area === 'email';
-      return `${L.head(id)}${body}${built}${page.placeholder || !page.area || page.area === 'plan' ? '' : L.done(id, use)}${L.pager(id)}`;
+      const tools = data && (id === 'sm-calendar' || id === 'sm-tracker') ? SocialRenderer.TOOLS[id] : '';
+      return `${id === 'sm-tracker' && data ? new SocialRenderer(this).notice() : ''}${L.head(id, '', tools)}${body}${built}${page.placeholder || !page.area || page.area === 'plan' ? '' : L.done(id, use)}${L.pager(id)}`;
     }
 
     notBuilt(cmd, what) {
@@ -1018,6 +1020,7 @@
 
     statement(data, label) {
       const st = typeof data.statement === 'string' ? { text: data.statement } : (data.statement || {});
+      if (st.text && data.source === 'method') return `<p class="px-lead"><span class="px-pill">The method, not evidence</span>${this.text.inline(st.text)}</p>`;
       return st.text ? `<section class="rp-ess"><div class="px-eyebrow">${label} ${Html.badge(st.flag)}</div><p>${this.text.inline(st.text)}</p></section>` : '';
     }
 
@@ -1125,6 +1128,11 @@ ${items.length ? `<section class="px-sec"><div class="px-sec-hd"><h2 class="px-h
 
   /** Social Media pages: strategy steps, places, posts and scripts with Copy, plus the calendar and tracker. */
   class SocialRenderer {
+    static TOOLS = {
+      'sm-calendar': `<div class="px-seg" data-cal-view role="group" aria-label="View"><button type="button" data-v="month" aria-pressed="true">Month</button><button type="button" data-v="week">Week</button></div><button class="px-btn sm" type="button" data-print>${Html.icon('print')}Print</button>`,
+      'sm-tracker': `<a class="px-btn sm" href="social-calendar.html">Calendar</a><button class="px-btn sm" type="button" data-print>${Html.icon('print')}Print worksheet</button>`
+    };
+
     constructor(r) { this.r = r; this.store = r.store; this.text = r.text; }
 
     render(pageId, data) {
@@ -1216,8 +1224,7 @@ ${meta ? `<p class="sp-meta">${meta}</p>` : ''}<div class="sp-txt" id="t-${id}">
 
     render() {
       if (!this.days.length) return this.s.r.notBuilt('/marketing', 'to plan your posting calendar');
-      return `<div class="sc-tools"><div class="px-seg" data-cal-view role="group" aria-label="View"><button type="button" data-v="month" aria-pressed="true">Month</button><button type="button" data-v="week">Week</button></div><button class="px-btn sm" type="button" data-print>${Html.icon('print')}Print</button></div>
-<div class="sc-plan"><aside class="sc-day" data-cal-day aria-live="polite">${this.dayPanel()}</aside>
+      return `<div class="sc-plan"><aside class="sc-day" data-cal-day aria-live="polite">${this.dayPanel()}</aside>
 <section class="px-panel sc-sheet"><div class="sc-sheet-hd"><h2 class="sc-month" data-cal-title>${this.title()}</h2><div class="sc-pn"><button type="button" data-d="-1" aria-label="Previous">${Html.icon('prev')}</button><button type="button" data-d="1" aria-label="Next">${Html.icon('next')}</button></div></div>
 <div data-cal-grid>${this.grid()}</div><div class="sc-legend"><span><i class="sc-pl"></i>Group post</span><span><i class="sc-pl p"></i>Profile post</span><span><i class="sc-pl wk"></i>This week</span>${this.ahead()}</div></section></div>
 ${this.upcoming()}${this.history()}`;
@@ -1286,8 +1293,8 @@ ${this.upcoming()}${this.history()}`;
 
     mount(root) {
       const q = (s) => root.querySelector(s), paint = () => { q('[data-cal-grid]').innerHTML = this.grid(); q('[data-cal-title]').innerHTML = this.title(); };
-      if (!q('[data-cal-grid]')) return;
-      q('[data-cal-view]').addEventListener('pick', (e) => { this.view = e.detail; if (this.view === 'month') this.month = this.sel.slice(0, 7); paint(); });
+      if (!q('[data-cal-grid]') || !root.querySelector('[data-cal-view]')) return;
+      root.querySelector('[data-cal-view]').addEventListener('pick', (e) => { this.view = e.detail; if (this.view === 'month') this.month = this.sel.slice(0, 7); paint(); });
       q('[data-cal-grid]').addEventListener('click', (e) => {
         const c = e.target.closest('[data-date]');
         if (!c || c.classList.contains('out')) return;
@@ -1318,8 +1325,7 @@ ${this.upcoming()}${this.history()}`;
 
     render() {
       const f = (id, label, sub, v, unit) => `<div class="tr-f"><label for="g-${id}">${label}<small>${sub}</small></label><span class="tr-in"><input id="g-${id}" data-goal="${id}" type="number" min="0" inputmode="numeric" placeholder="—" value="${this.num(v) === null ? '' : v}"><i>${unit}</i></span></div>`;
-      return `${this.s.notice()}<div class="sc-tools"><a class="px-btn sm" href="social-calendar.html">Calendar</a><button class="px-btn sm" type="button" data-print>${Html.icon('print')}Print worksheet</button></div>
-<section class="px-panel tr-goal" aria-labelledby="tr-goal"><div class="tr-gl"><h2 class="tr-h3" id="tr-goal">Your weekly goal</h2><div class="px-muted">Set these after your first two weeks.</div><div class="tr-fields">
+      return `<section class="px-panel tr-goal" aria-labelledby="tr-goal"><div class="tr-gl"><h2 class="tr-h3" id="tr-goal">Your weekly goal</h2><div class="px-muted">Set these after your first two weeks.</div><div class="tr-fields">
 ${f('appointmentsPerWeek', 'Appointments per week', 'Booked calls you want', this.g.appointmentsPerWeek, '')}${f('replyRate', 'DM reply rate', 'Conversations that reply', this.g.replyRate, '%')}${f('bookingRate', 'Booking rate', 'Replies that book a call', this.g.bookingRate, '%')}${f('showRate', 'Show rate', 'Booked calls that happen', this.g.showRate, '%')}</div></div>
 <div class="tr-gr"><h2 class="tr-h3">What that takes each week</h2><div data-funnel>${this.funnel()}</div><div class="tr-goal-ft">Tell your AI your numbers and it saves them in <code>data/sm-tracker.js</code>.</div></div></section>
 <dl class="tr-kpis" data-kpis>${this.kpis()}</dl>
@@ -1351,11 +1357,11 @@ ${f('appointmentsPerWeek', 'Appointments per week', 'Booked calls you want', thi
 <table class="tr-mini"><thead><tr><th>Place</th><th>Posts</th><th>Comments</th><th>Requests</th><th>DMs</th><th>Booked</th></tr></thead><tbody>${places.map((p) => { const l = list.filter((r) => (r.where || '') === p); return `<tr><td>${this.s.text.inline(p)}</td><td>${l.length}</td>${this.sum(l).map((x) => `<td>${x}</td>`).join('')}</tr>`; }).join('')}${places.length > 1 ? `<tr class="tot"><td>All ${title.toLowerCase()}</td><td>${list.length}</td>${s.map((x) => `<td>${x}</td>`).join('')}</tr>` : ''}</tbody></table>
 <div class="tr-cov"><span>${n} of ${list.length} logged</span><span class="px-meter"><i style="--p:${list.length ? (n / list.length) * 100 : 0}%"></i></span></div></div>`;
       };
-      return card('Group posts', true, this.rows.filter((r) => r.e.grp)) + card('Other posts', false, this.rows.filter((r) => !r.e.grp));
+      return card('Group posts', true, this.rows.filter((r) => r.e.grp)) + card('Profile posts', false, this.rows.filter((r) => !r.e.grp));
     }
 
     log() {
-      const C = SOCIAL.counts, weeks = [...new Set(this.rows.map((r) => Day.monday(String(r.date || this.today))))];
+      const C = SOCIAL.counts.map((c, i) => [c[0], ['Comments', 'Friend req.', 'DMs', 'Booked'][i] || c[1]]), weeks = [...new Set(this.rows.map((r) => Day.monday(String(r.date || this.today))))];
       const cell = (r, i, c) => { const v = this.num(r[c[0]]); return `<td class="n" data-l="${c[1]}"><input class="tr-c${v !== null ? ' set' : ''}" type="number" min="0" inputmode="numeric" aria-label="${c[1]} for ${Html.esc(r.e.id)}" data-r="${i}" data-c="${c[0]}" value="${v === null ? '' : v}" placeholder="·"></td>`; };
       const tot = (list) => this.sum(list).map((x, i) => `<td class="n" data-l="${C[i][1]}">${x}</td>`).join('');
       let h = `<thead><tr><th>Date</th><th>Where</th><th>Post</th>${C.map((c) => `<th class="n">${c[1]}</th>`).join('')}</tr></thead><tbody>`;
@@ -1968,7 +1974,7 @@ ${this.bodyFlow(data)}
       const View = this.store.views.get(pageId), L = this.layout;
       this.view = View ? new View(this.context(pageId)) : null;
       const body = this.view ? this.view.render() : new PageRenderer(this.store, L).render(pageId);
-      const full = this.view && this.view.full, wide = this.view && this.view.wide;
+      const full = this.view && this.view.full, wide = this.view ? this.view.wide : SocialRenderer.TOOLS[pageId];
       return `${L.header(pageId)}${L.sidebar(pageId)}<div class="px-scrim" data-nav-close></div><div class="px-shell"><main class="px-main${full ? ' full' : ''}"><div class="px-wrap${wide ? ' wide' : ''}">${body}</div>${L.footer()}</main></div>`;
     }
 
