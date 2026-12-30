@@ -3127,18 +3127,18 @@ class EmailChecks {
     return errors;
   }
 
-  static voiceProblems(text) {
+  static voiceProblems(text, bodyText = text) {
     const body = String(text || '');
     const plain = ConfirmMarker.strip(body);
     const issues = [];
-    if (/—|–/.test(body)) issues.push('contains an em dash or en dash');
+    if (PostChecks.DASH.test(body)) issues.push('contains an em dash or dash-used en dash');
     if (PostChecks.AI_TELLS.test(plain)) issues.push('contains an AI-tell phrase');
     if ((body.match(PostChecks.EMOJI) || []).length > 1) issues.push('contains more than one emoji');
     if (new RegExp(PostChecks.HASHTAG.source).test(body)) issues.push('contains a hashtag');
     if (PostChecks.STYLED.test(body)) issues.push('contains Unicode bold or italic letters');
     if (TextAuditor.INLINE_REF.test(body)) issues.push('contains an inline quote id');
     TextAuditor.INLINE_REF.lastIndex = 0;
-    plain.split(/\n\s*\n/).forEach((paragraph, i) => {
+    ConfirmMarker.strip(bodyText).split(/\n\s*\n/).forEach((paragraph, i) => {
       const sentences = paragraph.trim().match(PostChecks.SENTENCE_END) || [];
       if (sentences.length > 2) issues.push(`paragraph ${i + 1} has more than two sentences`);
     });
@@ -3242,7 +3242,7 @@ class EmailChecks {
 
     const texts = [email && email.subject, ...alternates, email && email.preview, email && email.body, email && email.cta].map((x) => String(x || ''));
     const joined = texts.join('\n');
-    for (const issue of EmailChecks.voiceProblems(joined)) r.check(false, `${label}: ${issue}`);
+    for (const issue of EmailChecks.voiceProblems(joined, email && email.body)) r.check(false, `${label}: ${issue}`);
     for (const key of ['subject', ...alternates.map((_, i) => `altSubjects[${i}]`), 'preview', 'body', 'cta']) {
       const value = key.startsWith('altSubjects[') ? alternates[Number(/\d+/.exec(key)[0])] : (email && email[key]);
       this.auditor.audit(`${label}.${key}`, value, {
@@ -3300,6 +3300,11 @@ class EmailChecks {
     report.check(EmailChecks.stageProblems([{ stage: 'Problem Aware' }, { stage: 'Solution Aware' }, { stage: 'Problem Aware' }, { stage: 'Offer Aware' }]).length > 0, 'email self-test: a backward awareness stage fails');
     const voice = EmailChecks.voiceProblems('In summary, this seamless process — #fast.');
     report.check(voice.some((issue) => issue.includes('AI-tell')) && voice.some((issue) => issue.includes('dash')) && voice.some((issue) => issue.includes('hashtag')), 'email self-test: AI tells, dashes and hashtags fail');
+    const fields = 'Subject one.\nAlternate one.\nAlternate two.\nPreview line.\nHi there.\n\nThanks for reading.\nReply if useful.';
+    // risk: voice compliance; subject and preview lines must not inflate body paragraph counts.
+    report.check(!EmailChecks.voiceProblems(fields, 'Hi there.\n\nThanks for reading.\nReply if useful.').some((issue) => issue.includes('paragraph') && issue.includes('sentences')), 'email self-test: only body paragraphs count toward the two-sentence limit');
+    // risk: voice compliance; a real three-sentence body paragraph must be rejected.
+    report.check(EmailChecks.voiceProblems('Subject line.', 'One. Two. Three.').some((issue) => issue.includes('paragraph') && issue.includes('sentences')), 'email self-test: a three-sentence body paragraph fails');
   }
 }
 
