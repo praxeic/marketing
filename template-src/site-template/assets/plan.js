@@ -106,6 +106,7 @@
       return (this.st = { all: q.length, buyer: q.filter((x) => x.voice === 'buyer' || x.voice === 'prospect').length, comp: q.filter((x) => x.voice === 'competitor').length, rivals: new Set(T.a((this.get('ca-01') || {}).quotes).filter((x) => x && x.voice === 'competitor').map((x) => x.author)).size, v, match: v.filter((x) => x.v === 'match').length });
     }
     title() { return `${this.name} · Plan · ${this.biz('name')}`; }
+    sec(h, p, body, cls) { return `<section class="px-sec${cls ? ' ' + cls : ''}"><div class="px-sec-hd"><div><h2 class="px-h2">${h}</h2><p>${p}</p></div></div>${body}</section>`; }
     crumb(r) { return `<div class="px-crumb"><a href="index.html">Home</a><span class="sep">/</span><span>Plan</span>${r ? `<span class="pos">${T.esc(r)}</span>` : ''}</div>`; }
     empty(h, p) { return `${this.crumb('')}<div class="px-panel pn-empty"><span class="px-eyebrow">Not built yet</span><h1 class="px-h1">${h}</h1><p>Run <code>/marketing</code> in Claude or Codex, in the folder that holds this site, to build ${p}</p></div>`; }
     q(s) { return this.el.querySelector(s); }
@@ -133,7 +134,7 @@
       const lead = s.all ? `That’s the one thing to know from ${s.buyer} customer quotes${s.rivals ? ` and ${s.rivals} competitors` : ''}. ` : '', t = this.daily.talkStart;
       return `<section class="hp-hero"><div><div class="px-eyebrow">Your marketing plan · ${T.esc(this.biz('name'))}</div><h1 class="hp-h1">${T.marks(h)}</h1><p class="hp-sub">${T.esc(lead + String(sub).replace(/[*~]/g, ''))}${lead ? ' Everything in this plan is built on it.' : ''}</p></div>${this.progress()}</section>
 <section class="px-sec"><div class="px-sec-hd"><div><h2 class="px-h2">Start here</h2><p>${t >= this.today ? `Three things before ${T.wd(t)}, when your first real conversations start.` : 'Three things to do first.'}</p></div></div><div class="hp-start">${this.practiceCard()}<div class="hp-two">${this.reportCard()}${this.planCard()}</div></div></section>
-${new Scorecard(this).html()}${new PraxeicSection().html()}
+${new Scorecard(this).html()}${new PraxeicSection(this.c.kit.SITE_LINKS).html()}
 <section class="px-sec"><div class="px-sec-hd"><div><h2 class="px-h2">Everything in your plan</h2><p>The research and the ready-to-use copy behind each step. It’s also in the menu at the top.</p></div></div><nav class="px-panel hp-lib" aria-label="Library">${this.library()}</nav></section>${this.footer()}`;
     }
     progress() {
@@ -210,17 +211,16 @@ ${pr.length ? `<ol>${pr.slice(0, 3).map((p, i) => `<li><i>0${i + 1}</i>${T.esc(p
     }
   }
 
-  /** Who built this plan. Only true claims: this plugin, and a free first AI employee setup. */
+  /** Who built this plan: informational only. Links come from SITE_LINKS in site.js (offer, youtube); no URL lives here. */
   class PraxeicSection {
-    // The Praxeic YouTube channel does not exist yet. Set this to its URL to show the YouTube card.
-    static YOUTUBE_URL = '';
-    static SERVICES = 'https://praxeic.com/services/?utm_source=marketing_site';
+    constructor(links) { this.links = links || {}; }
+    url(v) { const u = String((v && v.href) || v || ''); return /^https:\/\//.test(u) ? u : ''; }
     html() {
-      const yt = PraxeicSection.YOUTUBE_URL, go = `<a class="px-btn pri sm" href="${PraxeicSection.SERVICES}">See how it works ${T.ic('arrow')}</a>`;
+      const go = this.url(this.links.offer), yt = this.url(this.links.youtube);
       const card = yt ? `<div class="px-panel hp-card"><b><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="6" fill="var(--ink)"/><path d="M11.5 6.2v7.6l6.4-3.8z" fill="var(--lime)"/></svg>Learn the method on YouTube</b><p>Short videos from Praxeic on the marketing method behind this plan.</p><a class="px-btn sm" href="${T.esc(yt)}" target="_blank" rel="noopener">Watch</a></div>` : '';
       return `<section class="px-sec hp-px"><div><div class="px-eyebrow">Who built this plan</div><h2>Praxeic: marketing that works for small businesses, and the AI employees that help run it.</h2><p>This plan comes from Read Your Customers’ Minds, the Praxeic marketing research plugin. It reads what your customers already say in public and turns it into words, posts and steps you can use this week.</p>
 <dl><div><dt>Marketing that starts with the customer</dt><dd>Every line in your plan is traced to a real quote, so you’re never guessing what to say.</dd></div><div><dt>AI employees for the daily work</dt><dd>Praxeic sets up AI employees that take repeat work off a small team’s plate.</dd></div></dl></div>
-<div class="hp-side"><div class="px-panel hp-card"><div class="px-eyebrow">Free to start</div><b>Your first AI employee, set up free</b><p>Tell Praxeic which repeat work fills your week, like posting, replies or keeping the tracker, and they’ll set up your first AI employee at no cost.</p>${go}</div>${card}</div></section>`;
+<div class="hp-side"><div class="px-panel hp-card"><div class="px-eyebrow">AI employees</div><b>A first AI employee, set up free</b><p>Praxeic can set up a first AI employee for repeat work like posting, replies or keeping the tracker. The first setup is free.</p>${go ? `<a class="px-btn sm" href="${T.esc(go)}">About AI employees ${T.ic('arrow')}</a>` : ''}</div>${card}</div></section>`;
     }
   }
 
@@ -371,5 +371,4 @@ ${ph.map((x, i) => `<section class="ip-ph" id="ip-${i + 1}"><div class="ip-ph-hd
 
   const views = root.EmpathyMap && root.EmpathyMap.views;
   if (views) [['overview', HomeView], ['implementation-report', ReportView], ['implementation-plan', ImplementationPlanView], ['daily', DailyView]].forEach(([id, V]) => views.register(id, V));
-  root.EmpathyPlan = { T, DayLog, DailyPlan, PlanView, HomeView, Scorecard, PraxeicSection, ReportView, ImplementationPlanView, DailyView };
 })(typeof window !== 'undefined' ? window : globalThis);

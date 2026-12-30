@@ -19,7 +19,6 @@ File: assets/plan.css
 .hp-ph li span:last-child{text-align:right;color:var(--muted)}
 .hp-ph .px-meter{height:4px}
 .hp-today{display:flex;align-items:center;gap:12px;margin-top:16px;padding:12px 14px;border-radius:var(--r);background:var(--bg);box-shadow:inset 0 0 0 1px var(--line-2);text-decoration:none}
-.hp-today:hover{box-shadow:inset 0 0 0 1px var(--ink-2)}
 .hp-today .px-ring{--s:38px;--w:4px}
 .hp-today .px-ring b{font-size:12px}
 .hp-today div{min-width:0;flex:1}
@@ -46,8 +45,6 @@ File: assets/plan.css
 .hp-try{margin-top:20px;padding-top:16px;border-top:1px solid var(--line-2)}
 .hp-try ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
 .hp-try button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;width:100%;padding:10px 12px;border:0;border-radius:var(--r);background:var(--bg);box-shadow:inset 0 0 0 1px var(--line-2);text-align:left}
-.hp-try button:hover{box-shadow:inset 0 0 0 1px var(--ink-2)}
-.hp-try button:active{transform:scale(.985)}
 .hp-try q{font-size:14.5px;line-height:1.4;color:var(--ink)}
 .hp-try small{grid-column:1;font-size:12px;color:var(--muted)}
 .hp-try .px-ic{grid-row:1/3;grid-column:2;color:var(--muted)}
@@ -56,7 +53,7 @@ File: assets/plan.css
 .hp-st h3{margin:12px 0 0;font:800 21px/1.2 var(--display);letter-spacing:-.025em}
 .hp-st>p{margin:6px 0 0;font-size:14.5px;color:var(--ink-2)}
 .hp-st ol{margin:14px 0 18px;padding:0;list-style:none;display:grid;gap:0}
-.hp-st ol li{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line-2);font-size:14px}
+.hp-st ol li{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line-2);font-size:14px}
 .hp-st ol li:last-child{border-bottom:1px solid var(--line-2)}
 .hp-st ol i{font:700 12px var(--font);font-style:normal;color:var(--faint);font-variant-numeric:tabular-nums}
 .hp-st ol span{margin-left:auto;font-size:12.5px;color:var(--muted);white-space:nowrap}
@@ -64,7 +61,6 @@ File: assets/plan.css
 .hp-score{padding:20px 22px}
 .hp-cells{display:grid;grid-template-columns:repeat(var(--n,14),minmax(0,1fr));gap:4px;margin:14px 0 10px}
 .hp-cell{height:40px;border:0;border-radius:8px;background:var(--sunk)}
-.hp-cell:hover{transform:translateY(-2px)}
 .hp-cell[data-v=match]{background:color-mix(in oklab,var(--ok) 78%,var(--paper))}
 .hp-cell[data-v=partial]{background:color-mix(in oklab,var(--warn) 45%,var(--paper))}
 .hp-cell[data-v=miss]{background:repeating-linear-gradient(135deg,color-mix(in oklab,var(--bad) 70%,var(--paper)) 0 4px,color-mix(in oklab,var(--bad) 45%,var(--paper)) 4px 8px)}
@@ -84,7 +80,6 @@ File: assets/plan.css
 .hp-px dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
 .hp-lib{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:6px}
 .hp-lib a{display:block;padding:14px 16px;border-radius:var(--r);text-decoration:none}
-.hp-lib a:hover{background:var(--bg)}
 .hp-lib b{display:flex;justify-content:space-between;align-items:baseline;font:800 15.5px/1.2 var(--display);letter-spacing:-.02em}
 .hp-lib b small{font:600 12px var(--font);color:var(--faint);letter-spacing:0}
 .hp-lib p{margin:4px 0 0;font-size:13.5px;color:var(--muted)}
@@ -122,7 +117,6 @@ File: assets/plan.css
 .ir-toc{list-style:none;margin:0;padding:6px 0;counter-reset:t}
 .ir-toc a{display:grid;grid-template-columns:44px minmax(0,1fr) 150px 20px;gap:14px;align-items:center;padding:14px 20px;text-decoration:none;border-bottom:1px solid var(--line-2)}
 .ir-toc li:last-child a{border-bottom:0}
-.ir-toc a:hover{background:var(--bg)}
 .ir-toc .n{font:800 22px/1 var(--display);letter-spacing:-.03em;color:var(--faint);font-variant-numeric:tabular-nums}
 .ir-toc li:first-child .n{color:var(--ink)}
 .ir-toc b{display:block;font-size:16px;font-weight:650;line-height:1.3}
@@ -155,7 +149,6 @@ File: assets/plan.css
 .ir-do{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;padding:14px 18px;border-radius:var(--r);background:var(--lime-soft);box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--lime) 55%,var(--paper))}
 .ir-do b{margin-right:6px;font-size:14px;font-weight:650}
 .ir-do .px-chip{background:var(--paper);box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--lime) 50%,var(--line))}
-.ir-do .px-chip:hover{background:var(--ink);box-shadow:none}
 .ir-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .ir-list{list-style:none;margin:0;padding:6px 20px}
 .ir-list li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line-2);font-size:14.5px;color:var(--ink-2)}
@@ -198,7 +191,6 @@ File: assets/plan.css
 .ip-rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:28px}
 .ip-rail a{position:relative;display:block;padding:16px 20px 18px;text-decoration:none;border-right:1px solid var(--line-2)}
 .ip-rail a:last-child{border-right:0}
-.ip-rail a:hover{background:var(--bg)}
 .ip-rail a.cur{background:color-mix(in oklab,var(--lime-soft) 70%,var(--paper))}
 .ip-rail a:first-child{border-radius:var(--r-l) 0 0 var(--r-l)}
 .ip-rail a:last-child{border-radius:0 var(--r-l) var(--r-l) 0}
@@ -217,7 +209,6 @@ File: assets/plan.css
 .ip-steps{list-style:none;margin:0;padding:0}
 .ip-st{display:grid;grid-template-columns:22px minmax(0,1fr) 210px 72px;gap:4px 18px;align-items:start;padding:16px 20px;border-bottom:1px solid var(--line-2)}
 .ip-steps li:last-child .ip-st{border-bottom:0}
-.ip-st:hover{background:var(--bg)}
 .ip-steps li:first-child .ip-st{border-radius:var(--r-l) var(--r-l) 0 0}
 .ip-steps li:last-child .ip-st{border-radius:0 0 var(--r-l) var(--r-l)}
 .ip-st .px-ck{margin-top:1px}
@@ -266,8 +257,6 @@ File: assets/plan.css
 .dy-dots i.today{outline:1.5px solid var(--ink);outline-offset:1.5px}
 .dy-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:26px}
 .dy-day{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px 12px;border:0;border-radius:var(--r);background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);text-align:left}
-.dy-day:hover{box-shadow:inset 0 0 0 1px var(--ink-2)}
-.dy-day:active{transform:scale(.97)}
 .dy-day small{font-size:11px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .dy-day b{font:800 20px/1.1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .dy-day span{width:100%;margin-top:6px}
@@ -294,8 +283,6 @@ File: assets/plan.css
 .dy-cnt{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:10px}
 .dy-step{display:inline-flex;align-items:center;height:36px;padding:2px;border-radius:999px;background:var(--sunk)}
 .dy-step button{width:32px;height:32px;border:0;border-radius:999px;background:none;font-size:17px;font-weight:600}
-.dy-step button:hover{background:var(--paper)}
-.dy-step button:active{transform:scale(.9)}
 .dy-step input{width:46px;height:32px;border:0;background:none;text-align:center;font:650 15px var(--font);font-variant-numeric:tabular-nums;color:var(--ink);-moz-appearance:textfield}
 .dy-step input::-webkit-inner-spin-button{-webkit-appearance:none}
 .dy-step input:focus-visible{outline:none;border-radius:8px;box-shadow:0 0 0 2px var(--lime)}
@@ -315,7 +302,6 @@ File: assets/plan.css
 .dy-rh li:last-child{border-bottom:0}
 .dy-rh li span:last-child{color:var(--ink);font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
 .dy-tool{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:var(--r);text-decoration:none;box-shadow:inset 0 0 0 1px var(--line);background:var(--paper)}
-.dy-tool:hover{box-shadow:inset 0 0 0 1px var(--ink-2);transform:translateY(-1px)}
 .dy-tool>span{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:10px;background:var(--sunk)}
 .dy-tool div{flex:1;min-width:0}
 .dy-tool b{display:block;font-size:14px;font-weight:650}
@@ -326,7 +312,7 @@ File: assets/plan.css
 }
 @media (max-width:980px){.dy-hd{grid-template-columns:1fr;gap:16px}
 }
-@media (max-width:520px){.dy-week{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:-20px;margin-right:-20px;padding:2px 20px 4px;scroll-padding-inline:20px;scrollbar-width:none}
+@media (max-width:520px){.dy-week{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 0 4px;scrollbar-width:none}
 .dy-week::-webkit-scrollbar{display:none}
 .dy-day{flex:0 0 76px;scroll-snap-align:start}
 .dy-it{grid-template-columns:22px minmax(0,1fr);padding:14px 16px;gap:4px 14px}
@@ -337,7 +323,6 @@ File: assets/plan.css
 .hp-leg i[data-v=partial]{background:color-mix(in oklab,var(--warn) 45%,var(--paper))}
 .hp-leg i[data-v=miss]{background:color-mix(in oklab,var(--bad) 60%,var(--paper))}
 .hp-try q{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.hp-try q:before,.hp-try q:after{content:none}
 .hp-side{display:grid;gap:12px}
 .hp-card{padding:22px 24px}
 .hp-card>b{display:flex;align-items:center;gap:10px;margin-top:8px;font:800 21px/1.2 var(--display);letter-spacing:-.025em}
@@ -364,6 +349,8 @@ static day(iso) { return new Date(iso + 'T12:00:00'); }
 static f(iso, o) { return /^\d{4}-\d\d-\d\d$/.test(iso || '') ? T.day(iso).toLocaleDateString('en-US', o || { month: 'short', day: 'numeric' }) : ''; }
 static long(iso) { return T.f(iso, { weekday: 'long', month: 'short', day: 'numeric' }); }
 static wd(iso) { return T.f(iso, { weekday: 'long' }); }
+static W = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' ');
+static num(n, cap) { const w = T.W[n] || String(n); return cap ? w[0].toUpperCase() + w.slice(1) : w; }
 static pc(n, of) { return of ? Math.round((n / of) * 100) : 0; }
 static meter(p) { return `<span class="px-meter"><i style="--p:${p}%"></i></span>`; }
 static ic(n) { return `<svg class="px-ic ${n}" viewBox="0 0 24 24" aria-hidden="true">${T.P[n]}</svg>`; }
@@ -452,6 +439,7 @@ const q = this.store.allQuotes(), v = T.a(this.c.kit.PAGES).filter((p) => /^bj-\
 return (this.st = { all: q.length, buyer: q.filter((x) => x.voice === 'buyer' || x.voice === 'prospect').length, comp: q.filter((x) => x.voice === 'competitor').length, rivals: new Set(T.a((this.get('ca-01') || {}).quotes).filter((x) => x && x.voice === 'competitor').map((x) => x.author)).size, v, match: v.filter((x) => x.v === 'match').length });
 }
 title() { return `${this.name} · Plan · ${this.biz('name')}`; }
+sec(h, p, body, cls) { return `<section class="px-sec${cls ? ' ' + cls : ''}"><div class="px-sec-hd"><div><h2 class="px-h2">${h}</h2><p>${p}</p></div></div>${body}</section>`; }
 crumb(r) { return `<div class="px-crumb"><a href="index.html">Home</a><span class="sep">/</span><span>Plan</span>${r ? `<span class="pos">${T.esc(r)}</span>` : ''}</div>`; }
 empty(h, p) { return `${this.crumb('')}<div class="px-panel pn-empty"><span class="px-eyebrow">Not built yet</span><h1 class="px-h1">${h}</h1><p>Run <code>/marketing</code> in Claude or Codex, in the folder that holds this site, to build ${p}</p></div>`; }
 q(s) { return this.el.querySelector(s); }
@@ -478,7 +466,7 @@ const h = th.insight || (h1 ? h1.replace(/\.?$/, '.') : `Your marketing plan for
 const lead = s.all ? `That’s the one thing to know from ${s.buyer} customer quotes${s.rivals ? ` and ${s.rivals} competitors` : ''}. ` : '', t = this.daily.talkStart;
 return `<section class="hp-hero"><div><div class="px-eyebrow">Your marketing plan · ${T.esc(this.biz('name'))}</div><h1 class="hp-h1">${T.marks(h)}</h1><p class="hp-sub">${T.esc(lead + String(sub).replace(/[*~]/g, ''))}${lead ? ' Everything in this plan is built on it.' : ''}</p></div>${this.progress()}</section>
 <section class="px-sec"><div class="px-sec-hd"><div><h2 class="px-h2">Start here</h2><p>${t >= this.today ? `Three things before ${T.wd(t)}, when your first real conversations start.` : 'Three things to do first.'}</p></div></div><div class="hp-start">${this.practiceCard()}<div class="hp-two">${this.reportCard()}${this.planCard()}</div></div></section>
-${new Scorecard(this).html()}${new PraxeicSection().html()}
+${new Scorecard(this).html()}${new PraxeicSection(this.c.kit.SITE_LINKS).html()}
 <section class="px-sec"><div class="px-sec-hd"><div><h2 class="px-h2">Everything in your plan</h2><p>The research and the ready-to-use copy behind each step. It’s also in the menu at the top.</p></div></div><nav class="px-panel hp-lib" aria-label="Library">${this.library()}</nav></section>${this.footer()}`;
 }
 progress() {
@@ -498,12 +486,12 @@ return `<article class="px-panel hp-pr" id="practice"><div class="hp-pr-l"><span
 }
 reportCard() {
 const pr = T.a(this.report && this.report.priorities), min = Math.max(1, Math.round(JSON.stringify(this.report || '').split(/\s+/).length / 200));
-return `<article class="px-panel hp-st"><span class="hp-num">2</span><h3>Read your focus report</h3><p>${pr.length ? `All the research, boiled down to the ${pr.length} things ${T.esc(this.biz('name'))} has to get right, in order, each backed by what customers actually said.` : 'The few things that matter most, in order. Run <code>/marketing</code> to build it.'}</p>
+return `<article class="px-panel hp-st"><span class="hp-num">2</span><h3>Read your focus report</h3><p>${pr.length ? `All the research, boiled down to the ${T.num(pr.length)} things ${T.esc(this.biz('name'))} has to get right, in order, each backed by what customers actually said.` : 'The few things that matter most, in order. Run <code>/marketing</code> to build it.'}</p>
 ${pr.length ? `<ol>${pr.slice(0, 3).map((p, i) => `<li><i>0${i + 1}</i>${T.esc(p.t)}<span>${T.esc(p.s)}</span></li>`).join('')}</ol><a class="px-btn pri sm" href="${this.href('implementation-report')}">Read the report · ${min} min</a>` : ''}</article>`;
 }
 planCard() {
 const p = this.plan, ph = this.phases();
-return `<article class="px-panel hp-st"><span class="hp-num">3</span><h3>Work your implementation plan</h3><p>${p.has() ? `${p.steps.length} steps in ${ph.length} ${ph.length > 1 ? 'phases' : 'phase'}, each linked to the post, script or page you need. Tick them off as you go.` : 'Phased steps you tick off, each linked to the page it uses. Run <code>/marketing</code> to build it.'}</p>${p.has() ? `<ol data-h="ph2"></ol><a class="px-btn sm" href="${this.href('implementation-plan')}">Open the plan</a>` : ''}</article>`;
+return `<article class="px-panel hp-st"><span class="hp-num">3</span><h3>Work your implementation plan</h3><p>${p.has() ? `${p.steps.length} steps in ${T.num(ph.length)} ${ph.length > 1 ? 'phases' : 'phase'}, each linked to the post, script or page you need. Tick them off as you go.` : 'Phased steps you tick off, each linked to the page it uses. Run <code>/marketing</code> to build it.'}</p>${p.has() ? `<ol data-h="ph2"></ol><a class="px-btn sm" href="${this.href('implementation-plan')}">Open the plan</a>` : ''}</article>`;
 }
 phases() { return [...new Set(this.plan.steps.map((s) => s.ph))]; }
 library() {
@@ -553,16 +541,16 @@ box.addEventListener('click', (e) => { const b = e.target.closest('.hp-cell'); i
 show(Math.max(0, this.cells.findIndex((x) => x.v === 'miss')));
 }
 }
-/** Who built this plan. Only true claims: this plugin, and a free first AI employee setup. */
+/** Who built this plan: informational only. Links come from SITE_LINKS in site.js (offer, youtube); no URL lives here. */
 class PraxeicSection {
-static YOUTUBE_URL = '';
-static SERVICES = 'https://praxeic.com/services/?utm_source=marketing_site';
+constructor(links) { this.links = links || {}; }
+url(v) { const u = String((v && v.href) || v || ''); return /^https:\/\//.test(u) ? u : ''; }
 html() {
-const yt = PraxeicSection.YOUTUBE_URL, go = `<a class="px-btn pri sm" href="${PraxeicSection.SERVICES}">See how it works ${T.ic('arrow')}</a>`;
+const go = this.url(this.links.offer), yt = this.url(this.links.youtube);
 const card = yt ? `<div class="px-panel hp-card"><b><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="6" fill="var(--ink)"/><path d="M11.5 6.2v7.6l6.4-3.8z" fill="var(--lime)"/></svg>Learn the method on YouTube</b><p>Short videos from Praxeic on the marketing method behind this plan.</p><a class="px-btn sm" href="${T.esc(yt)}" target="_blank" rel="noopener">Watch</a></div>` : '';
 return `<section class="px-sec hp-px"><div><div class="px-eyebrow">Who built this plan</div><h2>Praxeic: marketing that works for small businesses, and the AI employees that help run it.</h2><p>This plan comes from Read Your Customers’ Minds, the Praxeic marketing research plugin. It reads what your customers already say in public and turns it into words, posts and steps you can use this week.</p>
 <dl><div><dt>Marketing that starts with the customer</dt><dd>Every line in your plan is traced to a real quote, so you’re never guessing what to say.</dd></div><div><dt>AI employees for the daily work</dt><dd>Praxeic sets up AI employees that take repeat work off a small team’s plate.</dd></div></dl></div>
-<div class="hp-side"><div class="px-panel hp-card"><div class="px-eyebrow">Free to start</div><b>Your first AI employee, set up free</b><p>Tell Praxeic which repeat work fills your week, like posting, replies or keeping the tracker, and they’ll set up your first AI employee at no cost.</p>${go}</div>${card}</div></section>`;
+<div class="hp-side"><div class="px-panel hp-card"><div class="px-eyebrow">AI employees</div><b>A first AI employee, set up free</b><p>Praxeic can set up a first AI employee for repeat work like posting, replies or keeping the tracker. The first setup is free.</p>${go ? `<a class="px-btn sm" href="${T.esc(go)}">About AI employees ${T.ic('arrow')}</a>` : ''}</div>${card}</div></section>`;
 }
 }
 /** The focus report: thesis cover, ranked priorities with buyer evidence, right / stop / proof, Save as PDF. */
@@ -575,12 +563,12 @@ const r = this.report, pr = T.a(r && r.priorities).filter((p) => p && p.t);
 if (!pr.length) return this.empty('Your focus report', 'it: the few things that matter most, in order, each backed by what your customers said.');
 const t = r.thesis || {}, s = this.stats(), own = this.biz('ownerName'), plan = this.href('implementation-plan');
 const meta = [[s.buyer, 'customer quotes'], [s.comp, 'competitor quotes'], [s.rivals, 'competitors'], [s.v.length && `${s.match} of ${s.v.length}`, 'where you matched them']].filter((m) => m[0]);
-const li = (rows, ic) => T.a(rows).map((x) => `<li>${T.ic(ic)}<div><b>${T.esc(x[0])}</b>${T.esc(x[1])}</div></li>`).join('');
+const li = (rows, ic) => T.a(rows).map((x) => (Array.isArray(x) ? x : [x && x.t, x && x.d])).map((x) => `<li>${T.ic(ic)}<div><b>${T.esc(x[0])}</b>${T.esc(x[1])}</div></li>`).join('');
 const col = (rows, ic, h, p) => (T.a(rows).length ? `<div><div class="px-sec-hd"><div><h2 class="px-h2">${h}</h2><p>${p}</p></div></div><ul class="px-panel ir-list">${li(rows, ic)}</ul></div>` : '');
 return `${this.crumb(r.built ? 'Prepared ' + T.f(r.built, { month: 'short', day: 'numeric', year: 'numeric' }) : '')}
-<header class="ir-cover"><div class="px-eyebrow">Focus report · ${T.esc(this.biz('name'))}${own ? ' · for ' + T.esc(own) : ''}</div><h1 class="ir-h1">${T.marks(t.t || pr[0].t)}</h1>${t.lede ? `<p class="ir-lede">${T.esc(t.lede)}</p>` : ''}
+<header class="ir-cover"><div class="px-eyebrow">Focus report · ${T.esc(this.biz('name'))}${own ? ' · for ' + T.esc(own) : ''}</div><h1 class="ir-h1">${T.marks(t.t || pr[0].t)}</h1>${t.lede || t.d ? `<p class="ir-lede">${T.esc(t.lede || t.d)}</p>` : ''}
 <div class="ir-meta">${meta.map((m) => `<div><b>${m[0]}</b>${m[1]}</div>`).join('')}</div><div class="ir-act px-noprint"><a class="px-btn pri" href="${plan}">Go to your plan ${T.ic('arrow')}</a><button class="px-btn" type="button" data-print>${T.ic('print')}Save as PDF</button></div></header>
-<section class="px-sec"><div class="px-sec-hd"><div><h2 class="px-h2">Your ${pr.length} priorities</h2><p>Ranked by how much each one changes what you say first, and how strong the evidence is.</p></div></div>
+<section class="px-sec"><div class="px-sec-hd"><div><h2 class="px-h2">Your ${T.num(pr.length)} priorities</h2><p>Ranked by how much each one changes what you say first, and how strong the evidence is.</p></div></div>
 <ol class="px-panel ir-toc">${pr.map((p, i) => `<li><a href="#ir-${i + 1}"><span class="n">0${i + 1}</span><span><b>${T.esc(p.t)}</b><small>${T.esc(p.s)}</small></span><span class="ir-str" aria-label="Evidence ${+p.str || 0} of 5"><i>${[1, 2, 3, 4, 5].map((k) => `<span class="${k <= p.str ? 'on' : ''}"></span>`).join('')}</i>Evidence</span>${T.ic('arrow')}</a></li>`).join('')}</ol></section>
 ${pr.map((p, i) => this.item(p, i)).join('')}
 <section class="px-sec">${`<div class="ir-cols">${col(r.right, 'ok', 'Where you were right', 'Keep these. They match what customers say.')}${col(r.stop, 'bad', 'What to stop saying', 'Lines that point at the wrong problem.')}</div>`}${r.proof ? `<div class="px-note">${T.ic('info')}<span><b>Still needs proof:</b> ${T.esc(r.proof)}</span></div>` : ''}</section>
@@ -606,7 +594,7 @@ render() {
 const p = this.plan, ph = this.phases();
 if (!p.has()) return this.empty('Your implementation plan', 'it: phased steps you tick off, each linked to the page it uses.');
 this.filter = 'all';
-return `${this.crumb('Today is ' + T.long(this.today))}<header class="ip-hd"><div><h1 class="px-h1">Your implementation plan</h1><p class="px-q">${p.steps.length} steps in ${ph.length} ${ph.length > 1 ? 'phases' : 'phase'}, in the order your focus report puts them. Each step links to the post, script or page it needs. Tick it off when it’s done.</p></div>
+return `${this.crumb('Today is ' + T.long(this.today))}<header class="ip-hd"><div><h1 class="px-h1">Your implementation plan</h1><p class="px-q">${T.num(p.steps.length, 1)} steps in ${T.num(ph.length)} ${ph.length > 1 ? 'phases' : 'phase'}, in the order your focus report puts them. Each step links to the post, script or page it needs. Tick it off when it’s done.</p></div>
 <div class="px-panel ip-sum"><span class="px-ring" data-p="ring"><span><b class="px-n" data-p="pct"></b><small>done</small></span></span><div><div class="px-eyebrow" data-p="count"></div><b data-p="next"></b><a data-p="go" href="#">Do it now ${T.ic('arrow')}</a></div></div></header>
 <nav class="px-panel ip-rail" aria-label="Phases" data-p="rail"></nav><div class="ip-bar"><div class="px-seg" role="group" aria-label="Show steps">${['All', 'To do', 'Done'].map((l, i) => `<button type="button" data-v="${['all', 'todo', 'done'][i]}" aria-pressed="${!i}">${l}<span class="px-n" data-c="${i}"></span></button>`).join('')}</div><a class="px-btn sm" href="${this.href('implementation-report')}">Why this order: your focus report</a></div>
 ${ph.map((x, i) => `<section class="ip-ph" id="ip-${i + 1}"><div class="ip-ph-hd"><h2>${T.esc(x.t)}${x.goal ? ' · ' + T.esc(x.goal) : ''}</h2><span>${T.esc(x.d)}</span><span class="px-tag" data-tag="${i}"></span></div><div data-daily="${i}"></div>
@@ -650,6 +638,7 @@ this.paint(); this.doc.addEventListener('px-plan', () => this.paint());
 }
 /** Today's marketing: the active day's checklist and counters, the week strip, streak and totals. */
 class DailyView extends PlanView {
+static CHIP = { 'sm-scripts': 'Scripts', 'sm-tracker': 'Tracker', 'sm-places': 'Where to post', 'sm-group-posts': 'Group posts', 'sm-profile-posts': 'Profile posts' };
 get name() { return 'Daily marketing'; }
 render() {
 const d = this.daily;
@@ -673,7 +662,7 @@ const pv = this.q('[data-d=pv]'); pv.hidden = act; pv.textContent = this.sel > t
 this.set('[data-d=list]', d.items.map((i, k) => {
 const v = L.n(d.date, i), on = L.done(d.date, i);
 const cnt = i.max ? `<div class="dy-cnt"><span class="dy-step"><button type="button" data-n="-1" aria-label="One fewer"${dis}>−</button><input class="px-n" type="number" min="0" max="${i.max}" value="${v}" aria-label="${T.esc(i.t)} today"${dis}><button type="button" data-n="1" aria-label="One more"${dis}>+</button></span>${T.meter(T.pc(v, i.max))}<small>${T.esc(this.cap(i, v))}</small></div>` : '';
-return `<li><div class="dy-it${on ? ' done' : ''}" style="--i:${k}" data-id="${T.esc(i.id)}">${T.ck(i.t, on, !act)}<div><span class="px-eyebrow">${T.esc(i.k)}${i.w ? ' · ' + T.esc(i.w) : ''}</span><b>${T.esc(i.t)}</b>${cnt}</div><a class="px-chip" href="${this.href(i.a)}">${T.ic('link')}${T.esc(i.ref || (this.meta(i.a) || {}).title || 'Open')}</a></div></li>`;
+return `<li><div class="dy-it${on ? ' done' : ''}" style="--i:${k}" data-id="${T.esc(i.id)}">${T.ck(i.t, on, !act)}<div><span class="px-eyebrow">${T.esc(i.k)}${i.w ? ' · ' + T.esc(i.w) : ''}</span><b>${T.esc(i.t)}</b>${cnt}</div><a class="px-chip" href="${this.href(i.a)}">${T.ic('link')}${T.esc(i.ref || DailyView.CHIP[i.a] || 'Open')}</a></div></li>`;
 }).join(''));
 const lt = this.q('[data-d=later]'); lt.hidden = !d.later; lt.lastChild.textContent = d.later;
 this.head();
@@ -708,7 +697,6 @@ this.list();
 }
 const views = root.EmpathyMap && root.EmpathyMap.views;
 if (views) [['overview', HomeView], ['implementation-report', ReportView], ['implementation-plan', ImplementationPlanView], ['daily', DailyView]].forEach(([id, V]) => views.register(id, V));
-root.EmpathyPlan = { T, DayLog, DailyPlan, PlanView, HomeView, Scorecard, PraxeicSection, ReportView, ImplementationPlanView, DailyView };
 })(typeof window !== 'undefined' ? window : globalThis);
 ````
 
