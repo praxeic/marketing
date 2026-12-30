@@ -17,7 +17,7 @@ Tick a step by telling your AI it's done; the ticks live in `site/data/sm-strate
 - [ ] **3. Make connections: friend requests and follows, up to 100 a day** Send a friend request from your personal profile to everyone who comments, with the friend-request note. Stay at or under 100 a day.
 - [ ] **4. Post on your personal profile 1 to 2 times a day: solution, results and offer posts** Post on your profile 1 to 2 times a day: what the Monday note is solving this week, the results shops get, and your offers. Friends from the groups see them, and that is where offers go.
 - [ ] **5. Start 10 to 20 new Messenger conversations a day, only with people you have friended** Message friends who engaged, using the DM opener. Ask about their week, not your offer. Only people who accepted your friend request.
-- [ ] **6. In those conversations, find what they are dealing with, suggest a time to talk, and book the call yourself** Ask questions until they tell you what's hard right now. Then suggest a time to talk by phone, such as "Could we hop on a quick call Thursday at 2?", and put the call in your own calendar yourself.
+- [ ] **6. In those conversations, find what they are dealing with, suggest a time to talk, and book the call yourself** Use SPIN, one short question per message, waiting for each reply: Situation (how they track the week now), Pain (what's hard right now), Implication (what it costs if it keeps going), Need (what knowing every Monday would mean). Then suggest a time to talk by phone, such as "Could we hop on a quick call Thursday at 2?", and put the call in your own calendar yourself.
 - [ ] **7. After booking, send them your landing page video before the call** Once they book, send the pre-call message with your short video page on how the Monday note works, so the call is about their shop.
 
 ### The method, step by step
@@ -27,7 +27,7 @@ Tick a step by telling your AI it's done; the ticks live in `site/data/sm-strate
 3. **Make connections, up to 100 a day** On Facebook, send a friend request from your personal profile to everyone who comments, not an invite to a business page (business pages get almost no reach), and invite people to follow you. On other platforms, use the move in the table below.
 4. **Post on your personal profile 1 to 2 times a day** Solution posts (what you are working on and how it is solved), results posts (what it got) and offer posts (comment or message me). Lead with the solution, never the problem.
 5. **Start 10 to 20 new Messenger conversations a day** Only with people you have friended. Use the DM opener and ask about their week, not your offer.
-6. **In those conversations, book the call yourself** Ask questions until they tell you what's hard for them. Then suggest a specific time to talk by phone, such as asking if they could hop on a quick call Thursday at 2, and put it in your own calendar.
+6. **In those conversations, book the call yourself with SPIN** Ask the SPIN questions in D03, one message at a time: Situation, Pain, Implication, Need. Then suggest a specific time to talk by phone, such as asking if they could hop on a quick call Thursday at 2, and put it in your own calendar.
 7. **After booking, send your landing page video** Send the pre-call message so they watch your video page before the call, and the call is about them, not the pitch. Log every post and booked call on the Prospecting tracker.
 
 ### Move them to your audience, by platform
@@ -585,7 +585,7 @@ Which line would you read first?
 
 _What do you say in messages, from friend request to booked call?_
 
-**Main statement:** Four short messages take a coffee shop owner from a comment on your post to a friend request, a conversation that finds what is hard for them, a call time you suggest and book yourself, and a pre-call video so the call is about their shop.
+**Main statement:** Four short scripts take a coffee shop owner from a comment on your post to a friend request, a conversation, SPIN questions (Situation, Pain, Implication, Need) that end in a call time you suggest and book yourself, and a pre-call video so the call is about their shop.
 
 **The evidence:**
 
@@ -612,16 +612,32 @@ Hey {first name}, saw your comment about {what they said}.
 Curious, what's the hardest part of knowing whether the week paid you?
 ````
 
-### D03 · Suggest a time to talk
+### D03 · Ask SPIN questions, then suggest a time
 
-- Type: Booking reply
+- Type: Booking reply [inference]
 - Where: Messenger
+- Built from: bj-01 Q01, bj-05 Q04, bj-08 Q01
 
 ````
-That sounds like a lot to carry on your own, {first name}.
+Situation: Quick question, {first name}. How do you find out how the week went right now?
+Or: Who does the books at your shop, you or someone else?
+Or: When do you usually sit down with the numbers?
+(wait for their reply)
 
-It's exactly what I help shop owners sort out.
+Pain: What's the hardest part about that right now?
+Or: What usually catches you off guard when the numbers come in?
+(wait for their reply)
 
+Implication: If it keeps going like this through the slow months, what does that mean for your own pay?
+Or: What has it cost you so far, in hours or in savings?
+Or: How long can the shop keep covering the gap like that?
+(wait for their reply)
+
+Need: If you knew every Monday that the shop was healthy and could pay you, what would that change for you?
+Or: What would you do with your evenings if the books weren't on you?
+(wait for their reply)
+
+Close: That's exactly what I help shop owners sort out.
 Could we hop on a quick call Thursday at 2? 15 minutes, and we'll look at your last few weeks together.
 ````
 
@@ -644,7 +660,7 @@ That way our call is all about your shop.
 
 **Notes:**
 
-- Fill {first name} and {what they said} for each person. The booking link is from data/business.js. No sales page link was given, so D04 says you'll send it; add landingUrl on the Business page once landing.html is published.
+- Fill {first name} and {what they said} for each person. D03 asks the SPIN questions one message at a time, waiting for each reply, then suggests a time; when they say yes, put the call in your calendar yourself. No booking page or scheduling link. No sales page link was given, so D04 says you'll send it; add landingUrl on the Business page once landing.html is published.
 
 ## Posting calendar
 
