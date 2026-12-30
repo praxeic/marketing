@@ -99,13 +99,23 @@ node "empathy-map/<slug>/.tools/build-landing.mjs" "empathy-map/<slug>/site"
 ```
 It uses the local template/data with no dependencies or network and writes only a missing `landing.html`. Never pass `--force` unless the user explicitly approved a refresh and `landing.html.bak` already exists. Without Node, use the standalone skeleton in `method.md`; escape `&`, `<`, `>`, and `"` in filled values, preserve inline CSS and beat order, and keep zero scripts, external requests, and footer credit.
 
+### Build the Plan data
+
+After the research-backed copy and social kit are ready, use the exact contracts in `../marketing-research/data-format.md` to write missing `data/implementation-report.js`, `data/implementation-plan.js`, and `data/practice-customer.js`. Use saved research/assets only; never invent quotes, results, terms, or completed actions.
+
+- Report: five ranked priorities from the full research; full buyer quotes and exact refs, owner verdicts from `confirmation.owner`, competitor gaps from `ca-*`, offer direction from `bj-14`, and links to existing asset pages. Keep IDs out of prose.
+- Plan: three phases and about 18 one-time steps, each linked to an existing asset with a minutes estimate. Seed done dates only from recorded progress. Derive daily counters from `sm-strategy` Rhythm (up to 100 friend requests; 10–20 conversations, by hand).
+- Practice card: invented first name, research-grounded situation, one full cited quote, and exactly three verbatim owner-copy lines from the first group booster, conversation opener, and elevator pitch, each linked to its page.
+
+`/marketing-research` builds or refreshes only the report after enough research exists; it cannot make the kit-dependent plan or practice card. `/marketing` creates all missing files; refresh existing files only on explicit request and after saving `.bak`. `/practice-customer` reuses the saved persona. Run `node --check` on every new file and verify its quotes, page links, copy-line sources, and completed dates (or make these checks manually if Node is unavailable).
+
 ## Step 5: Report to the user
 
 End with a concise, plain report listing:
 
-1. **Built:** every file created in this run (`data/marketing.js`, `data/of-*.js`, `data/mc-*.js`, `data/em-*.js`, `data/sm-*.js`, matching mirrors, and `landing.html`).
+1. **Built:** every file created in this run (`data/marketing.js`, `data/of-*.js`, `data/mc-*.js`, `data/em-*.js`, `data/sm-*.js`, the optional Plan data files, matching mirrors, and `landing.html`).
 2. **Skipped (preserved untouched):** every existing file you did not overwrite, plus any corrupt files reported untouched.
-3. **Where to open:** `empathy-map/<slug>/site/index.html` (browse the seven areas), `OFFER.md`, `MARKETING-COPY.md`, `EMAIL.md`, and `site/landing.html` (standalone sales page).
+3. **Where to open:** `empathy-map/<slug>/site/index.html` (Plan, the customer practice card, and the page library), `site/implementation-report.html`, `site/implementation-plan.html`, `site/daily.html`, `OFFER.md`, `MARKETING-COPY.md`, `EMAIL.md`, and `site/landing.html` (standalone sales page).
 4. **Business details:** which details the sales page and copy used from `data/business.js`, and which the owner skipped (the copy reads without them).
 5. **Confirm before publishing:** list every `[Confirm before publishing: ...]` suggestion you wrote (trial, setup, contract, timeframe, guarantee, and similar terms) and ask the user to confirm, change, or remove each one before publishing.
 6. **Social Media:** the places checked (and any blocked searches), any placeholder still to replace (none when `data/business.js` is saved), and that the user can say when a cover-timeline step is done, report what was posted or skipped and its results, or ask for more posts or next month's calendar.

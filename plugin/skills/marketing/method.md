@@ -49,6 +49,10 @@ EmpathyMap.marketing({
 - **Transformation-first headlines:** lead with who the customer becomes or what changes in their life/work, never a feature list.
 - **Tailor every page:** anchor every sentence in this specific business's industry, audience, and offer — never generic marketing boilerplate.
 
+## Plan, focus report, and practice card
+
+Follow `../marketing-research/data-format.md`: five research-ranked priorities (full quote, saved owner verdict, competitor gap, USP, asset links); three phases of linked steps (recorded done dates; counters from strategy Rhythm); and a cited synthetic persona with three exact copy lines. Research writes only the complete-research report; `/marketing` writes all missing files after the kit; `/practice-customer` reuses the persona.
+
 ### Quick reference: research pages that feed `/marketing`
 
 | ID | Research page | What it supplies |

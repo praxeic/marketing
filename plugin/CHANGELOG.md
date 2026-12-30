@@ -2,7 +2,7 @@
 
 ## 0.10.0 — 2026-12-30
 
-- **Research site redesign.** A guided plan home, a focus report, an implementation plan you tick off, and a daily marketing page. (In progress.)
+- **Research site redesign.** The skills generate the focus report from verified research, a three-phase implementation plan from the generated marketing kit, and a research-grounded customer practice card. The validator checks cited quotes, page links, copy-line provenance, and existing no-invented-promise rules; `/practice-customer` can reuse the saved persona.
 
 ## 0.9.1 — 2026-12-30
 
