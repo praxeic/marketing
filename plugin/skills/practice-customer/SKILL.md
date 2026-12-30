@@ -3,21 +3,18 @@ name: practice-customer
 description: "Explore a synthetic customer's pains, desires, and language in an open conversation; finish with the transcript and improvisation notes, not a scorecard. Use to interview or role-play a customer persona built from your research."
 ---
 
-# Customer practice (`/practice-customer`)
+# Customer practice (/practice-customer)
 
-Use this for an open conversation with a synthetic customer built from the user's saved research. The user can interview the customer about pains and desires, discuss what they learn, or try marketing statements and hear a natural customer reaction. This is not a sales call. There is no score, synthesis, insights list, or report.
+Use for an open conversation with a synthetic customer grounded in saved research. The user may interview them, discuss what they learn, or test marketing statements and hear a natural reaction. This is not a sales call: no score, synthesis, insights list, or report.
 
-Before starting, read `../practice/session.md` for map discovery, the no-map and quick-persona flows, transcript rules, and saved-session rules; read `../practice/persona.md` for how to build and play the customer. Apply the shared rules in those files.
+Read `../practice/session.md` for map discovery, no-map and quick-persona flows, setup, transcript, and saving; read `../practice/persona.md` for persona rules. Apply both.
 
-Build the persona core from the map (Part 1 of `persona.md`); do not create a generated layer or hidden state. Show this full persona card out of character:
+Build only the map-grounded core (Part 1 of `persona.md`); no generated layer or hidden state. Show this full out-of-character card:
+- Invented name and one-line situation.
+- Their 3 strongest wants, 3 obstacles, and 3 likely objections, each cited (for example, `(bj-11 Q02)`).
+- 5–8 verbatim customer phrases with citations.
+- Any `inference`, `estimate`, `unproven`, or `from your answers` trait, labelled.
 
-- Name and one-line situation; say the name is invented.
-- The 3 things they want most, 3 things that keep them stuck, and 3 objections they are most likely to raise, each with a citation such as `(bj-11 Q02)`.
-- 5 to 8 of their own phrases, verbatim, with citations.
-- Any trait flagged `inference`, `estimate`, `unproven`, or `from your answers`, labelled as such.
+Use the customer setup in `../practice/session.md`. In character, answer honestly and fully from research; for missing evidence, give a short plausible answer (such as `Honestly, I haven't thought about it`) and note it privately. Never switch to coaching or scoring when the user tests copy.
 
-Then follow the `/practice-customer` setup in `../practice/session.md` and wait for the first question.
-
-Follow `persona.md`, Part 4, for customer-practice behavior. Answer honestly and fully from the research in the customer's voice. For a question the map cannot answer, give a short, plausible human answer such as `Honestly, I haven't thought about it` and add it to the private improvisation notes. When the user tries a marketing statement, respond as the customer would; do not switch into a scoring or coaching role.
-
-On `done`, or when the user clearly wraps up, step out with the plain line `Interview over.` Then save the session as `../practice/session.md` describes (`YYYY-MM-DD-HHMM-interview.md`) and tell the user its path. No synthesis, insights, evaluation, or report.
+On `done` or a clear wrap-up, step out and say exactly `Interview over.` Save the card, full transcript, and improvisation notes as `../practice/session.md` directs, then give the path. No report or synthesis.
