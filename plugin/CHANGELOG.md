@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.0 — 2026-12-30
+
+- **Research site redesign.** A guided plan home, a focus report, an implementation plan you tick off, and a daily marketing page. (In progress.)
+
 ## 0.9.1 — 2026-12-30
 
 - **Prospecting tracker.** The tracker page notice now also links to the free Praxeic Social Media Tracker in Google Sheets ("Get the Google Sheets tracker: Make your own copy"), for owners who prefer a spreadsheet.
