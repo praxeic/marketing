@@ -2822,16 +2822,18 @@ class PostChecks {
  */
 class HeadlineRule {
   static MAX_WORDS = 16;
-  static CARDINAL = '\\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|hundred|dozen';
+  static CARDINAL = '\\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|dozen';
   static PRIORITIES = new RegExp(`\\b(?:${HeadlineRule.CARDINAL})(?:[- ](?:${HeadlineRule.CARDINAL}))?\\s+(?:\\w+\\s+)?priorities\\b`, 'i');
 
-  /** Items in the text after a colon: comma/semicolon segments, plus a short "x and y" tail counted as two. */
+  /** Items in the text after a colon: comma/semicolon segments, each short "x and y" segment counted as two. */
   static listItems(suffix) {
     const segments = suffix.split(/\s*[;,]\s*/).map((part) => part.trim()).filter(Boolean);
     if (segments.length < 2) return segments.length;
-    const tail = segments[segments.length - 1].replace(/^(?:and|or)\s+/i, '').split(/\s+(?:and|or)\s+/i);
-    const shortPair = tail.length === 2 && tail.every((part) => part.split(/\s+/).length <= 2);
-    return segments.length + (shortPair ? 1 : 0);
+    const shortPair = (segment) => {
+      const parts = segment.replace(/^(?:and|or)\s+/i, '').split(/\s+(?:and|or)\s+/i);
+      return parts.length === 2 && parts.every((part) => part.split(/\s+/).length <= 2);
+    };
+    return segments.reduce((count, segment) => count + (shortPair(segment) ? 2 : 1), 0);
   }
 
   static problems(text) {
@@ -2856,6 +2858,10 @@ class HeadlineRule {
       ['Owners see the problem: when staff call out, managers stay late and miss dinner.', false, 'a colon followed by a normal clause passes'],
       ['Eleven priorities guide owners to keep their business open.', true, '"Eleven priorities" fails'],
       ['Owners have 12 ranked priorities for the season.', true, '"12 ranked priorities" fails'],
+      ['Sixty priorities can bury a small shop owner in busywork.', true, '"Sixty priorities" fails'],
+      ['Ninety-nine priorities can bury a small shop owner in busywork.', true, '"Ninety-nine priorities" fails'],
+      ['Owners want three things: faster service and fewer mistakes, lower costs.', true, 'a list with its "and" pair first fails'],
+      ['Owners want three things: faster service and fewer mistakes; lower costs.', true, 'the same list with a semicolon fails'],
       ['Plumbers lose weekend jobs because nobody answers the phone after five on busy Fridays and holidays.', false, 'a 16-word line passes the tolerance'],
       ['Plumbers lose weekend jobs because nobody answers the phone after five on Fridays and holidays, every week.', true, 'a 17-word line fails']
     ];
