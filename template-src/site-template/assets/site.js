@@ -1253,7 +1253,7 @@ ${meta ? `<p class="sp-meta">${meta}</p>` : ''}<div class="sp-txt" id="t-${id}">
     ck(l) { return `<button class="px-ck" type="button" role="checkbox" aria-checked="false" aria-label="${Html.esc(l)}"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></button>`; }
     chip(p, l) { return p ? `<a class="px-chip" href="${p.file}">${Html.icon('open')}${l || p.title}</a> ` : ''; }
     on(x) { return x.id in this.over ? Boolean(this.over[x.id]) : x.s.done === true; }
-    val(v) { return typeof v === 'string' || typeof v === 'number' ? String(v).trim() : ''; }
+    val(v) { return typeof v === 'string' || Number.isFinite(v) ? String(v).trim() : ''; }
     // A rhythm line's tick key: a hash of its text, so ticks stay on their line when lines move.
     hash(t) { let h = 5381; for (const c of t) h = h * 33 ^ c.codePointAt(0); return `h${(h >>> 0).toString(36)}`; }
 
@@ -1263,7 +1263,7 @@ ${meta ? `<p class="sp-meta">${meta}</p>` : ''}<div class="sp-txt" id="t-${id}">
       const cols = T && Html.arr(T.columns), notes = Html.arr(D.notes).filter((x) => String(x || '').trim()).map((x) => /^([^:.;]{3,40}):\s+([\s\S]+)$/.exec(x) || [0, '', x]);
       const ideas = Html.arr(D.explore).map((x) => (Html.obj(x) ? x.text : x)).filter((x) => String(x || '').trim()), one = ideas[1] ? 'Ideas' : 'Idea';
       return `${L.crumb(id)}<header class="ip-hd sg-hd"><div><h1 class="px-h1">${E(L.meta(id).title)}</h1><p class="px-q">${E(L.meta(id).question)}</p><p class="sg-lead">Go where your audience already is, help them for free, and move the people who engage into real conversations.</p>${f ? `<details class="px-src sg-more"><summary>Read the full strategy</summary><p>${t.inline(f)}</p><p><span class="px-tag plain">The method, not evidence</span></p></details>` : ''}</div>${a ? '<div class="px-panel ip-sum" data-sg></div>' : ''}</header>
-${a ? this.sec('path', 'From group to booked call', `<span class="sg-w">${w}</span> step${a > 1 ? 's' : ''}, with the number to aim for at each one.`, '', `<ol class="px-panel sg-path" style="grid-template-columns:repeat(${a},1fr)">${S.map((x, i) => {
+${a ? this.sec('path', 'From group to booked call', `<span class="sg-w">${w}</span> step${a > 1 ? 's' : ''}, with the number to aim for where there is one.`, '', `<ol class="px-panel sg-path" style="grid-template-columns:repeat(${a},1fr)">${S.map((x, i) => {
         let e = i; while (S[e + 1] && S[e + 1].c[3] === x.c[3]) e += 1;
         return `${i && S[i - 1].c[3] === x.c[3] ? '' : `<li class="sg-l px-eyebrow${i ? ' r' : ''}" style="grid-column:${i + 1}/${e + 2}">${['Set up', 'Every day', 'When they’re ready'][x.c[3]]}</li>`}<li style="grid-area:2/${i + 1}"><a href="#${x.a}"><i>${i + 1}</i><strong>${E(x.c[0] || x.t)}</strong>${x.k}${x.u ? `<small>${x.u}</small>` : ''}</a></li>`;
       }).join('')}</ol>`) : ''}
@@ -2062,7 +2062,7 @@ ${this.bodyFlow(data)}
     static resolvePageId(rawPageId) { return EmpathySite.LEGACY_PAGE_IDS[rawPageId] || rawPageId; }
 
     static storage() {
-      try { return root.localStorage ? new SiteStorage(root.localStorage, root.location) : null; } catch (e) { return null; }
+      try { return root.localStorage && root.location && root.location.pathname ? new SiteStorage(root.localStorage, root.location) : null; } catch (e) { return null; }
     }
 
     constructor(store, doc) {
