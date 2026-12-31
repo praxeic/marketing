@@ -11,36 +11,42 @@ EmpathyMap.page({
       {
         "id": "S1",
         "text": "Join the 3 places on Where to post. Read each group's rules first, and spend the first few days answering questions in the comments.",
+        "key": "3",
         "done": true,
         "doneOn": "2026-12-29"
       },
       {
         "id": "S2",
         "text": "Post 1 time per day in each Active posting group: a booster today, its value post tomorrow. Reply to every comment within the hour.",
+        "key": "1",
         "done": false,
         "doneOn": ""
       },
       {
         "id": "S3",
         "text": "Send a friend request from your personal profile to everyone who comments, with the friend-request note. Stay at or under 100 a day.",
+        "key": "up to 100",
         "done": false,
         "doneOn": ""
       },
       {
         "id": "S4",
         "text": "Post on your profile 1 to 2 times a day: what the Monday note is solving this week, the results shops get, and your offers. Friends from the groups see them, and that is where offers go.",
+        "key": "1–2",
         "done": false,
         "doneOn": ""
       },
       {
         "id": "S5",
         "text": "Message friends who engaged, using the DM opener. Ask about their week, not your offer. Only people who accepted your friend request.",
+        "key": "10–20",
         "done": false,
         "doneOn": ""
       },
       {
         "id": "S6",
         "text": "Use SPIN, one short question per message, waiting for each reply: Situation (how they track the week now), Pain (what's hard right now), Implication (what it costs if it keeps going), Need (what knowing every Monday would mean). Then suggest a time to talk by phone, such as \"Could we hop on a quick call Thursday at 2?\", and put the call in your own calendar yourself.",
+        "key": "15 min",
         "done": false,
         "doneOn": ""
       },

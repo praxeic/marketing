@@ -90,7 +90,8 @@
       this.full = !!this.constructor.full; this.wide = !!this.constructor.wide;
       this.c = ctx; this.store = ctx.store; this.plan = ctx.plan; this.doc = ctx.doc; this.win = ctx.doc.defaultView || root;
       this.today = ctx.kit.Day ? ctx.kit.Day.at(this.get('implementation-plan')) : T.iso(new Date());
-      let ls; try { ls = this.win.localStorage; } catch (e) { ls = null; }
+      // This site's own localStorage keys (site.js SiteStorage); null when storage is blocked.
+      const ls = ctx.kit.EmpathySite && ctx.kit.EmpathySite.storage();
       this.log = new DayLog(ls || { getItem: () => null, setItem: () => {} }, this.doc);
       const ip = this.get('implementation-plan');
       this.daily = new DailyPlan(this.get('sm-calendar'), this.get('sm-strategy'), ip && ip.daily && ip.daily.counters, this.today);

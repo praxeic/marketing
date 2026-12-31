@@ -400,6 +400,11 @@ constructor() { this.views = {}; }
 register(pageId, ViewClass) { if (pageId && typeof ViewClass === 'function') this.views[String(pageId)] = ViewClass; }
 get(pageId) { return this.views[String(pageId)] || null; }
 }
+class SiteStorage {
+constructor(s, loc) { this.s = s; this.at = String(loc && loc.pathname || '').replace(/[^/]*$/, ''); }
+getItem(k) { return this.s.getItem(`${k}@${this.at}`); }
+setItem(k, v) { this.s.setItem(`${k}@${this.at}`, v); }
+}
 class PlanState {
 static KEY = 'px-plan';
 constructor(data, storage) {
@@ -998,7 +1003,7 @@ set(k, v) { try { this.s.setItem(k, JSON.stringify(v)); } catch (e) { /* private
 class KeyNumber {
 static RE = /(up to |under )?(?<!\bat )\b(\d+)(?:\s?(?:to|–|-(?=\d))\s?(\d+)\b|-(min|sec)\w*)?(?![\d:]|\s?[ap]\.?m\b)|\b(one|two)\b(?= (?:\w+ ){0,2}?(?:a|per|each|every) day\b)|^daily\b/i;
 constructor(t) {
-const m = this.m = /\d\s?\+\s?\d/.test(t) ? null : KeyNumber.RE.exec(t);
+const m = /\d\s?\+\s?\d/.test(t) ? null : KeyNumber.RE.exec(t);
 this.html = m ? `<span class="sg-num">${m[1] && m[2] ? `<em>${m[1].trim()}</em>` : ''}${m[5] ? (/one/i.test(m[5]) ? 1 : 2) : m[2] ? m[2] + (m[3] ? '–' + m[3] : m[4] ? ` ${m[4]}` : '') : 'Daily'}</span>` : '';
 this.rest = m && !m.index ? t.slice(m[0].length).trim() : t;
 }
@@ -1021,25 +1026,27 @@ const it = Html.arr((l.find((x) => /rhythm/i.test(x.heading)) || l[0] || {}).ite
 Object.assign(this, { r, d, L: r.layout, over: {}, day: {}, T: b.find((x) => x.type === 'table' && Html.arr(x.rows).length), A: it.filter((x) => /\bahead\b|before you start/i.test(x)) });
 this.R = it.filter((x) => !this.A.includes(x));
 this.S = Html.arr(d.plan && d.plan.steps).filter(Html.obj).map((s, i) => {
-const p = SOCIAL.plan.find((x) => x[0] === s.id) || [], c = SocialStrategyPage.M[s.id] || ['', '', '', +!!i];
-return { s, c, t: p[1] || `Step ${i + 1}`, p: this.L.meta(p[2]), k: new KeyNumber(r.text.strip(s.text)), a: `step-${Html.slug(s.id || i + 1)}` };
+const p = SOCIAL.plan.find((x) => x[0] === s.id) || [], c = SocialStrategyPage.M[s.id] || ['', '', '', +!!i], k = this.val(s.key);
+return { s, c, t: p[1] || `Step ${i + 1}`, p: this.L.meta(p[2]), k: k && `<span class="sg-num">${Html.esc(k).replace(/^(\D+?)\s+(?=\d)/, '<em>$1</em>')}</span>`, u: k && Html.esc(this.val(s.unit) || c[1]), id: this.val(s.id) || `#${i + 1}`, a: `step-${Html.slug(s.id || i + 1)}` };
 });
 }
 sec(id, h, sub, side, body) { return `<section class="px-sec" aria-labelledby="sg-${id}">${Html.hd(h, sub, side, `sg-${id}`)}${body}</section>`; }
 ck(l) { return `<button class="px-ck" type="button" role="checkbox" aria-checked="false" aria-label="${Html.esc(l)}"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></button>`; }
 chip(p, l) { return p ? `<a class="px-chip" href="${p.file}">${Html.icon('open')}${l || p.title}</a> ` : ''; }
-on(x) { return x.s.id in this.over ? Boolean(this.over[x.s.id]) : x.s.done === true; }
+on(x) { return x.id in this.over ? Boolean(this.over[x.id]) : x.s.done === true; }
+val(v) { return typeof v === 'string' || Number.isFinite(v) ? String(v).trim() : ''; }
+hash(t) { let h = 5381; for (const c of t) h = h * 33 ^ c.codePointAt(0); return `h${(h >>> 0).toString(36)}`; }
 render(id) {
 const E = Html.esc, L = this.L, t = this.r.text, D = this.d, s = D.statement, f = String(Html.obj(s) ? s.text || '' : s || '').trim(), S = this.S, a = S.length, T = this.T, R = this.R, w = ',one,two,three,four,five,six,seven,eight,nine,ten'.split(',')[a] || a;
 const cols = T && Html.arr(T.columns), notes = Html.arr(D.notes).filter((x) => String(x || '').trim()).map((x) => /^([^:.;]{3,40}):\s+([\s\S]+)$/.exec(x) || [0, '', x]);
 const ideas = Html.arr(D.explore).map((x) => (Html.obj(x) ? x.text : x)).filter((x) => String(x || '').trim()), one = ideas[1] ? 'Ideas' : 'Idea';
 return `${L.crumb(id)}<header class="ip-hd sg-hd"><div><h1 class="px-h1">${E(L.meta(id).title)}</h1><p class="px-q">${E(L.meta(id).question)}</p><p class="sg-lead">Go where your audience already is, help them for free, and move the people who engage into real conversations.</p>${f ? `<details class="px-src sg-more"><summary>Read the full strategy</summary><p>${t.inline(f)}</p><p><span class="px-tag plain">The method, not evidence</span></p></details>` : ''}</div>${a ? '<div class="px-panel ip-sum" data-sg></div>' : ''}</header>
-${a ? this.sec('path', 'From group to booked call', `<span class="sg-w">${w}</span> step${a > 1 ? 's' : ''}, with the number to aim for at each one.`, '', `<ol class="px-panel sg-path" style="grid-template-columns:repeat(${a},1fr)">${S.map((x, i) => {
+${a ? this.sec('path', 'From group to booked call', `<span class="sg-w">${w}</span> step${a > 1 ? 's' : ''}, with the number to aim for where there is one.`, '', `<ol class="px-panel sg-path" style="grid-template-columns:repeat(${a},1fr)">${S.map((x, i) => {
 let e = i; while (S[e + 1] && S[e + 1].c[3] === x.c[3]) e += 1;
-return `${i && S[i - 1].c[3] === x.c[3] ? '' : `<li class="sg-l px-eyebrow${i ? ' r' : ''}" style="grid-column:${i + 1}/${e + 2}">${['Set up', 'Every day', 'When they’re ready'][x.c[3]]}</li>`}<li style="grid-area:2/${i + 1}"><a href="#${x.a}"><i>${i + 1}</i><strong>${E(x.c[0] || x.t)}</strong>${x.k.html}<small>${x.c[1]}</small></a></li>`;
+return `${i && S[i - 1].c[3] === x.c[3] ? '' : `<li class="sg-l px-eyebrow${i ? ' r' : ''}" style="grid-column:${i + 1}/${e + 2}">${['Set up', 'Every day', 'When they’re ready'][x.c[3]]}</li>`}<li style="grid-area:2/${i + 1}"><a href="#${x.a}"><i>${i + 1}</i><strong>${E(x.c[0] || x.t)}</strong>${x.k}${x.u ? `<small>${x.u}</small>` : ''}</a></li>`;
 }).join('')}</ol>`) : ''}
-${R.length + this.A.length ? this.sec('day', 'Your daily rhythm', 'Work through these today. The ticks clear every morning.', R.length ? '<span class="px-tag plain px-n" data-sg-dn></span>' : '', `${R.length ? `<ul class="px-panel sg-day">${R.map((x, i) => { const k = new KeyNumber(x); return `<li data-i="${i}">${this.ck(x)}${k.html || '<span></span>'}<span>${t.inline(k.rest)}</span></li>`; }).join('')}</ul>` : ''}${this.A.map((x) => `<div class="dy-later sg-ahead"><svg class="px-ic" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg><span>${t.inline(x)}</span><a class="px-btn sm" href="${L.href('daily')}">Open today’s list</a></div>`).join('')}`) : ''}
-${a ? this.sec('steps', a > 1 ? `The ${w} steps` : 'The step', 'Tick one off when it’s up and running, or tell your AI and it ticks it for you.', '<span class="px-tag plain px-n" data-sg-c></span>', `<ol class="px-panel ip-steps">${S.map((x, i) => `<li><div class="ip-st sg-st" id="${x.a}">${this.ck(x.t)}<div><b>${i + 1}. ${E(x.t)}</b>${x.c[2] ? `<p>${x.c[2]}</p>` : ''}${x.s.text ? `<details class="px-src sg-more"><summary>How to do it</summary><p>${t.inline(x.s.text).replace(/https?:\/\/[^\s<]*[\w/]/g, (u) => `<a href="${u}"${Html.EXT}>${u}</a>`)}</p></details>` : ''}</div><div class="c">${this.chip(x.p)}${x.s.id === 'S7' ? this.chip(L.meta('mc-landing'), 'Your sales page') : ''}</div>${x.k.m ? `<span class="t">${x.k.html}${x.c[1]}</span>` : ''}</div></li>`).join('')}</ol>`) : ''}
+${R.length + this.A.length ? this.sec('day', 'Your daily rhythm', 'Work through these today. The ticks clear every morning.', R.length ? '<span class="px-tag plain px-n" data-sg-dn></span>' : '', `${R.length ? `<ul class="px-panel sg-day">${R.map((x) => { const k = new KeyNumber(x); return `<li data-k="${this.hash(x)}">${this.ck(x)}${k.html || '<span></span>'}<span>${t.inline(k.rest)}</span></li>`; }).join('')}</ul>` : ''}${this.A.map((x) => `<div class="dy-later sg-ahead"><svg class="px-ic" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg><span>${t.inline(x)}</span><a class="px-btn sm" href="${L.href('daily')}">Open today’s list</a></div>`).join('')}`) : ''}
+${a ? this.sec('steps', a > 1 ? `The ${w} steps` : 'The step', 'Tick one off when it’s up and running, or tell your AI and it ticks it for you.', '<span class="px-tag plain px-n" data-sg-c></span>', `<ol class="px-panel ip-steps">${S.map((x, i) => `<li><div class="ip-st sg-st" id="${x.a}">${this.ck(x.t)}<div><b>${i + 1}. ${E(x.t)}</b>${x.c[2] ? `<p>${x.c[2]}</p>` : ''}${x.s.text ? `<details class="px-src sg-more"><summary>How to do it</summary><p>${t.inline(x.s.text).replace(/https?:\/\/[^\s<]*[\w/]/g, (u) => `<a href="${u}"${Html.EXT}>${u}</a>`)}</p></details>` : ''}</div><div class="c">${this.chip(x.p)}${x.s.id === 'S7' ? this.chip(L.meta('mc-landing'), 'Your sales page') : ''}</div>${x.k ? `<span class="t">${x.k}${x.u}</span>` : ''}</div></li>`).join('')}</ol>`) : ''}
 ${T ? this.sec('plat', 'Per-platform plan', 'Same method everywhere. What changes is where they gather and how you reach out.', '', `<div class="px-panel"><table class="sg-tb"><thead><tr>${cols.map((x) => `<th class="px-eyebrow">${E(x)}</th>`).join('')}</tr></thead><tbody>${T.rows.filter(Array.isArray).map((r) => `<tr><th>${t.inline(r[0])}</th>${r.slice(1).map((x, i) => `<td data-l="${E(cols[i + 1] || '')}">${this.r.blocks.cell(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`) : ''}
 ${this.sec('rules', 'Rules to keep', 'These protect your accounts and your welcome in each group.', '', `<ul class="px-note sg-rules">${[...SocialStrategyPage.RULES, ...notes.map((m) => [m[1], m[1] ? m[2][0].toUpperCase() + m[2].slice(1) : m[2]])].map((r, i) => `<li><svg class="px-ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="${i < 2 ? 'M6 6l12 12' : 'M8 12.5l2.7 2.7L16 9.5'}"/></svg><span><b>${E(r[0])}</b>${t.inline(r[1])}</span></li>`).join('')}</ul>`)}
 ${ideas.length ? `<div class="px-sec px-panel sg-idea"><span class="px-tag warn">${one} worth testing: not proven yet</span>${ideas.map((x) => `<p>${t.inline(x)}</p>`).join('')}</div>` : ''}${L.done(id)}`;
@@ -1056,10 +1063,10 @@ click(e) {
 const b = e.target.closest('.sg-st .px-ck'), li = e.target.closest('.sg-day li'), d = this.today();
 if (b) {
 const x = this.S[[...this.app.querySelectorAll('.sg-st .px-ck')].indexOf(b)], v = !this.on(x);
-if (v === (x.s.done === true)) delete this.over[x.s.id]; else this.over[x.s.id] = v;
+if (v === (x.s.done === true)) delete this.over[x.id]; else this.over[x.id] = v;
 this.store.set('px-sg', this.over);
 if (v) this.ui.say(`Done · ${this.S.filter((y) => this.on(y)).length}/${this.S.length} steps`);
-} else if (li) { d[li.dataset.i] = !d[li.dataset.i]; this.store.set('px-sg-day', d); } else return;
+} else if (li) { d[li.dataset.k] = !d[li.dataset.k]; this.store.set('px-sg-day', d); } else return;
 this.paint();
 }
 paint() {
@@ -1067,7 +1074,7 @@ const S = this.S, a = S.length, on = S.map((x) => this.on(x)), n = on.filter(Boo
 let k = 0;
 q('.sg-st', (el, i) => { el.className = `ip-st sg-st${on[i] ? ' done' : ''}${i === x ? ' next' : ''}`; el.firstChild.setAttribute('aria-checked', on[i]); });
 q('.sg-path a', (el, i) => el.classList.toggle('done', on[i]));
-q('.sg-day li', (el) => { const o = Boolean(d[el.dataset.i]); k += o; el.classList.toggle('done', o); el.firstChild.setAttribute('aria-checked', o); });
+q('.sg-day li', (el) => { const o = Boolean(d[el.dataset.k]); k += o; el.classList.toggle('done', o); el.firstChild.setAttribute('aria-checked', o); });
 set('[data-sg-c]', `${n} of ${a} done`); set('[data-sg-dn]', `${k} of ${this.R.length} today`);
 set('[data-sg]', `<span class="px-ring" style="--rp:${(n / a) * 100}"><span><b class="px-n">${n}/${a}</b><small>steps done</small></span></span><div><div class="px-eyebrow">${x < 0 ? 'All set up' : `${n ? 'Next, step' : 'Start with step'} ${x + 1}`}</div><b>${x < 0 ? 'Every step is done. Keep the daily rhythm going.' : Html.esc(S[x].t)}</b>${x < 0 ? '' : `<a href="#${S[x].a}">Go to the step ${Html.icon('arrow')}</a>`}</div>`);
 }
@@ -1752,7 +1759,7 @@ class EmpathySite {
 static LEGACY_PAGE_IDS = Object.freeze({ 'email-drip': 'em-drip', 'email-broadcast': 'em-broadcasts', 'mc-emails': 'em-drip' });
 static resolvePageId(rawPageId) { return EmpathySite.LEGACY_PAGE_IDS[rawPageId] || rawPageId; }
 static storage() {
-try { return root.localStorage || null; } catch (e) { return null; }
+try { return root.localStorage && root.location && root.location.pathname ? new SiteStorage(root.localStorage, root.location) : null; } catch (e) { return null; }
 }
 constructor(store, doc) {
 this.store = store;
