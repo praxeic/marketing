@@ -2825,13 +2825,13 @@ class HeadlineRule {
   static CARDINAL = '\\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|dozen';
   static PRIORITIES = new RegExp(`\\b(?:${HeadlineRule.CARDINAL})(?:[- ](?:${HeadlineRule.CARDINAL}))?\\s+(?:\\w+\\s+)?priorities\\b`, 'i');
 
-  // A segment opening with one of these is a contrast or qualifier on the claim, not another list item.
+  // A segment opening with one of these is a contrast or qualifier on the claim ("x and y, not z"), so its short pair is not split.
   static QUALIFIER = /^(?:not|but|yet|especially|even|unless|when|if|because|while|without|except|rather|so)\b/i;
 
-  /** Items in the text after a colon: comma/semicolon segments (qualifiers skipped), each short "x and y" segment counted as two. */
+  /** Items after a colon: every comma/semicolon segment counts; a short "x and y" counts as two unless another segment is a qualifier. */
   static listItems(suffix) {
-    const segments = suffix.split(/\s*[;,]\s*/).map((part) => part.trim()).filter((part) => part && !HeadlineRule.QUALIFIER.test(part));
-    if (segments.length < 2) return segments.length;
+    const segments = suffix.split(/\s*[;,]\s*/).map((part) => part.trim()).filter(Boolean);
+    if (segments.length !== 2 || segments.some((part) => HeadlineRule.QUALIFIER.test(part))) return segments.length;
     const shortPair = (segment) => {
       const parts = segment.replace(/^(?:and|or)\s+/i, '').split(/\s+(?:and|or)\s+/i);
       return parts.length === 2 && parts.every((part) => part.split(/\s+/).length <= 2);
@@ -2867,6 +2867,8 @@ class HeadlineRule {
       ['Owners want three things: faster service and fewer mistakes; lower costs.', true, 'the same list with a semicolon fails'],
       ['The hard part: owners and staff, not software.', false, 'a pair with a "not" contrast passes'],
       ['What matters: speed and trust, especially when cash is tight.', false, 'a pair with an "especially" qualifier passes'],
+      ['Clinics lose patients: long waits, rushed visits, especially poor follow-up.', true, 'a 3-item list ending in a qualifier word fails'],
+      ['Homeowners stop calling electricians: delayed quotes, high fees, not enough weekend availability.', true, 'a 3-item list ending in "not" fails'],
       ['Plumbers lose weekend jobs because nobody answers the phone after five on busy Fridays and holidays.', false, 'a 16-word line passes the tolerance'],
       ['Plumbers lose weekend jobs because nobody answers the phone after five on Fridays and holidays, every week.', true, 'a 17-word line fails']
     ];
