@@ -13,7 +13,7 @@ The site shows the 7-step appointment-booking cover timeline. `plan.steps`: `{ "
 The 7 steps, in this order (the site prints each title; `text` says how for this audience and platforms):
 
 1. **Join groups that have your audience** (groups, forums, subreddits, communities). Read each one's rules first.
-2. **Post in each group daily: value and booster posts.** Value asks nothing; never pitch in groups (offers are usually banned). A booster is a polarizing true/false or one-word question from audience myths/beliefs (`bj-09`, `bj-11`, `bj-12`, `ca-03`), phrased to invite correction; comment debate helps the next value post reach engagers. Group posts may open with audience pains/desires (`bj-03`–`bj-08`, `bj-13`); only here use pain hooks.
+2. **Post 1 time per day in each Active posting group: a booster today, its value post tomorrow.** Value asks nothing; never pitch in groups (offers are usually banned). A booster is a polarizing true/false or one-word question from audience myths/beliefs (`bj-09`, `bj-11`, `bj-12`, `ca-03`), phrased to invite correction; comment debate helps the next value post reach engagers. Group posts may open with audience pains/desires (`bj-03`–`bj-08`, `bj-13`); only here use pain hooks.
 3. **Make connections:** up to 100 friend requests/follows daily. On Facebook request from personal profile, never business page (near-zero reach). Match the platform and group rules.
 4. **Post on your personal profile 1–2 times daily:** solution/work, results, and offers. **Solution-focused only:** never lead with problem/pain.
 5. **Start 10–20 Messenger conversations daily,** only with people you've friended.
@@ -24,7 +24,7 @@ The plugin only gives instructions: **the user handles every request, post, and 
 
 Blocks: those 7 steps in a `steps` block (exactly 7, same order, no others), a per-platform `table` (where audience gathers, what to do, where offers go), and a rhythm `list`.
 
-Default rhythm: write 2 weeks ahead; steps 2–5 daily (booster then its value post next day in each `Active posting` group; comment in `Active commenting` groups); reply to every comment within an hour.
+Default rhythm: write 2 weeks ahead; steps 2–5 daily (1 post per day in each `Active posting` group: a booster today, its value post tomorrow; comment in `Active commenting` groups); reply to every comment within an hour.
 
 ## `sm-places` (`social-places.html`)
 
