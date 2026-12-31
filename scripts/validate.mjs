@@ -2816,6 +2816,67 @@ class PostChecks {
 }
 
 /**
+ * The home page headline (implementation-report thesis.insight) is one sharp claim about the buyer.
+ * data-format.md asks for 14 words or fewer; the validator fails over 16 (a 2-word tolerance, per the 0.10.1 brief).
+ * It also fails parentheses, "N priorities", and a colon that introduces a list of 3+ items.
+ */
+class HeadlineRule {
+  static MAX_WORDS = 16;
+  static CARDINAL = '\\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|dozen';
+  static PRIORITIES = new RegExp(`\\b(?:${HeadlineRule.CARDINAL})(?:[- ](?:${HeadlineRule.CARDINAL}))?\\s+(?:\\w+\\s+)?priorities\\b`, 'i');
+
+  // A segment opening with one of these is a contrast or qualifier on the claim ("x and y, not z"), so its short pair is not split.
+  static QUALIFIER = /^(?:not|but|yet|especially|even|unless|when|if|because|while|without|except|rather|so)\b/i;
+
+  /** Items after a colon: every comma/semicolon segment counts; a short "x and y" counts as two unless another segment is a qualifier. */
+  static listItems(suffix) {
+    const segments = suffix.split(/\s*[;,]\s*/).map((part) => part.trim()).filter(Boolean);
+    if (segments.length !== 2 || segments.some((part) => HeadlineRule.QUALIFIER.test(part))) return segments.length;
+    const shortPair = (segment) => {
+      const parts = segment.replace(/^(?:and|or)\s+/i, '').split(/\s+(?:and|or)\s+/i);
+      return parts.length === 2 && parts.every((part) => part.split(/\s+/).length <= 2);
+    };
+    return segments.reduce((count, segment) => count + (shortPair(segment) ? 2 : 1), 0);
+  }
+
+  static problems(text) {
+    const plain = String(text || '').replace(/[*~]/g, '').trim(), found = [];
+    const words = plain.split(/\s+/).filter(Boolean).length;
+    if (words > HeadlineRule.MAX_WORDS) found.push(`is ${words} words (max ${HeadlineRule.MAX_WORDS})`);
+    if (/[()]/.test(plain)) found.push('contains parentheses');
+    if (HeadlineRule.PRIORITIES.test(plain)) found.push('counts priorities instead of making a claim');
+    const colon = plain.indexOf(':');
+    if (colon >= 0 && HeadlineRule.listItems(plain.slice(colon + 1).replace(/[.!?]+$/, '')) >= 3) found.push('is a list after a colon');
+    return found;
+  }
+
+  static selfTest(report) {
+    const fails = (line) => HeadlineRule.problems(line).length > 0;
+    const cases = [
+      ['Five priorities, in order: set up for them, done-for-you (not credit-metered), human-in-the-loop, one recurring job, and after-hours urgency.', true, 'the Praxeic run-on priorities list fails'],
+      ['Coffee shop owners find out *too late* that the shop stopped paying them.', false, 'the coffee-shop insight passes'],
+      ['Owners want three things: speed, price, trust.', true, 'a comma colon list fails'],
+      ['Owners want three things: speed, price and trust.', true, 'a colon list ending in "and" fails'],
+      ['Owners need progress: faster service; lower costs; fewer missed calls.', true, 'a semicolon colon list fails'],
+      ['Owners see the problem: when staff call out, managers stay late and miss dinner.', false, 'a colon followed by a normal clause passes'],
+      ['Eleven priorities guide owners to keep their business open.', true, '"Eleven priorities" fails'],
+      ['Owners have 12 ranked priorities for the season.', true, '"12 ranked priorities" fails'],
+      ['Sixty priorities can bury a small shop owner in busywork.', true, '"Sixty priorities" fails'],
+      ['Ninety-nine priorities can bury a small shop owner in busywork.', true, '"Ninety-nine priorities" fails'],
+      ['Owners want three things: faster service and fewer mistakes, lower costs.', true, 'a list with its "and" pair first fails'],
+      ['Owners want three things: faster service and fewer mistakes; lower costs.', true, 'the same list with a semicolon fails'],
+      ['The hard part: owners and staff, not software.', false, 'a pair with a "not" contrast passes'],
+      ['What matters: speed and trust, especially when cash is tight.', false, 'a pair with an "especially" qualifier passes'],
+      ['Clinics lose patients: long waits, rushed visits, especially poor follow-up.', true, 'a 3-item list ending in a qualifier word fails'],
+      ['Homeowners stop calling electricians: delayed quotes, high fees, not enough weekend availability.', true, 'a 3-item list ending in "not" fails'],
+      ['Plumbers lose weekend jobs because nobody answers the phone after five on busy Fridays and holidays.', false, 'a 16-word line passes the tolerance'],
+      ['Plumbers lose weekend jobs because nobody answers the phone after five on Fridays and holidays, every week.', true, 'a 17-word line fails']
+    ];
+    for (const [line, bad, label] of cases) report.check(fails(line) === bad, `headline self-test: ${label}`);
+  }
+}
+
+/**
  * Jonathon's social method as plain checks: the cover timeline's 7 steps by meaning, solution-first profile posts,
  * and no booking or scheduling links anywhere in the Social area (calls are suggested in the chat and booked by hand).
  */
@@ -4722,6 +4783,7 @@ class GeneratedPlanChecks {
       this.plainCopy(`${prefix}.thesis.${key}`, thesis && thesis[key]);
       this.noReportMeta(`${prefix}.thesis.${key}`, thesis && thesis[key]);
     }
+    for (const problem of HeadlineRule.problems(thesis && thesis.insight)) r.check(false, `${prefix}.thesis.insight is the home headline and ${problem}; write one plain claim about the buyer in 14 words or fewer`);
     if (r.check(Array.isArray(data.priorities) && data.priorities.length === 5, `${prefix}.priorities must contain five ranked items`)) {
       data.priorities.forEach((priority, index) => {
         const where = `${prefix}.priorities[${index}]`;
@@ -5121,6 +5183,7 @@ class ExampleSiteChecks {
     new SocialHistoryChecks(this.report).run(label, this.repo.path(siteRel), pages);
     SocialHistoryChecks.selfTest(this.report, pages);
     SocialRules.selfTest(this.report);
+    HeadlineRule.selfTest(this.report);
     EmailChecks.selfTest(this.report);
     this.voiceChecks.run(label, pages, quoteIndex);
     this.noteCountChecks.run(label, pages, ctx.EmpathyMap.overviewData);

@@ -4,7 +4,7 @@ The offline site reads plain JavaScript from `site/data/`; the template ships on
 
 ## Site map and files
 
-The redesign adds PLAN before the existing seven areas; its report/implementation plan are optional and `daily.html` derives from plan counters plus social strategy/calendar. Registered special research areas follow RESEARCH. `index.html` (`overview`) uses `map.js`/`marketing.js` and optionally shows the `practice-customer` card. Business and Offer are in Website. Missing data is an older-site fallback, not a broken page.
+PLAN precedes the seven areas; report and plan are optional; `daily.html` derives from plan counters and the social strategy/calendar. Registered special research areas follow RESEARCH. `index.html` (`overview`) uses `map.js`/`marketing.js` and optionally shows the `practice-customer` card. Business and Offer are in Website.
 
 Menu order: PLAN (`implementation-report`, `implementation-plan`, `daily`); RESEARCH (`overview`, `av-01`, `bj-*`, `ca-*`, requests); GENERAL (`mc-mission`, `mc-story`, `mc-pitch`, `mc-journey`, `mc-cta`); SOCIAL MEDIA (the seven `sm-*` pages and `mc-posts`); WEBSITE (`website-overview`, `mc-landing`, `business`, `of-01`..`of-03`, `website-homepage`); EMAIL (three `em-*` pages); ADS (`mc-story-ads`); FUNNEL (`funnel-placeholder`).
 
@@ -61,7 +61,7 @@ Menu order: PLAN (`implementation-report`, `implementation-plan`, `daily`); RESE
 
 Build ownership: `/marketing-research` writes `av-01`, `bj-*`, `ca-*`; `/marketing` writes `implementation-plan`, `daily`, `practice-customer`, `mc-*`, `sm-*`, `of-*`, `em-*`. Both commands write owner interview, overview, `implementation-report`, and Business data. The Email overview is method-only; drip/broadcast are derived; `email.md` defines shape/voice. Social shapes are in `../marketing/social.md`.
 
-No separate All quotes page. Each shell loads only `assets/site.js`, which adds `map.js`, `marketing.js`, `owner.js`, `business.js`, optional `requests.js`, then registered page data before rendering. Missing registry means no special areas; missing page data shows "Not built yet". Older shells that list files still work because `site.js` adds only missing scripts.
+No separate All quotes page. Each shell loads only `assets/site.js`, which adds `map.js`, `marketing.js`, `owner.js`, `business.js`, optional `requests.js`, then registered page data before rendering. No registry means no special areas. Older shells that list files still work; `site.js` adds only missing scripts.
 
 ### Special research request registry
 
@@ -100,12 +100,12 @@ These three pages are built by `/marketing`; `email.md` defines their data shape
 - Strings are plain text (no HTML/Markdown); escape `"` inside JSON strings as `\"`.
 - Quote IDs are page-local (`Q01`, `Q02`, …); cross-page refs are `"<pageId> Q01"` (e.g. `"bj-05 Q01"`). `(bj-05 Q01)` inside text renders as a clickable link.
 - Evidence: `quotes.length + quoteRefs.length >= 1`, except `source: "answers"` needs `answerKeys.length >= 1`, or `statement.flag: "unproven"`.
-- Allowed `flag`: `""`, `"inference"`, `"from your answers"`, `"estimate"`, `"unproven"`. Statements/fields/items cannot be empty. A skipped interview answer is `"[Not answered yet: <thing in plain words>]"` with `flag: "unproven"`.
+- Allowed `flag`: `""`, `"inference"`, `"from your answers"`, `"estimate"`, `"unproven"`. Statements, fields and items are non-empty. A skipped interview answer is `"[Not answered yet: <thing in plain words>]"` with `flag: "unproven"`.
 - Text between straight, curly, German, guillemet, or Japanese double-quote delimiters must be a verbatim substring of a quote cited by the page/item (own quote, page `quoteRefs`, or item `quoteRefs`), after NFC, whitespace collapse, and curly-apostrophe normalization to `'`. Odd straight-double-quote counts are invalid.
 - Every quote has `voice`: `buyer` (paid in this category and talks about it), `prospect` (audience member discussing own life/problem/wants), `competitor` (competitor's own marketing), or `data` (verbatim public source such as official stats, trade association, or licensing body). `bj-*`/`rq-*` permit buyer/prospect; `ca-*` also permits competitor; only `av-01` permits data. A data quote's `context` names publication/table/edition and renders “Public data.” Journalist/editorial/vendor/consultant/blog advice is never a quote. Offer/copy evidence (`of-*`, `mc-*`, sales-page paragraph/pull-quote/benefit/FAQ, posts) resolves only to buyer/prospect; competitor quotes can appear only in an item's own refs or `explore` as competitor context.
 - In `of-*`, `mc-*` (except `mc-landing` `landing`), and `data/marketing.js` `areas`, any guarantee, risk reversal, trial, price, timeframe, contract/cancellation term, feature, or policy not stated in `data/marketing.js` `business`, `offer`, `contact`, or `answers` must be `[Confirm before publishing: <suggestion>]`, never fact. Marker text cannot contain `]`; pages render it as `<span class="confirm-before-publishing">` with visible label; mirrors preserve it verbatim. On `mc-landing`/`landing.html`, use short inline placeholders (`[Your guarantee]`, `[Your price]`, `[What others charge]`, `[Owner result]`, `[Your name]`, `[Your city]`, `[Your title]`) instead of long confirm text; list every placeholder/claim in `landing.beforePublish` for the single checklist on `copy-landing.html`. Validator rejects unmarked commitments unless the user's words supply them.
-- Write quote counts in `notes`, `gaps`, and mirrors only after live re-check: `N own quotes` (or `N own verbatim quotes`), `N cross-page references`; validator compares array lengths and `URL re-check: N of N` with all research quotes.
-- Never put percentages, dollar figures, multipliers (`3x`/`3×`), or customer/user counts outside a verbatim quote; never invent testimonials, branding, or personal contact details from sources.
+- Write quote counts in `notes`, `gaps`, mirrors only after live re-check: `N own quotes` (or `N own verbatim quotes`), `N cross-page references`; validator compares array lengths and `URL re-check: N of N` with all research quotes.
+- No percentages, dollar figures, multipliers (`3x`/`3×`) or customer/user counts outside a verbatim quote; never invent testimonials, branding, or personal contact details from sources.
 
 ## Overview files
 
@@ -189,14 +189,14 @@ EmpathyMap.page({
 
 ## Optional Plan and practice data
 
-All three files below use `EmpathyMap.page({...})`. Each is optional: old sites keep rendering; when one is absent, the matching page/card shows a friendly `/marketing` fallback. Dates are `YYYY-MM-DD`; owner-facing text contains no internal page IDs or research jargon.
+All three files below use `EmpathyMap.page({...})`. Each is optional; when absent, its page/card shows a `/marketing` fallback. Dates are `YYYY-MM-DD`; owner-facing text contains no internal page IDs or research jargon.
 
 ### `data/implementation-report.js`
 
 ```js
 EmpathyMap.page({
   "id": "implementation-report", "built": "YYYY-MM-DD",
-  "thesis": { "t": "Short title", "lede": "Paragraph", "insight": "Evidence-based summary", "sub": "One sentence" },
+  "thesis": { "t": "Short title", "lede": "Paragraph", "insight": "Home headline", "sub": "One sentence" },
   "priorities": [{
     "t": "Priority", "s": "Short subtitle", "str": 1, "why": "Plain reason",
     "q": ["Full verbatim quote", "Exact author", "bj-05 Q01"],
@@ -210,7 +210,9 @@ EmpathyMap.page({
 });
 ```
 
-Use five ranked priorities from full research. `q` is an unchanged full quote, author, and exact ref whose fingerprint matches the same `bj-*`/`ca-*` research quote. `you[0]` maps `confirmation.owner.verdict` (`match` → `ok`, `partial` → `partial`, `miss` → `bad`; `not-said` → `partial` with a clear label). `comp` comes from `ca-*`, `usp` from `bj-14`, `page` is a research page, and every `do[][1]` is a registered page ID. `right`/`stop` are `[title, explanation]` tuples; `proof` is a string. `str` is an evidence score 1–5. The Plan renderer allows `*highlight*` only in `thesis.t`/`thesis.insight` and `~~strike-through~~` only in `you[2]`; do not use other markup. Store no report totals or quote/competitor counts; the page derives them.
+Use five ranked priorities from full research. `q` is the unchanged full quote, author and exact ref of a fingerprinted `bj-*`/`ca-*` research quote. `you[0]` maps `confirmation.owner.verdict` (`match`→`ok`, `partial`/`not-said`→`partial` with a clear label, `miss`→`bad`). `comp` comes from `ca-*`, `usp` from `bj-14`, `page` is a research page, and every `do[][1]` is a registered page ID. `right`/`stop` are `[title, explanation]`; `proof` is a string; `str` is evidence 1–5. Markup: `*highlight*` only in `thesis.t`/`insight`, `~~strike~~` only in `you[2]`. Store no report totals or quote/competitor counts; the page derives them.
+
+`thesis.insight` is the home headline: one plain claim about the buyer (who, and what goes wrong or what they want), max 14 words; no list, colon list, parentheses or "N priorities". Good: "Coffee shop owners find out *too late* that the shop stopped paying them." Bad: "Five priorities, in order: set up for them, done-for-you (not credit-metered), human-in-the-loop, one recurring job, and after-hours urgency."
 
 ### `data/implementation-plan.js`
 
