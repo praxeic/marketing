@@ -111,7 +111,7 @@ class Spec {
     methodPages: ['sm-strategy', 'sm-calendar', 'sm-tracker'],
     plan: [
       ['S1', 'Join your audience’s groups', 'sm-places'],
-      ['S2', 'Post 1 time per day in each Active posting group: a booster today, its value post tomorrow', 'sm-group-posts'],
+      ['S2', 'Post in your active groups', 'sm-group-posts'],
       ['S3', 'Send friend requests and follows', 'sm-scripts', 'friend-request'],
       ['S4', 'Post on your personal profile', 'sm-profile-posts'],
       ['S5', 'Start Messenger conversations', 'sm-scripts', 'dm-opener'],

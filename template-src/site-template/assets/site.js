@@ -121,7 +121,7 @@
     // The sm-strategy steps, in order, with each step's helper page; data/sm-strategy.js plan.steps holds each step's how-to and tick.
     plan: [
       ['S1', 'Join your audience’s groups', 'sm-places'],
-      ['S2', 'Post 1 time per day in each Active posting group: a booster today, its value post tomorrow', 'sm-group-posts'],
+      ['S2', 'Post in your active groups', 'sm-group-posts'],
       ['S3', 'Send friend requests and follows', 'sm-scripts', 'friend-request'],
       ['S4', 'Post on your personal profile', 'sm-profile-posts'],
       ['S5', 'Start Messenger conversations', 'sm-scripts', 'dm-opener'],
@@ -1206,8 +1206,8 @@ ${meta ? `<p class="sp-meta">${meta}</p>` : ''}<div class="sp-txt" id="t-${id}">
   class KeyNumber {
     static RE = /(up to |under )?(?<!\bat )\b(\d+)(?:\s?(?:to|–|-(?=\d))\s?(\d+)\b|-(min|sec)\w*)?(?![\d:]|\s?[ap]\.?m\b)|\b(one|two)\b(?= (?:\w+ ){0,2}?(?:a|per|each|every) day\b)|^daily\b/i;
     constructor(t) {
-      const m = this.m = KeyNumber.RE.exec(t);
-      this.html = m ? `<span class="sg-num">${m[1] && m[2] ? '<em>up to</em>' : ''}${m[5] ? (/one/i.test(m[5]) ? 1 : 2) : m[2] ? m[2] + (m[3] ? '–' + m[3] : m[4] ? ` ${m[4]}` : '') : 'Daily'}</span>` : '';
+      const m = this.m = /\d\s?\+\s?\d/.test(t) ? null : KeyNumber.RE.exec(t);
+      this.html = m ? `<span class="sg-num">${m[1] && m[2] ? `<em>${m[1].trim()}</em>` : ''}${m[5] ? (/one/i.test(m[5]) ? 1 : 2) : m[2] ? m[2] + (m[3] ? '–' + m[3] : m[4] ? ` ${m[4]}` : '') : 'Daily'}</span>` : '';
       this.rest = m && !m.index ? t.slice(m[0].length).trim() : t;
     }
   }
