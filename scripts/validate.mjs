@@ -2825,9 +2825,12 @@ class HeadlineRule {
   static CARDINAL = '\\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|dozen';
   static PRIORITIES = new RegExp(`\\b(?:${HeadlineRule.CARDINAL})(?:[- ](?:${HeadlineRule.CARDINAL}))?\\s+(?:\\w+\\s+)?priorities\\b`, 'i');
 
-  /** Items in the text after a colon: comma/semicolon segments, each short "x and y" segment counted as two. */
+  // A segment opening with one of these is a contrast or qualifier on the claim, not another list item.
+  static QUALIFIER = /^(?:not|but|yet|especially|even|unless|when|if|because|while|without|except|rather|so)\b/i;
+
+  /** Items in the text after a colon: comma/semicolon segments (qualifiers skipped), each short "x and y" segment counted as two. */
   static listItems(suffix) {
-    const segments = suffix.split(/\s*[;,]\s*/).map((part) => part.trim()).filter(Boolean);
+    const segments = suffix.split(/\s*[;,]\s*/).map((part) => part.trim()).filter((part) => part && !HeadlineRule.QUALIFIER.test(part));
     if (segments.length < 2) return segments.length;
     const shortPair = (segment) => {
       const parts = segment.replace(/^(?:and|or)\s+/i, '').split(/\s+(?:and|or)\s+/i);
@@ -2862,6 +2865,8 @@ class HeadlineRule {
       ['Ninety-nine priorities can bury a small shop owner in busywork.', true, '"Ninety-nine priorities" fails'],
       ['Owners want three things: faster service and fewer mistakes, lower costs.', true, 'a list with its "and" pair first fails'],
       ['Owners want three things: faster service and fewer mistakes; lower costs.', true, 'the same list with a semicolon fails'],
+      ['The hard part: owners and staff, not software.', false, 'a pair with a "not" contrast passes'],
+      ['What matters: speed and trust, especially when cash is tight.', false, 'a pair with an "especially" qualifier passes'],
       ['Plumbers lose weekend jobs because nobody answers the phone after five on busy Fridays and holidays.', false, 'a 16-word line passes the tolerance'],
       ['Plumbers lose weekend jobs because nobody answers the phone after five on Fridays and holidays, every week.', true, 'a 17-word line fails']
     ];
