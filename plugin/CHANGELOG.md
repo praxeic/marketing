@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.1 — 2026-12-31
+
+- **Sharp home headline.** The home insight is one plain buyer claim, 14 words max; the validator fails lists, parentheses and priority counts.
+
 ## 0.10.0 — 2026-12-30
 
 - **Research site redesign.** The skills generate the focus report from verified research, a three-phase implementation plan from the generated marketing kit, and a research-grounded customer practice card. The validator checks cited quotes, page links, copy-line provenance, and existing no-invented-promise rules; `/practice-customer` can reuse the saved persona.

@@ -91,7 +91,7 @@ export class TemplatePackSet {
   static SKILL_DIR = 'plugin/skills/marketing-research';
   static TOOL_FILES = ['build-landing.mjs', 'fingerprint.mjs'];
 
-  static UNPACK_NOTE = 'Each `File:` line names a path relative to the folder the unpacker writes into, and the fenced block under it is that file\'s exact content. Write every block out verbatim with the unpacker described in `../SKILL.md` (section "Unpack the template and tools"); never edit, reformat, summarize or retype the content. If you have neither Node nor Python, create each file with your file-write tool using the block content exactly, ending with one newline. This file is generated from the plugin repository\'s template sources; do not edit it by hand.';
+  static UNPACK_NOTE = 'Each `File:` line names a path relative to the unpack folder; the fenced block under it is that file\'s exact content. Write every block verbatim with the unpacker in `../SKILL.md` ("Unpack the template and tools"); never edit, reformat, summarize or retype it. Without Node or Python, write each file with your file-write tool using the block content exactly, ending with one newline. Generated from the repo\'s template sources; do not edit by hand.';
 
   constructor(root) {
     this.root = resolve(root);

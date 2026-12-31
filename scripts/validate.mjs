@@ -2816,6 +2816,35 @@ class PostChecks {
 }
 
 /**
+ * The home page headline (implementation-report thesis.insight) is one sharp claim about the buyer:
+ * at most 16 words, no parentheses, no "N priorities", and no colon that introduces a list of 3+ items.
+ */
+class HeadlineRule {
+  static MAX_WORDS = 16;
+  static NUMBER_WORDS = 'two|three|four|five|six|seven|eight|nine|ten|\\d+';
+
+  static problems(text) {
+    const plain = String(text || '').replace(/[*~]/g, '').trim(), found = [];
+    const words = plain.split(/\s+/).filter(Boolean).length;
+    if (words > HeadlineRule.MAX_WORDS) found.push(`is ${words} words (max ${HeadlineRule.MAX_WORDS})`);
+    if (/[()]/.test(plain)) found.push('contains parentheses');
+    if (new RegExp(`\\b(${HeadlineRule.NUMBER_WORDS})\\s+priorities\\b`, 'i').test(plain)) found.push('counts priorities instead of making a claim');
+    const colon = plain.indexOf(':');
+    if (colon >= 0 && plain.slice(colon + 1).split(/,|\band\b|\bor\b/).filter((item) => item.trim()).length >= 3) found.push('is a list after a colon');
+    return found;
+  }
+
+  static selfTest(report) {
+    const bad = 'Five priorities, in order: set up for them, done-for-you (not credit-metered), human-in-the-loop, one recurring job, and after-hours urgency.';
+    const good = 'Coffee shop owners find out *too late* that the shop stopped paying them.';
+    report.check(HeadlineRule.problems(bad).length > 0, 'headline self-test: the Praxeic run-on priorities list fails');
+    report.check(HeadlineRule.problems(good).length === 0, 'headline self-test: the coffee-shop insight passes');
+    report.check(HeadlineRule.problems('Owners want three things: speed, price, trust.').length > 0, 'headline self-test: a colon list fails');
+    report.check(HeadlineRule.problems('Plumbers lose weekend jobs because nobody answers the phone after five on Fridays and holidays, every week.').length > 0, 'headline self-test: a 17+ word line fails');
+  }
+}
+
+/**
  * Jonathon's social method as plain checks: the cover timeline's 7 steps by meaning, solution-first profile posts,
  * and no booking or scheduling links anywhere in the Social area (calls are suggested in the chat and booked by hand).
  */
@@ -4722,6 +4751,7 @@ class GeneratedPlanChecks {
       this.plainCopy(`${prefix}.thesis.${key}`, thesis && thesis[key]);
       this.noReportMeta(`${prefix}.thesis.${key}`, thesis && thesis[key]);
     }
+    for (const problem of HeadlineRule.problems(thesis && thesis.insight)) r.check(false, `${prefix}.thesis.insight is the home headline and ${problem}; write one plain claim about the buyer in 14 words or fewer`);
     if (r.check(Array.isArray(data.priorities) && data.priorities.length === 5, `${prefix}.priorities must contain five ranked items`)) {
       data.priorities.forEach((priority, index) => {
         const where = `${prefix}.priorities[${index}]`;
@@ -5121,6 +5151,7 @@ class ExampleSiteChecks {
     new SocialHistoryChecks(this.report).run(label, this.repo.path(siteRel), pages);
     SocialHistoryChecks.selfTest(this.report, pages);
     SocialRules.selfTest(this.report);
+    HeadlineRule.selfTest(this.report);
     EmailChecks.selfTest(this.report);
     this.voiceChecks.run(label, pages, quoteIndex);
     this.noteCountChecks.run(label, pages, ctx.EmpathyMap.overviewData);
