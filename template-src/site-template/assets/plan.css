@@ -256,7 +256,7 @@
 .sg-lead{margin:14px 0 10px;max-width:560px;font-size:17px;line-height:1.45;color:var(--ink-2)}
 .sg-more summary{padding:4px 0}
 .sg-more p{margin:6px 0 4px;max-width:640px;font-size:14px;line-height:1.55;color:var(--ink-2)}
-.sg-path,.sg-day,.sg-st>div,.sg-tb,.sg-rules,.sg-idea{overflow-wrap:anywhere}
+.sg-path,.sg-day,.sg-st>div,.sg-tb td,.sg-rules,.sg-idea{overflow-wrap:anywhere}.sg-tb{overflow-wrap:break-word}
 .sg-path{position:relative;display:grid;margin:0;padding:18px 12px 20px;list-style:none}
 .sg-path:before{content:"";position:absolute;inset:52px 12px auto;height:60px;border-radius:12px;background:var(--lime);opacity:.55;clip-path:polygon(0 0,100% 30%,100% 70%,0 100%)}
 .sg-l{grid-row:1;height:34px;padding:0 10px}
