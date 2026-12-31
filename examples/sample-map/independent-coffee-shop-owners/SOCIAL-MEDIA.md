@@ -13,7 +13,7 @@ _How do we turn organic social into booked appointments?_
 Tick a step by telling your AI it's done; the ticks live in `site/data/sm-strategy.js`.
 
 - [x] **1. Join groups that have your audience** (done 2026-12-29) Join the 3 places on Where to post. Read each group's rules first, and spend the first few days answering questions in the comments.
-- [ ] **2. Post in each group daily: value and booster posts** One post a day in every Active posting group, alternating booster and value posts: a booster question one day, its value post the next. Reply to every comment within the hour.
+- [ ] **2. Post 1 time per day in each Active posting group: a booster today, its value post tomorrow** Reply to every comment within the hour.
 - [ ] **3. Make connections: friend requests and follows, up to 100 a day** Send a friend request from your personal profile to everyone who comments, with the friend-request note. Stay at or under 100 a day.
 - [ ] **4. Post on your personal profile 1 to 2 times a day: solution, results and offer posts** Post on your profile 1 to 2 times a day: what the Monday note is solving this week, the results shops get, and your offers. Friends from the groups see them, and that is where offers go.
 - [ ] **5. Start 10 to 20 new Messenger conversations a day, only with people you have friended** Message friends who engaged, using the DM opener. Ask about their week, not your offer. Only people who accepted your friend request.
@@ -23,7 +23,7 @@ Tick a step by telling your AI it's done; the ticks live in `site/data/sm-strate
 ### The method, step by step
 
 1. **Join groups that have your audience** Don't wait for them to find you. Join the groups, forums and subreddits on Where to post, read each one's rules, and start by answering questions in the comments.
-2. **Post in each group daily: value and booster posts** Post value and ask for nothing; groups usually ban offers, so never pitch inside a group. A booster is a polarizing true/false or one-word question built from a myth the audience believes, worded so readers think you took a side and want to correct you. The argument in the comments makes the platform show your next post, the value post, to everyone who engaged. Group posts may open on the pains and desires in their own words.
+2. **Post 1 time per day in each Active posting group: a booster today, its value post tomorrow** Post value and ask for nothing; groups usually ban offers, so never pitch inside a group. A booster is a polarizing true/false or one-word question built from a myth the audience believes, worded so readers think you took a side and want to correct you. The argument in the comments makes the platform show your next post, the value post, to everyone who engaged. Group posts may open on the pains and desires in their own words.
 3. **Make connections, up to 100 a day** On Facebook, send a friend request from your personal profile to everyone who comments, not an invite to a business page (business pages get almost no reach), and invite people to follow you. On other platforms, use the move in the table below.
 4. **Post on your personal profile 1 to 2 times a day** Solution posts (what you are working on and how it is solved), results posts (what it got) and offer posts (comment or message me). Lead with the solution, never the problem.
 5. **Start 10 to 20 new Messenger conversations a day** Only with people you have friended. Use the DM opener and ask about their week, not your offer.
@@ -44,7 +44,7 @@ Tick a step by telling your AI it's done; the ticks live in `site/data/sm-strate
 
 - Write two full weeks of posts before you start posting.
 - Personal profile: 1 to 2 posts a day, every one a solution, results or offer post.
-- Each group you are actively posting in: post every day, a booster one day and its value post the next.
+- Each group you are actively posting in: post 1 time per day, a booster today and its value post tomorrow.
 - Groups you are actively commenting in: comment every day, post only now and then.
 - Up to 100 friend requests and 10 to 20 new conversations a day, by hand, never automated.
 - Reply to every comment within the first hour, and come back every couple of hours that day.
