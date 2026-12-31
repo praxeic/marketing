@@ -52,22 +52,11 @@ Follow `SKILL.md`'s "Cost" rules: delegate page reads, ad/quote extraction, and 
 
 ### Page map (pinned IDs, files, and titles)
 
-| id | HTML shell | Data file | Title |
-|---|---|---|---|
-| `ca-01` | `ca-01-competitors.html` | `data/ca-01.js` | Competitors |
-| `ca-02` | `ca-02-social.html` | `data/ca-02.js` | Social by stage |
-| `ca-03` | `ca-03-hooks.html` | `data/ca-03.js` | Hooks and angles |
-| `ca-04` | `ca-04-ad-words.html` | `data/ca-04.js` | Ad words by stage |
-| `ca-05` | `ca-05-offers.html` | `data/ca-05.js` | Their offers |
-| `ca-06` | `ca-06-funnels.html` | `data/ca-06.js` | Funnels mapped |
-| `ca-07` | `ca-07-media.html` | `data/ca-07.js` | Scroll-stopping media |
-| `ca-08` | `ca-08-channels.html` | `data/ca-08.js` | Distribution channels |
+Use `data-format.md`'s **Site map and files** as the single source for all eight pinned IDs, shell paths, data paths, and titles.
 
 ### Page envelope and field rules
 
-For each `ca-*`, use `data-format.md`'s `EmpathyMap.page({...})` envelope and six schemas. Fields are plain, non-empty text; each page needs a tailored statement, evidence unless unproven, 1–3 focused explore items, and honest notes. `statement.flag`: `""` for direct evidence, `inference` for synthesis, `unproven` only when all sources are blocked or empty. Own IDs are local `Q01...`; cross-page refs are `"<pageId> Q01"` (e.g. `ca-04 Q01`, `bj-05 Q02`); inline refs use `(ca-04 Q01)`.
-
-Competitor marketing is `competitor` voice; audience comments are `buyer` or `prospect`. Never quote journalist narration or third-party advice, or use competitor quotes as `/marketing` Offer/Copy evidence. Use only these stages: Totally Unaware, Problem Aware, Solution Aware, Niche Aware, Offer Aware. Notes include dates, sources, browser use, blocks, zero-ad findings, and sample limits.
+Use `data-format.md` for the envelope, block schemas, plain-text/required-field rules, flags, IDs, refs, and stages. Competitor marketing is `competitor` voice; audience comments are `buyer` or `prospect`. Never quote journalist narration or third-party advice, or use competitor quotes as `/marketing` Offer/Copy evidence. Record dates, sources, browser use/limits, blocks, zero-ad findings, and sample limits in notes.
 
 ## Step 3: How to answer each of the 8 pages
 
@@ -75,14 +64,14 @@ Competitor marketing is `competitor` voice; audience comments are `buyer` or `pr
 **Question:** *Who are the competitors, and how do they answer the Buyer's Journey questions?*
 
 - **Research:** Homepage/about, primary product/service pages, and public social bios for buyer assumptions, surface desire, promised transformation, obstacle, emotion, mechanism, and verbatim hero/positioning/mission/value lines.
-- **Required block:** `cards`, heading `Competitors`, one per real competitor (at least 2). Each card has competitor `title`, type `tag`, a plain-text body covering those Buyer Journey assumptions and comparison with buyer evidence (cite existing `bj-*` quotes), checked date and market `meta`, `flag` (`""` when directly supported; otherwise `"inference"`), own and relevant `bj-*` `quoteRefs`, and at least one public website `link` labeled with access date.
+- **Required block:** Use the `ca-01` card schema in `data-format.md`: one dated public-link card per real competitor (at least 2), titled with the competitor and tagged by type. Each body covers those Journey assumptions, compares them with buyer evidence, and uses `quoteRefs` for its own and relevant `bj-*` quotes; include checked date/market `meta` and `flag` (`""` when directly supported, otherwise `"inference"`).
 - **Main statement:** Name the competitors and shared buyer-journey blind spot or pattern versus the user's offer.
 
 ### `ca-02` — Social by stage (`data/ca-02.js`)
 **Question:** *What do they post for each buyer's-journey stage?*
 
 - **Research:** Recent public short-video, photo/carousel, professional, video, blog, and community posts; classify patterns by exact stage and capture representative captions/openers/titles verbatim.
-- **Required block:** `table` columns exactly `["Competitor", "Stage", "What they post", "Source"]`. Stage must be one of the five exact names; describe observed formats/topics, not guesses; Source names platform, public post/profile URL, and post or access date (`YYYY-MM-DD`).
+- **Required block:** Use the exact `ca-02` table columns/stages from `data-format.md`; describe observed formats/topics, not guesses. `Source` names platform, public post/profile URL, and post or access date (`YYYY-MM-DD`).
 - **Optional second block:** `list` or `text` on crowded and neglected stages.
 - Note login/block limits and report only readable platforms.
 - **Main statement:** Name the stages competitors focus on and the opening for the user's offer.
@@ -99,7 +88,7 @@ Competitor marketing is `competitor` voice; audience comments are `buyer` or `pr
 
 - **Research:** Check each competitor in Meta's public Ad Library and any other readable ad library. Classify actual copy by the exact awareness stages.
 - **Required quotes:** Own, verbatim paid-ad text with `text` (exact headline and/or primary text), public library permalink or advertiser URL, library `platform`, advertiser-page `author`, `date` (`YYYY-MM-DD`; launch date shown or access date), and `context` (active/inactive, library ID if shown, `accessed YYYY-MM-DD`, plus `via browser` when applicable).
-- **Required block:** `list` of stage-tagged language patterns/phrases (any double-quoted phrase stays verbatim), with corresponding `ca-04 Qnn` `quoteRefs`; `flag` is empty with ad evidence or `unproven` when no ads were found for that stage.
+- **Required block:** Use `data-format.md`'s stage-tagged `ca-04` list; keep any quoted phrase verbatim and cite the matching `ca-04 Qnn` in `quoteRefs`. `flag` is empty with ad evidence or `unproven` when none was found for that stage.
 - **No active ads:** For each checked competitor with none, add `No active ads found on YYYY-MM-DD` and the public search URL to `notes`. Never invent ad words.
 - **Blocked library:** On block, CAPTCHA, or login wall, stop and record exact block/date in `notes` and `data/map.js` `gaps`. If no competitor ads can be verified, mark the statement `unproven` and say why.
 - **Main statement:** Summarize verified ad language by stage, or honestly report few/no ads, and its meaning for the user's offer.
@@ -115,8 +104,8 @@ Competitor marketing is `competitor` voice; audience comments are `buyer` or `pr
 **Question:** *How do their funnels work, step by step?*
 
 - **Research:** Trace each public customer-acquisition path from first touch to offer. Never submit forms or log in.
-- **Required blocks:** One `steps` block per competitor (at least 2), headed by its name, with exactly five ordered labels: `Ad` (paid or noted primary organic entry), `Page` (public landing page, headline/promise/layout), `Opt-in` (public offer and displayed fields; never submit), `Follow-up` (publicly stated only; hidden follow-up is not found), `Offer` (public core/purchase/booking page).
-- For a missing or gated step, use `text: "Not found: <specific reason>"`, `flag: "unproven"`, and omit `url` if none exists. For observed steps include public `url`, applicable `quoteRefs`, and access date in notes or quote context.
+- **Required blocks:** Use `data-format.md`'s `ca-06` steps schema: one block per competitor (at least 2), headed by its name. For missing/gated steps use `text: "Not found: <specific reason>"`, `flag: "unproven"`, and omit `url` if none exists; observed steps get public `url`, applicable `quoteRefs`, and access date in notes or quote context.
+- The labels cover paid or primary organic entry; a public landing page's headline/promise/layout; public opt-in offer and displayed fields (never submit); publicly stated follow-up only (hidden follow-up is not found); and the public core/purchase/booking page.
 - **Quotes:** Verbatim public landing headlines, opt-in promises, button labels, or stated follow-up copy.
 - **Main statement:** Summarize how competitors move strangers toward a sale and where their funnel friction or gaps sit.
 
