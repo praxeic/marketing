@@ -2816,31 +2816,50 @@ class PostChecks {
 }
 
 /**
- * The home page headline (implementation-report thesis.insight) is one sharp claim about the buyer:
- * at most 16 words, no parentheses, no "N priorities", and no colon that introduces a list of 3+ items.
+ * The home page headline (implementation-report thesis.insight) is one sharp claim about the buyer.
+ * data-format.md asks for 14 words or fewer; the validator fails over 16 (a 2-word tolerance, per the 0.10.1 brief).
+ * It also fails parentheses, "N priorities", and a colon that introduces a list of 3+ items.
  */
 class HeadlineRule {
   static MAX_WORDS = 16;
-  static NUMBER_WORDS = 'two|three|four|five|six|seven|eight|nine|ten|\\d+';
+  static CARDINAL = '\\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|hundred|dozen';
+  static PRIORITIES = new RegExp(`\\b(?:${HeadlineRule.CARDINAL})(?:[- ](?:${HeadlineRule.CARDINAL}))?\\s+(?:\\w+\\s+)?priorities\\b`, 'i');
+
+  /** Items in the text after a colon: comma/semicolon segments, plus a short "x and y" tail counted as two. */
+  static listItems(suffix) {
+    const segments = suffix.split(/\s*[;,]\s*/).map((part) => part.trim()).filter(Boolean);
+    if (segments.length < 2) return segments.length;
+    const tail = segments[segments.length - 1].replace(/^(?:and|or)\s+/i, '').split(/\s+(?:and|or)\s+/i);
+    const shortPair = tail.length === 2 && tail.every((part) => part.split(/\s+/).length <= 2);
+    return segments.length + (shortPair ? 1 : 0);
+  }
 
   static problems(text) {
     const plain = String(text || '').replace(/[*~]/g, '').trim(), found = [];
     const words = plain.split(/\s+/).filter(Boolean).length;
     if (words > HeadlineRule.MAX_WORDS) found.push(`is ${words} words (max ${HeadlineRule.MAX_WORDS})`);
     if (/[()]/.test(plain)) found.push('contains parentheses');
-    if (new RegExp(`\\b(${HeadlineRule.NUMBER_WORDS})\\s+priorities\\b`, 'i').test(plain)) found.push('counts priorities instead of making a claim');
+    if (HeadlineRule.PRIORITIES.test(plain)) found.push('counts priorities instead of making a claim');
     const colon = plain.indexOf(':');
-    if (colon >= 0 && plain.slice(colon + 1).split(/,|\band\b|\bor\b/).filter((item) => item.trim()).length >= 3) found.push('is a list after a colon');
+    if (colon >= 0 && HeadlineRule.listItems(plain.slice(colon + 1).replace(/[.!?]+$/, '')) >= 3) found.push('is a list after a colon');
     return found;
   }
 
   static selfTest(report) {
-    const bad = 'Five priorities, in order: set up for them, done-for-you (not credit-metered), human-in-the-loop, one recurring job, and after-hours urgency.';
-    const good = 'Coffee shop owners find out *too late* that the shop stopped paying them.';
-    report.check(HeadlineRule.problems(bad).length > 0, 'headline self-test: the Praxeic run-on priorities list fails');
-    report.check(HeadlineRule.problems(good).length === 0, 'headline self-test: the coffee-shop insight passes');
-    report.check(HeadlineRule.problems('Owners want three things: speed, price, trust.').length > 0, 'headline self-test: a colon list fails');
-    report.check(HeadlineRule.problems('Plumbers lose weekend jobs because nobody answers the phone after five on Fridays and holidays, every week.').length > 0, 'headline self-test: a 17+ word line fails');
+    const fails = (line) => HeadlineRule.problems(line).length > 0;
+    const cases = [
+      ['Five priorities, in order: set up for them, done-for-you (not credit-metered), human-in-the-loop, one recurring job, and after-hours urgency.', true, 'the Praxeic run-on priorities list fails'],
+      ['Coffee shop owners find out *too late* that the shop stopped paying them.', false, 'the coffee-shop insight passes'],
+      ['Owners want three things: speed, price, trust.', true, 'a comma colon list fails'],
+      ['Owners want three things: speed, price and trust.', true, 'a colon list ending in "and" fails'],
+      ['Owners need progress: faster service; lower costs; fewer missed calls.', true, 'a semicolon colon list fails'],
+      ['Owners see the problem: when staff call out, managers stay late and miss dinner.', false, 'a colon followed by a normal clause passes'],
+      ['Eleven priorities guide owners to keep their business open.', true, '"Eleven priorities" fails'],
+      ['Owners have 12 ranked priorities for the season.', true, '"12 ranked priorities" fails'],
+      ['Plumbers lose weekend jobs because nobody answers the phone after five on busy Fridays and holidays.', false, 'a 16-word line passes the tolerance'],
+      ['Plumbers lose weekend jobs because nobody answers the phone after five on Fridays and holidays, every week.', true, 'a 17-word line fails']
+    ];
+    for (const [line, bad, label] of cases) report.check(fails(line) === bad, `headline self-test: ${label}`);
   }
 }
 
