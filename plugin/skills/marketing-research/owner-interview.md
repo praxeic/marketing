@@ -32,18 +32,7 @@ One-line acknowledgement is fine ("Got it."). Don't add questions. Record answer
 
 - **After question 1**, make `<audience-slug>` from 2–5 lowercase ASCII words joined by hyphens (max 40 chars; `my-audience` if empty; append `-2`, `-3` if taken), create `empathy-map/<audience-slug>/`, unpack tools/template per `SKILL.md` "Unpack the template and tools", and write `site/data/owner.js`.
 - **After every answer**, rewrite `site/data/owner.js` and `OWNER.md`; a later run resumes at the next question when fewer than 7 answers exist.
-- `site/data/owner.js` (exact shape; strings stored verbatim with `JSON.stringify`):
-
-```js
-EmpathyMap.owner({
-  "business": "Business name from question 4",
-  "websites": ["The web addresses from question 4"],
-  "created": "YYYY-MM-DD",
-  "answers": [
-    { "key": "audience", "question": "Who is your ideal audience?", "answer": "The owner's words", "skipped": false }
-  ]
-});
-```
+- Use the exact `site/data/owner.js` shape in `data-format.md`; store the owner's strings verbatim with `JSON.stringify`.
 
 - `answers` holds all 7 table keys in order when complete. Skipped/empty replies use `"answer": "", "skipped": true`.
 - `OWNER.md` mirrors owner.js: `# What you said · <business>`, `These are the owner's answers: the owner's view, not evidence.`, then each question as a `##` with its verbatim answer or `Skipped`. Regenerate; don't edit separately.

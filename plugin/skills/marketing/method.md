@@ -30,36 +30,21 @@ Apply to any industry:
 
 - **Question:** `What do we offer, by what mechanism, and how does it work?`
 - **`statement.text`:** One clear, tailored sentence combining offer, mechanism, and customer outcome (Power Offer "Offer" step).
-- **Required blocks:**
-  1. `fields` block with **exact labels**:
-     - `Offer` — focused slice plus low-risk ask, honest exchange, and customer control; put each unstated term inside `[Confirm before publishing: ...]`.
-     - `Mechanism` — distinct method/vehicle that closes the `bj-12` gap.
-     - `How it works` — plain step-by-step of what happens after yes.
-  2. `text` block with **exact heading** `"Big Domino"`:
-     - Fill the Offer Crafting Big Domino belief statement for this business:
-       > "If I can make (AUDIENCE) believe the only way to get (DESIRED RESULT) is through (NEW METHOD / MECHANISM), and the only way to do that is through (OUR OFFER / PRODUCT), then every other objection falls away."
-     - Make each slot concrete and business-specific; name the belief that unlocks the sale.
+Use the exact fields, labels, Big Domino heading, and statement shape in `../marketing-research/data-format.md` under **Offer**. Fill `Offer` with the focused slice, low-risk ask, honest exchange, and customer control above; `Mechanism` with the distinct method that closes the `bj-12` gap; and `How it works` with plain steps after yes. Make the Big Domino slots concrete and business-specific; end its sentence with `then every other objection falls away.` and name the belief that unlocks the sale.
 
 ### 2. Headlines and benefits (`data/of-02.js`, `offer-02-building-blocks.html`)
 
 - **Question:** `What headlines, benefits and calls to action sell it?`
 - **`statement.text`:** One sentence naming the primary transformation promise and shared angle.
-- **Required blocks:**
-  1. `fields` block with **exact heading** `"Headline variables"`, containing all 12 items with **exact labels**:
-     - `Audience` (`bj-01`); `#1 keyword` (top goal/category phrase; `bj-02`, `bj-04`, `ca-04`); `#2 keyword` (second high-signal phrase; `bj-02`, `bj-05`, `bj-13`); `What you sell` (plain focused offer name) and `What it is` (deliverable category/format; both `of-01`); `Curiosity word` (fresh, grounded mechanism label, no hype; `bj-14`, `of-01`, `ca-03`); `#1 result` (primary transformation; `bj-04`, `bj-13`); `#2 result` (secondary payoff; `bj-03`, `bj-04`); `Magic-wand payoff` (identity/feeling; `bj-03`, `bj-04`); `Pain to avoid` (daily drain; `bj-05`, `bj-06`, `bj-11`); `Roadblock (even if...)` (their constraint, written `even if...`; `bj-05`, `bj-06`, `bj-11`); `Timeframe` (honest qualitative first-win horizon; `bj-07`, `bj-08`; no invented numeric guarantees; flag inferred values `estimate` or `inference`). All 12 labels are exact.
-  2. `list`, exact heading `Headlines`: **8–10** transformation-first items; each tagged `hot`, `warm`, or `cold`, and all tags appear. Give 2–4 of each: cold leads with pain, magic-wand payoff, result, or curiosity + roadblock, with no product jargon; warm pairs result with curiosity or deliverable + roadblock, contrasting the new mechanism with old frustrations; hot pairs audience, offer, result(s), timeframe, and low-risk entry.
-  3. `list`, exact heading `Benefits`: at least 3 (recommended 4–6) mechanism-to-customer wins, each backed by `quoteRefs` or `flag`.
-  4. `list`, exact heading `Calls to action`: at least 3 (recommended 3–5), short natural low-pressure friend-text openers for the real contact path; no stiff corporate buttons or pushy slogans.
+Use the exact labels and block shapes in `../marketing-research/data-format.md` under **Offer**. The variables mean: `Audience` (buyer); `#1 keyword` (top goal/category phrase); `#2 keyword` (second high-signal phrase); `What you sell` (plain focused offer name); `What it is` (deliverable category/format); `Curiosity word` (fresh, grounded mechanism label, no hype); `#1 result` (primary transformation); `#2 result` (secondary payoff); `Magic-wand payoff` (identity/feeling); `Pain to avoid` (daily drain); `Roadblock (even if...)` (their constraint, phrased `even if...`); `Timeframe` (honest qualitative first-win horizon, no invented numeric guarantees). Flag inferred values `estimate` or `inference`; the slot-to-source table below is the source map.
+
+For headlines, use 2–4 of each tag: cold leads with pain, magic-wand payoff, result, or curiosity plus roadblock, without product jargon; warm pairs result with curiosity or deliverable plus roadblock, contrasting the mechanism with old frustrations; hot pairs audience, offer, result(s), timeframe, and low-risk entry. Give at least 3 (typically 4–6) mechanism-to-customer benefits backed by `quoteRefs` or `flag`, and 3–5 short, natural, low-pressure friend-text CTAs for the real contact path, not stiff buttons or pushy slogans.
 
 ### 3. Offer drop (`data/of-03.js`, `offer-03-offer-drop.html`)
 
 - **Question:** `What three messages introduce the offer?`
 - **`statement.text`:** One sentence on how the three short messages lead with value and keep the prospect in control.
-- **Required block:**
-  - `cards` block with **exactly 3 items**, titles **exactly**:
-    1. `"1. Offer drop"` — conversational six beats in order: warm **intro**, recognize their situation (**rapport**), transformation-first `of-02` **headline**, 2–3 `of-02` **benefits**, `of-01` focused slice/low-risk ask/honest exchange (**offer**), and friend-text `of-02` **CTA**.
-    2. `"2. Value drop"` — useful gift, quick check, template, or fix usable in **under 5 minutes**, relieving part of the obstacle with no pitch.
-    3. `"3. Qualification question"` — one easy yes/no question asking if the problem is active now; "no" leaves them fully in control, without guilt or pressure.
+Use the three exact cards and titles in `../marketing-research/data-format.md` under **Offer**. Keep the offer drop's warm intro, rapport, transformation-first headline, 2–3 benefits, focused low-risk offer, and friend-text CTA; make the value drop usable in under five minutes with no pitch; make the qualification question an easy yes/no that leaves "no" fully in the prospect's control.
 
 ---
 
@@ -71,48 +56,34 @@ Apply to any industry:
 - **Owner-facing only:** this is for the business owner, not for customers.
 - **`statement.text`:** filled workbook template:
   > "A world without (PROBLEM). One day (AUDIENCE) will get (DESIRE). (EMPATHY) so they can achieve (DESIRE)."
-- **Required block:** `fields` block with **exact heading** `"Slots"`, containing 4 items with labels `PROBLEM`, `AUDIENCE`, `DESIRE`, `EMPATHY`.
+Use the `Slots` fields/labels defined for `mc-mission` in `../marketing-research/data-format.md`.
 
 ### 5. Elevator pitch (`data/mc-pitch.js`, `copy-pitch.html`)
 
 - **Question:** `How do you explain what you do in one sentence?`
 - **`statement.text`:** filled workbook template:
   > "I help (AUDIENCE) get (DESIRE) without (PROBLEM) by (SOLUTION)."
-- **Required block:** `fields` block with **exact heading** `"Slots"`, containing 4 items with labels `AUDIENCE`, `DESIRE`, `PROBLEM`, `SOLUTION`.
+Use the `Slots` fields/labels defined for `mc-pitch` in `../marketing-research/data-format.md`.
 
 ### 6. Marketing story (`data/mc-story.js`, `copy-story.html`)
 
 - **Question:** `What story earns trust?`
 - **`statement.text`:** filled workbook template:
   > "At (COMPANY), we know you want (DESIRE). In order to do that, (SOLUTION NEED). The problem is (PROBLEM). Which makes you feel (PAIN). Nobody wants to (FEAR). We believe (BELIEF). Which is why we (AUTHORITY / SOLUTION)."
-- **Required block:** `fields` block with **exact heading** `"Slots"`, containing 8 items with labels `COMPANY`, `DESIRE`, `SOLUTION_NEED`, `PROBLEM`, `PAIN`, `FEAR`, `BELIEF`, `AUTHORITY_SOLUTION`.
+Use the `Slots` fields/labels defined for `mc-story` in `../marketing-research/data-format.md`.
 
 ### 7. Call to action (`data/mc-cta.js`, `copy-cta.html`)
 
 - **Question:** `What are the three simple steps to get started?`
 - **`statement.text`:** filled workbook template:
   > "Here's how to (RESULT): 1. (contact) 2. (action to get results) 3. (enjoy the desire). So, (contact), and get (RESULTS), so that you can (DESIRE) without (PAIN)."
-- **Required blocks:**
-  1. `steps` block with **exactly 3 items** (each with `label`, `text`, `flag`, `quoteRefs`) laying out the three simple steps to start.
-  2. `fields` block with **exact heading** `"Slots"`, containing 5 items with labels `RESULT`, `CONTACT`, `ACTION`, `DESIRE`, `PAIN`.
+Use the exact `steps` and `Slots` blocks for `mc-cta` in `../marketing-research/data-format.md`; the steps show three simple actions to start.
 
 ### 8. Buyer's journey messaging (`data/mc-journey.js`, `copy-journey.html`)
 
 - **Question:** `What do they think and need at each of the five stages?`
 - **`statement.text`:** ONE sentence summarizing how messaging shifts from unaware recognition to a clear offer across the five stages.
-- **Required blocks:** **5 `fields` blocks**, whose headings are the exact 5 awareness stages in this exact order:
-  1. `Totally Unaware`
-  2. `Problem Aware`
-  3. `Solution Aware`
-  4. `Niche Aware`
-  5. `Offer Aware`
-- Every one of the 5 `fields` blocks MUST contain **6 items** with **exact labels**:
-  - `Mindset` — where they are mentally and the doubts/objections they hold
-  - `Info they need` — the single next truth or proof point that moves them forward
-  - `Content to create` — specific stories, guides, or demonstrations tailored to this stage
-  - `Content to test` — concrete hooks, angles, or lead magnets to test first
-  - `Key terms` — exact words and phrases the audience uses at this stage
-  - `Where to advertise` — specific communities, platforms, and channels where they spend time
+Use the exact five `fields` blocks, stage order, and labels in `../marketing-research/data-format.md` under **Marketing Copy**. For each stage, write its actual mindset/doubts, one next truth or proof, tailored stories/guides/demos, testable hooks/angles/lead magnets, audience wording, and places they spend time.
 
 ### 9. Story ads funnel (`data/mc-story-ads.js`, `copy-story-ads.html`)
 
