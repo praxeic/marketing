@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.2 — 2026-12-31
+
+- **Social strategy page redesign.** The social strategy page shows a progress ring, the group-to-booked-call path, a daily rhythm checklist, the seven steps as tickable rows with their key number and full text behind "How to do it", per-platform cards, rules and an idea worth testing. The duplicated cover timeline is gone. Group posts are one per group per day: the booster today, its value post tomorrow.
+
 ## 0.10.1 — 2026-12-31
 
 - **Sharp home headline.** The home insight is one plain buyer claim, 14 words max; the validator fails lists, parentheses and priority counts.
