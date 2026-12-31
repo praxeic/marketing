@@ -103,13 +103,13 @@ counts: [['comments', 'Comments'], ['friendRequests', 'Friend requests'], ['dms'
 postStatus: { scheduled: 'Scheduled', posted: 'Posted', skipped: 'Skipped' },
 methodPages: ['sm-strategy', 'sm-calendar', 'sm-tracker'],
 plan: [
-['S1', 'Join groups that have your audience', 'sm-places'],
-['S2', 'Post in each group daily: value and booster posts', 'sm-group-posts'],
-['S3', 'Make connections: friend requests and follows, up to 100 a day', 'sm-scripts', 'friend-request'],
-['S4', 'Post on your personal profile 1 to 2 times a day: solution, results and offer posts', 'sm-profile-posts'],
-['S5', 'Start 10 to 20 new Messenger conversations a day, only with people you have friended', 'sm-scripts', 'dm-opener'],
-['S6', 'In those conversations, find what they are dealing with, suggest a time to talk, and book the call yourself', 'sm-scripts', 'booking'],
-['S7', 'After booking, send them your landing page video before the call', 'sm-scripts', 'pre-call']
+['S1', 'Join your audience’s groups', 'sm-places'],
+['S2', 'Post in your active groups', 'sm-group-posts'],
+['S3', 'Send friend requests and follows', 'sm-scripts', 'friend-request'],
+['S4', 'Post on your personal profile', 'sm-profile-posts'],
+['S5', 'Start Messenger conversations', 'sm-scripts', 'dm-opener'],
+['S6', 'Book the call yourself', 'sm-scripts', 'booking'],
+['S7', 'Send your landing page video', 'sm-scripts', 'pre-call']
 ]
 };
 const SITE_LINKS = {
@@ -238,7 +238,7 @@ return m ? `${Html.MONTHS[+m[2] - 1].slice(0, 3)} ${+m[3]}, ${m[1]}` : String(va
 }
 static ICONS = { menu: 'M4 7h16M4 12h16M4 17h10', x: 'M6 6l12 12M18 6 6 18', arrow: 'M5 12h14M13 6l6 6-6 6', copy: 'M8 8h12v12H8zM16 8V4H4v12h4',
 bulb: 'M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z', warn: 'M12 9v4M12 17h.01M10.3 3.9 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z',
-prev: 'm15 6-6 6 6 6', next: 'm9 6 6 6-6 6', print: 'M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z', check: 'M5 12l5 5 9-10' };
+prev: 'm15 6-6 6 6 6', next: 'm9 6 6 6-6 6', print: 'M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z', check: 'M5 12l5 5 9-10', open: 'M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5' };
 static copy(target) { return `<button class="px-btn sm" data-copy="${target}">${Html.icon('copy')}Copy</button>`; }
 static obj(v) { return Boolean(v) && typeof v === 'object'; }
 static EXT = ' target="_blank" rel="noopener"';
@@ -832,6 +832,7 @@ else if (page.area === 'plan') body = this.notBuilt('/marketing', 'to build your
 else if (id === 'overview') return this.overview();
 else if (id === 'business') body = this.businessPage();
 else if (!data) body = this.notBuilt(this.store.commandFor(page.area), 'to build this page');
+else if (id === 'sm-strategy') return new SocialStrategyPage(this, data).render(id) + L.pager(id);
 else if (research) body = new ResearchPage(this).render(page, data);
 else if (page.area === 'copy' || page.area === 'offer') body = new CopyPage(this).render(page, data);
 else body = `${this.statement(data, 'In one sentence')}${page.area === 'social' ? new SocialRenderer(this).render(page.id, data) : ''}${page.area === 'email' ? new EmailRenderer(this).render(page.id, data) : ''}${page.area === 'social' && SOCIAL.methodPages.includes(id) ? '' : this.blocks.renderAll(data.blocks, id)}${this.ideas(data, id)}`;
@@ -953,7 +954,6 @@ static TOOLS = {
 };
 constructor(r) { this.r = r; this.store = r.store; this.text = r.text; }
 render(pageId, data) {
-if (pageId === 'sm-strategy') return this.cover(data.plan || {}) + this.r.blocks.renderAll(data.blocks, pageId);
 if (pageId === 'sm-places') return this.places(data.places, pageId);
 if (SOCIAL.kinds[pageId]) return this.posts(data.posts, pageId);
 if (pageId === 'sm-calendar') return new CalendarView(this, data, Day.at(data)).render();
@@ -963,20 +963,6 @@ return '';
 list(v) { return Array.isArray(v) ? v.filter((x) => Html.obj(x)) : []; }
 notice() {
 return `<aside class="sc-note tracker-notice"><span>${Html.esc(SITE_LINKS.notice)} <a href="${SITE_LINKS.offer.href}"${Html.EXT}>${Html.esc(SITE_LINKS.offer.text)} →</a></span><span class="tracker-sheet">${Html.esc(SITE_LINKS.sheet.label)} <a href="${SITE_LINKS.sheet.href}"${Html.EXT}>${Html.esc(SITE_LINKS.sheet.text)}</a></span></aside>`;
-}
-stepHref(page, kind) {
-const meta = this.store.pageMeta(page);
-const hit = meta && kind ? this.list((this.store.getPage(page) || {}).posts).find((p) => p.kind === kind && p.id) : null;
-return meta ? (hit ? `${meta.file}#${hit.id}` : meta.file) : '';
-}
-cover(plan) {
-const by = new Map(this.list(plan.steps).map((s) => [s.id, s]));
-const done = SOCIAL.plan.filter((p) => (by.get(p[0]) || {}).done === true).length;
-return `<section class="px-sec"><div class="px-sec-hd"><div><h2 class="px-h2">The goal: book more appointments</h2><p>Go where your audience already is, help them for free, and move the people who engage into real conversations.</p></div><span class="px-tag plain px-n">${done} of ${SOCIAL.plan.length} done</span></div>
-<ol class="px-panel sc-tl">${SOCIAL.plan.map(([id, title, page, kind], i) => {
-const s = by.get(id) || {}, on = s.done === true, href = this.stepHref(page, kind), target = this.store.pageMeta(page);
-return `<li id="step-${id}"><span class="px-ck" role="img" aria-label="${on ? 'Done' : 'Not done yet'}" aria-checked="${on}">${on ? Html.icon('check') : i + 1}</span><div><b>${Html.esc(title)}</b>${s.text ? `<p>${this.text.inline(s.text)}</p>` : ''}<p class="px-links">${href ? `<a href="${href}">Open ${Html.esc(target.title)} →</a>` : ''}${id === 'S7' ? ' <a href="landing.html">Your sales page →</a>' : ''}${on && s.doneOn ? ` <span class="px-tag ok">Done ${Html.esc(Html.date(s.doneOn))}</span>` : ''}</p></div></li>`;
-}).join('')}</ol><p class="px-meta">Tell your AI when you finish a step and it ticks it in <code>data/sm-strategy.js</code>.</p></section>`;
 }
 places(places, pageId) {
 const rows = (p) => [['Size', p.size], ['Activity', p.activity], ['Self-promotion rules', p.rules], ['Posts that fit', Html.arr(p.fits).map((k) => SOCIAL.labels[k] || k).join(', ')], ['Move them to your audience', p.move], ['Checked', p.checked]]
@@ -1003,6 +989,88 @@ const post = this.list((this.store.getPage(pageId) || {}).posts).find((p) => p.i
 return { id: id || String(ref || ''), file: meta ? `${meta.file}#${id}` : '', grp: pageId === 'sm-group-posts', title: post.title || '', kind: SOCIAL.labels[post.kind] || post.kind || '' };
 }
 link(e) { return e.file ? `<a class="sc-ttl" href="${e.file}"><code>${Html.esc(e.id)}</code>${Html.esc(e.title)}</a>` : `<span class="sc-ttl">${Html.esc(e.id)}</span>`; }
+}
+class SafeJson {
+constructor(s) { this.s = s; }
+get(k) { try { const v = JSON.parse(this.s.getItem(k)); return Html.obj(v) ? v : {}; } catch (e) { return {}; } }
+set(k, v) { try { this.s.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ } }
+}
+class KeyNumber {
+static RE = /(up to |under )?(?<!\bat )\b(\d+)(?:\s?(?:to|–|-(?=\d))\s?(\d+)\b|-(min|sec)\w*)?(?![\d:]|\s?[ap]\.?m\b)|\b(one|two)\b(?= (?:\w+ ){0,2}?(?:a|per|each|every) day\b)|^daily\b/i;
+constructor(t) {
+const m = this.m = /\d\s?\+\s?\d/.test(t) ? null : KeyNumber.RE.exec(t);
+this.html = m ? `<span class="sg-num">${m[1] && m[2] ? `<em>${m[1].trim()}</em>` : ''}${m[5] ? (/one/i.test(m[5]) ? 1 : 2) : m[2] ? m[2] + (m[3] ? '–' + m[3] : m[4] ? ` ${m[4]}` : '') : 'Daily'}</span>` : '';
+this.rest = m && !m.index ? t.slice(m[0].length).trim() : t;
+}
+}
+class SocialStrategyPage {
+static M = {
+S1: ['Join', 'groups', 'Go where they already gather, and read each group’s pinned rules before you post.', 0],
+S2: ['Post', 'post a day, per group', 'The booster gets people arguing in the comments; the value post unpacks the real answer.', 1],
+S3: ['Connect', 'requests or follows a day', 'Across all platforms, always from your personal profile.', 1],
+S4: ['Share', 'profile posts a day', 'A solution, results or offer post. Open with what you’re working on, a result or the offer, never the pain.', 1],
+S5: ['Talk', 'new conversations a day', 'Only with people you’ve already friended. Open with a short friendly line, not a pitch.', 1],
+S6: ['Book', 'phone call, booked by hand', 'Ask one or two questions until the pain surfaces, then suggest a specific day and time by phone.', 2],
+S7: ['Prepare', 'video before the call', 'They watch it first, so the call is about them and not an explainer.', 2]
+};
+static RULES = [['Never pitch inside a group', 'Groups usually ban offers, and most ban links and self-promotion.'], ['Never send a booking link', 'No booking page, no scheduling link. Agree a time and put it in your own calendar.'],
+['Personal profile, never a business page', 'Pages get almost no reach.'], ['Only message people you’ve friended', 'A group that forbids DMs is off-limits.']];
+constructor(r, d) {
+const b = Html.arr(d.blocks).filter(Html.obj), l = b.filter((x) => x.type === 'list');
+const it = Html.arr((l.find((x) => /rhythm/i.test(x.heading)) || l[0] || {}).items).map((i) => String(Html.obj(i) ? i.text || '' : i || '').trim()).filter(Boolean);
+Object.assign(this, { r, d, L: r.layout, over: {}, day: {}, T: b.find((x) => x.type === 'table' && Html.arr(x.rows).length), A: it.filter((x) => /\bahead\b|before you start/i.test(x)) });
+this.R = it.filter((x) => !this.A.includes(x));
+this.S = Html.arr(d.plan && d.plan.steps).filter(Html.obj).map((s, i) => {
+const p = SOCIAL.plan.find((x) => x[0] === s.id) || [], c = SocialStrategyPage.M[s.id] || ['', '', '', +!!i];
+return { s, c, t: p[1] || `Step ${i + 1}`, p: this.L.meta(p[2]), k: new KeyNumber(r.text.strip(s.text)), a: `step-${Html.slug(s.id || i + 1)}` };
+});
+}
+sec(id, h, sub, side, body) { return `<section class="px-sec" aria-labelledby="sg-${id}">${Html.hd(h, sub, side, `sg-${id}`)}${body}</section>`; }
+ck(l) { return `<button class="px-ck" type="button" role="checkbox" aria-checked="false" aria-label="${Html.esc(l)}"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></button>`; }
+chip(p, l) { return p ? `<a class="px-chip" href="${p.file}">${Html.icon('open')}${l || p.title}</a> ` : ''; }
+on(x) { return x.s.id in this.over ? Boolean(this.over[x.s.id]) : x.s.done === true; }
+render(id) {
+const E = Html.esc, L = this.L, t = this.r.text, D = this.d, s = D.statement, f = String(Html.obj(s) ? s.text || '' : s || '').trim(), S = this.S, a = S.length, T = this.T, R = this.R, w = ',one,two,three,four,five,six,seven,eight,nine,ten'.split(',')[a] || a;
+const cols = T && Html.arr(T.columns), notes = Html.arr(D.notes).filter((x) => String(x || '').trim()).map((x) => /^([^:.;]{3,40}):\s+([\s\S]+)$/.exec(x) || [0, '', x]);
+const ideas = Html.arr(D.explore).map((x) => (Html.obj(x) ? x.text : x)).filter((x) => String(x || '').trim()), one = ideas[1] ? 'Ideas' : 'Idea';
+return `${L.crumb(id)}<header class="ip-hd sg-hd"><div><h1 class="px-h1">${E(L.meta(id).title)}</h1><p class="px-q">${E(L.meta(id).question)}</p><p class="sg-lead">Go where your audience already is, help them for free, and move the people who engage into real conversations.</p>${f ? `<details class="px-src sg-more"><summary>Read the full strategy</summary><p>${t.inline(f)}</p><p><span class="px-tag plain">The method, not evidence</span></p></details>` : ''}</div>${a ? '<div class="px-panel ip-sum" data-sg></div>' : ''}</header>
+${a ? this.sec('path', 'From group to booked call', `<span class="sg-w">${w}</span> step${a > 1 ? 's' : ''}, with the number to aim for at each one.`, '', `<ol class="px-panel sg-path" style="grid-template-columns:repeat(${a},1fr)">${S.map((x, i) => {
+let e = i; while (S[e + 1] && S[e + 1].c[3] === x.c[3]) e += 1;
+return `${i && S[i - 1].c[3] === x.c[3] ? '' : `<li class="sg-l px-eyebrow${i ? ' r' : ''}" style="grid-column:${i + 1}/${e + 2}">${['Set up', 'Every day', 'When they’re ready'][x.c[3]]}</li>`}<li style="grid-area:2/${i + 1}"><a href="#${x.a}"><i>${i + 1}</i><strong>${E(x.c[0] || x.t)}</strong>${x.k.html}<small>${x.c[1]}</small></a></li>`;
+}).join('')}</ol>`) : ''}
+${R.length + this.A.length ? this.sec('day', 'Your daily rhythm', 'Work through these today. The ticks clear every morning.', R.length ? '<span class="px-tag plain px-n" data-sg-dn></span>' : '', `${R.length ? `<ul class="px-panel sg-day">${R.map((x, i) => { const k = new KeyNumber(x); return `<li data-i="${i}">${this.ck(x)}${k.html || '<span></span>'}<span>${t.inline(k.rest)}</span></li>`; }).join('')}</ul>` : ''}${this.A.map((x) => `<div class="dy-later sg-ahead"><svg class="px-ic" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg><span>${t.inline(x)}</span><a class="px-btn sm" href="${L.href('daily')}">Open today’s list</a></div>`).join('')}`) : ''}
+${a ? this.sec('steps', a > 1 ? `The ${w} steps` : 'The step', 'Tick one off when it’s up and running, or tell your AI and it ticks it for you.', '<span class="px-tag plain px-n" data-sg-c></span>', `<ol class="px-panel ip-steps">${S.map((x, i) => `<li><div class="ip-st sg-st" id="${x.a}">${this.ck(x.t)}<div><b>${i + 1}. ${E(x.t)}</b>${x.c[2] ? `<p>${x.c[2]}</p>` : ''}${x.s.text ? `<details class="px-src sg-more"><summary>How to do it</summary><p>${t.inline(x.s.text).replace(/https?:\/\/[^\s<]*[\w/]/g, (u) => `<a href="${u}"${Html.EXT}>${u}</a>`)}</p></details>` : ''}</div><div class="c">${this.chip(x.p)}${x.s.id === 'S7' ? this.chip(L.meta('mc-landing'), 'Your sales page') : ''}</div>${x.k.m ? `<span class="t">${x.k.html}${x.c[1]}</span>` : ''}</div></li>`).join('')}</ol>`) : ''}
+${T ? this.sec('plat', 'Per-platform plan', 'Same method everywhere. What changes is where they gather and how you reach out.', '', `<div class="px-panel"><table class="sg-tb"><thead><tr>${cols.map((x) => `<th class="px-eyebrow">${E(x)}</th>`).join('')}</tr></thead><tbody>${T.rows.filter(Array.isArray).map((r) => `<tr><th>${t.inline(r[0])}</th>${r.slice(1).map((x, i) => `<td data-l="${E(cols[i + 1] || '')}">${this.r.blocks.cell(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`) : ''}
+${this.sec('rules', 'Rules to keep', 'These protect your accounts and your welcome in each group.', '', `<ul class="px-note sg-rules">${[...SocialStrategyPage.RULES, ...notes.map((m) => [m[1], m[1] ? m[2][0].toUpperCase() + m[2].slice(1) : m[2]])].map((r, i) => `<li><svg class="px-ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="${i < 2 ? 'M6 6l12 12' : 'M8 12.5l2.7 2.7L16 9.5'}"/></svg><span><b>${E(r[0])}</b>${t.inline(r[1])}</span></li>`).join('')}</ul>`)}
+${ideas.length ? `<div class="px-sec px-panel sg-idea"><span class="px-tag warn">${one} worth testing: not proven yet</span>${ideas.map((x) => `<p>${t.inline(x)}</p>`).join('')}</div>` : ''}${L.done(id)}`;
+}
+mount(app, doc, storage, ui) {
+Object.assign(this, { app, ui, store: new SafeJson(storage) });
+this.over = this.store.get('px-sg');
+if (!doc.querySelector('[href$="plan.css"]')) doc.head.insertAdjacentHTML('beforeend', '<link rel="stylesheet" href="assets/plan.css">');
+app.addEventListener('click', (e) => this.click(e));
+this.paint();
+}
+today() { const t = Day.today(); if (this.day.on !== t) { this.day = this.store.get('px-sg-day'); if (this.day.on !== t) this.day = { on: t }; } return this.day; }
+click(e) {
+const b = e.target.closest('.sg-st .px-ck'), li = e.target.closest('.sg-day li'), d = this.today();
+if (b) {
+const x = this.S[[...this.app.querySelectorAll('.sg-st .px-ck')].indexOf(b)], v = !this.on(x);
+if (v === (x.s.done === true)) delete this.over[x.s.id]; else this.over[x.s.id] = v;
+this.store.set('px-sg', this.over);
+if (v) this.ui.say(`Done · ${this.S.filter((y) => this.on(y)).length}/${this.S.length} steps`);
+} else if (li) { d[li.dataset.i] = !d[li.dataset.i]; this.store.set('px-sg-day', d); } else return;
+this.paint();
+}
+paint() {
+const S = this.S, a = S.length, on = S.map((x) => this.on(x)), n = on.filter(Boolean).length, x = on.indexOf(false), d = this.today(), q = (s, f) => this.app.querySelectorAll(s).forEach(f), set = (s, v) => q(s, (el) => { el.innerHTML = v; });
+let k = 0;
+q('.sg-st', (el, i) => { el.className = `ip-st sg-st${on[i] ? ' done' : ''}${i === x ? ' next' : ''}`; el.firstChild.setAttribute('aria-checked', on[i]); });
+q('.sg-path a', (el, i) => el.classList.toggle('done', on[i]));
+q('.sg-day li', (el) => { const o = Boolean(d[el.dataset.i]); k += o; el.classList.toggle('done', o); el.firstChild.setAttribute('aria-checked', o); });
+set('[data-sg-c]', `${n} of ${a} done`); set('[data-sg-dn]', `${k} of ${this.R.length} today`);
+set('[data-sg]', `<span class="px-ring" style="--rp:${(n / a) * 100}"><span><b class="px-n">${n}/${a}</b><small>steps done</small></span></span><div><div class="px-eyebrow">${x < 0 ? 'All set up' : `${n ? 'Next, step' : 'Start with step'} ${x + 1}`}</div><b>${x < 0 ? 'Every step is done. Keep the daily rhythm going.' : Html.esc(S[x].t)}</b>${x < 0 ? '' : `<a href="#${S[x].a}">Go to the step ${Html.icon('arrow')}</a>`}</div>`);
+}
 }
 class CalendarView {
 static STATUS = { scheduled: 'Scheduled', posted: 'Posted', skipped: 'Skipped', unreported: 'Not reported' };
@@ -1715,6 +1783,7 @@ if (!this.view) {
 const social = new SocialRenderer(new PageRenderer(this.store, this.layout)), data = this.store.getPage(pageId);
 if (pageId === 'sm-calendar' && data) new CalendarView(social, data, Day.at(data)).mount(app);
 if (pageId === 'sm-tracker' && data) new TrackerView(social, data, Day.at(data)).mount(app);
+if (pageId === 'sm-strategy' && data) new SocialStrategyPage(social.r, data).mount(app, this.doc, EmpathySite.storage(), this.ui);
 new CopySheet(app).mount();
 }
 this.ui.bind();

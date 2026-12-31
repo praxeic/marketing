@@ -110,13 +110,13 @@ class Spec {
     postStatus: { scheduled: 'Scheduled', posted: 'Posted', skipped: 'Skipped' },
     methodPages: ['sm-strategy', 'sm-calendar', 'sm-tracker'],
     plan: [
-      ['S1', 'Join groups that have your audience', 'sm-places'],
-      ['S2', 'Post in each group daily: value and booster posts', 'sm-group-posts'],
-      ['S3', 'Make connections: friend requests and follows, up to 100 a day', 'sm-scripts', 'friend-request'],
-      ['S4', 'Post on your personal profile 1 to 2 times a day: solution, results and offer posts', 'sm-profile-posts'],
-      ['S5', 'Start 10 to 20 new Messenger conversations a day, only with people you have friended', 'sm-scripts', 'dm-opener'],
-      ['S6', 'In those conversations, find what they are dealing with, suggest a time to talk, and book the call yourself', 'sm-scripts', 'booking'],
-      ['S7', 'After booking, send them your landing page video before the call', 'sm-scripts', 'pre-call']
+      ['S1', 'Join your audience’s groups', 'sm-places'],
+      ['S2', 'Post in your active groups', 'sm-group-posts'],
+      ['S3', 'Send friend requests and follows', 'sm-scripts', 'friend-request'],
+      ['S4', 'Post on your personal profile', 'sm-profile-posts'],
+      ['S5', 'Start Messenger conversations', 'sm-scripts', 'dm-opener'],
+      ['S6', 'Book the call yourself', 'sm-scripts', 'booking'],
+      ['S7', 'Send your landing page video', 'sm-scripts', 'pre-call']
     ]
   };
 
@@ -3818,13 +3818,15 @@ class PageDataChecks {
     // Rendered page checks (A3)
     if (renderedHtml) {
       r.check(!renderedHtml.includes('Not built yet'), `${prefix}: built page still renders "Not built yet"`);
-      r.check(renderedHtml.includes('Ideas worth testing'), `${prefix}: rendered page must show "Ideas worth testing"`);
-      r.check(renderedHtml.includes('Not proven yet.'), `${prefix}: rendered page must label the ideas section "Not proven yet."`);
+      // The Social strategy page (approved Dec 31 2026 mockup) tags its idea "Idea worth testing: not proven yet".
+      const ideas = id === 'sm-strategy' ? 'worth testing: not proven yet' : 'Ideas worth testing';
+      r.check(renderedHtml.includes(ideas), `${prefix}: rendered page must show "${ideas}"`);
+      if (id !== 'sm-strategy') r.check(renderedHtml.includes('Not proven yet.'), `${prefix}: rendered page must label the ideas section "Not proven yet."`);
       const flat = HtmlUtils.collapse(renderedHtml);
       const qPos = flat.indexOf(HtmlUtils.collapse(HtmlUtils.escape(pageMeta.question)));
       const sPos = stmtOk ? flat.indexOf(HtmlUtils.collapse(HtmlUtils.escape(stmt.text))) : -1;
       const evPos = flat.indexOf('The evidence') !== -1 ? flat.indexOf('The evidence') : flat.indexOf('From your answers');
-      const exPos = flat.indexOf('Ideas worth testing');
+      const exPos = flat.indexOf(ideas);
       if (qPos !== -1 && sPos !== -1 && exPos !== -1) {
         r.check(qPos < sPos && sPos < exPos, `${prefix}: render order must be question -> statement -> Ideas worth testing`);
         if (evPos !== -1) {

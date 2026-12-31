@@ -162,7 +162,7 @@ The owner's business facts: `EmpathyMap.business({ ... })` with the 21 fields `n
 
 ### `data/owner.js`
 
-The owner interview, written by `/marketing-research` or `/marketing` before any research: `EmpathyMap.owner({ "business", "websites", "created", "answers" })`, with `answers` holding the 7 keys `audience`, `know`, `target`, `websites`, `offer`, `obstacle`, `desire` in that order, each `{ "key", "question", "answer", "skipped" }`. The exact shape, the questions and the `OWNER.md` mirror are in `owner-interview.md`. The answers are the owner's view: they show on research pages under "What you said" and never count as evidence.
+The owner interview, written by `/marketing-research` or `/marketing` before any research: `EmpathyMap.owner({ "business", "websites", "created", "answers" })`, with `answers` holding the 7 keys `audience`, `know`, `target`, `websites`, `offer`, `obstacle`, `desire` in that order, each `{ "key", "question", "answer", "skipped" }`. `owner-interview.md` holds the questions and `OWNER.md` mirror. The answers are the owner's view: they show on research pages under "What you said" and never count as evidence.
 
 On the Overview page (`index.html`), the site renders one block per area showing the area's one-line summary and, for each page in that area, its title and main statement linked to the page (or `"Not built yet"` with the command that builds it).
 

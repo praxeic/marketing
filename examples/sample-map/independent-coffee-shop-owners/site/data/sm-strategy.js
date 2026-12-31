@@ -16,7 +16,7 @@ EmpathyMap.page({
       },
       {
         "id": "S2",
-        "text": "One post a day in every Active posting group, alternating booster and value posts: a booster question one day, its value post the next. Reply to every comment within the hour.",
+        "text": "Post 1 time per day in each Active posting group: a booster today, its value post tomorrow. Reply to every comment within the hour.",
         "done": false,
         "doneOn": ""
       },
@@ -72,7 +72,7 @@ EmpathyMap.page({
           "flag": ""
         },
         {
-          "label": "2. Post in each group daily: value and booster posts",
+          "label": "2. Post 1 time per day in each Active posting group: a booster today, its value post tomorrow",
           "text": "Post value and ask for nothing; groups usually ban offers, so never pitch inside a group. A booster is a polarizing true/false or one-word question built from a myth the audience believes, worded so readers think you took a side and want to correct you. The argument in the comments makes the platform show your next post, the value post, to everyone who engaged. Group posts may open on the pains and desires in their own words.",
           "flag": ""
         },
@@ -158,7 +158,7 @@ EmpathyMap.page({
           "flag": ""
         },
         {
-          "text": "Each group you are actively posting in: post every day, a booster one day and its value post the next.",
+          "text": "Each group you are actively posting in: post 1 time per day, a booster today and its value post tomorrow.",
           "flag": ""
         },
         {

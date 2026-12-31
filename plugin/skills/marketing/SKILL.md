@@ -57,13 +57,13 @@ Follow "The business details" in `../marketing-research/owner-interview.md`. If 
 
 ## Step 4: Build OFFER, MARKETING COPY, EMAIL, SOCIAL MEDIA, mirrors, and `landing.html`
 
-Follow `method.md` for every page's required blocks, exact headings, exact field labels, exact card titles/tags/counts, slot-to-source mapping, and Markdown mirror layout. Follow `../marketing-research/data-format.md` for the exact `EmpathyMap.marketing(...)` and `EmpathyMap.page(...)` envelopes.
+`method.md` is the canonical copy method and mirror contract; `../marketing-research/data-format.md` owns the data envelopes and field contract. Read `email.md` and `social.md` for their area-specific rules; build Offer before Marketing Copy, then Email and Social.
 
 ### Shared copy and evidence rules
 
-`method.md` is authoritative for page envelopes/structures, exact labels/counts, slot mapping, `quoteRefs`, verbatim evidence, flags, buyer voice, commitment markers, headlines, posts, sales-page beats, and mirrors. Read `email.md` before `em-*`, `social.md` before `sm-*`; build `of-*` before `mc-*`, then Email and Social. Map-mode emails cite resolved buyer/prospect quotes. Never leave text empty. Serialize data with `JSON.stringify`/`json.dumps`, then `node --check` each written `.js`. Add no promo, pricing, upsells, tracking parameters, or extra links to data, mirrors, or pages.
+Use `method.md`/`data-format.md` for quote refs, verbatim buyer evidence, flags, owner-confirmation markers, and exact page content. Map-mode emails cite resolved buyer/prospect quotes. Never leave text empty. Serialize data with `JSON.stringify`/`json.dumps`, then `node --check` each written `.js`. Add no promo, pricing, upsells, tracking parameters, or extra links to data, mirrors, or pages.
 
-With `business.js`, use only owner-provided details. Non-email CTAs may use supplied booking/landing links; email asks for reply or uses supplied `landingUrl`/`website`, never `bookingUrl`. Use phone/email when inviting contact, `license` for qualifications, and `offerName`/`offerPrice`/`guarantee` only when stated. Social `sm-*` never has booking links. Rendered `landing.html` has no bracket placeholders: fill only supplied facts, omit unsupported claims/assets, and write around gaps. Without prices, `elsewhere`, `elsewhereTotal`, `yourPrice` are `""`; without genuine urgency use `urgency: null`; without owner guarantee leave `guarantee.paragraphs` empty. Landing CTAs go to booking page or, absent one, landing page; include supplied phone/email/hours/area and owner photo/logo only when paths exist. Owner details are statements, not research evidence.
+With `business.js`, use only owner-provided details: non-email CTAs may use supplied booking/landing links; email asks for a reply or uses supplied `landingUrl`/`website`, never `bookingUrl`; social has no booking links. Use phone/email for contact, `license` for qualifications, and `offerName`/`offerPrice`/`guarantee` only when stated. `landing.html` has no bracket placeholders: fill only supplied facts, omit unsupported claims/assets, and write around gaps. Without prices, `elsewhere`, `elsewhereTotal`, and `yourPrice` are `""`; without real urgency use `urgency: null`; without an owner guarantee leave `guarantee.paragraphs` empty. Landing CTAs use booking page or, absent one, landing page; include supplied phone/email/hours/area and owner photo/logo only when their paths exist. Owner details are statements, never research evidence.
 
 ### Generating `site/landing.html`
 
@@ -75,13 +75,9 @@ It uses the local template/data with no dependencies or network and writes only 
 
 ### Build the Plan data
 
-After research-backed copy and the social kit exist, write missing Plan files from saved research/assets using the exact `../marketing-research/data-format.md` shapes. Keep owner-facing prose; invent no quotes, results, prices, guarantees, or completed actions.
+After research-backed copy and the social kit exist, write only missing Plan files. Use `../marketing-research/data-format.md` for the full report, plan, and practice-card contracts, including source fields, steps/counters, and exact lines. `/marketing-research` may create or refresh only the report after interview, verified research, and linked assets; refresh only on request with `.bak`.
 
-- **Report:** five ranked priorities from full research; exact cited quotes; owner verdicts from `confirmation.owner`; competitor gaps from `ca-*`; USP from `bj-14`; registered `do` links. Use `thesis.t`, `lede`, `insight` (home headline, `data-format.md`), `sub`; omit totals the page computes. `/marketing-research` may create/refresh only the report when research and linked assets exist; refresh only on request with `.bak`.
-- **Plan:** three phases, about 18 one-time steps linked to registered assets (`overview` links to the home practice card), positive minutes, recorded completion dates only, no stored read time. Daily counters use `id`, `t`, `min`, `max`, `why` from `sm-strategy` Rhythm (`min: 0` is tick-only; otherwise reaching `min` completes it); stable IDs back `px-day` overlays. Up to 100 friend requests and 10–20 conversations, by hand.
-- **Practice:** invented first name, map-grounded situation, one fingerprint-matching buyer/prospect quote, and exactly three verbatim owner-copy lines from first group booster, DM opener, elevator pitch, each linked to its registered source page. `/practice-customer` may reuse the persona.
-
-`/marketing` creates all missing files after the kit. Refresh existing only on explicit request after `.bak`. Parse-check every new file and verify shape, quote fingerprint/ref, registry links, recorded dates, and exact practice-line source matches (manually if Node is unavailable). Apply shared claim/owner-confirmation safeguards from `data-format.md` to every field.
+`/marketing` creates missing report, plan, and practice files after the kit. Refresh existing only on explicit request after `.bak`. Keep prose owner-facing; invent no quotes, results, prices, guarantees, or completed actions. Apply `data-format.md`'s claim/owner-confirmation safeguards to every field. Parse-check each new file and verify shape, fingerprints/refs, registry links, recorded dates, and exact practice-line source matches (manually if Node is unavailable).
 
 ## Step 5: Report to the user
 
