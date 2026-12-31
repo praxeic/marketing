@@ -8,7 +8,7 @@ Build these 7 pages after OFFER and MARKETING COPY, using `method.md` envelope, 
 
 ## `sm-strategy` (`social-strategy.html`), the cover page
 
-The site shows the 7-step appointment-booking cover timeline. `plan.steps`: `{ "id": "S1", "text", "done": false, "doneOn": "" }`, `S1`–`S7` in order; tailor `text` to this audience. Only the user's report marks a step done: back up to `data/sm-strategy.js.bak`, set `done: true` and `doneOn` (`YYYY-MM-DD`), then `node --check`.
+`plan.steps`: `{ "id": "S1", "text", "key", "done": false, "doneOn": "" }`, `S1`–`S7` in order; tailor `text` to this audience. Optional `key`: the target shown before the step's unit (`1`, `up to 100`, `1–2`, `15 min`); omit if none; `unit` only to change the unit words. Only the user's report marks a step done: back up to `data/sm-strategy.js.bak`, set `done: true` and `doneOn` (`YYYY-MM-DD`), then `node --check`.
 
 The 7 steps, in this order (the site prints each title; `text` says how for this audience and platforms):
 
@@ -20,11 +20,11 @@ The 7 steps, in this order (the site prints each title; `text` says how for this
 6. **Book the appointment yourself with SPIN:** one short question per message; wait for each reply: **Situation** (setup/day; `bj-01`, `bj-09`), **Pain** (current difficulty; `bj-05`, `bj-06`), **Implication** (cost if it continues; `bj-07`, `bj-08`), **Need** (meaning of solving it; `bj-03`, `bj-04`, `bj-13`). Then suggest a specific phone-call day/time and add it to your calendar.
 7. **After booking, send the landing-page video** before the call so it can focus on pain, desire, and commitment.
 
-The plugin only gives instructions: **the user handles every request, post, and message by hand; never automate them.**
+The plugin only gives instructions: **the user handles every request, post, message, join, and like by hand; never automate them.**
 
 Blocks: those 7 steps in a `steps` block (exactly 7, same order, no others), a per-platform `table` (where audience gathers, what to do, where offers go), and a rhythm `list`.
 
-Default rhythm: write 2 weeks ahead; steps 2–5 daily (1 post per day in each `Active posting` group: a booster today, its value post tomorrow; comment in `Active commenting` groups); reply to every comment within an hour.
+Default rhythm: write 2 weeks ahead; steps 2–5 daily (step 2: one post per group per day; comment in `Active commenting` groups); reply to every comment within an hour.
 
 ## `sm-places` (`social-places.html`)
 
@@ -32,7 +32,7 @@ Start from quote sources (`bj-*` platforms, `ca-08`) and search for more. On any
 
 `places`: `[{ "id": "P01", "name", "platform", "url", "status", "size", "activity", "rules", "fits", "move", "checked": "YYYY-MM-DD", "quoteRefs", "flag" }]`. `status`: `Active posting`, `Active commenting`, `Watch only`, or `Archived`; `size`/`activity` only as public; `rules` = self-promotion rules; `fits` = `booster`, `value`, and/or `replies`.
 
-**Facebook caution: protect the user's account above all.** Read only, a few pages per run, slow human pace. Never automate posts, friend requests, messages, joins, or likes; the user does these by hand. At any checkpoint, security check, temporary block, or rate warning, stop, tell the user, and never retry around it.
+**Facebook caution: protect the user's account above all.** Read only, a few pages per run, slow human pace. At any checkpoint, security check, temporary block, or rate warning, stop, tell the user, and never retry around it.
 
 ## Post pages (`social-group-posts.html`, `social-profile-posts.html`, `social-scripts.html`)
 

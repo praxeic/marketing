@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.3 — 2026-12-31
+
+- **Social strategy page polish.** A step shows a number only from its own optional `key` (and `unit`), never one guessed from its text, and never a unit without a number. Ticks are saved per site folder, so two sites no longer share them; daily rhythm ticks follow their line's text.
+
 ## 0.10.2 — 2026-12-31
 
 - **Social strategy page redesign.** The social strategy page shows a progress ring, the group-to-booked-call path, a daily rhythm checklist, the seven steps as tickable rows with their key number and full text behind "How to do it", per-platform cards, rules and an idea worth testing. The duplicated cover timeline is gone. Group posts are one per group per day: the booster today, its value post tomorrow.
