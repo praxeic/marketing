@@ -46,7 +46,6 @@ EmpathyMap.page({
       "from": [
         "bj-01"
       ],
-      "owner": "Your price, shown plainly next to the service.",
       "rule": "Real photos of real people, work and customers. Stock photos make the page read like a slide deck."
     }
   ]

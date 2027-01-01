@@ -660,7 +660,7 @@ sum(n, of, l, ey, b, a) { return `${this.ring(n, of, l)}<div><div class="px-eyeb
 hd(h, q, lead, sum) { return `${this.L.crumb(this.id)}<header class="ip-hd sg-hd sa-hd"><div><h1 class="px-h1">${h}</h1><p class="px-q">${q}</p><p class="sa-lead">${lead}</p></div><div class="px-panel ip-sum"${sum ? '' : ' data-rv'}>${sum || ''}</div></header>`; }
 end(h, p, side) { return `<div class="ir-end sa-end"><div><h2>${h}</h2><p>${p}</p></div>${side}</div>`; }
 empty(cmd, what) { return `${this.L.head(this.id)}<div class="px-panel px-empty"><p>Not built yet. Run <code>${cmd}</code> ${what}.</p></div>`; }
-row(id, k, t, p, c, ch) { return `<li><div class="ip-st sg-st" id="${id}">${k}<div><b>${t}</b><p>${p}</p></div><div class="c">${c}</div><span class="t">${ch}</span></div></li>`; }
+row(id, k, t, p, c, ch) { return `<li><div class="ip-st sg-st" id="${this.e(id)}">${k}<div><b>${t}</b><p>${p}</p></div><div class="c">${c}</div><span class="t">${ch}</span></div></li>`; }
 checks(d) { return this.a(d && d.checks).filter((x) => x.t).map((x, i) => Object.assign({}, x, { k: i + 1, st: ReviewView.st(x.state) })); }
 n(a) { return a.filter((s) => s === 'doing').length; }
 }
@@ -681,7 +681,7 @@ ${this.sec('steps', 'Your steps', 'Tick one off when it’s live. The next audit
 }
 mount(app) {if (!this.S.length) return;const s = this.c.kit.EmpathySite.storage(), q = (x) => app.querySelector(x), rd = () => { try { const v = JSON.parse(s && s.getItem('px-web') || '{}'); return this.H.obj(v) ? v : {}; } catch (e) { return {}; } };const paint = () => {const o = rd(), on = this.S.map((x) => Boolean(o[x.id])), n = on.filter(Boolean).length, x = on.indexOf(false), nx = this.S[x];app.querySelectorAll('.ip-st').forEach((el, i) => { el.className = `ip-st sg-st${on[i] ? ' done' : ''}${i === x ? ' next' : ''}`; el.firstChild.setAttribute('aria-checked', on[i]); });
 q('[data-rv-c]').textContent = `${n} of ${on.length} done`;
-q('[data-rv]').innerHTML = this.sum(n, on.length, 'steps done', nx ? 'Next' : 'All done', nx ? nx.s.t : 'Run the audit again to confirm.', nx ? `<a href="#s-${nx.id}">Go to the step ${this.H.icon('arrow')}</a>` : '');
+q('[data-rv]').innerHTML = this.sum(n, on.length, 'steps done', nx ? 'Next' : 'All done', nx ? nx.s.t : 'Run the audit again to confirm.', nx ? `<a href="#s-${this.e(nx.id)}">Go to the step ${this.H.icon('arrow')}</a>` : '');
 };app.addEventListener('click', (e) => { const b = e.target.closest('.ip-st .px-ck'), o = rd(); if (!b) return; const k = b.parentNode.id.slice(2); o[k] = !o[k]; try { s.setItem('px-web', JSON.stringify(o)); } catch (x) { /* private mode */ } paint(); });paint();}
 }
 class PracticeView extends ReviewView {render() {const E = this.e, cu = this.id === 'pr-customer', k = (s) => `${s.on}${s.folder || s.file}`, all = this.a(this.d && this.d.sessions).sort((x, y) => k(y).localeCompare(k(x)));
@@ -958,6 +958,8 @@ a.px-card{text-decoration:none}
 .wb-s{padding:26px 28px;border-bottom:1px dashed var(--line)}
 .wb-s>h3{margin:6px 0 8px;font:700 22px/1.25 var(--display)}
 .wb-s>p{color:var(--ink-2)}
+.wb-s>blockquote{margin:8px 0;padding:10px 14px;border-left:3px solid var(--line);color:var(--ink)}
+.wb-s cite{display:block;font-size:12px;color:var(--muted)}
 .wb-ph{display:grid;place-items:center;min-height:110px;margin:12px 0;border-radius:var(--r);background:repeating-linear-gradient(135deg,var(--sunk) 0 8px,var(--bg) 8px 10px);font-size:13px;color:var(--muted)}
 .wb-in{display:block;max-width:420px;font-size:13px;font-weight:600}
 .wb-in i{min-height:36px;margin:4px 0 10px}
@@ -1578,7 +1580,7 @@ return `<article class="px-panel sp-post"><div class="sp-hd"><h3>${Html.esc(p.ti
 }
 }
 class SavedCopy {constructor(store) { this.store = store; this.biz = store.businessInfo(); }
-get(ref) {const [pid, part] = String(ref || '').split(' '), d = this.store.getPage(pid);if (!d) return {};if (!part) return { p: (d.statement || {}).text };const l = d.landing || {}, v = l[part], o = Html.obj(v) ? v : {}, f = (x) => (this.biz.ready() ? this.biz.fill(x) : x);if (part === 'headline') return { h: f(l.headline), p: f(l.subhead) };if (part === 'form') return { form: Html.arr(o.fields).map((x) => x.label), button: (l.cta || {}).button };const it = (x) => (x.question ? { t: f(x.question), p: f(x.answer) || 'Answer to add' } : x.name ? { t: f(x.name), p: f(x.description) } : f(x.text || x));return { h: f(o.subhead || o.name), p: [o.tagline, ...Html.arr(o.paragraphs).map((x) => x.text || x)].filter(Boolean).map(f), items: Html.arr(Array.isArray(v) ? v : o.items || o.steps || o.perfectFor).map(it) };}
+get(ref) {const [pid, part] = String(ref || '').split(' '), d = this.store.getPage(pid);if (!d) return {};if (!part) return { p: (d.statement || {}).text };const l = d.landing || {}, v = l[part], o = Html.obj(v) ? v : {}, f = (x) => (this.biz.ready() ? this.biz.fill(x) : x);if (part === 'headline') return { h: f(l.headline), p: f(l.subhead) };if (part === 'form') return { form: Html.arr(o.fields).map((x) => x.label), button: (l.cta || {}).button };const it = (x) => (x.question ? { t: f(x.question), p: f(x.answer) || 'Answer to add' } : x.name ? { t: f(x.name), p: f(x.description) } : x.aside ? { t: f(x.text), p: f(x.aside) } : f(x.text || x));return { h: f(o.subhead || o.name), p: [o.tagline, ...Html.arr(o.paragraphs).map((x) => x.text || x), o.result, o.signoff, o.from].filter(Boolean).map(f), q: Html.arr(o.pullQuotes).filter(Html.obj).map((x) => ({ i: f(x.intro), t: f(x.text), w: f(x.who) })), items: Html.arr(Array.isArray(v) ? v : o.items || o.steps || o.perfectFor || o.imagine).map(it) };}
 }
 class WebsitePlan {static IDS = 'wb-home wb-results wb-sales wb-policies wb-contact wb-services wb-about wb-team'.split(' ');static NAV = 'Home Services Results About Team Contact'.split(' ');static HAVE = { true: ['ok', 'You have it'], false: ['bad', 'You need it'], null: ['warn', 'Check if you have it'] };constructor(r, data) { this.r = r; this.d = data; this.biz = r.store.businessInfo(); this.copy = new SavedCopy(r.store); }
 t(v) { return this.r.text.inline(v); }
@@ -1593,12 +1595,12 @@ ${laws.length ? `<section class="px-sec">${Html.hd('The laws you’re under', 'O
 <div class="px-note">${Html.icon('warn')}<span><b>This is not legal advice.</b> It shows what each page is for. Ask a lawyer where you are to confirm what applies to you.</span></div></section>` : ''}`;
 }
 sec(s, i) {const own = Html.obj(s.frame) ? s.frame : {}, f = Object.assign(this.copy.get(own.reuse), ...Object.keys(own).filter((k) => own[k]).map((k) => ({ [k]: own[k] })));const btn = [f.button && `<span class="px-btn pri sm">${Html.esc(f.button)}</span>`, f.tel && `<a class="px-btn sm" href="${Html.esc(this.biz.tel())}">Call ${Html.esc(this.biz.get('phone') || 'your number')}</a>`].filter(Boolean).join(' ');
-return `<div class="wb-s" id="wb-${s.id}"><span class="px-eyebrow">${i + 1} · ${Html.esc(s.name)}</span>${f.h ? `<h3>${this.t(f.h)}</h3>` : ''}${[].concat(f.p || []).map((p) => `<p>${this.t(p)}</p>`).join('')}${this.cards(Html.arr(f.items))}
+return `<div class="wb-s" id="wb-${Html.esc(s.id)}"><span class="px-eyebrow">${i + 1} · ${Html.esc(s.name)}</span>${f.h ? `<h3>${this.t(f.h)}</h3>` : ''}${[].concat(f.p || []).map((p) => `<p>${this.t(p)}</p>`).join('')}${Html.arr(f.q).map((x) => `${x.i ? `<p>${this.t(x.i)}</p>` : ''}<blockquote>${this.t(x.t)}${x.w ? ` <cite>${this.t(x.w)}</cite>` : ''}</blockquote>`).join('')}${this.cards(Html.arr(f.items))}
 ${Html.arr(f.photo).map((x) => `<div class="wb-ph">Real photo: ${Html.esc(x)}</div>`).join('')}${Html.arr(f.form).map((x) => `<label class="wb-in">${Html.esc(x)}<i class="wb-ph"></i></label>`).join('')}${btn ? `<p>${btn}</p>` : ''}</div>`;
 }
 part(s, i) {const refs = Html.arr(s.from), ids = refs.filter((x) => !/\s/.test(x)).concat(s.frame && s.frame.reuse ? s.frame.reuse.split(' ')[0] : []);const links = [...new Set(ids)].map((id) => this.r.store.pageMeta(id)).filter(Boolean).map((p) => `<a class="px-chip" href="${p.file}">${Html.esc(p.title)}</a>`).join(' ');
 const checks = Html.arr(s.checklist).filter(Html.obj).map((c) => { const [k, l] = WebsitePlan.HAVE[typeof c.have === 'boolean' ? c.have : null]; return `<li><div class="px-li-hd"><b>${this.t(c.t)}</b><span class="px-tag ${k}">${l}</span></div><p>${this.t(c.p)}</p></li>`; }).join('');
-const choices = Html.arr(s.choices).filter(Html.obj);return `<li><div class="px-li-hd"><b>${i + 1} · ${Html.esc(s.name)}</b><a href="#wb-${s.id}">See it in the page ↑</a></div><dl class="px-fl">${this.rows([['What it is', s.what], ['Why it’s there', s.why], ['Your copy says', s.says], ['You provide', s.owner], ['Site-wide rule', s.rule]].map(([k, v]) => [k, v && this.t(v)]).concat([['Where it came from', links]]))}</dl>
+const choices = Html.arr(s.choices).filter(Html.obj);return `<li><div class="px-li-hd"><b>${i + 1} · ${Html.esc(s.name)}</b><a href="#wb-${Html.esc(s.id)}">See it in the page ↑</a></div><dl class="px-fl">${this.rows([['What it is', s.what], ['Why it’s there', s.why], ['Your copy says', s.says], ['You provide', s.owner], ['Site-wide rule', s.rule]].map(([k, v]) => [k, v && this.t(v)]).concat([['Where it came from', links]]))}</dl>
 ${choices.length ? `<p class="px-eyebrow">Pick one you can honor</p>${this.cards(choices)}` : ''}${checks ? `<ul class="px-li">${checks}</ul>` : ''}${this.r.quotes.sources(refs.filter((x) => /\s/.test(x)), this.d.id)}</li>`;
 }
 }

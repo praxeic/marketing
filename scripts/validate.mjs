@@ -5387,6 +5387,7 @@ class ReviewDataChecks {
     r.check(audit && st.length > 0, `${L}: needs data/wb-audit.js and at least one step`);
     r.check(new Set(st.map((s) => s && s.id)).size === st.length, `${L}: step ids must be unique`);
     st.forEach((s, i) => r.check(s && open.has(s.id) && this.str(s.t) && this.str(s.do), `${L}: steps[${i}] needs t, do and the id of an audit check that is not doing`));
+    r.check([...open].every((id) => st.some((s) => s && s.id === id)), `${L}: every audit check that is not doing needs a step`);
   }
 
   practice(L, id, d) {
