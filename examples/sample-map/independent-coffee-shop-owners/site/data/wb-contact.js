@@ -57,12 +57,12 @@ EmpathyMap.page({
       "name": "A face behind the phone",
       "frame": {
         "photo": [
-          "Sam at the desk where calls are answered"
+          "You at the desk where calls are answered"
         ]
       },
       "what": "A real photo of the person who answers.",
       "why": "A face makes the call feel safe to make.",
-      "says": "Sam, who answers the phone.",
+      "says": "You, the person who answers the phone.",
       "owner": "A real photo of you.",
       "rule": "Real photos of real people, work and customers. Stock photos make the page read like a slide deck."
     }

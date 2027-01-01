@@ -21,7 +21,7 @@ EmpathyMap.page({
           }
         ],
         "photo": [
-          "Sam, a real portrait",
+          "You, a real portrait",
           "Each team member, a real portrait"
         ]
       },

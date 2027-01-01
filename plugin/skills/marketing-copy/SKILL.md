@@ -5,7 +5,7 @@ description: "Write or check marketing copy for any channel—ads, emails, headl
 
 # Marketing copy: write or check from saved research
 
-Before saving generated copy, apply the **Human critic pass** in `../marketing/method.md`; for a pitch, collapse audience lists into one natural description.
+Before saving generated copy, apply the **Human critic pass** in `../marketing/method.md`.
 
 Use the saved `/marketing-research` map; do not browse unless asked. For blocked/wrong fetches, follow `../marketing-research/browser-fallback.md`. Named-purpose audience research routes to `/marketing-research` → “Special research requests.”
 

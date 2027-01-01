@@ -37,10 +37,11 @@ EmpathyMap.page({
       "id": "fit",
       "name": "Who it’s for",
       "frame": {
-        "reuse": "mc-landing clarity"
+        "h": "Made for the owner who runs one shop and still does the books",
+        "p": "If you close up, then sit down with the numbers, this is for you."
       },
-      "what": "Who the service is a perfect fit for.",
-      "why": "A visitor who sees themselves in the list keeps going.",
+      "what": "One plain line on who the service is for.",
+      "why": "A visitor who sees themselves in it keeps going.",
       "says": "One-shop owners who do their own books.",
       "from": [
         "bj-01"

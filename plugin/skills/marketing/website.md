@@ -2,7 +2,7 @@
 
 Use saved owner, audience, competitor, offer, General messaging, and business facts. Follow `../marketing-research/data-format.md` → `### Website plan pages (wb-*)`; apply the critic in `method.md` and don't restate keys.
 
-Write `website-overview`, then `wb-home`, `wb-results`, `wb-sales`, `wb-policies`, `wb-contact`, `wb-services`, `wb-about`, `wb-team`. Keep all nine pages separate and on-brand. Use supplied real photos of people, work, customers; list missing assets. Invent no people, credentials, or proof.
+`website-overview` has no data; write `wb-home`, `wb-results`, `wb-sales`, `wb-policies`, `wb-contact`, `wb-services`, `wb-about`, `wb-team`. Keep each page separate, on-brand. Use supplied real photos of people, work, customers; list missing assets, naming roles (you, your crew), never people. Invent no people, credentials, or proof.
 
 ## Overview and home (`wb-home`)
 
@@ -16,7 +16,7 @@ Explain the questions in this order; trust sits behind every answer, not in a se
 Make one homepage section answer each question, in order:
 1. **What it is:** plain hero headline (offer + who it helps), first-step CTA (supplied form/action/download), phone in top menu.
 2. **How it works:** a real case study with pain, desired result, method/USP, and a path for a similar visitor. If unsupported, explain the owner's actual method and difference.
-3. **Results for me:** real testimonials with actual results from avatars matching demographically, geographically, and financially, without hidden prerequisites. Invent none; name profiles to collect.
+3. **Results for me:** real testimonials with actual results from avatars matching demographically, geographically, and financially, without hidden prerequisites. Invent none; name profiles to collect, each one person in a natural sentence, not a string of traits.
 4. **Get started:** exactly three steps: first CTA, doing the primary offer, living its benefits.
 5. **Guarantee:** offer 2–3 frameworks the owner can honor (satisfaction/refund, correction/redo, or measurable commitment with supportable terms). State tradeoffs; ask them to choose/confirm; promise nothing for them.
 
@@ -28,7 +28,7 @@ FAQ at bottom answers researched objections. Add feedback form for why visitors 
 - **`wb-sales`:** reuse `mc-landing` and its flow for the primary offer; never duplicate/conflict with its copy.
 - **`wb-policies`:** owner's jurisdiction only; show have/need, policy coverage, and no-legal-advice note. No GDPR for US-only owners, CCPA for Europe-based owners, or laws inferred from visitors.
 - **`wb-contact`:** current locations, service area, address, email, and working phone; phone must be tappable. Flag missing or unverified details.
-- **`wb-services`:** real products for e-commerce or services for others, tailored to the business and offer; invent none.
+- **`wb-services`:** real products for e-commerce or services for others, tailored to the business and offer; invent none. Say who it's for in one natural line, never a list of audience types.
 - **`wb-about`:** use the exact interview below, write only from answers, close with General `mc-mission`, and check they agree.
 - **`wb-team`:** separate authority page with real team names, faces, roles, and credentials, tailored to business type.
 
