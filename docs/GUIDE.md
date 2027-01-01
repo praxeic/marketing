@@ -107,6 +107,13 @@ Once your map is saved, ask for one-off marketing copy for any channel—ads, em
 - **Claude Code:** run **`/praxeic-marketing:marketing-copy`** (short: `/marketing-copy`).
 - **ChatGPT / Codex:** invoke the **`praxeic-marketing:marketing-copy`** skill.
 
+### `/social-audit` — check your own social accounts
+
+Share screenshots of your own profiles and recent posts and answer a few questions. It scores you against the seven-step social method, shows the top three fixes, rewrites weak posts in your customers' words, and ticks what you already do in the Social strategy plan. Run it again later to see what changed since your last audit. It never logs in, scrapes, or posts for you.
+
+- **Claude Code:** run **`/praxeic-marketing:social-audit`** (short: `/social-audit`).
+- **ChatGPT / Codex:** invoke the **`praxeic-marketing:social-audit`** skill.
+
 ### `/practice` — choose a rehearsal, or use a specific mode
 
 `/practice` is the router: it asks which practice you want or infers it from your request, then hands off to the best-fit command. Use a specific command directly when you already know what you want:
@@ -155,6 +162,7 @@ empathy-map/independent-coffee-shop-owners/
 - `skills/marketing-research/`: the owner interview and three-perspectives rule, Buyer's Journey method, Competitive Analysis guide, data format, the 37-page local site template and two small map tools, all packed as Markdown that the skill writes into your project folder.
 - `skills/marketing-copy/`: answers questions and writes or checks copy from a saved four-area map.
 - `skills/marketing/`: the general entry point. Builds the Offer and Marketing Copy areas, generates standalone `landing.html`, and routes requests that fit another command better.
+- `skills/social-audit/`: audits your own social accounts from screenshots and answers, writes the Social audit page data and updates the Social strategy plan.
 - `skills/practice/`: the practice router, plus the shared persona, session and report files the three practice skills use.
 - `skills/practice-customer/`, `skills/practice-cold-call/`, `skills/practice-sales-call/`: an open customer conversation, a scored cold call and a scored sales call, each built from a saved map.
 - The GitHub repository also holds the editable template sources, the sample map and a zero-dependency checker; they are not part of the installed plugin.

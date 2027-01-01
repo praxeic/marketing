@@ -26,8 +26,8 @@ Keep the current run at the top level. When an audit exists, Social strategy's U
 
 For every re-run, first append the previous current run to top-level `history` as `{ on: basis.on, steps: { S1: state, S2: state, S3: state, S4: state, S5: state, S6: state, S7: state } }`, using each prior top-level step's `id` and `state`. Keep the existing history entries, append only, and never delete or reorder them. Then replace the top-level current run with the new audit, leaving its `steps` as the seven current step objects. History dates are valid `YYYY-MM-DD` dates in oldest-first order; `partly` is a checked state and `not-checked` is unchecked.
 
-Set `basis.next` to the next re-run date.
+Before a re-run rewrites `data/sm-audit.js`, save `sm-audit.js.bak`. Set `basis.next` to the next re-run date.
 
 ## Update the strategy plan
 
-In `data/sm-strategy.js`, update existing `plan.steps` by `id` only; never reorder or append steps. For every audited `doing` step set `done: true` and `doneOn` to the audit date. If a prior tick is no longer supported by the audit, set `done: false` and `doneOn: ""`; the audit's evidence is the note for that untick. Preserve correct existing ticks. Serialize with `JSON.stringify` and run `node --check` on each file. Save `sm-strategy.js.bak` before editing. If `sm-strategy.js` is missing or corrupt, skip the plan update and say so.
+In `data/sm-strategy.js`, update existing `plan.steps` by `id` only; never reorder or append steps. For every audited `doing` step set `done: true` and `doneOn` to the audit date. If a prior tick is no longer supported by the audit, set `done: false` and `doneOn: ""`; the audit's evidence is the note for that untick. Preserve correct existing ticks. Serialize with `JSON.stringify` and run `node --check` on each file (without Node, check that each file is one valid call with valid JSON). Save `sm-strategy.js.bak` before editing. If `sm-strategy.js` is missing or corrupt, skip the plan update and say so.

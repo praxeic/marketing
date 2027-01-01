@@ -59,7 +59,7 @@ Menu order: PLAN (`implementation-report`, `implementation-plan`, `daily`); RESE
 | `mc-story-ads` | `copy-story-ads.html` | `data/mc-story-ads.js` |
 | `funnel-placeholder` | `funnel.html` | — |
 
-`sm-audit.js`: `{id,built,source,basis:{screenshots,answers,on,next},gap,blind,steps:[{id,state,you,unit,aim,fix,saw,src}],reply:{you,ok},fixes:[{title,steps,quote|seen,shot:{n,label,box},why,do,pages}],posts:[{verdict,platform,on,shot,before,bad,after,words,ref,where}],platforms:[{name,saw,change,shots}],order,answers:[[question,answer]],history:[{on,steps:{S1..S7}}]}`; each non-empty `posts[].words` phrase is verbatim in its buyer/prospect quote `ref`.
+`sm-audit.js`: `{id,built,source,basis:{screenshots,answers,on,next},gap,blind,steps:[{id,state,you,unit,aim,fix,saw,src}],reply:{you,ok},fixes:[{title,steps,quote|seen,shot:{n,label,box},why,do,pages}],posts:[{verdict,platform,on,shot,before,bad,after,words,ref,where}],platforms:[{name,saw,change,shots}],order,answers:[[question,answer]],history:[{on,steps:{S1..S7}}]}` (the page ignores `business`); each non-empty `posts[].words` phrase is verbatim in its buyer/prospect quote `ref`.
 
 Build ownership: `/marketing-research` writes `av-01`, `bj-*`, `ca-*`; `/marketing` writes `implementation-plan`, `daily`, `practice-customer`, `mc-*`, `sm-*`, `of-*`, `em-*`. Both commands write owner interview, overview, `implementation-report`, and Business data. The Email overview is method-only; drip/broadcast are derived; `email.md` defines shape/voice. Social shapes are in `../marketing/social.md`; `sm-strategy` steps may add optional `key` and `unit`.
 
