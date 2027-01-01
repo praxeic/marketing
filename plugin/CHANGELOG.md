@@ -3,6 +3,7 @@
 ## 0.12.0 — 2027-01-01
 
 - Added Website planning and `/website-audit`, practice pages in the local site, and a human critic pass for generated copy.
+- Email is gone from the site; Funnel and Ads show as coming later. Sites built with 0.11 keep working: the old Homepage page opens the new Website plan homepage.
 
 ## 0.11.0 — 2026-12-31
 

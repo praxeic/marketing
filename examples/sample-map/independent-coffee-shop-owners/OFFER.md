@@ -6,7 +6,7 @@ Written by /marketing from this map. No customer results are claimed here; anyth
 
 _What do we offer, by what mechanism, and how does it work?_
 
-**Main statement:** Every Monday, Weekly Shop Check sends an independent coffee shop owner one plain note, built read-only from the POS and payroll they already use, saying whether last week paid them and what to watch, so they stop finding out months too late. [inference]
+**Main statement:** Every Monday, Weekly Shop Check sends a coffee shop owner one plain note that says whether last week paid them and what to watch. It's built read-only from the POS and payroll they already use, so they stop finding out months too late. [inference]
 
 **The evidence:**
 

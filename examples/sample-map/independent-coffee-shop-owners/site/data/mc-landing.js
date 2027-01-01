@@ -259,7 +259,7 @@ EmpathyMap.page({
       {
         "stage": "Problem Aware",
         "question": "Does the Monday note replace my accountant?",
-        "answer": "The stated offer is one plain-words note from the POS and payroll you already use.",
+        "answer": "No. Your accountant still does your books and taxes. The note tells you every Monday where the shop stands, so you're not waiting on them to find out.",
         "quoteRefs": [
           "bj-11 Q03"
         ],
@@ -268,7 +268,7 @@ EmpathyMap.page({
       {
         "stage": "Solution Aware",
         "question": "What does the note tell me?",
-        "answer": "It is described as three answers: whether the shop is OK, whether last week covered your pay, and the one thing to watch.",
+        "answer": "Three things: whether the shop is OK, whether last week covered your pay, and the one thing to watch.",
         "quoteRefs": [
           "bj-05 Q08",
           "bj-11 Q05"
@@ -278,7 +278,7 @@ EmpathyMap.page({
       {
         "stage": "Niche Aware",
         "question": "How are my POS and payroll used?",
-        "answer": "The offer describes a read-only connection to the POS and payroll you already use.",
+        "answer": "We only read them. Nothing at the counter or in payroll changes.",
         "quoteRefs": [],
         "flag": "inference"
       },
