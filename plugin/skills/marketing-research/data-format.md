@@ -243,6 +243,43 @@ Use an invented first name, research-grounded situation, and one fingerprint-mat
 
 `/marketing-research` writes/refreshes only the report after the owner interview and enough verified `bj-*`/`ca-*` research. `/marketing` writes missing report, plan, and practice files after the kit exists. Refresh only on explicit request and after `.bak`. Parse-check each new file and verify quote fingerprints/refs, registry links, and practice-line source text.
 
+### Website audit (wb-audit)
+
+`/website-audit` writes `data/wb-audit.js` only from what the owner pastes, screenshots or answers; it never opens the site.
+
+```js
+EmpathyMap.page({ "id": "wb-audit", "built": "YYYY-MM-DD", "source": "audit",
+  "basis": { "on": "YYYY-MM-DD", "sources": "4 screenshots and your answers", "next": "YYYY-MM-DD" },
+  "gap": "Short phrase", "blind": "What we could not see",
+  "checks": [{ "id": "hero", "state": "partly", "saw": "One evidence line", "src": "Screenshot 1", "fix": 1 }],
+  "fixes": [{ "title": "Fix", "checks": ["hero"], "why": "What it costs you", "do": "Exact action" }],
+  "history": [{ "on": "YYYY-MM-DD", "checks": { "hero": "not-yet" } }] });
+```
+
+Check ids in page order: `hero` `start` `phone` `how` `testimonials` `steps` `guarantee` `plain` `feedback` `faq` `results` `sales` `policies` `contact` `services` `about` `team` `human` `pages` `brand` `badges`. `state`: `doing|partly|not-yet|not-checked` (missing = not checked). `fixes`: 1–3, biggest first; `fix` is its 1-based number. `history` is append-only, oldest first: on a re-run push the old `basis.on` and states, then rewrite the rest.
+
+### Website implementation (wb-implement)
+
+```js
+EmpathyMap.page({ "id": "wb-implement", "built": "YYYY-MM-DD", "audit": "YYYY-MM-DD",
+  "steps": [{ "id": "guarantee", "t": "Pick one guarantee you can honor", "do": "Exact action and where it goes" }] });
+```
+
+One step per audit check that is not `doing`, in the order to do them; `id` is that check id (the page links its plan page). Ticks are a browser overlay (`px-web`), never written here.
+
+### Practice pages (pr-*)
+
+```js
+EmpathyMap.page({ "id": "pr-cold", "built": "YYYY-MM-DD",
+  "sessions": [{ "on": "YYYY-MM-DD", "folder": "YYYY-MM-DD-HHMM-cold-call", "outcome": "Overview outcome line", "turns": 18,
+    "style": "question-led", "cause": "Biggest cause", "talk": "Seller 58%, estimated",
+    "scores": [["Opener", 7, "Reason (turn 2)"]], "keep": ["Line (turn 3)"], "next": ["Action"] }] });
+EmpathyMap.page({ "id": "pr-customer", "built": "YYYY-MM-DD",
+  "sessions": [{ "on": "YYYY-MM-DD", "file": "YYYY-MM-DD-HHMM-interview.md", "persona": "Name, role", "tested": ["What was practiced"], "learned": ["From the session notes"] }] });
+```
+
+`pr-sales` matches `pr-cold` (folder ends `-sales-call`). After each session append one entry; never edit or drop older ones. `scores` are the `report-format.md` Overview scorecard rows in order (no Talk ratio row): integer 0–10, or `"n/a"` only for Objection isolation. `folder`/`file` name the `practice/` entry. Role-play answers never appear as quotes.
+
 ### The three perspectives (`av-01` and `bj-*`)
 
 When `data/owner.js` exists, every `bj-*` and `av-01` includes these fields (writing details: `owner-interview.md`):
