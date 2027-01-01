@@ -281,6 +281,12 @@ File: offer-03-offer-drop.html
 <!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Offer drop</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="of-03"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
 ````
 
+File: social-audit.html
+
+````
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Social audit</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"><link rel=stylesheet href="assets/plan.css"></head><body data-page="sm-audit"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
+````
+
 File: social-calendar.html
 
 ````
