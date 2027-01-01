@@ -27,7 +27,6 @@ bj-11-hates.html | bj-11 | What they hate | site.css | - | compact
 bj-12-market-gap.html | bj-12 | Market gap | site.css | - | compact
 bj-13-actually-want.html | bj-13 | What they actually want | site.css | - | compact
 bj-14-usp.html | bj-14 | Our USP | site.css | - | compact
-broadcast-emails.html | em-broadcasts | Broadcasts | site.css | - | compact
 business.html | business | Business details | site.css | - | compact
 ca-01-competitors.html | ca-01 | Competitors | site.css | - | compact
 ca-02-social.html | ca-02 | Social by stage | site.css | - | compact
@@ -46,16 +45,17 @@ copy-posts.html | mc-posts | A week of posts | site.css | - | compact
 copy-story-ads.html | mc-story-ads | Story ads funnel | site.css | - | compact
 copy-story.html | mc-story | Marketing story | site.css | - | compact
 daily.html | daily | Daily marketing | site.css+plan.css | plan.js | compact
-drip-emails.html | em-drip | Drip sequence | site.css | - | compact
-email-overview.html | em-overview | Email overview | site.css | - | compact
 funnel.html | funnel-placeholder | Funnel | site.css | - | compact
-homepage.html | website-homepage | Homepage | site.css | - | compact
+homepage.html | wb-home | Homepage | site.css | - | compact
 implementation-plan.html | implementation-plan | Implementation plan | site.css+plan.css | plan.js | compact
 implementation-report.html | implementation-report | Your focus report | site.css+plan.css | plan.js | compact
 index.html | overview | Your marketing plan | site.css+plan.css | plan.js | compact
 offer-01-statement.html | of-01 | Core offer | site.css | - | compact
 offer-02-building-blocks.html | of-02 | Headlines and benefits | site.css | - | compact
 offer-03-offer-drop.html | of-03 | Offer drop | site.css | - | compact
+practice-cold-call.html | pr-cold | Cold call practice | site.css+plan.css+review.css | review.js | compact
+practice-customer.html | pr-customer | Customer conversations | site.css+plan.css+review.css | review.js | compact
+practice-sales-call.html | pr-sales | Sales call practice | site.css+plan.css+review.css | review.js | compact
 social-audit.html | sm-audit | Social audit | site.css+plan.css | - | compact
 social-calendar.html | sm-calendar | Posting calendar | site.css | - | compact
 social-group-posts.html | sm-group-posts | Group posts | site.css | - | compact
@@ -64,5 +64,14 @@ social-profile-posts.html | sm-profile-posts | Profile posts | site.css | - | co
 social-scripts.html | sm-scripts | DM and pre-call scripts | site.css | - | compact
 social-strategy.html | sm-strategy | Social strategy | site.css+plan.css | - | compact
 social-tracker.html | sm-tracker | Prospecting tracker | site.css | - | compact
-website.html | website-overview | Website | site.css | - | compact
+website-about.html | wb-about | About | site.css | - | compact
+website-audit.html | wb-audit | Website audit | site.css+plan.css+review.css | review.js | compact
+website-contact.html | wb-contact | Contact | site.css | - | compact
+website-implementation.html | wb-implement | Website implementation plan | site.css+plan.css+review.css | review.js | compact
+website-policies.html | wb-policies | Policy pages | site.css | - | compact
+website-results.html | wb-results | Results | site.css | - | compact
+website-sales-page.html | wb-sales | Sales page | site.css | - | compact
+website-services.html | wb-services | Products or services | site.css | - | compact
+website-team.html | wb-team | Team | site.css | - | compact
+website.html | website-overview | Your website | site.css | - | compact
 ```

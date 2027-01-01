@@ -4,64 +4,13 @@ The offline site reads plain JavaScript from `site/data/`; the template ships on
 
 ## Site map and files
 
-PLAN precedes the seven areas; report and plan are optional; `daily.html` derives from plan counters and the social strategy/calendar. Registered special research areas follow RESEARCH. `index.html` (`overview`) uses `map.js`/`marketing.js` and optionally shows the `practice-customer` card. Business and Offer are in Website.
+Top menu, in funnel order: PLAN (the home `index.html`, then the optional `implementation-report` and `implementation-plan`, and `daily`); RESEARCH (`overview`, `av-01`, `bj-*`, `ca-*`, `pr-customer`, requests); GENERAL COPY (`of-01`..`of-03`, `mc-landing`); MARKETING MESSAGING (`mc-mission`, `mc-story`, `mc-pitch`, `mc-journey`, `mc-cta`); WEBSITE BUILD-OUT (`website-overview`, `wb-*`, `business`); SOCIAL MEDIA PLAN (`sm-*`, `mc-posts`, `pr-cold`, `pr-sales`); registered special research areas follow RESEARCH; then FUNNEL (`funnel-placeholder`) and ADS (`mc-story-ads`), shown greyed and not clickable ("Coming later").
 
-Menu order: PLAN (`implementation-report`, `implementation-plan`, `daily`); RESEARCH (`overview`, `av-01`, `bj-*`, `ca-*`, requests); GENERAL (`mc-mission`, `mc-story`, `mc-pitch`, `mc-journey`, `mc-cta`); SOCIAL MEDIA (the seven `sm-*` pages and `mc-posts`); WEBSITE (`website-overview`, `mc-landing`, `business`, `of-01`..`of-03`, `website-homepage`); EMAIL (three `em-*` pages); ADS (`mc-story-ads`); FUNNEL (`funnel-placeholder`).
-
-| Page ID | HTML shell | Data file |
-|---|---|---|
-| owner interview | — | `data/owner.js` |
-| `overview` | `index.html` | `data/map.js`, `data/marketing.js` |
-| `av-01` | `avatar.html` | `data/av-01.js` |
-| `bj-01` | `bj-01-audience.html` | `data/bj-01.js` |
-| `bj-02` | `bj-02-surface-desire.html` | `data/bj-02.js` |
-| `bj-03` | `bj-03-who-they-become.html` | `data/bj-03.js` |
-| `bj-04` | `bj-04-transformation.html` | `data/bj-04.js` |
-| `bj-05` | `bj-05-obstacle.html` | `data/bj-05.js` |
-| `bj-06` | `bj-06-stuck.html` | `data/bj-06.js` |
-| `bj-07` | `bj-07-urgency.html` | `data/bj-07.js` |
-| `bj-08` | `bj-08-cost-of-inaction.html` | `data/bj-08.js` |
-| `bj-09` | `bj-09-spend.html` | `data/bj-09.js` |
-| `bj-10` | `bj-10-loves.html` | `data/bj-10.js` |
-| `bj-11` | `bj-11-hates.html` | `data/bj-11.js` |
-| `bj-12` | `bj-12-market-gap.html` | `data/bj-12.js` |
-| `bj-13` | `bj-13-actually-want.html` | `data/bj-13.js` |
-| `bj-14` | `bj-14-usp.html` | `data/bj-14.js` |
-| `ca-01` | `ca-01-competitors.html` | `data/ca-01.js` |
-| `ca-02` | `ca-02-social.html` | `data/ca-02.js` |
-| `ca-03` | `ca-03-hooks.html` | `data/ca-03.js` |
-| `ca-04` | `ca-04-ad-words.html` | `data/ca-04.js` |
-| `ca-05` | `ca-05-offers.html` | `data/ca-05.js` |
-| `ca-06` | `ca-06-funnels.html` | `data/ca-06.js` |
-| `ca-07` | `ca-07-media.html` | `data/ca-07.js` |
-| `ca-08` | `ca-08-channels.html` | `data/ca-08.js` |
-| `implementation-report` | `implementation-report.html` | `data/implementation-report.js` |
-| `implementation-plan` | `implementation-plan.html` | `data/implementation-plan.js` |
-| `daily` | `daily.html` | derived from `sm-calendar`, `sm-strategy`, plan counters |
-| `practice-customer` | `index.html` card | `data/practice-customer.js` |
-| `mc-mission` | `copy-mission.html` | `data/mc-mission.js` |
-| `mc-story` | `copy-story.html` | `data/mc-story.js` |
-| `mc-pitch` | `copy-pitch.html` | `data/mc-pitch.js` |
-| `mc-journey` | `copy-journey.html` | `data/mc-journey.js` |
-| `mc-cta` | `copy-cta.html` | `data/mc-cta.js` |
-| `sm-strategy`, `sm-places`, `sm-group-posts`, `sm-profile-posts`, `sm-scripts`, `sm-calendar`, `sm-tracker` | `social-strategy.html` .. `social-tracker.html` | `data/sm-*.js` |
-| `mc-posts` | `copy-posts.html` | `data/mc-posts.js` |
-| `website-overview` | `website.html` | — |
-| `mc-landing` | `copy-landing.html` | `data/mc-landing.js` |
-| `business` | `business.html` | `data/business.js` |
-| `of-01` | `offer-01-statement.html` | `data/of-01.js` |
-| `of-02` | `offer-02-building-blocks.html` | `data/of-02.js` |
-| `of-03` | `offer-03-offer-drop.html` | `data/of-03.js` |
-| `website-homepage` | `homepage.html` | — |
-| `em-overview` | `email-overview.html` | `data/em-overview.js` |
-| `em-drip` | `drip-emails.html` | `data/em-drip.js` |
-| `em-broadcasts` | `broadcast-emails.html` | `data/em-broadcasts.js` |
-| `mc-story-ads` | `copy-story-ads.html` | `data/mc-story-ads.js` |
-| `funnel-placeholder` | `funnel.html` | — |
+Shell files and page IDs are listed in `template/pages.md`. Each content page loads `data/<id>.js`, except: `overview` (`index.html`) uses `data/map.js` and `data/marketing.js`; the owner interview is `data/owner.js`; `business` is `data/business.js`; `daily` derives from `sm-calendar`, `sm-strategy` and plan counters; `practice-customer` is the `index.html` card's `data/practice-customer.js`; `website-overview` and `funnel-placeholder` have no data.
 
 `sm-audit.js`: `{id,built,source,basis:{screenshots,answers,on,next},gap,blind,steps:[{id,state,you,unit,aim,fix,saw,src}],reply:{you,ok},fixes:[{title,steps,quote|seen,shot:{n,label,box},why,do,pages}],posts:[{verdict,platform,on,shot,before,bad,after,words,ref,where}],platforms:[{name,saw,change,shots}],order,answers:[[question,answer]],history:[{on,steps:{S1..S7}}]}` (the page ignores `business`); each non-empty `posts[].words` phrase is verbatim in its buyer/prospect quote `ref`.
 
-Build ownership: `/marketing-research` writes `av-01`, `bj-*`, `ca-*`; `/marketing` writes `implementation-plan`, `daily`, `practice-customer`, `mc-*`, `sm-*`, `of-*`, `em-*`. Both commands write owner interview, overview, `implementation-report`, and Business data. The Email overview is method-only; drip/broadcast are derived; `email.md` defines shape/voice. Social shapes are in `../marketing/social.md`; `sm-strategy` steps may add optional `key` and `unit`.
+Build ownership: `/marketing-research` writes `av-01`, `bj-*`, `ca-*`; `/marketing` writes `implementation-plan`, `daily`, `practice-customer`, `mc-*`, `sm-*`, `of-*`, `wb-*`. Both commands write owner interview, overview, `implementation-report`, and Business data. Social shapes are in `../marketing/social.md`; `sm-strategy` steps may add optional `key` and `unit`.
 
 No separate All quotes page. Each shell loads only `assets/site.js`, which adds `map.js`, `marketing.js`, `owner.js`, `business.js`, optional `requests.js`, then registered page data before rendering. No registry means no special areas. Older shells that list files still work; `site.js` adds only missing scripts.
 
@@ -93,9 +42,21 @@ EmpathyMap.requests([
 - Update by matching the full normalized name and replacing that entry/page list in place. Slug collisions use stable `-2`, `-3`, … suffixes with a shortened base; never add `-v2` pages. Delete only exact old `file`/`dataFile` paths absent from the new entry and a replaced `rq-<slug>.md`; never prefix/glob-delete (`pricing` can match `rq-pricing-2026-*`).
 - On older sites without `data/requests.js`, the core registry still works. Before adding a request, refresh `assets/site.js` and `assets/site.css` with unpacker `site --assets` mode.
 
-### Email (`em-overview`, `em-drip`, `em-broadcasts`)
+### Website plan pages (wb-*)
 
-These three pages are built by `/marketing`; `email.md` defines their data shapes and voice. The overview is method-only; drip and broadcast copy are derived pages with one email-level `quoteRefs` array per item and a top-level `beforePublish` list.
+`/marketing` writes the eight `wb-*` plan pages from saved research. Each renders `blurb`, a browser-frame wireframe of the owner's page from `sections[].frame`, then a breakdown per section.
+
+```js
+EmpathyMap.page({ "id": "wb-home", "built": "YYYY-MM-DD", "source": "derived", "path": "/", "blurb": "...",
+  "sections": [{ "id": "hero", "name": "Hero: what is it?", "what": "...", "why": "...", "says": "...",
+    "frame": { "h": "...", "p": "...", "items": ["...", { "t": "...", "p": "..." }], "button": "...", "tel": true, "photo": ["You at the counter"], "form": ["Your name"], "reuse": "mc-landing faq" },
+    "from": ["bj-05", "bj-05 Q01"], "owner": "...", "rule": "...", "choices": [{ "t": "...", "p": "..." }], "checklist": [{ "t": "Privacy policy", "have": null, "p": "..." }] }],
+  "laws": [{ "t": "...", "p": "..." }] });
+```
+
+- Required: unique lowercase-hyphen section `id`, `name`, `what` (what it is), `why`, `says` (what their copy says). `frame` keys are optional; `tel` shows the tappable `business.js` phone; `photo` names the real photo for each slot.
+- `reuse` shows saved copy instead of repeating it: `"<pageId>"` is that page's statement (e.g. `mc-mission`); `"mc-landing <part>"` is `headline`, `opener`, `cost`, `marketGap`, `betterWay`, `clarity`, `benefits`, `features`, `plan`, `guarantee`, `faq`, `letter` or `form`. `wb-sales` uses only `mc-landing` parts.
+- `from`: page IDs or quote refs. `owner`: what only the owner supplies (photos, testimonials, credentials, address); never invent it. `rule`: the site-wide rule that applies. `choices`: options to pick one. `checklist.have`: `true`, `false` or `null` (unknown). `laws` (`wb-policies` only): laws where the business is based, never where visitors are.
 
 ## General text, quote, and flag rules
 
@@ -170,7 +131,7 @@ On the Overview page (`index.html`), the site renders one block per area showing
 
 ## Page data envelope (`data/<id>.js`)
 
-Every one of the 42 content pages calls `EmpathyMap.page({...})` with this envelope:
+The 42 research, offer, copy and social pages call `EmpathyMap.page({...})` with this envelope:
 
 ```js
 EmpathyMap.page({
@@ -242,6 +203,37 @@ EmpathyMap.page({
 Use an invented first name, research-grounded situation, and one fingerprint-matching buyer/prospect quote with its exact author/ref. `lines` has exactly three strings copied verbatim from cited page data: first group booster, DM opener, and elevator pitch; every `lines[][2]` is a registered page ID. `/practice-customer` may reuse this card as its persona seed.
 
 `/marketing-research` writes/refreshes only the report after the owner interview and enough verified `bj-*`/`ca-*` research. `/marketing` writes missing report, plan, and practice files after the kit exists. Refresh only on explicit request and after `.bak`. Parse-check each new file and verify quote fingerprints/refs, registry links, and practice-line source text.
+
+### Website audit (wb-audit)
+
+```js
+EmpathyMap.page({ "id": "wb-audit", "built": "YYYY-MM-DD", "source": "audit",
+  "basis": { "on": "YYYY-MM-DD", "sources": "4 screenshots and your answers", "next": "YYYY-MM-DD" }, "gap": "Phrase", "blind": "Unseen",
+  "checks": [{ "id": "hero", "t": "Your hero says plainly what you do", "a": "wb-home", "state": "partly", "saw": "One evidence line", "src": "Screenshot 1", "fix": 1 }],
+  "fixes": [{ "title": "Fix", "checks": ["hero"], "why": "What it costs you", "do": "Exact action" }],
+  "history": [{ "on": "YYYY-MM-DD", "checks": { "hero": "not-yet" } }] });
+```
+
+`checks` lists all 21 in this order: `hero start phone how testimonials steps guarantee plain feedback faq results sales policies contact services about team human pages brand badges`; `a` is the plan page. `state`: `doing|partly|not-yet|not-checked`. `fixes`: 1–3, biggest first; `fix` is its number. `history` is append-only, oldest first: on a re-run add the old `basis.on` and states.
+
+### Website implementation (wb-implement)
+
+```js
+EmpathyMap.page({ "id": "wb-implement", "built": "YYYY-MM-DD", "steps": [{ "id": "guarantee", "t": "Pick one guarantee you can honor", "do": "Exact action and where" }] });
+```
+
+One step per check not `doing`, in order; `id` is the check id.
+
+### Practice pages (pr-*)
+
+```js
+EmpathyMap.page({ "id": "pr-cold", "built": "YYYY-MM-DD", "sessions": [{ "on": "YYYY-MM-DD", "folder": "YYYY-MM-DD-HHMM-cold-call",
+  "outcome": "Overview outcome line", "turns": 18, "style": "question-led", "cause": "Biggest cause", "talk": "Seller 58%, estimated",
+  "scores": [["Opener", 7, "Reason (turn 2)"]], "keep": ["Line (turn 3)"], "next": ["Action"] }] });
+EmpathyMap.page({ "id": "pr-customer", "built": "YYYY-MM-DD", "sessions": [{ "on": "YYYY-MM-DD", "file": "YYYY-MM-DD-HHMM-interview.md", "persona": "Name, role", "tested": ["What was practiced"], "learned": ["From the notes"] }] });
+```
+
+`pr-sales` is like `pr-cold`. Append each session; never edit or drop old ones. `scores` are the `report-format.md` Overview scorecard rows in order, without Talk ratio: 0–10, or `"n/a"` only for Objection isolation. `folder`/`file` name the `practice/` entry. Role-play answers are never quoted.
 
 ### The three perspectives (`av-01` and `bj-*`)
 
