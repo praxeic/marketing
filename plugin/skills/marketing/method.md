@@ -1,18 +1,14 @@
 # Offer and Marketing Copy Method
 
-Read this before writing `data/marketing.js`, any `data/of-*.js`, `data/mc-*.js` or `data/em-*.js` file, `OFFER.md`, `MARKETING-COPY.md`, `EMAIL.md`, or `landing.html`. Use `../marketing-research/data-format.md` for IDs, filenames, envelopes, and exact block schemas.
+Use before writing offer/copy data, mirrors, or `landing.html`. `../marketing-research/data-format.md` owns IDs and schemas; the slot-to-source table below maps copy to evidence.
 
-## Plan, focus report, and practice card
+## Human critic pass (all generated copy)
 
-For `/marketing` generation, follow the **Build the Plan data** subsection in `SKILL.md`; `../marketing-research/data-format.md` is the single field contract.
-
-### Research inputs
-
-Use the page IDs and research meanings in `../marketing-research/data-format.md`. Its site map replaces the repeated page list; the slot-to-source table later in this file remains the copy-specific evidence map.
+Before saving copy, take a human critic's perspective and ask, **"How would a real person object to this copy?"** Rewrite until it sounds human. Remove list-dumping, stacked audience types, robotic phrasing, and jargon; say who the business helps in one natural, generalized line instead of naming every audience segment. In particular, make `mc-pitch` one natural audience line, not a list of segments. Keep every surviving claim grounded and honest. Apply this to `/marketing-copy`, all General messaging, Website copy, and social posts.
 
 ## Area 3: OFFER (3 pages — build these first)
 
-Build `of-01`, `of-02`, and `of-03` before Marketing Copy so every ad, email, and landing page pulls from one consistent offer.
+Build `of-01`, `of-02`, and `of-03` before Marketing Copy so downstream work uses one consistent offer.
 
 ### Design principles for any industry's offer
 
@@ -120,14 +116,14 @@ Use the exact `mc-story-ads` shape in `data-format.md`: one `The slice` fields b
 17. **`[TESTIMONIAL SECTION]`** placeholder.
 18. **Final offer and CTA three.** Repeat offer and `Your price`; end with a lead `<form method="post">` with no `action` and `YES! I want my [offer]` submit button.
 
-**Ready to use (when `data/business.js` exists).** Follow `SKILL.md`/`data-format.md` owner/no-placeholder rules: omit beats 3/17 and beat 13's proof; use photo/logo/prices only when supplied; omit unsupported guarantee/urgency; sign with `ownerName`/`city`/`ownerTitle` (or business name); replace beat 18 with owner CTA/contact. Buttons link to booking page, otherwise landing.
+**Ready to use (when `data/business.js` exists):** omit beats 3/17 and unsupported proof; use only supplied photo/logo/prices; omit unsupported guarantee/urgency; sign with saved owner details; replace beat 18 with owner CTA/contact. Buttons use the supplied booking page, else landing.
 
-**Evidence and honesty rules:** Follow `data-format.md`'s `mc-landing` quote/placeholder contract: only exact buyer/prospect quotes, each backed by its own `quoteRefs`. In `copy-landing.html` and `MARKETING-COPY.md`, trace every paragraph, pull-quote, Imagine line, benefit, feature, plan step, and FAQ item; show refs or `No buyer quote: your claim, confirm it`. Never use 8+ consecutive map-quote words as unquoted prose. Follow any quote-introducing line immediately with its quote. In the letter, attribute only by generic role; never name source sites/domains, publications, companies, platforms, competitors, or authors. Do not use `testimonial`, `testimonials`, `our customers`, or `reviews` outside `[TESTIMONIAL]`/`[TESTIMONIAL SECTION]`; no em/en dashes as dashes, AI tells, made-up proof, or hidden promises. Do not state lock-in, contract, cancel-anytime, guarantee/refund/money-back/risk-free, within-N-days/weeks, first-week/month delivery, credit-meter, walk-away, or keep-what-is-yours terms unless owner-stated. Otherwise use short inline placeholders (such as `[Your terms]`, `[Your timeline]`, `[Your price]`, `[Your guarantee]`) listed in `landing.beforePublish`. Keep confirmation sentences/checklist off `landing.html`; `connectNote` is an HTML comment only.
+**Evidence and honesty:** use only exact buyer/prospect quotes, each with its own `quoteRefs`. In `copy-landing.html` and `MARKETING-COPY.md`, trace every paragraph, quote, Imagine line, benefit, feature, step, and FAQ with refs or `No buyer quote: your claim, confirm it`. Never reuse 8+ consecutive quote words as prose; put a quote directly after its lead-in. In the letter, use role-only attribution, never source/site/publication/company/platform/competitor/author names. Outside placeholder labels, avoid `testimonial(s)`, `our customers`, and `reviews`; no dashes, AI tells, made-up proof, or hidden promises. State lock-in, contract/cancellation, guarantee/refund/risk-free, delivery-time, credit-meter, or walk-away terms only when owner-stated; otherwise use short placeholders and list each in `landing.beforePublish`. Keep the checklist/confirmation off `landing.html`; `connectNote` is an HTML comment.
 
 **`data/mc-landing.js` shape:** Use the exact schema in `../marketing-research/data-format.md`; the beat order and writing rules above are specific to this method.
 
 
-- `data-format.md` owns `copy-landing.html`'s checklist and quote traceability and the standalone shell, link, marker, and form constraints; keep checklists and source IDs off `landing.html`. Keep the letter continuous and responsive from 390px to 1440px without horizontal scroll, fake urgency, or invented promises.
+- `data-format.md` owns the checklist, quote traceability, and shell/link/marker/form constraints. Keep source IDs and checklist off `landing.html`; keep the letter continuous and responsive without horizontal scroll, fake urgency, or invented promises.
 
 ### 11. A week of posts (`mc-posts`)
 
@@ -141,12 +137,12 @@ Use the exact `mc-story-ads` shape in `data-format.md`: one `The slice` fields b
   4. **Here's exactly how I do it** (`tactical`): `hook` (`Here's how to [result]..`); `why-fail` (why people fail, via system/platform); `wants` (paired `Here's what [X] wants:` / `Here's what they DO NOT want:` lists); `process` (numbered 4–6 steps, include `I'll break this down in a minute` and explain key step); `signoff` (sign-off + engagement-twist `P.S.`).
   5. **If you had to...** (`question-hook`): `hook` first-line stakes question (`If you...?`); `questions` (2–3 research-based bad-option questions); `principle` (short one-line sentences); `ask` (bold comment invitation).
   6. **Life-update proof** (`life-update`): `headline` plain owner milestone (supplied or marker); `story` 3–6 short lines showing method's result without selling (marker unless supplied); `close` reflective, no CTA or soft CTA.
-- **Voice checklist (every post and email; the validator checks mechanical rules):**
+- **Voice checklist (every post; the validator checks mechanical rules):**
 - One sentence/line, blank line between; max 2 sentences/paragraph, mostly short.
 - Use spoken punctuation (`..`, `…`), max 2 fillers (`Haha`, `Yea`, `Ok`, `lol`) per post, one spoken aside, and a casual sign-off (`Hope this helps.`, `Good luck!`, `Do you agree?`).
-- Posts may style hook and one key reveal in Unicode math sans-serif bold/italic; emails never use Unicode styled letters.
+- Posts may style a hook and one key reveal in Unicode math sans-serif bold/italic.
 - Use concrete research/user specifics only. Admit struggle before advising; blame prevailing knowledge/"experts", never the reader.
-- Never use em-dash or en-dash as dash; AI tells (`delve`, `game-changer`, `unlock`, `unleash`, `elevate`, `landscape`, `in today's fast-paced`, `it's not just X, it's Y`, `let's dive in`, `here's the thing:`, `tapestry`, `navigate the complexities`, `seamless`, `robust`, `leverage`, `I hope this finds you`); tidy recap or `In summary`/`In conclusion`; >1 emoji; >3 post hashtags, hashtags except final post line, or any email hashtags.
+- Never use em-dash or en-dash as dash; AI tells (`delve`, `game-changer`, `unlock`, `unleash`, `elevate`, `landscape`, `in today's fast-paced`, `it's not just X, it's Y`, `let's dive in`, `here's the thing:`, `tapestry`, `navigate the complexities`, `seamless`, `robust`, `leverage`, `I hope this finds you`); tidy recap or `In summary`/`In conclusion`; >1 emoji; >3 post hashtags or hashtags except on the final post line.
 - Cite quotes behind every pain/objection in post `quoteRefs` and page `notes`, never post text.
 - **Data shape:** Use `data-format.md`'s `mc-posts` contract; map mode needs `quoteRefs`, interview mode uses `[]` plus a flag, and `blocks` has a short how-to-use note.
 
@@ -227,9 +223,9 @@ Trace every slot/block/field to `quoteRefs`. Keep retired quick-interview `sourc
 
 ## Markdown mirror layout (`OFFER.md` and `MARKETING-COPY.md`)
 
-Write plain-text mirrors in `empathy-map/<slug>/`; skip an existing file unless the user requests refresh with a `.bak` backup. `OFFER.md`: `of-01`–`of-03`; `MARKETING-COPY.md`: `mc-mission`, `mc-pitch`, `mc-story`, `mc-cta`, `mc-journey`, `mc-story-ads`, `mc-landing`, `mc-posts`.
+Write plain-text mirrors in `empathy-map/<slug>/`; skip existing files unless refresh is approved and `.bak` exists. `OFFER.md` covers `of-01`–`of-03`; `MARKETING-COPY.md` covers `mc-mission`, `mc-pitch`, `mc-story`, `mc-cta`, `mc-journey`, `mc-story-ads`, `mc-landing`, `mc-posts`.
 
-Each page section, in order: `##` title and question; **Main statement** (bracket any non-empty flag); **The evidence** (each cited quote verbatim with source link, date, platform); clean Markdown deliverables (fields/lists/cards/steps/Big Domino/scripts/posts/emails/landing summary); **Worth exploring (Exploratory: not proven yet)** (all 1–3 items); **Notes** when present. Preserve every `[Confirm before publishing: ...]` marker exactly; the validator checks mirror parity.
+Each section: title/question, flagged **Main statement**, verbatim **Evidence** with source/date/platform, clean deliverables, 1–3 clearly exploratory angles, and optional notes. Preserve every `[Confirm before publishing: ...]` marker; validator checks mirror parity.
 
 ---
 

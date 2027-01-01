@@ -6,7 +6,7 @@ by Praxeic · installs as `praxeic-marketing@praxeic`
 
 **Know exactly what to say to get your customers to want to buy your stuff.**
 
-Read Your Customers' Minds (plugin name `praxeic-marketing`) is a plugin for Claude and for ChatGPT / Codex. Tell it who you sell to and what you offer. Its local website covers **Buyer's Journey**, **Competitive Analysis**, **Offer**, **Marketing Copy**, **Email**, and **Social Media**, grounded in verbatim public quotes with a link and date on every source, plus plain-text Markdown mirrors and a publishable standalone sales landing page.
+Read Your Customers' Minds (plugin name `praxeic-marketing`) is a plugin for Claude and for ChatGPT / Codex. Tell it who you sell to and what you offer. Its local website covers **Buyer's Journey**, **Competitive Analysis**, **Offer**, **Marketing Copy**, the **Website** plan and **Social Media**, grounded in verbatim public quotes with a link and date on every source, plus plain-text mirrors and a standalone sales landing page.
 
 Every content page follows the same rule:
 - **One main statement first:** a single clear sentence answering that page's question, tailored to your industry and offer.
@@ -26,10 +26,12 @@ No account, no sign-in, no server, no tracking. Everything stays in your project
 | **COMPETITIVE ANALYSIS** (8 pages) | `/marketing-research` | Real competitors and how they answer the Buyer's Journey, social posts by awareness stage, hooks and angles, verbatim paid ad words by stage, competitor offers, step-by-step mapped funnels (Ad → Page → Opt-in → Follow-up → Offer), scroll-stopping media (described and linked, never re-hosted), and distribution channels. |
 | **OFFER** (3 pages) | `/marketing` | Core offer statement (offer, mechanism, how it works) + Big Domino belief statement; Headline Generator variables, 8–10 headlines across hot/warm/cold audiences, benefits, and friend-text CTAs; and a 3-message offer drop (offer drop, under-5-minute value drop, and yes/no qualification question). |
 | **MARKETING COPY** (8 pages + `landing.html`) | `/marketing` | Mission statement, elevator pitch, marketing story, 3-step call to action, 5-stage buyer's journey messaging, 3-stage story ads funnel, sales landing page preview + standalone `landing.html`, and a week of 7 social posts in six formats. |
-| **EMAIL** (3 pages) | `/marketing` | Email overview, five-email Problem Aware to Offer Aware drip sequence (the welcome sequence is folded in), and six broadcast types: value, story, myth-buster, case-study, offer, and re-engagement. `EMAIL.md` mirrors all copy. |
+| **WEBSITE** (plan, audit, implementation) | `/marketing`, `/website-audit` | Nine plan pages: overview, home, results, sales, policies, contact, services/products, About, and Team. Audit only owner-provided page text, screenshots, and answers; rank evidence-backed fixes and turn every gap into an implementation step. |
 | **SOCIAL MEDIA** (7 pages) | `/marketing` | A done-for-you plan to book appointments from organic social: the strategy, verified places to post with their self-promotion rules, booster and value group posts, personal-profile solution, results and offer posts, DM and pre-call scripts, a posting calendar linked to each post, and a printable prospecting tracker that shows whether appointments come from group or profile posts. Run `/marketing` again for more posts or next month's calendar: new posts and dates are added and History keeps every past month with what was posted, skipped or scheduled. |
 
 **Social audit:** `/social-audit` checks your own social accounts from screenshots and answers, shows evidence-backed gaps, rewrites posts, and updates the strategy plan.
+
+**Website audit:** `/website-audit` checks only evidence you provide; it never visits or scrapes a site. Each finding includes its source, missing evidence stays not checked, and every gap becomes an implementation step.
 
 ## Install
 
@@ -76,12 +78,12 @@ Then start Codex in your project folder. In ChatGPT, the plugin will appear in t
 
 ### `/marketing` — start here for marketing work
 
-`/marketing` is the general entry point and router. It still builds the Offer, Marketing Copy, and Social Media areas, including the standalone `landing.html`. When another skill fits better, it tells you which command and why in one line, then follows that skill: `/marketing-research` for customer research, `/marketing-copy` for one-off copy or a copy check, and `/practice` or a specific practice mode for rehearsal.
+`/marketing` is the entry point and router. It builds Offer, Marketing Copy, the Website plan, Social Media, and the standalone `landing.html`. It routes `/marketing-research` for research, `/marketing-copy` for one-off copy, `/website-audit` for an evidence-based assessment, and `/practice` for rehearsal.
 
 - **Claude Code:** run **`/praxeic-marketing:marketing`** (short: `/marketing`).
 - **ChatGPT / Codex:** invoke the **`praxeic-marketing:marketing`** skill, or ask *"Write my offer and marketing copy from my saved research."*
 
-It builds the **Offer** area first (`of-01` through `of-03`) so every downstream piece pulls from one consistent focused-slice offer, then builds all 8 **Marketing Copy** pages (`mc-mission` through `mc-posts`), the 3-page **Email** area, and generates a standalone **`site/landing.html`** with inline CSS, zero external requests, lead-form markup, and a "Before you publish" connect note. It also builds the Social Media area and can refresh posts or the calendar without redoing research.
+It builds Offer first, then the eight General messaging pages, the nine Website plan pages, and Social Media. The Website sales page reuses the existing `mc-landing` copy. The site also gets a standalone **`site/landing.html`** with inline CSS and no external requests. Generated copy gets a human critic pass before it is saved.
 
 **No map yet?** `/marketing` starts with the owner interview and full research before writing copy, so every claim can cite real public quotes.
 
@@ -102,10 +104,17 @@ It starts by interviewing you, the owner, in seven quick questions (your ideal a
 
 ### `/marketing-copy` — write or check copy from saved research
 
-Once your map is saved, ask for one-off marketing copy for any channel—ads, emails, headlines, posts, page sections, and more—or ask for a copy audit in plain language: *"Write three cold video hooks from my research"* or *"Check my homepage against my research."* It reads the relevant parts of your saved map and cites the exact quotes behind every suggestion. It does not invent promises.
+Once your map is saved, ask for one-off marketing copy for ads, headlines, posts, page sections, and more—or ask for a copy audit in plain language: *"Write three cold video hooks from my research"* or *"Check my homepage against my research."* It reads the relevant parts of your saved map and cites the exact quotes behind every suggestion. It does not invent promises.
 
 - **Claude Code:** run **`/praxeic-marketing:marketing-copy`** (short: `/marketing-copy`).
 - **ChatGPT / Codex:** invoke the **`praxeic-marketing:marketing-copy`** skill.
+
+### `/website-audit` — check the site from evidence you provide
+
+Paste page text, share screenshots, or answer checks such as whether a phone link works. The audit never fetches, scrapes, crawls, or logs into a website. It scores every Website check, cites the evidence and its source, marks missing evidence not checked, ranks fixes, and writes an implementation step for each gap. Run `/marketing` first if the Website plan is missing.
+
+- **Claude Code:** run **`/praxeic-marketing:website-audit`** (short: `/website-audit`).
+- **ChatGPT / Codex:** invoke the **`praxeic-marketing:website-audit`** skill.
 
 ### `/social-audit` — check your own social accounts
 
@@ -137,9 +146,12 @@ empathy-map/independent-coffee-shop-owners/
   COMPETITIVE-ANALYSIS.md   plain-text mirror of all 8 Competitive Analysis pages
   OFFER.md                  plain-text mirror of all 3 Offer pages (written by /marketing)
   MARKETING-COPY.md         plain-text mirror of all 8 Marketing Copy pages (written by /marketing)
-  EMAIL.md                  plain-text mirror of the Email area (written by /marketing)
   SOCIAL-MEDIA.md           plain-text mirror of the 7 Social Media pages (written by /marketing)
+  site/website.html         Website plan overview (written by /marketing)
+  site/website-audit.html   owner-evidence Website audit (written by /website-audit)
+  site/website-implementation.html  ranked implementation steps (written by /website-audit)
   practice/                 transcripts and reports of your practice sessions (written by /practice)
+  site/data/pr-*.js         append-only practice session history
   site/index.html           local four-area website (double-click to open; no server needed)
   site/landing.html         standalone publishable sales landing page (created by /marketing)
   .tools/                   small local helpers the skills unpack and run (no network)

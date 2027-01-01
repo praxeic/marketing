@@ -1,7 +1,7 @@
 {
   "name": "praxeic-marketing",
-  "version": "0.11.0",
-  "description": "Know exactly what to say to get your customers to want to buy your stuff. Start with /marketing for your offer, marketing copy, social posts and sales page; it routes customer research to /marketing-research, new copy and copy checks to /marketing-copy, and rehearsals to /practice.",
+  "version": "0.12.0",
+  "description": "Website area, /website-audit, offers, copy, social, and practice from saved customer research.",
   "license": "SEE LICENSE IN LICENSE",
   "repository": "https://github.com/praxeic/marketing",
   "keywords": [
@@ -23,7 +23,7 @@
   "interface": {
     "displayName": "Read Your Customers' Minds",
     "shortDescription": "Know exactly what to say",
-    "longDescription": "Know exactly what to say to get your customers to want to buy your stuff. Read Your Customers' Minds builds one local website across Buyer's Journey, Competitive Analysis, Offer, Marketing Copy, and Social Media, grounded in public customer words and competitor research. Start with /marketing for the Offer, Marketing Copy, social content, and standalone sales landing page. It routes customer research to /marketing-research, one-off copy or copy checks to /marketing-copy, and practice to /practice or a specific mode. /marketing-research interviews you, then researches 14 Buyer's Journey questions, builds a Customer avatar and runs 8 Competitive Analysis questions. /marketing-copy writes or checks marketing copy for ads, emails, headlines, posts, page sections, and more, citing saved research. /practice routes to /practice-customer for an open customer conversation, /practice-cold-call for a cold-call rehearsal, or /practice-sales-call for a sales-call rehearsal. The call modes provide scoring reports; the customer conversation does not. Everything stays local in your project folder with no account, no server, and no tracking.",
+    "longDescription": "Build one local site from saved research: Buyer's Journey, Competitive Analysis, Offer, Marketing Copy, Website area, and Social Media. `/marketing` builds Offer, General messaging, Website pages, and social content. `/website-audit` checks only owner-provided text, screenshots, and answers; it never visits a site and writes ranked fixes plus an implementation plan. `/marketing-research` interviews and researches; `/marketing-copy` writes or checks copy; `/practice` routes customer, cold-call, and sales-call practice. Call modes save scorecards; customer practice saves notes and transcript. Practice sessions also appear in the site. Everything stays local, with no account, server, or tracking.",
     "developerName": "Praxeic",
     "category": "Productivity",
     "capabilities": [
@@ -31,7 +31,8 @@
       "Analyze competitors, ads and funnels",
       "Build a core offer, headlines and offer drop",
       "Write a 3-stage story ads funnel",
-      "Generate full marketing copy and emails",
+      "Generate full marketing copy",
+      "Plan Website pages and audit owner-provided evidence",
       "Export a standalone sales landing page",
       "Write or check copy against your map",
       "Practice sales calls with a customer persona"
