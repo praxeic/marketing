@@ -289,7 +289,7 @@ class Spec {
   static pageById(id) { return Spec.PAGES.find((p) => p.id === id) || null; }
   // Shells load only the shared script; site.js adds Spec.DATA_FILES and every page's data file itself.
   /** Plan pages (home + Plan area) load assets/plan.js after site.js; every other shell loads site.js only. */
-  static expectedScripts(page) { return Spec.loadsPlan(page) ? ['assets/site.js', 'assets/plan.js'] : ['assets/site.js']; }
+  static expectedScripts(page) { return Spec.loadsPlan(page) ? ['assets/site.js', 'assets/plan.js'] : /^(wb-audit|wb-implement|pr-cold|pr-sales|pr-customer)$/.test(page && page.id) ? ['assets/site.js', 'assets/review.js'] : ['assets/site.js']; }
   static loadsPlan(page) { return Boolean(page) && (page.id === 'overview' || page.area === 'plan'); }
   static allDataFiles() { return [...Spec.DATA_FILES, ...Spec.PLAN_FILES, 'data/requests.js', ...Spec.contentPages().map((p) => p.dataFile)]; }
   static commandFor(area) { return (area === 'av' || area === 'bj' || area === 'ca') ? '/marketing-research' : '/marketing'; }
@@ -5563,12 +5563,88 @@ ExampleSiteChecks.prototype.checkSocialMirror = function (siteRel, mapDir, label
   }
 };
 
+/** Website audit, website implementation and practice history data (data/wb-audit.js, data/wb-implement.js, data/pr-*.js):
+    shape and state values only, in every example site that has them. */
+class ReviewDataChecks {
+  static CHECKS = 'hero start phone how testimonials steps guarantee plain feedback faq results sales policies contact services about team human pages brand badges'.split(' ');
+  static STATES = ['doing', 'partly', 'not-yet', 'not-checked'];
+  static DATE = /^\d{4}-\d{2}-\d{2}$/;
+  static ROWS = {
+    'pr-cold': ['Opener', 'Problem found', 'Relevance of the meeting', 'Trust', 'The ask', 'Show-up proofing', 'Objection isolation', 'Personality handling', 'Covertness', 'They said it'],
+    'pr-sales': ['P1 surface problem', 'P2 emotional pain', 'P3 duration', 'D1 surface desire', 'D2 emotional desire', 'D3 duration of wanting', 'Take-away (they said it)', 'Buying gap', 'Offer relevance', 'Trust while presenting', 'Clarity (x of 4)', 'Decision authority locked before the ask', 'Objections handled before the ask', 'Q1 soft commitment', 'Q2 big commitment', 'Objection isolation', 'Getting paid', 'Personality handling', 'Covertness', 'They said it']
+  };
+
+  constructor(repo, report) { this.repo = repo; this.report = report; }
+
+  // The object a data file passes to EmpathyMap.page(), or null when it does not parse.
+  load(rel) {
+    let got = null;
+    try { vm.runInNewContext(this.repo.read(rel), { EmpathyMap: { page: (d) => { got = d; } } }); } catch (e) { /* reported below */ }
+    return got;
+  }
+
+  str(v) { return typeof v === 'string' && v.trim() !== ''; }
+
+  run() {
+    const pages = new Set(Spec.PAGES.map((p) => p.id).concat('website-overview', 'wb-home', 'wb-results', 'wb-sales', 'wb-policies', 'wb-contact', 'wb-services', 'wb-about', 'wb-team'));
+    for (const dir of this.repo.listDir('examples/sample-map')) {
+      const at = `examples/sample-map/${dir}/site/data`;
+      let audit = null;
+      for (const id of ['wb-audit', 'wb-implement', 'pr-cold', 'pr-sales', 'pr-customer']) {
+        const rel = `${at}/${id}.js`;
+        if (!this.repo.exists(rel)) continue;
+        const d = this.load(rel), r = this.report, L = rel;
+        if (!r.check(d && d.id === id && ReviewDataChecks.DATE.test(d.built), `${L}: must call EmpathyMap.page with id "${id}" and a YYYY-MM-DD built date`)) continue;
+        if (id === 'wb-audit') { audit = d; this.audit(L, d, pages); } else if (id === 'wb-implement') this.implement(L, d, audit); else this.practice(L, id, d);
+      }
+    }
+  }
+
+  audit(L, d, pages) {
+    const r = this.report, S = ReviewDataChecks.STATES, C = Array.isArray(d.checks) ? d.checks : [], fixes = Array.isArray(d.fixes) ? d.fixes : [];
+    r.check(d.basis && ReviewDataChecks.DATE.test(d.basis.on) && this.str(d.basis.sources), `${L}: basis needs on (YYYY-MM-DD) and sources`);
+    r.check(JSON.stringify(C.map((c) => c && c.id)) === JSON.stringify(ReviewDataChecks.CHECKS), `${L}: checks must list all ${ReviewDataChecks.CHECKS.length} check ids in page order`);
+    C.forEach((c, i) => {
+      r.check(c && this.str(c.t) && pages.has(c.a) && S.includes(c.state), `${L}: checks[${i}] needs t, a registered plan page, and state ${S.join('|')}`);
+      if (c && c.state !== 'not-checked') r.check(this.str(c.saw) && this.str(c.src), `${L}: checks[${i}] needs saw and src unless not-checked`);
+      if (c && 'fix' in c) r.check(Number.isInteger(c.fix) && c.fix >= 1 && c.fix <= fixes.length, `${L}: checks[${i}].fix must number one of the fixes`);
+    });
+    r.check(fixes.length >= 1 && fixes.length <= 3 && fixes.every((f) => f && this.str(f.title) && this.str(f.why) && this.str(f.do) && Array.isArray(f.checks) && f.checks.every((x) => ReviewDataChecks.CHECKS.includes(x))), `${L}: fixes must be 1-3 items with title, why, do and known check ids`);
+    const h = Array.isArray(d.history) ? d.history : [];
+    r.check(h.every((x) => x && ReviewDataChecks.DATE.test(x.on) && x.on < d.basis.on && x.checks && Object.entries(x.checks).every(([k, v]) => ReviewDataChecks.CHECKS.includes(k) && S.includes(v))), `${L}: history entries need an earlier on date and known check states`);
+    r.check(h.every((x, i) => !i || h[i - 1].on <= x.on), `${L}: history must be oldest first`);
+  }
+
+  implement(L, d, audit) {
+    const r = this.report, open = new Set((audit && Array.isArray(audit.checks) ? audit.checks : []).filter((c) => c && c.state !== 'doing').map((c) => c.id)), st = Array.isArray(d.steps) ? d.steps : [];
+    r.check(audit && st.length > 0, `${L}: needs data/wb-audit.js and at least one step`);
+    r.check(new Set(st.map((s) => s && s.id)).size === st.length, `${L}: step ids must be unique`);
+    st.forEach((s, i) => r.check(s && open.has(s.id) && this.str(s.t) && this.str(s.do), `${L}: steps[${i}] needs t, do and the id of an audit check that is not doing`));
+  }
+
+  practice(L, id, d) {
+    const r = this.report, ss = Array.isArray(d.sessions) ? d.sessions : [];
+    r.check(ss.length > 0, `${L}: sessions must be a non-empty array`);
+    ss.forEach((s, i) => {
+      const at = `${L}: sessions[${i}]`;
+      r.check(s && ReviewDataChecks.DATE.test(s.on), `${at}.on must be YYYY-MM-DD`);
+      if (id === 'pr-customer') { r.check(/^\d{4}-\d{2}-\d{2}-\d{4}-interview(-\d+)?\.md$/.test(s.file) && [s.tested, s.learned].every((a) => Array.isArray(a) && a.length && a.every((x) => this.str(x))), `${at} needs file (…-interview.md), tested and learned`); return; }
+      const rows = ReviewDataChecks.ROWS[id], sc = Array.isArray(s.scores) ? s.scores : [];
+      r.check(new RegExp(`^\\d{4}-\\d{2}-\\d{2}-\\d{4}-${id === 'pr-cold' ? 'cold' : 'sales'}-call(-\\d+)?$`).test(s.folder) && this.str(s.outcome), `${at} needs outcome and a practice folder name`);
+      r.check(JSON.stringify(sc.map((x) => Array.isArray(x) && x[0])) === JSON.stringify(rows), `${at}.scores must be the report-format scorecard rows in order`);
+      sc.forEach((x, k) => r.check(Array.isArray(x) && (Number.isInteger(x[1]) && x[1] >= 0 && x[1] <= 10 || x[1] === 'n/a' && x[0] === 'Objection isolation') && this.str(x[2]), `${at}.scores[${k}] needs a 0-10 score (n/a only for Objection isolation) and evidence`));
+      r.check(['keep', 'next'].every((k) => Array.isArray(s[k]) && s[k].length && s[k].every((x) => this.str(x))), `${at} needs keep and next lines`);
+    });
+  }
+}
+
 class Validator {
   constructor(root) { this.repo = new Repo(root); this.report = new Report(); }
   run() {
     new ManifestChecks(this.repo, this.report).run();
     new SkillChecks(this.repo, this.report).run();
     new SocialAuditChecks(this.repo, this.report).run();
+    new ReviewDataChecks(this.repo, this.report).run();
     new LegacyCommandChecks(this.repo, this.report).run();
     new PluginFileChecks(this.repo, this.report).run();
     new PackRoundTripChecks(this.repo, this.report).run();
