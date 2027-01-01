@@ -166,7 +166,7 @@ Repeat the section pattern for `ca-02` through `ca-08`. Every quote ID (`Q01..`)
 
 1. Write `ca-01.js`–`ca-08.js` with `JSON.stringify`/`json.dumps`, not hand-escaped; `node --check` each and `map.js`, or validate each single call as JSON.
 2. Set concise `areas.ca`; add checked sources, browser reads, blocks, zero-ad findings, and `Competitive URL re-check: N of N URLs verified on YYYY-MM-DD` to `gaps`, preserving `areas.bj`/Journey gaps. Count only after re-check: `N own quotes`, `N cross-page references`.
-3. Leave `bj-*.js`, `of-*.js`, `mc-*.js`, `marketing.js`, and `landing.html` untouched. Add missing CA shells with the `SKILL.md` unpacker.
+3. Leave `bj-*.js`, `of-*.js`, `mc-*.js`, `marketing.js`, and `landing.html` untouched. The `SKILL.md` unpacker writes missing CA shells.
 4. Re-open at least 5 URLs across competitors/source types (or all if fewer); include a browser-sourced URL when used. Count user-pasted quotes separately. Verify every other kept quote's exact text/voice; fix/drop failures in data and mirror. Fingerprint live quotes after verification, user-pasted quotes exactly as supplied, and re-check/re-stamp corrections per `data-format.md`. Mirror quote text/URL must match data.
 5. Confirm no media was downloaded. Check each page's statement, evidence or honest `unproven`, 1–3 explore items, notes, required blocks, quote integrity, and closed tabs.
 6. Report competitors, cross-page takeaways, reached/blocked sources, zero-ad findings, URL re-check, and `site/index.html`; note `/marketing` can use both research areas.

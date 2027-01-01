@@ -105,20 +105,19 @@ Research reads a lot of pages. When your host lets you start sub-agents or sub-t
 
 ## Unpack the template and tools
 
-The website template and the two map tools ship as Markdown so the plugin holds no scripts: `template/` packs the page shell manifest and shared assets, and `tools/` packs `fingerprint.mjs` and `build-landing.mjs`. `template/pages.md` has one shell plus a manifest; expand each row as described there. Other `File:` blocks name a target path and hold that file's exact content. Never retype those blocks; write them with the small unpacker below.
+The website template and the two map tools ship as Markdown so the plugin holds no scripts: `template/` packs page shells and shared assets, and `tools/` packs `fingerprint.mjs` and `build-landing.mjs`. The unpacker writes page shells and `File:` blocks; never retype packed files.
 
 1. **Write the unpacker once per map.** Create `empathy-map/<audience-slug>/.tools/` and save the Node unpacker below as `unpack.mjs` in it, character for character. If Node is missing but Python 3 is available, save the Python version as `unpack.py` instead and run it with `python3` in place of `node` in every command below. The `.tools/` folder sits next to `site/`, never inside it, so the website stays exactly as shipped.
 2. **Unpack the tools.** The first argument is what to unpack (`tools`), the second is this skill's folder (the folder itself, not a file in it), the third is the map's `.tools/` folder. In `tools` mode any tool that differs is replaced, so a plugin update reaches the map:
    ```bash
    node "empathy-map/<audience-slug>/.tools/unpack.mjs" tools "<skill folder>" "empathy-map/<audience-slug>/.tools"
    ```
-3. **Unpack shared site assets.** Same command in `site` mode, with the map's `site/` folder as the target:
+3. **Unpack the site.** Same command in `site` mode, with the map's `site/` folder as the target:
    ```bash
    node "empathy-map/<audience-slug>/.tools/unpack.mjs" site "<skill folder>" "empathy-map/<audience-slug>/site" --assets
    ```
-   The unpacker writes missing `File:` blocks. `--assets` also replaces a differing file under `assets/`, saving the old one as `<name>.bak` first. Page shells are not `File:` blocks: expand them in step 4. A file that already matches is left untouched; each output line says `wrote`, `same`, `replaced` (with backup name) or `kept` (an existing file that differs).
-4. **Expand the page manifest.** For each row in `template/pages.md`, replace the shell markers using that row and write the resulting HTML to its `file` path under `site/`. Follow the compact/pretty and asset-tag rules in `pages.md`, keep one final newline, and write only missing shells so user edits survive.
-5. **No Node and no Python?** Read the Markdown files in this skill's `template` and `tools` folders with your file-read tool: for every other `File:` block, write its content exactly to that path under the target folder, following the same missing-only and `assets/` rules. For `template/pages.md`, expand each manifest row as in step 4.
+   The unpacker writes missing page shells and `File:` blocks; existing files are kept, and `--assets` replaces differing files under `assets/` after saving `<name>.bak`. Each output line says `wrote`, `same`, `replaced` (with backup name), or `kept`.
+4. **No Node and no Python?** Write the `File:` blocks and expand missing page shells using the rules in `template/pages.md`.
 
 The Node unpacker (`unpack.mjs`):
 
@@ -155,6 +154,25 @@ class TemplateUnpacker {
     return out;
   }
 
+  pages(text) {
+    const shell = /^Shell:\n\n```html\n([\s\S]*?)\n```/m.exec(text)?.[1];
+    const manifest = /^Manifest:\n\n```text\n([\s\S]*?)\n```/m.exec(text)?.[1];
+    if (!shell || !manifest) throw new Error('pages.md needs Shell and Manifest blocks');
+    return manifest.split('\n').filter(Boolean).map((row) => {
+      const [path, id, title, css, js, layout] = row.split(' | ');
+      if (!layout) throw new Error(`invalid page row: ${row}`);
+      const pretty = layout === 'pretty', line = pretty ? '\n' : '', indent = pretty ? '  ' : '';
+      const replacements = {
+        LINE: line, INDENT: indent,
+        Q: pretty ? '"' : '', SPACE: pretty ? ' ' : '',
+        TITLE: title, PAGE_ID: id,
+        STYLESHEETS: css === '-' ? '' : css.split('+').map((name) => `<link rel=${pretty ? '"' : ''}stylesheet${pretty ? '"' : ''} href="assets/${name}">`).join(line + indent),
+        EXTRA_SCRIPTS: js === '-' ? '' : js.split('+').map((name) => `${line}${indent}<script src="assets/${name}"></script>`).join('')
+      };
+      return { path, body: shell.replace(/\{\{([A-Z_]+)\}\}/g, (_token, key) => replacements[key]) + '\n' };
+    });
+  }
+
   write({ path, body }) {
     const dest = resolve(this.target, path);
     if (!dest.startsWith(this.target + sep)) throw new Error(`unsafe path ${path}`);
@@ -173,7 +191,10 @@ class TemplateUnpacker {
 
   run() {
     for (const file of readdirSync(this.source).filter((f) => f.endsWith('.md')).sort()) {
-      for (const block of this.blocks(readFileSync(join(this.source, file), 'utf8'))) console.log(this.write(block));
+      const text = readFileSync(join(this.source, file), 'utf8');
+      const blocks = this.blocks(text);
+      if (!this.replaceAll && file === 'pages.md') blocks.push(...this.pages(text));
+      for (const block of blocks) console.log(this.write(block));
     }
   }
 }
@@ -221,6 +242,24 @@ class TemplateUnpacker:
                 i = close
             i += 1
 
+    def pages(self, text):
+        shell = re.search(r'^Shell:\n\n```html\n([\s\S]*?)\n```', text, re.M).group(1)
+        manifest = re.search(r'^Manifest:\n\n```text\n([\s\S]*?)\n```', text, re.M).group(1)
+        for row in manifest.splitlines():
+            if not row:
+                continue
+            path, page_id, title, css, js, layout = row.split(' | ')
+            pretty = layout == 'pretty'
+            line, indent = ('\n', '  ') if pretty else ('', '')
+            values = {
+                'LINE': line, 'INDENT': indent,
+                'Q': '"' if pretty else '', 'SPACE': ' ' if pretty else '',
+                'TITLE': title, 'PAGE_ID': page_id,
+                'STYLESHEETS': '' if css == '-' else (line + indent).join('<link rel=' + ('"' if pretty else '') + 'stylesheet' + ('"' if pretty else '') + ' href="assets/' + name + '">' for name in css.split('+')),
+                'EXTRA_SCRIPTS': '' if js == '-' else ''.join(line + indent + '<script src="assets/' + name + '"></script>' for name in js.split('+'))
+            }
+            yield path, re.sub(r'\{\{([A-Z_]+)\}\}', lambda match: values[match.group(1)], shell) + '\n'
+
     def write(self, path, body):
         dest = os.path.abspath(os.path.join(self.target, path))
         if not dest.startswith(self.target + os.sep):
@@ -247,7 +286,11 @@ class TemplateUnpacker:
     def run(self):
         for name in sorted(n for n in os.listdir(self.source) if n.endswith('.md')):
             with open(os.path.join(self.source, name), encoding='utf-8', newline='') as f:
-                for path, body in self.blocks(f.read()):
+                text = f.read()
+                blocks = list(self.blocks(text))
+                if not self.replace_all and name == 'pages.md':
+                    blocks.extend(self.pages(text))
+                for path, body in blocks:
                     print(self.write(path, body))
 
 
@@ -259,9 +302,9 @@ if __name__ == '__main__':
 
 ## Build or rebuild the website
 
-`template/` packs the page shell manifest and `assets/site.js`/`site.css` only, never data. Missing pages show "Not built yet".
+`template/` packs the page shells and `assets/site.js`/`site.css` only, never data. Missing pages show "Not built yet".
 
-- New site: unpack tools and shared assets, then expand every row in `template/pages.md`. Refresh: unpack tools, then `site --assets` (backup differing assets as `.bak`); expand only missing page rows and preserve edited shells.
+- New site: unpack tools and the site. Refresh: unpack tools, then `site --assets`; the unpacker writes missing shells, preserves edited shells, and backs up differing assets as `.bak`.
 - Standard research writes only `data/map.js`, `av-01.js`, `bj-*.js`, and `ca-*.js` for built areas. Requests follow their file-custody rules. Never touch `marketing.js`, `of-*`, `mc-*`, or `landing.html`.
 - Serialize data with `JSON.stringify`/`json.dumps`; run `node --check` on each written file, or verify the single call/JSON manually if Node is absent.
 - Keep sites offline: don't hand-edit shared JS/CSS or add external scripts/fonts/images. Make request shells from an existing shell, set `<body data-page>` to exact `rq-<slug>-NN`, and include only `assets/site.js` (never a `data/requests.js` script tag); refresh shared assets only with the unpacker.

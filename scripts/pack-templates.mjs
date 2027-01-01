@@ -86,7 +86,7 @@ export class MarkdownPacker {
 
 /** Packs the repeated HTML pages as one shell and a row of metadata per page. */
 export class PageShellPack {
-  static SHELL = '<!doctype html>{{LINE}}<html {{LANG_ATTR}}>{{LINE}}<head>{{LINE}}{{INDENT}}<meta {{CHARSET_ATTR}}>{{LINE}}{{INDENT}}<meta {{VIEWPORT_ATTR}}>{{LINE}}{{INDENT}}<title>{{TITLE}}</title>{{LINE}}{{INDENT}}<link {{ICON_ATTR}}>{{LINE}}{{INDENT}}{{STYLESHEETS}}{{LINE}}</head>{{LINE}}<body data-page="{{PAGE_ID}}">{{LINE}}{{INDENT}}<div {{APP_ID}}><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div>{{LINE}}{{INDENT}}<script src="assets/site.js"></script>{{EXTRA_SCRIPTS}}{{LINE}}</body>{{LINE}}</html>';
+  static SHELL = '<!doctype html>{{LINE}}<html lang={{Q}}en{{Q}}>{{LINE}}<head>{{LINE}}{{INDENT}}<meta charset={{Q}}utf-8{{Q}}>{{LINE}}{{INDENT}}<meta name={{Q}}viewport{{Q}} content="width=device-width,{{SPACE}}initial-scale=1">{{LINE}}{{INDENT}}<title>{{TITLE}}</title>{{LINE}}{{INDENT}}<link rel={{Q}}icon{{Q}} href="data:,">{{LINE}}{{INDENT}}{{STYLESHEETS}}{{LINE}}</head>{{LINE}}<body data-page="{{PAGE_ID}}">{{LINE}}{{INDENT}}<div id={{Q}}app{{Q}}><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div>{{LINE}}{{INDENT}}<script src="assets/site.js"></script>{{EXTRA_SCRIPTS}}{{LINE}}</body>{{LINE}}</html>';
 
   constructor({ output, sourceDir, files }) {
     this.output = output;
@@ -146,13 +146,10 @@ export class PageShellPack {
     const replacements = {
       LINE: line,
       INDENT: indent,
-      LANG_ATTR: pretty ? 'lang="en"' : 'lang=en',
-      CHARSET_ATTR: pretty ? 'charset="utf-8"' : 'charset=utf-8',
-      VIEWPORT_ATTR: pretty ? 'name="viewport" content="width=device-width, initial-scale=1"' : 'name=viewport content="width=device-width,initial-scale=1"',
-      ICON_ATTR: pretty ? 'rel="icon" href="data:,"' : 'rel=icon href="data:,"',
+      Q: pretty ? '"' : '',
+      SPACE: pretty ? ' ' : '',
       TITLE: page.title,
       PAGE_ID: page.id,
-      APP_ID: pretty ? 'id="app"' : 'id=app',
       STYLESHEETS: page.stylesheets.map((path) => `<link ${pretty ? 'rel="stylesheet"' : 'rel=stylesheet'} href="${path}">`).join(`${line}${indent}`),
       EXTRA_SCRIPTS: page.scripts.map((path) => `${line}${indent}<script src="${path}"></script>`).join('')
     };
@@ -171,7 +168,7 @@ export class PageShellPack {
       '# Site template: page shells',
       '',
       'Expand one page for each manifest row. Fields are `file | page id | title | stylesheets | extra scripts | layout`; asset names are relative to `assets/`, and `-` means none.',
-      'Replace `TITLE` and `PAGE_ID` from the row. Build `STYLESHEETS` as one `<link rel=stylesheet href="assets/<name>">` per listed stylesheet, joined by `LINE` + `INDENT` (`rel="stylesheet"` in pretty layout). Build `EXTRA_SCRIPTS` as one `<script src="assets/<name>"></script>` per listed script, prefixed by `LINE` + `INDENT` in pretty layout. For compact, `LINE` and `INDENT` are empty; use `lang=en`, `charset=utf-8`, `name=viewport content="width=device-width,initial-scale=1"`, `rel=icon href="data:,"`, and `id=app`. For pretty, use LF for `LINE`, two spaces for `INDENT`, double quotes on the `lang`, `charset`, `name=viewport`, `rel=icon`, and `id=app` attributes, and a space after the viewport comma. Keep asset order and end each page with one newline.',
+      'Replace `TITLE` and `PAGE_ID` from the row. Build `STYLESHEETS` as one `<link>` per listed stylesheet, joined by `LINE` + `INDENT`; build `EXTRA_SCRIPTS` as one `<script>` per listed script, prefixed by `LINE` + `INDENT`. Compact uses no `LINE`, `INDENT`, or `Q`, and no space after the viewport comma; pretty uses LF, two spaces, double quotes (`Q`), and a space after the comma. Keep asset order and end each page with one newline.',
       '',
       'Shell:',
       '',
