@@ -22,7 +22,7 @@
     end(h, p, side) { return `<div class="ir-end sa-end"><div><h2>${h}</h2><p>${p}</p></div>${side}</div>`; }
     empty(cmd, what) { return `${this.L.head(this.id)}<div class="px-panel px-empty"><p>Not built yet. Run <code>${cmd}</code> ${what}.</p></div>`; }
     // One check or step row: lead cell, title and line, tag cell, right-hand chip.
-    row(id, k, t, p, c, ch) { return `<li><div class="ip-st sg-st" id="${id}">${k}<div><b>${t}</b><p>${p}</p></div><div class="c">${c}</div><span class="t">${ch}</span></div></li>`; }
+    row(id, k, t, p, c, ch) { return `<li><div class="ip-st sg-st" id="${this.e(id)}">${k}<div><b>${t}</b><p>${p}</p></div><div class="c">${c}</div><span class="t">${ch}</span></div></li>`; }
     // The audit's checks in page order, each numbered with its state.
     checks(d) { return this.a(d && d.checks).filter((x) => x.t).map((x, i) => Object.assign({}, x, { k: i + 1, st: ReviewView.st(x.state) })); }
     n(a) { return a.filter((s) => s === 'doing').length; }
@@ -71,7 +71,7 @@ ${this.sec('steps', 'Your steps', 'Tick one off when it’s live. The next audit
         const o = rd(), on = this.S.map((x) => Boolean(o[x.id])), n = on.filter(Boolean).length, x = on.indexOf(false), nx = this.S[x];
         app.querySelectorAll('.ip-st').forEach((el, i) => { el.className = `ip-st sg-st${on[i] ? ' done' : ''}${i === x ? ' next' : ''}`; el.firstChild.setAttribute('aria-checked', on[i]); });
         q('[data-rv-c]').textContent = `${n} of ${on.length} done`;
-        q('[data-rv]').innerHTML = this.sum(n, on.length, 'steps done', nx ? 'Next' : 'All done', nx ? nx.s.t : 'Run the audit again to confirm.', nx ? `<a href="#s-${nx.id}">Go to the step ${this.H.icon('arrow')}</a>` : '');
+        q('[data-rv]').innerHTML = this.sum(n, on.length, 'steps done', nx ? 'Next' : 'All done', nx ? nx.s.t : 'Run the audit again to confirm.', nx ? `<a href="#s-${this.e(nx.id)}">Go to the step ${this.H.icon('arrow')}</a>` : '');
       };
       app.addEventListener('click', (e) => { const b = e.target.closest('.ip-st .px-ck'), o = rd(); if (!b) return; const k = b.parentNode.id.slice(2); o[k] = !o[k]; try { s.setItem('px-web', JSON.stringify(o)); } catch (x) { /* private mode */ } paint(); });
       paint();

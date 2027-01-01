@@ -1152,8 +1152,8 @@ ${items.length ? `<section class="px-sec before-publish-checklist">${Html.hd('Be
       const l = d.landing || {}, v = l[part], o = Html.obj(v) ? v : {}, f = (x) => (this.biz.ready() ? this.biz.fill(x) : x);
       if (part === 'headline') return { h: f(l.headline), p: f(l.subhead) };
       if (part === 'form') return { form: Html.arr(o.fields).map((x) => x.label), button: (l.cta || {}).button };
-      const it = (x) => (x.question ? { t: f(x.question), p: f(x.answer) || 'Answer to add' } : x.name ? { t: f(x.name), p: f(x.description) } : f(x.text || x));
-      return { h: f(o.subhead || o.name), p: [o.tagline, ...Html.arr(o.paragraphs).map((x) => x.text || x)].filter(Boolean).map(f), items: Html.arr(Array.isArray(v) ? v : o.items || o.steps || o.perfectFor).map(it) };
+      const it = (x) => (x.question ? { t: f(x.question), p: f(x.answer) || 'Answer to add' } : x.name ? { t: f(x.name), p: f(x.description) } : x.aside ? { t: f(x.text), p: f(x.aside) } : f(x.text || x));
+      return { h: f(o.subhead || o.name), p: [o.tagline, ...Html.arr(o.paragraphs).map((x) => x.text || x), o.result, o.signoff, o.from].filter(Boolean).map(f), q: Html.arr(o.pullQuotes).filter(Html.obj).map((x) => ({ i: f(x.intro), t: f(x.text), w: f(x.who) })), items: Html.arr(Array.isArray(v) ? v : o.items || o.steps || o.perfectFor || o.imagine).map(it) };
     }
   }
 
@@ -1184,7 +1184,7 @@ ${laws.length ? `<section class="px-sec">${Html.hd('The laws you’re under', 'O
     sec(s, i) {
       const own = Html.obj(s.frame) ? s.frame : {}, f = Object.assign(this.copy.get(own.reuse), ...Object.keys(own).filter((k) => own[k]).map((k) => ({ [k]: own[k] })));
       const btn = [f.button && `<span class="px-btn pri sm">${Html.esc(f.button)}</span>`, f.tel && `<a class="px-btn sm" href="${Html.esc(this.biz.tel())}">Call ${Html.esc(this.biz.get('phone') || 'your number')}</a>`].filter(Boolean).join(' ');
-      return `<div class="wb-s" id="wb-${s.id}"><span class="px-eyebrow">${i + 1} · ${Html.esc(s.name)}</span>${f.h ? `<h3>${this.t(f.h)}</h3>` : ''}${[].concat(f.p || []).map((p) => `<p>${this.t(p)}</p>`).join('')}${this.cards(Html.arr(f.items))}
+      return `<div class="wb-s" id="wb-${Html.esc(s.id)}"><span class="px-eyebrow">${i + 1} · ${Html.esc(s.name)}</span>${f.h ? `<h3>${this.t(f.h)}</h3>` : ''}${[].concat(f.p || []).map((p) => `<p>${this.t(p)}</p>`).join('')}${Html.arr(f.q).map((x) => `${x.i ? `<p>${this.t(x.i)}</p>` : ''}<blockquote>${this.t(x.t)}${x.w ? ` <cite>${this.t(x.w)}</cite>` : ''}</blockquote>`).join('')}${this.cards(Html.arr(f.items))}
 ${Html.arr(f.photo).map((x) => `<div class="wb-ph">Real photo: ${Html.esc(x)}</div>`).join('')}${Html.arr(f.form).map((x) => `<label class="wb-in">${Html.esc(x)}<i class="wb-ph"></i></label>`).join('')}${btn ? `<p>${btn}</p>` : ''}</div>`;
     }
 
@@ -1194,7 +1194,7 @@ ${Html.arr(f.photo).map((x) => `<div class="wb-ph">Real photo: ${Html.esc(x)}</d
       const links = [...new Set(ids)].map((id) => this.r.store.pageMeta(id)).filter(Boolean).map((p) => `<a class="px-chip" href="${p.file}">${Html.esc(p.title)}</a>`).join(' ');
       const checks = Html.arr(s.checklist).filter(Html.obj).map((c) => { const [k, l] = WebsitePlan.HAVE[typeof c.have === 'boolean' ? c.have : null]; return `<li><div class="px-li-hd"><b>${this.t(c.t)}</b><span class="px-tag ${k}">${l}</span></div><p>${this.t(c.p)}</p></li>`; }).join('');
       const choices = Html.arr(s.choices).filter(Html.obj);
-      return `<li><div class="px-li-hd"><b>${i + 1} · ${Html.esc(s.name)}</b><a href="#wb-${s.id}">See it in the page ↑</a></div><dl class="px-fl">${this.rows([['What it is', s.what], ['Why it’s there', s.why], ['Your copy says', s.says], ['You provide', s.owner], ['Site-wide rule', s.rule]].map(([k, v]) => [k, v && this.t(v)]).concat([['Where it came from', links]]))}</dl>
+      return `<li><div class="px-li-hd"><b>${i + 1} · ${Html.esc(s.name)}</b><a href="#wb-${Html.esc(s.id)}">See it in the page ↑</a></div><dl class="px-fl">${this.rows([['What it is', s.what], ['Why it’s there', s.why], ['Your copy says', s.says], ['You provide', s.owner], ['Site-wide rule', s.rule]].map(([k, v]) => [k, v && this.t(v)]).concat([['Where it came from', links]]))}</dl>
 ${choices.length ? `<p class="px-eyebrow">Pick one you can honor</p>${this.cards(choices)}` : ''}${checks ? `<ul class="px-li">${checks}</ul>` : ''}${this.r.quotes.sources(refs.filter((x) => /\s/.test(x)), this.d.id)}</li>`;
     }
   }

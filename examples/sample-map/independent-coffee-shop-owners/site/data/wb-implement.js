@@ -80,7 +80,7 @@ EmpathyMap.page({
     {
       "id": "services",
       "t": "Add a page for what you sell",
-      "do": "Say what the Monday note covers, what it doesn’t, and the price."
+      "do": "Say what the Monday note covers, and what it doesn’t."
     },
     {
       "id": "about",
