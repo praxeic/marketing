@@ -511,7 +511,7 @@ class ManifestChecks {
 }
 
 class SkillChecks {
-  static EXPECTED = ['marketing', 'marketing-research', 'marketing-copy', 'practice', 'practice-customer', 'practice-cold-call', 'practice-sales-call'];
+  static EXPECTED = ['marketing', 'marketing-research', 'marketing-copy', 'practice', 'practice-customer', 'practice-cold-call', 'practice-sales-call', 'social-audit'];
   static URL = /(https?:\/\/|\bwww\.|\b[a-z0-9-]+\.(com|io|net|org|ai|app|dev)\b)/i;
   static PROMO = /(praxeic|free-ai-employee|utm_|ai employee|sign up|\bsubscribe\b|discount|pricing plan|upgrade|\bsulla\b)/i;
   static SKILLS = 'plugin/skills';
@@ -5284,6 +5284,161 @@ class SocialHistoryChecks {
   }
 }
 
+/** Audit data is owner-supplied evidence only; a missing platform or step cannot carry guessed metrics. */
+class SocialAuditChecks {
+  static SKILL = 'plugin/skills/social-audit/SKILL.md';
+  static STEPS = ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7'];
+  static STATES = ['doing', 'partly', 'not-yet', 'not-checked'];
+  static RANK = { 'not-yet': 1, partly: 2, doing: 3 };
+  static DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+  constructor(repo, report) { this.repo = repo; this.report = report; }
+
+  run() {
+    this.checkSkill();
+    for (const file of this.repo.files('examples').filter((f) => f.endsWith('/data/sm-audit.js'))) this.checkFile(file);
+  }
+
+  checkSkill() {
+    const r = this.report, file = SocialAuditChecks.SKILL;
+    r.check(SkillChecks.EXPECTED.includes('social-audit'), 'SkillChecks.EXPECTED must register /social-audit');
+    if (!r.check(this.repo.exists(file), `${file} must exist`)) return;
+    const text = this.repo.read(file), front = /^---\n([\s\S]*?)\n---\n/.exec(text);
+    r.check(Buffer.byteLength(text, 'utf8') <= 5500, `${file} must be at most 5,500 bytes`);
+    r.check(Boolean(front) && /^name:\s*social-audit\s*$/m.test(front ? front[1] : ''), `${file} must have valid social-audit frontmatter`);
+    r.check(Boolean(front && /description:\s*"[^"]*audit my social media[^"]*check my social accounts[^"]*"/i.test(front[1])), `${file} description must trigger on auditing social media and checking social accounts`);
+    text.split('\n').forEach((line, i) => r.check(!SkillChecks.URL.test(line), `${file}:${i + 1} contains a URL or domain`));
+  }
+
+  loadPage(file) {
+    const box = { window: {}, value: null };
+    const ctx = { window: box.window, EmpathyMap: { page: (data) => { box.value = data; } } };
+    vm.createContext(ctx);
+    try { vm.runInContext(this.repo.read(file), ctx, { filename: file }); }
+    catch (e) { this.report.error(`${file}: data did not load: ${e.message}`); return null; }
+    return box.value || box.window.SA || null;
+  }
+
+  nonEmpty(value) { return typeof value === 'string' && value.trim().length > 0; }
+
+  hasNumberOrScore(value, key = '') {
+    if (/score|count|metric|number/i.test(key)) return true;
+    if (typeof value === 'number') return true;
+    if (typeof value === 'string') return /\d/.test(value);
+    if (Array.isArray(value)) return value.some((item) => this.hasNumberOrScore(item));
+    if (value && typeof value === 'object') return Object.entries(value).some(([k, v]) => k !== 'id' && k !== 'state' && this.hasNumberOrScore(v, k));
+    return false;
+  }
+
+  checkFile(file) {
+    const r = this.report, label = `${file}`, data = this.loadPage(file);
+    if (!r.check(Boolean(data && typeof data === 'object'), `${label}: data/sm-audit.js must register a page object`)) return;
+    r.check(data.id === 'sm-audit', `${label}: id must be "sm-audit"`);
+    const basis = data.basis || {};
+    r.check(Number.isInteger(basis.screenshots) && basis.screenshots >= 0, `${label}: basis.screenshots must be a non-negative count`);
+    r.check(typeof basis.answers === 'boolean', `${label}: basis.answers must say whether answers were provided`);
+    r.check(SocialAuditChecks.DATE.test(String(basis.on || '')) && SocialAuditChecks.DATE.test(String(basis.next || '')), `${label}: basis.on and basis.next must be YYYY-MM-DD dates`);
+    if (SocialAuditChecks.DATE.test(String(basis.on || '')) && SocialAuditChecks.DATE.test(String(basis.next || ''))) r.check(basis.next > basis.on, `${label}: basis.next must follow basis.on`);
+    const steps = data.steps;
+    if (r.check(Array.isArray(steps) && steps.length === 7, `${label}: steps must contain exactly seven method steps`)) {
+      const ids = steps.map((step) => step && step.id);
+      r.check(JSON.stringify(ids) === JSON.stringify(SocialAuditChecks.STEPS), `${label}: steps must be S1 through S7 in method order`);
+      steps.forEach((step, i) => {
+        const at = `${label}: steps[${i}]`;
+        if (!r.check(Boolean(step && typeof step === 'object'), `${at} must be an object`)) return;
+        r.check(SocialAuditChecks.STATES.includes(step.state), `${at}.state must be one of ${SocialAuditChecks.STATES.join(', ')}`);
+        if (step.state === 'not-checked') {
+          r.check(!this.nonEmpty(step.saw) && !this.nonEmpty(step.src), `${at}: not-checked steps cannot claim evidence or a source`);
+          r.check(['you', 'unit', 'aim', 'fix'].every((key) => step[key] == null || step[key] === ''), `${at}: not-checked steps must leave counts, units, aim, and fix blank`);
+          r.check(!this.hasNumberOrScore(step), `${at}: not-checked steps cannot carry numbers or scores`);
+        } else if (SocialAuditChecks.STATES.includes(step.state)) {
+          r.check(this.nonEmpty(step.saw) && this.nonEmpty(step.src), `${at}: checked steps need evidence and its source`);
+        }
+      });
+    }
+
+    const fixes = data.fixes;
+    if (r.check(Array.isArray(fixes) && fixes.length <= 3, `${label}: fixes must be an array of at most three ranked items`)) {
+      const pageIds = new Set(Spec.PAGES.map((page) => page.id));
+      fixes.forEach((fix, i) => {
+        const at = `${label}: fixes[${i}]`;
+        if (!r.check(Boolean(fix && typeof fix === 'object'), `${at} must be an object`)) return;
+        r.check(this.nonEmpty(fix.quote) || this.nonEmpty(fix.seen), `${at} needs evidence in quote or seen`);
+        r.check(this.nonEmpty(fix.why), `${at}.why must explain the impact`);
+        r.check(this.nonEmpty(fix.do), `${at}.do must give the exact fix`);
+        r.check(Array.isArray(fix.pages) && fix.pages.length > 0 && fix.pages.every((id) => pageIds.has(id)), `${at}.pages must link to existing page IDs`);
+      });
+    }
+
+    const posts = data.posts;
+    if (r.check(Array.isArray(posts) && posts.length >= 2 && posts.length <= 3, `${label}: posts must contain two or three owner posts`)) {
+      posts.forEach((post, i) => {
+        const at = `${label}: posts[${i}]`;
+        if (!r.check(Boolean(post && typeof post === 'object'), `${at} must be an object`)) return;
+        r.check(this.nonEmpty(post.verdict), `${at}.verdict is required`);
+        r.check(this.nonEmpty(post.after), `${at}.after must contain the rewrite`);
+      });
+    }
+
+    const platforms = data.platforms;
+    if (r.check(Array.isArray(platforms), `${label}: platforms must be an array`)) {
+      platforms.forEach((platform, i) => {
+        const at = `${label}: platforms[${i}]`;
+        if (!r.check(Boolean(platform && typeof platform === 'object' && this.nonEmpty(platform.name)), `${at} needs a platform name`)) return;
+        const checked = this.nonEmpty(platform.saw) || this.nonEmpty(platform.change) || (Array.isArray(platform.shots) && platform.shots.length > 0);
+        if (!checked) {
+          r.check(JSON.stringify(Object.keys(platform).sort()) === JSON.stringify(['name']), `${at}: a platform with no evidence must be name-only (Not checked), without counts or scores`);
+          r.check(!this.hasNumberOrScore(platform), `${at}: a platform with no evidence cannot carry numbers or scores`);
+        }
+      });
+    }
+
+    this.checkHistory(label, data);
+  }
+
+  checkHistory(label, data) {
+    const r = this.report, history = data.history == null ? [] : data.history, current = data.steps || [];
+    if (!r.check(Array.isArray(history), `${label}: history must be an array`)) return;
+    const seen = new Set();
+    history.forEach((run, i) => {
+      const at = `${label}: history[${i}]`;
+      if (!r.check(Boolean(run && typeof run === 'object'), `${at} must be an object`)) return;
+      r.check(SocialAuditChecks.DATE.test(String(run.on || '')), `${at}.on must be YYYY-MM-DD`);
+      const past = run.steps;
+      if (r.check(Array.isArray(past) && past.length === 7, `${at}.steps must contain seven states`)) {
+        const ids = past.map((step) => step && step.id);
+        r.check(JSON.stringify(ids) === JSON.stringify(SocialAuditChecks.STEPS), `${at}.steps must be S1 through S7 in method order`);
+        past.forEach((step, n) => r.check(Boolean(step && SocialAuditChecks.STATES.includes(step.state)), `${at}.steps[${n}].state is invalid`));
+      }
+      const signature = `${run.on}:${JSON.stringify(past)}`;
+      r.check(!seen.has(signature), `${at} duplicates an earlier run`);
+      seen.add(signature);
+      const before = history[i - 1] || {};
+      if (i > 0 && SocialAuditChecks.DATE.test(String(run.on || '')) && SocialAuditChecks.DATE.test(String(before.on || ''))) r.check(run.on >= before.on, `${at}: history must stay in run order`);
+    });
+
+    const change = data.change;
+    if (!history.length) {
+      r.check(change == null, `${label}: change must be null or absent before a previous run exists`);
+      return;
+    }
+    const prior = history[history.length - 1], priorSteps = Array.isArray(prior.steps) ? prior.steps : [];
+    if (!r.check(Boolean(change && typeof change === 'object'), `${label}: change must compare the latest history entry with this run`)) return;
+    r.check(change.from === prior.on && change.to === (data.basis && data.basis.on), `${label}: change dates must match the previous run and current basis.on`);
+    if (SocialAuditChecks.DATE.test(String(prior.on || '')) && SocialAuditChecks.DATE.test(String(data.basis && data.basis.on || ''))) r.check(prior.on <= data.basis.on, `${label}: history must not follow the current audit date`);
+    const oldById = new Map(priorSteps.map((step) => [step.id, step.state]));
+    const nowById = new Map(current.map((step) => [step.id, step.state]));
+    const changes = SocialAuditChecks.STEPS.filter((id) => oldById.get(id) !== nowById.get(id)).map((id) => ({ id, from: oldById.get(id), to: nowById.get(id) }));
+    const improved = changes.filter((x) => SocialAuditChecks.RANK[x.from] && SocialAuditChecks.RANK[x.to] && SocialAuditChecks.RANK[x.to] > SocialAuditChecks.RANK[x.from]).map((x) => x.id);
+    const worsened = changes.filter((x) => SocialAuditChecks.RANK[x.from] && SocialAuditChecks.RANK[x.to] && SocialAuditChecks.RANK[x.to] < SocialAuditChecks.RANK[x.from]).map((x) => x.id);
+    const countDoing = (list) => list.filter((step) => step && step.state === 'doing').length;
+    r.check(change.fromDoing === countDoing(priorSteps) && change.toDoing === countDoing(current), `${label}: change doing-counts must match the previous and current seven-step scores`);
+    r.check(JSON.stringify(change.changed) === JSON.stringify(changes), `${label}: change.changed must exactly match step-state differences`);
+    r.check(JSON.stringify(change.improved) === JSON.stringify(improved), `${label}: change.improved must match steps that moved toward doing`);
+    r.check(JSON.stringify(change.worsened) === JSON.stringify(worsened), `${label}: change.worsened must match steps that moved away from doing`);
+  }
+}
+
 /** SOCIAL-MEDIA.md mirrors the sm-* data: all 7 pages present together, every place link and every post (heading and exact text). */
 ExampleSiteChecks.prototype.checkSocialMirror = function (siteRel, mapDir, label, pages) {
   const r = this.report;
@@ -5307,6 +5462,7 @@ class Validator {
   run() {
     new ManifestChecks(this.repo, this.report).run();
     new SkillChecks(this.repo, this.report).run();
+    new SocialAuditChecks(this.repo, this.report).run();
     new LegacyCommandChecks(this.repo, this.report).run();
     new PluginFileChecks(this.repo, this.report).run();
     new PackRoundTripChecks(this.repo, this.report).run();
