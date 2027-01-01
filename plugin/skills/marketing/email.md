@@ -1,10 +1,10 @@
 # Email area (`em-*`)
 
-Use `method.md` for the envelope, quote/flag and voice rules; use `../marketing-research/data-format.md` for blocks. Serialize with `JSON.stringify` (2 spaces).
+Use `method.md` for quote/flag and voice rules; use `../marketing-research/data-format.md` for the envelope and blocks. Serialize with `JSON.stringify` (2 spaces).
 
 ## Pages and flow
 
-Pages: `em-overview` (`email-overview.html`, Email overview; how drip/broadcasts work; source `method`); `em-drip` (`drip-emails.html`, Drip sequence; five emails from Problem Aware to Offer Aware; `derived`); `em-broadcasts` (`broadcast-emails.html`, Broadcasts; one-off emails to warm/buy; `derived`). Sidebar groups each page by its title. Use normal envelope (`quotes: []`, `answerKeys: []`, 1–3 `explore`); map-mode copy needs page `quoteRefs`. Drip replaces the old welcome sequence.
+Pages: `em-overview` (`email-overview.html`, Email overview; how drip/broadcasts work; source `method`); `em-drip` (`drip-emails.html`, Drip sequence; five emails from Problem Aware to Offer Aware; `derived`); `em-broadcasts` (`broadcast-emails.html`, Broadcasts; one-off emails to warm/buy; `derived`). Sidebar groups each page by its title; map-mode copy needs page `quoteRefs`. Drip replaces the old welcome sequence.
 
 Overview has exactly: `steps` / `How the two work together` (join → five drip emails → broadcasts, no broadcast during drip, reply handling); `table` / `Sending rhythm` (`When | What goes out | Why`); sending-rules `list` (own address, plain text, reply to every reply).
 
@@ -32,7 +32,7 @@ Shape: `{ "id", "type", "title", "when", "purpose", "subject", "altSubjects", "p
 
 ## Copy and links
 
-Follow `method.md` voice rules: one idea/line, blank lines between paragraphs, ≤2 sentences/paragraph; no em/en-dash punctuation, AI tells, recap, hashtags, emoji strings, or Unicode bold/italic. Use supported claims; prices/guarantees need owner facts or confirmation markers. Quote IDs stay out of text; map-mode buyer/prospect refs resolve.
+Follow `method.md`'s shared post/email voice checklist; do not restate it here. Use supported claims; prices/guarantees need owner facts or confirmation markers. Quote IDs stay out of text; map-mode buyer/prospect refs resolve.
 
 Never use booking/scheduling links, including `business.js` `bookingUrl`. CTAs ask for a reply or use owner-supplied `landingUrl`/`website`. Invent no promises, results, numbers, guarantees, or prices. Every email `[...]` placeholder must appear verbatim in top-level `beforePublish`; each line names a remaining placeholder; use `[]` if none.
 

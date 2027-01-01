@@ -41,20 +41,11 @@ One-line acknowledgement is fine ("Got it."). Don't add questions. Record answer
 
 ## The three perspectives on every research page
 
-Every Buyer's Journey page (`bj-01`–`bj-14`) and Customer avatar (`av-01`) shows, in order:
+When `owner.js` exists, every `bj-*` and `av-01` gets the three perspectives and confirmation read in `data-format.md`'s exact shape/order. Write these after Competitive Analysis so competitor views can cite `ca-*`. This file owns answer mapping and writing guidance:
 
-1. **What you said**: the owner's view from the interview (`ownerView`).
-2. **What your audience says**: the page's statement, verbatim audience quotes and blocks, exactly as before.
-3. **What your competitors say**: how competitors describe and address this audience on this page's question (`competitorView`), with their quotes.
-
-Then a short **Confirmation read** (`confirmation`) states where competitors confirm/contradict buyers and where the owner matches/misses; name the gaps plainly.
-
-Write these after Competitive Analysis (`competitive.md`) so competitor views can cite `ca-*` quotes. Exact shapes: `data-format.md`.
-
-- `ownerView`: `{ "text", "answerKeys" }`; 1–2 second-person sentences ("You said...") from those answers. Quote only their words; never cite quotes because owner views aren't evidence.
-- `competitorView`: `{ "text", "quoteRefs", "flag" }`; frame the question with dated/URL-backed competitor-voice `ca-* Qnn` quotes. If needed text is missing, add/recheck/fingerprint it in its `ca-*` page first, following `browser-fallback.md` on fetch blocks. If competitors are silent, say so, use empty refs, and set the verdict `silent`.
-- `confirmation.competitors`: `{ "verdict": "confirm | contradict | mixed | silent", "text" }`.
-- `confirmation.owner`: `{ "verdict": "match | partial | miss | not-said", "text" }`; `not-said` only if all `ownerView` answers were skipped.
+- `ownerView` is 1–2 second-person sentences from owner answers, in their words; never treat it as evidence.
+- `competitorView` frames the page with dated, URL-verified competitor quotes from `ca-*`. Add/recheck/fingerprint missing text on its competitor page, following `browser-fallback.md` for blocked fetches. If competitors are silent, say so and use no refs.
+- The confirmation read compares competitors with buyers and the owner's view with audience evidence. Use `not-said` only when all answers for that view were skipped.
 
 Which answers feed which page:
 
@@ -79,15 +70,6 @@ The Business page (`business.html`) stores owner facts used by sales page/copy/p
 
   Save their words; unanswered/skipped fields are `""` and listed in `skipped`. Set `asked` to today. Never ask again after `asked` is set; update only on user-provided changes.
 - **Never invent a detail.** No made-up phone, address, price, guarantee, qualification or link. Images are file paths inside the site folder (for example a file the owner put in `site/assets/`), never a web address.
-- `site/data/business.js` (exact shape; strings verbatim with `JSON.stringify`; every field a string except `social`):
-
-```js
-EmpathyMap.business({
-  "name": "", "website": "", "phone": "", "email": "", "contact": "", "address": "", "city": "", "serviceArea": "", "hours": "",
-  "license": "", "ownerName": "", "ownerTitle": "", "offerName": "", "offerPrice": "", "guarantee": "", "cta": "",
-  "landingUrl": "", "bookingUrl": "", "social": [{ "label": "Instagram", "url": "the profile link" }], "logo": "", "photo": "",
-  "skipped": ["license"], "asked": "YYYY-MM-DD", "updated": "YYYY-MM-DD", "note": ""
-});
-```
+- Use `data-format.md` for the exact `business.js` fields and types; serialize the saved strings with `JSON.stringify`.
 
 - `BUSINESS.md` mirrors `business.js`: `# Business · <name>`, `These are the owner's statements, not evidence.`, then each Business-page field as a `##` and its value (`Skipped`/`Not given yet` if empty; social as `- <label>: <url>`). Regenerate; don't edit separately.
