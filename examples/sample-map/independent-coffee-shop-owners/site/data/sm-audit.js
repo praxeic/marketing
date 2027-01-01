@@ -112,7 +112,7 @@ EmpathyMap.page({
       "steps": [
         "S2"
       ],
-      "quote": "First month is $49, sign up here: example.com/weekly-shop-check",
+      "quote": "Sign up today before spots run out, link in the comments 👇",
       "shot": {
         "n": 4,
         "label": "Your group post, Dec 18",
@@ -134,7 +134,7 @@ EmpathyMap.page({
         "S5",
         "S6"
       ],
-      "quote": "Book your free call: example.com/weekly-shop-check/book",
+      "quote": "Book your free call with the link below 👇",
       "shot": {
         "n": 3,
         "label": "Your page post, Dec 22",
@@ -156,10 +156,10 @@ EmpathyMap.page({
       "platform": "Facebook page",
       "on": "2026-12-22",
       "shot": 3,
-      "before": "Tired of doing the books at midnight and still not knowing where the money went? 😩\n\nWeekly Shop Check gives coffee shop owners clarity and peace of mind.\n\nBook your free call: example.com/weekly-shop-check/book",
+      "before": "Tired of doing the books at midnight and still not knowing where the money went? 😩\n\nWeekly Shop Check gives coffee shop owners clarity and peace of mind.\n\nBook your free call with the link below 👇",
       "bad": [
         "Tired of doing the books at midnight and still not knowing where the money went?",
-        "Book your free call: example.com/weekly-shop-check/book"
+        "Book your free call with the link below 👇"
       ],
       "after": "This week I’m writing Monday notes for independent coffee shops.\n\nOne page, plain words. It answers one question: did last week pay you?\n\nBecause some months you’re swarmed, and others you’re struggling to pay yourself. A note every Monday shows you which one you’re in.\n\nComment MONDAY and I’ll send you a sample.",
       "words": [
@@ -174,9 +174,9 @@ EmpathyMap.page({
       "platform": "Facebook group",
       "on": "2026-12-18",
       "shot": 4,
-      "before": "Hey everyone! Just launched Weekly Shop Check, a weekly money report for coffee shops. First month is $49, sign up here: example.com/weekly-shop-check",
+      "before": "Hey everyone! Just launched Weekly Shop Check, a weekly money report for coffee shops. Sign up today before spots run out, link in the comments 👇",
       "bad": [
-        "First month is $49, sign up here: example.com/weekly-shop-check"
+        "Sign up today before spots run out, link in the comments 👇"
       ],
       "after": "If your coffee is good and your location is right, the money takes care of itself.\n\nTrue or false?",
       "words": [],
