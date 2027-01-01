@@ -152,11 +152,11 @@ EmpathyMap.page({
           "d": ""
         },
         {
-          "id": "p-emails",
-          "t": "Set up the welcome emails for worksheet sign-ups",
-          "why": "Give people who ask for the worksheet a useful next step.",
-          "a": "em-drip",
-          "x": "Welcome emails",
+          "id": "p-homepage",
+          "t": "Plan your homepage section by section",
+          "why": "Your homepage answers the five questions every visitor arrives with.",
+          "a": "wb-home",
+          "x": "Homepage",
           "m": 40,
           "d": ""
         },

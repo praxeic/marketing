@@ -571,7 +571,7 @@ bind() {}
 class HomeView extends PlanView {
 static full = true;
 static wide = true;
-static LIB = { research: 'Who your customers are, what stops them, and what your competitors say.', general: 'Mission, story, elevator pitch and call to action, ready to copy.', social: 'Where to post, the posts, DM scripts, calendar and tracker.', website: 'Your sales page, your offer and your business details.', email: 'Your welcome emails, drip sequence and broadcasts.', ads: 'Story ads that move people from cold to ready to buy.', funnel: 'How every piece connects, from first post to booked call.' };
+static LIB = { research: 'Who your customers are, what stops them, and what your competitors say.', general: 'Mission, story, elevator pitch and call to action, ready to copy.', social: 'Where to post, the posts, DM scripts, calendar and tracker.', gcopy: 'Your offer and your sales page copy.', website: 'Your whole website, planned page by page.', ads: 'Story ads that move people from cold to ready to buy.', funnel: 'How every piece connects, from first post to booked call.' };
 title() { return `Your marketing plan · ${this.biz('name')}`; }
 render() {
 const s = this.stats(), th = (this.report && this.report.thesis) || {}, [h1, ...rest] = String((this.store.overviewData.areas || {}).bj || '').split(/;\s*/);
@@ -936,7 +936,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .px-top a i.p{background:conic-gradient(var(--ink) var(--p),var(--line) 0)}
 .px-top a i.d{background:var(--ok)}
 .px-top a[aria-current] i{box-shadow:0 0 0 1.5px var(--lime)}
-.px-top a.soon{color:var(--faint)}
+.px-top a.soon,.px-areas a.soon{color:var(--faint);background:none;cursor:default}
 .px-sup{display:inline-flex;align-items:center;height:36px;padding:0 16px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:13px;font-weight:650;text-decoration:none;white-space:nowrap;flex:none;transition:transform .12s var(--e-std)}
 .px-sup:hover{background:var(--ink-2)}
 .px-sup:active{transform:scale(.97)}
@@ -1158,6 +1158,22 @@ code{font:12px var(--mono);padding:1px 5px;border-radius:5px;background:var(--su
 .gp-cta p{margin:0;flex:1;min-width:240px;font-size:16px;font-weight:600}
 .gp-cta small{display:block;font-size:13px;font-weight:400;color:var(--muted)}
 .px-wrap .gp-cta small a{text-decoration:none}
+a.px-card{text-decoration:none}
+.wb-frame{overflow:hidden}
+.wb-bar{display:flex;gap:6px;padding:10px 14px;background:var(--sunk)}
+.wb-bar i{width:10px;height:10px;border-radius:9px;background:var(--line)}
+.wb-bar span{flex:1;margin-left:10px;padding:2px 12px;border-radius:999px;background:var(--paper);font:12px var(--mono);color:var(--muted)}
+.wb-nav{display:flex;flex-wrap:wrap;gap:8px 16px;padding:14px 24px;border-bottom:1px solid var(--line)}
+.wb-nav span{display:flex;flex-wrap:wrap;gap:14px;flex:1;font-size:13px;color:var(--muted)}
+.wb-nav i{font-style:normal}
+.wb-nav .on{color:var(--ink);text-decoration:underline}
+.wb-nav a{font-weight:700}
+.wb-s{padding:26px 28px;border-bottom:1px dashed var(--line)}
+.wb-s>h3{margin:6px 0 8px;font:700 22px/1.25 var(--display)}
+.wb-s>p{color:var(--ink-2)}
+.wb-ph{display:grid;place-items:center;min-height:110px;margin:12px 0;border-radius:var(--r);background:repeating-linear-gradient(135deg,var(--sunk) 0 8px,var(--bg) 8px 10px);font-size:13px;color:var(--muted)}
+.wb-in{display:block;max-width:420px;font-size:13px;font-weight:600}
+.wb-in i{min-height:36px;margin:4px 0 10px}
 .sp-post{padding:16px 20px;margin-top:12px}
 .sp-post:target{box-shadow:var(--sh-1),inset 0 0 0 2px var(--ink)}
 .sp-hd{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
@@ -1341,7 +1357,6 @@ body.px-anim.px-open .px-sb{transition:transform .48s var(--e-in)}
 .px-areas nav{display:flex;flex-wrap:wrap;gap:6px}
 .px-areas a{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;color:var(--ink-2);box-shadow:inset 0 0 0 1px var(--line)}
 .px-areas a[aria-current]{background:var(--lime);box-shadow:none;color:var(--ink)}
-.px-areas a.soon{color:var(--faint)}
 .px-x{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line);border-radius:999px;background:var(--paper)}
 .px-main{margin-left:0}
 .px-wrap{padding:22px 20px 56px}
@@ -1354,7 +1369,8 @@ body.px-anim.px-open .px-sb{transition:transform .48s var(--e-in)}
 }
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{transition-property:opacity!important;transition-duration:.12s!important;animation:none!important}
 }
-@media (max-width:1180px){.px-top a{padding:0 8px;letter-spacing:.04em}
+@media (max-width:1180px){.px-hd-in{gap:12px}
+.px-top a{padding:0 6px;letter-spacing:.02em;font-size:10.5px}
 .px-top a i{display:none}
 .tr-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
 .tr-kpi:nth-child(4){padding-left:0;border-left:0}
@@ -1955,9 +1971,9 @@ return map;
 }
 }
 class TextRenderer {
-static REF = '(?:(?:av|bj|ca|of|mc|sm|em)-[a-z0-9-]+\\s+Q\\d{1,3}|rq-[a-z0-9-]+-\\d{2}\\s+Q\\d{1,3}|Q\\d{1,3})';
+static REF = '(?:(?:av|bj|ca|of|mc|sm)-[a-z0-9-]+\\s+Q\\d{1,3}|rq-[a-z0-9-]+-\\d{2}\\s+Q\\d{1,3}|Q\\d{1,3})';
 static GROUP = new RegExp(`\\s*\\((?:\\s*(?:see|e\\.g\\.)?\\s*${TextRenderer.REF}\\s*(?:[,;]|and)?)+\\s*\\)`, 'gi');
-static BARE = new RegExp(`\\s*\\b(?:(?:av|bj|ca|of|mc|sm|em)-[a-z0-9-]+|rq-[a-z0-9-]+-\\d{2})\\s+Q\\d{1,3}\\b`, 'gi');
+static BARE = new RegExp(`\\s*\\b(?:(?:av|bj|ca|of|mc|sm)-[a-z0-9-]+|rq-[a-z0-9-]+-\\d{2})\\s+Q\\d{1,3}\\b`, 'gi');
 strip(text) {
 return String(text == null ? '' : text).replace(TextRenderer.GROUP, '').replace(TextRenderer.BARE, '').replace(/[ \t]+([.,;:!?])/g, '$1');
 }
@@ -2073,7 +2089,9 @@ pagesForArea(areaId) { const a = AREAS.find((x) => x.id === areaId); return a ? 
 real(area) { return area.soon ? [] : this.pagesForArea(area.id).filter((p) => !p.placeholder && p.id !== 'overview'); }
 areaOf(id) { return id === 'overview' ? null : AREAS.find((a) => a.pages.includes(id)) || null; }
 groupOf(area, id) { return (area.groups || []).find((g) => g.pages.includes(id)) || null; }
-areaHref(area) { const first = this.real(area)[0] || this.pagesForArea(area.id)[0]; return first ? first.file : 'index.html'; }
+areaHref(area) { const first = area.id !== 'plan' && (this.real(area)[0] || this.pagesForArea(area.id)[0]); return first ? first.file : 'index.html'; }
+navArea(id) { return this.areaOf(id) || AREAS[0]; }
+areaLink(a, cur, inner) { return a.soon ? `<a class="soon" aria-disabled="true" title="Coming later">${inner}</a>` : `<a href="${this.areaHref(a)}"${a === cur ? ' aria-current="page"' : ''}${a.id === 'plan' ? ` class="plan" title="${this.plan.pct()}% of your plan done"` : ''}>${inner}</a>`; }
 business() {
 const o = this.store.overviewData || {}, m = this.store.marketingData || {};
 return this.store.businessInfo().get('name') || o.business || m.business || '';
@@ -2086,21 +2104,17 @@ return [...new Set([page.title, area ? area.titleText || area.title : '', this.b
 }
 planLine() { return this.plan.has() ? `${this.plan.count()} of ${this.plan.steps.length} done` : 'Not built yet'; }
 header(id) {
-const cur = this.areaOf(id), page = this.meta(id), [text, href] = SITE_LINKS.header, p = this.plan.pct();
-const top = AREAS.map((a) => {
-const soon = !this.real(a).length, plan = a.id === 'plan';
-const tip = soon ? 'Coming later' : (plan ? `${p}% of your plan done` : a.titleText || a.title);
-return `<a href="${this.areaHref(a)}" class="${soon ? 'soon' : ''}${plan ? ' plan' : ''}"${a === cur ? ' aria-current="page"' : ''} title="${Html.esc(tip)}">${plan ? `<i class="${p === 100 ? 'd' : 'p'}" data-plan-pip style="--p:${p}%"></i>` : ''}${Html.esc(a.title)}</a>`;
-}).join('');
+const cur = this.navArea(id), page = this.meta(id), [text, href] = SITE_LINKS.header, p = this.plan.pct();
+const top = AREAS.map((a) => this.areaLink(a, cur, `${a.id === 'plan' ? `<i class="${p === 100 ? 'd' : 'p'}" data-plan-pip style="--p:${p}%"></i>` : ''}${Html.esc(a.title)}`)).join('');
 return `<header class="px-hd"><div class="px-hd-in"><a class="px-wm" href="index.html" aria-label="Home">praxe<span class="px-i">ı</span>c</a>
-<button class="px-mb" aria-expanded="false" aria-controls="px-sb">${Html.icon('menu')}<b>${cur ? Html.esc(cur.title) : 'Menu'}</b><span>${cur && page ? Html.esc(page.title) : 'Home'}</span></button>
+<button class="px-mb" aria-expanded="false" aria-controls="px-sb">${Html.icon('menu')}<b>${Html.esc(cur.title)}</b><span>${page && id !== 'overview' ? Html.esc(page.title) : 'Home'}</span></button>
 <nav class="px-top" aria-label="Areas">${top}</nav><span class="px-sp"></span><a class="px-sup" href="${href}"${Html.EXT}>${text}</a></div></header>`;
 }
 state(p, plan) { return p.placeholder ? 'soon' : (plan ? 'plan' : (this.read.has(p.id) ? 'done' : 'todo')); }
 sidebar(id) {
 const area = this.areaOf(id);
 const chips = `<div class="px-areas"><div class="px-areas-hd"><span class="px-eyebrow">Areas</span><button class="px-x" data-nav-close aria-label="Close menu">${Html.icon('x')}</button></div>
-<nav><a href="index.html"${area ? '' : ' aria-current="page"'}>Home</a>${AREAS.map((a) => `<a href="${this.areaHref(a)}"${this.real(a).length ? '' : ' class="soon"'}${a === area ? ' aria-current="page"' : ''}>${Html.esc(a.title)}</a>`).join('')}</nav></div>`;
+<nav>${AREAS.map((a) => this.areaLink(a, this.navArea(id), Html.esc(a.title))).join('')}</nav></div>`;
 if (!area) return `<aside class="px-sb home" id="px-sb" aria-label="Areas">${chips}${this.nextCard(id)}</aside>`;
 const plan = area.id === 'plan';
 const head = plan
@@ -2262,19 +2276,20 @@ const L = this.layout, data = this.store.getPage(id);
 const research = ['av', 'bj', 'ca'].includes(page.area) || String(page.area).startsWith('rq-');
 let body;
 if (page.placeholder) body = `<div class="px-panel px-soon"><b>${Html.esc(page.placeholderText || 'Coming later')}</b><p>This page arrives in a later update.</p></div>`;
-else if (page.summary) body = this.summaryPage(page);
+else if (page.summary) body = new WebsiteOverview(this.layout).render(page);
 else if (page.area === 'plan') body = this.notBuilt('/marketing', 'to build your plan');
 else if (id === 'overview') return this.overview();
 else if (id === 'business') body = this.businessPage();
 else if (!data) body = this.notBuilt(...(id === 'sm-audit' ? ['/social-audit', 'with screenshots of your own accounts'] : [this.store.commandFor(page.area), 'to build this page']));
+else if (WebsitePlan.IDS.includes(id)) body = new WebsitePlan(this, data).render();
 else if (id === 'sm-audit') return new SocialAuditPage(this, data).render(id) + L.pager(id);
 else if (id === 'sm-strategy') return new SocialStrategyPage(this, data).render(id) + L.pager(id);
 else if (research) body = new ResearchPage(this).render(page, data);
 else if (page.area === 'copy' || page.area === 'offer') body = new CopyPage(this).render(page, data);
-else body = `${this.statement(data, 'In one sentence')}${page.area === 'social' ? new SocialRenderer(this).render(page.id, data) : ''}${page.area === 'email' ? new EmailRenderer(this).render(page.id, data) : ''}${page.area === 'social' && SOCIAL.methodPages.includes(id) ? '' : this.blocks.renderAll(data.blocks, id)}${this.ideas(data, id)}`;
+else body = `${this.statement(data, 'In one sentence')}${page.area === 'social' ? new SocialRenderer(this).render(page.id, data) : ''}${page.area === 'social' && SOCIAL.methodPages.includes(id) ? '' : this.blocks.renderAll(data.blocks, id)}${this.ideas(data, id)}`;
 const notes = data && Array.isArray(data.notes) ? data.notes.filter((n) => String(n || '').trim()) : [];
 const built = data && data.built ? `<p class="px-meta">${notes.map((n) => this.text.inline(n)).join(' ')} Built ${Html.esc(Html.date(data.built))}.</p>` : '';
-const use = page.area === 'copy' || page.area === 'offer' || page.area === 'social' || page.area === 'email';
+const use = page.area === 'copy' || page.area === 'offer' || page.area === 'social';
 const tools = data && (id === 'sm-calendar' || id === 'sm-tracker') ? SocialRenderer.TOOLS[id] : '';
 return `${id === 'sm-tracker' && data ? new SocialRenderer(this).notice() : ''}${L.head(id, '', tools)}${body}${built}${page.placeholder || !page.area || page.area === 'plan' ? '' : L.done(id, use)}${L.pager(id)}`;
 }
@@ -2295,11 +2310,6 @@ ideas(data, pageId) {
 const items = Html.arr(data.explore).filter(Boolean).map((x) => (typeof x === 'string' ? { text: x } : x));
 return items.length ? `<section class="px-sec" aria-labelledby="rp-id">${Html.hd('Ideas worth testing', 'Hunches from the research. Not proven yet.', '', 'rp-id')}
 <ul class="rp-ideas">${items.map((x) => `<li>${Html.icon('bulb')}<div>${this.text.inline(x.text)}${this.quotes.sources(x.quoteRefs, pageId)}</div></li>`).join('')}</ul></section>` : '';
-}
-summaryPage(page) {
-const area = this.layout.areaOf(page.id);
-const links = (area ? this.layout.real(area) : []).filter((p) => p.id !== page.id).map((p) => `<li><a href="${p.file}">${Html.esc(p.title)}</a></li>`).join('');
-return `<section class="rp-ess"><p>${Html.esc(page.summary)}</p></section><div class="px-panel px-blk"><ul class="px-li">${links}</ul></div>`;
 }
 businessValue(info, f) {
 if (f.type === 'links') return info.social().map((s) => `<a href="${Html.esc(s.url)}"${Html.EXT}>${Html.esc(s.label)}</a>`).join(' · ');
@@ -2370,6 +2380,65 @@ const text = Html.arr(p.parts).map((x) => String(x && x.text || '')).join('\n\n'
 return `<article class="px-panel sp-post"><div class="sp-hd"><h3>${Html.esc(p.title || '')}</h3>${format ? `<span class="px-tag plain">${Html.esc(format.title)}</span>` : ''}${Html.badge(p.flag)}${Html.copy(`#${id}`)}</div>
 <div class="sp-txt" id="${id}">${text.split('\n').map((line) => (line.trim() ? `<p>${this.text.inline(line)}</p>` : '')).join('')}</div>${this.quotes.sources(p.quoteRefs, pageId)}</article>`;
 }).join('')}</section>` : '';
+}
+}
+class SavedCopy {
+constructor(store) { this.store = store; this.biz = store.businessInfo(); }
+get(ref) {
+const [pid, part] = String(ref || '').split(' '), d = this.store.getPage(pid);
+if (!d) return {};
+if (!part) return { p: (d.statement || {}).text };
+const l = d.landing || {}, v = l[part], o = Html.obj(v) ? v : {}, f = (x) => (this.biz.ready() ? this.biz.fill(x) : x);
+if (part === 'headline') return { h: f(l.headline), p: f(l.subhead) };
+if (part === 'form') return { form: Html.arr(o.fields).map((x) => x.label), button: (l.cta || {}).button };
+const it = (x) => (x.question ? { t: f(x.question), p: f(x.answer) } : x.name ? { t: f(x.name), p: f(x.description) } : f(x.text || x));
+return { h: f(o.subhead || o.name), p: [o.tagline, ...Html.arr(o.paragraphs).map((x) => x.text || x)].filter(Boolean).map(f), items: Html.arr(Array.isArray(v) ? v : o.items || o.steps || o.perfectFor).map(it) };
+}
+}
+class WebsitePlan {
+static IDS = 'wb-home wb-results wb-sales wb-policies wb-contact wb-services wb-about wb-team'.split(' ');
+static NAV = 'Home Services Results About Team Contact'.split(' ');
+static HAVE = { true: ['ok', 'You have it'], false: ['bad', 'You need it'], null: ['warn', 'Check if you have it'] };
+constructor(r, data) { this.r = r; this.d = data; this.biz = r.store.businessInfo(); this.copy = new SavedCopy(r.store); }
+t(v) { return this.r.text.inline(v); }
+cards(list) { return list.length ? `<div class="px-cards">${list.map((x) => `<div class="px-card">${Html.obj(x) ? `<h3>${this.t(x.t)}</h3><p>${this.t(x.p)}</p>` : `<p>${this.t(x)}</p>`}</div>`).join('')}</div>` : ''; }
+rows(list) { return list.filter((x) => x[1]).map((x) => `<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join(''); }
+render() {
+const d = this.d, secs = Html.arr(d.sections).filter(Html.obj), b = this.biz, ph = b.get('phone');
+const frame = `<div class="px-panel wb-frame"><div class="wb-bar"><i></i><i></i><i></i><span>${Html.esc((Html.hostOf(b.url('website')) || 'yourbusiness.com') + (d.path || '/'))}</span></div>
+<div class="wb-nav"><b>${Html.esc(b.get('name') || 'Your business')}</b><span>${WebsitePlan.NAV.map((n, i) => `<i${WebsitePlan.IDS.indexOf(d.id) === [0, 5, 1, 6, 7, 4][i] ? ' class="on"' : ''}>${n}</i>`).join('')}</span><a href="${Html.esc(b.tel())}">${Html.esc(ph || 'Your phone')}</a></div>${secs.map((s, i) => this.sec(s, i)).join('')}</div>`;
+const laws = Html.arr(d.laws).filter(Html.obj);
+return `${d.blurb ? `<section class="rp-ess"><div class="px-eyebrow">Step 1 · Your website plan</div><p>${this.t(d.blurb)}</p></section>` : ''}
+<section class="px-sec">${Html.hd('Your page, section by section', 'A wireframe with your own copy. Each grey box is a real photo you add.')}${frame}</section>
+<section class="px-sec">${Html.hd('What each section does', 'What it is, why it’s there, what your copy says and where it came from.')}<div class="px-panel px-blk"><ol class="px-li">${secs.map((s, i) => this.part(s, i)).join('')}</ol></div></section>
+${laws.length ? `<section class="px-sec">${Html.hd('The laws you’re under', 'Only where your business is based, never where your visitors are.')}<div class="px-panel px-blk"><dl class="px-fl">${this.rows(laws.map((x) => [Html.esc(x.t), this.t(x.p)]))}</dl></div>
+<div class="px-note">${Html.icon('warn')}<span><b>This is not legal advice.</b> It shows what each page is for. Ask a lawyer where you are to confirm what applies to you.</span></div></section>` : ''}`;
+}
+sec(s, i) {
+const own = Html.obj(s.frame) ? s.frame : {}, f = Object.assign(this.copy.get(own.reuse), ...Object.keys(own).filter((k) => own[k]).map((k) => ({ [k]: own[k] })));
+const btn = [f.button && `<span class="px-btn pri sm">${Html.esc(f.button)}</span>`, f.tel && `<a class="px-btn sm" href="${Html.esc(this.biz.tel())}">Call ${Html.esc(this.biz.get('phone') || 'your number')}</a>`].filter(Boolean).join(' ');
+return `<div class="wb-s" id="wb-${s.id}"><span class="px-eyebrow">${i + 1} · ${Html.esc(s.name)}</span>${f.h ? `<h3>${this.t(f.h)}</h3>` : ''}${[].concat(f.p || []).map((p) => `<p>${this.t(p)}</p>`).join('')}${this.cards(Html.arr(f.items))}
+${Html.arr(f.photo).map((x) => `<div class="wb-ph">Real photo: ${Html.esc(x)}</div>`).join('')}${Html.arr(f.form).map((x) => `<label class="wb-in">${Html.esc(x)}<i class="wb-ph"></i></label>`).join('')}${btn ? `<p>${btn}</p>` : ''}</div>`;
+}
+part(s, i) {
+const refs = Html.arr(s.from), ids = refs.filter((x) => !/\s/.test(x)).concat(s.frame && s.frame.reuse ? s.frame.reuse.split(' ')[0] : []);
+const links = [...new Set(ids)].map((id) => this.r.store.pageMeta(id)).filter(Boolean).map((p) => `<a class="px-chip" href="${p.file}">${Html.esc(p.title)}</a>`).join(' ');
+const checks = Html.arr(s.checklist).filter(Html.obj).map((c) => { const [k, l] = WebsitePlan.HAVE[typeof c.have === 'boolean' ? c.have : null]; return `<li><div class="px-li-hd"><b>${this.t(c.t)}</b><span class="px-tag ${k}">${l}</span></div><p>${this.t(c.p)}</p></li>`; }).join('');
+const choices = Html.arr(s.choices).filter(Html.obj);
+return `<li><div class="px-li-hd"><b>${i + 1} · ${Html.esc(s.name)}</b><a href="#wb-${s.id}">See it in the page ↑</a></div><dl class="px-fl">${this.rows([['What it is', s.what], ['Why it’s there', s.why], ['Your copy says', s.says], ['You provide', s.owner], ['Site-wide rule', s.rule]].map(([k, v]) => [k, v && this.t(v)]).concat([['Where it came from', links]]))}</dl>
+${choices.length ? `<p class="px-eyebrow">Pick one you can honor</p>${this.cards(choices)}` : ''}${checks ? `<ul class="px-li">${checks}</ul>` : ''}${this.r.quotes.sources(refs.filter((x) => /\s/.test(x)), this.d.id)}</li>`;
+}
+}
+class WebsiteOverview {
+static Q = [['What is it?', 'A plain headline, a get-started button, your phone in the top menu.'], ['How does it work?', 'A case study or your method: the pain, what they want, what makes you different.'],
+['Does it get results, and will it for me?', 'Results from customers like this visitor.'], ['How do I get started?', 'Three easy steps, ending with life after.'], ['Is there a guarantee?', 'A promise you can keep that takes the risk off them.']];
+static STEPS = [['Plan', 'Every page your site needs, from your research.', 'wb-home'], ['Assessment', 'Run /website-audit to check your site against the plan.', 'wb-audit'], ['Implementation', 'Every gap as a step you can tick off.', 'wb-implement']];
+constructor(layout) { this.layout = layout; }
+render(page) {
+return `<section class="rp-ess"><p>${Html.esc(page.summary)}</p></section>
+<section class="px-sec">${Html.hd('The five questions, in order', 'Your homepage answers one per section, top to bottom.')}<div class="px-panel px-blk"><ol class="px-steps">${WebsiteOverview.Q.map(([q, a], i) => `<li><em>${i + 1}</em><div><b>${q}</b><p>${a}</p></div></li>`).join('')}</ol></div>
+<div class="px-note">${Html.icon('warn')}<span><b>Trust is behind every one.</b> It isn’t a section: plain, honest words, real photos of real people and a feedback form earn it on every page.</span></div></section>
+<section class="px-sec">${Html.hd('Three steps')}<div class="px-cards">${WebsiteOverview.STEPS.map(([t, p, id], i) => `<a class="px-card" href="${this.layout.href(id)}"><h3>Step ${i + 1} · ${t}</h3><p>${p}</p></a>`).join('')}</div></section>`;
 }
 }
 class Day {
@@ -2745,21 +2814,6 @@ const val = (t) => (t.value === '' ? null : Math.max(0, Math.round(+t.value)));
 const paint = () => { root.querySelector('[data-funnel]').innerHTML = this.funnel(); root.querySelector('[data-kpis]').innerHTML = this.kpis(); root.querySelector('[data-split]').innerHTML = this.split(); };
 root.querySelectorAll('[data-goal]').forEach((i) => i.addEventListener('input', () => { this.g = Object.assign({}, this.g, { [i.dataset.goal]: val(i) }); paint(); }));
 log.addEventListener('change', (e) => { const t = e.target; if (!t.dataset.c) return; this.rows[+t.dataset.r][t.dataset.c] = val(t); log.innerHTML = this.log(); paint(); });
-}
-}
-class EmailRenderer {
-constructor(r) { this.r = r; this.text = r.text; }
-render(pageId, data) {
-const emails = Html.arr(data.emails).filter((e) => Html.obj(e));
-const before = Html.arr(data.beforePublish).map((x) => String(x || '').trim()).filter(Boolean);
-return `${emails.length ? `<section class="px-sec"><div class="px-sec-hd"><h2 class="px-h2">${pageId === 'em-drip' ? 'The drip sequence' : 'Broadcast emails'}</h2></div>${emails.map((e) => this.card(pageId, e)).join('')}</section>` : ''}${before.length ? `<section class="px-sec">${Html.hd('Before you publish')}<div class="px-panel px-blk"><ul class="px-li">${before.map((i) => `<li><p>${this.text.inline(i)}</p></li>`).join('')}</ul></div></section>` : ''}`;
-}
-card(pageId, e) {
-const drip = pageId === 'em-drip', id = Html.esc(e.id || '');
-const rows = [['Subject', e.subject], ['Other subjects', Array.isArray(e.altSubjects) ? e.altSubjects.join(' · ') : ''], ['Preview', e.preview]].concat(drip ? [] : [['When', e.when], ['Purpose', e.purpose]])
-.filter((x) => String(x[1] || '').trim()).map((x) => `<div><dt>${x[0]}</dt><dd>${this.text.inline(x[1])}</dd></div>`).join('');
-return `<article class="px-panel sp-post" id="${id}"><div class="sp-hd"><h3>${Html.esc(drip ? `Day ${e.day} · ${e.stage || ''}` : `${e.type || ''} · ${e.title || ''}`)}</h3>${Html.badge(e.flag)}${Html.copy(`#b-${id}`)}</div>
-<dl class="px-fl">${rows}</dl><div class="sp-txt" id="b-${id}">${this.text.paragraphs(e.body || '')}</div>${e.cta ? `<p class="sp-meta"><span><b>Call to action</b> ${this.text.inline(e.cta)}</span></p>` : ''}${this.r.quotes.sources(e.quoteRefs, pageId)}</article>`;
 }
 }
 class LandingPage {
@@ -3261,8 +3315,6 @@ const m = full.querySelector(`mark[data-s="${s.dataset.s}"]`), on = (v) => m && 
 }
 }
 class EmpathySite {
-static LEGACY_PAGE_IDS = Object.freeze({ 'email-drip': 'em-drip', 'email-broadcast': 'em-broadcasts', 'mc-emails': 'em-drip' });
-static resolvePageId(rawPageId) { return EmpathySite.LEGACY_PAGE_IDS[rawPageId] || rawPageId; }
 static storage() {
 try { return root.localStorage && root.location && root.location.pathname ? new SiteStorage(root.localStorage, root.location) : null; } catch (e) { return null; }
 }
@@ -3284,9 +3336,8 @@ const full = this.view && this.view.full, wide = this.view ? this.view.wide : So
 return `${L.header(pageId)}${L.sidebar(pageId)}<div class="px-scrim" data-nav-close></div><div class="px-shell"><main class="px-main${full ? ' full' : ''}"><div class="px-wrap${wide ? ' wide' : ''}">${body}</div>${L.footer()}</main></div>`;
 }
 mount() {
-const pageId = EmpathySite.resolvePageId(this.doc.body.getAttribute('data-page') || 'overview');
+const pageId = this.doc.body.getAttribute('data-page') || 'overview';
 const app = this.doc.getElementById('app');
-this.doc.body.setAttribute('data-page', pageId);
 app.innerHTML = this.render(pageId);
 this.doc.title = this.layout.title(pageId);
 if (this.view && typeof this.view.mount === 'function') this.view.mount(app);
