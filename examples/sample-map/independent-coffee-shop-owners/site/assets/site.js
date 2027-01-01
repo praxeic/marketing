@@ -687,6 +687,8 @@ return `<div class="px-grp">${g.title && !plan ? `<h4>${Html.esc(g.title)}<span 
 return `<aside class="px-sb" id="px-sb" aria-label="${Html.esc(area.title)} pages">${chips}${head}${groups}${this.nextCard(id)}</aside>`;
 }
 nextCard(id) {
+const d = id === 'sm-audit' && this.store.getPage(id), u = Html.obj(d) && new SocialAuditPage({ layout: this }, d).up();
+if (u) return `<div class="px-next"><a href="${this.href(SOCIAL.plan[u.k - 1][2])}" data-next-step><span class="px-eyebrow">Next in your plan · from your audit</span><b><span>${Html.esc(u.t)}</span> ${Html.icon('arrow')}</b></a></div>`;
 const st = this.plan.next();
 if (st) return `<div class="px-next"><a href="${this.href(st.a)}" data-next-step><span class="px-eyebrow">Next in your plan${st.ph && st.ph.t ? ` · ${Html.esc(st.ph.t)}` : ''}</span><b><span>${Html.esc(st.t)}</span> ${Html.icon('arrow')}</b></a></div>`;
 const list = AREAS.filter((a) => a.id !== 'plan').flatMap((a) => this.real(a));
@@ -1104,6 +1106,7 @@ const q = [...new Set(Html.arr(d.order).concat(o))].filter((id) => o.includes(id
 this.Q = q.filter((s) => s.st === 'doing').concat(q.filter((s) => s.st !== 'doing'));
 }
 c(a) { return a.filter((s) => s === 'doing').length; }
+up() { return this.Q[this.n]; }
 day(v) { return Html.esc(Html.date(v).replace(/, \d+$/, '').replace(' ', '\u00a0')); }
 tag(s, p = '') { const t = SocialAuditPage.T[s]; return `<span class="px-tag ${t[0]}">${p}${t[1]}</span>`; }
 sec(id, h, sub, body, side) { return this.G.sec(id, h, sub, side, body); }
@@ -1142,7 +1145,7 @@ const E = Html.esc, V = this.G.val, C = SocialAuditPage.C, A = Html.arr;
 return V(p.saw) ? `<tr><th scope="row">${E(p.name)}</th><td data-l="${C[0]}">${E(p.saw)}${this.src(this.shots(A(p.shots).filter((x) => x > 0)))}</td><td data-l="${C[1]}">${E(p.change)}</td></tr>` : `<tr><th scope="row" class="sa-no">${E(p.name)}</th><td colspan="2"><span class="px-tag plain">Not checked</span></td></tr>`;
 }
 render(id) {
-const E = Html.esc, I = Html.icon, A = Html.arr, G = this.G, V = G.val, D = this.d, S = this.S, n = this.n, F = this.F, b = this.b, up = this.Q[n], ss = V(b.screenshots), rp = Html.obj(D.reply) ? D.reply : {};
+const E = Html.esc, I = Html.icon, A = Html.arr, G = this.G, V = G.val, D = this.d, S = this.S, n = this.n, F = this.F, b = this.b, up = this.up(), ss = V(b.screenshots), rp = Html.obj(D.reply) ? D.reply : {};
 const f1 = F[0] && S.filter((s) => A(F[0].steps).includes(s.id)).pop(), pl = A(D.platforms).filter(Html.obj), an = A(D.answers).filter(Array.isArray);
 return `${this.L.crumb(id)}<header class="ip-hd sg-hd sa-hd"><div><h1 class="px-h1">Your social audit</h1><p class="px-q">Based on ${ss ? `${E(ss)} screenshot${ss === '1' ? '' : 's'}` : 'your screenshots'}${b.answers ? ' and your answers' : ''}${b.on ? `, ${this.day(b.on)}` : ''}</p><p class="sa-lead">You’re doing ${n} of 7.${V(D.gap) ? ` The biggest gap: <b>${E(D.gap)}</b>.` : ''}</p></div><div class="px-panel ip-sum"><span class="px-ring" style="--rp:${(n / 7) * 100}"><span><b class="px-n">${n}/7</b><small>steps doing</small></span></span><div><div class="px-eyebrow">${f1 ? 'Fix this first' : up ? 'Up next' : 'All running'}</div><b>${(f1 || up || { t: 'Keep the daily rhythm going.' }).t}</b>${f1 ? `<a href="#f1">See the fix ${I('down')}</a>` : ''}</div></div></header>
 ${V(D.blind) ? `<div class="px-note sa-blind">${I('eye')}<span><b>What we couldn’t see:</b> ${E(D.blind)}</span></div>` : ''}${this.since()}
