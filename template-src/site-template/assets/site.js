@@ -29,7 +29,7 @@
     { id: 'plan', title: 'Plan', groups: [['Your plan', 'implementation-report implementation-plan daily']] },
     { id: 'research', title: 'Research', groups: [['', 'overview'], ['Customer', 'av-01 bj-01'], ['Empathy map', 'bj-02 bj-03 bj-04 bj-05 bj-06 bj-07 bj-08 bj-13'], ['Spending', 'bj-09 bj-10 bj-11'], ['Market gap & USP', 'bj-12 bj-14'], ['Competitors', 'ca-01 ca-02 ca-03 ca-04 ca-05 ca-06 ca-07 ca-08']] },
     { id: 'general', title: 'General', groups: [['Your words', 'mc-mission mc-story mc-pitch mc-journey mc-cta']] },
-    { id: 'social', title: 'Social Media', groups: [['Strategy', 'sm-strategy sm-places'], ['Posts', 'sm-group-posts sm-profile-posts mc-posts'], ['Conversations', 'sm-scripts'], ['Planning', 'sm-calendar sm-tracker']] },
+    { id: 'social', title: 'Social Media', groups: [['Strategy', 'sm-strategy sm-audit sm-places'], ['Posts', 'sm-group-posts sm-profile-posts mc-posts'], ['Conversations', 'sm-scripts'], ['Planning', 'sm-calendar sm-tracker']] },
     { id: 'website', title: 'Website', groups: [['Your site', 'website-overview mc-landing business'], ['Your offer', 'of-01 of-02 of-03'], ['Coming later', 'website-homepage']] },
     { id: 'email', title: 'Email', pages: 'em-overview em-drip em-broadcasts'.split(' ') },
     { id: 'ads', title: 'Ads', pages: ['mc-story-ads'] },
@@ -94,6 +94,7 @@
     { id: 'mc-landing', area: 'copy', file: 'copy-landing.html', title: 'Sales page', question: 'How does the page turn a visitor into a lead?' },
     { id: 'mc-posts', area: 'copy', file: 'copy-posts.html', title: 'A week of posts', question: 'What seven posts, one per format, speak to them?' },
     { id: 'sm-strategy', area: 'social', file: 'social-strategy.html', title: 'Social strategy', question: 'How do we turn organic social into booked appointments?' },
+    { id: 'sm-audit', area: 'social', file: 'social-audit.html', title: 'Social audit', question: 'What you are doing well, what holds you back, and what to fix first.' },
     { id: 'sm-places', area: 'social', file: 'social-places.html', title: 'Where to post', question: 'Where does this audience already gather, and what does each place allow?' },
     { id: 'sm-group-posts', area: 'social', file: 'social-group-posts.html', title: 'Group posts', question: 'Which booster and value posts earn trust in the groups?' },
     { id: 'sm-profile-posts', area: 'social', file: 'social-profile-posts.html', title: 'Profile posts', question: 'Which solution, results and offer posts go on your personal profile?' },
@@ -288,7 +289,7 @@
 
     static ICONS = { menu: 'M4 7h16M4 12h16M4 17h10', x: 'M6 6l12 12M18 6 6 18', arrow: 'M5 12h14M13 6l6 6-6 6', copy: 'M8 8h12v12H8zM16 8V4H4v12h4',
       bulb: 'M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z', warn: 'M12 9v4M12 17h.01M10.3 3.9 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z',
-      prev: 'm15 6-6 6 6 6', next: 'm9 6 6 6-6 6', print: 'M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z', check: 'M5 12l5 5 9-10', open: 'M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5' };
+      prev: 'm15 6-6 6 6 6', next: 'm9 6 6 6-6 6', print: 'M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z', check: 'M5 12l5 5 9-10', down: 'M12 5v14M6 13l6 6 6-6', eye: 'M3 3l18 18M10.6 6.1A9.9 9.9 0 0 1 12 6c5 0 8.5 4 9.5 6a13 13 0 0 1-2.7 3.4M6.5 7.6A13 13 0 0 0 2.5 12c1 2 4.5 6 9.5 6a9.7 9.7 0 0 0 4.5-1.1', lock: 'M7 10.5h10a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-5.5a2 2 0 0 1 2-2zM8 10.5V8a4 4 0 0 1 8 0v2.5', open: 'M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5' };
 
     // A small Copy button for the element the selector names; SiteUi copies its text and shows a toast.
     static copy(target) { return `<button class="px-btn sm" data-copy="${target}">${Html.icon('copy')}Copy</button>`; }
@@ -1012,7 +1013,8 @@
       else if (page.area === 'plan') body = this.notBuilt('/marketing', 'to build your plan');
       else if (id === 'overview') return this.overview();
       else if (id === 'business') body = this.businessPage();
-      else if (!data) body = this.notBuilt(this.store.commandFor(page.area), 'to build this page');
+      else if (!data) body = id === 'sm-audit' ? this.notBuilt('/social-audit', 'with screenshots of your own accounts') : this.notBuilt(this.store.commandFor(page.area), 'to build this page');
+      else if (id === 'sm-audit') return new SocialAuditPage(this, data).render(id) + L.pager(id);
       else if (id === 'sm-strategy') return new SocialStrategyPage(this, data).render(id) + L.pager(id);
       else if (research) body = new ResearchPage(this).render(page, data);
       else if (page.area === 'copy' || page.area === 'offer') body = new CopyPage(this).render(page, data);
@@ -1239,7 +1241,7 @@ ${meta ? `<p class="sp-meta">${meta}</p>` : ''}<div class="sp-txt" id="t-${id}">
     constructor(r, d) {
       const b = Html.arr(d.blocks).filter(Html.obj), l = b.filter((x) => x.type === 'list');
       const it = Html.arr((l.find((x) => /rhythm/i.test(x.heading)) || l[0] || {}).items).map((i) => String(Html.obj(i) ? i.text || '' : i || '').trim()).filter(Boolean);
-      Object.assign(this, { r, d, L: r.layout, over: {}, day: {}, T: b.find((x) => x.type === 'table' && Html.arr(x.rows).length), A: it.filter((x) => /\bahead\b|before you start/i.test(x)) });
+      Object.assign(this, { r, d, L: r.layout, over: {}, day: {}, au: SocialAuditPage.of(r.store), T: b.find((x) => x.type === 'table' && Html.arr(x.rows).length), A: it.filter((x) => /\bahead\b|before you start/i.test(x)) });
       this.R = it.filter((x) => !this.A.includes(x));
       // Each step: { s: data step, c: method copy, t: title, p: helper page, k: key html, u: unit, id: tick key, a: anchor }. The key is only the step's
       // own optional key (unit overrides c[1]); it is never read from the step text, and no key shows no number and no unit.
@@ -1252,7 +1254,9 @@ ${meta ? `<p class="sp-meta">${meta}</p>` : ''}<div class="sp-txt" id="t-${id}">
     sec(id, h, sub, side, body) { return `<section class="px-sec" aria-labelledby="sg-${id}">${Html.hd(h, sub, side, `sg-${id}`)}${body}</section>`; }
     ck(l) { return `<button class="px-ck" type="button" role="checkbox" aria-checked="false" aria-label="${Html.esc(l)}"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></button>`; }
     chip(p, l) { return p ? `<a class="px-chip" href="${p.file}">${Html.icon('open')}${l || p.title}</a> ` : ''; }
-    on(x) { return x.id in this.over ? Boolean(this.over[x.id]) : x.s.done === true; }
+    // A step is ticked by its data, or because the latest audit found it Doing; the owner's px-sg tick or untick wins.
+    base(x) { return x.s.done === true || Boolean(this.au && this.au.by[x.s.id] === 'doing'); }
+    on(x) { return x.id in this.over ? Boolean(this.over[x.id]) : this.base(x); }
     val(v) { return typeof v === 'string' || Number.isFinite(v) ? String(v).trim() : ''; }
     // A rhythm line's tick key: a hash of its text, so ticks stay on their line when lines move.
     hash(t) { let h = 5381; for (const c of t) h = h * 33 ^ c.codePointAt(0); return `h${(h >>> 0).toString(36)}`; }
@@ -1268,7 +1272,7 @@ ${a ? this.sec('path', 'From group to booked call', `<span class="sg-w">${w}</sp
         return `${i && S[i - 1].c[3] === x.c[3] ? '' : `<li class="sg-l px-eyebrow${i ? ' r' : ''}" style="grid-column:${i + 1}/${e + 2}">${['Set up', 'Every day', 'When they’re ready'][x.c[3]]}</li>`}<li style="grid-area:2/${i + 1}"><a href="#${x.a}"><i>${i + 1}</i><strong>${E(x.c[0] || x.t)}</strong>${x.k}${x.u ? `<small>${x.u}</small>` : ''}</a></li>`;
       }).join('')}</ol>`) : ''}
 ${R.length + this.A.length ? this.sec('day', 'Your daily rhythm', 'Work through these today. The ticks clear every morning.', R.length ? '<span class="px-tag plain px-n" data-sg-dn></span>' : '', `${R.length ? `<ul class="px-panel sg-day">${R.map((x) => { const k = new KeyNumber(x); return `<li data-k="${this.hash(x)}">${this.ck(x)}${k.html || '<span></span>'}<span>${t.inline(k.rest)}</span></li>`; }).join('')}</ul>` : ''}${this.A.map((x) => `<div class="dy-later sg-ahead"><svg class="px-ic" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg><span>${t.inline(x)}</span><a class="px-btn sm" href="${L.href('daily')}">Open today’s list</a></div>`).join('')}`) : ''}
-${a ? this.sec('steps', a > 1 ? `The ${w} steps` : 'The step', 'Tick one off when it’s up and running, or tell your AI and it ticks it for you.', '<span class="px-tag plain px-n" data-sg-c></span>', `<ol class="px-panel ip-steps">${S.map((x, i) => `<li><div class="ip-st sg-st" id="${x.a}">${this.ck(x.t)}<div><b>${i + 1}. ${E(x.t)}</b>${x.c[2] ? `<p>${x.c[2]}</p>` : ''}${x.s.text ? `<details class="px-src sg-more"><summary>How to do it</summary><p>${t.inline(x.s.text).replace(/https?:\/\/[^\s<]*[\w/]/g, (u) => `<a href="${u}"${Html.EXT}>${u}</a>`)}</p></details>` : ''}</div><div class="c">${this.chip(x.p)}${x.s.id === 'S7' ? this.chip(L.meta('mc-landing'), 'Your sales page') : ''}</div>${x.k ? `<span class="t">${x.k}${x.u}</span>` : ''}</div></li>`).join('')}</ol>`) : ''}
+${a ? this.sec('steps', a > 1 ? `The ${w} steps` : 'The step', 'Tick one off when it’s up and running, or tell your AI and it ticks it for you.', '<span class="px-tag plain px-n" data-sg-c></span>', `<ol class="px-panel ip-steps">${S.map((x, i) => `<li><div class="ip-st sg-st" id="${x.a}">${this.ck(x.t)}<div><b>${i + 1}. ${E(x.t)}</b>${x.c[2] ? `<p>${x.c[2]}</p>` : ''}${this.au && this.au.by[x.s.id] === 'doing' ? `<p class="sa-un">Your audit on ${Html.esc(Html.date(this.au.on))} found this running. Not yet? Untick it. <a href="social-audit.html">See the audit</a></p>` : ''}${x.s.text ? `<details class="px-src sg-more"><summary>How to do it</summary><p>${t.inline(x.s.text).replace(/https?:\/\/[^\s<]*[\w/]/g, (u) => `<a href="${u}"${Html.EXT}>${u}</a>`)}</p></details>` : ''}</div><div class="c">${this.chip(x.p)}${x.s.id === 'S7' ? this.chip(L.meta('mc-landing'), 'Your sales page') : ''}</div>${x.k ? `<span class="t">${x.k}${x.u}</span>` : ''}</div></li>`).join('')}</ol>`) : ''}
 ${T ? this.sec('plat', 'Per-platform plan', 'Same method everywhere. What changes is where they gather and how you reach out.', '', `<div class="px-panel"><table class="sg-tb"><thead><tr>${cols.map((x) => `<th class="px-eyebrow">${E(x)}</th>`).join('')}</tr></thead><tbody>${T.rows.filter(Array.isArray).map((r) => `<tr><th>${t.inline(r[0])}</th>${r.slice(1).map((x, i) => `<td data-l="${E(cols[i + 1] || '')}">${this.r.blocks.cell(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`) : ''}
 ${this.sec('rules', 'Rules to keep', 'These protect your accounts and your welcome in each group.', '', `<ul class="px-note sg-rules">${[...SocialStrategyPage.RULES, ...notes.map((m) => [m[1], m[1] ? m[2][0].toUpperCase() + m[2].slice(1) : m[2]])].map((r, i) => `<li><svg class="px-ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="${i < 2 ? 'M6 6l12 12' : 'M8 12.5l2.7 2.7L16 9.5'}"/></svg><span><b>${E(r[0])}</b>${t.inline(r[1])}</span></li>`).join('')}</ul>`)}
 ${ideas.length ? `<div class="px-sec px-panel sg-idea"><span class="px-tag warn">${one} worth testing: not proven yet</span>${ideas.map((x) => `<p>${t.inline(x)}</p>`).join('')}</div>` : ''}${L.done(id)}`;
@@ -1289,7 +1293,7 @@ ${ideas.length ? `<div class="px-sec px-panel sg-idea"><span class="px-tag warn"
       const b = e.target.closest('.sg-st .px-ck'), li = e.target.closest('.sg-day li'), d = this.today();
       if (b) {
         const x = this.S[[...this.app.querySelectorAll('.sg-st .px-ck')].indexOf(b)], v = !this.on(x);
-        if (v === (x.s.done === true)) delete this.over[x.id]; else this.over[x.id] = v;
+        if (v === this.base(x)) delete this.over[x.id]; else this.over[x.id] = v;
         this.store.set('px-sg', this.over);
         if (v) this.ui.say(`Done · ${this.S.filter((y) => this.on(y)).length}/${this.S.length} steps`);
       } else if (li) { d[li.dataset.k] = !d[li.dataset.k]; this.store.set('px-sg-day', d); } else return;
@@ -1298,13 +1302,90 @@ ${ideas.length ? `<div class="px-sec px-panel sg-idea"><span class="px-tag warn"
 
     // Ticks, the 0/N ring, "Up next" and the counts, all from one place.
     paint() {
-      const S = this.S, a = S.length, on = S.map((x) => this.on(x)), n = on.filter(Boolean).length, x = on.indexOf(false), d = this.today(), q = (s, f) => this.app.querySelectorAll(s).forEach(f), set = (s, v) => q(s, (el) => { el.innerHTML = v; });
+      // Up next: the audit's first open step when an audit exists, else the first open step.
+      const S = this.S, a = S.length, on = S.map((x) => this.on(x)), n = on.filter(Boolean).length, o = Html.arr(this.au && this.au.o).map((id) => S.findIndex((y) => y.s.id === id)).filter((i) => i > -1 && !on[i]), x = o.length ? o[0] : on.indexOf(false), d = this.today(), q = (s, f) => this.app.querySelectorAll(s).forEach(f), set = (s, v) => q(s, (el) => { el.innerHTML = v; });
       let k = 0;
-      q('.sg-st', (el, i) => { el.className = `ip-st sg-st${on[i] ? ' done' : ''}${i === x ? ' next' : ''}`; el.firstChild.setAttribute('aria-checked', on[i]); });
+      q('.sg-st', (el, i) => { el.className = `ip-st sg-st${on[i] ? ' done' : ''}${i === x ? ' next' : ''}`; el.firstChild.setAttribute('aria-checked', on[i]); const u = el.querySelector('.sa-un'); if (u) u.hidden = !on[i]; });
       q('.sg-path a', (el, i) => el.classList.toggle('done', on[i]));
       q('.sg-day li', (el) => { const o = Boolean(d[el.dataset.k]); k += o; el.classList.toggle('done', o); el.firstChild.setAttribute('aria-checked', o); });
       set('[data-sg-c]', `${n} of ${a} done`); set('[data-sg-dn]', `${k} of ${this.R.length} today`);
       set('[data-sg]', `<span class="px-ring" style="--rp:${(n / a) * 100}"><span><b class="px-n">${n}/${a}</b><small>steps done</small></span></span><div><div class="px-eyebrow">${x < 0 ? 'All set up' : `${n ? 'Next, step' : 'Start with step'} ${x + 1}`}</div><b>${x < 0 ? 'Every step is done. Keep the daily rhythm going.' : Html.esc(S[x].t)}</b>${x < 0 ? '' : `<a href="#${S[x].a}">Go to the step ${Html.icon('arrow')}</a>`}</div>`);
+    }
+  }
+
+  // The Social audit page (approved mockup, Dec 31 2026): data/sm-audit.js, from the owner's own screenshots and answers, scored against the
+  // SOCIAL.plan steps. Steps and platforms with no evidence say "Not checked" and never show a number. history holds earlier runs, oldest
+  // first ({ on, steps: { S1: state } }); the last one is compared with this run. Copy buttons use SiteUi's data-copy.
+  class SocialAuditPage {
+    // state: [tag tone, label, rank]; "no" is every state that is not doing, partly or not-yet.
+    static T = { doing: ['ok', 'Doing', 2], partly: ['warn', 'Partly', 1], 'not-yet': ['bad', 'Not yet', 0], no: ['plain', 'Not checked'] };
+    static st(v) { return /^(doing|partly|not-yet)$/.test(v) ? v : 'no'; }
+
+    // What the Social strategy page reads: each step's state, the audit date and its plan order.
+    static of(store) {
+      const d = store.getPage('sm-audit'), by = {};
+      if (!Html.obj(d)) return null;
+      Html.arr(d.steps).filter(Html.obj).forEach((s) => { by[s.id] = s.state; });
+      return { by, on: (Html.obj(d.basis) && d.basis.on) || d.built, o: Html.arr(d.order) };
+    }
+
+    // The screenshot checklist ticks for this visit only.
+    static mount(app) { app.addEventListener('click', (e) => { const b = e.target.closest('.sa-ask .px-ck'); if (b) b.setAttribute('aria-checked', b.getAttribute('aria-checked') !== 'true'); }); }
+
+    constructor(r, d) {
+      const o = SOCIAL.plan.map((p) => p[0]), by = {};
+      Html.arr(d.steps).filter(Html.obj).forEach((s) => { by[s.id] = s; });
+      Object.assign(this, { d, L: r.layout, G: SocialStrategyPage.prototype, b: Html.obj(d.basis) ? d.basis : {}, F: Html.arr(d.fixes).filter(Html.obj).slice(0, 3), H: Html.arr(d.history).filter((h) => Html.obj(h) && Html.obj(h.steps)) });
+      this.S = SOCIAL.plan.map((p, i) => Object.assign({}, by[p[0]], { id: p[0], k: i + 1, t: p[1], v: SocialStrategyPage.M[p[0]][0], st: SocialAuditPage.st((by[p[0]] || {}).state) }));
+      this.n = this.c(this.S.map((s) => s.st));
+      // The plan order: the audit's order (known ids, once each), then any missing step; ticked steps first.
+      const q = [...new Set(Html.arr(d.order).concat(o))].filter((id) => o.includes(id)).map((id) => this.S[o.indexOf(id)]);
+      this.Q = q.filter((s) => s.st === 'doing').concat(q.filter((s) => s.st !== 'doing'));
+    }
+
+    c(a) { return a.filter((s) => s === 'doing').length; }
+    day(v) { return Html.esc(Html.date(v).replace(/, \d+$/, '').replace(' ', '\u00a0')); }
+    tag(s, p = '') { const t = SocialAuditPage.T[s]; return `<span class="px-tag ${t[0]}">${p}${t[1]}</span>`; }
+    sec(id, h, sub, body, side) { return `<section class="px-sec" aria-labelledby="sa-${id}">${Html.hd(h, sub, side, `sa-${id}`)}${body}</section>`; }
+    src(t) { t = this.G.val(t); return t && ` <span class="sa-src">${Html.esc(t)}</span>`; }
+
+    // Escapes text and wraps the first match of each phrase (never overlapping) in <mark>.
+    mark(t, a, c) {
+      const r = [];
+      let o = '', p = 0;
+      t = this.G.val(t);
+      Html.arr(a).forEach((w) => { w = this.G.val(w); const i = w ? t.indexOf(w) : -1; if (i > -1 && !r.some((x) => i < x[1] && x[0] < i + w.length)) r.push([i, i + w.length]); });
+      r.sort((x, y) => x[0] - y[0]).forEach((x) => { o += `${Html.esc(t.slice(p, x[0]))}<mark${c}>${Html.esc(t.slice(...x))}</mark>`; p = x[1]; });
+      return o + Html.esc(t.slice(p));
+    }
+
+    // Change since the last run: the count, each step that moved (only when both runs checked it), every run, the next date.
+    since() {
+      const h = this.H[this.H.length - 1], T = SocialAuditPage.T;
+      if (!h) return '';
+      const w = this.S.map((s) => SocialAuditPage.st(h.steps[s.id])), p = this.c(w), runs = this.H.map((x) => [x.on, this.c(this.S.map((s) => x.steps[s.id]))]).concat([[this.b.on, this.n]]);
+      const m = this.S.filter((s, i) => w[i] !== 'no' && s.st !== w[i]).map((s) => { const f = w[s.k - 1], c = s.st === 'no' ? '' : T[s.st][2] > T[f][2] ? 'ok' : 'bad'; return `<li><span class="${c}">${Html.icon(c ? (c === 'ok' ? 'check' : 'warn') : 'eye')}</span><span><b>${s.k}. ${s.t}</b>${T[f][1]} → ${c ? T[s.st][1] : 'not checked this time'}</span></li>`; }).join('');
+      return this.sec('vs', 'Since your last audit', `${p === this.n ? 'Same as' : this.n > p ? 'Better than' : 'Fewer than'} last time${this.b.next ? `. Next re-run: ${this.day(this.b.next)}` : ''}.`, `<div class="px-panel sa-vs"><div><span class="px-eyebrow">Steps doing</span><b class="sg-num">${p} of 7 → ${this.n} of 7</b><small>${runs.map((x) => `${this.day(x[0])}: ${x[1]}/7`).join(' · ')}</small></div><ul class="ir-list">${m || '<li>No step moved since last time.</li>'}</ul></div>`);
+    }
+
+    render(id) {
+      const E = Html.esc, I = Html.icon, A = Html.arr, G = this.G, V = G.val, D = this.d, S = this.S, n = this.n, F = this.F, b = this.b, up = this.Q[n], ss = V(b.screenshots), rp = Html.obj(D.reply) ? D.reply : {};
+      const f1 = F[0] && S.filter((s) => A(F[0].steps).includes(s.id)).pop(), pl = A(D.platforms).filter(Html.obj), an = A(D.answers).filter(Array.isArray), C = ['What we saw', 'What to change'];
+      const lab = (t, a, z) => `<li class="sg-l px-eyebrow${a > 1 ? ' r' : ''}" style="grid-column:${a}/${z}">${t}</li>`;
+      const shots = (a) => (a[1] ? `Screenshots ${a[a.length - 1] - a[0] === a.length - 1 ? `${a[0]}–${a[a.length - 1]}` : a.join(', ')}` : a[0] ? `Screenshot ${a[0]}` : '');
+      const step = (s) => `<li><div class="ip-st sg-st" id="${s.id}"><span class="sa-k">${s.k}</span><div><b>${s.t}</b><p>${E(V(s.saw) || 'We couldn’t check this step.')}${this.src(s.src)}</p></div><div class="c">${this.tag(s.st)}${s.fix > 0 && s.fix <= F.length ? `<a class="px-chip" href="#f${+s.fix}">Fix ${+s.fix}</a>` : ''}</div><span class="t">${s.st === 'no' ? '' : `${V(s.you) ? `<span class="sg-num">${E(s.you)}</span>` : ''}<span>${E(s.unit)}${V(s.aim) ? `<em>Aim: ${E(s.aim)}</em>` : ''}</span>`}</span></div></li>`;
+      const fix = (f, i) => { const k = S.filter((s) => A(f.steps).includes(s.id)).map((s) => s.k), q = V(f.quote), sh = Html.obj(f.shot) ? f.shot : {}, x = A(sh.box).map(Number), y = Math.min(Math.max(x[0] || 0, 0), 50);
+        return `<article class="ir-f sa-f" id="f${i + 1}"><div class="ir-f-hd"><span class="ir-n${i ? '' : ' lime'}">${i + 1}</span><div><h2>${E(f.title)}</h2>${k[0] ? `<p class="ir-why">Holds back step${k[1] ? 's' : ''} ${k.slice(0, -1).join(', ')}${k[1] ? ' and ' : ''}${k[k.length - 1]}</p>` : ''}</div></div><div class="px-panel ir-ev"><figure class="ir-qt"><span class="px-eyebrow">What ${q ? 'you wrote' : 'we saw'}</span><blockquote${q ? '' : ' class="st"'}>${E(q || f.seen)}</blockquote>${sh.n ? `<figcaption><i class="sa-th" style="--y:${y}px;--h:${Math.min(Math.max(x[1] || 12, 4), 56 - y)}px"></i><span><b>${E(sh.label)}</b>Screenshot ${E(sh.n)}</span></figcaption>` : ''}</figure><div class="ir-cell"><span class="px-eyebrow">Why it hurts</span><p>${E(f.why)}</p></div><div class="ir-cell"><span class="px-eyebrow">Do this</span><p class="sa-do">${E(f.do)}</p>${A(f.pages).map((p) => G.chip(this.L.meta(p))).join('')}</div></div></article>`; };
+      const post = (p, i) => `<article class="px-panel sa-p"><header><h3>${E(p.verdict)}</h3></header><div class="sa-ba"><div><span class="px-eyebrow">You posted</span><p>${this.mark(p.before, p.bad, ' class="x"')}</p><small>${E(p.platform)}${p.on ? `, ${this.day(p.on)}` : ''}${p.shot ? ` · Screenshot ${E(p.shot)}` : ''}</small></div><div><span class="px-eyebrow">Post this instead</span><p id="sa-rw${i}">${this.mark(p.after, p.words, '')}</p><small>${E(p.where)}${V(p.ref) ? `<br>Customer words: ${E(p.ref)}` : ''}</small><button class="px-btn sm" type="button" data-copy="#sa-rw${i}">${I('copy')}Copy post</button></div></div></article>`;
+      const plat = (p) => (V(p.saw) ? `<tr><th scope="row">${E(p.name)}</th><td data-l="${C[0]}">${E(p.saw)}${this.src(shots(A(p.shots).filter((x) => x > 0)))}</td><td data-l="${C[1]}">${E(p.change)}</td></tr>` : `<tr><th scope="row" class="sa-no">${E(p.name)}</th><td colspan="2"><span class="px-tag plain">Not checked</span></td></tr>`);
+      return `${this.L.crumb(id)}<header class="ip-hd sg-hd"><div><h1 class="px-h1">Your social audit</h1><p class="px-q">Based on ${ss ? `${E(ss)} screenshot${ss === '1' ? '' : 's'}` : 'your screenshots'}${b.answers ? ' and your answers' : ''}${b.on ? `, ${this.day(b.on)}` : ''}</p><p class="sa-lead">You’re doing ${n} of 7.${V(D.gap) ? ` The biggest gap: <b>${E(D.gap)}</b>.` : ''}</p></div><div class="px-panel ip-sum"><span class="px-ring" style="--rp:${(n / 7) * 100}"><span><b class="px-n">${n}/7</b><small>steps doing</small></span></span><div><div class="px-eyebrow">${f1 ? 'Fix this first' : up ? 'Up next' : 'All running'}</div><b>${(f1 || up || { t: 'Keep the daily rhythm going.' }).t}</b>${f1 ? `<a href="#f1">See the fix ${I('down')}</a>` : ''}</div></div></header>
+${V(D.blind) ? `<div class="px-note sa-blind">${I('eye')}<span><b>What we couldn’t see:</b> ${E(D.blind)}</span></div>` : ''}${this.since()}
+${this.sec('score', 'You against the seven steps', 'The big number is you. Below it is the target.', `<ol class="px-panel ip-steps sa-s">${S.map(step).join('')}</ol>${V(rp.you) ? `<div class="dy-later"><span><b>Also checked: replies.</b> You answer comments ${E(rp.you)}. ${rp.ok ? 'Keep it up.' : 'Aim for within the hour, while they’re still looking.'}</span></div>` : ''}`, `<span class="sa-tally">${['doing', 'partly', 'not-yet'].map((k) => this.tag(k, `${S.filter((s) => s.st === k).length} `)).join('')}</span>`)}
+${F[0] ? this.sec('fix', 'Fix these first', `${['One thing', 'Two things', 'Three things'][F.length - 1]}, biggest effect first. The rest can wait.`, F.map(fix).join('')) : ''}
+${this.sec('posts', 'Your posts, rewritten', 'Red marks the problem. Lime marks words your customers used themselves.', A(D.posts).filter(Html.obj).map(post).join(''))}
+${pl[0] ? this.sec('plat', 'Platform by platform', 'Only the ones you gave us screenshots for.', `<div class="px-panel"><table class="sg-tb"><thead><tr>${['Platform', ...C].map((c) => `<th class="px-eyebrow" scope="col">${c}</th>`).join('')}</tr></thead><tbody>${pl.filter((p) => V(p.saw)).concat(pl.filter((p) => !V(p.saw))).map(plat).join('')}</tbody></table></div>`) : ''}
+${this.sec('plan', 'Your plan, updated', up ? (n ? `We ticked ${Html.plural(n, 'step')} for you and moved step ${up.k} to the front.` : `Start with step ${up.k}.`) : 'Every step is running.', `<ol class="px-panel sg-path sa-n" style="grid-template-columns:repeat(7,minmax(0,1fr))">${this.Q.map((s, i) => `${!i && n ? lab('Ticked', 1, n + 1) : ''}${i === n ? lab('Up next', n + 1, n + 2) : ''}${i === n + 1 ? lab('Then, in this order', n + 2, 8) : ''}<li style="grid-area:2/${i + 1}" class="${i < n ? 'done' : i === n ? 'next' : ''}"><a href="social-strategy.html#step-${s.id.toLowerCase()}"><i>${s.k}</i><strong>${s.v}</strong><small>${i < n ? 'Already running' : s.t}</small></a></li>`).join('')}</ol><div class="dy-later">Did we tick something that isn’t running yet? Untick it on Social strategy and it goes back in line.</div>`, '<a class="px-btn sm" href="social-strategy.html">Open Social strategy</a>')}
+${this.sec('again', 'What to give us next time', 'About ten minutes: a few screenshots and seven short answers.', `<div class="ir-cols"><div class="px-panel"><div class="px-eyebrow sa-eb">Take these screenshots</div><ul class="sa-ask">${['Your own profile, top of the page', 'Your business page, if you have one', 'Your last three posts, wherever they went', 'One post you wrote in a group', 'Your Instagram profile and latest post', 'The same for LinkedIn, X or Reddit, if you use them'].map((t) => `<li>${G.ck(t)}<span>${t}</span></li>`).join('')}</ul></div>${an[0] ? `<div class="px-panel"><div class="px-eyebrow sa-eb"><span>Answer these</span><span>Last time</span></div><ul class="sa-ask">${an.map((a) => `<li><span>${E(a[0])}</span><small>${E(a[1])}</small></li>`).join('')}</ul></div>` : ''}</div><div class="px-note sa-blind">${I('lock')}<span>Crop out other people’s names and messages; nothing is posted or sent for you.</span></div><div class="ir-end sa-end"><div><h2>Run the audit again ${b.next ? `on ${this.day(b.next)}` : 'in two weeks'}</h2><p>Two weeks is enough to see if the fixes stuck. Drop the screenshots in the chat with this command.</p></div><span class="px-kbd"><span id="sa-cmd">/social-audit</span><button type="button" data-copy="#sa-cmd">Copy</button></span></div>`)}${this.L.done(id)}`;
     }
   }
 
@@ -2099,6 +2180,7 @@ ${this.bodyFlow(data)}
         const social = new SocialRenderer(new PageRenderer(this.store, this.layout)), data = this.store.getPage(pageId);
         if (pageId === 'sm-calendar' && data) new CalendarView(social, data, Day.at(data)).mount(app);
         if (pageId === 'sm-tracker' && data) new TrackerView(social, data, Day.at(data)).mount(app);
+        if (pageId === 'sm-audit' && data) SocialAuditPage.mount(app);
         if (pageId === 'sm-strategy' && data) new SocialStrategyPage(social.r, data).mount(app, this.doc, EmpathySite.storage(), this.ui);
         new CopySheet(app).mount();
       }
