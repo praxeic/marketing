@@ -23,7 +23,7 @@ EmpathyMap.page({
       "sm-scripts"
     ],
     [
-      "I help independent coffee shop owners know every week that their shop is healthy and can pay them without spending their evenings as the shop's unpaid bookkeeper by turning the POS and payroll they already use into one plain-words Monday note.",
+      "I help coffee shop owners know every week that the shop can pay them, without being the shop's unpaid bookkeeper, by sending one plain note every Monday.",
       "Elevator pitch",
       "mc-pitch"
     ]

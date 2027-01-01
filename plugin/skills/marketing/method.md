@@ -4,7 +4,7 @@ Use before writing offer/copy data, mirrors, or `landing.html`. `../marketing-re
 
 ## Human critic pass (all generated copy)
 
-Before saving copy, take a human critic's perspective and ask, **"How would a real person object to this copy?"** Rewrite until it sounds human. Remove list-dumping, stacked audience types, robotic phrasing, and jargon; say who the business helps in one natural, generalized line instead of naming every audience segment. In particular, make `mc-pitch` one natural audience line, not a list of segments. Keep every surviving claim grounded and honest. Apply this to `/marketing-copy`, all General messaging, Website copy, and social posts.
+Before saving copy, take a human critic's perspective and ask, **"How would a real person object to this copy?"** Read it aloud; rewrite until it sounds human. Remove list-dumping, stacked audience types or traits, robotic phrasing, and jargon; name who the business helps once, in the plain words a customer would use about themselves. Fill templates in order but smooth their joins; never repeat a phrase, and pick the strongest feeling instead of listing three. Keep every surviving claim grounded and honest. Apply this to `/marketing-copy`, all General messaging, Website copy, and social posts.
 
 ## Area 3: OFFER (3 pages — build these first)
 
@@ -48,6 +48,7 @@ Use the three exact cards and titles in `../marketing-research/data-format.md` u
 - **Owner-facing only:** this is for the business owner, not for customers.
 - **`statement.text`:** filled workbook template:
   > "A world without (PROBLEM). One day (AUDIENCE) will get (DESIRE). (EMPATHY) so they can achieve (DESIRE)."
+  Reword the second DESIRE; never repeat it.
 Use the `Slots` fields/labels defined for `mc-mission` in `../marketing-research/data-format.md`.
 
 ### 5. Elevator pitch (`mc-pitch`)
@@ -55,6 +56,7 @@ Use the `Slots` fields/labels defined for `mc-mission` in `../marketing-research
 - **Question:** `How do you explain what you do in one sentence?`
 - **`statement.text`:** filled workbook template:
   > "I help (AUDIENCE) get (DESIRE) without (PROBLEM) by (SOLUTION)."
+  One breath (about 25 words): AUDIENCE is one plain group, never a list; SOLUTION in everyday words.
 Use the `Slots` fields/labels defined for `mc-pitch` in `../marketing-research/data-format.md`.
 
 ### 6. Marketing story (`mc-story`)
@@ -103,7 +105,7 @@ Use the exact `mc-story-ads` shape in `data-format.md`: one `The slice` fields b
 4. **Cost of inaction.** Use a line such as `You shouldn't have to choose between [this] and [that]`, then exactly two paragraphs: honest six-month and six-year costs. Use `[Your stat]` if no sourced stat; invent no amounts/outcomes.
 5. **Belief and market gap.** Exactly three paragraphs: `At [Company], we believe...` plus `[Your experience]`; usual advice/options and why they fail; then the `It is not your fault.` reframe in paragraph three.
 6. **Better way.** Natural subhead `There's a better way.` First paragraph starts `Unlike...` and explains mechanism against generic competitor categories, not brands; follow with exactly three `Imagine...` lines.
-7. **Offer clarity.** Name the offer, give one plain clarity line, then `Perfect for` and three specific buyer situations.
+7. **Offer clarity.** Name the offer, give one plain clarity line, then `Perfect for` and three specific buyer situations (moments they'd recognize, not audience labels).
 8. **Benefits.** `You'll be able to:` plus 3–5 concrete bullets; each has `(so you can ...)` or `(without ...)`.
 9. **Image and first full value stack.** `[IMAGE]` before one `Included`/`What others charge` table; add `Total value`, `Your price`, and CTA one: `YES! I want my [offer]`.
 10. **Deliverables.** Natural subhead (e.g. `What your setup includes`), then `[DEMONSTRATION VIDEO]` or `[IMAGE]`, concise deliverables, and result. No unstated delivery date; use `[Your timeline]`.
@@ -111,7 +113,7 @@ Use the exact `mc-story-ads` shape in `data-format.md`: one `The slice` fields b
 12. **Repeat the value stack and CTA two.** Recap the same items and price in a short offer block; repeat `YES! I want my [offer]`, no second full table.
 13. **Guarantee and proof.** `[Your guarantee]` unless owner explicitly stated a real promise they honor; then `[TESTIMONIAL]`.
 14. **Why now.** Keep beat; use only a real seasonal/capacity reason or `[Your reason to act now]`. No fabricated scarcity, timers, deadlines, or delivery windows.
-15. **Common questions.** Answer 3–5 real map objections. Don't invent service, integration, price, timing, contract, or cancellation terms; use short placeholders if unstated.
+15. **Common questions.** Answer 3–5 real map objections. Don't invent service, integration, price, timing, contract, or cancellation terms. Unknown placeholders vanish once `business.js` exists: answer from owner facts or ask.
 16. **Closing letter.** Start `From the desk of [Your name], [Your city]`, remind what matters and waiting's cost, then sign `[Your name], [Your title]`.
 17. **`[TESTIMONIAL SECTION]`** placeholder.
 18. **Final offer and CTA three.** Repeat offer and `Your price`; end with a lead `<form method="post">` with no `action` and `YES! I want my [offer]` submit button.

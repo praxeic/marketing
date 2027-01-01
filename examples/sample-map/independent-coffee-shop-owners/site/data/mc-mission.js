@@ -3,7 +3,7 @@ EmpathyMap.page({
   "built": "2026-12-27",
   "source": "derived",
   "statement": {
-    "text": "A world without coffee shop owners finding out months too late that the shop stopped paying them. One day independent coffee shop owners will get to run a shop they are proud of, on numbers they trust, and still make it home for dinner. We take the late-night money question off their kitchen table and answer it in plain words every week so they can achieve a shop they are proud of, on numbers they trust, and still make it home for dinner.",
+    "text": "A world without coffee shop owners finding out months too late that the shop stopped paying them. One day independent coffee shop owners will get to run a shop they are proud of, on numbers they trust, and still make it home for dinner. We take the late-night money question off their kitchen table and answer it in plain words every week, so they can get home for dinner knowing where they stand.",
     "flag": "inference"
   },
   "quotes": [],

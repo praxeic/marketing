@@ -14,7 +14,7 @@ EmpathyMap.page({
         "button": "Book a 15-minute setup call",
         "tel": true,
         "photo": [
-          "Sam at a real coffee shop counter, reading a Monday note"
+          "You at a real coffee shop counter, reading a Monday note"
         ]
       },
       "what": "The first screen a visitor sees: one plain headline, one line under it, a get-started button and your phone in the top menu.",
@@ -72,11 +72,11 @@ EmpathyMap.page({
         "items": [
           {
             "t": "A newer shop owner",
-            "p": "One shop, in the first two years, in the US, doing the books after close. Says what changed once the Monday note arrived."
+            "p": "Opened their shop in the last couple of years and still does the books after close. Says what changed once the Monday note arrived."
           },
           {
             "t": "A couple running one shop",
-            "p": "Two owners splitting shifts with thin margins and no office manager. Says how they got their evenings back."
+            "p": "Two people splitting the shifts between them, with nobody to hand the books to. Says how they got their evenings back."
           },
           {
             "t": "An owner who came off their own payroll",
@@ -89,7 +89,7 @@ EmpathyMap.page({
       },
       "what": "Testimonials from customers who look like this visitor.",
       "why": "A visitor believes a result when it comes from someone like them: same kind of shop, same kind of place, same money. A multi-shop owner with big savings proves nothing to a first-year owner.",
-      "says": "Three testimonial profiles to collect, matched to your audience: one-shop owners in their first two years, often couples, in the US, on thin margins.",
+      "says": "Three testimonial profiles to collect, each an owner your visitor would recognize as someone like them.",
       "from": [
         "bj-01",
         "bj-01 Q05",

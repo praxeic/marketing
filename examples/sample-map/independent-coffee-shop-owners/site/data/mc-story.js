@@ -3,7 +3,7 @@ EmpathyMap.page({
   "built": "2026-12-27",
   "source": "derived",
   "statement": {
-    "text": "At Weekly Shop Check, we know you want to run a coffee shop you are proud of and still have a life outside it. In order to do that, you need to know every week whether the shop is OK and can pay you. The problem is the numbers arrive late, buried in reports that stopped being clear, while you carry the books after close. Which makes you feel exhausted, stretched thin and quietly afraid of the slow months. Nobody wants to come to loathe the dream they built. We believe a one-shop owner deserves a plain answer every week, not a demo built for restaurant groups. Which is why we built the Monday note: one plain-words check from the POS and payroll you already use, with a pay-yourself line right at the top.",
+    "text": "At Weekly Shop Check, we know you want to run a coffee shop you are proud of and still have a life outside it. To do that, you need to know every week whether the shop is OK and can pay you. The problem is the numbers arrive late, buried in reports that stopped being clear, while you carry the books after close. It leaves you exhausted and quietly afraid of the slow months. Nobody wants to come to loathe the dream they built. We believe a one-shop owner deserves a plain answer every week, not a demo built for restaurant groups. Which is why we built the Monday note: one plain-words check from the POS and payroll you already use, with a pay-yourself line right at the top.",
     "flag": "inference"
   },
   "quotes": [],

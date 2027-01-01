@@ -156,9 +156,9 @@ EmpathyMap.page({
         }
       ],
       "perfectFor": [
-        "one-shop coffee owners",
-        "owners who do the books after close",
-        "owners who want a clearer weekly view of their pay"
+        "the nights you do the books after close",
+        "the slow month when your own pay is the first thing to go",
+        "the Monday morning you just want to know where you stand"
       ]
     },
     "benefits": [

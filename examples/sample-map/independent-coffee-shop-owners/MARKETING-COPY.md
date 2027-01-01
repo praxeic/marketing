@@ -6,7 +6,7 @@ Written by /marketing from this map. No customer results are claimed here; anyth
 
 _Why does this business exist, in the customer's words?_
 
-**Main statement:** A world without coffee shop owners finding out months too late that the shop stopped paying them. One day independent coffee shop owners will get to run a shop they are proud of, on numbers they trust, and still make it home for dinner. We take the late-night money question off their kitchen table and answer it in plain words every week so they can achieve a shop they are proud of, on numbers they trust, and still make it home for dinner. [inference]
+**Main statement:** A world without coffee shop owners finding out months too late that the shop stopped paying them. One day independent coffee shop owners will get to run a shop they are proud of, on numbers they trust, and still make it home for dinner. We take the late-night money question off their kitchen table and answer it in plain words every week, so they can get home for dinner knowing where they stand. [inference]
 
 **The evidence:**
 
@@ -50,7 +50,7 @@ _Why does this business exist, in the customer's words?_
 
 _How do you explain what you do in one sentence?_
 
-**Main statement:** I help independent coffee shop owners know every week that their shop is healthy and can pay them without spending their evenings as the shop's unpaid bookkeeper by turning the POS and payroll they already use into one plain-words Monday note. [inference]
+**Main statement:** I help coffee shop owners know every week that the shop can pay them, without being the shop's unpaid bookkeeper, by sending one plain note every Monday. [inference]
 
 **The evidence:**
 
@@ -72,10 +72,10 @@ _How do you explain what you do in one sentence?_
 
 ### Slots
 
-- **AUDIENCE:** independent coffee shop owners (cites bj-01 Q01)
-- **DESIRE:** know every week that their shop is healthy and can pay them (cites bj-05 Q08)
-- **PROBLEM:** spending their evenings as the shop's unpaid bookkeeper (cites bj-01 Q01, bj-06 Q03)
-- **SOLUTION:** turning the POS and payroll they already use into one plain-words Monday note [inference] (cites bj-10 Q01)
+- **AUDIENCE:** coffee shop owners (cites bj-01 Q01)
+- **DESIRE:** know every week that the shop can pay them (cites bj-05 Q08)
+- **PROBLEM:** being the shop's unpaid bookkeeper (cites bj-01 Q01, bj-06 Q03)
+- **SOLUTION:** sending one plain note every Monday [inference] (cites bj-10 Q01)
 
 ### Worth exploring (Exploratory: not proven yet)
 
@@ -89,7 +89,7 @@ _How do you explain what you do in one sentence?_
 
 _What story earns trust?_
 
-**Main statement:** At Weekly Shop Check, we know you want to run a coffee shop you are proud of and still have a life outside it. In order to do that, you need to know every week whether the shop is OK and can pay you. The problem is the numbers arrive late, buried in reports that stopped being clear, while you carry the books after close. Which makes you feel exhausted, stretched thin and quietly afraid of the slow months. Nobody wants to come to loathe the dream they built. We believe a one-shop owner deserves a plain answer every week, not a demo built for restaurant groups. Which is why we built the Monday note: one plain-words check from the POS and payroll you already use, with a pay-yourself line right at the top. [inference]
+**Main statement:** At Weekly Shop Check, we know you want to run a coffee shop you are proud of and still have a life outside it. To do that, you need to know every week whether the shop is OK and can pay you. The problem is the numbers arrive late, buried in reports that stopped being clear, while you carry the books after close. It leaves you exhausted and quietly afraid of the slow months. Nobody wants to come to loathe the dream they built. We believe a one-shop owner deserves a plain answer every week, not a demo built for restaurant groups. Which is why we built the Monday note: one plain-words check from the POS and payroll you already use, with a pay-yourself line right at the top. [inference]
 
 **The evidence:**
 

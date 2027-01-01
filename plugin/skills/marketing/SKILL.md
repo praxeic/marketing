@@ -29,7 +29,7 @@ For a fresh map:
 
 1. Unpack template assets and add missing shells; leave an existing `landing.html` unchanged.
 2. Build Offer (`of-*`) and General messaging (`mc-*`) with `method.md`; Website sales reuses `mc-landing`.
-3. Follow `website.md` to fill `website-overview` and all eight `wb-*` pages from owner, audience, competitor, offer, General, and business sources. Data contract: `data-format.md` → `### Website plan pages (wb-*)`.
+3. Follow `website.md` to fill all eight `wb-*` pages (`website-overview` has no data) from owner, audience, competitor, offer, General, and business sources. Data contract: `data-format.md` → `### Website plan pages (wb-*)`.
 4. Build Social Media with `social.md`; apply the critic to all generated copy.
 5. Create missing plan/report data from its `data-format.md` contract. Build a missing standalone sales page only when `mc-landing.js` exists; never force-replace without approval and `.bak`.
 
