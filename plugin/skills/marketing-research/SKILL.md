@@ -61,7 +61,7 @@ Inspect `empathy-map/*/` before writing.
 
 - **v0.2 (`site/data/00.js` exists, `bj-01.js` absent):** tell the user and ask before migration; wait for yes. Then move the old shells (`index.html`, `00-*.html`..`09-*.html`, `05b-*.html`, `quotes.html`, `marketing-*.html`) and data (`data/map.js`, `00.js`..`09.js`, `05b.js`, `mk-*.js`) into `site/_v0.2/`, preserving `data/`; delete nothing. Never touch `site/landing.html` or v0.3 `of-*`, `mc-*`, `ca-*`, or `marketing.js`. Reuse verified old quotes where they answer `bj-01`..`bj-14`, assign page-local IDs, research uncovered questions (including profile, stuck time, urgency, and 6-month/6-year outcomes), re-check all kept/new URLs, then write `bj-01.js`..`bj-14.js`, `map.js`, `BUYERS-JOURNEY.md`, and `README.md`; refresh shells/assets as below.
 - **Existing v0.3 (`bj-01.js` exists):** ask whether to update, run Competitive Analysis, or start a dated folder.
-- **No avatar (`bj-01.js` but no `av-01.js`):** add it on rerun/update. Unpack tools then site with `--assets` (adds `avatar.html`, refreshes `site.js` while preserving edited shells); build from existing quotes plus gap research, re-check new URLs, add its mirror section/README row, and include its quotes in `URL re-check: N of N`. Tell the user.
+- **No avatar (`bj-01.js` but no `av-01.js`):** add it on rerun/update. Unpack tools, refresh shared assets with `site --assets`, then expand the missing `avatar.html` row from `template/pages.md` without replacing edited shells; build from existing quotes plus gap research, re-check new URLs, add its mirror section/README row, and include its quotes in `URL re-check: N of N`. Tell the user.
 - **No owner interview (`bj-01.js` but no `owner.js`):** offer `owner-interview.md`; after it, refresh with `site --assets`, add three perspectives to `av-01`/all `bj-*` (run Competitive Analysis first if `ca-*` is missing), and update `BUYERS-JOURNEY.md`.
 
 ## Cost: hand bulk page reading to cheaper helpers
@@ -74,19 +74,19 @@ Follow `method.md` for Journey order, avatar, URL re-check/fingerprints, map, mi
 
 ## Unpack the template and tools
 
-The website template and the two map tools ship as Markdown so the plugin holds no scripts: `template/` (in this skill's folder) packs the site's page shells and `assets/`, and `tools/` packs `fingerprint.mjs` and `build-landing.mjs`. Each `File:` line in those files names a target path, and the fenced block under it is that file's exact content. Never retype the blocks; write them out with the small unpacker below.
+The website template and the two map tools ship as Markdown so the plugin holds no scripts: `template/` packs page shells and shared assets, and `tools/` packs `fingerprint.mjs` and `build-landing.mjs`. The unpacker writes page shells and `File:` blocks; never retype packed files.
 
 1. **Write the unpacker once per map.** Create `empathy-map/<audience-slug>/.tools/` and save the Node unpacker below as `unpack.mjs` in it, character for character. If Node is missing but Python 3 is available, save the Python version as `unpack.py` instead and run it with `python3` in place of `node` in every command below. The `.tools/` folder sits next to `site/`, never inside it, so the website stays exactly as shipped.
 2. **Unpack the tools.** The first argument is what to unpack (`tools`), the second is this skill's folder (the folder itself, not a file in it), the third is the map's `.tools/` folder. In `tools` mode any tool that differs is replaced, so a plugin update reaches the map:
    ```bash
    node "empathy-map/<audience-slug>/.tools/unpack.mjs" tools "<skill folder>" "empathy-map/<audience-slug>/.tools"
    ```
-3. **Unpack the site template.** Same command in `site` mode, with the map's `site/` folder as the target:
+3. **Unpack the site.** Same command in `site` mode, with the map's `site/` folder as the target:
    ```bash
    node "empathy-map/<audience-slug>/.tools/unpack.mjs" site "<skill folder>" "empathy-map/<audience-slug>/site" --assets
    ```
-   In `site` mode the unpacker writes only files that are missing and never overwrites an existing file, so user-edited `.html` shells survive. `--assets` also replaces a file under `assets/` that differs from the template, saving the old one as `<name>.bak` first. A file that already matches is left untouched, so repeat runs write nothing. Each line it prints says `wrote`, `same`, `replaced` (with the backup name) or `kept` (an existing file that differs and was left alone).
-4. **No Node and no Python?** Read the Markdown files in this skill's `template` and `tools` folders with your file-read tool and create each file yourself with your file-write tool: for every `File:` line, write the fenced block's content exactly, ending with one newline, to that path under the target folder, following the same missing-only and `assets/` rules.
+   The unpacker writes missing page shells and `File:` blocks; existing files are kept, and `--assets` replaces differing files under `assets/` after saving `<name>.bak`. Each output line says `wrote`, `same`, `replaced` (with backup name), or `kept`.
+4. **No Node and no Python?** Write the `File:` blocks and expand missing page shells using the rules in `template/pages.md`.
 
 The Node unpacker (`unpack.mjs`):
 
@@ -123,6 +123,25 @@ class TemplateUnpacker {
     return out;
   }
 
+  pages(text) {
+    const shell = /^Shell:\n\n```html\n([\s\S]*?)\n```/m.exec(text)?.[1];
+    const manifest = /^Manifest:\n\n```text\n([\s\S]*?)\n```/m.exec(text)?.[1];
+    if (!shell || !manifest) throw new Error('pages.md needs Shell and Manifest blocks');
+    return manifest.split('\n').filter(Boolean).map((row) => {
+      const [path, id, title, css, js, layout] = row.split(' | ');
+      if (!layout) throw new Error(`invalid page row: ${row}`);
+      const pretty = layout === 'pretty', line = pretty ? '\n' : '', indent = pretty ? '  ' : '';
+      const replacements = {
+        LINE: line, INDENT: indent,
+        Q: pretty ? '"' : '', SPACE: pretty ? ' ' : '',
+        TITLE: title, PAGE_ID: id,
+        STYLESHEETS: css === '-' ? '' : css.split('+').map((name) => `<link rel=${pretty ? '"' : ''}stylesheet${pretty ? '"' : ''} href="assets/${name}">`).join(line + indent),
+        EXTRA_SCRIPTS: js === '-' ? '' : js.split('+').map((name) => `${line}${indent}<script src="assets/${name}"></script>`).join('')
+      };
+      return { path, body: shell.replace(/\{\{([A-Z_]+)\}\}/g, (_token, key) => replacements[key]) + '\n' };
+    });
+  }
+
   write({ path, body }) {
     const dest = resolve(this.target, path);
     if (!dest.startsWith(this.target + sep)) throw new Error(`unsafe path ${path}`);
@@ -141,7 +160,10 @@ class TemplateUnpacker {
 
   run() {
     for (const file of readdirSync(this.source).filter((f) => f.endsWith('.md')).sort()) {
-      for (const block of this.blocks(readFileSync(join(this.source, file), 'utf8'))) console.log(this.write(block));
+      const text = readFileSync(join(this.source, file), 'utf8');
+      const blocks = this.blocks(text);
+      if (!this.replaceAll && file === 'pages.md') blocks.push(...this.pages(text));
+      for (const block of blocks) console.log(this.write(block));
     }
   }
 }
@@ -189,6 +211,24 @@ class TemplateUnpacker:
                 i = close
             i += 1
 
+    def pages(self, text):
+        shell = re.search(r'^Shell:\n\n```html\n([\s\S]*?)\n```', text, re.M).group(1)
+        manifest = re.search(r'^Manifest:\n\n```text\n([\s\S]*?)\n```', text, re.M).group(1)
+        for row in manifest.splitlines():
+            if not row:
+                continue
+            path, page_id, title, css, js, layout = row.split(' | ')
+            pretty = layout == 'pretty'
+            line, indent = ('\n', '  ') if pretty else ('', '')
+            values = {
+                'LINE': line, 'INDENT': indent,
+                'Q': '"' if pretty else '', 'SPACE': ' ' if pretty else '',
+                'TITLE': title, 'PAGE_ID': page_id,
+                'STYLESHEETS': '' if css == '-' else (line + indent).join('<link rel=' + ('"' if pretty else '') + 'stylesheet' + ('"' if pretty else '') + ' href="assets/' + name + '">' for name in css.split('+')),
+                'EXTRA_SCRIPTS': '' if js == '-' else ''.join(line + indent + '<script src="assets/' + name + '"></script>' for name in js.split('+'))
+            }
+            yield path, re.sub(r'\{\{([A-Z_]+)\}\}', lambda match: values[match.group(1)], shell) + '\n'
+
     def write(self, path, body):
         dest = os.path.abspath(os.path.join(self.target, path))
         if not dest.startswith(self.target + os.sep):
@@ -215,7 +255,11 @@ class TemplateUnpacker:
     def run(self):
         for name in sorted(n for n in os.listdir(self.source) if n.endswith('.md')):
             with open(os.path.join(self.source, name), encoding='utf-8', newline='') as f:
-                for path, body in self.blocks(f.read()):
+                text = f.read()
+                blocks = list(self.blocks(text))
+                if not self.replace_all and name == 'pages.md':
+                    blocks.extend(self.pages(text))
+                for path, body in blocks:
                     print(self.write(path, body))
 
 
