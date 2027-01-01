@@ -37,7 +37,7 @@ Write valid JavaScript page calls and syntax-check changed files. Data is author
 
 ## Local sales page fallback
 
-Build only a missing sales page with the local tool; without Node, use `method.md`'s escaped fallback. No external requests, tracking, or unowned links.
+Build only a missing sales page with the local tool; without Node, skip it and point the owner to `copy-landing.html` (see `method.md`). No external requests, tracking, or unowned links.
 
 ## Report
 
