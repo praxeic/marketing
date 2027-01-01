@@ -38,7 +38,7 @@ class Spec {
     { id: 'plan', title: 'Plan', navHeading: 'PLAN', groups: [['Your plan', ['implementation-report', 'implementation-plan', 'daily']]] },
     { id: 'research', title: 'Research', navHeading: 'RESEARCH', groups: [['', ['overview']], ['Customer', ['av-01', 'bj-01']], ['Empathy map', ['bj-02', 'bj-03', 'bj-04', 'bj-05', 'bj-06', 'bj-07', 'bj-08', 'bj-13']], ['Spending', ['bj-09', 'bj-10', 'bj-11']], ['Market gap & USP', ['bj-12', 'bj-14']], ['Competitors', ['ca-01', 'ca-02', 'ca-03', 'ca-04', 'ca-05', 'ca-06', 'ca-07', 'ca-08']]] },
     { id: 'general', title: 'General', navHeading: 'GENERAL', groups: [['Your words', ['mc-mission', 'mc-story', 'mc-pitch', 'mc-journey', 'mc-cta']]] },
-    { id: 'social', title: 'Social Media', navHeading: 'SOCIAL MEDIA', groups: [['Strategy', ['sm-strategy', 'sm-places']], ['Posts', ['sm-group-posts', 'sm-profile-posts', 'mc-posts']], ['Conversations', ['sm-scripts']], ['Planning', ['sm-calendar', 'sm-tracker']]] },
+    { id: 'social', title: 'Social Media', navHeading: 'SOCIAL MEDIA', groups: [['Strategy', ['sm-strategy', 'sm-audit', 'sm-places']], ['Posts', ['sm-group-posts', 'sm-profile-posts', 'mc-posts']], ['Conversations', ['sm-scripts']], ['Planning', ['sm-calendar', 'sm-tracker']]] },
     { id: 'website', title: 'Website', navHeading: 'WEBSITE', groups: [['Your site', ['website-overview', 'mc-landing', 'business']], ['Your offer', ['of-01', 'of-02', 'of-03']], ['Coming later', ['website-homepage']]] },
     { id: 'email', title: 'Email', navHeading: 'EMAIL', pages: ['em-overview', 'em-drip', 'em-broadcasts'] },
     { id: 'ads', title: 'Ads', navHeading: 'ADS', pages: ['mc-story-ads'] },
@@ -86,6 +86,7 @@ class Spec {
     { id: 'mc-landing', area: 'copy', file: 'copy-landing.html', dataFile: 'data/mc-landing.js', title: 'Sales page', question: 'How does the page turn a visitor into a lead?' },
     { id: 'mc-posts', area: 'copy', file: 'copy-posts.html', dataFile: 'data/mc-posts.js', title: 'A week of posts', question: 'What seven posts, one per format, speak to them?' },
     { id: 'sm-strategy', area: 'social', file: 'social-strategy.html', dataFile: 'data/sm-strategy.js', title: 'Social strategy', question: 'How do we turn organic social into booked appointments?' },
+    { id: 'sm-audit', area: 'social', file: 'social-audit.html', dataFile: 'data/sm-audit.js', title: 'Social audit', question: 'What you are doing well, what holds you back, and what to fix first.' },
     { id: 'sm-places', area: 'social', file: 'social-places.html', dataFile: 'data/sm-places.js', title: 'Where to post', question: 'Where does this audience already gather, and what does each place allow?' },
     { id: 'sm-group-posts', area: 'social', file: 'social-group-posts.html', dataFile: 'data/sm-group-posts.js', title: 'Group posts', question: 'Which booster and value posts earn trust in the groups?' },
     { id: 'sm-profile-posts', area: 'social', file: 'social-profile-posts.html', dataFile: 'data/sm-profile-posts.js', title: 'Profile posts', question: 'Which solution, results and offer posts go on your personal profile?' },
@@ -215,7 +216,7 @@ class Spec {
   static CONFIRM_CLASS = 'confirm-before-publishing';
 
   static VALID_FLAGS = new Set(['', 'inference', 'from your answers', 'estimate', 'unproven']);
-  static VALID_SOURCES = new Set(['research', 'answers', 'derived', 'method']);
+  static VALID_SOURCES = new Set(['research', 'answers', 'derived', 'method', 'audit']);
   static VALID_BLOCK_TYPES = new Set(['text', 'fields', 'list', 'cards', 'steps', 'table']);
 
   static OLD_V02_HTML = /^(?:0\db?-[^/]+\.html|quotes\.html|marketing-[^/]+\.html)$/;
@@ -511,7 +512,7 @@ class ManifestChecks {
 }
 
 class SkillChecks {
-  static EXPECTED = ['marketing', 'marketing-research', 'marketing-copy', 'practice', 'practice-customer', 'practice-cold-call', 'practice-sales-call'];
+  static EXPECTED = ['marketing', 'marketing-research', 'marketing-copy', 'practice', 'practice-customer', 'practice-cold-call', 'practice-sales-call', 'social-audit'];
   static URL = /(https?:\/\/|\bwww\.|\b[a-z0-9-]+\.(com|io|net|org|ai|app|dev)\b)/i;
   static PROMO = /(praxeic|free-ai-employee|utm_|ai employee|sign up|\bsubscribe\b|discount|pricing plan|upgrade|\bsulla\b)/i;
   static SKILLS = 'plugin/skills';
@@ -1264,7 +1265,7 @@ class TemplateChecks {
     const r = this.report;
     for (const page of Spec.contentPages()) {
       const html = htmlByPage.get(page.id) || '';
-      const cmd = Spec.commandFor(page.area);
+      const cmd = page.id === 'sm-audit' ? '/social-audit' : Spec.commandFor(page.area);
       r.check(html.includes('Not built yet'), `template: unbuilt ${page.id} must render "Not built yet"`);
       r.check(html.includes(cmd), `template: unbuilt ${page.id} must mention ${cmd}`);
     }
@@ -2999,6 +3000,10 @@ class SocialChecks {
 
   run(prefix, id, d, ctx) {
     const r = this.report;
+    // The audit is owner evidence, not one of the social method/evidence pages below.
+    // Its dedicated checks permit quoted examples of a booking link without permitting
+    // booking links in any of the recommended actions or rewritten posts.
+    if (id === 'sm-audit') return;
     const method = Spec.SOCIAL.methodPages.includes(id);
     r.check(d.source === (method ? 'method' : 'derived'), `${prefix}: source must be "${method ? 'method' : 'derived'}" (the strategy, calendar and tracker are the method; places and posts are derived from the research)`);
     const booking = SocialRules.bookingLinks(d);
@@ -3729,15 +3734,17 @@ class PageDataChecks {
     const { label, quoteIndex, answerKeys: validAnswerKeys, answerTexts, renderedHtml, marketing } = ctx;
     const id = pageMeta.id;
     const prefix = `${label}: ${id}`;
+    const isAudit = id === 'sm-audit';
     const isMarketingArea = pageMeta.area === 'offer' || pageMeta.area === 'copy' || pageMeta.area === 'social' || pageMeta.area === 'email';
 
     if (!r.check(Boolean(d && d.id === id), `${prefix}: data/${id}.js did not register id "${id}"`)) return;
     r.check(this.nonEmpty(d.built) && /^\d{4}-\d{2}-\d{2}$/.test(d.built), `${prefix}: built must be YYYY-MM-DD (found "${d.built}")`);
-    r.check(Spec.VALID_SOURCES.has(d.source), `${prefix}: source must be research | answers | derived | method (found "${d.source}")`);
+    r.check(Spec.VALID_SOURCES.has(d.source), `${prefix}: source must be research | answers | derived | method | audit (found "${d.source}")`);
+    r.check(d.source !== 'audit' || isAudit, `${prefix}: source "audit" is only for sm-audit`);
     r.check(d.source !== 'method' || [...Spec.SOCIAL.methodPages, 'em-overview'].includes(id), `${prefix}: source "method" is only for ${[...Spec.SOCIAL.methodPages, 'em-overview'].join(', ')}`);
 
     const stmt = d.statement;
-    const stmtOk = r.check(Boolean(stmt && typeof stmt === 'object' && this.nonEmpty(stmt.text)), `${prefix}: statement.text must be non-empty`);
+    const stmtOk = isAudit ? false : r.check(Boolean(stmt && typeof stmt === 'object' && this.nonEmpty(stmt.text)), `${prefix}: statement.text must be non-empty`);
     const stmtFlag = stmt && typeof stmt === 'object' ? this.checkFlag(`${prefix}.statement`, stmt.flag) : '';
 
     const ownQuotes = Array.isArray(d.quotes) ? d.quotes : [];
@@ -3758,7 +3765,7 @@ class PageDataChecks {
 
     if (d.source === 'answers') {
       r.check(answerKeys.length >= 1 || stmtFlag === 'unproven', `${prefix}: source "answers" requires >=1 answerKey or statement.flag "unproven"`);
-    } else if (d.source !== 'method') {
+    } else if (d.source !== 'method' && d.source !== 'audit') {
       r.check(ownQuotes.length + pageQuoteRefs.length >= 1 || stmtFlag === 'unproven', `${prefix}: requires quotes.length + quoteRefs.length >= 1 unless statement.flag is "unproven"`);
     }
 
@@ -3769,17 +3776,19 @@ class PageDataChecks {
       });
     }
 
-    // Explore: 1-3 items
-    const explore = d.explore;
-    if (r.check(Array.isArray(explore) && explore.length >= 1 && explore.length <= 3, `${prefix}: explore must have 1 to 3 items (found ${Array.isArray(explore) ? explore.length : 'none'})`)) {
-      explore.forEach((item, i) => {
-        const eLabel = `${prefix}.explore[${i}]`;
-        if (!r.check(Boolean(item && typeof item === 'object' && this.nonEmpty(item.text)), `${eLabel}: text must be non-empty`)) return;
-        const itemRefs = this.checkRefs(eLabel, item.quoteRefs, quoteIndex);
-        this.auditor.audit(eLabel, item.text, {
-          quoteIndex, citedRefs: [...pagePool, ...itemRefs], fallbackSources, checkBannedAndStats: isMarketingArea
+    // Explore: 1-3 items (audit pages have their own sections instead of generic Ideas.)
+    if (!isAudit) {
+      const explore = d.explore;
+      if (r.check(Array.isArray(explore) && explore.length >= 1 && explore.length <= 3, `${prefix}: explore must have 1 to 3 items (found ${Array.isArray(explore) ? explore.length : 'none'})`)) {
+        explore.forEach((item, i) => {
+          const eLabel = `${prefix}.explore[${i}]`;
+          if (!r.check(Boolean(item && typeof item === 'object' && this.nonEmpty(item.text)), `${eLabel}: text must be non-empty`)) return;
+          const itemRefs = this.checkRefs(eLabel, item.quoteRefs, quoteIndex);
+          this.auditor.audit(eLabel, item.text, {
+            quoteIndex, citedRefs: [...pagePool, ...itemRefs], fallbackSources, checkBannedAndStats: isMarketingArea
+          });
         });
-      });
+      }
     }
 
     // Blocks
@@ -3818,19 +3827,21 @@ class PageDataChecks {
     // Rendered page checks (A3)
     if (renderedHtml) {
       r.check(!renderedHtml.includes('Not built yet'), `${prefix}: built page still renders "Not built yet"`);
-      // The Social strategy page (approved Dec 31 2026 mockup) tags its idea "Idea worth testing: not proven yet".
-      const ideas = id === 'sm-strategy' ? 'worth testing: not proven yet' : 'Ideas worth testing';
-      r.check(renderedHtml.includes(ideas), `${prefix}: rendered page must show "${ideas}"`);
-      if (id !== 'sm-strategy') r.check(renderedHtml.includes('Not proven yet.'), `${prefix}: rendered page must label the ideas section "Not proven yet."`);
-      const flat = HtmlUtils.collapse(renderedHtml);
-      const qPos = flat.indexOf(HtmlUtils.collapse(HtmlUtils.escape(pageMeta.question)));
-      const sPos = stmtOk ? flat.indexOf(HtmlUtils.collapse(HtmlUtils.escape(stmt.text))) : -1;
-      const evPos = flat.indexOf('The evidence') !== -1 ? flat.indexOf('The evidence') : flat.indexOf('From your answers');
-      const exPos = flat.indexOf(ideas);
-      if (qPos !== -1 && sPos !== -1 && exPos !== -1) {
-        r.check(qPos < sPos && sPos < exPos, `${prefix}: render order must be question -> statement -> Ideas worth testing`);
-        if (evPos !== -1) {
-          r.check(sPos < evPos && evPos < exPos, `${prefix}: render order must place evidence between statement and Ideas worth testing`);
+      if (!isAudit) {
+        // The Social strategy page (approved Dec 31 2026 mockup) tags its idea "Idea worth testing: not proven yet".
+        const ideas = id === 'sm-strategy' ? 'worth testing: not proven yet' : 'Ideas worth testing';
+        r.check(renderedHtml.includes(ideas), `${prefix}: rendered page must show "${ideas}"`);
+        if (id !== 'sm-strategy') r.check(renderedHtml.includes('Not proven yet.'), `${prefix}: rendered page must label the ideas section "Not proven yet."`);
+        const flat = HtmlUtils.collapse(renderedHtml);
+        const qPos = flat.indexOf(HtmlUtils.collapse(HtmlUtils.escape(pageMeta.question)));
+        const sPos = stmtOk ? flat.indexOf(HtmlUtils.collapse(HtmlUtils.escape(stmt.text))) : -1;
+        const evPos = flat.indexOf('The evidence') !== -1 ? flat.indexOf('The evidence') : flat.indexOf('From your answers');
+        const exPos = flat.indexOf(ideas);
+        if (qPos !== -1 && sPos !== -1 && exPos !== -1) {
+          r.check(qPos < sPos && sPos < exPos, `${prefix}: render order must be question -> statement -> Ideas worth testing`);
+          if (evPos !== -1) {
+            r.check(sPos < evPos && evPos < exPos, `${prefix}: render order must place evidence between statement and Ideas worth testing`);
+          }
         }
       }
       if (id === 'mc-landing') {
@@ -4592,6 +4603,9 @@ class CommitmentChecks {
 
   checkPage(label, id, d, stated) {
     for (const { path, text } of this.strings(d, '', [])) {
+      // A social audit quotes the owner's old post as evidence. It is not a promise
+      // made by this page; keep checking all advice and rewritten copy normally.
+      if (id === 'sm-audit' && /^(?:fixes\[\d+\]\.(?:quote|seen)|posts\[\d+\]\.(?:before|bad(?:\[\d+\])?))$/.test(path)) continue;
       const outside = this.scanner.scan(text).outside;
       const stripped = id === 'mc-landing' && path.startsWith('landing.')
         ? ConfirmMarker.strip(outside).replace(/\[[^\[\]]+\]/g, ' ')
@@ -5124,6 +5138,7 @@ class ExampleSiteChecks {
 
     // Data validation across every present data/<id>.js
     const pages = (ctx.EmpathyMap && ctx.EmpathyMap.pages) || {};
+    if (pages['sm-audit']) new SocialAuditChecks(this.repo, this.report).checkRendered(`${label}: sm-audit`, pages['sm-audit'], renderedById && renderedById.get('sm-audit'));
     const quoteIndex = this.dataChecks.buildQuoteIndex(pages, label);
 
     this.mirrorChecks.run(mapDir, label, pages, quoteIndex);
@@ -5284,10 +5299,199 @@ class SocialHistoryChecks {
   }
 }
 
-/** SOCIAL-MEDIA.md mirrors the sm-* data: all 7 pages present together, every place link and every post (heading and exact text). */
+/** Audit data is owner-supplied evidence only; a missing platform or step cannot carry guessed metrics. */
+class SocialAuditChecks {
+  static SKILL = 'plugin/skills/social-audit/SKILL.md';
+  static STEPS = ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7'];
+  static STATES = ['doing', 'partly', 'not-yet', 'not-checked'];
+  static DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+  constructor(repo, report) { this.repo = repo; this.report = report; }
+
+  validDate(value) {
+    const date = String(value || '');
+    if (!SocialAuditChecks.DATE.test(date)) return false;
+    const parsed = new Date(`${date}T00:00:00.000Z`);
+    return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === date;
+  }
+
+  run() {
+    this.checkSkill();
+    for (const file of this.repo.files('examples').filter((f) => f.endsWith('/data/sm-audit.js'))) this.checkFile(file);
+  }
+
+  checkSkill() {
+    const r = this.report, file = SocialAuditChecks.SKILL;
+    r.check(SkillChecks.EXPECTED.includes('social-audit'), 'SkillChecks.EXPECTED must register /social-audit');
+    if (!r.check(this.repo.exists(file), `${file} must exist`)) return;
+    const text = this.repo.read(file), front = /^---\n([\s\S]*?)\n---\n/.exec(text);
+    r.check(Buffer.byteLength(text, 'utf8') <= 5500, `${file} must be at most 5,500 bytes`);
+    r.check(Boolean(front) && /^name:\s*social-audit\s*$/m.test(front ? front[1] : ''), `${file} must have valid social-audit frontmatter`);
+    r.check(Boolean(front && /description:\s*"[^"]*audit my social media[^"]*check my social accounts[^"]*"/i.test(front[1])), `${file} description must trigger on auditing social media and checking social accounts`);
+    text.split('\n').forEach((line, i) => r.check(!SkillChecks.URL.test(line), `${file}:${i + 1} contains a URL or domain`));
+  }
+
+  loadPage(file) {
+    const box = { window: {}, value: null };
+    const ctx = { window: box.window, EmpathyMap: { page: (data) => { box.value = data; } } };
+    vm.createContext(ctx);
+    try { vm.runInContext(this.repo.read(file), ctx, { filename: file }); }
+    catch (e) { this.report.error(`${file}: data did not load: ${e.message}`); return null; }
+    return box.value || box.window.SA || null;
+  }
+
+  nonEmpty(value) { return typeof value === 'string' && value.trim().length > 0; }
+
+  hasNumberOrScore(value, key = '') {
+    if (/score|count|metric|number/i.test(key)) return true;
+    if (typeof value === 'number') return true;
+    if (typeof value === 'string') return /\d/.test(value);
+    if (Array.isArray(value)) return value.some((item) => this.hasNumberOrScore(item));
+    if (value && typeof value === 'object') return Object.entries(value).some(([k, v]) => k !== 'id' && k !== 'state' && this.hasNumberOrScore(v, k));
+    return false;
+  }
+
+  checkFile(file) {
+    const r = this.report, label = `${file}`, data = this.loadPage(file);
+    if (!r.check(Boolean(data && typeof data === 'object'), `${label}: data/sm-audit.js must register a page object`)) return;
+    r.check(data.id === 'sm-audit', `${label}: id must be "sm-audit"`);
+    r.check(data.source === 'audit', `${label}: source must be "audit"`);
+    const basis = data.basis || {};
+    r.check(Number.isInteger(basis.screenshots) && basis.screenshots >= 0, `${label}: basis.screenshots must be a non-negative count`);
+    r.check(typeof basis.answers === 'boolean', `${label}: basis.answers must say whether answers were provided`);
+    r.check(this.validDate(basis.on) && this.validDate(basis.next), `${label}: basis.on and basis.next must be valid YYYY-MM-DD dates`);
+    if (this.validDate(basis.on) && this.validDate(basis.next)) r.check(basis.next > basis.on, `${label}: basis.next must follow basis.on`);
+    const steps = data.steps;
+    if (r.check(Array.isArray(steps) && steps.length === 7, `${label}: steps must contain exactly seven method steps`)) {
+      const ids = steps.map((step) => step && step.id);
+      r.check(JSON.stringify(ids) === JSON.stringify(SocialAuditChecks.STEPS), `${label}: steps must be S1 through S7 in method order`);
+      steps.forEach((step, i) => {
+        const at = `${label}: steps[${i}]`;
+        if (!r.check(Boolean(step && typeof step === 'object'), `${at} must be an object`)) return;
+        r.check(SocialAuditChecks.STATES.includes(step.state), `${at}.state must be one of ${SocialAuditChecks.STATES.join(', ')}`);
+        if (step.state === 'not-checked') {
+          r.check(!this.nonEmpty(step.saw) && !this.nonEmpty(step.src), `${at}: not-checked steps cannot claim evidence or a source`);
+          r.check(['you', 'unit', 'aim', 'fix'].every((key) => step[key] == null || step[key] === ''), `${at}: not-checked steps must leave counts, units, aim, and fix blank`);
+          r.check(!this.hasNumberOrScore(step), `${at}: not-checked steps cannot carry numbers or scores`);
+        } else if (SocialAuditChecks.STATES.includes(step.state)) {
+          r.check(this.nonEmpty(step.saw) && this.nonEmpty(step.src), `${at}: checked steps need evidence and its source`);
+        }
+      });
+    }
+
+    const fixes = data.fixes;
+    if (r.check(Array.isArray(fixes) && fixes.length <= 3, `${label}: fixes must be an array of at most three ranked items`)) {
+      const pageIds = new Set(Spec.PAGES.map((page) => page.id));
+      fixes.forEach((fix, i) => {
+        const at = `${label}: fixes[${i}]`;
+        if (!r.check(Boolean(fix && typeof fix === 'object'), `${at} must be an object`)) return;
+        r.check(this.nonEmpty(fix.quote) || this.nonEmpty(fix.seen), `${at} needs evidence in quote or seen`);
+        r.check(this.nonEmpty(fix.why), `${at}.why must explain the impact`);
+        r.check(this.nonEmpty(fix.do), `${at}.do must give the exact fix`);
+        r.check(Array.isArray(fix.pages) && fix.pages.length > 0 && fix.pages.every((id) => pageIds.has(id)), `${at}.pages must link to existing page IDs`);
+      });
+    }
+
+    const posts = data.posts;
+    if (r.check(Array.isArray(posts) && posts.length >= 2 && posts.length <= 3, `${label}: posts must contain two or three owner posts`)) {
+      posts.forEach((post, i) => {
+        const at = `${label}: posts[${i}]`;
+        if (!r.check(Boolean(post && typeof post === 'object'), `${at} must be an object`)) return;
+        r.check(this.nonEmpty(post.verdict), `${at}.verdict is required`);
+        r.check(this.nonEmpty(post.after), `${at}.after must contain the rewrite`);
+      });
+    }
+
+    const platforms = data.platforms;
+    if (r.check(Array.isArray(platforms), `${label}: platforms must be an array`)) {
+      platforms.forEach((platform, i) => {
+        const at = `${label}: platforms[${i}]`;
+        if (!r.check(Boolean(platform && typeof platform === 'object' && this.nonEmpty(platform.name)), `${at} needs a platform name`)) return;
+        const checked = this.nonEmpty(platform.saw) || this.nonEmpty(platform.change) || (Array.isArray(platform.shots) && platform.shots.length > 0);
+        if (!checked) {
+          r.check(JSON.stringify(Object.keys(platform).sort()) === JSON.stringify(['name']), `${at}: a platform with no evidence must be name-only (Not checked), without counts or scores`);
+          r.check(!this.hasNumberOrScore(platform), `${at}: a platform with no evidence cannot carry numbers or scores`);
+        }
+      });
+    }
+
+    this.checkEvidenceBookingLinks(label, data);
+    this.checkHistory(label, data);
+  }
+
+  checkEvidenceBookingLinks(label, data) {
+    const fixes = Array.isArray(data.fixes) ? data.fixes.map((fix) => {
+      if (!fix || typeof fix !== 'object') return fix;
+      const { quote, seen, ...action } = fix;
+      return action;
+    }) : data.fixes;
+    const posts = Array.isArray(data.posts) ? data.posts.map((post) => {
+      if (!post || typeof post !== 'object') return post;
+      const { before, bad, ...rewrite } = post;
+      return rewrite;
+    }) : data.posts;
+    const nonEvidence = Object.assign({}, data, { fixes, posts });
+    const links = SocialRules.bookingLinks(nonEvidence);
+    this.report.check(links.length === 0,
+      `${label}: no booking or scheduling links outside owner-evidence fields (found ${links.join(', ')})`);
+  }
+
+  checkHistory(label, data) {
+    const r = this.report, history = data.history == null ? [] : data.history;
+    if (!r.check(Array.isArray(history), `${label}: history must be an array`)) return;
+    history.forEach((run, i) => {
+      const at = `${label}: history[${i}]`;
+      if (!r.check(Boolean(run && typeof run === 'object'), `${at} must be an object`)) return;
+      const dateOk = this.validDate(run.on);
+      r.check(dateOk, `${at}.on must be a valid YYYY-MM-DD date`);
+      const past = run.steps;
+      if (r.check(Boolean(past && typeof past === 'object' && !Array.isArray(past)), `${at}.steps must map S1 through S7 to states`)) {
+        const ids = Object.keys(past);
+        const unknown = ids.filter((id) => !SocialAuditChecks.STEPS.includes(id));
+        const missing = SocialAuditChecks.STEPS.filter((id) => !Object.hasOwn(past, id));
+        unknown.forEach((id) => r.check(false, `${at}.steps has unknown step id "${id}"`));
+        r.check(unknown.length === 0 && missing.length === 0,
+          `${at}.steps must have exactly S1 through S7 (missing [${missing.join(', ')}], unknown [${unknown.join(', ')}])`);
+        for (const id of SocialAuditChecks.STEPS) {
+          if (Object.hasOwn(past, id)) r.check(SocialAuditChecks.STATES.includes(past[id]),
+            `${at}.steps.${id} must be one of ${SocialAuditChecks.STATES.join(', ')}`);
+        }
+      }
+      const before = history[i - 1] || {};
+      if (i > 0 && dateOk && this.validDate(before.on)) r.check(run.on >= before.on, `${at}: history must be oldest-first`);
+    });
+
+    const prior = history[history.length - 1];
+    if (prior && this.validDate(prior.on) && this.validDate(data.basis && data.basis.on)) {
+      r.check(prior.on <= data.basis.on, `${label}: history must be oldest-first and must not follow the current audit date`);
+    }
+  }
+
+  checkRendered(label, data, html) {
+    const history = Array.isArray(data && data.history) ? data.history : [];
+    const last = history[history.length - 1];
+    if (!last || !html) return;
+    const previous = Object.values(last.steps || {}).filter((state) => state === 'doing').length;
+    const current = (data.steps || []).filter((step) => step && step.state === 'doing').length;
+    this.report.check(html.includes('Since your last audit') && html.includes(`${previous} of 7 → ${current} of 7`),
+      `${label}: rendered change since last audit must use the latest history entry and current doing-step count`);
+    const at = html.indexOf('Since your last audit');
+    const start = html.lastIndexOf('<section', at), end = html.indexOf('</section>', at);
+    const section = start >= 0 && end > at ? html.slice(start, end) : '';
+    const currentById = new Map((data.steps || []).map((step) => [step.id, step.state]));
+    for (const [id, before] of Object.entries(last.steps || {})) {
+      const after = currentById.get(id);
+      if (before === 'not-checked' || after === before || !SocialAuditChecks.STATES.includes(after)) continue;
+      const index = SocialAuditChecks.STEPS.indexOf(id), title = Spec.SOCIAL.plan[index] && Spec.SOCIAL.plan[index][1];
+      this.report.check(Boolean(title) && section.includes(title), `${label}: since-last-audit section must identify changed step ${id}`);
+    }
+  }
+}
+
+/** SOCIAL-MEDIA.md mirrors the social method/evidence pages: every place link and every post (heading and exact text). */
 ExampleSiteChecks.prototype.checkSocialMirror = function (siteRel, mapDir, label, pages) {
   const r = this.report;
-  const social = Spec.pagesInArea('social');
+  const social = Spec.pagesInArea('social').filter((page) => page.id !== 'sm-audit');
   if (!social.some((p) => this.repo.exists(join(siteRel, p.dataFile)))) return;
   for (const p of social) r.check(this.repo.exists(join(siteRel, p.dataFile)), `${label}: has Social Media pages so ${p.dataFile} is required`);
   const md = this.mirrorChecks.read(mapDir, 'SOCIAL-MEDIA.md');
@@ -5307,6 +5511,7 @@ class Validator {
   run() {
     new ManifestChecks(this.repo, this.report).run();
     new SkillChecks(this.repo, this.report).run();
+    new SocialAuditChecks(this.repo, this.report).run();
     new LegacyCommandChecks(this.repo, this.report).run();
     new PluginFileChecks(this.repo, this.report).run();
     new PackRoundTripChecks(this.repo, this.report).run();
