@@ -1,6 +1,39 @@
 # Changelog archive
 
-Notes for 0.6.5 and earlier moved out of `plugin/CHANGELOG.md` in 0.4.2, 0.6.0, 0.6.1, 0.6.4 and 0.7.0 to keep the plugin folder under its 500 KiB limit. Newer releases are in `plugin/CHANGELOG.md`.
+Notes for 0.10.1 and earlier moved out of `plugin/CHANGELOG.md` in 0.4.2, 0.6.0, 0.6.1, 0.6.4, 0.7.0 and 0.11.0 to keep the plugin folder under its 500 KiB limit. Newer releases are in `plugin/CHANGELOG.md`.
+
+## 0.10.1 — 2026-12-31
+
+- **Sharp home headline.** The home insight is one plain buyer claim, 14 words max; the validator fails lists, parentheses and priority counts.
+
+## 0.10.0 — 2026-12-30
+
+- **Research site redesign.** The skills generate the focus report from verified research, a three-phase implementation plan from the generated marketing kit, and a research-grounded customer practice card. The validator checks cited quotes, page links, copy-line provenance, and existing no-invented-promise rules; `/practice-customer` can reuse the saved persona.
+
+## 0.9.1 — 2026-12-30
+
+- **Prospecting tracker.** The tracker page notice now also links to the free Praxeic Social Media Tracker in Google Sheets ("Get the Google Sheets tracker: Make your own copy"), for owners who prefer a spreadsheet.
+
+## 0.9.0 — 2026-12-30
+
+- **Research homepage.** Show the client's business name followed by “Audience” in the overview heading and browser tab title; keep the audience description as the subtitle.
+- **Special research requests.** Focused channel, topic, and purpose research reuses the existing empathy map method and generic page renderer, with an optional data-driven registry, namespaced pages, grouped navigation, and an evidence-linked takeaway page.
+- **Research site.** Added optional registry loading with legacy-site fallback, responsive horizontal top navigation, empty-evidence honesty, and safe request labels and slugs.
+- **Routing and safeguards.** `/marketing` and `/marketing-copy` route focused research requests to `/marketing-research`; every tool-running skill states the install-with-consent rule.
+
+## 0.8.0 — 2026-12-30
+
+- **Email area.** Added a method overview, five-email drip sequence, and six broadcast types, with quote-backed copy rules, placeholders, a Markdown mirror, and validation. The welcome sequence now lives in the drip.
+- **Marketing Copy.** Removed the welcome-email page; EMAIL now owns drip and broadcast content.
+- **Local site.** Replaced the Email placeholders with three data-backed pages and grouped navigation.
+
+## 0.7.0 — 2026-12-29
+
+- **Marketing toolkit commands.** `/marketing` is the general starting point and router; it keeps building the Offer, Marketing Copy, Social Media, and standalone sales page, and routes research, copy, and practice to the best-fit skill.
+- Renamed: `/empathy-map` -> `/marketing-research`, `/empathy-map-ask` -> `/marketing-copy`; practice modes are now `/practice-customer`, `/practice-cold-call`, `/practice-sales-call` with `/practice` as router.
+- `/marketing-copy` writes or checks ads, emails, headlines, posts, page sections, and other marketing copy against saved research, with cited evidence and no invented promises.
+
+Older release notes (0.6.5 and earlier): `docs/CHANGELOG-ARCHIVE.md` in the repository.
 
 ## 0.6.5 — 2026-12-29
 
