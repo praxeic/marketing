@@ -127,7 +127,7 @@
   class HomeView extends PlanView {
     static full = true;
     static wide = true;
-    static LIB = { research: 'Who your customers are, what stops them, and what your competitors say.', general: 'Mission, story, elevator pitch and call to action, ready to copy.', social: 'Where to post, the posts, DM scripts, calendar and tracker.', website: 'Your sales page, your offer and your business details.', email: 'Your welcome emails, drip sequence and broadcasts.', ads: 'Story ads that move people from cold to ready to buy.', funnel: 'How every piece connects, from first post to booked call.' };
+    static LIB = { research: 'Who your customers are, what stops them, and what your competitors say.', general: 'Mission, story, elevator pitch and call to action, ready to copy.', social: 'Where to post, the posts, DM scripts, calendar and tracker.', gcopy: 'Your offer and your sales page copy.', website: 'Your whole website, planned page by page.', ads: 'Story ads that move people from cold to ready to buy.', funnel: 'How every piece connects, from first post to booked call.' };
     title() { return `Your marketing plan · ${this.biz('name')}`; }
     render() {
       const s = this.stats(), th = (this.report && this.report.thesis) || {}, [h1, ...rest] = String((this.store.overviewData.areas || {}).bj || '').split(/;\s*/);
