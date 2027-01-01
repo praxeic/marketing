@@ -59,6 +59,8 @@ Menu order: PLAN (`implementation-report`, `implementation-plan`, `daily`); RESE
 | `mc-story-ads` | `copy-story-ads.html` | `data/mc-story-ads.js` |
 | `funnel-placeholder` | `funnel.html` | — |
 
+`sm-audit.js`: `{id,built,source,basis:{screenshots,answers,on,next},gap,blind,steps:[{id,state,you,unit,aim,fix,saw,src}],reply:{you,ok},fixes:[{title,steps,quote|seen,shot:{n,label,box},why,do,pages}],posts:[{verdict,platform,on,shot,before,bad,after,words,ref,where}],platforms:[{name,saw,change,shots}],order,answers:[[question,answer]],history:[{on,steps:{S1..S7}}]}`; each non-empty `posts[].words` phrase is verbatim in its buyer/prospect quote `ref`.
+
 Build ownership: `/marketing-research` writes `av-01`, `bj-*`, `ca-*`; `/marketing` writes `implementation-plan`, `daily`, `practice-customer`, `mc-*`, `sm-*`, `of-*`, `em-*`. Both commands write owner interview, overview, `implementation-report`, and Business data. The Email overview is method-only; drip/broadcast are derived; `email.md` defines shape/voice. Social shapes are in `../marketing/social.md`; `sm-strategy` steps may add optional `key` and `unit`.
 
 No separate All quotes page. Each shell loads only `assets/site.js`, which adds `map.js`, `marketing.js`, `owner.js`, `business.js`, optional `requests.js`, then registered page data before rendering. No registry means no special areas. Older shells that list files still work; `site.js` adds only missing scripts.
@@ -410,7 +412,7 @@ Example list item:
 
 ### Competitive Analysis (`ca-01` to `ca-08`)
 
-Every `ca-*` own quote and external link must record both a public `url` and a `date` (`YYYY-MM-DD`).
+Every `ca-*` own quote and external link must record both a public `url` and a `date` (`YYYY-MM-DD`); use the publication/ad-start date when shown, else the access date; never guess a day.
 
 - **`ca-01`**: `cards` block with heading `"Competitors"`, one card per real competitor (at least 2), each with at least 1 link (their site), `body` explaining how they answer the Buyer's Journey questions (what they think the audience thinks, feels, and wants).
 - **`ca-02`**: `table` block with columns `["Competitor", "Stage", "What they post", "Source"]`.

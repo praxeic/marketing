@@ -29,6 +29,8 @@ No account, no sign-in, no server, no tracking. Everything stays in your project
 | **EMAIL** (3 pages) | `/marketing` | Email overview, five-email Problem Aware to Offer Aware drip sequence (the welcome sequence is folded in), and six broadcast types: value, story, myth-buster, case-study, offer, and re-engagement. `EMAIL.md` mirrors all copy. |
 | **SOCIAL MEDIA** (7 pages) | `/marketing` | A done-for-you plan to book appointments from organic social: the strategy, verified places to post with their self-promotion rules, booster and value group posts, personal-profile solution, results and offer posts, DM and pre-call scripts, a posting calendar linked to each post, and a printable prospecting tracker that shows whether appointments come from group or profile posts. Run `/marketing` again for more posts or next month's calendar: new posts and dates are added and History keeps every past month with what was posted, skipped or scheduled. |
 
+**Social audit:** `/social-audit` checks your own social accounts from screenshots and answers, shows evidence-backed gaps, rewrites posts, and updates the strategy plan.
+
 ## Install
 
 ### Claude Code

@@ -22,7 +22,7 @@ codex plugin add praxeic-marketing@praxeic
 
 ## Commands
 
-Commands: `/marketing`, `/marketing-research`, `/marketing-copy`, `/practice`, `/practice-customer`, `/practice-cold-call`, and `/practice-sales-call`.
+Commands: `/marketing`, `/marketing-research`, `/marketing-copy`, `/social-audit`, `/practice`, `/practice-customer`, `/practice-cold-call`, and `/practice-sales-call`.
 
 ## License
 
