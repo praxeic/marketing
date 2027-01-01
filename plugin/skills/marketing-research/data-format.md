@@ -222,7 +222,7 @@ EmpathyMap.page({ "id": "wb-audit", "built": "YYYY-MM-DD", "source": "audit",
 EmpathyMap.page({ "id": "wb-implement", "built": "YYYY-MM-DD", "steps": [{ "id": "guarantee", "t": "Pick one guarantee you can honor", "do": "Exact action and where" }] });
 ```
 
-One step per check not `doing`, in order; `id` is the check id.
+One step per check not `doing`, biggest fixes first; `id` is the check id.
 
 ### Practice pages (pr-*)
 

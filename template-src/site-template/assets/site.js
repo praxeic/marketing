@@ -2254,7 +2254,8 @@ ${this.bodyFlow(data)}
     }
 
     mount() {
-      const pageId = this.doc.body.getAttribute('data-page') || 'overview';
+      let pageId = this.doc.body.getAttribute('data-page') || 'overview';
+      if (pageId === 'website-homepage') pageId = 'wb-home'; // 0.11 shell
       const app = this.doc.getElementById('app');
       app.innerHTML = this.render(pageId);
       this.doc.title = this.layout.title(pageId);

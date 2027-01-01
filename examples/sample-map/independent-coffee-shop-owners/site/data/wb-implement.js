@@ -88,6 +88,11 @@ EmpathyMap.page({
       "do": "Answer the origin story questions from your plan and publish it in that order."
     },
     {
+      "id": "team",
+      "t": "Tell us who's on your team",
+      "do": "Send a photo or two of the page where your people would go, or say it's just you. Then we can check real names, faces and roles."
+    },
+    {
       "id": "badges",
       "t": "Add real authority badges",
       "do": "List only real ones you hold, such as a bookkeeping certification or a coffee association membership."

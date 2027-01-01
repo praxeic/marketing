@@ -3,7 +3,7 @@ EmpathyMap.page({
   "built": "2026-12-27",
   "source": "derived",
   "statement": {
-    "text": "Every Monday, Weekly Shop Check sends an independent coffee shop owner one plain note, built read-only from the POS and payroll they already use, saying whether last week paid them and what to watch, so they stop finding out months too late.",
+    "text": "Every Monday, Weekly Shop Check sends a coffee shop owner one plain note that says whether last week paid them and what to watch. It's built read-only from the POS and payroll they already use, so they stop finding out months too late.",
     "flag": "inference"
   },
   "quotes": [],
