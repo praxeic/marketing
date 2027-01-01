@@ -1,330 +1,68 @@
 # Site template: page shells
 
-This file holds the page shells of the local seven-area website, packed as text. The unpacker writes them into the user's `site/` folder. Every shell loads the shared assets and the data files; a page whose data file is not written yet shows "Not built yet".
-
-Each `File:` line names a path relative to the unpack folder; the fenced block under it is that file's exact content. Write every block verbatim with the unpacker in `../SKILL.md` ("Unpack the template and tools"); never edit, reformat, summarize or retype it. Without Node or Python, write each file with your file-write tool using the block content exactly, ending with one newline. Generated from the repo's template sources; do not edit by hand.
-
-File: avatar.html
-
-````
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Customer avatar</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="av-01"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
-````
-
-File: bj-01-audience.html
-
-````
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Audience profile</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="bj-01"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
-````
-
-File: bj-02-surface-desire.html
-
-````
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Surface desire</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="bj-02"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
-````
-
-File: bj-03-who-they-become.html
-
-````
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Who they want to become</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="bj-03"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
-````
-
-File: bj-04-transformation.html
-
-````
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>The transformation</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="bj-04"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
-````
-
-File: bj-05-obstacle.html
-
-````
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>The obstacle</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="bj-05"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
-````
-
-File: bj-06-stuck.html
-
-````
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>How it feels, how long</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="bj-06"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
-````
-
-File: bj-07-urgency.html
-
-````
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Why now</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="bj-07"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
-````
-
-File: bj-08-cost-of-inaction.html
-
-````
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Cost of inaction</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="bj-08"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
-````
-
-File: bj-09-spend.html
-
-````
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>What they spend on now</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="bj-09"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
-````
-
-File: bj-10-loves.html
-
-````
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>What they love</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="bj-10"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
-````
-
-File: bj-11-hates.html
-
-````
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>What they hate</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="bj-11"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
-````
-
-File: bj-12-market-gap.html
-
-````
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Market gap</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="bj-12"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
-````
-
-File: bj-13-actually-want.html
-
-````
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>What they actually want</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="bj-13"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
-````
-
-File: bj-14-usp.html
-
-````
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Our USP</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="bj-14"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
-````
-
-File: broadcast-emails.html
-
-````
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Broadcasts</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="em-broadcasts"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
-````
-
-File: business.html
-
-````
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Business details</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="business"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
-````
-
-File: ca-01-competitors.html
-
-````
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Competitors</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="ca-01"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
-````
-
-File: ca-02-social.html
-
-````
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Social by stage</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="ca-02"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
-````
-
-File: ca-03-hooks.html
-
-````
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Hooks and angles</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="ca-03"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
-````
-
-File: ca-04-ad-words.html
-
-````
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ad words by stage</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="ca-04"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
-````
-
-File: ca-05-offers.html
-
-````
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Their offers</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="ca-05"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
-````
-
-File: ca-06-funnels.html
-
-````
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Funnels mapped</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="ca-06"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
-````
-
-File: ca-07-media.html
-
-````
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Scroll-stopping media</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="ca-07"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
-````
-
-File: ca-08-channels.html
-
-````
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Distribution channels</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="ca-08"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
-````
-
-File: copy-cta.html
-
-````
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Call to action</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="mc-cta"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
-````
-
-File: copy-journey.html
-
-````
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Buyer's journey messaging</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="mc-journey"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
-````
-
-File: copy-landing.html
-
-````
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sales page</title>
-  <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="assets/site.css">
-</head>
-<body data-page="mc-landing">
-  <div id="app"><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div>
-  <script src="assets/site.js"></script>
-</body>
-</html>
-````
-
-File: copy-mission.html
-
-````
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Mission statement</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="mc-mission"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
-````
-
-File: copy-pitch.html
-
-````
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Elevator pitch</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="mc-pitch"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
-````
-
-File: copy-posts.html
-
-````
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>A week of posts</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="mc-posts"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
-````
-
-File: copy-story-ads.html
-
-````
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Story ads funnel</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="mc-story-ads"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
-````
-
-File: copy-story.html
-
-````
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Marketing story</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="mc-story"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
-````
-
-File: daily.html
-
-````
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Daily marketing</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"><link rel=stylesheet href="assets/plan.css"></head><body data-page="daily"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script><script src="assets/plan.js"></script></body></html>
-````
-
-File: drip-emails.html
-
-````
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Drip sequence</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="em-drip"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
-````
-
-File: email-overview.html
-
-````
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Email overview</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="em-overview"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
-````
-
-File: funnel.html
-
-````
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Funnel</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="funnel-placeholder"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
-````
-
-File: homepage.html
-
-````
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Homepage</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="website-homepage"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
-````
-
-File: implementation-plan.html
-
-````
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Implementation plan</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"><link rel=stylesheet href="assets/plan.css"></head><body data-page="implementation-plan"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script><script src="assets/plan.js"></script></body></html>
-````
-
-File: implementation-report.html
-
-````
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Your focus report</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"><link rel=stylesheet href="assets/plan.css"></head><body data-page="implementation-report"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script><script src="assets/plan.js"></script></body></html>
-````
-
-File: index.html
-
-````
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Your marketing plan</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"><link rel=stylesheet href="assets/plan.css"></head><body data-page="overview"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script><script src="assets/plan.js"></script></body></html>
-````
-
-File: offer-01-statement.html
-
-````
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Core offer</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="of-01"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
-````
-
-File: offer-02-building-blocks.html
-
-````
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Headlines and benefits</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="of-02"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
-````
-
-File: offer-03-offer-drop.html
-
-````
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Offer drop</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="of-03"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
-````
-
-File: social-calendar.html
-
-````
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Posting calendar</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="sm-calendar"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
-````
-
-File: social-group-posts.html
-
-````
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Group posts</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="sm-group-posts"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
-````
-
-File: social-places.html
-
-````
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Where to post</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="sm-places"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
-````
-
-File: social-profile-posts.html
-
-````
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Profile posts</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="sm-profile-posts"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
-````
-
-File: social-scripts.html
-
-````
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DM and pre-call scripts</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="sm-scripts"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
-````
-
-File: social-strategy.html
-
-````
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Social strategy</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"><link rel=stylesheet href="assets/plan.css"></head><body data-page="sm-strategy"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
-````
-
-File: social-tracker.html
-
-````
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Prospecting tracker</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="sm-tracker"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
-````
-
-File: website.html
-
-````
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Website</title><link rel=icon href="data:,"><link rel=stylesheet href="assets/site.css"></head><body data-page="website-overview"><div id=app><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div><script src="assets/site.js"></script></body></html>
-````
+Expand one page for each manifest row. Fields are `file | page id | title | stylesheets | extra scripts | layout`; asset names are relative to `assets/`, and `-` means none.
+Replace `TITLE` and `PAGE_ID` from the row. Build `STYLESHEETS` as one `<link>` per listed stylesheet, joined by `LINE` + `INDENT`; build `EXTRA_SCRIPTS` as one `<script>` per listed script, prefixed by `LINE` + `INDENT`. Compact uses no `LINE`, `INDENT`, or `Q`, and no space after the viewport comma; pretty uses LF, two spaces, double quotes (`Q`), and a space after the comma. Keep asset order and end each page with one newline.
+
+Shell:
+
+```html
+<!doctype html>{{LINE}}<html lang={{Q}}en{{Q}}>{{LINE}}<head>{{LINE}}{{INDENT}}<meta charset={{Q}}utf-8{{Q}}>{{LINE}}{{INDENT}}<meta name={{Q}}viewport{{Q}} content="width=device-width,{{SPACE}}initial-scale=1">{{LINE}}{{INDENT}}<title>{{TITLE}}</title>{{LINE}}{{INDENT}}<link rel={{Q}}icon{{Q}} href="data:,">{{LINE}}{{INDENT}}{{STYLESHEETS}}{{LINE}}</head>{{LINE}}<body data-page="{{PAGE_ID}}">{{LINE}}{{INDENT}}<div id={{Q}}app{{Q}}><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div>{{LINE}}{{INDENT}}<script src="assets/site.js"></script>{{EXTRA_SCRIPTS}}{{LINE}}</body>{{LINE}}</html>
+```
+
+Manifest:
+
+```text
+avatar.html | av-01 | Customer avatar | site.css | - | compact
+bj-01-audience.html | bj-01 | Audience profile | site.css | - | compact
+bj-02-surface-desire.html | bj-02 | Surface desire | site.css | - | compact
+bj-03-who-they-become.html | bj-03 | Who they want to become | site.css | - | compact
+bj-04-transformation.html | bj-04 | The transformation | site.css | - | compact
+bj-05-obstacle.html | bj-05 | The obstacle | site.css | - | compact
+bj-06-stuck.html | bj-06 | How it feels, how long | site.css | - | compact
+bj-07-urgency.html | bj-07 | Why now | site.css | - | compact
+bj-08-cost-of-inaction.html | bj-08 | Cost of inaction | site.css | - | compact
+bj-09-spend.html | bj-09 | What they spend on now | site.css | - | compact
+bj-10-loves.html | bj-10 | What they love | site.css | - | compact
+bj-11-hates.html | bj-11 | What they hate | site.css | - | compact
+bj-12-market-gap.html | bj-12 | Market gap | site.css | - | compact
+bj-13-actually-want.html | bj-13 | What they actually want | site.css | - | compact
+bj-14-usp.html | bj-14 | Our USP | site.css | - | compact
+broadcast-emails.html | em-broadcasts | Broadcasts | site.css | - | compact
+business.html | business | Business details | site.css | - | compact
+ca-01-competitors.html | ca-01 | Competitors | site.css | - | compact
+ca-02-social.html | ca-02 | Social by stage | site.css | - | compact
+ca-03-hooks.html | ca-03 | Hooks and angles | site.css | - | compact
+ca-04-ad-words.html | ca-04 | Ad words by stage | site.css | - | compact
+ca-05-offers.html | ca-05 | Their offers | site.css | - | compact
+ca-06-funnels.html | ca-06 | Funnels mapped | site.css | - | compact
+ca-07-media.html | ca-07 | Scroll-stopping media | site.css | - | compact
+ca-08-channels.html | ca-08 | Distribution channels | site.css | - | compact
+copy-cta.html | mc-cta | Call to action | site.css | - | compact
+copy-journey.html | mc-journey | Buyer's journey messaging | site.css | - | compact
+copy-landing.html | mc-landing | Sales page | site.css | - | pretty
+copy-mission.html | mc-mission | Mission statement | site.css | - | compact
+copy-pitch.html | mc-pitch | Elevator pitch | site.css | - | compact
+copy-posts.html | mc-posts | A week of posts | site.css | - | compact
+copy-story-ads.html | mc-story-ads | Story ads funnel | site.css | - | compact
+copy-story.html | mc-story | Marketing story | site.css | - | compact
+daily.html | daily | Daily marketing | site.css+plan.css | plan.js | compact
+drip-emails.html | em-drip | Drip sequence | site.css | - | compact
+email-overview.html | em-overview | Email overview | site.css | - | compact
+funnel.html | funnel-placeholder | Funnel | site.css | - | compact
+homepage.html | website-homepage | Homepage | site.css | - | compact
+implementation-plan.html | implementation-plan | Implementation plan | site.css+plan.css | plan.js | compact
+implementation-report.html | implementation-report | Your focus report | site.css+plan.css | plan.js | compact
+index.html | overview | Your marketing plan | site.css+plan.css | plan.js | compact
+offer-01-statement.html | of-01 | Core offer | site.css | - | compact
+offer-02-building-blocks.html | of-02 | Headlines and benefits | site.css | - | compact
+offer-03-offer-drop.html | of-03 | Offer drop | site.css | - | compact
+social-audit.html | sm-audit | Social audit | site.css+plan.css | - | compact
+social-calendar.html | sm-calendar | Posting calendar | site.css | - | compact
+social-group-posts.html | sm-group-posts | Group posts | site.css | - | compact
+social-places.html | sm-places | Where to post | site.css | - | compact
+social-profile-posts.html | sm-profile-posts | Profile posts | site.css | - | compact
+social-scripts.html | sm-scripts | DM and pre-call scripts | site.css | - | compact
+social-strategy.html | sm-strategy | Social strategy | site.css+plan.css | - | compact
+social-tracker.html | sm-tracker | Prospecting tracker | site.css | - | compact
+website.html | website-overview | Website | site.css | - | compact
+```

@@ -59,6 +59,8 @@ Menu order: PLAN (`implementation-report`, `implementation-plan`, `daily`); RESE
 | `mc-story-ads` | `copy-story-ads.html` | `data/mc-story-ads.js` |
 | `funnel-placeholder` | `funnel.html` | — |
 
+`sm-audit.js`: `{id,built,source,basis:{screenshots,answers,on,next},gap,blind,steps:[{id,state,you,unit,aim,fix,saw,src}],reply:{you,ok},fixes:[{title,steps,quote|seen,shot:{n,label,box},why,do,pages}],posts:[{verdict,platform,on,shot,before,bad,after,words,ref,where}],platforms:[{name,saw,change,shots}],order,answers:[[question,answer]],history:[{on,steps:{S1..S7}}]}` (the page ignores `business`); each non-empty `posts[].words` phrase is verbatim in its buyer/prospect quote `ref`.
+
 Build ownership: `/marketing-research` writes `av-01`, `bj-*`, `ca-*`; `/marketing` writes `implementation-plan`, `daily`, `practice-customer`, `mc-*`, `sm-*`, `of-*`, `em-*`. Both commands write owner interview, overview, `implementation-report`, and Business data. The Email overview is method-only; drip/broadcast are derived; `email.md` defines shape/voice. Social shapes are in `../marketing/social.md`; `sm-strategy` steps may add optional `key` and `unit`.
 
 No separate All quotes page. Each shell loads only `assets/site.js`, which adds `map.js`, `marketing.js`, `owner.js`, `business.js`, optional `requests.js`, then registered page data before rendering. No registry means no special areas. Older shells that list files still work; `site.js` adds only missing scripts.
@@ -158,7 +160,7 @@ EmpathyMap.marketing({
 
 ### `data/business.js`
 
-The owner's business facts: `EmpathyMap.business({ ... })` with the 21 fields `name`, `website`, `phone`, `email`, `contact`, `address`, `city`, `serviceArea`, `hours`, `license`, `ownerName`, `ownerTitle`, `offerName`, `offerPrice`, `guarantee`, `cta`, `landingUrl`, `bookingUrl`, `social` (`[{ "label", "url" }]`), `logo`, `photo`, plus `skipped`, `asked`, `updated` and an optional `note`. Exact shape, the one batch question and the `BUSINESS.md` mirror are in `owner-interview.md`. Values are plain text in the owner's words with no `[placeholder]`; links are `http(s)`; `logo` and `photo` are local paths inside the site folder. They are the owner's statements, never evidence. With a `name` saved, `landing.html` is built ready to use (no bracket placeholders), and every Marketing Copy page shows the details it uses, linked to `business.html`.
+The owner's business facts: `EmpathyMap.business({ ... })` with the 21 fields `name`, `website`, `phone`, `email`, `contact`, `address`, `city`, `serviceArea`, `hours`, `license`, `ownerName`, `ownerTitle`, `offerName`, `offerPrice`, `guarantee`, `cta`, `landingUrl`, `bookingUrl`, `social` (`[{ "label", "url" }]`), `logo`, `photo`, plus `skipped`, `asked`, `updated` and optional `note`. Every field is a string except `social`, a `{ "label", "url" }` array. `owner-interview.md` owns the one-batch questions and `BUSINESS.md` mirror. Values are the owner's plain-text statements, never evidence or `[placeholder]`; links are `http(s)` and `logo`/`photo` paths are local to the site. With `name` saved, `landing.html` has no bracket placeholders, and Marketing Copy pages show the used details linked to `business.html`.
 
 ### `data/owner.js`
 
@@ -410,7 +412,7 @@ Example list item:
 
 ### Competitive Analysis (`ca-01` to `ca-08`)
 
-Every `ca-*` own quote and external link must record both a public `url` and a `date` (`YYYY-MM-DD`).
+Every `ca-*` own quote and external link must record both a public `url` and a `date` (`YYYY-MM-DD`); use the publication/ad-start date when shown, else the access date; never guess a day.
 
 - **`ca-01`**: `cards` block with heading `"Competitors"`, one card per real competitor (at least 2), each with at least 1 link (their site), `body` explaining how they answer the Buyer's Journey questions (what they think the audience thinks, feels, and wants).
 - **`ca-02`**: `table` block with columns `["Competitor", "Stage", "What they post", "Source"]`.

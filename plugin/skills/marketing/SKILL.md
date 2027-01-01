@@ -12,6 +12,7 @@ You turn a business's saved empathy map into Offer and Marketing Copy content fo
 `/marketing` is the entry point. Route in one line, then read and follow the linked `SKILL.md`:
 - Customer research or a named-purpose research request → `/marketing-research` (`../marketing-research/SKILL.md`).
 - Customer questions, one-off copy, or copy check → `/marketing-copy` (`../marketing-copy/SKILL.md`).
+- Owner wants their own social accounts checked against the 7-step method → `/social-audit` (`../social-audit/SKILL.md`).
 - Rehearsal → `/practice`, `/practice-customer`, `/practice-cold-call`, or `/practice-sales-call` and their adjacent `SKILL.md` files.
 
 Before deliverables, read this skill's `method.md` (structures, slot-source map, standalone fallback) and `../marketing-research/data-format.md` (data envelope/block shapes). Use the research skill's unpacker for template/tools; never retype them. If opening web pages, follow `../marketing-research/browser-fallback.md` for blocked/wrong content. Never install software/packages on the user's computer without asking and getting yes; if unavailable, explain and continue without it if declined.
@@ -24,12 +25,12 @@ Inspect `empathy-map/*/`. Parse-check every existing `site/data/*.js` (`node --c
 - **Social refresh first:** if `sm-*.js` exists and the request is more posts or a new/updated calendar, do the parse check and Step 3b, then only follow `social.md`'s refresh path. No interview/research/other deliverable unless asked.
 - **Owner interview saved, no research:** resume the next unanswered question if unfinished, then Step 2.
 - **Retired 10-question folder:** `marketing.js` has `source: "answers"` and no real map. Reuse answers as owner interview, follow `owner-interview.md`'s legacy conversion, then Step 2. Keep existing `of-*`, `mc-*`, `landing.html`; build only missing deliverables afterward in map mode.
-- **Real map:** `map.js` plus real quotes in `bj-01.js`..`bj-14.js` (optional `ca-*`). If multiple maps, ask which before edits. For a v0.2 folder (`00.js`..`09.js`, no `bj-01.js`), offer `/marketing-research` conversion, preserving old files in `site/_v0.2/`. If `owner.js` is missing, offer the interview once; continue either way, then Step 3.
+- **Real map:** `map.js` plus real quotes in `bj-01.js`..`bj-14.js` (optional `ca-*`). If multiple maps, ask which before edits. For v0.2 (`00.js`..`09.js`, no `bj-01.js`), offer `/marketing-research` migration and follow its preservation rules. If `owner.js` is missing, offer the interview once; continue either way, then Step 3.
 - **No map or saved interview:** Step 2.
 
 ## Step 2: No map yet: interview the owner, then research
 
-No quick mode. Follow `../marketing-research/owner-interview.md` exactly: use its opening, ask seven questions one per message, and save each answer to `site/data/owner.js` and `OWNER.md`. Then run `/marketing-research` fully (Buyer’s Journey, avatar, Competitive Analysis, three perspectives). Use the owner's offer answer for `data/marketing.js` `offer` and question 4's business name for `business`; start `site/data/business.js` from interview answers. Continue in map mode at Step 3.
+No quick mode. Follow `../marketing-research/owner-interview.md`, then complete `/marketing-research`; seed `marketing.js` and `business.js` from those answers per `data-format.md`, then continue at Step 3.
 
 ## Step 3: Map-found path
 
@@ -37,7 +38,7 @@ Work inside `empathy-map/<slug>/` and `empathy-map/<slug>/site/`.
 
 ### 3a. Check existing files before writing anything
 
-Apply Step 1's parse check to every existing `site/data/*.js`. Corrupt research data stops this map; corrupt offer/copy/email stays untouched and is reported. For partial maps, proceed with available pages, note missing research pages in affected data, and never invent facts/quotes.
+For partial maps, note missing research in affected data; never invent facts or quotes. Apply Step 1's corrupt-file rules.
 
 ### 3b. Refresh template assets and copy missing shells only
 
@@ -45,7 +46,7 @@ Use the unpacker in `../marketing-research/SKILL.md` (`tools`, then `site --asse
 
 ### 3c. Business details, once, before any copy
 
-Follow "The business details" in `../marketing-research/owner-interview.md`. If `business.js` is missing, initialize it from owner interview (name, web addresses, offer). If `asked` is empty, ask one short batch only for still-missing fields, save replies (skips as `""` in `skipped`), set `asked`, and regenerate `BUSINESS.md`; never re-ask answered fields. Report corrupt `business.js` untouched and write copy as if absent. If details change after `landing.html` exists, offer one rebuild; back up `landing.html.bak` before `--force`.
+Before writing copy, follow "The business details" in `../marketing-research/owner-interview.md`: initialize from the interview, batch-ask only missing fields once, and never re-ask or guess. Report a corrupt `business.js` untouched and write copy as if it were absent. If details change after `landing.html` exists, offer a rebuild only after backing it up to `landing.html.bak`.
 
 ### 3d. Never-overwrite logic (idempotent on repeat runs)
 
@@ -57,13 +58,9 @@ Follow "The business details" in `../marketing-research/owner-interview.md`. If 
 
 ## Step 4: Build OFFER, MARKETING COPY, EMAIL, SOCIAL MEDIA, mirrors, and `landing.html`
 
-`method.md` is the canonical copy method and mirror contract; `../marketing-research/data-format.md` owns the data envelopes and field contract. Read `email.md` and `social.md` for their area-specific rules; build Offer before Marketing Copy, then Email and Social.
+`method.md` owns Copy/mirrors; `../marketing-research/data-format.md` owns IDs, envelopes, and fields; `email.md`/`social.md` own area rules. Build Offer → Copy → Email → Social. Fill all text, serialize with `JSON.stringify`/`json.dumps`, and syntax-check new `.js`. Add no plugin promotion, pricing, upsells, tracking parameters, or extra links to data, mirrors, or pages.
 
-### Shared copy and evidence rules
-
-Use `method.md`/`data-format.md` for quote refs, verbatim buyer evidence, flags, owner-confirmation markers, and exact page content. Map-mode emails cite resolved buyer/prospect quotes. Never leave text empty. Serialize data with `JSON.stringify`/`json.dumps`, then `node --check` each written `.js`. Add no promo, pricing, upsells, tracking parameters, or extra links to data, mirrors, or pages.
-
-With `business.js`, use only owner-provided details: non-email CTAs may use supplied booking/landing links; email asks for a reply or uses supplied `landingUrl`/`website`, never `bookingUrl`; social has no booking links. Use phone/email for contact, `license` for qualifications, and `offerName`/`offerPrice`/`guarantee` only when stated. `landing.html` has no bracket placeholders: fill only supplied facts, omit unsupported claims/assets, and write around gaps. Without prices, `elsewhere`, `elsewhereTotal`, and `yourPrice` are `""`; without real urgency use `urgency: null`; without an owner guarantee leave `guarantee.paragraphs` empty. Landing CTAs use booking page or, absent one, landing page; include supplied phone/email/hours/area and owner photo/logo only when their paths exist. Owner details are statements, never research evidence.
+Use only saved owner facts (`license` for qualifications; `offerName`, price, guarantee, and results only when stated). Email CTAs ask for a reply or use supplied `landingUrl`/`website`, never `bookingUrl`; social has no booking links; other CTAs follow `method.md`'s owner-supplied booking/landing rule. `landing.html` has no bracket placeholders: omit unsupported claims/assets; include phone/email/hours/area and photos/logos only when supplied local paths exist; write around gaps. Without prices, `elsewhere`, `elsewhereTotal`, and `yourPrice` stay empty; without true urgency use `urgency: null`; without an owner guarantee leave guarantee paragraphs empty. Owner details are statements, never research evidence.
 
 ### Generating `site/landing.html`
 
@@ -75,18 +72,8 @@ It uses the local template/data with no dependencies or network and writes only 
 
 ### Build the Plan data
 
-After research-backed copy and the social kit exist, write only missing Plan files. Use `../marketing-research/data-format.md` for the full report, plan, and practice-card contracts, including source fields, steps/counters, and exact lines. `/marketing-research` may create or refresh only the report after interview, verified research, and linked assets; refresh only on request with `.bak`.
-
-`/marketing` creates missing report, plan, and practice files after the kit. Refresh existing only on explicit request after `.bak`. Keep prose owner-facing; invent no quotes, results, prices, guarantees, or completed actions. Apply `data-format.md`'s claim/owner-confirmation safeguards to every field. Parse-check each new file and verify shape, fingerprints/refs, registry links, recorded dates, and exact practice-line source matches (manually if Node is unavailable).
+After research-backed copy and the social kit exist, use `../marketing-research/data-format.md` to create missing report, plan, and practice files. `/marketing-research` owns only the report after interview, verified research, and linked assets; `/marketing` creates these files after the kit. Refresh only on request after `.bak`. Keep prose owner-facing; invent no quotes, results, prices, guarantees, or completed actions. Apply data-format safeguards and parse-check each new file, verifying shape, fingerprints/refs, registry links, dates, and exact practice-line source matches (manually if Node is unavailable).
 
 ## Step 5: Report to the user
 
-End with a concise, plain report listing:
-
-1. **Built:** every file created in this run (`data/marketing.js`, `data/of-*.js`, `data/mc-*.js`, `data/em-*.js`, `data/sm-*.js`, the optional Plan data files, matching mirrors, and `landing.html`).
-2. **Skipped (preserved untouched):** every existing file you did not overwrite, plus any corrupt files reported untouched.
-3. **Where to open:** `empathy-map/<slug>/site/index.html` (Plan, the customer practice card, and the page library), `site/implementation-report.html`, `site/implementation-plan.html`, `site/daily.html`, `OFFER.md`, `MARKETING-COPY.md`, `EMAIL.md`, and `site/landing.html` (standalone sales page).
-4. **Business details:** which details the sales page and copy used from `data/business.js`, and which the owner skipped (the copy reads without them).
-5. **Confirm before publishing:** list every `[Confirm before publishing: ...]` suggestion you wrote (trial, setup, contract, timeframe, guarantee, and similar terms) and ask the user to confirm, change, or remove each one before publishing.
-6. **Social Media:** the places checked (and any blocked searches), any placeholder still to replace (none when `data/business.js` is saved), and that the user can say when a cover-timeline step is done, report what was posted or skipped and its results, or ask for more posts or next month's calendar.
-7. **Refresh offer:** if any files were skipped or flagged corrupt, tell the user you can refresh any specific file on request (saving a `.bak` backup before overwriting).
+End with a concise report: **Built** (all created data, mirrors, and `landing.html`); **Skipped** (existing and corrupt untouched files); **Where to open** (`site/index.html`, implementation report/plan, `daily.html`, `OFFER.md`, `MARKETING-COPY.md`, `EMAIL.md`, `landing.html`); **Business details** used/skipped; every **Confirm before publishing** marker and ask to confirm/change/remove it; **Social Media** places, blocks, placeholders, and how to report completion/results or request posts/calendar; and the **Refresh offer** for any skipped/corrupt file (specific file, `.bak` before overwrite).
