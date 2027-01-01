@@ -5138,6 +5138,7 @@ class ExampleSiteChecks {
 
     // Data validation across every present data/<id>.js
     const pages = (ctx.EmpathyMap && ctx.EmpathyMap.pages) || {};
+    if (pages['sm-audit']) new SocialAuditChecks(this.repo, this.report).checkRendered(`${label}: sm-audit`, pages['sm-audit'], renderedById && renderedById.get('sm-audit'));
     const quoteIndex = this.dataChecks.buildQuoteIndex(pages, label);
 
     this.mirrorChecks.run(mapDir, label, pages, quoteIndex);
@@ -5354,6 +5355,7 @@ class SocialAuditChecks {
     const r = this.report, label = `${file}`, data = this.loadPage(file);
     if (!r.check(Boolean(data && typeof data === 'object'), `${label}: data/sm-audit.js must register a page object`)) return;
     r.check(data.id === 'sm-audit', `${label}: id must be "sm-audit"`);
+    r.check(data.source === 'audit', `${label}: source must be "audit"`);
     const basis = data.basis || {};
     r.check(Number.isInteger(basis.screenshots) && basis.screenshots >= 0, `${label}: basis.screenshots must be a non-negative count`);
     r.check(typeof basis.answers === 'boolean', `${label}: basis.answers must say whether answers were provided`);
@@ -5462,6 +5464,26 @@ class SocialAuditChecks {
     const prior = history[history.length - 1];
     if (prior && this.validDate(prior.on) && this.validDate(data.basis && data.basis.on)) {
       r.check(prior.on <= data.basis.on, `${label}: history must be oldest-first and must not follow the current audit date`);
+    }
+  }
+
+  checkRendered(label, data, html) {
+    const history = Array.isArray(data && data.history) ? data.history : [];
+    const last = history[history.length - 1];
+    if (!last || !html) return;
+    const previous = Object.values(last.steps || {}).filter((state) => state === 'doing').length;
+    const current = (data.steps || []).filter((step) => step && step.state === 'doing').length;
+    this.report.check(html.includes('Since your last audit') && html.includes(`${previous} of 7 → ${current} of 7`),
+      `${label}: rendered change since last audit must use the latest history entry and current doing-step count`);
+    const at = html.indexOf('Since your last audit');
+    const start = html.lastIndexOf('<section', at), end = html.indexOf('</section>', at);
+    const section = start >= 0 && end > at ? html.slice(start, end) : '';
+    const currentById = new Map((data.steps || []).map((step) => [step.id, step.state]));
+    for (const [id, before] of Object.entries(last.steps || {})) {
+      const after = currentById.get(id);
+      if (before === 'not-checked' || after === before || !SocialAuditChecks.STATES.includes(after)) continue;
+      const index = SocialAuditChecks.STEPS.indexOf(id), title = Spec.SOCIAL.plan[index] && Spec.SOCIAL.plan[index][1];
+      this.report.check(Boolean(title) && section.includes(title), `${label}: since-last-audit section must identify changed step ${id}`);
     }
   }
 }
