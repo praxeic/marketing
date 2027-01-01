@@ -512,7 +512,7 @@ class ManifestChecks {
 }
 
 class SkillChecks {
-  static EXPECTED = ['marketing', 'marketing-research', 'marketing-copy', 'practice', 'practice-customer', 'practice-cold-call', 'practice-sales-call', 'social-audit'];
+  static EXPECTED = ['marketing', 'marketing-research', 'marketing-copy', 'practice', 'practice-customer', 'practice-cold-call', 'practice-sales-call', 'social-audit', 'website-audit'];
   static URL = /(https?:\/\/|\bwww\.|\b[a-z0-9-]+\.(com|io|net|org|ai|app|dev)\b)/i;
   static PROMO = /(praxeic|free-ai-employee|utm_|ai employee|sign up|\bsubscribe\b|discount|pricing plan|upgrade|\bsulla\b)/i;
   static SKILLS = 'plugin/skills';
@@ -544,6 +544,19 @@ class SkillChecks {
     this.browserFallback();
     this.ownerInterview();
     this.practiceShared();
+    this.websiteAuditSkill();
+  }
+
+  websiteAuditSkill() {
+    const file = `${SkillChecks.SKILLS}/website-audit/SKILL.md`, r = this.report;
+    if (!r.check(this.repo.exists(file), `${file} must exist`)) return;
+    const text = this.repo.read(file), front = /^---\n([\s\S]*?)\n---\n/.exec(text);
+    r.check(Buffer.byteLength(text, 'utf8') <= 5500, `${file} must be at most 5,500 bytes`);
+    r.check(Boolean(front) && /^name:\s*website-audit\s*$/m.test(front ? front[1] : ''), `${file} must have valid website-audit frontmatter`);
+    r.check(Boolean(front && /description:\s*"[^"]*audit my website[^\"]*"/i.test(front[1])), `${file} description must trigger on a website audit`);
+    for (const heading of ['### Website plan pages (wb-*)', '### Website audit (wb-audit)', '### Website implementation (wb-implement)'])
+      r.check(text.includes(heading), `${file} must reference ${heading} in data-format.md`);
+    r.check(/Never fetch, scrape, crawl, or log into a site/i.test(text), `${file} must restrict audits to owner-provided evidence`);
   }
 
   /** The three practice modes share one persona, session and report rule set in practice/; no mode keeps its own copy of the turn rules. */

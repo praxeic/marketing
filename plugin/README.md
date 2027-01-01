@@ -2,7 +2,7 @@
 
 by Praxeic · installs as `praxeic-marketing@praxeic`
 
-This Claude/Codex plugin builds an offline marketing site for research, avatar, competition, offer, copy, email, social, and a standalone sales page. Research is read-only; there are no hooks, services, tracking, or automatic sends. Local footer links are clickable only and absent from `landing.html`. See `docs/GUIDE.md`.
+This Claude/Codex plugin builds an offline marketing site for research, customer avatar, competition, offers, copy, the Website area, social, and a standalone sales page. `/website-audit` checks only evidence you provide. Research is read-only; there are no hooks, services, tracking, or automatic sends. See `docs/GUIDE.md`.
 
 ## Install
 
@@ -22,7 +22,7 @@ codex plugin add praxeic-marketing@praxeic
 
 ## Commands
 
-Commands: `/marketing`, `/marketing-research`, `/marketing-copy`, `/social-audit`, `/practice`, `/practice-customer`, `/practice-cold-call`, and `/practice-sales-call`.
+Commands: `/marketing`, `/marketing-research`, `/marketing-copy`, `/website-audit`, `/social-audit`, `/practice`, `/practice-customer`, `/practice-cold-call`, and `/practice-sales-call`.
 
 ## License
 

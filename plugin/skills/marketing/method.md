@@ -1,14 +1,10 @@
 # Offer and Marketing Copy Method
 
-Read this before writing `data/marketing.js`, any `data/of-*.js`, `data/mc-*.js` or `data/em-*.js` file, `OFFER.md`, `MARKETING-COPY.md`, `EMAIL.md`, or `landing.html`. Use `../marketing-research/data-format.md` for IDs, filenames, envelopes, and exact block schemas.
+Use before writing offer/copy data, mirrors, or `landing.html`. `../marketing-research/data-format.md` owns IDs and schemas; the slot-to-source table below maps copy to evidence.
 
-## Plan, focus report, and practice card
+## Human critic pass (all generated copy)
 
-For `/marketing` generation, follow the **Build the Plan data** subsection in `SKILL.md`; `../marketing-research/data-format.md` is the single field contract.
-
-### Research inputs
-
-Use the page IDs and research meanings in `../marketing-research/data-format.md`. Its site map replaces the repeated page list; the slot-to-source table later in this file remains the copy-specific evidence map.
+Before saving copy, take a human critic's perspective and ask, **"How would a real person object to this copy?"** Rewrite until it sounds human. Remove list-dumping, stacked audience types, robotic phrasing, and jargon; say who the business helps in one natural, generalized line instead of naming every audience segment. In particular, make `mc-pitch` one natural audience line, not a list of segments. Keep every surviving claim grounded and honest. Apply this to `/marketing-copy`, all General messaging, Website copy, and social posts.
 
 ## Area 3: OFFER (3 pages — build these first)
 
@@ -229,7 +225,7 @@ Trace every slot/block/field to `quoteRefs`. Keep retired quick-interview `sourc
 
 Write plain-text mirrors in `empathy-map/<slug>/`; skip an existing file unless the user requests refresh with a `.bak` backup. `OFFER.md`: `of-01`–`of-03`; `MARKETING-COPY.md`: `mc-mission`, `mc-pitch`, `mc-story`, `mc-cta`, `mc-journey`, `mc-story-ads`, `mc-landing`, `mc-posts`.
 
-Each page section, in order: `##` title and question; **Main statement** (bracket any non-empty flag); **The evidence** (each cited quote verbatim with source link, date, platform); clean Markdown deliverables (fields/lists/cards/steps/Big Domino/scripts/posts/emails/landing summary); **Worth exploring (Exploratory: not proven yet)** (all 1–3 items); **Notes** when present. Preserve every `[Confirm before publishing: ...]` marker exactly; the validator checks mirror parity.
+Each section, in order: `##` title and question; **Main statement** (bracket any non-empty flag); **The evidence** (each cited quote verbatim with source link, date, platform); clean Markdown deliverables (fields/lists/cards/steps/Big Domino/scripts/posts/landing summary); **Worth exploring (Exploratory: not proven yet)** (all 1–3 items); **Notes** when present. Preserve every `[Confirm before publishing: ...]` marker exactly; the validator checks mirror parity.
 
 ---
 
