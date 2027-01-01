@@ -836,6 +836,8 @@
 
     // Next open plan step; with no plan data, the next unread library page (Up next).
     nextCard(id) {
+      const d = id === 'sm-audit' && this.store.getPage(id), u = Html.obj(d) && new SocialAuditPage({ layout: this }, d).up();
+      if (u) return `<div class="px-next"><a href="${this.href(SOCIAL.plan[u.k - 1][2])}" data-next-step><span class="px-eyebrow">Next in your plan · from your audit</span><b><span>${Html.esc(u.t)}</span> ${Html.icon('arrow')}</b></a></div>`;
       const st = this.plan.next();
       if (st) return `<div class="px-next"><a href="${this.href(st.a)}" data-next-step><span class="px-eyebrow">Next in your plan${st.ph && st.ph.t ? ` · ${Html.esc(st.ph.t)}` : ''}</span><b><span>${Html.esc(st.t)}</span> ${Html.icon('arrow')}</b></a></div>`;
       const list = AREAS.filter((a) => a.id !== 'plan').flatMap((a) => this.real(a));
@@ -1348,6 +1350,8 @@ ${ideas.length ? `<div class="px-sec px-panel sg-idea"><span class="px-tag warn"
     }
 
     c(a) { return a.filter((s) => s === 'doing').length; }
+    // The first open step in audit order (the sidebar card and Up next).
+    up() { return this.Q[this.n]; }
     day(v) { return Html.esc(Html.date(v).replace(/, \d+$/, '').replace(' ', '\u00a0')); }
     tag(s, p = '') { const t = SocialAuditPage.T[s]; return `<span class="px-tag ${t[0]}">${p}${t[1]}</span>`; }
     sec(id, h, sub, body, side) { return this.G.sec(id, h, sub, side, body); }
@@ -1401,7 +1405,7 @@ ${ideas.length ? `<div class="px-sec px-panel sg-idea"><span class="px-tag warn"
     }
 
     render(id) {
-      const E = Html.esc, I = Html.icon, A = Html.arr, G = this.G, V = G.val, D = this.d, S = this.S, n = this.n, F = this.F, b = this.b, up = this.Q[n], ss = V(b.screenshots), rp = Html.obj(D.reply) ? D.reply : {};
+      const E = Html.esc, I = Html.icon, A = Html.arr, G = this.G, V = G.val, D = this.d, S = this.S, n = this.n, F = this.F, b = this.b, up = this.up(), ss = V(b.screenshots), rp = Html.obj(D.reply) ? D.reply : {};
       const f1 = F[0] && S.filter((s) => A(F[0].steps).includes(s.id)).pop(), pl = A(D.platforms).filter(Html.obj), an = A(D.answers).filter(Array.isArray);
       return `${this.L.crumb(id)}<header class="ip-hd sg-hd sa-hd"><div><h1 class="px-h1">Your social audit</h1><p class="px-q">Based on ${ss ? `${E(ss)} screenshot${ss === '1' ? '' : 's'}` : 'your screenshots'}${b.answers ? ' and your answers' : ''}${b.on ? `, ${this.day(b.on)}` : ''}</p><p class="sa-lead">You’re doing ${n} of 7.${V(D.gap) ? ` The biggest gap: <b>${E(D.gap)}</b>.` : ''}</p></div><div class="px-panel ip-sum"><span class="px-ring" style="--rp:${(n / 7) * 100}"><span><b class="px-n">${n}/7</b><small>steps doing</small></span></span><div><div class="px-eyebrow">${f1 ? 'Fix this first' : up ? 'Up next' : 'All running'}</div><b>${(f1 || up || { t: 'Keep the daily rhythm going.' }).t}</b>${f1 ? `<a href="#f1">See the fix ${I('down')}</a>` : ''}</div></div></header>
 ${V(D.blind) ? `<div class="px-note sa-blind">${I('eye')}<span><b>What we couldn’t see:</b> ${E(D.blind)}</span></div>` : ''}${this.since()}
