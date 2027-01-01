@@ -1,7 +1,7 @@
 // Packs the editable template sources (template-src/) into Markdown reference files inside the plugin.
 // The plugin directory only accepts Markdown, text, JSON, YAML and images from unverified
-// organizations, so the site template and the user-time tools ship as fenced blocks that the
-// unpacker in plugin/skills/marketing-research/SKILL.md writes out byte for byte.
+// organizations, so shared assets and user-time tools ship as File blocks; the page shells ship
+// as one template plus manifest that the marketing-research skill expands.
 // Zero dependencies, zero network calls.
 //
 // Usage (from the repo root):
@@ -84,6 +84,112 @@ export class MarkdownPacker {
   }
 }
 
+/** Packs the repeated HTML pages as one shell and a row of metadata per page. */
+export class PageShellPack {
+  static SHELL = '<!doctype html>{{LINE}}<html {{LANG_ATTR}}>{{LINE}}<head>{{LINE}}{{INDENT}}<meta {{CHARSET_ATTR}}>{{LINE}}{{INDENT}}<meta {{VIEWPORT_ATTR}}>{{LINE}}{{INDENT}}<title>{{TITLE}}</title>{{LINE}}{{INDENT}}<link {{ICON_ATTR}}>{{LINE}}{{INDENT}}{{STYLESHEETS}}{{LINE}}</head>{{LINE}}<body data-page="{{PAGE_ID}}">{{LINE}}{{INDENT}}<div {{APP_ID}}><noscript>Turn on JavaScript, or read the Markdown files.</noscript></div>{{LINE}}{{INDENT}}<script src="assets/site.js"></script>{{EXTRA_SCRIPTS}}{{LINE}}</body>{{LINE}}</html>';
+
+  constructor({ output, sourceDir, files }) {
+    this.output = output;
+    this.sourceDir = sourceDir;
+    this.files = files;
+  }
+
+  value(pattern, html, file, field) {
+    const match = pattern.exec(html);
+    if (!match) throw new Error(`${file}: cannot read page ${field}`);
+    return match[1];
+  }
+
+  attribute(tag, name, file) {
+    const match = new RegExp(`\\b${name}=(?:"([^"]+)"|'([^']+)'|([^\\s>]+))`).exec(tag);
+    if (!match) throw new Error(`${file}: page tag has no ${name} attribute`);
+    return match[1] || match[2] || match[3];
+  }
+
+  assets(html, tagName, attribute, file) {
+    return [...html.matchAll(new RegExp(`<${tagName}\\b[^>]*>`, 'g'))]
+      .map(([tag]) => ({ tag, value: this.attribute(tag, attribute, file) }))
+      .filter(({ tag }) => tagName !== 'link' || this.attribute(tag, 'rel', file) === 'stylesheet')
+      .map(({ value }) => value);
+  }
+
+  assetName(path, file, field) {
+    if (!path.startsWith('assets/') || path.slice('assets/'.length).includes('|')) {
+      throw new Error(`${file}: page ${field} must be a safe path under assets/`);
+    }
+    return path.slice('assets/'.length);
+  }
+
+  page(file, html) {
+    if (!html.endsWith('\n') || html.endsWith('\n\n') || html.includes('\r')) throw new Error(`${file} must end with one LF newline`);
+    const page = {
+      file,
+      id: this.value(/<body\b[^>]*\bdata-page="([^"]+)"[^>]*>/, html, file, 'id'),
+      title: this.value(/<title>([^<]*)<\/title>/, html, file, 'title'),
+      stylesheets: this.assets(html, 'link', 'href', file),
+      scripts: this.assets(html, 'script', 'src', file).filter((path) => path !== 'assets/site.js'),
+      layout: html.slice(0, -1).includes('\n') ? 'pretty' : 'compact'
+    };
+    if (/[|\r\n]/.test(page.title) || /[|\r\n]/.test(page.id)) throw new Error(`${file}: page title and id may not contain manifest separators`);
+    if (this.assets(html, 'script', 'src', file).filter((path) => path === 'assets/site.js').length !== 1) {
+      throw new Error(`${file}: page must load assets/site.js exactly once`);
+    }
+    for (const path of [...page.stylesheets, ...page.scripts]) this.assetName(path, file, 'asset');
+    if (this.expand(page) !== html) throw new Error(`${file}: page does not match the shared shell`);
+    return page;
+  }
+
+  expand(page) {
+    const pretty = page.layout === 'pretty';
+    const line = pretty ? '\n' : '';
+    const indent = pretty ? '  ' : '';
+    const replacements = {
+      LINE: line,
+      INDENT: indent,
+      LANG_ATTR: pretty ? 'lang="en"' : 'lang=en',
+      CHARSET_ATTR: pretty ? 'charset="utf-8"' : 'charset=utf-8',
+      VIEWPORT_ATTR: pretty ? 'name="viewport" content="width=device-width, initial-scale=1"' : 'name=viewport content="width=device-width,initial-scale=1"',
+      ICON_ATTR: pretty ? 'rel="icon" href="data:,"' : 'rel=icon href="data:,"',
+      TITLE: page.title,
+      PAGE_ID: page.id,
+      APP_ID: pretty ? 'id="app"' : 'id=app',
+      STYLESHEETS: page.stylesheets.map((path) => `<link ${pretty ? 'rel="stylesheet"' : 'rel=stylesheet'} href="${path}">`).join(`${line}${indent}`),
+      EXTRA_SCRIPTS: page.scripts.map((path) => `${line}${indent}<script src="${path}"></script>`).join('')
+    };
+    return PageShellPack.SHELL.replace(/\{\{([A-Z_]+)\}\}/g, (_token, key) => replacements[key]) + '\n';
+  }
+
+  manifestLine(page) {
+    const stylesheets = page.stylesheets.map((path) => this.assetName(path, page.file, 'stylesheet')).join('+') || '-';
+    const scripts = page.scripts.map((path) => this.assetName(path, page.file, 'script')).join('+') || '-';
+    return `${page.file} | ${page.id} | ${page.title} | ${stylesheets} | ${scripts} | ${page.layout}`;
+  }
+
+  render(readFile) {
+    const pages = this.files.map((file) => this.page(file, readFile(file)));
+    const lines = [
+      '# Site template: page shells',
+      '',
+      'Expand one page for each manifest row. Fields are `file | page id | title | stylesheets | extra scripts | layout`; asset names are relative to `assets/`, and `-` means none.',
+      'Replace `TITLE` and `PAGE_ID` from the row. Build `STYLESHEETS` as one `<link rel=stylesheet href="assets/<name>">` per listed stylesheet, joined by `LINE` + `INDENT` (`rel="stylesheet"` in pretty layout). Build `EXTRA_SCRIPTS` as one `<script src="assets/<name>"></script>` per listed script, prefixed by `LINE` + `INDENT` in pretty layout. For compact, `LINE` and `INDENT` are empty; use `lang=en`, `charset=utf-8`, `name=viewport content="width=device-width,initial-scale=1"`, `rel=icon href="data:,"`, and `id=app`. For pretty, use LF for `LINE`, two spaces for `INDENT`, double quotes on the `lang`, `charset`, `name=viewport`, `rel=icon`, and `id=app` attributes, and a space after the viewport comma. Keep asset order and end each page with one newline.',
+      '',
+      'Shell:',
+      '',
+      '```html',
+      PageShellPack.SHELL,
+      '```',
+      '',
+      'Manifest:',
+      '',
+      '```text',
+      ...pages.map((page) => this.manifestLine(page)),
+      '```',
+      ''
+    ];
+    return lines.join('\n');
+  }
+}
+
 /** The repo's packs and the read/write/check operations on them. */
 export class TemplatePackSet {
   static TEMPLATE_DIR = 'template-src/site-template';
@@ -114,10 +220,8 @@ export class TemplatePackSet {
     const t = TemplatePackSet.TEMPLATE_DIR;
     const templateFiles = this.listFiles(t);
     return [
-      new TemplatePack({
+      new PageShellPack({
         output: `${TemplatePackSet.SKILL_DIR}/template/pages.md`,
-        title: 'Site template: page shells',
-        intro: `This file holds the page shells of the local seven-area website, packed as text. The unpacker writes them into the user's \`site/\` folder. Every shell loads the shared assets and the data files; a page whose data file is not written yet shows "Not built yet".\n\n${TemplatePackSet.UNPACK_NOTE}`,
         sourceDir: t,
         files: templateFiles.filter((f) => !f.includes('/'))
       }),
@@ -142,6 +246,7 @@ export class TemplatePackSet {
   packedContent(dir, rel) { return this.packer.compactor.compact(rel, readFileSync(join(this.root, dir, rel), 'utf8')); }
 
   render(pack) {
+    if (pack instanceof PageShellPack) return pack.render((rel) => readFileSync(join(this.root, pack.sourceDir, rel), 'utf8'));
     return this.packer.render(pack, (rel) => readFileSync(join(this.root, pack.sourceDir, rel), 'utf8'));
   }
 

@@ -81,7 +81,7 @@ Inspect `empathy-map/*/` before writing.
 
 - **v0.2 (`site/data/00.js` exists, `bj-01.js` absent):** tell the user and ask before migration; wait for yes. Then move the old shells (`index.html`, `00-*.html`..`09-*.html`, `05b-*.html`, `quotes.html`, `marketing-*.html`) and data (`data/map.js`, `00.js`..`09.js`, `05b.js`, `mk-*.js`) into `site/_v0.2/`, preserving `data/`; delete nothing. Never touch `site/landing.html` or v0.3 `of-*`, `mc-*`, `ca-*`, or `marketing.js`. Reuse verified old quotes where they answer `bj-01`..`bj-14`, assign page-local IDs, research uncovered questions (including profile, stuck time, urgency, and 6-month/6-year outcomes), re-check all kept/new URLs, then write `bj-01.js`..`bj-14.js`, `map.js`, `BUYERS-JOURNEY.md`, and `README.md`; refresh shells/assets as below.
 - **Existing v0.3 (`bj-01.js` exists):** ask whether to update, run Competitive Analysis, or start a dated folder.
-- **No avatar (`bj-01.js` but no `av-01.js`):** add it on rerun/update. Unpack tools then site with `--assets` (adds `avatar.html`, refreshes `site.js` while preserving edited shells); build from existing quotes plus gap research, re-check new URLs, add its mirror section/README row, and include its quotes in `URL re-check: N of N`. Tell the user.
+- **No avatar (`bj-01.js` but no `av-01.js`):** add it on rerun/update. Unpack tools, refresh shared assets with `site --assets`, then expand the missing `avatar.html` row from `template/pages.md` without replacing edited shells; build from existing quotes plus gap research, re-check new URLs, add its mirror section/README row, and include its quotes in `URL re-check: N of N`. Tell the user.
 - **No owner interview (`bj-01.js` but no `owner.js`):** offer `owner-interview.md`; after it, refresh with `site --assets`, add three perspectives to `av-01`/all `bj-*` (run Competitive Analysis first if `ca-*` is missing), and update `BUYERS-JOURNEY.md`.
 
 ## Cost: hand bulk page reading to cheaper helpers
@@ -105,19 +105,20 @@ Research reads a lot of pages. When your host lets you start sub-agents or sub-t
 
 ## Unpack the template and tools
 
-The website template and the two map tools ship as Markdown so the plugin holds no scripts: `template/` (in this skill's folder) packs the site's page shells and `assets/`, and `tools/` packs `fingerprint.mjs` and `build-landing.mjs`. Each `File:` line in those files names a target path, and the fenced block under it is that file's exact content. Never retype the blocks; write them out with the small unpacker below.
+The website template and the two map tools ship as Markdown so the plugin holds no scripts: `template/` packs the page shell manifest and shared assets, and `tools/` packs `fingerprint.mjs` and `build-landing.mjs`. `template/pages.md` has one shell plus a manifest; expand each row as described there. Other `File:` blocks name a target path and hold that file's exact content. Never retype those blocks; write them with the small unpacker below.
 
 1. **Write the unpacker once per map.** Create `empathy-map/<audience-slug>/.tools/` and save the Node unpacker below as `unpack.mjs` in it, character for character. If Node is missing but Python 3 is available, save the Python version as `unpack.py` instead and run it with `python3` in place of `node` in every command below. The `.tools/` folder sits next to `site/`, never inside it, so the website stays exactly as shipped.
 2. **Unpack the tools.** The first argument is what to unpack (`tools`), the second is this skill's folder (the folder itself, not a file in it), the third is the map's `.tools/` folder. In `tools` mode any tool that differs is replaced, so a plugin update reaches the map:
    ```bash
    node "empathy-map/<audience-slug>/.tools/unpack.mjs" tools "<skill folder>" "empathy-map/<audience-slug>/.tools"
    ```
-3. **Unpack the site template.** Same command in `site` mode, with the map's `site/` folder as the target:
+3. **Unpack shared site assets.** Same command in `site` mode, with the map's `site/` folder as the target:
    ```bash
    node "empathy-map/<audience-slug>/.tools/unpack.mjs" site "<skill folder>" "empathy-map/<audience-slug>/site" --assets
    ```
-   In `site` mode the unpacker writes only files that are missing and never overwrites an existing file, so user-edited `.html` shells survive. `--assets` also replaces a file under `assets/` that differs from the template, saving the old one as `<name>.bak` first. A file that already matches is left untouched, so repeat runs write nothing. Each line it prints says `wrote`, `same`, `replaced` (with the backup name) or `kept` (an existing file that differs and was left alone).
-4. **No Node and no Python?** Read the Markdown files in this skill's `template` and `tools` folders with your file-read tool and create each file yourself with your file-write tool: for every `File:` line, write the fenced block's content exactly, ending with one newline, to that path under the target folder, following the same missing-only and `assets/` rules.
+   The unpacker writes missing `File:` blocks. `--assets` also replaces a differing file under `assets/`, saving the old one as `<name>.bak` first. Page shells are not `File:` blocks: expand them in step 4. A file that already matches is left untouched; each output line says `wrote`, `same`, `replaced` (with backup name) or `kept` (an existing file that differs).
+4. **Expand the page manifest.** For each row in `template/pages.md`, replace the shell markers using that row and write the resulting HTML to its `file` path under `site/`. Follow the compact/pretty and asset-tag rules in `pages.md`, keep one final newline, and write only missing shells so user edits survive.
+5. **No Node and no Python?** Read the Markdown files in this skill's `template` and `tools` folders with your file-read tool: for every other `File:` block, write its content exactly to that path under the target folder, following the same missing-only and `assets/` rules. For `template/pages.md`, expand each manifest row as in step 4.
 
 The Node unpacker (`unpack.mjs`):
 
@@ -258,9 +259,9 @@ if __name__ == '__main__':
 
 ## Build or rebuild the website
 
-`template/` packs HTML shells and `assets/site.js`/`site.css` only, never data. Missing pages show "Not built yet".
+`template/` packs the page shell manifest and `assets/site.js`/`site.css` only, never data. Missing pages show "Not built yet".
 
-- New site: unpack tools then template. Refresh: unpack tools, then `site --assets` (backup differing assets as `.bak`, add missing shells only, preserve edited shells).
+- New site: unpack tools and shared assets, then expand every row in `template/pages.md`. Refresh: unpack tools, then `site --assets` (backup differing assets as `.bak`); expand only missing page rows and preserve edited shells.
 - Standard research writes only `data/map.js`, `av-01.js`, `bj-*.js`, and `ca-*.js` for built areas. Requests follow their file-custody rules. Never touch `marketing.js`, `of-*`, `mc-*`, or `landing.html`.
 - Serialize data with `JSON.stringify`/`json.dumps`; run `node --check` on each written file, or verify the single call/JSON manually if Node is absent.
 - Keep sites offline: don't hand-edit shared JS/CSS or add external scripts/fonts/images. Make request shells from an existing shell, set `<body data-page>` to exact `rq-<slug>-NN`, and include only `assets/site.js` (never a `data/requests.js` script tag); refresh shared assets only with the unpacker.
