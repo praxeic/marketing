@@ -3,7 +3,7 @@ EmpathyMap.page({
   "built": "2027-01-01",
   "source": "derived",
   "path": "/services",
-  "blurb": "Tell visitors exactly what you sell. You sell a service, so this page lists it plainly: what it is, what is included and who it is for.",
+  "blurb": "What the Monday note includes and who it helps.",
   "sections": [
     {
       "id": "what",
@@ -37,10 +37,10 @@ EmpathyMap.page({
       "id": "fit",
       "name": "Who it’s for",
       "frame": {
-        "reuse": "mc-landing clarity"
+        "p": "The Monday note helps coffee shop owners see if the shop can pay them."
       },
       "what": "Who the service is a perfect fit for.",
-      "why": "A visitor who sees themselves in the list keeps going.",
+      "why": "A visitor who recognizes their shop in your description knows this may fit.",
       "says": "One-shop owners who do their own books.",
       "from": [
         "bj-01"

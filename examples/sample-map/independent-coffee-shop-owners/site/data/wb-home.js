@@ -14,7 +14,7 @@ EmpathyMap.page({
         "button": "Book a 15-minute setup call",
         "tel": true,
         "photo": [
-          "Sam at a real coffee shop counter, reading a Monday note"
+          "Owner photo at the counter, reading a Monday note"
         ]
       },
       "what": "The first screen a visitor sees: one plain headline, one line under it, a get-started button and your phone in the top menu.",
