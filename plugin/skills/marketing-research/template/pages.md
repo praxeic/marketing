@@ -56,6 +56,7 @@ index.html | overview | Your marketing plan | site.css+plan.css | plan.js | comp
 offer-01-statement.html | of-01 | Core offer | site.css | - | compact
 offer-02-building-blocks.html | of-02 | Headlines and benefits | site.css | - | compact
 offer-03-offer-drop.html | of-03 | Offer drop | site.css | - | compact
+social-audit.html | sm-audit | Social audit | site.css+plan.css | - | compact
 social-calendar.html | sm-calendar | Posting calendar | site.css | - | compact
 social-group-posts.html | sm-group-posts | Group posts | site.css | - | compact
 social-places.html | sm-places | Where to post | site.css | - | compact
