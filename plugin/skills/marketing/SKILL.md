@@ -46,7 +46,7 @@ Use the unpacker in `../marketing-research/SKILL.md` (`tools`, then `site --asse
 
 ### 3c. Business details, once, before any copy
 
-Before writing copy, follow "The business details" in `../marketing-research/owner-interview.md`: initialize from the interview, batch-ask only missing fields once, and never re-ask or guess. Leave corrupt `business.js` untouched. If details change after `landing.html` exists, offer a rebuild only after backing it up to `landing.html.bak`.
+Before writing copy, follow "The business details" in `../marketing-research/owner-interview.md`: initialize from the interview, batch-ask only missing fields once, and never re-ask or guess. Report a corrupt `business.js` untouched and write copy as if it were absent. If details change after `landing.html` exists, offer a rebuild only after backing it up to `landing.html.bak`.
 
 ### 3d. Never-overwrite logic (idempotent on repeat runs)
 

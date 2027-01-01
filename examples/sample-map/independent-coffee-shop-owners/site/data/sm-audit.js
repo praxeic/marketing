@@ -164,7 +164,7 @@ EmpathyMap.page({
       "after": "This week I’m writing Monday notes for independent coffee shops.\n\nOne page, plain words. It answers one question: did last week pay you?\n\nBecause some months you’re swarmed, and others you’re struggling to pay yourself. A note every Monday shows you which one you’re in.\n\nComment MONDAY and I’ll send you a sample.",
       "words": [
         "swarmed",
-        "struggling to pay yourself"
+        "struggling to pay myself"
       ],
       "ref": "bj-05 Q08",
       "where": "Post it on your own profile"

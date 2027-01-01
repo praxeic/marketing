@@ -13,7 +13,7 @@ EmpathyMap.page({
         "text": "Join the 3 places on Where to post. Read each group's rules first, and spend the first few days answering questions in the comments.",
         "key": "3",
         "done": true,
-        "doneOn": "2026-12-29"
+        "doneOn": "2026-12-28"
       },
       {
         "id": "S2",
@@ -53,8 +53,8 @@ EmpathyMap.page({
       {
         "id": "S7",
         "text": "Once they book, send the pre-call message with your short video page on how the Monday note works, so the call is about their shop.",
-        "done": false,
-        "doneOn": ""
+        "done": true,
+        "doneOn": "2026-12-28"
       }
     ]
   },

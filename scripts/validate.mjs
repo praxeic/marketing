@@ -2712,8 +2712,8 @@ class PostChecks {
     return p && typeof p.text === 'string' ? p.text.trim() : '';
   }
 
-  /** Mechanical voice rules from the voice checklist, on the post as published. */
-  checkVoice(pl, body) {
+  /** Mechanical voice rules also shared by the audit's rewritten posts. */
+  checkAuditVoice(pl, body) {
     const r = this.report;
     const plain = this.scanner.normalize(ConfirmMarker.strip(body)).replace(/’/g, "'");
     const dash = PostChecks.DASH.exec(body);
@@ -2728,6 +2728,14 @@ class PostChecks {
     const tags = body.match(PostChecks.HASHTAG) || [];
     const lastTags = (lines[lines.length - 1] || '').match(PostChecks.HASHTAG) || [];
     r.check(tags.length <= 3 && (tags.length === 0 || (tagLines === 1 && lastTags.length === tags.length)), `${pl}: 0 to 3 hashtags, only on the last line (found ${tags.length})`);
+  }
+
+  /** Format-independent voice checks for the post as published. */
+  checkVoice(pl, body) {
+    const r = this.report;
+    const plain = this.scanner.normalize(ConfirmMarker.strip(body)).replace(/’/g, "'");
+    const lines = body.split('\n').map((l) => l.trim()).filter(Boolean);
+    this.checkAuditVoice(pl, body);
     const fillers = plain.match(PostChecks.FILLERS) || [];
     r.check(fillers.length <= 2, `${pl}: spoken fillers (Haha, Yea, Ok, lol) at most 2 (found ${fillers.length})`);
     ConfirmMarker.strip(body).split(/\n\s*\n/).forEach((para, i) => {
@@ -4605,7 +4613,7 @@ class CommitmentChecks {
     for (const { path, text } of this.strings(d, '', [])) {
       // A social audit quotes the owner's old post as evidence. It is not a promise
       // made by this page; keep checking all advice and rewritten copy normally.
-      if (id === 'sm-audit' && /^(?:fixes\[\d+\]\.(?:quote|seen)|posts\[\d+\]\.(?:before|bad(?:\[\d+\])?))$/.test(path)) continue;
+      if (id === 'sm-audit' && /^(?:fixes\[\d+\]\.quote|posts\[\d+\]\.(?:before|bad(?:\[\d+\])?))$/.test(path)) continue;
       const outside = this.scanner.scan(text).outside;
       const stripped = id === 'mc-landing' && path.startsWith('landing.')
         ? ConfirmMarker.strip(outside).replace(/\[[^\[\]]+\]/g, ' ')
@@ -5069,6 +5077,23 @@ class ExampleSiteChecks {
     for (const siteRel of samples) this.checkSample(siteRel);
   }
 
+  checkSocialAuditPlan(label, pages) {
+    const audit = pages['sm-audit'], strategy = pages['sm-strategy'];
+    if (!audit) return;
+    const r = this.report, plan = strategy && strategy.plan && strategy.plan.steps;
+    if (!r.check(Array.isArray(plan), `${label}: sm-audit requires sm-strategy plan.steps`)) return;
+    const doing = (Array.isArray(audit.steps) ? audit.steps : []).filter((step) => step && step.state === 'doing').map((step) => step.id);
+    for (const id of doing) {
+      const matches = plan.filter((step) => step && step.id === id);
+      r.check(matches.length === 1 && matches[0].done === true,
+        `${label}: audit Doing step ${id} must be ticked exactly once in sm-strategy`);
+      if (matches.length === 1) r.check(matches[0].doneOn === (audit.basis && audit.basis.on),
+        `${label}: audit Doing step ${id} must use the audit date as sm-strategy doneOn`);
+    }
+    const ticked = plan.filter((step) => step && step.done === true).map((step) => step.id);
+    r.check(new Set(ticked).size === ticked.length, `${label}: sm-strategy cannot tick a step more than once`);
+  }
+
   isV2Site(siteRel, ctx) {
     const hasV2Kit = Boolean(ctx && ctx.EmpathySiteKit && Array.isArray(ctx.EmpathySiteKit.AREAS));
     const hasV2MapAreas = Boolean(ctx && ctx.EmpathyMap && ctx.EmpathyMap.overviewData && ctx.EmpathyMap.overviewData.areas);
@@ -5138,8 +5163,13 @@ class ExampleSiteChecks {
 
     // Data validation across every present data/<id>.js
     const pages = (ctx.EmpathyMap && ctx.EmpathyMap.pages) || {};
-    if (pages['sm-audit']) new SocialAuditChecks(this.repo, this.report).checkRendered(`${label}: sm-audit`, pages['sm-audit'], renderedById && renderedById.get('sm-audit'));
     const quoteIndex = this.dataChecks.buildQuoteIndex(pages, label);
+    if (pages['sm-audit']) {
+      const socialAudit = new SocialAuditChecks(this.repo, this.report);
+      socialAudit.checkFile(join(siteRel, 'data/sm-audit.js'), quoteIndex);
+      socialAudit.checkRendered(`${label}: sm-audit`, pages['sm-audit'], renderedById && renderedById.get('sm-audit'));
+      this.checkSocialAuditPlan(label, pages);
+    }
 
     this.mirrorChecks.run(mapDir, label, pages, quoteIndex);
 
@@ -5306,7 +5336,11 @@ class SocialAuditChecks {
   static STATES = ['doing', 'partly', 'not-yet', 'not-checked'];
   static DATE = /^\d{4}-\d{2}-\d{2}$/;
 
-  constructor(repo, report) { this.repo = repo; this.report = report; }
+  constructor(repo, report) {
+    this.repo = repo;
+    this.report = report;
+    this.postChecks = new PostChecks(report, null, new QuotePhraseScanner());
+  }
 
   validDate(value) {
     const date = String(value || '');
@@ -5317,7 +5351,6 @@ class SocialAuditChecks {
 
   run() {
     this.checkSkill();
-    for (const file of this.repo.files('examples').filter((f) => f.endsWith('/data/sm-audit.js'))) this.checkFile(file);
   }
 
   checkSkill() {
@@ -5351,7 +5384,7 @@ class SocialAuditChecks {
     return false;
   }
 
-  checkFile(file) {
+  checkFile(file, quoteIndex) {
     const r = this.report, label = `${file}`, data = this.loadPage(file);
     if (!r.check(Boolean(data && typeof data === 'object'), `${label}: data/sm-audit.js must register a page object`)) return;
     r.check(data.id === 'sm-audit', `${label}: id must be "sm-audit"`);
@@ -5379,6 +5412,18 @@ class SocialAuditChecks {
       });
     }
 
+    const order = data.order;
+    if (r.check(Array.isArray(order) && order.length === SocialAuditChecks.STEPS.length,
+      `${label}: order must contain all seven step IDs once`)) {
+      const unique = new Set(order);
+      r.check(unique.size === SocialAuditChecks.STEPS.length && order.every((id) => SocialAuditChecks.STEPS.includes(id)),
+        `${label}: order must contain each of S1 through S7 exactly once`);
+      const doing = new Set((Array.isArray(steps) ? steps : []).filter((step) => step && step.state === 'doing').map((step) => step.id));
+      const firstGap = order.findIndex((id) => !doing.has(id));
+      r.check(firstGap < 0 || (order.slice(0, firstGap).every((id) => doing.has(id)) && order.slice(firstGap).every((id) => !doing.has(id))),
+        `${label}: order must list Doing steps first, then gaps in fix-priority order`);
+    }
+
     const fixes = data.fixes;
     if (r.check(Array.isArray(fixes) && fixes.length <= 3, `${label}: fixes must be an array of at most three ranked items`)) {
       const pageIds = new Set(Spec.PAGES.map((page) => page.id));
@@ -5393,12 +5438,24 @@ class SocialAuditChecks {
     }
 
     const posts = data.posts;
-    if (r.check(Array.isArray(posts) && posts.length >= 2 && posts.length <= 3, `${label}: posts must contain two or three owner posts`)) {
+    const noPostEvidence = Array.isArray(posts) && posts.length === 0 && this.nonEmpty(data.blind) && /\bprofile[- ]only\b|\bblurry screenshots?\b/i.test(data.blind);
+    if (r.check(Array.isArray(posts) && (noPostEvidence || (posts.length >= 2 && posts.length <= 3)), `${label}: posts must contain two or three owner posts, or zero only when blind explains profile-only or blurry screenshots`)) {
       posts.forEach((post, i) => {
         const at = `${label}: posts[${i}]`;
         if (!r.check(Boolean(post && typeof post === 'object'), `${at} must be an object`)) return;
         r.check(this.nonEmpty(post.verdict), `${at}.verdict is required`);
         r.check(this.nonEmpty(post.after), `${at}.after must contain the rewrite`);
+        const words = post.words;
+        r.check(Array.isArray(words), `${at}.words must be an array`);
+        const ref = this.nonEmpty(post.ref) && quoteIndex ? quoteIndex.get(post.ref.trim()) : null;
+        if (Array.isArray(words) && words.length) r.check(this.nonEmpty(post.ref), `${at}.ref is required when words is non-empty`);
+        if (this.nonEmpty(post.ref)) r.check(Boolean(ref && Spec.AUDIENCE_VOICES.has(ref.voice)), `${at}.ref must resolve to a buyer or prospect quote`);
+        if (Array.isArray(words)) words.forEach((phrase, j) => {
+          const phraseLabel = `${at}.words[${j}]`;
+          if (!r.check(this.nonEmpty(phrase), `${phraseLabel} must be a non-empty verbatim phrase`)) return;
+          if (ref && Spec.AUDIENCE_VOICES.has(ref.voice)) r.check(ref.text.includes(phrase), `${phraseLabel} must appear verbatim in ${post.ref}`);
+        });
+        if (this.nonEmpty(post.after)) this.postChecks.checkAuditVoice(at, post.after);
       });
     }
 
@@ -5407,7 +5464,7 @@ class SocialAuditChecks {
       platforms.forEach((platform, i) => {
         const at = `${label}: platforms[${i}]`;
         if (!r.check(Boolean(platform && typeof platform === 'object' && this.nonEmpty(platform.name)), `${at} needs a platform name`)) return;
-        const checked = this.nonEmpty(platform.saw) || this.nonEmpty(platform.change) || (Array.isArray(platform.shots) && platform.shots.length > 0);
+        const checked = this.nonEmpty(platform.saw);
         if (!checked) {
           r.check(JSON.stringify(Object.keys(platform).sort()) === JSON.stringify(['name']), `${at}: a platform with no evidence must be name-only (Not checked), without counts or scores`);
           r.check(!this.hasNumberOrScore(platform), `${at}: a platform with no evidence cannot carry numbers or scores`);
