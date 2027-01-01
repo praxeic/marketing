@@ -2,7 +2,7 @@
   "name": "praxeic-marketing",
   "displayName": "Read Your Customers' Minds",
   "version": "0.12.0",
-  "description": "Build a local marketing site with a Website area, /website-audit, an implementation plan, offers, copy, social content, and practice reports from saved customer research.",
+  "description": "Website area, /website-audit, offers, copy, social, and practice from saved customer research.",
   "license": "SEE LICENSE IN LICENSE",
   "repository": "https://github.com/praxeic/marketing",
   "keywords": [

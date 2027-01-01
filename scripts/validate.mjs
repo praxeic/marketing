@@ -565,7 +565,7 @@ class SkillChecks {
     r.check(Boolean(front && /description:\s*"[^"]*audit my website[^\"]*"/i.test(front[1])), `${file} description must trigger on a website audit`);
     for (const heading of ['### Website plan pages (wb-*)', '### Website audit (wb-audit)', '### Website implementation (wb-implement)'])
       r.check(text.includes(heading), `${file} must reference ${heading} in data-format.md`);
-    r.check(/Never fetch, scrape, crawl, or log into a site/i.test(text), `${file} must restrict audits to owner-provided evidence`);
+    r.check(/Never (?:visit, )?fetch, scrape, crawl, or log into (?:any )?site/i.test(text), `${file} must restrict audits to owner-provided evidence`);
   }
 
   /** The three practice modes share one persona, session and report rule set in practice/; no mode keeps its own copy of the turn rules. */

@@ -1,8 +1,8 @@
 # Website plan (`/marketing` → Website)
 
-Use saved owner, audience, competitor, offer, General messaging, and business facts. Follow `../marketing-research/data-format.md` under `### Website plan pages (wb-*)`; don't restate keys or leave shells. Run `method.md`'s critic before saving.
+Use saved owner, audience, competitor, offer, General messaging, and business facts. Follow `../marketing-research/data-format.md` → `### Website plan pages (wb-*)`; apply the critic in `method.md` and don't restate keys.
 
-Write `website-overview`, then `wb-home`, `wb-results`, `wb-sales`, `wb-policies`, `wb-contact`, `wb-services`, `wb-about`, `wb-team`. Keep them separate and on-brand. Use supplied real photos of people, work, and customers; otherwise list what to collect. Invent no assets, people, credentials, or proof.
+Write `website-overview`, then `wb-home`, `wb-results`, `wb-sales`, `wb-policies`, `wb-contact`, `wb-services`, `wb-about`, `wb-team`. Keep all nine pages separate and on-brand. Use supplied real photos of people, work, customers; list missing assets. Invent no people, credentials, or proof.
 
 ## Overview and home (`wb-home`)
 
@@ -15,30 +15,30 @@ Explain the questions in this order; trust sits behind every answer, not in a se
 
 Make one homepage section answer each question, in order:
 1. **What it is:** plain hero headline (offer + who it helps), first-step CTA (supplied form/action/download), phone in top menu.
-2. **How it works:** a real case study with starting pain, desired result, method/USP, and how a similar visitor can follow. If unsupported, explain the owner's actual method and difference.
-3. **Results for me:** real testimonials with actual results from people matching the avatar demographically, geographically, and financially, without hidden prerequisites. Invent none; name matching profiles to collect.
+2. **How it works:** a real case study with pain, desired result, method/USP, and a path for a similar visitor. If unsupported, explain the owner's actual method and difference.
+3. **Results for me:** real testimonials with actual results from avatars matching demographically, geographically, and financially, without hidden prerequisites. Invent none; name profiles to collect.
 4. **Get started:** exactly three steps: first CTA, doing the primary offer, living its benefits.
-5. **Guarantee:** offer 2–3 owner-honorable frameworks (satisfaction/refund, correction/redo, or measurable commitment only with supportable terms). State tradeoffs; ask the owner to choose/confirm; promise nothing for them.
+5. **Guarantee:** offer 2–3 frameworks the owner can honor (satisfaction/refund, correction/redo, or measurable commitment with supportable terms). State tradeoffs; ask them to choose/confirm; promise nothing for them.
 
-At the bottom, answer real research objections in a short FAQ. Add a feedback form asking why visitors moved forward or hesitated; flag handler setup if needed.
+FAQ at bottom answers researched objections. Add feedback form for why visitors acted/hesitated; flag handler setup.
 
 ## Other plan pages
 
-- **`wb-results`:** its own page plus homepage proof. Tailor real testimonials, third-party reviews, case studies, and portfolio to the business; e.g. pair each design with its customer's testimonial. List missing proof to collect.
+- **`wb-results`:** its own page plus homepage proof. Tailor real testimonials, third-party reviews, case studies, and portfolio (e.g. pair each design with its customer's testimonial); list missing proof to collect.
 - **`wb-sales`:** reuse `mc-landing` and its flow for the primary offer; never duplicate/conflict with its copy.
-- **`wb-policies`:** only the owner's jurisdiction; show have/need, what each policy covers, and that this isn't legal advice. No GDPR for a US-only owner, CCPA for a Europe-based owner, or laws inferred from visitors.
+- **`wb-policies`:** owner's jurisdiction only; show have/need, policy coverage, and no-legal-advice note. No GDPR for US-only owners, CCPA for Europe-based owners, or laws inferred from visitors.
 - **`wb-contact`:** current locations, service area, address, email, and working phone; phone must be tappable. Flag missing or unverified details.
 - **`wb-services`:** real products for e-commerce or services for others, tailored to the business and offer; invent none.
 - **`wb-about`:** use the exact interview below, write only from answers, close with General `mc-mission`, and check they agree.
-- **`wb-team`:** separate authority page, tailored to business type; show real team names, faces, roles, credentials when applicable.
+- **`wb-team`:** separate authority page with real team names, faces, roles, and credentials, tailored to business type.
 
-Across the site, use real photos of people doing the work and customers. Show only real, confirmed authority badges (license, bond, insurance, certifications, awards, memberships) and team credentials.
+Show only real, confirmed authority badges (license, bond, insurance, certifications, awards, memberships) and team credentials.
 
-Do not add funnel, booking, quote, or thank-you pages; per-service/city pages; Our Work gallery; standalone FAQ or Careers page; mobile-loading checks; or Google Business listing matching.
+Out of scope: funnel; booking/quote/thank-you; per-service/city; Our Work gallery; FAQ/Careers pages; mobile-loading check; Google Business matching.
 
 ## About: origin-story interview
 
-Before asking, say: "Your customers should recognize the person you used to be. Being vulnerable about hard parts and failures makes you human and builds trust; it doesn't weaken your authority. Customers buy from someone who has been where they are." Ask every question exactly as written, in order; don't replace, invent, or skip ahead. Gently return drifts to the current stage and reassure: "It's okay to admit this part; it's what helps people trust you." If unanswered, omit it.
+Before the interview, say: "This story helps customers see you were once where they are. Being open about struggle and failure builds trust, not weak authority; customers buy from someone who was once where they are." Ask each question exactly and in order; invent or skip nothing. Reassure as you go: "It's okay to admit this; it helps people trust you." If they drift, steer back to the current stage. Omit unanswered parts.
 
 **Stage 1 — just like you**
 - Before you started, you were in the same spot your customers are in today. What were you struggling with back then?

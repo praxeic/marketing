@@ -53,6 +53,6 @@ Verify every page and menu/pager link exists, current page is marked, and pages 
 
 ## Save every practice session in the marketing site
 
-After any mode, append its session to `data/pr-cold.js`, `data/pr-sales.js`, or `data/pr-customer.js` as appropriate, per `../marketing-research/data-format.md` under `### Practice pages (pr-*)`. Keep the dated report folder; history is append-only. Back up the target `.js` as `.bak`. Customer sessions save transcript/notes, not scores. Never change `data/practice-customer.js`. If no site is usable, keep the session/report and explain what's needed.
+Append each session to `data/pr-cold.js`, `data/pr-sales.js`, or `data/pr-customer.js` per `../marketing-research/data-format.md` under `### Practice pages (pr-*)`. Keep dated folders and append-only history; back up target as `.bak`. Customer saves transcript/notes, not scores. Never change `data/practice-customer.js`. If no site, keep session/report and explain.
 
 The nav includes Overview at `index.html`, applicable pages in table order, and “Back to the empathy map” at `../../site/index.html`. At `max-width: 800px`, set `.site-nav` to static position, auto width/height, no transform, visible, no shadow, no right border, and a bottom border of `1px solid var(--line)`. Supplementary skeleton classes are `sidebar-head`, `sidebar-title`, `nav-overview`, `nav-links`, `nav-group`, `wrap`, `brand-kicker`, `brand-name`, `brand-sub`, `field-label`, and `field-value`.

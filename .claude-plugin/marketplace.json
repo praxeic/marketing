@@ -5,14 +5,14 @@
     "url": "https://praxeic.com/"
   },
   "metadata": {
-    "description": "Build one local marketing site from saved customer research, including the Website area and /website-audit.",
+    "description": "Website area and /website-audit from saved customer research.",
     "version": "0.12.0"
   },
   "plugins": [
     {
       "name": "praxeic-marketing",
       "source": "./plugin",
-      "description": "Build a local marketing site with a Website area, /website-audit, an implementation plan, offers, copy, social content, and practice reports from saved customer research.",
+      "description": "Website area, /website-audit, offers, copy, social, and practice from saved customer research.",
       "version": "0.12.0",
       "category": "marketing",
       "keywords": [
