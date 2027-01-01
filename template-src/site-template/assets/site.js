@@ -1152,7 +1152,7 @@ ${items.length ? `<section class="px-sec before-publish-checklist">${Html.hd('Be
       const l = d.landing || {}, v = l[part], o = Html.obj(v) ? v : {}, f = (x) => (this.biz.ready() ? this.biz.fill(x) : x);
       if (part === 'headline') return { h: f(l.headline), p: f(l.subhead) };
       if (part === 'form') return { form: Html.arr(o.fields).map((x) => x.label), button: (l.cta || {}).button };
-      const it = (x) => (x.question ? { t: f(x.question), p: f(x.answer) } : x.name ? { t: f(x.name), p: f(x.description) } : f(x.text || x));
+      const it = (x) => (x.question ? { t: f(x.question), p: f(x.answer) || 'Answer to add' } : x.name ? { t: f(x.name), p: f(x.description) } : f(x.text || x));
       return { h: f(o.subhead || o.name), p: [o.tagline, ...Html.arr(o.paragraphs).map((x) => x.text || x)].filter(Boolean).map(f), items: Html.arr(Array.isArray(v) ? v : o.items || o.steps || o.perfectFor).map(it) };
     }
   }
@@ -1966,7 +1966,7 @@ ${inner}
       const items = this.list(faq).filter((o) => o && typeof o === 'object').map((o) => {
         const q = String(o.question || '').trim();
         const a = String(o.answer || '').trim();
-        if (!q && !a) return '';
+        if (!q || !a) return '';
         return `<div class="faq-item">
   <p class="faq-q"><strong>${Html.esc(q)}</strong></p>
   <p>${Html.esc(a)}</p>

@@ -23,8 +23,8 @@ export class TemplatePack {
 }
 
 /** Shrinks shipped .js and .css on the way into the pack (sources stay readable in template-src/).
-    JS keeps every line and its order: only leading indentation, blank lines and whole-line // comments
-    outside template literals go. CSS loses comments and the spaces around { } ; , outside strings. */
+    JS keeps its order: leading indentation, blank lines and whole-line // comments outside template
+    literals go, and a line ending in ; { or , (outside template literals) takes the next line onto it. CSS loses comments and the spaces around { } ; , outside strings. */
 export class SourceCompactor {
   compact(path, content) {
     if (path.endsWith('.js') || path.endsWith('.mjs')) return path.startsWith('assets/') ? this.js(content) : content;
@@ -34,13 +34,16 @@ export class SourceCompactor {
 
   js(src) {
     const out = [];
-    let ticks = 0;
+    let ticks = 0, joinable = false;
     for (const raw of src.split('\n')) {
       const line = ticks % 2 ? raw : raw.trim();
       const inTemplate = ticks % 2 === 1;
       ticks += (raw.replace(/\\./g, '').match(/`/g) || []).length;
       if (!inTemplate && (line === '' || line.startsWith('//'))) continue;
-      out.push(inTemplate ? raw.trimStart() : line);
+      const prev = out.length - 1;
+      if (!inTemplate && joinable) out[prev] += line;
+      else out.push(inTemplate ? raw.trimStart() : line);
+      joinable = ticks % 2 === 0 && !line.includes('//') && /[;{,]$/.test(out[out.length - 1]) && !(out[out.length - 1].match(/`/g) || []).length;
     }
     return out.join('\n') + '\n';
   }
