@@ -1,6 +1,6 @@
 # Social Media area (`sm-*`): book appointments from organic social
 
-Build these 7 pages after OFFER and MARKETING COPY, using `method.md` envelope, never-overwrite, and `JSON.stringify` rules. Every path ends in a **booked appointment**. Groups get value; offers go on the personal profile. **No booking/scheduling links anywhere** (no service, booking page, or `bookingUrl`): suggest a call time in conversation and book it by hand.
+Build these 7 pages after OFFER and MARKETING COPY; use `../marketing-research/data-format.md` for IDs/envelopes and `method.md` for shared writing rules. Every path ends in a **booked appointment**. Groups get value; offers go on the personal profile. **No booking/scheduling links anywhere** (no service, booking page, or `bookingUrl`): suggest a call time in conversation and book it by hand.
 
 **Ready to post.** Use business name from `data/owner.js`, offer from `data/marketing.js`, and links/CTA from `data/business.js` (otherwise `data/marketing.js` `contact`). With a `business.js` `name`, use no `[...]` placeholders: offers ask for comment/message; booking replies suggest a time; pre-call includes `landingUrl` when given; links are owner-owned; write around missing facts ("I'll send you the page before our call"); results state only owner-provided facts (`flag: "from your answers"`). Without `business.js`, keep `[Your sales page link]`; mark unstated results, numbers, and limits `[Confirm before publishing: ...]`.
 
@@ -64,5 +64,7 @@ When `sm-*` pages exist and the user asks for posts/calendar ("plan January"), r
 5. Report new post ids, dates, statuses marked and `.bak` files.
 
 ## Mirror and report
+
+For an audit of the owner's own accounts and progress on reruns, use `/social-audit`.
 
 Write `SOCIAL-MEDIA.md` from `sm-*`: places (name/link/status/rules), every exact post under `### <id> · <title>`, calendar (current, upcoming, then month-by-month History with status), and tracker. Report places checked, blocked searches, remaining placeholders (none in ready mode), and that the user can report timeline completion or post results.
