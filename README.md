@@ -2,7 +2,7 @@
 
 **Know exactly what to say to get your customers to want to buy your stuff.**
 
-This repository holds the Read Your Customers' Minds plugin for Claude and for ChatGPT / Codex. Its local site includes an Email area with an overview, a five-email drip sequence, and broadcasts, plus focused research areas when a user asks about a named channel, topic, or purpose. The installable plugin is the [`plugin/`](plugin/) folder; its README is [`plugin/README.md`](plugin/README.md) and the full guide is [`docs/GUIDE.md`](docs/GUIDE.md).
+This repository holds the Read Your Customers' Minds plugin for Claude and for ChatGPT / Codex. Its local site includes Website planning and `/website-audit`, plus focused research areas when a user asks about a named channel, topic, or purpose. The installable plugin is the [`plugin/`](plugin/) folder; its README is [`plugin/README.md`](plugin/README.md) and the full guide is [`docs/GUIDE.md`](docs/GUIDE.md).
 
 ## Install
 
@@ -24,7 +24,7 @@ codex plugin add praxeic-marketing@praxeic
 
 | Path | What it is |
 |---|---|
-| `plugin/` | The plugin itself: seven skills, manifests, listing icons, README, CHANGELOG, LICENSE, TRADEMARK. Only Markdown, JSON and images. |
+| `plugin/` | The plugin itself: nine skills, manifests, listing icons, README, CHANGELOG, LICENSE, TRADEMARK. Only Markdown, JSON and images. |
 | `.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json` | The `praxeic` marketplace for Claude Code and Codex, pointing at `./plugin`. |
 | `template-src/` | Editable sources of the local website template and the two map tools. `node scripts/pack-templates.mjs` packs them into Markdown inside `plugin/skills/marketing-research/`. |
 | `examples/sample-map/` | A complete sample map and website example for independent coffee shop owners. |

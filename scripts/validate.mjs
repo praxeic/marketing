@@ -35,14 +35,14 @@ class Spec {
   ];
 
   static AREAS = [
-    { id: 'plan', title: 'Plan', navHeading: 'PLAN', groups: [['Your plan', ['implementation-report', 'implementation-plan', 'daily']]] },
-    { id: 'research', title: 'Research', navHeading: 'RESEARCH', groups: [['', ['overview']], ['Customer', ['av-01', 'bj-01']], ['Empathy map', ['bj-02', 'bj-03', 'bj-04', 'bj-05', 'bj-06', 'bj-07', 'bj-08', 'bj-13']], ['Spending', ['bj-09', 'bj-10', 'bj-11']], ['Market gap & USP', ['bj-12', 'bj-14']], ['Competitors', ['ca-01', 'ca-02', 'ca-03', 'ca-04', 'ca-05', 'ca-06', 'ca-07', 'ca-08']]] },
-    { id: 'general', title: 'General', navHeading: 'GENERAL', groups: [['Your words', ['mc-mission', 'mc-story', 'mc-pitch', 'mc-journey', 'mc-cta']]] },
-    { id: 'social', title: 'Social Media', navHeading: 'SOCIAL MEDIA', groups: [['Strategy', ['sm-strategy', 'sm-audit', 'sm-places']], ['Posts', ['sm-group-posts', 'sm-profile-posts', 'mc-posts']], ['Conversations', ['sm-scripts']], ['Planning', ['sm-calendar', 'sm-tracker']]] },
-    { id: 'website', title: 'Website', navHeading: 'WEBSITE', groups: [['Your site', ['website-overview', 'mc-landing', 'business']], ['Your offer', ['of-01', 'of-02', 'of-03']], ['Coming later', ['website-homepage']]] },
-    { id: 'email', title: 'Email', navHeading: 'EMAIL', pages: ['em-overview', 'em-drip', 'em-broadcasts'] },
-    { id: 'ads', title: 'Ads', navHeading: 'ADS', pages: ['mc-story-ads'] },
-    { id: 'funnel', title: 'Funnel', navHeading: 'FUNNEL', pages: ['funnel-placeholder'] }
+    { id: 'plan', title: 'Plan', navHeading: 'PLAN', groups: [['Your plan', ['implementation-report','implementation-plan','daily']]] },
+    { id: 'research', title: 'Research', navHeading: 'RESEARCH', groups: [['', ['overview']], ['Customer', ['av-01','bj-01']], ['Empathy map', ['bj-02','bj-03','bj-04','bj-05','bj-06','bj-07','bj-08','bj-13']], ['Spending', ['bj-09','bj-10','bj-11']], ['Market gap & USP', ['bj-12','bj-14']], ['Competitors', ['ca-01','ca-02','ca-03','ca-04','ca-05','ca-06','ca-07','ca-08']], ['Practice', ['pr-customer']]] },
+    { id: 'gcopy', title: 'General copy', navHeading: 'GENERAL COPY', groups: [['Your offer', ['of-01','of-02','of-03']], ['Sales copy', ['mc-landing']]] },
+    { id: 'general', title: 'Marketing messaging', navHeading: 'MARKETING MESSAGING', groups: [['Your words', ['mc-mission','mc-story','mc-pitch','mc-journey','mc-cta']]] },
+    { id: 'website', title: 'Website build-out', navHeading: 'WEBSITE BUILD-OUT', groups: [['Step 1 · Website plan', ['website-overview','wb-home','wb-results','wb-sales','wb-policies','wb-contact','wb-services','wb-about','wb-team']], ['Step 2 · Assessment', ['wb-audit']], ['Step 3 · Implementation', ['wb-implement']], ['Your details', ['business']]] },
+    { id: 'social', title: 'Social media plan', navHeading: 'SOCIAL MEDIA PLAN', groups: [['Strategy', ['sm-strategy','sm-audit','sm-places']], ['Posts', ['sm-group-posts','sm-profile-posts','mc-posts']], ['Conversations', ['sm-scripts']], ['Planning', ['sm-calendar','sm-tracker']], ['Practice', ['pr-cold','pr-sales']]] },
+    { id: 'funnel', title: 'Funnel', navHeading: 'FUNNEL', soon: true, pages: ['funnel-placeholder'] },
+    { id: 'ads', title: 'Ads', navHeading: 'ADS', soon: true, pages: ['mc-story-ads'] }
   ].map((a) => (a.groups ? { ...a, groups: a.groups.map(([title, pages]) => ({ title, pages })), pages: a.groups.flatMap((g) => g[1]) } : a));
 
   static PAGES = [
@@ -93,11 +93,20 @@ class Spec {
     { id: 'sm-scripts', area: 'social', file: 'social-scripts.html', dataFile: 'data/sm-scripts.js', title: 'DM and pre-call scripts', question: 'What do you say in messages, from friend request to booked call?' },
     { id: 'sm-calendar', area: 'social', file: 'social-calendar.html', dataFile: 'data/sm-calendar.js', title: 'Posting calendar', question: 'What do we post, where, and when?' },
     { id: 'sm-tracker', area: 'social', file: 'social-tracker.html', dataFile: 'data/sm-tracker.js', title: 'Prospecting tracker', question: 'Which posts and places book appointments?' },
-    { id: 'website-overview', area: '', file: 'website.html', title: 'Website', summary: 'Build a customer-facing website from your sales page and business details. A homepage is coming in a later update.' },
-    { id: 'website-homepage', area: '', file: 'homepage.html', title: 'Homepage', placeholder: true, placeholderText: 'Coming later' },
-    { id: 'em-overview', area: 'email', file: 'email-overview.html', dataFile: 'data/em-overview.js', title: 'Email overview', question: 'How do the drip sequence and the broadcasts work together?' },
-    { id: 'em-drip', area: 'email', file: 'drip-emails.html', dataFile: 'data/em-drip.js', title: 'Drip sequence', question: 'Which 5 emails move a new subscriber from Problem Aware to Offer Aware?' },
-    { id: 'em-broadcasts', area: 'email', file: 'broadcast-emails.html', dataFile: 'data/em-broadcasts.js', title: 'Broadcasts', question: 'Which one-off emails keep the whole list warm and buying?' },
+    { id: 'website-overview', area: '', file: 'website.html', title: 'Your website', summary: 'Visitors arrive with five questions. Your site answers them in order, page by page, in three steps: plan, assessment, implementation.' },
+    { id: 'wb-home', area: 'website', file: 'homepage.html', dataFile: 'data/wb-home.js', title: 'Homepage', question: 'Does your homepage answer the five questions every visitor arrives with?' },
+    { id: 'wb-results', area: 'website', file: 'website-results.html', dataFile: 'data/wb-results.js', title: 'Results', question: 'What proof shows a visitor like this one gets results?' },
+    { id: 'wb-sales', area: 'website', file: 'website-sales-page.html', dataFile: 'data/wb-sales.js', title: 'Sales page', question: 'Does one page clearly sell your primary offer?' },
+    { id: 'wb-policies', area: 'website', file: 'website-policies.html', dataFile: 'data/wb-policies.js', title: 'Policy pages', question: 'Which policy pages does your jurisdiction call for, and which do you have?' },
+    { id: 'wb-contact', area: 'website', file: 'website-contact.html', dataFile: 'data/wb-contact.js', title: 'Contact', question: 'Can a visitor see where you are and reach you in one tap?' },
+    { id: 'wb-services', area: 'website', file: 'website-services.html', dataFile: 'data/wb-services.js', title: 'Products or services', question: 'Does a visitor know exactly what you sell?' },
+    { id: 'wb-about', area: 'website', file: 'website-about.html', dataFile: 'data/wb-about.js', title: 'About', question: 'What is your origin story, and what is your mission?' },
+    { id: 'wb-team', area: 'website', file: 'website-team.html', dataFile: 'data/wb-team.js', title: 'Team', question: 'Who are the real people behind the business, and what are their credentials?' },
+    { id: 'wb-audit', area: 'website', file: 'website-audit.html', dataFile: 'data/wb-audit.js', title: 'Website audit', question: 'What your current site does well, what holds it back, and what to fix first.' },
+    { id: 'wb-implement', area: 'website', file: 'website-implementation.html', dataFile: 'data/wb-implement.js', title: 'Website implementation plan', question: 'Every gap from your audit, as a step you can tick off.' },
+    { id: 'pr-customer', area: 'practice', file: 'practice-customer.html', dataFile: 'data/pr-customer.js', title: 'Customer conversations', question: 'Every practice conversation with a customer, and what you learned.' },
+    { id: 'pr-cold', area: 'practice', file: 'practice-cold-call.html', dataFile: 'data/pr-cold.js', title: 'Cold call practice', question: 'How each practice cold call went, and what to do better.' },
+    { id: 'pr-sales', area: 'practice', file: 'practice-sales-call.html', dataFile: 'data/pr-sales.js', title: 'Sales call practice', question: 'How each practice sales call went, and what to do better.' },
     { id: 'funnel-placeholder', area: '', file: 'funnel.html', title: 'Funnel', placeholder: true, placeholderText: 'Coming later' }
   ];
 
@@ -289,7 +298,7 @@ class Spec {
   static pageById(id) { return Spec.PAGES.find((p) => p.id === id) || null; }
   // Shells load only the shared script; site.js adds Spec.DATA_FILES and every page's data file itself.
   /** Plan pages (home + Plan area) load assets/plan.js after site.js; every other shell loads site.js only. */
-  static expectedScripts(page) { return Spec.loadsPlan(page) ? ['assets/site.js', 'assets/plan.js'] : ['assets/site.js']; }
+  static expectedScripts(page) { return Spec.loadsPlan(page) ? ['assets/site.js', 'assets/plan.js'] : /^(wb-audit|wb-implement|pr-cold|pr-sales|pr-customer)$/.test(page && page.id) ? ['assets/site.js', 'assets/review.js'] : ['assets/site.js']; }
   static loadsPlan(page) { return Boolean(page) && (page.id === 'overview' || page.area === 'plan'); }
   static allDataFiles() { return [...Spec.DATA_FILES, ...Spec.PLAN_FILES, 'data/requests.js', ...Spec.contentPages().map((p) => p.dataFile)]; }
   static commandFor(area) { return (area === 'av' || area === 'bj' || area === 'ca') ? '/marketing-research' : '/marketing'; }
@@ -512,7 +521,7 @@ class ManifestChecks {
 }
 
 class SkillChecks {
-  static EXPECTED = ['marketing', 'marketing-research', 'marketing-copy', 'practice', 'practice-customer', 'practice-cold-call', 'practice-sales-call', 'social-audit'];
+  static EXPECTED = ['marketing', 'marketing-research', 'marketing-copy', 'practice', 'practice-customer', 'practice-cold-call', 'practice-sales-call', 'social-audit', 'website-audit'];
   static URL = /(https?:\/\/|\bwww\.|\b[a-z0-9-]+\.(com|io|net|org|ai|app|dev)\b)/i;
   static PROMO = /(praxeic|free-ai-employee|utm_|ai employee|sign up|\bsubscribe\b|discount|pricing plan|upgrade|\bsulla\b)/i;
   static SKILLS = 'plugin/skills';
@@ -544,6 +553,19 @@ class SkillChecks {
     this.browserFallback();
     this.ownerInterview();
     this.practiceShared();
+    this.websiteAuditSkill();
+  }
+
+  websiteAuditSkill() {
+    const file = `${SkillChecks.SKILLS}/website-audit/SKILL.md`, r = this.report;
+    if (!r.check(this.repo.exists(file), `${file} must exist`)) return;
+    const text = this.repo.read(file), front = /^---\n([\s\S]*?)\n---\n/.exec(text);
+    r.check(Buffer.byteLength(text, 'utf8') <= 5500, `${file} must be at most 5,500 bytes`);
+    r.check(Boolean(front) && /^name:\s*website-audit\s*$/m.test(front ? front[1] : ''), `${file} must have valid website-audit frontmatter`);
+    r.check(Boolean(front && /description:\s*"[^"]*audit my website[^\"]*"/i.test(front[1])), `${file} description must trigger on a website audit`);
+    for (const heading of ['### Website plan pages (wb-*)', '### Website audit (wb-audit)', '### Website implementation (wb-implement)'])
+      r.check(text.includes(heading), `${file} must reference ${heading} in data-format.md`);
+    r.check(/Never (?:visit, )?fetch, scrape, crawl, or log into (?:any )?site/i.test(text), `${file} must restrict audits to owner-provided evidence`);
   }
 
   /** The three practice modes share one persona, session and report rule set in practice/; no mode keeps its own copy of the turn rules. */
@@ -944,18 +966,22 @@ class SidebarChecks {
   }
 
   static links(html) { return [...(html || '').matchAll(/<a\b([^>]*\bhref="([^"#]+)"[^>]*)>([\s\S]*?)<\/a>/gi)]; }
+  // The area menus in funnel order: Plan is the home (index.html); Funnel and Ads are greyed, with no link ("Coming later").
+  static navLinks(html) { return [...(html || '').matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)].map((m) => ({ attrs: m[1], href: (/\bhref="([^"]*)"/.exec(m[1]) || [])[1], text: HtmlUtils.stripTags(m[2]).trim() })); }
+  static navHref(a) { return a.soon ? undefined : a.id === 'plan' ? 'index.html' : (SidebarChecks.areaFirst(a) || {}).file; }
+  static navArea(page) { return page.id === 'overview' ? Spec.AREAS[0] : Spec.areaForPage(page.id); }
+  static navOk(links, a, i) { const l = links[i]; return Boolean(l) && l.href === SidebarChecks.navHref(a) && l.text.toUpperCase() === a.navHeading && (!a.soon || (/aria-disabled="true"/.test(l.attrs) && /title="Coming later"/.test(l.attrs))); }
 
   checkPage(label, page, html, sbHtml) {
     const r = this.report;
     const where = `${label}: ${page.file} sidebar`;
     const area = page.id === 'overview' ? null : Spec.areaForPage(page.id);
     const chips = /<div class="px-areas">[\s\S]*?<nav>([\s\S]*?)<\/nav>/i.exec(sbHtml);
-    const chipLinks = SidebarChecks.links(chips ? chips[1] : '');
-    const want = [{ title: 'Home', file: 'index.html', area: null }, ...Spec.AREAS.map((a) => ({ title: a.title, file: (SidebarChecks.areaFirst(a) || {}).file, area: a }))];
-    r.check(Boolean(chips) && chipLinks.length === want.length && want.every((w, i) => chipLinks[i][2] === w.file && HtmlUtils.stripTags(chipLinks[i][3]) === w.title),
-      `${where}: phone area switcher must show Home and the ${Spec.AREAS.length} areas in order, each linking to its first page`);
-    const curChip = chipLinks.filter((l) => /\baria-current="page"/.test(l[1]));
-    r.check(curChip.length === 1 && HtmlUtils.stripTags(curChip[0][3]) === (area ? area.title : 'Home'), `${where}: area switcher must mark the current area`);
+    const chipLinks = SidebarChecks.navLinks(chips ? chips[1] : ''), nav = SidebarChecks.navArea(page);
+    r.check(Boolean(chips) && chipLinks.length === Spec.AREAS.length && Spec.AREAS.every((a, i) => SidebarChecks.navOk(chipLinks, a, i)),
+      `${where}: phone area switcher must show the ${Spec.AREAS.length} areas in funnel order (Plan is the home, Funnel and Ads greyed with no link), with no separate Home chip`);
+    const curChip = chipLinks.filter((l) => /\baria-current="page"/.test(l.attrs));
+    r.check(nav.soon ? curChip.length === 0 : curChip.length === 1 && curChip[0].text === nav.title, `${where}: area switcher must mark the current area`);
     r.check(/<button\b[^>]*data-nav-close/.test(sbHtml) && /<div class="px-scrim"/.test(html), `${where}: drawer needs a Close button and a scrim`);
     r.check(/<button class="px-mb"[^>]*aria-expanded="false"[^>]*aria-controls="px-sb"/.test(html), `${where}: needs a Menu button with aria-controls="px-sb" aria-expanded="false"`);
     r.check(/<div class="px-shell">/.test(html), `${where}: page content must sit in .px-shell beside the sidebar`);
@@ -982,15 +1008,11 @@ class SidebarChecks {
     r.check(!/brand-sub|site-identity/.test(header), `${where}: header stays one slim row (no business blurb)`);
     r.check(/<a class="px-wm"[^>]*>praxe<span class="px-i">ı<\/span>c<\/a>/.test(header), `${where}: must render the Praxeic wordmark in the generated-site header`);
     const menu = /<nav class="px-top" aria-label="Areas">([\s\S]*?)<\/nav>/i.exec(header);
-    const links = SidebarChecks.links(menu ? menu[1] : '');
-    const area = page.id === 'overview' ? null : Spec.areaForPage(page.id);
-    r.check(Boolean(menu) && links.length === Spec.AREAS.length && Spec.AREAS.every((a, i) => {
-      const first = SidebarChecks.areaFirst(a);
-      return first && links[i][2] === first.file && HtmlUtils.stripTags(links[i][3]).toUpperCase() === a.navHeading;
-    }), `${where}: top menu must link the ${Spec.AREAS.length} areas (Plan first) in order to each area's first page`);
-    const current = links.filter((l) => /\baria-current="page"/.test(l[1])).map((l) => l[2]);
-    const first = area ? SidebarChecks.areaFirst(area) : null;
-    r.check(area ? current.length === 1 && first && current[0] === first.file : current.length === 0, `${where}: top menu must mark the current page's area${area ? '' : ' (none on the home page)'}`);
+    const links = SidebarChecks.navLinks(menu ? menu[1] : ''), area = SidebarChecks.navArea(page);
+    r.check(Boolean(menu) && links.length === Spec.AREAS.length && Spec.AREAS.every((a, i) => SidebarChecks.navOk(links, a, i)),
+      `${where}: top menu must show the ${Spec.AREAS.length} areas in funnel order (Plan first, linking to index.html; Funnel and Ads greyed with no link)`);
+    const current = links.filter((l) => /\baria-current="page"/.test(l.attrs)).map((l) => l.href);
+    r.check(area.soon ? current.length === 0 : current.length === 1 && current[0] === SidebarChecks.navHref(area), `${where}: top menu must mark the current page's area (Plan on the home page)`);
   }
 
   checkCss(label, css) {
@@ -1203,16 +1225,6 @@ class TemplateChecks {
     for (const cls of ['MapStore', 'EmpathySite', 'LandingPage', 'Html', 'BusinessInfo', 'SpecialRequests']) {
       r.check(typeof kit[cls] === 'function', `EmpathySiteKit.${cls} must be exported`);
     }
-    const legacyPageIds = { 'email-drip': 'em-drip', 'email-broadcast': 'em-broadcasts', 'mc-emails': 'em-drip' };
-    if (typeof kit.EmpathySite.resolvePageId === 'function') {
-      const legacySite = new kit.EmpathySite(store, {});
-      for (const [oldId, newId] of Object.entries(legacyPageIds)) {
-        const resolved = kit.EmpathySite.resolvePageId(oldId);
-        const html = legacySite.render(resolved);
-        r.check(resolved === newId && Array.isArray(kit.PAGES) && kit.PAGES.some((page) => page.id === resolved) && !html.includes('Page not found'),
-          `template: legacy shell id "${oldId}" must resolve and render the real ${newId} page`);
-      }
-    } else r.check(false, 'EmpathySite must resolve legacy email shell ids before rendering');
     r.check(
       Boolean(kit.CREDIT && kit.CREDIT.href === Spec.CREDIT_URL && kit.CREDIT.text === Spec.CREDIT_TEXT),
       'EmpathySiteKit.CREDIT must preserve exact Praxeic footer text and URL'
@@ -3212,292 +3224,49 @@ class SocialChecks {
  * The owner interview (data/owner.js) and the three perspectives on every av-01 and bj-* page.
  * The owner's view is shown, never used as evidence; competitor lines are ca-* competitor quotes with a source URL and date.
  */
-/** The Email area: one method overview, five ordered drip emails, and six initial broadcast formats. */
-class EmailChecks {
-  static BROADCAST_TYPES = ['value', 'story', 'myth-buster', 'case-study', 'offer', 're-engagement'];
-  static EMAIL_FIELDS = ['subject', 'preview', 'body', 'cta'];
-  static PLACEHOLDER = /\[[^\[\]]+\]/g;
+/** Website plan pages (wb-*): blurb, a browser-frame wireframe from sections[].frame, then a breakdown of each section. */
+class WebsitePlanChecks {
+  static IDS = ['wb-home', 'wb-results', 'wb-sales', 'wb-policies', 'wb-contact', 'wb-services', 'wb-about', 'wb-team'];
+  static PARTS = ['headline', 'opener', 'cost', 'marketGap', 'betterWay', 'clarity', 'benefits', 'features', 'plan', 'guarantee', 'faq', 'letter', 'form'];
+  static TEXT = ['name', 'what', 'why', 'says'];
 
-  constructor(report, scanner, auditor) { this.report = report; this.scanner = scanner; this.auditor = auditor; }
+  constructor(report, auditor) { this.report = report; this.auditor = auditor; }
 
-  nonEmpty(value) { return typeof value === 'string' && value.trim().length > 0; }
-  list(value) { return Array.isArray(value) ? value : []; }
+  str(v) { return typeof v === 'string' && v.trim().length > 0; }
 
-  static stageProblems(emails) {
-    const list = Array.isArray(emails) ? emails : [];
-    const stages = list.map((email) => Spec.STAGES.indexOf(email && email.stage));
-    const errors = [];
-    if (list.length && (!list[0] || list[0].stage !== 'Problem Aware')) errors.push('first drip email must be Problem Aware');
-    if (list.length && (!list[list.length - 1] || list[list.length - 1].stage !== 'Offer Aware')) errors.push('last drip email must be Offer Aware');
-    stages.forEach((stage, i) => {
-      if (stage < 0) errors.push(`email ${i + 1} has an invalid stage`);
-      if (i > 0 && stage >= 0 && stages[i - 1] >= 0 && stage < stages[i - 1]) errors.push(`email ${i + 1} moves backwards`);
-    });
-    return errors;
-  }
-
-  static dayProblems(emails) {
-    const list = Array.isArray(emails) ? emails : [];
-    const errors = [];
-    if (list.length && (!Number.isInteger(list[0] && list[0].day) || list[0].day !== 0)) errors.push('D1 day must be integer 0');
-    list.forEach((email, i) => {
-      if (!Number.isInteger(email && email.day)) errors.push(`email ${i + 1} day must be an integer`);
-      if (i > 0 && Number.isInteger(email && email.day) && Number.isInteger(list[i - 1] && list[i - 1].day) && email.day <= list[i - 1].day) errors.push(`email ${i + 1} day must be later than the prior email`);
-    });
-    return errors;
-  }
-
-  static broadcastStructureProblems(emails) {
-    const list = Array.isArray(emails) ? emails : [];
-    const errors = [];
-    if (list.length < EmailChecks.BROADCAST_TYPES.length) errors.push(`requires at least ${EmailChecks.BROADCAST_TYPES.length} broadcasts (found ${list.length})`);
-    list.forEach((email, i) => {
-      const expectedId = `B${i + 1}`;
-      if (!email || email.id !== expectedId) errors.push(`emails[${i}]: id must be ${expectedId}`);
-      if (i < EmailChecks.BROADCAST_TYPES.length) {
-        const expectedType = EmailChecks.BROADCAST_TYPES[i];
-        if (!email || email.type !== expectedType) errors.push(`emails[${i}]: type must be ${expectedType}`);
-      } else {
-        if (!EmailChecks.BROADCAST_TYPES.includes(email && email.type)) errors.push(`emails[${i}]: type must be one of ${EmailChecks.BROADCAST_TYPES.join(', ')}`);
-        if (!/^\d{4}-\d{2}-\d{2}$/.test(String(email && email.added || ''))) errors.push(`emails[${i}].added must be YYYY-MM-DD`);
+  run(prefix, id, d, ctx) {
+    const r = this.report, pages = ctx.pages || {}, secs = Array.isArray(d && d.sections) ? d.sections : [];
+    if (!r.check(Boolean(d && d.id === id), `${prefix}: data/${id}.js did not register id "${id}"`)) return;
+    r.check(/^\d{4}-\d{2}-\d{2}$/.test(String(d.built || '')) && d.source === 'derived', `${prefix}: built must be YYYY-MM-DD and source "derived"`);
+    r.check(this.str(d.blurb) && /^\/[a-z0-9/-]*$/.test(String(d.path || '')), `${prefix}: needs a blurb and a path starting with /`);
+    r.check(secs.length > 0 && new Set(secs.map((s) => s && s.id)).size === secs.length, `${prefix}: sections must be a non-empty list with unique ids`);
+    r.check(Array.isArray(d.laws) ? id === 'wb-policies' : true, `${prefix}: laws belong only on wb-policies`);
+    const audit = (lbl, text, refs) => this.auditor.audit(lbl, text, { quoteIndex: ctx.quoteIndex, citedRefs: refs, fallbackSources: [], checkBannedAndStats: true });
+    secs.forEach((s, i) => {
+      const sl = `${prefix}.sections[${i}]`, f = s && typeof s.frame === 'object' && s.frame ? s.frame : {};
+      if (!r.check(Boolean(s && typeof s === 'object') && /^[a-z0-9-]+$/.test(String(s.id || '')), `${sl}: needs an id in lowercase-hyphen form`)) return;
+      for (const k of WebsitePlanChecks.TEXT) r.check(this.str(s[k]), `${sl}.${k} must be non-empty`);
+      const refs = Array.isArray(s.from) ? s.from.map(String) : [];
+      for (const ref of refs) r.check(/\s/.test(ref) ? ctx.quoteIndex.has(ref) : Boolean(Spec.pageById(ref)), `${sl}.from: "${ref}" must be a page id or a quote ref that resolves`);
+      if (f.reuse != null) {
+        const [pid, part] = String(f.reuse).split(' ');
+        const ok = part ? pid === 'mc-landing' && WebsitePlanChecks.PARTS.includes(part) && Boolean(pages[pid] && pages[pid].landing && pages[pid].landing[part === 'headline' ? 'headline' : part === 'form' ? 'form' : part])
+          : Boolean(pages[pid] && pages[pid].statement);
+        r.check(ok, `${sl}.frame.reuse "${f.reuse}" must name saved copy ("<pageId>" with a statement, or "mc-landing <part>")`);
       }
+      if (id === 'wb-sales') r.check(/^mc-landing /.test(String(f.reuse || '')) && !f.h && !f.p && !f.items, `${sl}: the sales page takes its copy from mc-landing (frame.reuse only)`);
+      for (const c of Array.isArray(s.checklist) ? s.checklist : []) r.check(this.str(c && c.t) && [true, false, null].includes(c.have), `${sl}.checklist: each row needs t and have true, false or null`);
+      const texts = [s.what, s.why, s.says, s.owner, s.rule, f.h, f.p, f.button, ...(Array.isArray(f.items) ? f.items : []).flatMap((x) => (x && typeof x === 'object' ? [x.t, x.p] : [x])),
+        ...(Array.isArray(s.choices) ? s.choices : []).flatMap((x) => [x && x.t, x && x.p]), ...(Array.isArray(s.checklist) ? s.checklist : []).map((x) => x && x.p)];
+      texts.filter((t) => this.str(t)).forEach((t, j) => audit(`${sl} text ${j + 1}`, t, refs.filter((x) => /\s/.test(x))));
     });
-    return errors;
-  }
-
-  static voiceProblems(text, bodyText = text) {
-    const body = String(text || '');
-    const plain = ConfirmMarker.strip(body);
-    const issues = [];
-    if (PostChecks.DASH.test(body)) issues.push('contains an em dash or dash-used en dash');
-    if (PostChecks.AI_TELLS.test(plain)) issues.push('contains an AI-tell phrase');
-    if ((body.match(PostChecks.EMOJI) || []).length > 1) issues.push('contains more than one emoji');
-    if (new RegExp(PostChecks.HASHTAG.source).test(body)) issues.push('contains a hashtag');
-    if (PostChecks.STYLED.test(body)) issues.push('contains Unicode bold or italic letters');
-    if (TextAuditor.INLINE_REF.test(body)) issues.push('contains an inline quote id');
-    TextAuditor.INLINE_REF.lastIndex = 0;
-    ConfirmMarker.strip(bodyText).split(/\n\s*\n/).forEach((paragraph, i) => {
-      const sentences = paragraph.trim().match(PostChecks.SENTENCE_END) || [];
-      if (sentences.length > 2) issues.push(`paragraph ${i + 1} has more than two sentences`);
-    });
-    return issues;
-  }
-
-  run(prefix, id, data, context) {
-    const r = this.report;
-    const isOverview = id === 'em-overview';
-    r.check(data.source === (isOverview ? 'method' : 'derived'), `${prefix}: source must be "${isOverview ? 'method' : 'derived'}"`);
-    const booking = SocialRules.bookingLinks(data);
-    r.check(booking.length === 0, `${prefix}: no booking or scheduling links in EMAIL (found ${booking.join(', ')})`);
-    const businessBooking = context.business && context.business.get('bookingUrl');
-    r.check(!businessBooking || !JSON.stringify(data).includes(businessBooking), `${prefix}: must not include the business.js bookingUrl`);
-    if (isOverview) this.overview(prefix, data);
-    else if (id === 'em-drip') this.drip(prefix, data, context);
-    else this.broadcasts(prefix, data, context);
-    if (!isOverview) this.beforePublish(prefix, data);
-  }
-
-  overview(prefix, data) {
-    const blocks = this.list(data.blocks);
-    const types = blocks.map((block) => block && block.type);
-    this.report.check(JSON.stringify(types) === JSON.stringify(['steps', 'table', 'list']), `${prefix}: requires exactly one steps, one table and one list block, in that order`);
-    const steps = blocks.find((block) => block && block.type === 'steps');
-    const rhythm = blocks.find((block) => block && block.type === 'table');
-    const rules = blocks.find((block) => block && block.type === 'list');
-    this.report.check(Boolean(steps && steps.heading === 'How the two work together'), `${prefix}: steps block heading must be "How the two work together"`);
-    this.report.check(Boolean(rhythm && rhythm.heading === 'Sending rhythm' && JSON.stringify(rhythm.columns) === JSON.stringify(['When', 'What goes out', 'Why'])), `${prefix}: table block must be "Sending rhythm" with columns When | What goes out | Why`);
-    this.report.check(Boolean(rules && this.nonEmpty(rules.heading)), `${prefix}: list block must have a sending-rules heading`);
-  }
-
-  drip(prefix, data, context) {
-    const emails = this.list(data.emails);
-    this.report.check(emails.length === 5, `${prefix}: requires exactly 5 drip emails (found ${emails.length})`);
-    emails.forEach((email, i) => {
-      const expected = `D${i + 1}`;
-      this.report.check(email && email.id === expected, `${prefix}.emails[${i}]: id must be ${expected}`);
-    });
-    for (const problem of EmailChecks.dayProblems(emails)) this.report.check(false, `${prefix}.emails: ${problem}`);
-    for (const problem of EmailChecks.stageProblems(emails)) this.report.check(false, `${prefix}.emails: ${problem}`);
-    emails.forEach((email, i) => this.email(prefix, email, i, 'drip', context));
-  }
-
-  broadcasts(prefix, data, context) {
-    const emails = this.list(data.emails);
-    for (const problem of EmailChecks.broadcastStructureProblems(emails)) this.report.check(false, `${prefix}: ${problem}`);
-    emails.forEach((email, i) => {
-      for (const key of ['title', 'when', 'purpose']) this.report.check(this.nonEmpty(email && email[key]), `${prefix}.emails[${i}].${key} must be non-empty`);
-    });
-    emails.forEach((email, i) => this.email(prefix, email, i, 'broadcast', context));
-    const caseStudies = emails.filter((email) => email && email.type === 'case-study');
-    for (const caseStudy of caseStudies) {
-      if (this.ownerHasResults(context.business)) this.report.check(caseStudy.flag === 'from your answers', `${prefix}.case-study: owner-provided results must use flag "from your answers"`);
-      for (const problem of this.caseStudyProblems(caseStudy, context.business)) this.report.check(false, `${prefix}.case-study: ${problem}`);
+    for (const [i, l] of (Array.isArray(d.laws) ? d.laws : []).entries()) r.check(this.str(l && l.t) && this.str(l && l.p), `${prefix}.laws[${i}]: needs t and p`);
+    const html = ctx.renderedHtml;
+    if (html != null) {
+      r.check(html.includes('class="px-panel wb-frame"') && !html.includes('Not built yet'), `${prefix}: rendered page must show the browser-frame wireframe`);
+      r.check(secs.every((s) => s && html.includes(`id="wb-${s.id}"`)), `${prefix}: rendered frame must hold every section`);
+      if (id === 'wb-policies') r.check(html.includes('This is not legal advice.'), `${prefix}: policy page must say it is not legal advice`);
     }
-  }
-
-  ownerResultTexts(business) {
-    const data = business && business.data;
-    if (!data || typeof data !== 'object' || Array.isArray(data)) return [];
-    return Object.entries(data)
-      .filter(([key, value]) => BusinessFacts.RESULT_FIELD.test(key) && this.nonEmpty(value))
-      .map(([, value]) => this.scanner.normalize(value).toLowerCase());
-  }
-
-  ownerHasResults(business) {
-    return this.ownerResultTexts(business).length > 0;
-  }
-
-  normalizedResultText(text) {
-    return this.scanner.normalize(ConfirmMarker.strip(text)).toLowerCase().replace(/[.!?]+$/, '');
-  }
-
-  numericSentenceSpans(body) {
-    const text = String(body || ''), spans = [];
-    for (const match of text.matchAll(/[^.!?\n]+(?:[.!?]+(?=\s|$)|(?=\n|$))/g)) {
-      const sentence = match[0].trim();
-      if (!/\d/.test(sentence)) continue;
-      const start = match.index + match[0].indexOf(sentence);
-      const core = sentence.replace(/[.!?]+$/, '');
-      spans.push({ start, end: start + core.length, text: core });
-    }
-    return spans;
-  }
-
-  sentenceIsConfirmed(body, span) {
-    return [...String(body || '').matchAll(ConfirmMarker.PATTERN)].some((marker) => span.start >= marker.index && span.end <= marker.index + marker[0].length);
-  }
-
-  caseStudyProblems(caseStudy, business) {
-    const body = String(caseStudy && caseStudy.body || ''), results = this.ownerResultTexts(business), problems = [];
-    if (!results.length && !ConfirmMarker.extract(body).length) problems.push('result lines need [Confirm before publishing: ...] markers until the owner provides results');
-    for (const sentence of this.numericSentenceSpans(body)) {
-      const normalized = this.normalizedResultText(sentence.text);
-      const ownerProvided = normalized && results.some((result) => result.includes(normalized));
-      if (!ownerProvided && !this.sentenceIsConfirmed(body, sentence)) problems.push(`numeric result sentence "${sentence.text}" needs a Confirm marker or must match an owner result`);
-    }
-    return problems;
-  }
-
-  email(prefix, email, index, kind, context) {
-    const r = this.report;
-    const label = `${prefix}.emails[${index}]`;
-    const refs = context.checkRefs(`${label}.quoteRefs`, email && email.quoteRefs, context.quoteIndex);
-    if (context.source !== 'method') r.check(refs.length > 0, `${label}: map-mode email requires non-empty quoteRefs`);
-    r.check(Array.isArray(email && email.altSubjects) && email.altSubjects.length === 2, `${label}.altSubjects must have exactly 2 alternatives`);
-    const alternates = this.list(email && email.altSubjects);
-    for (const value of alternates) r.check(this.nonEmpty(value), `${label}.altSubjects entries must be non-empty`);
-    const distinct = [email && email.subject, ...alternates].map((x) => String(x || '').trim().toLowerCase());
-    r.check(new Set(distinct).size === distinct.length, `${label}: subject and altSubjects must be distinct`);
-    for (const key of EmailChecks.EMAIL_FIELDS) r.check(this.nonEmpty(email && email[key]), `${label}.${key} must be non-empty`);
-    for (const key of ['subject', 'preview', 'cta', ...alternates.map((_, i) => `altSubjects[${i}]`)]) {
-      const value = key.startsWith('altSubjects[') ? alternates[Number(/\d+/.exec(key)[0])] : (email && email[key]);
-      r.check(!String(value || '').includes('\n') && !String(value || '').includes('\r'), `${label}.${key} must be one line`);
-    }
-    const preview = String(email && email.preview || '');
-    r.check(preview.length <= 110, `${label}.preview must be <= 110 characters (found ${preview.length})`);
-    if (kind === 'drip') {
-      r.check(Number.isInteger(email && email.day), `${label}.day must be an integer`);
-      r.check(Spec.STAGES.includes(email && email.stage), `${label}.stage must be one of STAGES`);
-    }
-    r.check(typeof (email && email.flag) === 'string' && Spec.VALID_FLAGS.has(email.flag), `${label}.flag must be a valid flag`);
-
-    const texts = [email && email.subject, ...alternates, email && email.preview, email && email.body, email && email.cta].map((x) => String(x || ''));
-    const joined = texts.join('\n');
-    for (const issue of EmailChecks.voiceProblems(joined, email && email.body)) r.check(false, `${label}: ${issue}`);
-    for (const key of ['subject', ...alternates.map((_, i) => `altSubjects[${i}]`), 'preview', 'body', 'cta']) {
-      const value = key.startsWith('altSubjects[') ? alternates[Number(/\d+/.exec(key)[0])] : (email && email[key]);
-      this.auditor.audit(`${label}.${key}`, value, {
-        quoteIndex: context.quoteIndex, citedRefs: [...context.pagePool, ...refs], fallbackSources: context.fallbackSources,
-        checkBannedAndStats: true
-      });
-    }
-    const booking = SocialRules.bookingLinks(email);
-    r.check(booking.length === 0, `${label}: no booking or scheduling links are allowed (found ${booking.join(', ')})`);
-    const bookingUrl = context.business && context.business.get('bookingUrl');
-    r.check(!bookingUrl || !joined.includes(bookingUrl), `${label}: must not use the business.js bookingUrl`);
-    const replyCta = /\b(?:reply|write back|hit reply|email me)\b/i.test(String(email && email.cta || ''));
-    const ownerLinks = context.business ? [context.business.get('landingUrl'), context.business.get('website')].filter(Boolean) : [];
-    const ownedLinkCta = ownerLinks.some((url) => String(email && email.cta || '').includes(url));
-    r.check(replyCta || ownedLinkCta, `${label}.cta must ask for a reply or use the owner's landingUrl or website`);
-    this.checkGuarantees(label, joined, context.business);
-  }
-
-  beforePublish(prefix, data) {
-    const r = this.report;
-    const lines = data.beforePublish;
-    const expected = [...new Set(this.list(data.emails).flatMap((email) => [email && email.title, email && email.when, email && email.purpose, email && email.subject, ...this.list(email && email.altSubjects), email && email.preview, email && email.body, email && email.cta]
-      .flatMap((value) => [...String(value || '').matchAll(EmailChecks.PLACEHOLDER)].map((match) => match[0]))))];
-    r.check(Array.isArray(lines), `${prefix}: requires top-level beforePublish array`);
-    const items = this.list(lines);
-    expected.forEach((marker) => r.check(items.some((line) => String(line || '').includes(marker)), `${prefix}: placeholder ${marker} must appear in beforePublish`));
-    items.forEach((line, i) => {
-      r.check(this.nonEmpty(line), `${prefix}.beforePublish[${i}] must be non-empty`);
-      r.check(expected.some((marker) => String(line || '').includes(marker)), `${prefix}.beforePublish[${i}] must quote a placeholder that remains in an email`);
-    });
-  }
-
-  checkGuarantees(label, text, business) {
-    const phrase = /\b(?:guarantee(?:d)?|refund|money[- ]back|risk[- ]free)\b/i;
-    const negative = /\b(?:no|without|not)\s+(?:a\s+)?(?:guarantee|refund)\b/i;
-    const positiveMention = (String(text || '').match(/[^.!?\n]+(?:[.!?]+(?=\s|$)|(?=\n|$))/g) || [])
-      .some((sentence) => phrase.test(sentence) && !negative.test(sentence));
-    if (!positiveMention) return;
-    const stated = business && business.get('guarantee');
-    this.report.check(Boolean(stated && String(text || '').includes(stated)), `${label}: guarantee or refund terms must match the owner-stated business.js guarantee exactly`);
-  }
-
-  checkMirror(repo, mapDir, label, pages) {
-    const path = join(mapDir, 'EMAIL.md');
-    if (!this.report.check(repo.exists(path), `${label}: EMAIL.md is missing (mirror of the Email area)`)) return;
-    const md = repo.read(path);
-    for (const id of ['em-drip', 'em-broadcasts']) {
-      const data = pages && pages[id];
-      for (const email of this.list(data && data.emails)) {
-        this.report.check(this.nonEmpty(email.subject) && md.includes(email.subject), `${label}: EMAIL.md is missing subject line "${email.subject || ''}"`);
-      }
-    }
-  }
-
-  static selfTest(report) {
-    const six = EmailChecks.BROADCAST_TYPES.map((type, i) => ({ id: `B${i + 1}`, type }));
-    const appended = [...six, { id: 'B7', type: 'value', added: '2026-12-30' }];
-    report.check(EmailChecks.broadcastStructureProblems(six).length === 0 && EmailChecks.broadcastStructureProblems(appended).length === 0 &&
-      EmailChecks.broadcastStructureProblems([...six, { id: 'B7', type: 'value' }]).length > 0 &&
-      EmailChecks.broadcastStructureProblems([...six, { id: 'B7', type: 'unknown', added: '2026-12-30' }]).length > 0,
-      'email self-test: broadcasts keep B1-B6 types in order and allow dated B7+ additions only');
-    const scanner = { normalize: (value) => String(value || '').normalize('NFC').replace(/\s+/g, ' ').trim() };
-    const checks = new EmailChecks(report, scanner, {});
-    const interviewOnly = { keys: new Map([['audience', { answer: 'They want results without another spreadsheet' }]]) };
-    const noBusinessResults = { data: {} };
-    report.check(interviewOnly.keys.get('audience').answer === 'They want results without another spreadsheet' && !checks.ownerHasResults(noBusinessResults) &&
-      checks.caseStudyProblems({ body: 'They want results without another spreadsheet.' }, noBusinessResults).some((problem) => problem.includes('Confirm before publishing')),
-      'email self-test: an interview answer saying "They want results without another spreadsheet" does not replace Confirm markers');
-    const acceptedBusinessChecks = [];
-    new BusinessChecks({ check: (ok) => acceptedBusinessChecks.push(ok) }, scanner).checkData('email self-test', { name: 'Shop', results: 'The owner cut close time from 3 hours to 20 minutes.' });
-    const rejectedBusinessChecks = [];
-    new BusinessChecks({ check: (ok) => rejectedBusinessChecks.push(ok) }, scanner).checkData('email self-test', { name: 'Shop', results: [] });
-    report.check(acceptedBusinessChecks.length > 0 && acceptedBusinessChecks.every(Boolean) && rejectedBusinessChecks.includes(false),
-      'email self-test: business.js accepts explicit plain-text result fields and rejects malformed result values');
-    const ownerResults = { data: { results: 'A customer used the weekly report.' } };
-    const invented = { body: 'We cut her close time from 3 hours to 20 minutes.' };
-    report.check(checks.ownerHasResults(ownerResults) && checks.caseStudyProblems(invented, ownerResults).some((problem) => problem.includes('3 hours to 20 minutes')) &&
-      checks.caseStudyProblems({ body: '[Confirm before publishing: We cut her close time from 3 hours to 20 minutes]' }, ownerResults).length === 0,
-      'email self-test: an invented numeric case-study result fails unless its full sentence is confirmed');
-    const matchingResults = { data: { outcome: 'We cut her close time from 3 hours to 20 minutes.' } };
-    report.check(checks.caseStudyProblems({ body: 'we cut her close time from 3 hours to 20 minutes' }, matchingResults).length === 0,
-      'email self-test: a numeric case-study sentence matching a normalized owner outcome passes');
-    const guaranteeOutcomes = [];
-    new EmailChecks({ check: (ok) => guaranteeOutcomes.push(ok) }, scanner, {}).checkGuarantees('self-test', 'We offer no refund. A guaranteed result is yours.', { get: () => 'A refund is in the terms.' });
-    report.check(guaranteeOutcomes.length === 1 && guaranteeOutcomes[0] === false, 'email self-test: a negated guarantee only skips its own sentence');
-    report.check(EmailChecks.dayProblems([{ day: 0 }, { day: 2 }]).length === 0 && EmailChecks.dayProblems([{ day: 1 }, { day: 1 }]).length > 0, 'email self-test: drip days start at zero and increase strictly');
-    report.check(EmailChecks.stageProblems([{ stage: 'Problem Aware' }, { stage: 'Solution Aware' }, { stage: 'Problem Aware' }, { stage: 'Offer Aware' }]).length > 0, 'email self-test: a backward awareness stage fails');
-    const voice = EmailChecks.voiceProblems('In summary, this seamless process — #fast.');
-    report.check(voice.some((issue) => issue.includes('AI-tell')) && voice.some((issue) => issue.includes('dash')) && voice.some((issue) => issue.includes('hashtag')), 'email self-test: AI tells, dashes and hashtags fail');
-    const fields = 'Subject one.\nAlternate one.\nAlternate two.\nPreview line.\nHi there.\n\nThanks for reading.\nReply if useful.';
-    // risk: voice compliance; subject and preview lines must not inflate body paragraph counts.
-    report.check(!EmailChecks.voiceProblems(fields, 'Hi there.\n\nThanks for reading.\nReply if useful.').some((issue) => issue.includes('paragraph') && issue.includes('sentences')), 'email self-test: only body paragraphs count toward the two-sentence limit');
-    // risk: voice compliance; a real three-sentence body paragraph must be rejected.
-    report.check(EmailChecks.voiceProblems('Subject line.', 'One. Two. Three.').some((issue) => issue.includes('paragraph') && issue.includes('sentences')), 'email self-test: a three-sentence body paragraph fails');
   }
 }
 
@@ -4079,11 +3848,6 @@ class PageDataChecks {
     } else if (id === 'mc-posts') {
       const audit = (lbl, txt, refs) => this.auditor.audit(lbl, txt, { quoteIndex, citedRefs: [...pagePool, ...(refs || [])], fallbackSources, checkBannedAndStats: true });
       new PostChecks(r, this.auditor, this.scanner).run(prefix, d, audit, statedTexts || [], quoteIndex, (lbl, refs, qi) => this.checkRefs(lbl, refs, qi));
-    } else if (Spec.pageById(id).area === 'email') {
-      new EmailChecks(r, this.scanner, this.auditor).run(prefix, id, d, {
-        quoteIndex, pagePool, fallbackSources, business, owner: ctx.owner, source: d.source,
-        checkRefs: (lbl, refs) => this.checkRefs(lbl, refs, quoteIndex)
-      });
     }
   }
 
@@ -5206,6 +4970,11 @@ class ExampleSiteChecks {
 
     for (const pageMeta of Spec.contentPages()) {
       if (!this.repo.exists(join(siteRel, pageMeta.dataFile))) continue;
+      if (/^(wb-audit|wb-implement|pr-cold|pr-sales|pr-customer)$/.test(pageMeta.id)) continue; // ReviewDataChecks covers these.
+      if (WebsitePlanChecks.IDS.includes(pageMeta.id)) {
+        new WebsitePlanChecks(r, this.dataChecks.auditor).run(`${label}: ${pageMeta.id}`, pageMeta.id, pages[pageMeta.id], { quoteIndex, pages, renderedHtml: renderedById ? renderedById.get(pageMeta.id) : null });
+        continue;
+      }
       this.dataChecks.checkPage(pageMeta, pages[pageMeta.id], {
         label,
         quoteIndex,
@@ -5226,12 +4995,10 @@ class ExampleSiteChecks {
     }
 
     this.checkSocialMirror(siteRel, mapDir, label, pages);
-    new EmailChecks(r, this.scanner, this.dataChecks.auditor).checkMirror(this.repo, mapDir, label, pages);
     new SocialHistoryChecks(this.report).run(label, this.repo.path(siteRel), pages);
     SocialHistoryChecks.selfTest(this.report, pages);
     SocialRules.selfTest(this.report);
     HeadlineRule.selfTest(this.report);
-    EmailChecks.selfTest(this.report);
     this.voiceChecks.run(label, pages, quoteIndex);
     this.noteCountChecks.run(label, pages, ctx.EmpathyMap.overviewData);
     const landingRel = join(siteRel, 'landing.html');
@@ -5563,12 +5330,89 @@ ExampleSiteChecks.prototype.checkSocialMirror = function (siteRel, mapDir, label
   }
 };
 
+/** Website audit, website implementation and practice history data (data/wb-audit.js, data/wb-implement.js, data/pr-*.js):
+    shape and state values only, in every example site that has them. */
+class ReviewDataChecks {
+  static CHECKS = 'hero start phone how testimonials steps guarantee plain feedback faq results sales policies contact services about team human pages brand badges'.split(' ');
+  static STATES = ['doing', 'partly', 'not-yet', 'not-checked'];
+  static DATE = /^\d{4}-\d{2}-\d{2}$/;
+  static ROWS = {
+    'pr-cold': ['Opener', 'Problem found', 'Relevance of the meeting', 'Trust', 'The ask', 'Show-up proofing', 'Objection isolation', 'Personality handling', 'Covertness', 'They said it'],
+    'pr-sales': ['P1 surface problem', 'P2 emotional pain', 'P3 duration', 'D1 surface desire', 'D2 emotional desire', 'D3 duration of wanting', 'Take-away (they said it)', 'Buying gap', 'Offer relevance', 'Trust while presenting', 'Clarity (x of 4)', 'Decision authority locked before the ask', 'Objections handled before the ask', 'Q1 soft commitment', 'Q2 big commitment', 'Objection isolation', 'Getting paid', 'Personality handling', 'Covertness', 'They said it']
+  };
+
+  constructor(repo, report) { this.repo = repo; this.report = report; }
+
+  // The object a data file passes to EmpathyMap.page(), or null when it does not parse.
+  load(rel) {
+    let got = null;
+    try { vm.runInNewContext(this.repo.read(rel), { EmpathyMap: { page: (d) => { got = d; } } }); } catch (e) { /* reported below */ }
+    return got;
+  }
+
+  str(v) { return typeof v === 'string' && v.trim() !== ''; }
+
+  run() {
+    const pages = new Set(Spec.PAGES.map((p) => p.id).concat('website-overview', 'wb-home', 'wb-results', 'wb-sales', 'wb-policies', 'wb-contact', 'wb-services', 'wb-about', 'wb-team'));
+    for (const dir of this.repo.listDir('examples/sample-map')) {
+      const at = `examples/sample-map/${dir}/site/data`;
+      let audit = null;
+      for (const id of ['wb-audit', 'wb-implement', 'pr-cold', 'pr-sales', 'pr-customer']) {
+        const rel = `${at}/${id}.js`;
+        if (!this.repo.exists(rel)) continue;
+        const d = this.load(rel), r = this.report, L = rel;
+        if (!r.check(d && d.id === id && ReviewDataChecks.DATE.test(d.built), `${L}: must call EmpathyMap.page with id "${id}" and a YYYY-MM-DD built date`)) continue;
+        if (id === 'wb-audit') { audit = d; this.audit(L, d, pages); } else if (id === 'wb-implement') this.implement(L, d, audit); else this.practice(L, id, d);
+      }
+    }
+  }
+
+  audit(L, d, pages) {
+    const r = this.report, S = ReviewDataChecks.STATES, C = Array.isArray(d.checks) ? d.checks : [], fixes = Array.isArray(d.fixes) ? d.fixes : [];
+    r.check(d.basis && ReviewDataChecks.DATE.test(d.basis.on) && this.str(d.basis.sources), `${L}: basis needs on (YYYY-MM-DD) and sources`);
+    r.check(JSON.stringify(C.map((c) => c && c.id)) === JSON.stringify(ReviewDataChecks.CHECKS), `${L}: checks must list all ${ReviewDataChecks.CHECKS.length} check ids in page order`);
+    C.forEach((c, i) => {
+      r.check(c && this.str(c.t) && pages.has(c.a) && S.includes(c.state), `${L}: checks[${i}] needs t, a registered plan page, and state ${S.join('|')}`);
+      if (c && c.state !== 'not-checked') r.check(this.str(c.saw) && this.str(c.src), `${L}: checks[${i}] needs saw and src unless not-checked`);
+      if (c && 'fix' in c) r.check(Number.isInteger(c.fix) && c.fix >= 1 && c.fix <= fixes.length, `${L}: checks[${i}].fix must number one of the fixes`);
+    });
+    r.check(fixes.length >= 1 && fixes.length <= 3 && fixes.every((f) => f && this.str(f.title) && this.str(f.why) && this.str(f.do) && Array.isArray(f.checks) && f.checks.every((x) => ReviewDataChecks.CHECKS.includes(x))), `${L}: fixes must be 1-3 items with title, why, do and known check ids`);
+    const h = Array.isArray(d.history) ? d.history : [];
+    r.check(h.every((x) => x && ReviewDataChecks.DATE.test(x.on) && x.on < d.basis.on && x.checks && Object.entries(x.checks).every(([k, v]) => ReviewDataChecks.CHECKS.includes(k) && S.includes(v))), `${L}: history entries need an earlier on date and known check states`);
+    r.check(h.every((x, i) => !i || h[i - 1].on <= x.on), `${L}: history must be oldest first`);
+  }
+
+  implement(L, d, audit) {
+    const r = this.report, open = new Set((audit && Array.isArray(audit.checks) ? audit.checks : []).filter((c) => c && c.state !== 'doing').map((c) => c.id)), st = Array.isArray(d.steps) ? d.steps : [];
+    r.check(audit && st.length > 0, `${L}: needs data/wb-audit.js and at least one step`);
+    r.check(new Set(st.map((s) => s && s.id)).size === st.length, `${L}: step ids must be unique`);
+    st.forEach((s, i) => r.check(s && open.has(s.id) && this.str(s.t) && this.str(s.do), `${L}: steps[${i}] needs t, do and the id of an audit check that is not doing`));
+    r.check([...open].every((id) => st.some((s) => s && s.id === id)), `${L}: every audit check that is not doing needs a step`);
+  }
+
+  practice(L, id, d) {
+    const r = this.report, ss = Array.isArray(d.sessions) ? d.sessions : [];
+    r.check(ss.length > 0, `${L}: sessions must be a non-empty array`);
+    ss.forEach((s, i) => {
+      const at = `${L}: sessions[${i}]`;
+      r.check(s && ReviewDataChecks.DATE.test(s.on), `${at}.on must be YYYY-MM-DD`);
+      if (id === 'pr-customer') { r.check(/^\d{4}-\d{2}-\d{2}-\d{4}-interview(-\d+)?\.md$/.test(s.file) && [s.tested, s.learned].every((a) => Array.isArray(a) && a.length && a.every((x) => this.str(x))), `${at} needs file (…-interview.md), tested and learned`); return; }
+      const rows = ReviewDataChecks.ROWS[id], sc = Array.isArray(s.scores) ? s.scores : [];
+      r.check(new RegExp(`^\\d{4}-\\d{2}-\\d{2}-\\d{4}-${id === 'pr-cold' ? 'cold' : 'sales'}-call(-\\d+)?$`).test(s.folder) && this.str(s.outcome), `${at} needs outcome and a practice folder name`);
+      r.check(JSON.stringify(sc.map((x) => Array.isArray(x) && x[0])) === JSON.stringify(rows), `${at}.scores must be the report-format scorecard rows in order`);
+      sc.forEach((x, k) => r.check(Array.isArray(x) && (Number.isInteger(x[1]) && x[1] >= 0 && x[1] <= 10 || x[1] === 'n/a' && x[0] === 'Objection isolation') && this.str(x[2]), `${at}.scores[${k}] needs a 0-10 score (n/a only for Objection isolation) and evidence`));
+      r.check(['keep', 'next'].every((k) => Array.isArray(s[k]) && s[k].length && s[k].every((x) => this.str(x))), `${at} needs keep and next lines`);
+    });
+  }
+}
+
 class Validator {
   constructor(root) { this.repo = new Repo(root); this.report = new Report(); }
   run() {
     new ManifestChecks(this.repo, this.report).run();
     new SkillChecks(this.repo, this.report).run();
     new SocialAuditChecks(this.repo, this.report).run();
+    new ReviewDataChecks(this.repo, this.report).run();
     new LegacyCommandChecks(this.repo, this.report).run();
     new PluginFileChecks(this.repo, this.report).run();
     new PackRoundTripChecks(this.repo, this.report).run();

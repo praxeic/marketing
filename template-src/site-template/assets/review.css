@@ -1,0 +1,6 @@
+/* Review pages (website audit, implementation plan, practice sessions): only what site.css and plan.css don't already cover. */
+.rv-s{margin-top:14px}
+.rv-s summary{display:grid;gap:4px;padding:18px 22px;cursor:pointer}
+.rv-s summary b{font:700 18px/1.3 var(--display)}
+.rv-b{padding:0 22px 22px}
+.rv-b .ir-cols{margin:16px 0}

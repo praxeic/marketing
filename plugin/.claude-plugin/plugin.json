@@ -1,8 +1,8 @@
 {
   "name": "praxeic-marketing",
   "displayName": "Read Your Customers' Minds",
-  "version": "0.11.0",
-  "description": "Know exactly what to say to get your customers to want to buy your stuff. Start with /marketing for your offer, marketing copy, social posts and sales page; it routes customer research to /marketing-research, new copy and copy checks to /marketing-copy, and rehearsals to /practice.",
+  "version": "0.12.0",
+  "description": "Know exactly what to say to win customers. Start with /marketing for your offer, copy, website plan, social plan and sales page, all built from real customer research. /website-audit shows what to fix on your site.",
   "license": "SEE LICENSE IN LICENSE",
   "repository": "https://github.com/praxeic/marketing",
   "keywords": [

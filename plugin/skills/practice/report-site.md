@@ -1,6 +1,6 @@
 # Building the report website
 
-Every cold or sales call ends with a local website: one page per section, with a left menu, styled like the user's research site. Content and section order come only from `report-format.md`; this file covers construction. Build it in the user's project folder. The plugin contains no HTML, CSS, or scripts.
+Each cold or sales call gets a local scoring website: one page per section, with a left menu, styled like the user's research site. Content and order come from `report-format.md`; this file covers construction. Build it in the user's project folder. The plugin contains no HTML, CSS, or scripts.
 
 ## Location and mirror
 
@@ -50,5 +50,9 @@ Each page uses the same skeleton: doctype, English HTML, charset/viewport/title,
 ## Check before delivery
 
 Verify every page and menu/pager link exists, current page is marked, and pages match `REPORT.md`. Give the user `index.html` (opens from disk; no server) and `REPORT.md` paths.
+
+## Save every practice session in the marketing site
+
+Append each session to `data/pr-cold.js`, `data/pr-sales.js`, or `data/pr-customer.js` per `../marketing-research/data-format.md` under `### Practice pages (pr-*)`. Keep dated folders and append-only history; back up target as `.bak`. Customer saves transcript/notes, not scores. Never change `data/practice-customer.js`. If no site, keep session/report and explain.
 
 The nav includes Overview at `index.html`, applicable pages in table order, and “Back to the empathy map” at `../../site/index.html`. At `max-width: 800px`, set `.site-nav` to static position, auto width/height, no transform, visible, no shadow, no right border, and a bottom border of `1px solid var(--line)`. Supplementary skeleton classes are `sidebar-head`, `sidebar-title`, `nav-overview`, `nav-links`, `nav-group`, `wrap`, `brand-kicker`, `brand-name`, `brand-sub`, `field-label`, and `field-value`.

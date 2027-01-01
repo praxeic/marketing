@@ -6,7 +6,7 @@ Written by /marketing from this map. No customer results are claimed here; anyth
 
 _Why does this business exist, in the customer's words?_
 
-**Main statement:** A world without coffee shop owners finding out months too late that the shop stopped paying them. One day independent coffee shop owners will get to run a shop they are proud of, on numbers they trust, and still make it home for dinner. We take the late-night money question off their kitchen table and answer it in plain words every week so they can achieve a shop they are proud of, on numbers they trust, and still make it home for dinner. [inference]
+**Main statement:** A world without coffee shop owners finding out months too late that the shop stopped paying them. One day independent coffee shop owners will get to run a shop they are proud of, on numbers they trust, and still make it home for dinner. We take the late-night money question off their kitchen table and answer it in plain words every week, so they always know where they stand. [inference]
 
 **The evidence:**
 
@@ -50,7 +50,7 @@ _Why does this business exist, in the customer's words?_
 
 _How do you explain what you do in one sentence?_
 
-**Main statement:** I help independent coffee shop owners know every week that their shop is healthy and can pay them without spending their evenings as the shop's unpaid bookkeeper by turning the POS and payroll they already use into one plain-words Monday note. [inference]
+**Main statement:** I help coffee shop owners know every week that the shop can pay them, without being the shop's unpaid bookkeeper, by sending one plain note every Monday. [inference]
 
 **The evidence:**
 
@@ -72,10 +72,10 @@ _How do you explain what you do in one sentence?_
 
 ### Slots
 
-- **AUDIENCE:** independent coffee shop owners (cites bj-01 Q01)
-- **DESIRE:** know every week that their shop is healthy and can pay them (cites bj-05 Q08)
-- **PROBLEM:** spending their evenings as the shop's unpaid bookkeeper (cites bj-01 Q01, bj-06 Q03)
-- **SOLUTION:** turning the POS and payroll they already use into one plain-words Monday note [inference] (cites bj-10 Q01)
+- **AUDIENCE:** coffee shop owners (cites bj-01 Q01)
+- **DESIRE:** know every week that the shop can pay them (cites bj-05 Q08)
+- **PROBLEM:** being the shop's unpaid bookkeeper (cites bj-01 Q01, bj-06 Q03)
+- **SOLUTION:** sending one plain note every Monday [inference] (cites bj-10 Q01)
 
 ### Worth exploring (Exploratory: not proven yet)
 
@@ -89,7 +89,7 @@ _How do you explain what you do in one sentence?_
 
 _What story earns trust?_
 
-**Main statement:** At Weekly Shop Check, we know you want to run a coffee shop you are proud of and still have a life outside it. In order to do that, you need to know every week whether the shop is OK and can pay you. The problem is the numbers arrive late, buried in reports that stopped being clear, while you carry the books after close. Which makes you feel exhausted, stretched thin and quietly afraid of the slow months. Nobody wants to come to loathe the dream they built. We believe a one-shop owner deserves a plain answer every week, not a demo built for restaurant groups. Which is why we built the Monday note: one plain-words check from the POS and payroll you already use, with a pay-yourself line right at the top. [inference]
+**Main statement:** At Weekly Shop Check, we know you want to run a coffee shop you are proud of and still have a life outside it. To do that, you need to know every week whether the shop is OK and can pay you. The problem is the numbers arrive late, buried in reports that stopped being clear, while you carry the books after close. It leaves you exhausted and quietly afraid of the slow months. Nobody wants to come to loathe the dream they built. We believe a one-shop owner deserves a plain answer every week, not a demo built for restaurant groups. Which is why we built the Monday note: one plain-words check from the POS and payroll you already use, with a pay-yourself line right at the top. [inference]
 
 **The evidence:**
 
@@ -138,7 +138,7 @@ _What story earns trust?_
 
 _What are the three simple steps to get started?_
 
-**Main statement:** Here's how to know every week that your shop can pay you: 1. Tell us about your shop in the short form 2. Connect your POS and payroll read-only in one short setup call 3. Read your first Monday note with your morning coffee. So, tell us about your shop, and get a plain answer every Monday, so that you can run the shop you are proud of without the late-night bookkeeping shift. [inference]
+**Main statement:** Here's how to know every week that your shop can pay you: 1. Tell us about your shop in the short form 2. Connect your POS and payroll read-only in one short setup call 3. Read your first Monday note with your morning coffee. Tell us about your shop today and by Monday you'll know where you stand, so you can run the shop you are proud of without the late-night bookkeeping shift. [inference]
 
 **The evidence:**
 
@@ -485,9 +485,9 @@ The business details (name, price, guarantee, sign-off, phone, email and booking
 - **Step 2:** One short setup call connects those tools read-only for the Monday note. (No buyer quote: from your answers)
 - **Step 3:** Read the Monday note and use its three answers to see where the shop stands. (No buyer quote: offer feature)
 - **Guarantee:** `[Your guarantee]`, filled from the Business page (No buyer quote: the owner's statement)
-- **FAQ 1:** Does the Monday note replace my accountant? The stated offer is one plain-words note from the POS and payroll you already use. (bj-11 Q03)
-- **FAQ 2:** What does the note tell me? It is described as three answers: whether the shop is OK, whether last week covered your pay, and the one thing to watch. (bj-05 Q08, bj-11 Q05)
-- **FAQ 3:** How are my POS and payroll used? The offer describes a read-only connection to the POS and payroll you already use. (No buyer quote: inference)
+- **FAQ 1:** Does the Monday note replace my accountant? No. Your accountant still does your books and taxes. The note tells you every Monday where the shop stands, so you're not waiting on them to find out. (bj-11 Q03)
+- **FAQ 2:** What does the note tell me? Three things: whether the shop is OK, whether last week covered your pay, and the one thing to watch. (bj-05 Q08, bj-11 Q05)
+- **FAQ 3:** How are my POS and payroll used? We only read them. Nothing at the counter or in payroll changes. (No buyer quote: inference)
 - **FAQ 4:** What does it cost, and when can it start? It is `[Your price]`. It starts once one short setup call connects your POS and payroll read-only. (No buyer quote: from your answers)
 - **Closing letter (Paragraph 1):** You opened a coffee shop for the coffee, the people, and the work you care about, not to spend every evening translating reports. (bj-03 Q06, bj-04 Q03)
 - **Closing letter (Paragraph 2):** Owners have described wondering whether the shop could pay them and seeing the numbers too late. (bj-05 Q07, bj-05 Q08)

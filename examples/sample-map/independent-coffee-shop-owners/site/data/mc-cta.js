@@ -3,7 +3,7 @@ EmpathyMap.page({
   "built": "2026-12-27",
   "source": "derived",
   "statement": {
-    "text": "Here's how to know every week that your shop can pay you: 1. Tell us about your shop in the short form 2. Connect your POS and payroll read-only in one short setup call 3. Read your first Monday note with your morning coffee. So, tell us about your shop, and get a plain answer every Monday, so that you can run the shop you are proud of without the late-night bookkeeping shift.",
+    "text": "Here's how to know every week that your shop can pay you: 1. Tell us about your shop in the short form 2. Connect your POS and payroll read-only in one short setup call 3. Read your first Monday note with your morning coffee. Tell us about your shop today and by Monday you'll know where you stand, so you can run the shop you are proud of without the late-night bookkeeping shift.",
     "flag": "inference"
   },
   "quotes": [],

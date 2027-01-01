@@ -3,7 +3,7 @@ EmpathyMap.page({
   "built": "2026-12-27",
   "source": "derived",
   "statement": {
-    "text": "I help independent coffee shop owners know every week that their shop is healthy and can pay them without spending their evenings as the shop's unpaid bookkeeper by turning the POS and payroll they already use into one plain-words Monday note.",
+    "text": "I help coffee shop owners know every week that the shop can pay them, without being the shop's unpaid bookkeeper, by sending one plain note every Monday.",
     "flag": "inference"
   },
   "quotes": [],
@@ -29,7 +29,7 @@ EmpathyMap.page({
       "items": [
         {
           "label": "AUDIENCE",
-          "text": "independent coffee shop owners",
+          "text": "coffee shop owners",
           "flag": "",
           "quoteRefs": [
             "bj-01 Q01"
@@ -37,7 +37,7 @@ EmpathyMap.page({
         },
         {
           "label": "DESIRE",
-          "text": "know every week that their shop is healthy and can pay them",
+          "text": "know every week that the shop can pay them",
           "flag": "",
           "quoteRefs": [
             "bj-05 Q08"
@@ -45,7 +45,7 @@ EmpathyMap.page({
         },
         {
           "label": "PROBLEM",
-          "text": "spending their evenings as the shop's unpaid bookkeeper",
+          "text": "being the shop's unpaid bookkeeper",
           "flag": "",
           "quoteRefs": [
             "bj-01 Q01",
@@ -54,7 +54,7 @@ EmpathyMap.page({
         },
         {
           "label": "SOLUTION",
-          "text": "turning the POS and payroll they already use into one plain-words Monday note",
+          "text": "sending one plain note every Monday",
           "flag": "inference",
           "quoteRefs": [
             "bj-10 Q01"

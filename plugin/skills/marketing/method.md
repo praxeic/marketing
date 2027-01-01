@@ -1,18 +1,14 @@
 # Offer and Marketing Copy Method
 
-Read this before writing `data/marketing.js`, any `data/of-*.js`, `data/mc-*.js` or `data/em-*.js` file, `OFFER.md`, `MARKETING-COPY.md`, `EMAIL.md`, or `landing.html`. Use `../marketing-research/data-format.md` for IDs, filenames, envelopes, and exact block schemas.
+Use before writing offer/copy data, mirrors, or `landing.html`. `../marketing-research/data-format.md` owns IDs and schemas; the slot-to-source table below maps copy to evidence.
 
-## Plan, focus report, and practice card
+## Human critic pass (all generated copy)
 
-For `/marketing` generation, follow the **Build the Plan data** subsection in `SKILL.md`; `../marketing-research/data-format.md` is the single field contract.
-
-### Research inputs
-
-Use the page IDs and research meanings in `../marketing-research/data-format.md`. Its site map replaces the repeated page list; the slot-to-source table later in this file remains the copy-specific evidence map.
+Before saving copy, take a human critic's perspective and ask, **"How would a real person object to this copy?"** Read it aloud; rewrite until it sounds human. Remove list-dumping, stacked audience types or traits, robotic phrasing, and jargon; name who the business helps once, in the plain words a customer would use about themselves. Fill templates in order but smooth their joins; never repeat a phrase, and pick the strongest feeling instead of listing three. Keep every surviving claim grounded and honest. Apply this to `/marketing-copy`, all General messaging, Website copy, and social posts.
 
 ## Area 3: OFFER (3 pages — build these first)
 
-Build `of-01`, `of-02`, and `of-03` before Marketing Copy so every ad, email, and landing page pulls from one consistent offer.
+Build `of-01`, `of-02`, and `of-03` before Marketing Copy so downstream work uses one consistent offer.
 
 ### Design principles for any industry's offer
 
@@ -52,6 +48,7 @@ Use the three exact cards and titles in `../marketing-research/data-format.md` u
 - **Owner-facing only:** this is for the business owner, not for customers.
 - **`statement.text`:** filled workbook template:
   > "A world without (PROBLEM). One day (AUDIENCE) will get (DESIRE). (EMPATHY) so they can achieve (DESIRE)."
+  Reword the second DESIRE; never repeat it.
 Use the `Slots` fields/labels defined for `mc-mission` in `../marketing-research/data-format.md`.
 
 ### 5. Elevator pitch (`mc-pitch`)
@@ -59,6 +56,7 @@ Use the `Slots` fields/labels defined for `mc-mission` in `../marketing-research
 - **Question:** `How do you explain what you do in one sentence?`
 - **`statement.text`:** filled workbook template:
   > "I help (AUDIENCE) get (DESIRE) without (PROBLEM) by (SOLUTION)."
+  One breath (about 25 words): AUDIENCE is one plain group, never a list; SOLUTION in everyday words.
 Use the `Slots` fields/labels defined for `mc-pitch` in `../marketing-research/data-format.md`.
 
 ### 6. Marketing story (`mc-story`)
@@ -107,7 +105,7 @@ Use the exact `mc-story-ads` shape in `data-format.md`: one `The slice` fields b
 4. **Cost of inaction.** Use a line such as `You shouldn't have to choose between [this] and [that]`, then exactly two paragraphs: honest six-month and six-year costs. Use `[Your stat]` if no sourced stat; invent no amounts/outcomes.
 5. **Belief and market gap.** Exactly three paragraphs: `At [Company], we believe...` plus `[Your experience]`; usual advice/options and why they fail; then the `It is not your fault.` reframe in paragraph three.
 6. **Better way.** Natural subhead `There's a better way.` First paragraph starts `Unlike...` and explains mechanism against generic competitor categories, not brands; follow with exactly three `Imagine...` lines.
-7. **Offer clarity.** Name the offer, give one plain clarity line, then `Perfect for` and three specific buyer situations.
+7. **Offer clarity.** Name the offer, give one plain clarity line, then `Perfect for` and three specific buyer situations (moments they'd recognize, not audience labels).
 8. **Benefits.** `You'll be able to:` plus 3–5 concrete bullets; each has `(so you can ...)` or `(without ...)`.
 9. **Image and first full value stack.** `[IMAGE]` before one `Included`/`What others charge` table; add `Total value`, `Your price`, and CTA one: `YES! I want my [offer]`.
 10. **Deliverables.** Natural subhead (e.g. `What your setup includes`), then `[DEMONSTRATION VIDEO]` or `[IMAGE]`, concise deliverables, and result. No unstated delivery date; use `[Your timeline]`.
@@ -115,19 +113,19 @@ Use the exact `mc-story-ads` shape in `data-format.md`: one `The slice` fields b
 12. **Repeat the value stack and CTA two.** Recap the same items and price in a short offer block; repeat `YES! I want my [offer]`, no second full table.
 13. **Guarantee and proof.** `[Your guarantee]` unless owner explicitly stated a real promise they honor; then `[TESTIMONIAL]`.
 14. **Why now.** Keep beat; use only a real seasonal/capacity reason or `[Your reason to act now]`. No fabricated scarcity, timers, deadlines, or delivery windows.
-15. **Common questions.** Answer 3–5 real map objections. Don't invent service, integration, price, timing, contract, or cancellation terms; use short placeholders if unstated.
+15. **Common questions.** Answer 3–5 real map objections. Don't invent service, integration, price, timing, contract, or cancellation terms. Unknown placeholders vanish once `business.js` exists: answer from owner facts or ask.
 16. **Closing letter.** Start `From the desk of [Your name], [Your city]`, remind what matters and waiting's cost, then sign `[Your name], [Your title]`.
 17. **`[TESTIMONIAL SECTION]`** placeholder.
 18. **Final offer and CTA three.** Repeat offer and `Your price`; end with a lead `<form method="post">` with no `action` and `YES! I want my [offer]` submit button.
 
-**Ready to use (when `data/business.js` exists).** Follow `SKILL.md`/`data-format.md` owner/no-placeholder rules: omit beats 3/17 and beat 13's proof; use photo/logo/prices only when supplied; omit unsupported guarantee/urgency; sign with `ownerName`/`city`/`ownerTitle` (or business name); replace beat 18 with owner CTA/contact. Buttons link to booking page, otherwise landing.
+**Ready to use (when `data/business.js` exists):** omit beats 3/17 and unsupported proof; use only supplied photo/logo/prices; omit unsupported guarantee/urgency; sign with saved owner details; replace beat 18 with owner CTA/contact. Buttons use the supplied booking page, else landing.
 
-**Evidence and honesty rules:** Follow `data-format.md`'s `mc-landing` quote/placeholder contract: only exact buyer/prospect quotes, each backed by its own `quoteRefs`. In `copy-landing.html` and `MARKETING-COPY.md`, trace every paragraph, pull-quote, Imagine line, benefit, feature, plan step, and FAQ item; show refs or `No buyer quote: your claim, confirm it`. Never use 8+ consecutive map-quote words as unquoted prose. Follow any quote-introducing line immediately with its quote. In the letter, attribute only by generic role; never name source sites/domains, publications, companies, platforms, competitors, or authors. Do not use `testimonial`, `testimonials`, `our customers`, or `reviews` outside `[TESTIMONIAL]`/`[TESTIMONIAL SECTION]`; no em/en dashes as dashes, AI tells, made-up proof, or hidden promises. Do not state lock-in, contract, cancel-anytime, guarantee/refund/money-back/risk-free, within-N-days/weeks, first-week/month delivery, credit-meter, walk-away, or keep-what-is-yours terms unless owner-stated. Otherwise use short inline placeholders (such as `[Your terms]`, `[Your timeline]`, `[Your price]`, `[Your guarantee]`) listed in `landing.beforePublish`. Keep confirmation sentences/checklist off `landing.html`; `connectNote` is an HTML comment only.
+**Evidence and honesty:** use only exact buyer/prospect quotes, each with its own `quoteRefs`. In `copy-landing.html` and `MARKETING-COPY.md`, trace every paragraph, quote, Imagine line, benefit, feature, step, and FAQ with refs or `No buyer quote: your claim, confirm it`. Never reuse 8+ consecutive quote words as prose; put a quote directly after its lead-in. In the letter, use role-only attribution, never source/site/publication/company/platform/competitor/author names. Outside placeholder labels, avoid `testimonial(s)`, `our customers`, and `reviews`; no dashes, AI tells, made-up proof, or hidden promises. State lock-in, contract/cancellation, guarantee/refund/risk-free, delivery-time, credit-meter, or walk-away terms only when owner-stated; otherwise use short placeholders and list each in `landing.beforePublish`. Keep the checklist/confirmation off `landing.html`; `connectNote` is an HTML comment.
 
 **`data/mc-landing.js` shape:** Use the exact schema in `../marketing-research/data-format.md`; the beat order and writing rules above are specific to this method.
 
 
-- `data-format.md` owns `copy-landing.html`'s checklist and quote traceability and the standalone shell, link, marker, and form constraints; keep checklists and source IDs off `landing.html`. Keep the letter continuous and responsive from 390px to 1440px without horizontal scroll, fake urgency, or invented promises.
+- `data-format.md` owns the checklist, quote traceability, and shell/link/marker/form constraints. Keep source IDs and checklist off `landing.html`; keep the letter continuous and responsive without horizontal scroll, fake urgency, or invented promises.
 
 ### 11. A week of posts (`mc-posts`)
 
@@ -141,12 +139,12 @@ Use the exact `mc-story-ads` shape in `data-format.md`: one `The slice` fields b
   4. **Here's exactly how I do it** (`tactical`): `hook` (`Here's how to [result]..`); `why-fail` (why people fail, via system/platform); `wants` (paired `Here's what [X] wants:` / `Here's what they DO NOT want:` lists); `process` (numbered 4–6 steps, include `I'll break this down in a minute` and explain key step); `signoff` (sign-off + engagement-twist `P.S.`).
   5. **If you had to...** (`question-hook`): `hook` first-line stakes question (`If you...?`); `questions` (2–3 research-based bad-option questions); `principle` (short one-line sentences); `ask` (bold comment invitation).
   6. **Life-update proof** (`life-update`): `headline` plain owner milestone (supplied or marker); `story` 3–6 short lines showing method's result without selling (marker unless supplied); `close` reflective, no CTA or soft CTA.
-- **Voice checklist (every post and email; the validator checks mechanical rules):**
+- **Voice checklist (every post; the validator checks mechanical rules):**
 - One sentence/line, blank line between; max 2 sentences/paragraph, mostly short.
 - Use spoken punctuation (`..`, `…`), max 2 fillers (`Haha`, `Yea`, `Ok`, `lol`) per post, one spoken aside, and a casual sign-off (`Hope this helps.`, `Good luck!`, `Do you agree?`).
-- Posts may style hook and one key reveal in Unicode math sans-serif bold/italic; emails never use Unicode styled letters.
+- Posts may style a hook and one key reveal in Unicode math sans-serif bold/italic.
 - Use concrete research/user specifics only. Admit struggle before advising; blame prevailing knowledge/"experts", never the reader.
-- Never use em-dash or en-dash as dash; AI tells (`delve`, `game-changer`, `unlock`, `unleash`, `elevate`, `landscape`, `in today's fast-paced`, `it's not just X, it's Y`, `let's dive in`, `here's the thing:`, `tapestry`, `navigate the complexities`, `seamless`, `robust`, `leverage`, `I hope this finds you`); tidy recap or `In summary`/`In conclusion`; >1 emoji; >3 post hashtags, hashtags except final post line, or any email hashtags.
+- Never use em-dash or en-dash as dash; AI tells (`delve`, `game-changer`, `unlock`, `unleash`, `elevate`, `landscape`, `in today's fast-paced`, `it's not just X, it's Y`, `let's dive in`, `here's the thing:`, `tapestry`, `navigate the complexities`, `seamless`, `robust`, `leverage`, `I hope this finds you`); tidy recap or `In summary`/`In conclusion`; >1 emoji; >3 post hashtags or hashtags except on the final post line.
 - Cite quotes behind every pain/objection in post `quoteRefs` and page `notes`, never post text.
 - **Data shape:** Use `data-format.md`'s `mc-posts` contract; map mode needs `quoteRefs`, interview mode uses `[]` plus a flag, and `blocks` has a short how-to-use note.
 
@@ -227,201 +225,13 @@ Trace every slot/block/field to `quoteRefs`. Keep retired quick-interview `sourc
 
 ## Markdown mirror layout (`OFFER.md` and `MARKETING-COPY.md`)
 
-Write plain-text mirrors in `empathy-map/<slug>/`; skip an existing file unless the user requests refresh with a `.bak` backup. `OFFER.md`: `of-01`–`of-03`; `MARKETING-COPY.md`: `mc-mission`, `mc-pitch`, `mc-story`, `mc-cta`, `mc-journey`, `mc-story-ads`, `mc-landing`, `mc-posts`.
+Write plain-text mirrors in `empathy-map/<slug>/`; skip existing files unless refresh is approved and `.bak` exists. `OFFER.md` covers `of-01`–`of-03`; `MARKETING-COPY.md` covers `mc-mission`, `mc-pitch`, `mc-story`, `mc-cta`, `mc-journey`, `mc-story-ads`, `mc-landing`, `mc-posts`.
 
-Each page section, in order: `##` title and question; **Main statement** (bracket any non-empty flag); **The evidence** (each cited quote verbatim with source link, date, platform); clean Markdown deliverables (fields/lists/cards/steps/Big Domino/scripts/posts/emails/landing summary); **Worth exploring (Exploratory: not proven yet)** (all 1–3 items); **Notes** when present. Preserve every `[Confirm before publishing: ...]` marker exactly; the validator checks mirror parity.
+Each section: title/question, flagged **Main statement**, verbatim **Evidence** with source/date/platform, clean deliverables, 1–3 clearly exploratory angles, and optional notes. Preserve every `[Confirm before publishing: ...]` marker; validator checks mirror parity.
 
 ---
 
-## Fallback HTML skeleton for `landing.html` (when Node is unavailable)
+## Without Node: no standalone `landing.html`
 
-When Node is available, use the local landing-page builder rather than hand-editing this file. Without Node, copy this skeleton into `site/landing.html` and replace every `[SLOT]` with HTML-escaped, owner-confirmed copy. Keep the CSS and the beat order. Use role-only captions for exact buyer quotes, never name a source, platform, publisher, company, or author in the letter. Keep terms not supplied by the owner in short bracket placeholders and add each to `landing.beforePublish`. The template is generic: do not put one business's copy into the builder or this skeleton.
+The standalone `landing.html` is built only by the local landing-page builder. Without Node, skip it: the sales page already shows in the site at `copy-landing.html`, drawn from `data/mc-landing.js`. Tell the owner the publishable single file needs Node, and build it the next time Node is available.
 
-```html
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>[Headline] · [Company]</title>
-  <link rel="icon" href="data:,">
-  <style>:root{--ink:#0c1015;--ink-2:#334155;--muted:#64748b;--paper:#ffffff;--bg:#f8f9fa;--line:#e2e5e9;--lime:#ccf541;--lime-soft:#f3fccf;--font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--display:"Archivo","Helvetica Neue",Arial,system-ui,sans-serif}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.7 var(--font);overflow-x:clip}
-.letter-wrap{max-width:680px;margin:0 auto;padding:56px 22px 72px}
-a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:3px;text-underline-offset:3px}
-a:hover{background:var(--lime-soft)}
-a:focus-visible,input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
-.letter-head{margin:0 0 32px}
-h1{font-family:var(--display);font-size:clamp(30px,5.5vw,46px);line-height:1.12;letter-spacing:-.03em;margin:0 0 16px;overflow-wrap:anywhere}
-.subhead{font-size:20px;line-height:1.5;color:var(--ink-2);margin:0;overflow-wrap:anywhere}
-h2{font-family:var(--display);font-size:clamp(22px,3.6vw,28px);line-height:1.25;letter-spacing:-.02em;margin:38px 0 14px;overflow-wrap:anywhere}
-h3{font-size:18px;line-height:1.4;margin:0 0 6px;overflow-wrap:anywhere}
-p{margin:0 0 18px;overflow-wrap:anywhere}
-.beat{margin:0}
-.pull-quote{margin:24px 0;padding:4px 0 4px 18px;border-left:3px solid var(--lime)}
-.pull-quote blockquote{margin:0;font-size:19px;line-height:1.55;color:var(--ink)}
-.pull-quote figcaption{margin:6px 0 0;font-size:14px;color:var(--muted)}
-.placeholder{margin:24px 0;padding:10px 14px;border-left:3px dashed var(--line);color:var(--muted);font-size:14px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-.offer-name,.offer-lead,.lead-in{font-family:var(--display);font-size:21px;line-height:1.3;margin:28px 0 10px;overflow-wrap:anywhere}
-.offer-stack .offer-lead{margin-top:0}
-.recap-items{font-size:16px;color:var(--ink-2);margin:0 0 14px}
-.faq-q{font-size:18px;line-height:1.4;margin:0 0 6px;overflow-wrap:anywhere}
-.tagline{font-size:20px;font-weight:600;color:var(--ink-2);margin-bottom:14px}
-.perfect-for{margin-top:10px}
-.imagine-line{margin:0 0 14px}
-.benefits,.features{margin:10px 0 24px;padding-left:22px}
-.benefits li,.features li{margin:0 0 12px}
-.aside{color:var(--ink-2)}
-.offer-stack{margin:34px 0;padding:24px 0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
-.offer-stack h2{margin-top:0}
-.stack{width:100%;border-collapse:collapse;margin:10px 0 14px;font-size:16px}
-.stack th,.stack td{text-align:left;padding:9px 0;border-bottom:1px solid var(--line);vertical-align:top}
-.stack .price,.stack th:last-child{text-align:right;padding-left:14px;white-space:nowrap}
-.stack-line{display:flex;justify-content:space-between;gap:12px;font-weight:600;margin:8px 0}
-.stack-yours{font-size:20px;margin-top:12px}
-.cta-row{margin:20px 0 0}
-.btn{display:inline-block;background:var(--lime);color:var(--ink);text-decoration:none;font-weight:700;font-size:17px;padding:13px 26px;border-radius:999px;border:1px solid var(--ink);cursor:pointer}
-.btn:hover{background:#bfe92f}
-.plan-steps{list-style:none;margin:14px 0 24px;padding:0}
-.plan-steps li{margin:0 0 14px;padding-left:0}
-.faq-item{margin:22px 0;padding-top:16px;border-top:1px solid var(--line)}
-.faq-item:first-of-type{border-top:0;padding-top:0}
-.closing-letter{margin-top:38px;padding-top:26px;border-top:1px solid var(--line)}
-.from-desk{font-size:15px;font-weight:700;color:var(--muted);margin-bottom:16px}
-.signoff{margin-top:20px;font-weight:600}
-#get-started{margin-top:24px}
-form{display:grid;gap:14px;margin-top:12px}
-.field{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:600}
-.field input,.field textarea{width:100%;font:inherit;font-weight:400;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
-@media (max-width:640px){.letter-wrap{padding:36px 16px 56px}body{font-size:17px}.stack .price,.stack th:last-child{white-space:normal}}</style>
-</head>
-<body>
-  <main class="letter-wrap">
-    <header class="letter-head" data-beat="headline">
-      <h1>Now you can [desire], even if [obstacle]</h1>
-      <p class="subhead">So that [result] without [pain].</p>
-    </header>
-    <div class="beat" data-beat="opener">
-      <p>[Buyer-grounded scene.]</p>
-      <p>[Buyer pain.]</p>
-      <p>[What the buyer wants.]</p>
-      <p>[Immediate quote lead-in.]</p>
-      <figure class="pull-quote"><blockquote>[Verbatim buyer quote]</blockquote><figcaption>[Generic buyer role]</figcaption></figure>
-      <p>[The problem is not you.]</p>
-    </div>
-    <p class="placeholder" data-placeholder="TESTIMONIAL">[TESTIMONIAL]</p>
-    <div class="beat" data-beat="cost">
-      <h2>You shouldn't have to choose between [this] and [that]</h2>
-      <p>Six months from now, [cost of waiting]. [Your stat]</p>
-      <p>Six years from now, [long-term cost].</p>
-    </div>
-    <div class="beat" data-beat="market-gap">
-      <p>At [Company], we believe [what should be true]. [Your experience]</p>
-      <p>[Why usual advice fails.]</p>
-      <p>It is not your fault. [Explain the gap.]</p>
-    </div>
-    <div class="beat" data-beat="better-way">
-      <h2>There's a better way.</h2>
-      <p>Unlike [generic competitor categories], [your mechanism].</p>
-      <p class="imagine-line">Imagine [first grounded benefit].</p>
-      <p class="imagine-line">Imagine [second grounded benefit].</p>
-      <p class="imagine-line">Imagine [third grounded benefit].</p>
-    </div>
-    <div class="beat" data-beat="clarity">
-      <p class="offer-name"><strong>[Offer name]</strong></p>
-      <p class="tagline">[One clear offer line.]</p>
-      <p>[What it is, who it serves, what it does.]</p>
-      <p class="perfect-for"><strong>Perfect for</strong> [buyer situation A], [buyer situation B], and [buyer situation C].</p>
-    </div>
-    <div class="beat" data-beat="benefits">
-      <p><strong>You'll be able to:</strong></p>
-      <ul class="benefits">
-        <li>[Outcome] <span class="aside">(so you can [reason])</span></li>
-        <li>[Outcome] <span class="aside">(without [pain])</span></li>
-        <li>[Outcome] <span class="aside">(so you can [reason])</span></li>
-      </ul>
-    </div>
-    <div class="beat" data-beat="offer-1">
-      <p class="placeholder" data-placeholder="IMAGE">[IMAGE]</p>
-      <div class="offer-stack">
-        <p class="offer-lead"><strong>Everything in [Offer name]</strong></p>
-        <table class="stack">
-          <thead><tr><th scope="col">Included</th><th scope="col">What others charge</th></tr></thead>
-          <tbody>
-            <tr><td>[Included item 1]</td><td class="price">[What others charge]</td></tr>
-            <tr><td>[Included item 2]</td><td class="price">[What others charge]</td></tr>
-            <tr><td>[Included item 3]</td><td class="price">[What others charge]</td></tr>
-          </tbody>
-        </table>
-        <p class="stack-line"><span>Total value</span><span>[Total value]</span></p>
-        <p class="stack-line stack-yours"><span>Your price</span><span>[Your price]</span></p>
-        <p class="cta-row"><a class="btn" href="#get-started">YES! I want my [offer]</a></p>
-      </div>
-    </div>
-    <div class="beat" data-beat="features">
-      <h2>What your setup includes</h2>
-      <p class="placeholder" data-placeholder="DEMONSTRATION VIDEO">[DEMONSTRATION VIDEO]</p>
-      <ul class="features">
-        <li><strong>[Deliverable 1].</strong> [What the buyer receives.]</li>
-        <li><strong>[Deliverable 2].</strong> [What the buyer receives.]</li>
-        <li><strong>[Deliverable 3].</strong> [What the buyer receives.]</li>
-      </ul>
-      <p>[Clear result. Use [Your timeline] unless a delivery timeframe was stated by the owner.]</p>
-    </div>
-    <div class="beat" data-beat="plan">
-      <p class="lead-in"><strong>Here is how it works</strong></p>
-      <ol class="plan-steps">
-        <li><strong>Step 1:</strong> [First action.]</li>
-        <li><strong>Step 2:</strong> [Next.]</li>
-        <li><strong>Step 3:</strong> [Buyer action/result.]</li>
-      </ol>
-    </div>
-    <div class="beat" data-beat="offer-2">
-      <div class="offer-stack offer-recap">
-        <p class="offer-lead"><strong>Ready for [Offer name]?</strong></p>
-        <p class="recap-items">[Short plain-language recap of the included items.]</p>
-        <p class="stack-line stack-yours"><span>Your price</span><span>[Your price]</span></p>
-        <p class="cta-row"><a class="btn" href="#get-started">YES! I want my [offer]</a></p>
-      </div>
-    </div>
-    <div class="beat" data-beat="guarantee">
-      <p>[Your guarantee]</p>
-    </div>
-    <p class="placeholder" data-placeholder="TESTIMONIAL">[TESTIMONIAL]</p>
-    <div class="beat" data-beat="urgency">
-      <h2>Why now</h2>
-      <p>[A true seasonal or capacity reason, or [Your reason to act now].]</p>
-    </div>
-    <div class="beat" data-beat="faq">
-      <h2>Common questions</h2>
-      <div class="faq-item"><p class="faq-q"><strong>[Buyer objection 1?]</strong></p><p>[A truthful answer, or a short bracket placeholder for unstated facts.]</p></div>
-      <div class="faq-item"><p class="faq-q"><strong>[Buyer objection 2?]</strong></p><p>[A truthful answer, or a short bracket placeholder for unstated facts.]</p></div>
-      <div class="faq-item"><p class="faq-q"><strong>[Buyer objection 3?]</strong></p><p>[A truthful answer, or a short bracket placeholder for unstated facts.]</p></div>
-    </div>
-    <div class="beat closing-letter" data-beat="letter">
-      <p class="from-desk">From the desk of [Your name], [Your city]</p>
-      <p>[Personal closing: who the reader is and what waiting may cost.]</p>
-      <p class="signoff">[Your name], [Your title]</p>
-    </div>
-    <p class="placeholder" data-placeholder="TESTIMONIAL SECTION">[TESTIMONIAL SECTION]</p>
-    <div class="beat" data-beat="offer-final">
-      <div class="offer-stack offer-recap">
-        <p class="offer-lead"><strong>Start with [Offer name] below.</strong></p>
-        <p class="stack-line stack-yours"><span>Your price</span><span>[Your price]</span></p>
-        <div id="get-started">
-          <!-- HOW TO CONNECT THIS FORM: [Your form handler] -->
-          <form method="post">
-            <label class="field" for="field-1"><span>Your name</span><input id="field-1" name="name" type="text"></label>
-            <label class="field" for="field-2"><span>Email address</span><input id="field-2" name="email" type="email"></label>
-            <label class="field" for="field-3"><span>What would you like help with?</span><textarea id="field-3" name="message" rows="4"></textarea></label>
-            <div class="cta-row"><button class="btn" type="submit">YES! I want my [offer]</button></div>
-          </form>
-        </div>
-      </div>
-    </div>
-  </main>
-</body>
-</html>
-```

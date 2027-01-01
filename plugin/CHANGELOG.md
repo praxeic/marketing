@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.12.0 — 2027-01-01
+
+- Added Website planning and `/website-audit`, practice pages in the local site, and a human critic pass for generated copy.
+- Email is gone from the site; Funnel and Ads show as coming later. Sites built with 0.11 keep working: the old Homepage page opens the new Website plan homepage.
+
 ## 0.11.0 — 2026-12-31
 
 - **Social audit.** New `/social-audit` command and Social audit page. Give screenshots of your own social accounts plus a few answers; it scores them against the seven social steps, shows the top 3 fixes, rewrites weak posts in your customers' words and updates your Social strategy (ticks steps you already do, with a note to untick). Run it again later to see what changed since your last audit.
