@@ -1,10 +1,6 @@
 # Offer and Marketing Copy Method
 
-Read this before writing `data/marketing.js`, any `data/of-*.js`, `data/mc-*.js` or `data/em-*.js` file, `OFFER.md`, `MARKETING-COPY.md`, `EMAIL.md`, or `landing.html`. For the exact JavaScript envelope and block schemas, read `../marketing-research/data-format.md`.
-
-## Shared page envelope and rules (every `of-*`, `mc-*`, and `em-*` page)
-
-Use `../marketing-research/data-format.md` for exact page envelopes, block shapes, flags, quote rules, evidence voice, and owner-confirmation/claim safeguards. `email.md` adds the email-specific contract. This method keeps only offer and copy decisions that are not part of that shared data contract.
+Read this before writing `data/marketing.js`, any `data/of-*.js`, `data/mc-*.js` or `data/em-*.js` file, `OFFER.md`, `MARKETING-COPY.md`, `EMAIL.md`, or `landing.html`. Use `../marketing-research/data-format.md` for IDs, filenames, envelopes, and exact block schemas.
 
 ## Plan, focus report, and practice card
 
@@ -26,13 +22,13 @@ Apply to any industry:
 - **Honest exchange:** state what each side gives (real use and candid feedback); use a testimonial only if earned. Never fabricate testimonials or guarantee numbers. Confirm unstated exchange terms.
 - **Customer control:** suggest control/easy exit (for example, no lock-in) with `[Confirm before publishing: ...]` unless user-stated.
 
-### 1. Core offer (`data/of-01.js`, `offer-01-statement.html`)
+### 1. Core offer (`of-01`)
 
 - **Question:** `What do we offer, by what mechanism, and how does it work?`
 - **`statement.text`:** One clear, tailored sentence combining offer, mechanism, and customer outcome (Power Offer "Offer" step).
 Use the exact fields, labels, Big Domino heading, and statement shape in `../marketing-research/data-format.md` under **Offer**. Fill `Offer` with the focused slice, low-risk ask, honest exchange, and customer control above; `Mechanism` with the distinct method that closes the `bj-12` gap; and `How it works` with plain steps after yes. Make the Big Domino slots concrete and business-specific; end its sentence with `then every other objection falls away.` and name the belief that unlocks the sale.
 
-### 2. Headlines and benefits (`data/of-02.js`, `offer-02-building-blocks.html`)
+### 2. Headlines and benefits (`of-02`)
 
 - **Question:** `What headlines, benefits and calls to action sell it?`
 - **`statement.text`:** One sentence naming the primary transformation promise and shared angle.
@@ -40,7 +36,7 @@ Use the exact labels and block shapes in `../marketing-research/data-format.md` 
 
 For headlines, use 2–4 of each tag: cold leads with pain, magic-wand payoff, result, or curiosity plus roadblock, without product jargon; warm pairs result with curiosity or deliverable plus roadblock, contrasting the mechanism with old frustrations; hot pairs audience, offer, result(s), timeframe, and low-risk entry. Give at least 3 (typically 4–6) mechanism-to-customer benefits backed by `quoteRefs` or `flag`, and 3–5 short, natural, low-pressure friend-text CTAs for the real contact path, not stiff buttons or pushy slogans.
 
-### 3. Offer drop (`data/of-03.js`, `offer-03-offer-drop.html`)
+### 3. Offer drop (`of-03`)
 
 - **Question:** `What three messages introduce the offer?`
 - **`statement.text`:** One sentence on how the three short messages lead with value and keep the prospect in control.
@@ -50,7 +46,7 @@ Use the three exact cards and titles in `../marketing-research/data-format.md` u
 
 ## Area 4: MARKETING COPY (8 pages + `landing.html`)
 
-### 4. Mission statement (`data/mc-mission.js`, `copy-mission.html`)
+### 4. Mission statement (`mc-mission`)
 
 - **Question:** `Why does this business exist, in the customer's words?`
 - **Owner-facing only:** this is for the business owner, not for customers.
@@ -58,34 +54,34 @@ Use the three exact cards and titles in `../marketing-research/data-format.md` u
   > "A world without (PROBLEM). One day (AUDIENCE) will get (DESIRE). (EMPATHY) so they can achieve (DESIRE)."
 Use the `Slots` fields/labels defined for `mc-mission` in `../marketing-research/data-format.md`.
 
-### 5. Elevator pitch (`data/mc-pitch.js`, `copy-pitch.html`)
+### 5. Elevator pitch (`mc-pitch`)
 
 - **Question:** `How do you explain what you do in one sentence?`
 - **`statement.text`:** filled workbook template:
   > "I help (AUDIENCE) get (DESIRE) without (PROBLEM) by (SOLUTION)."
 Use the `Slots` fields/labels defined for `mc-pitch` in `../marketing-research/data-format.md`.
 
-### 6. Marketing story (`data/mc-story.js`, `copy-story.html`)
+### 6. Marketing story (`mc-story`)
 
 - **Question:** `What story earns trust?`
 - **`statement.text`:** filled workbook template:
   > "At (COMPANY), we know you want (DESIRE). In order to do that, (SOLUTION NEED). The problem is (PROBLEM). Which makes you feel (PAIN). Nobody wants to (FEAR). We believe (BELIEF). Which is why we (AUTHORITY / SOLUTION)."
 Use the `Slots` fields/labels defined for `mc-story` in `../marketing-research/data-format.md`.
 
-### 7. Call to action (`data/mc-cta.js`, `copy-cta.html`)
+### 7. Call to action (`mc-cta`)
 
 - **Question:** `What are the three simple steps to get started?`
 - **`statement.text`:** filled workbook template:
   > "Here's how to (RESULT): 1. (contact) 2. (action to get results) 3. (enjoy the desire). So, (contact), and get (RESULTS), so that you can (DESIRE) without (PAIN)."
 Use the exact `steps` and `Slots` blocks for `mc-cta` in `../marketing-research/data-format.md`; the steps show three simple actions to start.
 
-### 8. Buyer's journey messaging (`data/mc-journey.js`, `copy-journey.html`)
+### 8. Buyer's journey messaging (`mc-journey`)
 
 - **Question:** `What do they think and need at each of the five stages?`
 - **`statement.text`:** ONE sentence summarizing how messaging shifts from unaware recognition to a clear offer across the five stages.
 Use the exact five `fields` blocks, stage order, and labels in `../marketing-research/data-format.md` under **Marketing Copy**. For each stage, write its actual mindset/doubts, one next truth or proof, tailored stories/guides/demos, testable hooks/angles/lead magnets, audience wording, and places they spend time.
 
-### 9. Story ads funnel (`data/mc-story-ads.js`, `copy-story-ads.html`)
+### 9. Story ads funnel (`mc-story-ads`)
 
 - **Question:** `Which story ads move them from cold to hot?`
 - **`statement.text`:** One sentence explaining how cold value earns permission for the warm lead magnet and hot offer.
@@ -93,18 +89,11 @@ Use the exact five `fields` blocks, stage order, and labels in `../marketing-res
 - Earn permission at each stage; don't pitch cold strangers.
 - Open every script and short copy on a vivid, concrete quote-grounded moment (time, place, frustration), not a slogan.
 - Name the real enemy (broken workflow, hidden second shift, lock-in, leaky process), never blame the buyer; contrast the old way with the relieving new mechanism.
-- Use one focused slice, low-risk ask, honest exchange (real use + feedback; testimonial only if earned), and customer control (e.g. no lock-in). Put unstated terms in `[Confirm before publishing: ...]`.
-- **Required blocks:**
-  1. `fields` heading exactly `The slice`, with exactly `Focused slice` (narrow high-relief wedge), `Low-risk ask` (no-cost setup, time-boxed pilot, capped cohort, or reviewed application rather than open sales calendar), and `Honest exchange` (real use, honest feedback, earned testimonial only, easy exit). Mark the latter two `[Confirm before publishing: ...]` unless user-stated.
-  2. `cards` block with **exact heading** `"Stage 1 · Cold: value"`:
-     - **1–2 `Script` cards** + **1 `Short copy`**. Give only what/why value: zero product, price, or offer pitch. Viewers self-qualify on pain and desire. Open on a vivid cited moment and name the enemy.
-  3. `cards` block with **exact heading** `"Stage 2 · Warm: lead magnet"`:
-     - **1–2 `Script` cards** + **1 `Short copy`**. Offer something useful now (tonight or in minutes). Each `Script` MUST use a natural suggestion bridge from insight to lead magnet, contrasting old way and new mechanism.
-  4. `cards` block with **exact heading** `"Stage 3 · Hot: offer"`:
-     - **1–2 `Script` cards** + **1 `Short copy`**. Present `of-01` to engaged warm viewers; state the low-risk ask, honest exchange, and customer control (confirm unstated terms), then end with a friend-text CTA.
+Apply the Offer design principles above for the focused slice, low-risk ask, honest exchange, and customer control; mark unstated terms `[Confirm before publishing: ...]`.
+Use the exact `mc-story-ads` shape in `data-format.md`: one `The slice` fields block and three stage cards, each with 1–2 `Script` cards and one `Short copy`. Cold gives value only (no product, price, or pitch); warm offers useful help with an insight-to-lead-magnet suggestion bridge; hot presents `of-01`, states the low-risk ask, honest exchange, and customer control, then ends with a friend-text CTA. Mark unstated terms for confirmation.
 - **Map-mode evidence:** Every card in all three blocks has non-empty `quoteRefs` to `bj-*`/`ca-*` evidence for its vivid moment, enemy, and desire.
 
-### 10. Sales page (`data/mc-landing.js`, `copy-landing.html`, and `landing.html`)
+### 10. Sales page (`mc-landing`)
 
 - **Question:** `How does the page turn a visitor into a lead?`
 - **`statement.text`:** One sentence naming the offer and the letter's movement from recognition to a clear next step.
@@ -131,21 +120,20 @@ Use the exact five `fields` blocks, stage order, and labels in `../marketing-res
 17. **`[TESTIMONIAL SECTION]`** placeholder.
 18. **Final offer and CTA three.** Repeat offer and `Your price`; end with a lead `<form method="post">` with no `action` and `YES! I want my [offer]` submit button.
 
-**Ready to use (when `data/business.js` exists).** Follow the beats without placeholders business details can fill (SKILL.md rule 9a): omit beats 3, 13's proof, and 17; show owner photo/logo at beat 9 when given, and omit `What others charge`/`Total value` without prices; use owner's `guarantee` at beat 13 or omit it; omit beat 14 (`urgency: null`) without a true reason; sign beat 16 with `ownerName`, `city`, `ownerTitle` (or business name); replace beat 18's form with owner's `cta`, booking link, phone, email, hours, and area. Every button links to booking page, otherwise landing page.
+**Ready to use (when `data/business.js` exists).** Follow `SKILL.md`/`data-format.md` owner/no-placeholder rules: omit beats 3/17 and beat 13's proof; use photo/logo/prices only when supplied; omit unsupported guarantee/urgency; sign with `ownerName`/`city`/`ownerTitle` (or business name); replace beat 18 with owner CTA/contact. Buttons link to booking page, otherwise landing.
 
-**Evidence and honesty rules:** Use only exact buyer/prospect quotes from this map. Every quoted phrase must appear verbatim in its own `quoteRefs`, and every cited quote must be buyer/prospect voice. List each paragraph, pull-quote, Imagine line, benefit, feature, plan step, and FAQ item on `copy-landing.html` and in `MARKETING-COPY.md`; show quote refs there, or mark a line with no buyer quote as `No buyer quote: your claim, confirm it`. Never present 8+ consecutive words from a map quote as unquoted prose. Keep source IDs, citations, and source tags off `landing.html`. A sentence introducing a quote (`put it`, `said`, `said it plainly`, `named this ... in N words`, `summed up`, `wrote`, or a trailing quote-introducing colon) must be followed immediately by that quote, inline or in the next pull-quote figure; never leave a lead-in hanging before ordinary prose. In the letter, do not name source sites or domains, publications, companies, platforms, competitors, or authors. Attribute only with a generic role (`a shop owner`, `an operator`, `an industry observer`). Never use `testimonial`, `testimonials`, `our customers`, or `reviews` outside the `[TESTIMONIAL]`/`[TESTIMONIAL SECTION]` placeholders. No em-dashes or en-dashes as dashes, no AI tells, no made-up proof, and no promises hidden in parentheticals. Do not state lock-in, contract, cancel-anytime, guarantee, refund, money-back, risk-free, within-N-days/weeks, first-week/month delivery, credit-meter, walk-away, or keep-what-is-yours terms unless the owner explicitly stated them. Otherwise use short inline placeholders such as `[Your terms]`, `[Your timeline]`, `[Your price]`, or `[Your guarantee]` and list them in `landing.beforePublish`. Never put `Confirm before publishing` sentences or a visible `Before you publish` checklist on `landing.html`; `connectNote` belongs inside an HTML comment only.
+**Evidence and honesty rules:** Follow `data-format.md`'s `mc-landing` quote/placeholder contract: only exact buyer/prospect quotes, each backed by its own `quoteRefs`. In `copy-landing.html` and `MARKETING-COPY.md`, trace every paragraph, pull-quote, Imagine line, benefit, feature, plan step, and FAQ item; show refs or `No buyer quote: your claim, confirm it`. Never use 8+ consecutive map-quote words as unquoted prose. Follow any quote-introducing line immediately with its quote. In the letter, attribute only by generic role; never name source sites/domains, publications, companies, platforms, competitors, or authors. Do not use `testimonial`, `testimonials`, `our customers`, or `reviews` outside `[TESTIMONIAL]`/`[TESTIMONIAL SECTION]`; no em/en dashes as dashes, AI tells, made-up proof, or hidden promises. Do not state lock-in, contract, cancel-anytime, guarantee/refund/money-back/risk-free, within-N-days/weeks, first-week/month delivery, credit-meter, walk-away, or keep-what-is-yours terms unless owner-stated. Otherwise use short inline placeholders (such as `[Your terms]`, `[Your timeline]`, `[Your price]`, `[Your guarantee]`) listed in `landing.beforePublish`. Keep confirmation sentences/checklist off `landing.html`; `connectNote` is an HTML comment only.
 
 **`data/mc-landing.js` shape:** Use the exact schema in `../marketing-research/data-format.md`; the beat order and writing rules above are specific to this method.
 
 
-- `copy-landing.html` is the working copy and traceability view. It renders the one `Before you publish` checklist from `landing.beforePublish`, plus paragraph/quote traceability. Keep those checklists and source IDs off the standalone `landing.html`.
-- Standalone `landing.html` must use one inline `<style>`, zero `<script>` tags, zero external `src` or `href` (with `data/business.js` saved, the only links out are the owner's own booking, landing, website and social pages from it, plus `tel:` and `mailto:`; nothing loads from the network), no footer credit, no nav, no framework-label headings, no quote IDs/source tags, and invisible `data-beat` markers in the order `headline`, `opener`, `cost`, `market-gap`, `better-way`, `clarity`, `benefits`, `offer-1`, `features`, `plan`, `offer-2`, `guarantee`, `urgency`, `faq`, `letter`, `offer-final`. Render at least three `YES! I want my ...` buttons and keep the no-action `method="post"` form inside `offer-final`. It must stay a continuous single-column letter, responsive from 390px to 1440px with no horizontal scroll, no fake urgency, and no invented promises.
+- `data-format.md` owns `copy-landing.html`'s checklist and quote traceability and the standalone shell, link, marker, and form constraints; keep checklists and source IDs off `landing.html`. Keep the letter continuous and responsive from 390px to 1440px without horizontal scroll, fake urgency, or invented promises.
 
-### 11. A week of posts (`data/mc-posts.js`, `copy-posts.html`)
+### 11. A week of posts (`mc-posts`)
 
 - **Question:** `What seven posts, one per format, speak to them?`
 - **`statement.text`:** One sentence naming the week's prevailing-knowledge myths and audience.
-- **The seven posts:** one in each of six formats plus a second 7-Question post on a **different** myth. Fill slots from the map (buyer/prospect quotes for pain/objections) and user facts. Owner qualifications, numbers, clients, struggles, stories, and milestones use `[Confirm before publishing: ...]` unless user-stated.
+- Fill slots from the map (buyer/prospect quotes for pain/objections) and user facts. Owner qualifications, numbers, clients, struggles, stories, and milestones use `[Confirm before publishing: ...]` unless user-stated. The exact seven-post contract is in `data-format.md`.
 - **Formats** (`EmpathySiteKit.POST_FORMATS`; each post lists its `parts` in exactly this order):
   1. **7-Question post** (`seven-question`): First store/show `outline`: audience want; wrong prevailing knowledge; why wrong; objection exchange (their words, then a line starting `Yea but`); proper solution; benefits/desires; CTA. Then parts in order: `hook` (bold promise/contrarian claim); `credibility` (`I spent [N years] doing [X]...` only if user gave it); `problem` (`Everybody wants [Q1].` / `The problem is [Q2/Q3].`); `fix` (2–4 CAPS words, own line); `benefits` (`Once you start doing this you'll...`, then 2–4 benefit lines each with one-line elaboration); `perfect-for` (`This is perfect for people who [identity/pain].`); `spacer` (lines of `.`); `switch` (`Here's how you make the switch`, then `#1`–`#3`, each short heading + 2–4 lines); `close` (casual + CTA).
   2. **I had it backwards** (`backwards`): parts `hook` (bold contrarian `[Common thing] is a waste of time, but if you're set on it, do this..`); `authority` (user-supplied years/results only); `struggle` (owner-supplied or marker); `turning-point` (short punchy line); `reveal` (bold); `prevailing` (what "they" tell you + blunt warning containing `RUN`); `instead` (short list/3 lines); `cta` (offer help in comments or send a resource).
@@ -160,7 +148,7 @@ Use the exact five `fields` blocks, stage order, and labels in `../marketing-res
 - Use concrete research/user specifics only. Admit struggle before advising; blame prevailing knowledge/"experts", never the reader.
 - Never use em-dash or en-dash as dash; AI tells (`delve`, `game-changer`, `unlock`, `unleash`, `elevate`, `landscape`, `in today's fast-paced`, `it's not just X, it's Y`, `let's dive in`, `here's the thing:`, `tapestry`, `navigate the complexities`, `seamless`, `robust`, `leverage`, `I hope this finds you`); tidy recap or `In summary`/`In conclusion`; >1 emoji; >3 post hashtags, hashtags except final post line, or any email hashtags.
 - Cite quotes behind every pain/objection in post `quoteRefs` and page `notes`, never post text.
-- **Required structure:** top-level `posts` array of exactly 7 `{ "format": "<format id>", "title": "Post N: <short name>", "outline": [7 answers] (7-Question only), "parts": [{ "part": "<part id>", "text": "..." }], "quoteRefs": ["bj-05 Q01"], "flag": "inference" }`. Map mode requires `quoteRefs`; interview mode uses `[]` and a flag. `blocks` has a short how-to-use note.
+- **Data shape:** Use `data-format.md`'s `mc-posts` contract; map mode needs `quoteRefs`, interview mode uses `[]` plus a flag, and `blocks` has a short how-to-use note.
 
 ---
 

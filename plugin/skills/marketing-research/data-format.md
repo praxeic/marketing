@@ -158,7 +158,7 @@ EmpathyMap.marketing({
 
 ### `data/business.js`
 
-The owner's business facts: `EmpathyMap.business({ ... })` with the 21 fields `name`, `website`, `phone`, `email`, `contact`, `address`, `city`, `serviceArea`, `hours`, `license`, `ownerName`, `ownerTitle`, `offerName`, `offerPrice`, `guarantee`, `cta`, `landingUrl`, `bookingUrl`, `social` (`[{ "label", "url" }]`), `logo`, `photo`, plus `skipped`, `asked`, `updated` and an optional `note`. Exact shape, the one batch question and the `BUSINESS.md` mirror are in `owner-interview.md`. Values are plain text in the owner's words with no `[placeholder]`; links are `http(s)`; `logo` and `photo` are local paths inside the site folder. They are the owner's statements, never evidence. With a `name` saved, `landing.html` is built ready to use (no bracket placeholders), and every Marketing Copy page shows the details it uses, linked to `business.html`.
+The owner's business facts: `EmpathyMap.business({ ... })` with the 21 fields `name`, `website`, `phone`, `email`, `contact`, `address`, `city`, `serviceArea`, `hours`, `license`, `ownerName`, `ownerTitle`, `offerName`, `offerPrice`, `guarantee`, `cta`, `landingUrl`, `bookingUrl`, `social` (`[{ "label", "url" }]`), `logo`, `photo`, plus `skipped`, `asked`, `updated` and optional `note`. Every field is a string except `social`, a `{ "label", "url" }` array. `owner-interview.md` owns the one-batch questions and `BUSINESS.md` mirror. Values are the owner's plain-text statements, never evidence or `[placeholder]`; links are `http(s)` and `logo`/`photo` paths are local to the site. With `name` saved, `landing.html` has no bracket placeholders, and Marketing Copy pages show the used details linked to `business.html`.
 
 ### `data/owner.js`
 

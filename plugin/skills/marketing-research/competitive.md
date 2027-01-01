@@ -13,7 +13,6 @@ Competitive Analysis is part of every new map. Save public competitor lines abou
 Follow `browser-fallback.md` for public-only browsing, blocks, pacing, and page-text evidence; follow `data-format.md` for quote metadata, voice, flags, plain-text fields, quote integrity, references, and fingerprints. Also:
 
 - Never submit opt-ins, lead forms, checkouts, booking, or contact forms, or enter personal/business details. Map only what the public page shows; any hidden follow-up is Not found and unproven.
-- Every own quote, ad excerpt, social reference, funnel step, and media link needs a public URL and YYYY-MM-DD date: use its publication/ad-start date when shown, otherwise the access date in context or link label. Never guess a day.
 - Describe and link competitor media only. Never download, copy, screenshot-embed, hotlink, or re-host images, video, or creatives in the map, site, or repo.
 - Check ads in public ad libraries. Record blocks and zero-ad findings on the page and in data/map.js gaps; never invent ad copy or omit a checked competitor silently. Never copy personal contact details or invent ad spend, metrics, results, rates, or reviews.
 
@@ -26,11 +25,7 @@ Before the eight pages, verify a shortlist of real competitors for the user's ex
    - **Direct competitors:** businesses selling a comparable solution to the same audience.
    - **Category alternatives:** well-known tools, agencies, services, or substitutes buyers actively weigh against the user's offer.
 3. **Select at least 2 real, active competitors** (aim for 3–5 when available to compare hooks, ads, offers, funnels, and channels). Never pad with inactive, made-up, or unrelated companies.
-4. **Verify each public footprint.** For every shortlisted competitor, locate and record:
-   - Official business name and public website URL
-   - Public ad library entries (starting with Meta's public Ad Library, plus any other public ad transparency library relevant to the market)
-   - Public social profiles where this audience spends time (short-video feeds, photo/carousel feeds, professional networks, video channels, public communities, blogs)
-   - Public offer pages, landing pages, and lead-magnet opt-in pages
+4. **Verify each public footprint:** record its official name and public site; inspect public ad libraries, social profiles, offer/landing pages, and lead magnets listed below.
 
 ### Public sources to inspect (generic list)
 
@@ -46,17 +41,13 @@ If a fetch, API, web tool, or script is blocked or wrong, follow `browser-fallba
 
 ### Cost: cheaper helpers for page reading
 
-Follow `SKILL.md`'s "Cost" rules: delegate page reads, ad/quote extraction, and Step 5 URL rechecks to the cheapest capable helpers, in parallel where allowed. Keep competitor selection, evidence judgments, and page writing in the main model. Helpers follow the guardrails above; without helpers, read pages yourself.
+Follow `SKILL.md`'s Cost rules for page reads, ad/quote extraction, and URL rechecks; keep competitor selection, evidence judgments, and page writing in the main model.
 
 ## Step 2: Shared rules for every page (`ca-01` through `ca-08`)
 
-### Page map (pinned IDs, files, and titles)
+### Page map and data rules
 
-Use `data-format.md`'s **Site map and files** as the single source for all eight pinned IDs, shell paths, data paths, and titles.
-
-### Page envelope and field rules
-
-Use `data-format.md` for the envelope, block schemas, plain-text/required-field rules, flags, IDs, refs, and stages. Competitor marketing is `competitor` voice; audience comments are `buyer` or `prospect`. Never quote journalist narration or third-party advice, or use competitor quotes as `/marketing` Offer/Copy evidence. Record dates, sources, browser use/limits, blocks, zero-ad findings, and sample limits in notes.
+Use `data-format.md` for pinned IDs/files/titles and envelope, block, field, flag, ref, and stage contracts. Competitor marketing is `competitor` voice; audience comments are `buyer` or `prospect`. Never quote journalist narration or third-party advice, or use competitor quotes as `/marketing` Offer/Copy evidence. Record dates, sources, browser use/limits, blocks, zero-ad findings, and sample limits in notes.
 
 ## Step 3: How to answer each of the 8 pages
 
@@ -64,16 +55,16 @@ Use `data-format.md` for the envelope, block schemas, plain-text/required-field 
 **Question:** *Who are the competitors, and how do they answer the Buyer's Journey questions?*
 
 - **Research:** Homepage/about, primary product/service pages, and public social bios for buyer assumptions, surface desire, promised transformation, obstacle, emotion, mechanism, and verbatim hero/positioning/mission/value lines.
-- **Required block:** Use the `ca-01` card schema in `data-format.md`: one dated public-link card per real competitor (at least 2), titled with the competitor and tagged by type. Each body covers those Journey assumptions, compares them with buyer evidence, and uses `quoteRefs` for its own and relevant `bj-*` quotes; include checked date/market `meta` and `flag` (`""` when directly supported, otherwise `"inference"`).
+- **Required block:** Follow the `ca-01` contract in `data-format.md`: one dated public-link card per real competitor (at least 2), titled and tagged by type. Contrast Journey assumptions with buyer evidence; cite the card's own and relevant `bj-*` quotes, record checked date/market, and use `inference` when unsupported.
 - **Main statement:** Name the competitors and shared buyer-journey blind spot or pattern versus the user's offer.
 
 ### `ca-02` — Social by stage (`data/ca-02.js`)
 **Question:** *What do they post for each buyer's-journey stage?*
 
 - **Research:** Recent public short-video, photo/carousel, professional, video, blog, and community posts; classify patterns by exact stage and capture representative captions/openers/titles verbatim.
-- **Required block:** Use the exact `ca-02` table columns/stages from `data-format.md`; describe observed formats/topics, not guesses. `Source` names platform, public post/profile URL, and post or access date (`YYYY-MM-DD`).
+- **Required block:** Use the `ca-02` contract in `data-format.md`; describe observed formats/topics, not guesses. `Source` names the platform, public post/profile URL, and post or access date (`YYYY-MM-DD`).
 - **Optional second block:** `list` or `text` on crowded and neglected stages.
-- Note login/block limits and report only readable platforms.
+- Report only readable platforms.
 - **Main statement:** Name the stages competitors focus on and the opening for the user's offer.
 
 ### `ca-03` — Hooks and angles (`data/ca-03.js`)
@@ -87,9 +78,8 @@ Use `data-format.md` for the envelope, block schemas, plain-text/required-field 
 **Question:** *What words do their paid ads use at each awareness stage?*
 
 - **Research:** Check each competitor in Meta's public Ad Library and any other readable ad library. Classify actual copy by the exact awareness stages.
-- **Required quotes:** Own, verbatim paid-ad text with `text` (exact headline and/or primary text), public library permalink or advertiser URL, library `platform`, advertiser-page `author`, `date` (`YYYY-MM-DD`; launch date shown or access date), and `context` (active/inactive, library ID if shown, `accessed YYYY-MM-DD`, plus `via browser` when applicable).
-- **Required block:** Use `data-format.md`'s stage-tagged `ca-04` list; keep any quoted phrase verbatim and cite the matching `ca-04 Qnn` in `quoteRefs`. `flag` is empty with ad evidence or `unproven` when none was found for that stage.
-- **No active ads:** For each checked competitor with none, add `No active ads found on YYYY-MM-DD` and the public search URL to `notes`. Never invent ad words.
+- **Quotes and block:** Follow the quote metadata and stage-tagged `ca-04` list in `data-format.md`. Keep paid-ad text verbatim; note active/inactive status, library ID if shown, access date, and browser use. Cite matching `ca-04 Qnn` in `quoteRefs`; use an empty flag with ad evidence or `unproven` for a stage with none.
+- **No active ads:** Follow `data-format.md`'s exact note for each checked competitor with none.
 - **Blocked library:** On block, CAPTCHA, or login wall, stop and record exact block/date in `notes` and `data/map.js` `gaps`. If no competitor ads can be verified, mark the statement `unproven` and say why.
 - **Main statement:** Summarize verified ad language by stage, or honestly report few/no ads, and its meaning for the user's offer.
 
@@ -103,9 +93,8 @@ Use `data-format.md` for the envelope, block schemas, plain-text/required-field 
 ### `ca-06` — Funnels mapped (`data/ca-06.js`)
 **Question:** *How do their funnels work, step by step?*
 
-- **Research:** Trace each public customer-acquisition path from first touch to offer. Never submit forms or log in.
-- **Required blocks:** Use `data-format.md`'s `ca-06` steps schema: one block per competitor (at least 2), headed by its name. For missing/gated steps use `text: "Not found: <specific reason>"`, `flag: "unproven"`, and omit `url` if none exists; observed steps get public `url`, applicable `quoteRefs`, and access date in notes or quote context.
-- The labels cover paid or primary organic entry; a public landing page's headline/promise/layout; public opt-in offer and displayed fields (never submit); publicly stated follow-up only (hidden follow-up is not found); and the public core/purchase/booking page.
+- **Research:** Trace each public customer-acquisition path from first touch to offer.
+- **Required blocks:** Follow `data-format.md`'s `ca-06` contract to map public steps.
 - **Quotes:** Verbatim public landing headlines, opt-in promises, button labels, or stated follow-up copy.
 - **Main statement:** Summarize how competitors move strangers toward a sale and where their funnel friction or gaps sit.
 
@@ -114,7 +103,7 @@ Use `data-format.md` for the envelope, block schemas, plain-text/required-field 
 
 - **Research:** Public ad creatives and public social posts/videos/carousels that stand out in the first three seconds.
 - **Required block:** `cards`, one per notable piece: title with competitor/creative label; format `tag`; observed opening frame, overlay, movement/pacing, setting, and why it interrupts (`body`); competitor/platform/publish or access date (`meta`); direct public link labeled with access date; `quoteRefs` for verbatim caption/overlay/hook; `flag` empty for cited observation or `inference` for why it works.
-- **Hard media rule:** Never download, save, embed, or re-host competitor media; describe and link only.
+- **Media:** Follow the hard guardrail above; describe and link only.
 - **Main statement:** Summarize observed stopping formats/opening frames and a fit for the user's offer.
 
 ### `ca-08` — Distribution channels (`data/ca-08.js`)
@@ -128,45 +117,13 @@ Use `data-format.md` for the envelope, block schemas, plain-text/required-field 
 
 ## Step 4: Write `COMPETITIVE-ANALYSIS.md`
 
-Save a plain-text Markdown mirror at `empathy-map/<audience-slug>/COMPETITIVE-ANALYSIS.md` alongside `README.md` and `BUYERS-JOURNEY.md`.
-
-Structure `COMPETITIVE-ANALYSIS.md` cleanly in page order (`ca-01` through `ca-08`):
-
-```markdown
-# Competitive Analysis — <Audience>
-
-Tailored to: <business and offer>. Competitors: <real competitor list>. Collected <YYYY-MM-DD> from public sources.
-
-## Method and guardrails
-- Public only; no logins/CAPTCHAs/forms/posts/messages; slow pace. Describe/link media only.
-- Blocks, login walls, and zero-ad checks: <honest summary>.
-
-## ca-01 — Competitors
-**Question:** <page question>
-**Main statement:** <exact data statement> (flag if any)
-
-### The evidence
-- **Q01** (<Platform>, <YYYY-MM-DD>): "<verbatim quote>" — [Source](<public URL>)
-
-### Details
-<human-readable mirror of page blocks>
-
-### Worth exploring (Exploratory: not proven yet)
-- <1–3 items>
-
-### Notes
-- <limits, dates, blocks, gaps>
-```
-
-Repeat the section pattern for `ca-02` through `ca-08`. Every quote ID (`Q01..`), verbatim quote text, URL, platform, and date in `COMPETITIVE-ANALYSIS.md` must match the corresponding `site/data/ca-0X.js` file exactly.
+Save `COMPETITIVE-ANALYSIS.md` beside `README.md`/`BUYERS-JOURNEY.md`. Start with audience, business/offer, competitors, date, and public-only method (no logins/CAPTCHAs/forms/posts/messages; slow pace; describe/link media only), plus honest block/zero-ad notes. For each `ca-01`–`ca-08`, include exact question/statement, evidence, readable details, 1–3 exploratory items, and notes. Quote ID/text/URL/platform/date must match its data file.
 
 ---
 
 ## Step 5: Write the data files, update map.js, and verify
 
-1. Write `ca-01.js`–`ca-08.js` with `JSON.stringify`/`json.dumps`, not hand-escaped; `node --check` each and `map.js`, or validate each single call as JSON.
-2. Set concise `areas.ca`; add checked sources, browser reads, blocks, zero-ad findings, and `Competitive URL re-check: N of N URLs verified on YYYY-MM-DD` to `gaps`, preserving `areas.bj`/Journey gaps. Count only after re-check: `N own quotes`, `N cross-page references`.
-3. Leave `bj-*.js`, `of-*.js`, `mc-*.js`, `marketing.js`, and `landing.html` untouched. The `SKILL.md` unpacker writes missing CA shells.
-4. Re-open at least 5 URLs across competitors/source types (or all if fewer); include a browser-sourced URL when used. Count user-pasted quotes separately. Verify every other kept quote's exact text/voice; fix/drop failures in data and mirror. Fingerprint live quotes after verification, user-pasted quotes exactly as supplied, and re-check/re-stamp corrections per `data-format.md`. Mirror quote text/URL must match data.
-5. Confirm no media was downloaded. Check each page's statement, evidence or honest `unproven`, 1–3 explore items, notes, required blocks, quote integrity, and closed tabs.
-6. Report competitors, cross-page takeaways, reached/blocked sources, zero-ad findings, URL re-check, and `site/index.html`; note `/marketing` can use both research areas.
+1. Write `ca-01.js`–`ca-08.js` with `JSON.stringify`/`json.dumps`; syntax-check them and `map.js` (or validate each single call as JSON). The research unpacker writes missing shells; leave all `bj-*`, `of-*`, `mc-*`, `marketing.js`, and `landing.html` untouched.
+2. Set concise `areas.ca`; preserve `areas.bj` and existing Journey gaps. Add checked sources, browser reads, blocks, zero-ad findings, `Competitive URL re-check: N of N URLs verified on YYYY-MM-DD`, and (after re-check) `N own quotes`/`N cross-page references` to `gaps`.
+3. Re-open at least 5 URLs across competitors/source types (all if fewer, including a browser-sourced URL when used). Count user-pasted quotes separately; verify all other kept quotes' exact text/voice, fix or drop failures, and fingerprint live and pasted quotes. Re-check/re-stamp corrections; sync the mirror per Step 4.
+4. Check each page's statement, evidence or honest `unproven`, 1–3 explore items, notes, required blocks, quote integrity, and closed tabs. Report competitors, takeaways, reached/blocked sources, zero-ad findings, URL re-check, and `site/index.html`; note `/marketing` can use both research areas.

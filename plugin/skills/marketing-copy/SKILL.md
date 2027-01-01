@@ -10,13 +10,7 @@ Use the saved `/marketing-research` map; do not browse unless asked. For blocked
 ## Find and read the map
 
 1. Find `empathy-map/*/site/data/map.js` or `README.md`. With multiple maps, ask which audience; with none, offer `/marketing-research` (starts with owner interview).
-2. Read `map.js`/`README.md` for audience, business, industry, offer, summaries, gaps. Read only relevant details:
-   - **Avatar:** `av-01.js` or start of `BUYERS-JOURNEY.md`: profile, DISC, finances, decision-makers, objections/trust walls, buying behavior, channels, business industry. Label `inference`/`estimate` fields.
-   - **Journey:** `bj-01` profile; `bj-02` desire; `bj-03`/`04`/`13` identity/transformation; `bj-05`–`08` obstacle/feelings/urgency/inaction; `bj-09`–`12` spend/loves/hates/market gap; `bj-14` USP. Mirrors are in `BUYERS-JOURNEY.md`.
-   - **Competition:** if present, `ca-01` competitors/journey answers; `ca-02` social by stage; `ca-03` hooks; `ca-04` ads; `ca-05` offers; `ca-06` funnels; `ca-07` media; `ca-08` channels. Mirror: `COMPETITIVE-ANALYSIS.md`.
-   - **Owner/perspectives:** `owner.js`/`OWNER.md`, plus `ownerView`, `competitorView`, `confirmation` on avatar/Journey pages (rules in `../marketing-research/owner-interview.md`). Owner answers are not evidence: call them “you said,” never cite as quotes; state disagreements using confirmation read.
-   - **Offer/copy:** read `of-*.js`/`mc-*.js` for consistency; customer claims need `bj-*`/`ca-*` evidence.
-   - **Legacy:** if `00.js`–`09.js` exist without `bj-01.js`, use their files/quote IDs; mention `/marketing-research` can migrate to current seven-area site.
+2. Read `map.js`/`README.md` for audience, business, offer, summaries, and gaps. Then inspect only relevant data/mirrors: `av-01` for buyer profile; `bj-*` via `method.md`; `ca-*` via `competitive.md`; owner perspectives via `owner-interview.md`; and `of-*`/`mc-*` for copy consistency. Owner answers are “you said,” never evidence; explain disagreements using the confirmation read. Label inferred/estimated avatar traits. For v0.2 (`00.js`–`09.js` without `bj-01.js`), use its files/quote IDs and mention `/marketing-research` migration.
 
 ## Answer from the map
 
@@ -46,7 +40,7 @@ Be direct when copy leads with features while customers care about outcomes.
 
 ## Rules
 
-- Quote map text verbatim; never alter, merge, or invent quotes. Cite every point with page and local quote ID (for example `(bj-11 Q03)`).
-- Invent no stats, percentages, multipliers, dollar amounts, customer counts, or testimonials. Respect `inference`, `estimate`, `unproven`, `from your answers`, and `Worth exploring`; never present inference/exploration as proven.
+- Never alter, merge, or invent quotes.
+- Invent no stats, percentages, multipliers, dollar amounts, customer counts, or testimonials. Label inferred/exploratory claims as unproven.
 - If `ca-*.js` is missing or a relevant `bj-*` page is thin, say so and suggest competitive/targeted research. Add no links, offers, or promotion of your own.
 - Never install software/packages on the user's computer without asking and getting yes. If a tool is missing, explain what/why and continue without it if declined.
