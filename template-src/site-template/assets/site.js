@@ -27,18 +27,18 @@
 
   const AREAS = [
     { id: 'plan', title: 'Plan', groups: [['Your plan', 'implementation-report implementation-plan daily']] },
-    { id: 'research', title: 'Research', groups: [['', 'overview'], ['Customer', 'av-01 bj-01'], ['Empathy map', 'bj-02 bj-03 bj-04 bj-05 bj-06 bj-07 bj-08 bj-13'], ['Spending', 'bj-09 bj-10 bj-11'], ['Market gap & USP', 'bj-12 bj-14'], ['Competitors', 'ca-01 ca-02 ca-03 ca-04 ca-05 ca-06 ca-07 ca-08']] },
-    { id: 'general', title: 'General', groups: [['Your words', 'mc-mission mc-story mc-pitch mc-journey mc-cta']] },
-    { id: 'social', title: 'Social Media', groups: [['Strategy', 'sm-strategy sm-audit sm-places'], ['Posts', 'sm-group-posts sm-profile-posts mc-posts'], ['Conversations', 'sm-scripts'], ['Planning', 'sm-calendar sm-tracker']] },
-    { id: 'website', title: 'Website', groups: [['Your site', 'website-overview mc-landing business'], ['Your offer', 'of-01 of-02 of-03'], ['Coming later', 'website-homepage']] },
-    { id: 'email', title: 'Email', pages: 'em-overview em-drip em-broadcasts'.split(' ') },
-    { id: 'ads', title: 'Ads', pages: ['mc-story-ads'] },
-    { id: 'funnel', title: 'Funnel', pages: 'funnel-placeholder'.split(' ') }
+    { id: 'research', title: 'Research', groups: [['', 'overview'], ['Customer', 'av-01 bj-01'], ['Empathy map', 'bj-02 bj-03 bj-04 bj-05 bj-06 bj-07 bj-08 bj-13'], ['Spending', 'bj-09 bj-10 bj-11'], ['Market gap & USP', 'bj-12 bj-14'], ['Competitors', 'ca-01 ca-02 ca-03 ca-04 ca-05 ca-06 ca-07 ca-08'], ['Practice', 'pr-customer']] },
+    { id: 'gcopy', title: 'General copy', groups: [['Your offer', 'of-01 of-02 of-03'], ['Sales copy', 'mc-landing']] },
+    { id: 'general', title: 'Marketing messaging', groups: [['Your words', 'mc-mission mc-story mc-pitch mc-journey mc-cta']] },
+    { id: 'website', title: 'Website build-out', groups: [['Step 1 · Website plan', 'website-overview wb-home wb-results wb-sales wb-policies wb-contact wb-services wb-about wb-team'], ['Step 2 · Assessment', 'wb-audit'], ['Step 3 · Implementation', 'wb-implement'], ['Your details', 'business']] },
+    { id: 'social', title: 'Social media plan', groups: [['Strategy', 'sm-strategy sm-audit sm-places'], ['Posts', 'sm-group-posts sm-profile-posts mc-posts'], ['Conversations', 'sm-scripts'], ['Planning', 'sm-calendar sm-tracker'], ['Practice', 'pr-cold pr-sales']] },
+    { id: 'funnel', title: 'Funnel', soon: true, pages: 'funnel-placeholder'.split(' ') },
+    { id: 'ads', title: 'Ads', soon: true, pages: ['mc-story-ads'] }
   ].map((a) => {
     // Long areas are split into labelled sidebar groups; pages is the flat order used by the menu and pager.
     if (!a.groups) return a;
     const groups = a.groups.map(([title, ids]) => ({ title, pages: ids.split(' ') }));
-    return { id: a.id, title: a.title, groups, pages: groups.flatMap((g) => g.pages) };
+    return { id: a.id, title: a.title, soon: a.soon, groups, pages: groups.flatMap((g) => g.pages) };
   });
 
   // Social post formats for the week of posts. Each post lists its parts in exactly this order.
@@ -101,11 +101,20 @@
     { id: 'sm-scripts', area: 'social', file: 'social-scripts.html', title: 'DM and pre-call scripts', question: 'What do you say in messages, from friend request to booked call?' },
     { id: 'sm-calendar', area: 'social', file: 'social-calendar.html', title: 'Posting calendar', question: 'What do we post, where, and when?' },
     { id: 'sm-tracker', area: 'social', file: 'social-tracker.html', title: 'Prospecting tracker', question: 'Which posts and places book appointments?' },
-    { id: 'website-overview', area: '', file: 'website.html', title: 'Website', summary: 'Build a customer-facing website from your sales page and business details. A homepage is coming in a later update.' },
-    { id: 'website-homepage', area: '', file: 'homepage.html', title: 'Homepage', placeholder: true, placeholderText: 'Coming later' },
-    { id: 'em-overview', area: 'email', file: 'email-overview.html', title: 'Email overview', question: 'How do the drip sequence and the broadcasts work together?' },
-    { id: 'em-drip', area: 'email', file: 'drip-emails.html', title: 'Drip sequence', question: 'Which 5 emails move a new subscriber from Problem Aware to Offer Aware?' },
-    { id: 'em-broadcasts', area: 'email', file: 'broadcast-emails.html', title: 'Broadcasts', question: 'Which one-off emails keep the whole list warm and buying?' },
+    { id: 'website-overview', area: '', file: 'website.html', title: 'Your website', summary: 'Visitors arrive with five questions. Your site answers them in order, page by page, in three steps: plan, assessment, implementation.' },
+    { id: 'wb-home', area: 'website', file: 'homepage.html', title: 'Homepage', question: 'Does your homepage answer the five questions every visitor arrives with?' },
+    { id: 'wb-results', area: 'website', file: 'website-results.html', title: 'Results', question: 'What proof shows a visitor like this one gets results?' },
+    { id: 'wb-sales', area: 'website', file: 'website-sales-page.html', title: 'Sales page', question: 'Does one page clearly sell your primary offer?' },
+    { id: 'wb-policies', area: 'website', file: 'website-policies.html', title: 'Policy pages', question: 'Which policy pages does your jurisdiction call for, and which do you have?' },
+    { id: 'wb-contact', area: 'website', file: 'website-contact.html', title: 'Contact', question: 'Can a visitor see where you are and reach you in one tap?' },
+    { id: 'wb-services', area: 'website', file: 'website-services.html', title: 'Products or services', question: 'Does a visitor know exactly what you sell?' },
+    { id: 'wb-about', area: 'website', file: 'website-about.html', title: 'About', question: 'What is your origin story, and what is your mission?' },
+    { id: 'wb-team', area: 'website', file: 'website-team.html', title: 'Team', question: 'Who are the real people behind the business, and what are their credentials?' },
+    { id: 'wb-audit', area: 'website', file: 'website-audit.html', title: 'Website audit', question: 'What your current site does well, what holds it back, and what to fix first.' },
+    { id: 'wb-implement', area: 'website', file: 'website-implementation.html', title: 'Website implementation plan', question: 'Every gap from your audit, as a step you can tick off.' },
+    { id: 'pr-customer', area: 'practice', file: 'practice-customer.html', title: 'Customer conversations', question: 'Every practice conversation with a customer, and what you learned.' },
+    { id: 'pr-cold', area: 'practice', file: 'practice-cold-call.html', title: 'Cold call practice', question: 'How each practice cold call went, and what to do better.' },
+    { id: 'pr-sales', area: 'practice', file: 'practice-sales-call.html', title: 'Sales call practice', question: 'How each practice sales call went, and what to do better.' },
     { id: 'funnel-placeholder', area: '', file: 'funnel.html', title: 'Funnel', placeholder: true, placeholderText: 'Coming later' },
   ].map((p) => (p.area && !('dataFile' in p) ? Object.assign({ id: p.id, area: p.area, file: p.file, dataFile: `data/${p.id}.js` }, p) : p));
 
@@ -781,7 +790,7 @@
     meta(id) { return PAGES.find((p) => p.id === id) || null; }
     href(id) { const p = id === 'home' ? null : this.meta(id); return p ? p.file : 'index.html'; }
     pagesForArea(areaId) { const a = AREAS.find((x) => x.id === areaId); return a ? a.pages.map((id) => this.meta(id)).filter(Boolean) : []; }
-    real(area) { return this.pagesForArea(area.id).filter((p) => !p.placeholder && p.id !== 'overview'); }
+    real(area) { return area.soon ? [] : this.pagesForArea(area.id).filter((p) => !p.placeholder && p.id !== 'overview'); }
     // The home (overview) belongs to no area, as in the approved mockup.
     areaOf(id) { return id === 'overview' ? null : AREAS.find((a) => a.pages.includes(id)) || null; }
     groupOf(area, id) { return (area.groups || []).find((g) => g.pages.includes(id)) || null; }
