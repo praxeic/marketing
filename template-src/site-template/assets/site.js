@@ -130,7 +130,7 @@
       ['S4', 'Post on your personal profile', 'sm-profile-posts'],
       ['S5', 'Start Messenger conversations', 'sm-scripts', 'dm-opener'],
       ['S6', 'Book the call yourself', 'sm-scripts', 'booking'],
-      ['S7', 'Send your landing page video', 'sm-scripts', 'pre-call']
+      ['S7', 'Send your sales page video', 'sm-scripts', 'pre-call']
     ]
   };
 
@@ -1122,9 +1122,14 @@ ${toc ? `<nav class="px-toc" aria-label="On this page">${toc}</nav>` : ''}${bloc
         const items = SalesWireframe.answeredFaq(l.faq, this.biz).map((x) => ({ t: x.question, p: x.answer }));
         return items.length ? { h: 'Common questions', items } : { items: [] };
       }
-      if (part === 'form') return { form: Html.arr(o.fields).map((x) => x.label), button: (l.cta || {}).button };
-      const it = (x) => (x.question ? { t: f(x.question), p: f(x.answer) || 'Answer to add' } : x.name ? { t: f(x.name), p: f(x.description) } : x.aside ? { t: f(x.text), p: f(x.aside) } : f(x.text || x));
-      return { h: f(o.subhead || o.name), p: [o.tagline, ...Html.arr(o.paragraphs).map((x) => x.text || x), o.result, o.signoff, o.from].filter(Boolean).map(f), q: Html.arr(o.pullQuotes).filter(Html.obj).map((x) => ({ i: f(x.intro), t: f(x.text), w: f(x.who) })), items: Html.arr(Array.isArray(v) ? v : o.items || o.steps || o.perfectFor || o.imagine).map(it) };
+      if (part === 'form') return { form: Html.arr(o.fields).filter(Html.obj).map((x) => x.label), button: (l.cta || {}).button };
+      const it = (x) => {
+        const item = Html.obj(x) ? x : {};
+        return item.question ? { t: f(item.question), p: f(item.answer) || 'Answer to add' } : item.name ? { t: f(item.name), p: f(item.description) } : item.aside ? { t: f(item.text), p: f(item.aside) } : f(item.text || x);
+      };
+      const paragraphs = Html.arr(o.paragraphs).filter((x) => x != null).map((x) => Html.obj(x) ? x.text : x);
+      const items = Html.arr(Array.isArray(v) ? v : o.items || o.steps || o.perfectFor || o.imagine).filter((x) => x != null);
+      return { h: f(o.subhead || o.name), p: [o.tagline, ...paragraphs, o.result, o.signoff, o.from].filter(Boolean).map(f), q: Html.arr(o.pullQuotes).filter(Html.obj).map((x) => ({ i: f(x.intro), t: f(x.text), w: f(x.who) })), items: items.map(it) };
     }
   }
 
@@ -1150,7 +1155,7 @@ ${toc ? `<nav class="px-toc" aria-label="On this page">${toc}</nav>` : ''}${bloc
       const d = this.d, secs = Html.arr(d.sections).filter(Html.obj), b = this.biz, ph = b.get('phone');
       const salesData = d.id === 'wb-sales' && Html.obj(d.landing) ? d.landing : null;
       this.salesWireframe = salesData ? new SalesWireframe(this.r.store) : null;
-      const page = this.salesWireframe ? this.salesWireframe.render(salesData) : secs.map((s, i) => this.sec(s, i)).join('');
+      const page = this.salesWireframe ? this.salesWireframe.render(salesData, secs) : secs.map((s, i) => this.sec(s, i)).join('');
       const frame = `<div class="px-panel wb-frame"><div class="wb-bar"><i></i><i></i><i></i><span>${Html.esc((Html.hostOf(b.url('website')) || 'yourbusiness.com') + (d.path || '/'))}</span></div>
 <div class="wb-nav"><b>${Html.esc(b.get('name') || 'Your business')}</b><span>${WebsitePlan.NAV.map((n, i) => `<i${WebsitePlan.IDS.indexOf(d.id) === [0, 5, 1, 6, 7, 4][i] ? ' class="on"' : ''}>${n}</i>`).join('')}</span><a href="${Html.esc(b.tel())}">${Html.esc(ph || 'Your phone')}</a></div>${page}</div>`;
       const laws = Html.arr(d.laws).filter(Html.obj);
@@ -1205,7 +1210,7 @@ ${Html.arr(f.photo).map((x) => `<div class="wb-ph">Real photo: ${Html.esc(x)}</d
       const links = [...new Set(ids)].map((id) => this.r.store.pageMeta(id)).filter(Boolean).map((p) => `<a class="px-chip" href="${p.file}">${Html.esc(p.title)}</a>`).join(' ');
       const checks = Html.arr(s.checklist).filter(Html.obj).map((c) => { const [k, l] = WebsitePlan.HAVE[typeof c.have === 'boolean' ? c.have : null]; return `<li><div class="px-li-hd"><b>${this.t(c.t)}</b><span class="px-tag ${k}">${l}</span></div><p>${this.t(c.p)}</p></li>`; }).join('');
       const choices = Html.arr(s.choices).filter(Html.obj);
-      const hasSalesAnchor = this.d.id !== 'wb-sales' || (this.salesWireframe && this.salesWireframe.renderedBeats.has(String(s.id)));
+      const hasSalesAnchor = !this.salesWireframe || this.salesWireframe.renderedBeats.has(String(s.id));
       const jump = hasSalesAnchor ? `<a href="#wb-${Html.esc(s.id)}">See it in the page ↑</a>` : '';
       return `<li><div class="px-li-hd"><b>${i + 1} · ${Html.esc(s.name)}</b>${jump}</div><dl class="px-fl">${this.rows([['What it is', s.what], ['Why it’s there', s.why], ['Your copy says', s.says], ['You provide', s.owner], ['Site-wide rule', s.rule]].map(([k, v]) => [k, v && this.t(v)]).concat([['Where it came from', links]]))}</dl>
 ${choices.length ? `<p class="px-eyebrow">Pick one you can honor</p>${this.cards(choices)}` : ''}${checks ? `<ul class="px-li">${checks}</ul>` : ''}${this.quoteTrace(s)}</li>`;
@@ -1752,6 +1757,7 @@ ${f('appointmentsPerWeek', 'Appointments per week', 'Booked calls you want', thi
 
     placeholder(kind) { return `<div class="wb-ph">[${Html.esc(kind)}]</div>`; }
     href() { return (this.ready && this.biz.actionHref()) || '#get-started'; }
+    externalAttrs(href) { return /^https?:\/\//i.test(String(href || '')) ? Html.EXT : ''; }
 
     beat(name, inner, cls) {
       if (!String(inner || '').trim()) return '';
@@ -1764,7 +1770,7 @@ ${f('appointmentsPerWeek', 'Appointments per week', 'Booked calls you want', thi
       const parts = [
         data.headline ? `<h1>${Html.esc(data.headline)}</h1>` : '',
         data.subhead ? `<p class="wb-sf-subhead">${Html.esc(data.subhead)}</p>` : '',
-        `<p class="wb-sf-cta"><a class="wb-sf-btn" href="${Html.esc(this.href())}">${Html.esc(button)}</a></p>`,
+        `<p class="wb-sf-cta"><a class="wb-sf-btn" href="${Html.esc(this.href())}"${this.externalAttrs(this.href())}>${Html.esc(button)}</a></p>`,
         this.imagePlaceholder()
       ].filter(Boolean);
       return this.beat('headline', parts.join('\n'), 'wb-sf-hero');
@@ -1830,7 +1836,7 @@ ${f('appointmentsPerWeek', 'Appointments per week', 'Booked calls you want', thi
       const buttonText = String(cta.button || 'YES! I want my offer').trim();
       const price = String(stack.yourPrice || '').trim() || (this.ready ? this.biz.get('offerPrice') : '');
       const priceLine = price ? `<p class="wb-sf-price"><span>Your price</span><strong>${Html.esc(price)}</strong></p>` : '';
-      const button = `<p class="wb-sf-cta"><a class="wb-sf-btn" href="${Html.esc(this.href())}">${Html.esc(buttonText)}</a></p>`;
+      const button = `<p class="wb-sf-cta"><a class="wb-sf-btn" href="${Html.esc(this.href())}"${this.externalAttrs(this.href())}>${Html.esc(buttonText)}</a></p>`;
       let stackInner = '';
       if (opts.full) {
         const priced = items.some((item) => String(item.elsewhere || '').trim());
@@ -1843,7 +1849,7 @@ ${f('appointmentsPerWeek', 'Appointments per week', 'Booked calls you want', thi
         ].filter(Boolean).join('\n');
       } else if (opts.form) {
         const lead = (this.ready && this.biz.get('cta')) || String(stack.finalLead || '').trim() || (clarity.name ? `Start with ${clarity.name} below.` : 'Get started below.');
-        const contact = this.biz.hasChannel() ? this.contactBlock(buttonText) : '';
+        const contact = this.biz.hasChannel() ? this.contactBlock(buttonText, false) : '';
         stackInner = `<p class="wb-sf-offer-lead"><strong>${Html.esc(lead)}</strong></p>${priceLine}<div class="wb-sf-final" id="get-started">${contact}${this.formBlock(data, buttonText)}</div>`;
       } else {
         const lead = String(stack.recapLead || '').trim() || (clarity.name ? `Ready for ${clarity.name}?` : 'Ready to get started?');
@@ -1887,9 +1893,9 @@ ${f('appointmentsPerWeek', 'Appointments per week', 'Booked calls you want', thi
       return this.beat('letter', [from ? `<p class="wb-sf-from">From the desk of ${Html.esc(from)}</p>` : '', body, signoff ? `<p class="wb-sf-signoff">${Html.esc(signoff)}</p>` : ''].filter(Boolean).join('\n'), 'wb-sf-letter');
     }
 
-    contactBlock(buttonText) {
+    contactBlock(buttonText, showButton = true) {
       const b = this.biz, shown = (url) => Html.esc(String(url).replace(/^https?:\/\//i, '').replace(/\/$/, ''));
-      const link = (href, label) => `<a href="${Html.esc(href)}">${label}</a>`;
+      const link = (href, label) => `<a href="${Html.esc(href)}"${this.externalAttrs(href)}>${label}</a>`;
       const rows = [
         b.url('bookingUrl') ? `<li><strong>Book online</strong> ${link(b.url('bookingUrl'), shown(b.url('bookingUrl')))}</li>` : '',
         b.url('landingUrl') && !b.url('bookingUrl') ? `<li><strong>Start here</strong> ${link(b.url('landingUrl'), shown(b.url('landingUrl')))}</li>` : '',
@@ -1902,7 +1908,8 @@ ${f('appointmentsPerWeek', 'Appointments per week', 'Booked calls you want', thi
         b.social().length ? `<li><strong>Follow</strong> ${b.social().map((item) => link(item.url, Html.esc(item.label))).join(' · ')}</li>` : ''
       ].filter(Boolean).join('\n');
       const href = b.url('bookingUrl') || b.url('landingUrl') || b.tel() || b.mailto() || '#get-started';
-      return `<section class="wb-sf-contact"><p><a class="wb-sf-btn" href="${Html.esc(href)}">${Html.esc(buttonText)}</a></p>${rows ? `<ul class="wb-sf-contact-list">${rows}</ul>` : ''}</section>`;
+      const button = showButton ? `<p><a class="wb-sf-btn" href="${Html.esc(href)}"${this.externalAttrs(href)}>${Html.esc(buttonText)}</a></p>` : '';
+      return `<section class="wb-sf-contact">${button}${rows ? `<ul class="wb-sf-contact-list">${rows}</ul>` : ''}</section>`;
     }
 
     formBlock(data, fallbackButton) {
@@ -1925,22 +1932,24 @@ ${f('appointmentsPerWeek', 'Appointments per week', 'Booked calls you want', thi
       return data;
     }
 
-    bodyFlow(data) {
+    bodyFlow(data, sectionIds) {
+      const showOfferTwo = sectionIds ? sectionIds.has('offer-2') : Boolean(data.valueStack && (data.valueStack.recapLead || data.valueStack.recapSummary));
       return [
         this.openerBeat(data.opener), this.placeholder('TESTIMONIAL'),
         this.proseBeat('cost', data.cost), this.proseBeat('market-gap', data.marketGap), this.betterWayBeat(data.betterWay),
         this.clarityBeat(data.clarity, data.betterWay && data.betterWay.imagine), this.benefitsBeat(data.benefits),
         this.valueStackBeat('offer-1', data, { full: true, image: true }), this.featuresBeat(data.features), this.planBeat(data.plan),
-        this.valueStackBeat('offer-2', data, { recap: true }), this.proseBeat('guarantee', this.guaranteeSection(data.guarantee)),
-        this.placeholder('TESTIMONIAL'), this.proseBeat('urgency', data.urgency), this.faqBeat(data.faq),
+        showOfferTwo ? this.valueStackBeat('offer-2', data, { recap: true }) : '', this.proseBeat('guarantee', this.guaranteeSection(data.guarantee)),
+        this.placeholder('TESTIMONIAL'), (!sectionIds || sectionIds.has('urgency')) ? this.proseBeat('urgency', data.urgency) : '', this.faqBeat(data.faq),
         this.letterBeat(data.letter), this.placeholder('TESTIMONIAL SECTION'), this.valueStackBeat('offer-final', data, { form: true })
       ].filter(Boolean).join('\n');
     }
 
-    render(landing) {
+    render(landing, sections) {
       this.renderedBeats = new Set();
       const data = this.prepare(this.obj(landing));
-      return `<div class="wb-sf-page">${this.headlineBeat(data)}${this.bodyFlow(data)}</div>`;
+      const sectionIds = Array.isArray(sections) && sections.length ? new Set(sections.map((s) => String(s && s.id || '')).filter(Boolean)) : null;
+      return `<div class="wb-sf-page">${this.headlineBeat(data)}${this.bodyFlow(data, sectionIds)}</div>`;
     }
   }
 
@@ -2013,6 +2022,9 @@ ${f('appointmentsPerWeek', 'Appointments per week', 'Booked calls you want', thi
       toast.className = 'px-toast'; toast.setAttribute('role', 'status'); doc.body.append(toast);
       this.drawer();
       doc.querySelectorAll('.px-seg').forEach((s) => this.seg(s));
+      doc.querySelectorAll('.wb-sf-form').forEach((form) => form.addEventListener('submit', (e) => {
+        e.preventDefault(); this.say('Preview form — connect this form when you publish your page.');
+      }));
       doc.addEventListener('click', (e) => {
         const c = e.target.closest('[data-copy],[data-mark],[data-jump],[data-print]');
         if (!c) return;

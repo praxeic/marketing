@@ -64,7 +64,7 @@ In each `BUYERS-JOURNEY.md` section, mirror `### What you said`, `### What your 
 The Business page (`business.html`) stores owner facts used by sales page/copy/posts. They are statements, never evidence; don't run a second interview. Its exact fields are below.
 
 - **From the interview, never ask again.** On completion write `site/data/business.js` and `BUSINESS.md`: question 4's name and URLs sorted into `website`, `bookingUrl`, `landingUrl`, and `social` (booking/scheduling link → `bookingUrl`; profile/listing → `social`); question 5's `offerName` only if named.
-- **One short batch, once, before any copy.** Before `/marketing` writes Offer or Marketing Copy, list only missing fields not in `skipped` in ONE message; say they may answer any or say skip:
+- **One short batch, once, before any copy.** Before `/marketing` writes Marketing messaging or Website copy, list only missing fields not in `skipped` in ONE message; say they may answer any or say skip:
 
 > Before I write your sales page, share any missing details you'd like: [missing field names]. Answer any in one reply, or say skip.
 

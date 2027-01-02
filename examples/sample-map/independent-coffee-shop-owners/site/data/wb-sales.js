@@ -76,6 +76,17 @@ EmpathyMap.page({
       "says": "Tell us your tools, one setup call, read the note."
     },
     {
+      "id": "offer-2",
+      "name": "The weekly answer, again",
+      "what": "A short reminder of the same offer and its practical value.",
+      "why": "Repeating the clear value helps an owner decide with the full picture in mind.",
+      "says": "Ready for one plain weekly answer? A Monday note from your POS and payroll, with the shop status, your pay line, and one thing to watch.",
+      "from": [
+        "bj-05 Q08",
+        "bj-11 Q05"
+      ]
+    },
+    {
       "id": "guarantee",
       "name": "Guarantee",
       "what": "The promise that removes the risk.",
