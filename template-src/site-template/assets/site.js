@@ -1328,7 +1328,7 @@ ${meta ? `<p class="sp-meta">${meta}</p>` : ''}<div class="sp-txt" id="t-${id}">
           text: '[Offer name] has [number] spots open for [time period].\nIt’s for [who it is for] and helps you [key promise]. [State only a real guarantee, if offered.]\nComment [WORD] or message me and I’ll send the details.'
         }
       ];
-      const cards = templates.map((template) => `<article class="px-panel sp-post"><div class="sp-hd"><h3>${template.format}</h3><span class="px-tag plain">${template.format}</span>${Html.copy(`#${template.id}`)}</div>
+      const cards = templates.map((template) => `<article class="px-panel sp-post"><div class="sp-hd"><h3>${template.format} template</h3><span class="px-tag plain">${template.format}</span>${Html.copy(`#${template.id}`)}</div>
 <p class="sp-meta"><span><b>Rule</b> ${Html.esc(template.reminder)}</span></p><div class="sp-txt" id="${template.id}">${template.text.split('\n').map((line) => `<p>${Html.esc(line)}</p>`).join('')}</div></article>`).join('');
       return `<section class="px-sec">${Html.hd('Write your own', 'Post format templates')}${cards}</section>`;
     }
@@ -1361,9 +1361,9 @@ ${meta ? `<p class="sp-meta">${meta}</p>` : ''}<div class="sp-txt" id="t-${id}">
         '',
         'Close: Would [day] at [clock time] work for a [duration]-minute phone call about [their goal]? I’ll add it to my calendar.'
       ].join('\n');
-      return `<section class="px-sec" aria-labelledby="spin-method"><div class="px-sec-hd"><div><h2 class="px-h2" id="spin-method">Learn the SPIN method</h2><p>SPIN leads to calls by helping the other person describe a problem, why it matters, and the change they want—not by pitching. When a call makes sense, invite them to one concrete day and time and book it yourself; no booking link.</p></div></div>
+      return `<section class="px-sec" aria-labelledby="spin-method">${Html.hd('Learn the SPIN method', 'SPIN leads to calls by helping the other person describe a problem, why it matters, and the change they want—not by pitching. When a call makes sense, invite them to one concrete day and time and book it yourself; no booking link.', '', 'spin-method')}
 <div class="px-panel sp-post"><div class="sp-hd"><h3>Keep the conversation human</h3><span class="px-tag plain">DM rules</span></div><div class="sp-txt"><p>Send one short question per message, then wait for their reply. If you offer an “Or” line, use it instead of the first question—never ask both.</p><p>Mirror their exact words before moving to the next letter.</p><p>Stay curious; this is a conversation, not an interrogation.</p><p>Never drop a booking link. If it fits, agree a day and clock time and add the call to your own calendar.</p></div></div>
-${stageCards}<article class="px-panel sp-post"><div class="sp-hd"><h3>SPIN DM skeleton</h3><span class="px-tag plain">Copyable template</span>${Html.copy('#tpl-spin')}</div><p class="sp-meta"><span><b>Use</b> Ask one question, wait, then mirror their words before the next stage. The close is hand-booked; never send a booking link.</span></p><div class="sp-txt" id="tpl-spin">${script.split('\n').map((line) => line ? `<p>${Html.esc(line)}</p>` : '<p><br></p>').join('')}</div></article></section>`;
+${stageCards}<article class="px-panel sp-post"><div class="sp-hd"><h3>SPIN DM skeleton</h3><span class="px-tag plain">Copyable template</span>${Html.copy('#tpl-spin')}</div><p class="sp-meta"><span><b>Use</b> Ask one question, wait, then mirror their words before the next stage. The close is hand-booked; never send a booking link.</span></p><div class="sp-txt" id="tpl-spin">${script.split('\n\n').map((block) => '<p>' + block.split('\n').map((line) => Html.esc(line)).join('<br>') + '</p>').join('')}</div></article></section>`;
     }
 
     // "sm-group-posts G01" -> the post, its page file and whether it is a group or profile post.
