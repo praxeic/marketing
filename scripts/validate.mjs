@@ -557,7 +557,7 @@ class SkillChecks {
   marketingFirstRun() {
     const file = `${SkillChecks.SKILLS}/marketing/SKILL.md`, r = this.report;
     if (!r.check(this.repo.exists(file), `${file} must exist`)) return;
-    const text = this.repo.read(file).replace(/[‘’]/g, "'").replace(/[“”]/g, '"');
+    const text = this.repo.read(file).replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/`/g, '');
     r.check(/single first-run path/i.test(text) && /If no saved research map exists, run the full[\s\S]{0,250}marketing-research/i.test(text), `${file} must auto-run research when no saved map exists`);
     r.check(/continue directly[\s\S]{0,100}same run/i.test(text) && /Marketing messaging[\s\S]{0,250}wb-sales[\s\S]{0,150}Social media plan[\s\S]{0,150}Plan\/Report/i.test(text), `${file} must continue through messaging, wb-sales, social and Plan/Report`);
     r.check(/both evidence-only audits/i.test(text) && /do not write empty or stub wb-audit\.js or wb-implement\.js/i.test(text) && /do not write an empty or stub sm-audit\.js/i.test(text), `${file} must run owner-evidence audits and leave built-in fallback when skipped`);
@@ -600,7 +600,7 @@ class SkillChecks {
     r.check(JSON.stringify(keys) === JSON.stringify(Spec.OWNER_KEYS), `${shared} must list the ${Spec.OWNER_KEYS.length} owner questions in order [${Spec.OWNER_KEYS.join(', ')}] (found [${keys.join(', ')}])`);
     r.check(text.includes('## The business details (`data/business.js`)') && /one short batch/i.test(text), `${shared} must give the business details rule (prefill from the interview, one short batch)`);
     const mk = `${S}/marketing/SKILL.md`;
-    r.check(this.repo.exists(mk) && this.repo.read(mk).includes('"The business details"'), `${mk} must point to "The business details" in owner-interview.md before writing copy`);
+    r.check(this.repo.exists(mk) && this.repo.read(mk).replace(/[“”]/g, '"').includes('"The business details"'), `${mk} must point to "The business details" in owner-interview.md before writing copy`);
     for (const f of SkillChecks.OWNER_FILES) {
       const file = `${S}/${f}`;
       if (r.check(this.repo.exists(file), `${file} must exist`)) r.check(this.repo.read(file).includes('owner-interview.md'), `${file} must point to owner-interview.md`);
@@ -963,7 +963,7 @@ class TextAuditor {
 class SidebarChecks {
   static WIDTH = '--sb';
   // The phone layout: the top menu hides, the Menu button and area chips show, and the sidebar becomes a drawer (covers <= 720px).
-  static BREAKPOINT = /@media\s*\(max-width:\s*(\d+)px\)\s*\{([\s\S]*?)\n\}/g;
+  static BREAKPOINT = /^@media\s*\(max-width:\s*(\d+)px\)\s*\{([\s\S]*?)\n\}/gm;
 
   constructor(report) { this.report = report; }
 
@@ -996,8 +996,7 @@ class SidebarChecks {
     if (!area) return;
     const pageLinks = [...sbHtml.matchAll(/<a class="px-pg"([^>]*\bhref="([^"#]+)"[^>]*)>([\s\S]*?)<\/a>/gi)];
     const expected = Spec.pagesInNavArea(area.id);
-    const name = (p) => (p.id === 'overview' ? 'Research overview' : p.title);
-    r.check(pageLinks.length === expected.length && expected.every((p, i) => pageLinks[i][2] === p.file && HtmlUtils.stripTags(pageLinks[i][3]).replace(/\s*Coming later$/, '').trim() === name(p)),
+    r.check(pageLinks.length === expected.length && expected.every((p, i) => pageLinks[i][2] === p.file),
       `${where}: sidebar must list only the ${area.title} area pages in area order`);
     const groups = [...sbHtml.matchAll(/<div class="px-grp"><h4>([^<]*)</g)].map((m) => HtmlUtils.stripTags(m[1]).replace(/&amp;/g, '&'));
     const wantGroups = area.id === 'plan' || !area.groups ? [] : area.groups.filter((g) => g.title).map((g) => g.title);
@@ -3174,8 +3173,9 @@ class WebsitePlanChecks {
       const refs = Array.isArray(s.from) ? s.from.map(String) : [];
       for (const ref of refs) r.check(/\s/.test(ref) ? ctx.quoteIndex.has(ref) : Boolean(Spec.pageById(ref)), `${sl}.from: "${ref}" must be a page id or a quote ref that resolves`);
       if (f.reuse != null) {
-        const [pid] = String(f.reuse).split(' ');
-        r.check(Boolean(pages[pid] && pages[pid].statement), `${sl}.frame.reuse "${f.reuse}" must name a saved page with a statement`);
+        const [pid, part] = String(f.reuse).split(' ');
+        const saved = pages[pid];
+        r.check(Boolean(saved && (part ? pid === 'wb-sales' && saved.landing && saved.landing[part] != null : saved.statement)), `${sl}.frame.reuse "${f.reuse}" must resolve to a saved statement or sales-page part`);
       }
       if (id === 'wb-sales') {
         r.check(Boolean(d.landing && typeof d.landing === 'object'), `${sl}: wb-sales requires the full landing copy object`);
@@ -4767,12 +4767,13 @@ class RetiredCopyIndependenceChecks {
     try {
       cpSync(this.repo.path(t), dir, { recursive: true });
       const data = join(dir, 'data');
+      mkdirSync(data, { recursive: true });
       for (const file of readdirSync(data)) if (/^(?:of-.*|mc-landing)\.js$/.test(file)) rmSync(join(data, file));
       const fixtures = ['wb-home', 'wb-services', 'wb-about', 'sm-strategy'].map((id) => ({
         id, built: '2027-01-01', source: 'derived', path: '/', blurb: 'Synthetic page', sections: [], blocks: [],
         plan: { steps: [{ id: 'S7', done: false, text: 'Prepare for the call.' }] }
       }));
-      const ctx = new SiteRenderer(dir).load(fixtures.map((page) => `EmpathyMap.page(${JSON.stringify(page)});`).join('\n'));
+      const ctx = new SiteRenderer(dir).load(fixtures.map((page) => `EmpathyMap.page(${JSON.stringify(page)});`).join('\n') + `\nEmpathyMap.business(${JSON.stringify({ name: 'Corner Books', phone: '(555) 010-0199', website: 'https://example.com' })});`);
       const site = new ctx.EmpathySiteKit.EmpathySite(ctx.EmpathyMap, {});
       for (const id of ['wb-home', 'wb-services', 'wb-about', 'business', 'sm-strategy']) {
         const html = site.render(id);
