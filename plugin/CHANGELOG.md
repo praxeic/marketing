@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.13.0 — 2027-01-02
+
+- `/marketing` is the single first-run path: it completes the full research map, then continues into Marketing messaging, Website build-out with the Sales page wireframe, Social media plan, Plan/Report, and both evidence-only audits.
+- The top menu is now Empathy Map, Marketing messaging, Website build-out, and Social media plan after Plan; Funnel and Ads remain greyed out. `fingerprint.mjs` is the only map helper tool.
+- Existing users' legacy offer and standalone-page files are left untouched; new sales-page content is held in `wb-sales.js`.
+
 ## 0.12.0 — 2027-01-01
 
 - Added Website planning and `/website-audit`, practice pages in the local site, and a human critic pass for generated copy.

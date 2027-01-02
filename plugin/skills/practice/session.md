@@ -4,15 +4,15 @@ Plugin rules, not project data. Use saved map as evidence; no new web research u
 
 ## Find and read the map
 
-1. Find empathy-map/*/site/data/map.js or empathy-map/*/README.md in current project; list multiple maps and ask which audience.
+1. Find empathy-map/<audience-slug>/site/data/map.js or empathy-map/<audience-slug>/README.md in current project; list multiple maps and ask which audience.
 2. Parse-check each research file before reading (node --check if available; else verify one valid function call with valid JSON). If corrupt, name it, say an honest persona cannot be built, offer /marketing-research to rebuild, stop.
-3. Read site/data/map.js + README.md first (audience/business/offer/gaps), then site/data/av-01.js or its BUYERS-JOURNEY.md section (persona odds). Read all site/data/bj-01.js-bj-14.js or BUYERS-JOURNEY.md (incl. bj-11 Cold calls they get block if present); ca-01.js-ca-08.js or COMPETITIVE-ANALYSIS.md if present; of-01.js or OFFER.md; owner.js or OWNER.md if present. For owner content, use ../marketing-research/owner-interview.md for seller, audience, websites. Owner views are seller-side, never persona evidence; use audience version if confirmation differs.
+3. Read site/data/map.js + README.md first (audience/business/offer/gaps), then site/data/av-01.js or its BUYERS-JOURNEY.md section (persona odds). Read all site/data/bj-01.js-bj-14.js or BUYERS-JOURNEY.md (incl. bj-11 Cold calls they get block if present); ca-01.js-ca-08.js or COMPETITIVE-ANALYSIS.md if present; map.js, business.js, wb-sales.js, and bj-14.js; optionally read a legacy of-01.js if present, without changing it; owner.js or OWNER.md if present. For owner content, use ../marketing-research/owner-interview.md for seller, audience, websites. Owner views are seller-side, never persona evidence; use audience version if confirmation differs.
 4. For v0.2 (00.js-09.js, no bj-01.js), read files and mention /marketing-research can migrate it.
 5. Cold-call only: if bj-11 lacks Cold calls they get, say once reactions are general, not researched, and rerunning /marketing-research on map adds it; continue.
 
 ## If there is no map
 
-Say no empathy map was found in empathy-map/; persona without research is mostly guesswork. Offer and wait for one choice:
+Say no saved research map was found; a persona without research is mostly guesswork. Offer and wait for one choice:
 
 - (a) Research first (recommended): /marketing-research starts with short owner interview (../marketing-research/owner-interview.md), then research; hand off and stop.
 - (b) Quick 5-question version: ask one per message, in order; accept skip: (1) what do you sell/to whom? (2) biggest customer problem in their complaint words? (3) what do they want instead/why? (4) what do they use/pay for now/what do they hate? (5) common objections/brush-offs?
@@ -33,7 +33,7 @@ Ask Awareness stage (Problem Aware default; alternatives Totally Unaware, Soluti
 
 ### Sales call
 
-Ask Offer, price, payment options (offer from of-01/map.js, ask absent price; default full or two half-payments, second in 30 days; simulated only), Awareness stage (Solution Aware default, Niche Aware/Offer Aware), Prospect (random, or chosen money situation/decision-maker drill; roll rest). State setup in one line, remind pause/end call, greet as booked prospect, wait for user.
+Ask Offer, price, and payment options (use map.js, business.js, wb-sales.js, and bj-14.js; optionally read an existing legacy of-01.js without changing it; ask for missing owner-stated terms, and never invent payment terms), Awareness stage (Solution Aware default, Niche Aware/Offer Aware), Prospect (random, or chosen money situation/decision-maker drill; roll rest). State setup in one line, remind pause/end call, greet as booked prospect, wait for user.
 
 ## Shared turn rules and stepping out
 

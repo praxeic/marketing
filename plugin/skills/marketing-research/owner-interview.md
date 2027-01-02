@@ -1,10 +1,10 @@
 # The owner interview and the three perspectives
 
-Use this when `/marketing-research` or `/marketing` starts a map. `/practice` and `/marketing-copy` read saved answers. No quick mode: research precedes the map, Offer, and Copy.
+Use this when `/marketing-research` or `/marketing` starts a map. `/practice` and `/marketing-copy` read saved answers. No quick mode: research precedes Marketing messaging and Website copy.
 
 ## When to run it
 
-Run when `/marketing` or `/marketing-research` starts (menu option 1) and there is no `empathy-map/*/site/data/bj-01.js`. Skip and reuse answers if that map has `site/data/owner.js`. For an existing researched map without it, offer the interview once ("so every page can show what you said next to what your audience and competitors say"), then add the perspectives.
+Run when `/marketing` or `/marketing-research` starts (menu option 1) and there is no `empathy-map/<audience-slug>/site/data/bj-01.js`. Skip and reuse answers if that map has `site/data/owner.js`. For an existing researched map without it, offer the interview once ("so every page can show what you said next to what your audience and competitors say"), then add the perspectives.
 
 ## The opening (say it as written)
 
@@ -36,7 +36,7 @@ One-line acknowledgement is fine ("Got it."). Don't add questions. Record answer
 
 - `answers` holds all 7 table keys in order when complete. Skipped/empty replies use `"answer": "", "skipped": true`.
 - `OWNER.md` mirrors owner.js: `# What you said · <business>`, `These are the owner's answers: the owner's view, not evidence.`, then each question as a `##` with its verbatim answer or `Skipped`. Regenerate; don't edit separately.
-- When complete, go straight to research (`SKILL.md`, "How to run it"); `/marketing` then builds Offer/Copy from the map. Use `offer`/`websites` for what the business sells and `audience`/`target` for who to research. Research the category, never the owner brand or its sites as audience/competitor evidence.
+- When complete, go straight to research (`SKILL.md`, "How to run it"); `/marketing` then builds Marketing messaging and Website pages from the map. Use `offer`/`websites` for what the business sells and `audience`/`target` for who to research. Research the category, never the owner brand or its sites as audience/competitor evidence.
 - **Retired 10-question folders** (`site/data/marketing.js`, `"source": "answers"`): transfer shared answers (`audience`, `desire`, `problem`→`obstacle`, `offer`, business name), ask only missing questions, then research. Keep existing pages unchanged.
 
 ## The three perspectives on every research page
