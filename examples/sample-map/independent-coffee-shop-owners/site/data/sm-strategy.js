@@ -103,7 +103,7 @@ EmpathyMap.page({
           "flag": ""
         },
         {
-          "label": "7. After booking, send your landing page video",
+          "label": "7. After booking, send your sales page video",
           "text": "Send the pre-call message so they watch your video page before the call, and the call is about them, not the pitch. Log every post and booked call on the Prospecting tracker.",
           "flag": ""
         }

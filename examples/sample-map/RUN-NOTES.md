@@ -1,6 +1,12 @@
 # Sample run notes: independent coffee shop owners
 
-Acceptance evidence for the Empathy Map plugin sample (`independent-coffee-shop-owners/`). Open `independent-coffee-shop-owners/site/index.html` to browse the seven-area menu, or `independent-coffee-shop-owners/site/landing.html` for the standalone sales page.
+Acceptance evidence for the Empathy Map plugin sample (`independent-coffee-shop-owners/`). Open `independent-coffee-shop-owners/site/index.html` to browse the current menu, or `independent-coffee-shop-owners/site/website-sales-page.html` to see the sales copy inside the wireframe.
+
+## v0.13.0 sample-map migration (2027-01-02)
+
+- General copy and the separate offer artifacts were removed; Research is now named Empathy Map.
+- The standalone sales page was removed, and the full sales copy moved into `site/data/wb-sales.js` inside the Website build-out wireframe.
+- `wb-sales.js` keeps the complete copy, verbatim pull quotes, quote references, and the canonical sales-beat IDs. Website and social references now point to the sales page or buyer-journey evidence; the posts and story ads remain intact.
 
 ## v0.8.0 Email area (2026-12-30)
 
@@ -22,7 +28,7 @@ Sample data only: no web or Facebook browsing. The simulated owner ran `/marketi
 
 No new browsing: this run reused the 0.6.0 sample's places and quotes, and only rewrote social text against the saved `data/business.js`.
 
-- **Cover timeline** (`social-strategy.html`, `data/sm-strategy.js` `plan.steps`): 7 steps; the simulated owner reported step 1 (joined the 3 places) done, so `S1` is ticked with `doneOn` 2026-12-29 and the page reads "1 of 7 steps done". Steps 3, 5, 6 and 7 link straight to the friend-request, DM opener, booking and pre-call scripts; step 7 also links `landing.html`.
+- **Cover timeline** (`social-strategy.html`, `data/sm-strategy.js` `plan.steps`): 7 steps; the simulated owner reported step 1 (joined the 3 places) done, so `S1` is ticked with `doneOn` 2026-12-29 and the page reads "1 of 7 steps done". Steps 3, 5, 6 and 7 link straight to the friend-request, DM opener, booking and pre-call scripts; step 7 also points to the sales page.
 - **Placeholders removed (business.js saved):** `D03`, `O01`, `O02` carry the booking link `https://example.com/weekly-shop-check/book`; `O02` drops the "how many calls" confirm marker; `D04` has no sales page link (`landingUrl` skipped), so it now says "I'll send you a short page with a video"; `R01` became a results post built only on the owner's guarantee (`from your answers`). `grep '\[Your\|Confirm before' site/data/sm-*.js SOCIAL-MEDIA.md` finds nothing.
 - **Tracker notice and footer:** `social-tracker.html` opens with the free AI employee note; every page's footer has the credit, Get your free AI employee, Support, Contact and Privacy Policy.
 
@@ -36,11 +42,11 @@ A dry run of the business-details step on the sample Weekly Shop Check (every de
   > Before I write your sales page, a few business details so it's ready to publish. Answer any you like in one reply, or say skip: phone, email, booking or appointment page, other ways to reach you, address, your city or service area, hours, license or qualifications, your name and title, offer name and price, any guarantee, the one thing a reader should do (call, book, buy), landing page, social profiles, logo or photo file in the site folder.
 
   Simulated reply: phone (555) 010-0142, email monday@example.com, booking page https://example.com/weekly-shop-check/book, city Portland, Oregon, service area "Independent coffee shops anywhere in the US, set up remotely", hours "Weekdays, 7am to 3pm Pacific", Sam Ortiz, Founder, offer "The Monday note" at $49 a month, a first-month refund guarantee, call to action "Book a 15-minute setup call"; skip the rest. Saved to `site/data/business.js` and `BUSINESS.md` with `skipped`: website, contact, address, license, landingUrl, social, logo, photo.
-- **Copy updated to read without the skipped facts:** `mc-landing` dropped `[Your stat]`, `[Your experience]`, `[Your scope]`, `[Your connection process]`, `[What others charge]`, `[Total value]` and the Why now beat (no true reason given); `mc-cta` `CONTACT` and `marketing.js` `contact` use the booking page and phone. `landing.html` was rebuilt with `--force`: 0 bracket placeholders, all three YES! buttons go to the booking page, the price line reads $49 a month, the guarantee is the owner's, the letter is from Sam Ortiz, Portland, Oregon, and the final block lists the booking link, phone (`tel:`), email (`mailto:`), hours and service area.
+- **Copy updated to read without the skipped facts:** The sales-page copy dropped `[Your stat]`, `[Your experience]`, `[Your scope]`, `[Your connection process]`, `[What others charge]`, `[Total value]` and the Why now beat (no true reason given); `mc-cta` `CONTACT` and `marketing.js` `contact` use the booking page and phone. The standalone page was built with `--force`: 0 bracket placeholders, all three YES! buttons go to the booking page, the price line reads $49 a month, the guarantee is the owner's, the letter is from Sam Ortiz, Portland, Oregon, and the final block lists the booking link, phone (`tel:`), email (`mailto:`), hours and service area.
 
 ## v0.3.0 run (2026-12-27)
 
-- **Four-area site built:** Buyer's Journey (`bj-01`..`bj-14` + `BUYERS-JOURNEY.md`), Competitive Analysis (`ca-01`..`ca-08` + `COMPETITIVE-ANALYSIS.md`), Offer (`of-01`..`of-03` + `OFFER.md`), and Marketing Copy (`mc-mission`..`mc-posts` + `MARKETING-COPY.md` + standalone `site/landing.html`). Weekly Shop Check has no customer track record yet.
+- **Four-area site built:** Buyer's Journey (`bj-01`..`bj-14` + `BUYERS-JOURNEY.md`), Competitive Analysis (`ca-01`..`ca-08` + `COMPETITIVE-ANALYSIS.md`), Offer, and Marketing Copy. Weekly Shop Check has no customer track record yet.
 - **Email area built:** `em-*` + `EMAIL.md`.
 - **Customer avatar (`av-01`) not built for this sample:** the page needs its own gap research (DISC language, who else decides, money sources, public industry data) with every new quote re-checked live, and that research has not been run for this sample, so `data/av-01.js` is left out on purpose. The shells and `assets/` are refreshed, so `avatar.html` and the sidebar link render as "Not built yet".
 - **Research quote counts:** **123 verbatim quotes** verified live on 2026-12-27 — **83 Buyer's Journey quotes** across 38 live URLs (`bj-01`..`bj-14`) and **40 Competitive Analysis quotes** across 20 live URLs (`ca-01`..`ca-08`).

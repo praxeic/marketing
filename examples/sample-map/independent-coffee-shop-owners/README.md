@@ -9,8 +9,8 @@ Independent coffee shop owners in the US run tight single-location shops where t
 
 - **Buyer's Journey** (`BUYERS-JOURNEY.md`): Owners become the unpaid cushion because margins are thin and warnings arrive months too late; they want weekly clarity that the shop is healthy and can pay them, without giving up their evenings or love of the craft.
 - **Competitive Analysis** (`COMPETITIVE-ANALYSIS.md`): Four real US hospitality competitors (MarginEdge, Restaurant365, RASI, The Fork CPAs) target growing restaurant groups via demo-gated funnels and food-cost ads, leaving single-unit coffee shop owners and the owner-paycheck angle open.
-- **Offer** (`OFFER.md`, built with `/marketing`): one focused slice for one-shop owners: a read-only Monday note with a pay-yourself line; any terms the sample owner never stated are marked Confirm before publishing.
-- **Marketing Copy** (`MARKETING-COPY.md`, built with `/marketing`): eight pages: mission, pitch, story, call to action, five-stage messaging, story ads, sales page, and posts. The publishable sales page is `site/landing.html`.
+- **Website build-out — Sales page** (`site/website-sales-page.html`, data in `site/data/wb-sales.js`): the full sales copy lives in the wireframe, top to bottom.
+- **Marketing Copy** (`MARKETING-COPY.md`, built with `/marketing`): seven sections—mission, pitch, story, call to action, five-stage messaging, story ads, and posts. The full sales copy is on Website build-out → Sales page.
 
 No customer results are claimed here, so the website plan marks every testimonial and case study as something the owner provides. Run `/marketing` again and it skips every existing file and writes nothing.
 

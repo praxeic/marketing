@@ -10,27 +10,28 @@ EmpathyMap.page({
       "name": "What you sell",
       "frame": {
         "h": "The Monday note",
-        "reuse": "of-01",
+        "reuse": "wb-sales clarity",
         "button": "Book a 15-minute setup call"
       },
       "what": "Your service, in one clear paragraph.",
       "why": "If a visitor can’t tell what they would buy, they don’t buy.",
       "says": "Your core offer, word for word.",
       "from": [
-        "of-01"
+        "bj-14",
+        "wb-sales"
       ]
     },
     {
       "id": "included",
       "name": "What’s included",
       "frame": {
-        "reuse": "mc-landing features"
+        "reuse": "wb-sales features"
       },
       "what": "The parts of the service.",
       "why": "It answers what they actually get each week.",
       "says": "The parts from your sales page.",
       "from": [
-        "mc-landing"
+        "wb-sales"
       ]
     },
     {
