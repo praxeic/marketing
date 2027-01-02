@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.13.1 — 2027-01-02
+
+- Customer Avatar (`av-01`) is guaranteed on fresh runs, backfilled on existing maps, and included in the coffee-shop sample.
+- The complete Social media plan is now guaranteed on the first run.
+- First-run Social media assessment supports truthful answers-only runs without empty audit stubs or empty rewrite sections.
+
 ## 0.13.0 — 2027-01-02
 
 - `/marketing` is the single first-run path: it completes the full research map, then continues into Marketing messaging, Website build-out with the Sales page wireframe, Social media plan, Plan/Report, and both evidence-only audits.

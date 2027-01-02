@@ -5,15 +5,15 @@
     "url": "https://praxeic.com/"
   },
   "metadata": {
-    "description": "Customer research, Marketing messaging, Website build-out with a sales-page wireframe, Social media plan, Plan/Report, and owner-evidence audits.",
-    "version": "0.13.0"
+    "description": "Customer research with Customer Avatar, Marketing messaging, Website build-out with a sales-page wireframe, full Social media plan, Plan/Report, and owner-evidence audits.",
+    "version": "0.13.1"
   },
   "plugins": [
     {
       "name": "praxeic-marketing",
       "source": "./plugin",
-      "description": "Start with /marketing for the complete first run: customer research, Marketing messaging, Website build-out with a full sales-page wireframe, Social media plan, Plan/Report, and evidence-only audits. Use the standalone skills for focused reruns.",
-      "version": "0.13.0",
+      "description": "Start with /marketing for a complete first run: customer research with the Customer Avatar created or backfilled, Marketing messaging, Website build-out with a full sales-page wireframe, a complete Social media plan, Plan/Report, and evidence-only Website and Social assessments. Social assessments can use the owner's answers when screenshots aren't available. Use standalone skills for focused reruns.",
+      "version": "0.13.1",
       "category": "marketing",
       "keywords": [
         "empathy map",
