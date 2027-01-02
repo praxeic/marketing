@@ -79,7 +79,7 @@ File: assets/plan.css
 .hp-px dt{font-size:14.5px;font-weight:650}
 .hp-px dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
 .hp-lib{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:6px}
-.hp-lib a{display:block;padding:14px 16px;border-radius:var(--r);text-decoration:none}
+.px-wrap .hp-lib a{display:block;padding:14px 16px;border-radius:var(--r);text-decoration:none}
 .hp-lib b{display:flex;justify-content:space-between;align-items:baseline;font:800 15.5px/1.2 var(--display);letter-spacing:-.02em}
 .hp-lib b small{font:600 12px var(--font);color:var(--faint);letter-spacing:0}
 .hp-lib p{margin:4px 0 0;font-size:13.5px;color:var(--muted)}
@@ -535,7 +535,7 @@ ${pr.length ? `<ol>${pr.slice(0, 3).map((p, i) => `<li><i>0${i + 1}</i>${T.esc(p
 planCard() {const p = this.plan, ph = this.phases();return `<article class="px-panel hp-st"><span class="hp-num">3</span><h3>Work your implementation plan</h3><p>${p.has() ? `${p.steps.length} steps in ${T.num(ph.length)} ${ph.length > 1 ? 'phases' : 'phase'}, each linked to the post, script or page you need. Tick them off as you go.` : 'Phased steps you tick off, each linked to the page it uses. Run <code>/marketing</code> to build it.'}</p>${p.has() ? `<ol data-h="ph2"></ol><a class="px-btn sm" href="${this.href('implementation-plan')}">Open the plan</a>` : ''}</article>`;
 }
 phases() { return [...new Set(this.plan.steps.map((s) => s.ph))]; }
-library() {return T.a(this.c.kit.AREAS).filter((a) => a.id !== 'plan').map((a) => {const real = a.soon ? [] : T.a(a.pages).map((id) => this.meta(id)).filter((m) => m && !m.placeholder && m.id !== 'overview'), soon = !!a.soon || !real.length;const link = soon ? '<a class="soon" aria-disabled="true" title="Coming later">' : `<a href="${real[0].file}">`;
+library() {return T.a(this.c.kit.AREAS).filter((a) => a.id !== 'plan').map((a) => {const real = a.soon ? [] : T.a(a.pages).map((id) => this.meta(id)).filter((m) => m && !m.placeholder && m.id !== 'overview'), soon = !!a.soon || !real.length;const link = soon ? '<a class="soon" aria-disabled="true" title="Coming later">' : `<a href="${T.esc(real[0].file)}">`;
 return `${link}<b>${T.esc(a.title)}<small class="px-n">${soon ? 'Later' : real.length + (real.length > 1 ? ' pages' : ' page')}</small></b><p>${T.esc(HomeView.LIB[a.id] || 'The special research you asked for.')}</p></a>`;
 }).join('');}
 footer() {const o = this.store.overviewData || {}, n = this.stats().all, facts = [this.biz('name'), this.biz('ownerName'), [this.biz('offerName'), this.biz('offerPrice')].filter(Boolean).join(', ')].filter(Boolean).map(T.esc).join(' · ');return `<footer class="hp-foot"><div><b>How this was made</b>Researched${o.created ? ' on ' + T.f(o.created, { month: 'short', day: 'numeric', year: 'numeric' }) : ''} from public pages only.${n ? ` Every one of the ${n} quotes links to the page it came from.` : ''}</div><div><b>Check your details</b>${facts}. Check them before you publish anything. <a href="${this.href('business')}">Check business details</a></div></footer>`;
