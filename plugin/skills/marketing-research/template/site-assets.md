@@ -989,13 +989,8 @@ a.px-card{text-decoration:none}
 .wb-sf-field input,.wb-sf-field textarea{width:100%;max-width:100%;min-width:0;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font:400 15px/1.4 var(--font)}
 .wb-sf-contact a{overflow-wrap:anywhere}
 .wb-sf-faq-item{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
-@media(max-width:640px){.wb-sf-beat{padding:18px 14px;font-size:15px}
-.wb-sf-stack th,.wb-sf-stack td{padding:7px 4px;font-size:12px}
-.wb-sf-btn{padding:10px 14px}
-.wb-sf-contact{padding:12px}
-}
-@media(max-width:640px){.wb-sf-beat{padding:20px 15px;font-size:15px}
-.wb-nav{gap:8px 10px;padding:12px 15px}
+@media(max-width:640px){.wb-nav{gap:8px 10px;padding:12px 15px}
+.wb-sf-beat{padding:20px 15px;font-size:15px}
 .wb-sf-stack th,.wb-sf-stack td{padding:8px 5px;font-size:12px}
 .wb-sf-btn{padding:11px 14px}
 .wb-sf-contact{padding:12px}
@@ -1263,7 +1258,7 @@ File: assets/site.js
 ];const VOICES = ['buyer', 'prospect', 'competitor', 'data'];const TOP_AREAS = [
 { id: 'av', title: 'Customer avatar' }
 ];const DATA_AREAS = [
-{ id: 'bj', title: "Buyer's Journey" },{ id: 'ca', title: 'Competitive Analysis' },{ id: 'offer', title: 'Offer' },{ id: 'copy', title: 'Marketing Copy' },{ id: 'social', title: 'Social Media' }
+{ id: 'bj', title: "Buyer's Journey" },{ id: 'ca', title: 'Competitive Analysis' },{ id: 'copy', title: 'Marketing Copy' },{ id: 'social', title: 'Social Media' }
 ];const AREAS = [
 { id: 'plan', title: 'Plan', groups: [['Your plan', 'implementation-report implementation-plan daily']] },{ id: 'research', title: 'Empathy Map', groups: [['', 'overview'], ['Customer', 'av-01 bj-01'], ['Empathy map', 'bj-02 bj-03 bj-04 bj-05 bj-06 bj-07 bj-08 bj-13'], ['Spending', 'bj-09 bj-10 bj-11'], ['Market gap & USP', 'bj-12 bj-14'], ['Competitors', 'ca-01 ca-02 ca-03 ca-04 ca-05 ca-06 ca-07 ca-08'], ['Practice', 'pr-customer']] },{ id: 'general', title: 'Marketing messaging', groups: [['Your words', 'mc-mission mc-story mc-pitch mc-journey mc-cta']] },{ id: 'website', title: 'Website build-out', groups: [['Step 1 · Website plan', 'website-overview wb-home wb-results wb-sales wb-policies wb-contact wb-services wb-about wb-team'], ['Step 2 · Assessment', 'wb-audit'], ['Step 3 · Implementation', 'wb-implement'], ['Your details', 'business']] },{ id: 'social', title: 'Social media plan', groups: [['Strategy', 'sm-strategy sm-audit sm-places'], ['Posts', 'sm-group-posts sm-profile-posts mc-posts'], ['Conversations', 'sm-scripts'], ['Planning', 'sm-calendar sm-tracker'], ['Practice', 'pr-cold pr-sales']] },{ id: 'funnel', title: 'Funnel', soon: true, pages: 'funnel-placeholder'.split(' ') },{ id: 'ads', title: 'Ads', soon: true, pages: ['mc-story-ads'] }
 ].map((a) => {if (!a.groups) return a;const groups = a.groups.map(([title, ids]) => ({ title, pages: ids.split(' ') }));return { id: a.id, title: a.title, soon: a.soon, groups, pages: groups.flatMap((g) => g.pages) };});const POST_FORMATS = [
@@ -1622,7 +1617,7 @@ ${salesData ? this.beforePublish(salesData) : ''}
 ${laws.length ? `<section class="px-sec">${Html.hd('The laws you’re under', 'Only where your business is based, never where your visitors are.')}<div class="px-panel px-blk"><dl class="px-fl">${this.rows(laws.map((x) => [Html.esc(x.t), this.t(x.p)]))}</dl></div>
 <div class="px-note">${Html.icon('warn')}<span><b>This is not legal advice.</b> It shows what each page is for. Ask a lawyer where you are to confirm what applies to you.</span></div></section>` : ''}`;
 }
-beforePublish(landing) {const items = Html.arr(landing.beforePublish).map((x) => String(x || '').trim()).filter(Boolean);const note = String(landing.connectNote || '').trim();return `<section class="px-sec">${Html.hd('Before you publish')}<div class="px-panel px-blk">${items.length ? `<ul class="px-li">${items.map((item) => `<li><p>${this.t(item)}</p></li>`).join('')}</ul>` : ''}${note ? `<div class="px-note">${Html.icon('warn')}<span>${this.t(note)}</span></div>` : ''}</div></section>`;
+beforePublish(landing) {const items = Html.arr(landing.beforePublish).map((x) => String(x || '').trim()).filter(Boolean);const note = String(landing.connectNote || '').trim();if (!items.length && !note) return '';return `<section class="px-sec">${Html.hd('Before you publish')}<div class="px-panel px-blk">${items.length ? `<ul class="px-li">${items.map((item) => `<li><p>${this.t(item)}</p></li>`).join('')}</ul>` : ''}${note ? `<div class="px-note">${Html.icon('warn')}<span>${this.t(note)}</span></div>` : ''}</div></section>`;
 }
 sec(s, i) {const own = Html.obj(s.frame) ? s.frame : {}, f = Object.assign(this.copy.get(own.reuse), ...Object.keys(own).filter((k) => own[k]).map((k) => ({ [k]: own[k] })));const btn = [f.button && `<span class="px-btn pri sm">${Html.esc(f.button)}</span>`, f.tel && `<a class="px-btn sm" href="${Html.esc(this.biz.tel())}">Call ${Html.esc(this.biz.get('phone') || 'your number')}</a>`].filter(Boolean).join(' ');
 return `<div class="wb-s" id="wb-${Html.esc(s.id)}"><span class="px-eyebrow">${i + 1} · ${Html.esc(s.name)}</span>${f.h ? `<h3>${this.t(f.h)}</h3>` : ''}${[].concat(f.p || []).map((p) => `<p>${this.t(p)}</p>`).join('')}${Html.arr(f.q).map((x) => `${x.i ? `<p>${this.t(x.i)}</p>` : ''}<blockquote>${this.t(x.t)}${x.w ? ` <cite>${this.t(x.w)}</cite>` : ''}</blockquote>`).join('')}${this.cards(Html.arr(f.items))}
@@ -1897,7 +1892,7 @@ if (!steps) return '';return this.beat('plan', [data.subhead ? `<p class="wb-sf-
 faqBeat(faq) {const items = SalesWireframe.answeredFaq(faq, this.biz).map((item) => `<div class="wb-sf-faq-item"><p class="wb-sf-faq-q"><strong>${Html.esc(item.question)}</strong></p><p>${Html.esc(item.answer)}</p></div>`).join('\n');
 return items ? this.beat('faq', `<h2>Common questions</h2>${items}`) : '';
 }
-letterBeat(letter) {const data = this.obj(letter), body = this.paragraphs(data.paragraphs);const name = this.ready ? (this.biz.get('ownerName') || this.biz.get('name')) : '';const from = String(data.from || '').trim() || [name, this.biz.get('city')].filter(Boolean).join(', ');const signoff = String(data.signoff || '').trim() || [name, this.biz.get('ownerTitle')].filter(Boolean).join(', ');return this.beat('letter', [from ? `<p class="wb-sf-from">From the desk of ${Html.esc(from)}</p>` : '', body, signoff ? `<p class="wb-sf-signoff">${Html.esc(signoff)}</p>` : ''].filter(Boolean).join('\n'), 'wb-sf-letter');
+letterBeat(letter) {const data = this.obj(letter), body = this.paragraphs(data.paragraphs);if (!body) return '';const name = this.ready ? (this.biz.get('ownerName') || this.biz.get('name')) : '';const from = String(data.from || '').trim() || [name, this.biz.get('city')].filter(Boolean).join(', ');const signoff = String(data.signoff || '').trim() || [name, this.biz.get('ownerTitle')].filter(Boolean).join(', ');return this.beat('letter', [from ? `<p class="wb-sf-from">From the desk of ${Html.esc(from)}</p>` : '', body, signoff ? `<p class="wb-sf-signoff">${Html.esc(signoff)}</p>` : ''].filter(Boolean).join('\n'), 'wb-sf-letter');
 }
 contactBlock(buttonText) {const b = this.biz, shown = (url) => Html.esc(String(url).replace(/^https?:\/\//i, '').replace(/\/$/, ''));
 const link = (href, label) => `<a href="${Html.esc(href)}">${label}</a>`;

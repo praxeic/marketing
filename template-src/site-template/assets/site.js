@@ -20,7 +20,6 @@
   const DATA_AREAS = [
     { id: 'bj', title: "Buyer's Journey" },
     { id: 'ca', title: 'Competitive Analysis' },
-    { id: 'offer', title: 'Offer' },
     { id: 'copy', title: 'Marketing Copy' },
     { id: 'social', title: 'Social Media' }
   ];
@@ -1166,6 +1165,7 @@ ${laws.length ? `<section class="px-sec">${Html.hd('The laws you’re under', 'O
     beforePublish(landing) {
       const items = Html.arr(landing.beforePublish).map((x) => String(x || '').trim()).filter(Boolean);
       const note = String(landing.connectNote || '').trim();
+      if (!items.length && !note) return '';
       return `<section class="px-sec">${Html.hd('Before you publish')}<div class="px-panel px-blk">${items.length ? `<ul class="px-li">${items.map((item) => `<li><p>${this.t(item)}</p></li>`).join('')}</ul>` : ''}${note ? `<div class="px-note">${Html.icon('warn')}<span>${this.t(note)}</span></div>` : ''}</div></section>`;
     }
 
@@ -1880,6 +1880,7 @@ ${f('appointmentsPerWeek', 'Appointments per week', 'Booked calls you want', thi
 
     letterBeat(letter) {
       const data = this.obj(letter), body = this.paragraphs(data.paragraphs);
+      if (!body) return '';
       const name = this.ready ? (this.biz.get('ownerName') || this.biz.get('name')) : '';
       const from = String(data.from || '').trim() || [name, this.biz.get('city')].filter(Boolean).join(', ');
       const signoff = String(data.signoff || '').trim() || [name, this.biz.get('ownerTitle')].filter(Boolean).join(', ');
