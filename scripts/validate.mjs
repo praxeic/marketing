@@ -120,7 +120,7 @@ class Spec {
       ['S4', 'Post on your personal profile', 'sm-profile-posts'],
       ['S5', 'Start Messenger conversations', 'sm-scripts', 'dm-opener'],
       ['S6', 'Book the call yourself', 'sm-scripts', 'booking'],
-      ['S7', 'Send your sales page video', 'wb-sales', 'pre-call']
+      ['S7', 'Send your landing page video', 'sm-scripts', 'pre-call']
     ]
   };
 
@@ -557,7 +557,7 @@ class SkillChecks {
   marketingFirstRun() {
     const file = `${SkillChecks.SKILLS}/marketing/SKILL.md`, r = this.report;
     if (!r.check(this.repo.exists(file), `${file} must exist`)) return;
-    const text = this.repo.read(file);
+    const text = this.repo.read(file).replace(/[‘’]/g, "'").replace(/[“”]/g, '"');
     r.check(/single first-run path/i.test(text) && /If no saved research map exists, run the full[\s\S]{0,250}marketing-research/i.test(text), `${file} must auto-run research when no saved map exists`);
     r.check(/continue directly[\s\S]{0,100}same run/i.test(text) && /Marketing messaging[\s\S]{0,250}wb-sales[\s\S]{0,150}Social media plan[\s\S]{0,150}Plan\/Report/i.test(text), `${file} must continue through messaging, wb-sales, social and Plan/Report`);
     r.check(/both evidence-only audits/i.test(text) && /do not write empty or stub wb-audit\.js or wb-implement\.js/i.test(text) && /do not write an empty or stub sm-audit\.js/i.test(text), `${file} must run owner-evidence audits and leave built-in fallback when skipped`);
@@ -1184,6 +1184,9 @@ class TemplateChecks {
     if (htmlByPage) this.checkUnbuiltPages(htmlByPage);
     this.checkEscaping(t);
     this.checkVoiceAndConfirm(t, ctx);
+    const salesContext = new SiteRenderer(this.repo.path(t)).load(TemplateChecks.landingFixture());
+    new SalesPageChecks(r).run('template: wb-sales', new salesContext.EmpathySiteKit.EmpathySite(salesContext.EmpathyMap, {}).render('wb-sales'));
+    new RetiredCopyIndependenceChecks(this.repo, r).run(t);
     new AvatarTemplateChecks(this.repo, this.report).run(t);
     new PerspectiveTemplateChecks(this.repo, this.report).run(t);
     new BusinessTemplateChecks(this.repo, this.report).run(t);
@@ -1303,18 +1306,6 @@ class TemplateChecks {
     r.check(css.includes(`.${Spec.CONFIRM_CLASS}`), `site.css must style .${Spec.CONFIRM_CLASS}`);
   }
 
-  checkSalesPage(label, html) {
-    const r = this.report, rawHtml = String(html || ''), frameStart = rawHtml.indexOf('<div class="px-panel wb-frame"'), frameEnd = rawHtml.indexOf('What each section does', frameStart);
-    r.check(frameStart !== -1 && frameEnd > frameStart, `${label}: complete sales copy must render inside wb-frame`);
-    const frame = frameStart !== -1 && frameEnd > frameStart ? rawHtml.slice(frameStart, frameEnd) : '';
-    const found = [...frame.matchAll(/\bdata-beat="([^"]+)"/g)].map((m) => m[1]);
-    const required = Spec.LANDING_BEATS.filter((id) => !Spec.LANDING_OPTIONAL_BEATS.has(id));
-    r.check(required.every((id) => found.includes(id)), `${label}: missing required sales beats [${required.filter((id) => !found.includes(id)).join(', ')}]`);
-    r.check(found.every((id, i) => !i || Spec.LANDING_BEATS.indexOf(found[i - 1]) < Spec.LANDING_BEATS.indexOf(id)), `${label}: sales beats are out of canonical order`);
-    const faq = frame.match(/class="wb-sf-faq-item"[\s\S]*?(?=<\/section>|$)/g) || [];
-    r.check(faq.every((item) => /wb-sf-faq-q/.test(item) && HtmlUtils.stripTags(item).length > 0), `${label}: rendered FAQ items need visible answers`);
-    r.check(/What each section does/.test(html) && /Before you publish/.test(html), `${label}: quote traceability and publish checklist must render below the wireframe`);
-  }
 
   checkEscaping(t) {
     const payload = '<img src=x onerror=alert(1)><script>alert(1)</script><b>x</b>';
@@ -4318,7 +4309,7 @@ class CommitmentChecks {
       for (const m of CommitmentChecks.matchingTerms(stripped, landingOnly)) {
         const term = this.scanner.normalize(m[0]).toLowerCase();
         this.report.check(stated.includes(term),
-          `${label}: ${id}.${path}: "${m[0]}" is a commitment the user never stated; write it as ${landingOnly ? 'a short bracket placeholder and add it to wb-sales.landing.beforePublish for the copy-landing.html checklist' : `[${Spec.CONFIRM_LABEL}: ...]`} or remove it`);
+          `${label}: ${id}.${path}: "${m[0]}" is a commitment the user never stated; write it as ${landingOnly ? 'a short bracket placeholder and add it to wb-sales.landing.beforePublish for the website-sales-page.html checklist' : `[${Spec.CONFIRM_LABEL}: ...]`} or remove it`);
       }
     }
   }
@@ -4342,7 +4333,7 @@ class CommitmentChecks {
       }
       if (meta.id === 'wb-sales' && d.landing && landingHtml != null) {
         this.report.check(this.countRendered(landingHtml) === 0,
-          `${label}: wb-sales must not render "${Spec.CONFIRM_LABEL}" markers (use short inline placeholders and put the checklist on copy-landing.html)`);
+          `${label}: wb-sales must not render "${Spec.CONFIRM_LABEL}" markers (use short inline placeholders and put the checklist on website-sales-page.html)`);
         if (html != null) {
           this.report.check(html.includes('before-publish-checklist'),
             `${label}: website-sales-page.html must render the "Before you publish" checklist`);
@@ -4742,6 +4733,61 @@ class MirrorChecks {
   }
 }
 
+// Story: Owners can review complete sales copy and answered FAQs in the Website build-out.
+// Asked: 2027-01-01 · Source: remove-general-copy/ACCEPTANCE.md A3–A4
+// Catches: missing or reordered sales beats, empty answers, and missing below-frame review guidance.
+class SalesPageChecks {
+  constructor(report) { this.report = report; }
+  run(label, html) {
+    const r = this.report, raw = String(html || '');
+    const start = raw.indexOf('<div class="px-panel wb-frame"');
+    const end = raw.indexOf('What each section does', start);
+    r.check(start !== -1 && end > start, `${label}: complete sales copy must render inside wb-frame`);
+    const frame = start !== -1 && end > start ? raw.slice(start, end) : '';
+    const beats = [...frame.matchAll(/\bdata-beat="([^"]+)"/g)].map((m) => m[1]);
+    const required = Spec.LANDING_BEATS.filter((id) => !Spec.LANDING_OPTIONAL_BEATS.has(id));
+    r.check(required.every((id) => beats.includes(id)), `${label}: missing required beats [${required.filter((id) => !beats.includes(id)).join(', ')}]`);
+    r.check(beats.every((id, i) => Spec.LANDING_BEATS.includes(id) && (!i || Spec.LANDING_BEATS.indexOf(beats[i - 1]) < Spec.LANDING_BEATS.indexOf(id))), `${label}: sales beats are out of canonical order`);
+    const faq = frame.match(/<div class="wb-sf-faq-item">[\s\S]*?<\/div>/g) || [];
+    r.check(faq.every((item) => {
+      const paragraphs = [...item.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/g)].map((m) => HtmlUtils.stripTags(m[1]).trim());
+      return paragraphs.length === 2 && paragraphs.every((text) => text && !/^\s*\[[^\]]+\]\s*$/.test(text));
+    }), `${label}: FAQ rows must have visible questions and answers`);
+    r.check(end > start && raw.indexOf('Before you publish', end) > end, `${label}: traceability and Before you publish must render below wb-frame`);
+  }
+}
+
+// Story: Owners can use Website pages and the social sales-page link without retired copy files.
+// Asked: 2027-01-01 · Source: remove-general-copy/ACCEPTANCE.md A5
+// Catches: rendering depends on of-*/mc-landing data, S7 points to a retired page, or Business requests a retired rebuild.
+class RetiredCopyIndependenceChecks {
+  constructor(repo, report) { this.repo = repo; this.report = report; }
+  run(t) {
+    const dir = mkdtempSync(join(tmpdir(), 'marketing-no-retired-copy-'));
+    try {
+      cpSync(this.repo.path(t), dir, { recursive: true });
+      const data = join(dir, 'data');
+      for (const file of readdirSync(data)) if (/^(?:of-.*|mc-landing)\.js$/.test(file)) rmSync(join(data, file));
+      const fixtures = ['wb-home', 'wb-services', 'wb-about', 'sm-strategy'].map((id) => ({
+        id, built: '2027-01-01', source: 'derived', path: '/', blurb: 'Synthetic page', sections: [], blocks: [],
+        plan: { steps: [{ id: 'S7', done: false, text: 'Prepare for the call.' }] }
+      }));
+      const ctx = new SiteRenderer(dir).load(fixtures.map((page) => `EmpathyMap.page(${JSON.stringify(page)});`).join('\n'));
+      const site = new ctx.EmpathySiteKit.EmpathySite(ctx.EmpathyMap, {});
+      for (const id of ['wb-home', 'wb-services', 'wb-about', 'business', 'sm-strategy']) {
+        const html = site.render(id);
+        this.report.check(Boolean(HtmlUtils.stripTags(html).trim()), `no retired copy: ${id} must render without retired data`);
+        if (id === 'sm-strategy') {
+          const step = html.slice(html.indexOf('id="step-s7"')).split('</li>')[0];
+          this.report.check(/<a\b[^>]*href="website-sales-page\.html"[^>]*>[\s\S]*?Your sales page<\/a>/.test(step), 'no retired copy: S7 must link Your sales page to website-sales-page.html');
+        }
+        if (id === 'business') this.report.check(!/\blanding\.html\b/.test(HtmlUtils.stripTags(html)), 'no retired copy: business must not request rebuilding landing.html');
+      }
+    } catch (e) { this.report.error(`no retired copy: rendering failed: ${e.message}`); }
+    finally { rmSync(dir, { recursive: true, force: true }); }
+  }
+}
+
 class ExampleSiteChecks {
   constructor(repo, report) {
     this.repo = repo;
@@ -4757,21 +4803,6 @@ class ExampleSiteChecks {
     this.generatedPlanChecks = new GeneratedPlanChecks(repo, report, this.scanner, this.dataChecks.auditor, this.commitmentChecks);
   }
 
-  // Story: Sales copy is visible as a complete, ordered wireframe with useful traceability and no unanswered FAQ rows.
-  // Asked: 2027-01-01 · Source: remove-general-copy/ACCEPTANCE.md A3–A4
-  // Catches: wb-sales loses canonical beats, renders empty FAQ answers, or drops below-frame explanations/checklist.
-  checkSalesPage(label, html) {
-    const r = this.report, frame = /<div class="px-panel wb-frame"[\s\S]*?<\/div>\s*<\/div>/.exec(String(html || ''));
-    r.check(Boolean(frame), `${label}: sales copy must render inside wb-frame`);
-    const raw = frame ? frame[0] : '';
-    const beats = [...raw.matchAll(/\bdata-beat="([^"]+)"/g)].map((m) => m[1]);
-    const required = Spec.LANDING_BEATS.filter((id) => !Spec.LANDING_OPTIONAL_BEATS.has(id));
-    r.check(required.every((id) => beats.includes(id)), `${label}: missing required beats [${required.filter((id) => !beats.includes(id)).join(', ')}]`);
-    r.check(beats.every((id, i) => !i || Spec.LANDING_BEATS.indexOf(beats[i - 1]) < Spec.LANDING_BEATS.indexOf(id)), `${label}: sales beats are out of order`);
-    const faq = raw.match(/<div class="wb-sf-faq-item">[\s\S]*?<\/div>/g) || [];
-    r.check(faq.every((item) => (item.match(/<p>/g) || []).length >= 2 && HtmlUtils.stripTags(item).length > 0), `${label}: FAQ rows must have visible answers`);
-    r.check(/What each section does/.test(html) && /Before you publish/.test(html), `${label}: quote traceability and publish checklist must render below wb-frame`);
-  }
 
   run() {
     const samples = this.repo.files('examples')
@@ -4836,6 +4867,9 @@ class ExampleSiteChecks {
     for (const retired of ['offer-01-statement.html', 'offer-02-building-blocks.html', 'offer-03-offer-drop.html', 'copy-landing.html', 'landing.html', 'data/of-01.js', 'data/of-02.js', 'data/of-03.js', 'data/mc-landing.js']) {
       r.check(!this.repo.exists(join(siteRel, retired)), `${label}: retired artifact ${retired} must be absent`);
     }
+
+    r.check(!this.repo.exists(join(mapDir, 'OFFER.md')), `${label}: retired OFFER.md must be absent`);
+    r.check(!this.repo.exists(join(siteRel, '.tools/build-landing.mjs')), `${label}: retired .tools/build-landing.mjs must be absent`);
 
     // Shells & rendered site pages
     for (const page of Spec.PAGES) {
@@ -4931,7 +4965,7 @@ class ExampleSiteChecks {
       });
     }
 
-    if (renderedById && renderedById.has('wb-sales')) this.checkSalesPage(`${label}: wb-sales`, renderedById.get('wb-sales'));
+    if (renderedById && renderedById.has('wb-sales')) new SalesPageChecks(this.report).run(`${label}: wb-sales`, renderedById.get('wb-sales'));
 
     this.checkSocialMirror(siteRel, mapDir, label, pages);
     new SocialHistoryChecks(this.report).run(label, this.repo.path(siteRel), pages);
