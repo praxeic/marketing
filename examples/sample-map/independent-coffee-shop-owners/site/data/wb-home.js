@@ -21,7 +21,7 @@ EmpathyMap.page({
       "why": "A visitor gives you a few seconds. If the headline does not say what you do, they leave. Someone ready to start can start right here, and the phone is one tap away on a mobile.",
       "says": "It names the thing (a Monday note), who it is for (coffee shop owners) and the one result they care about: knowing the shop can pay them.",
       "from": [
-        "of-01",
+        "bj-14",
         "bj-13",
         "bj-02"
       ],
@@ -162,7 +162,7 @@ EmpathyMap.page({
       "name": "FAQ",
       "frame": {
         "h": "Questions owners ask",
-        "reuse": "mc-landing faq"
+        "reuse": "wb-sales faq"
       },
       "what": "The objections a buyer raises before committing, asked and answered plainly at the very bottom.",
       "why": "Answering a doubt before they say it out loud removes the last reason to wait.",

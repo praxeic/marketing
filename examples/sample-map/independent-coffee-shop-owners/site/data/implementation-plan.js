@@ -146,7 +146,7 @@ EmpathyMap.page({
           "id": "p-landing",
           "t": "Publish the sales page at a real web address",
           "why": "Your posts and pre-call message can point to the same page.",
-          "a": "mc-landing",
+          "a": "wb-sales",
           "x": "Sales page",
           "m": 60,
           "d": ""

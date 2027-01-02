@@ -72,7 +72,7 @@ EmpathyMap.page({
         ],
         [
           "Sales page",
-          "mc-landing"
+          "wb-sales"
         ],
         [
           "Profile post",
