@@ -2,6 +2,155 @@
 
 Tailored to: Weekly Shop Check — A weekly plain-words bookkeeping and cash-flow check built from the POS and payroll data a coffee shop already uses, answering if the shop is OK and can pay the owner. (Independent coffee shops / local specialty cafes (US)). Built 2026-12-27 from 83 verbatim public owner quotes.
 
+## av-01 · Customer avatar
+*What kind of independent coffee-shop owner does the evidence describe?*
+
+**Statement:** Independent coffee shop owners need usable clarity on staffing and cash, including whether the shop can pay them (bj-02 Q01) (bj-05 Q08); the available evidence does not establish one typical owner profile or buying cycle.
+
+**Built:** 2027-01-02 · **Own quotes:** 0 · **Cross-page references:** 34
+
+### Avatar sections
+
+#### Demographics
+- **Age:** The verified buyer and prospect quotes do not establish an age range. [unproven]
+- **Gender:** The verified buyer and prospect quotes do not establish a typical gender profile. [unproven]
+- **Household:** The evidence includes a husband-and-wife shop and a separate owner who makes the final decision in her shops; it does not establish a typical household structure (bj-01 Q05) (bj-01 Q06). [inference] — bj-01 Q05, bj-01 Q06
+- **Education:** The verified buyer and prospect quotes do not establish an education profile. [unproven]
+- **Role:** One owner describes wearing several hats, including owner, janitor, bookkeeper, marketer, and barista (bj-01 Q01). — bj-01 Q01
+
+#### Geographics
+- **Where:** The research sample includes named operators in more than one US location, but it does not establish a representative service area (bj-01 Q01) (bj-01 Q05). [inference] — bj-01 Q01, bj-01 Q05
+- **Setting:** Independent coffee shops and cafes appear in the buyer evidence; a coffee cart appears too, but it does not define the core operating setting (bj-05 Q03) (bj-10 Q07). [inference] — bj-05 Q03, bj-10 Q07
+- **Local factors:** One former owner says winter trade was slower than expected; other accounts describe rising costs and low sales (bj-05 Q02) (bj-05 Q06). — bj-05 Q02, bj-05 Q06
+
+#### Psychographics
+- **Values:** Owner accounts describe pride in building a neighborhood gathering place, creating drinks, and hosting (bj-03 Q01) (bj-03 Q06). — bj-03 Q01, bj-03 Q06
+- **Beliefs:** A coffee-shop buyer says live sales information helps with labor and staffing decisions; this supports a preference for actionable data, not a universal belief (bj-02 Q01). [inference] — bj-02 Q01
+- **Fears:** Owners describe concern about making ends meet and keeping a shop open after savings are depleted (bj-07 Q01) (bj-05 Q04). — bj-07 Q01, bj-05 Q04
+- **Identity:** Hands-on work is part of the owner story: one owner lists roles from owner and bookkeeper to barista (bj-01 Q01). — bj-01 Q01
+- **Confidence doing it alone:** The verified buyer and prospect quotes do not establish how confident owners feel doing financial work alone. [unproven]
+
+#### Personality (DISC)
+- **D · low:** One buyer describes using sales data to make staffing decisions; that is a possible task-focus signal, not a DISC assessment (bj-02 Q01). [inference] — bj-02 Q01
+- **I · low:** One owner talks about hosting and creating drinks; that may suggest a people-facing preference, but DISC is not measured (bj-03 Q06). [inference] — bj-03 Q06
+- **S · low:** An owner describes shared work with a spouse and boundaries around decisions; that is not enough to assign a stable style (bj-01 Q06). [inference] — bj-01 Q06
+- **C · low:** Buyers mention reviewing daily numbers and using scheduling tools; those behaviors do not establish a DISC type (bj-10 Q01) (bj-10 Q03). [inference] — bj-10 Q01, bj-10 Q03
+
+#### How they talk and decide
+- **How they talk:** Owners talk about sinking, struggling to pay themselves, and wanting usable sales and labor information (bj-05 Q05) (bj-05 Q08) (bj-02 Q01). — bj-05 Q05, bj-05 Q08, bj-02 Q01
+- **How they decide:** One owner says she had long talks with her husband before deciding; another says his wife makes final decisions in her shops (bj-06 Q07) (bj-01 Q06). [inference] — bj-06 Q07, bj-01 Q06
+
+#### Financial picture
+- **Gross:** One former owner described a specific figure as “9.5k gross per month or $315 per day”; it is one account, not a typical revenue band (bj-01 Q02). [inference] — bj-01 Q02
+- **After payroll or tax:** The verified buyer and prospect quotes do not establish a representative after-payroll or after-tax amount. [unproven]
+- **After bills:** One former owner separated household bills from shop cash, saying “$3k to pay my bills at home”; this is not a representative after-bills figure (bj-01 Q02). [inference] — bj-01 Q02
+- **Typical budget for this purchase:** The verified buyer and prospect quotes do not state a typical budget for this purchase. [unproven]
+- **How they pay:** The evidence mentions personal savings and a loan used to keep a shop open, but does not establish how owners pay for this kind of service (bj-05 Q04). [inference] — bj-05 Q04
+
+#### Money situation
+- **struggling · medium:** Some owners describe low sales and rising costs making it difficult to continue; the sample does not show prevalence (bj-05 Q02) (bj-05 Q08). [inference] — bj-05 Q02, bj-05 Q08
+- **tight · high:** Several buyer accounts describe little room between shop costs, household bills, and owner pay; this is a judgment about the evidence, not a market share (bj-01 Q02) (bj-05 Q01) (bj-05 Q08). [inference] — bj-01 Q02, bj-05 Q01, bj-05 Q08
+- **comfortable · low:** The verified buyer and prospect quotes do not establish how common a financially comfortable situation is. [unproven]
+- **wealthy · low:** The verified buyer and prospect quotes do not establish a wealthy customer segment. [unproven]
+
+#### Time situation
+- **buried · high:** One former owner said “70 hours a week” was an understatement and described the work as all-consuming (bj-01 Q05). [inference] — bj-01 Q05
+- **stretched · medium:** Buyers describe time spent entering schedules and handling shop responsibilities, but the accounts are individual examples (bj-02 Q07) (bj-03 Q07). [inference] — bj-02 Q07, bj-03 Q07
+- **has room · low:** One owner says they currently work “10-20 hrs per week”; that example does not establish a typical workload (bj-03 Q07). [inference] — bj-03 Q07
+
+#### Where the money sits
+- **cash · medium:** One prospect describes cash reserves assigned to staff and rent; that is operating cash, not a discretionary budget (bj-02 Q04). [inference] — bj-02 Q04
+- **earmarked · medium:** The evidence includes reserves intended for staff and rent, but does not show how often owners have spendable funds for another service (bj-02 Q04). [inference] — bj-02 Q04
+- **credit card · low:** The verified buyer and prospect quotes do not establish available credit for this purchase. [unproven]
+- **401k · low:** The verified buyer and prospect quotes do not establish retirement-account funding for this purchase. [unproven]
+- **HELOC · low:** The verified buyer and prospect quotes do not establish home-equity borrowing for this purchase. [unproven]
+- **loan · medium:** One former owner describes taking a loan to keep a shop open; that is not evidence of a preferred funding source for this purchase (bj-05 Q04). [inference] — bj-05 Q04
+
+#### Who else decides
+- **solo · low:** One account places final decisions with a single owner in her shops; the evidence does not show how common solo purchasing is (bj-01 Q06). [inference] — bj-01 Q06
+- **spouse or partner · medium:** The sample includes a husband-and-wife shop and an owner who talked decisions through with her husband (bj-01 Q05) (bj-06 Q07). [inference] — bj-01 Q05, bj-06 Q07
+- **co-founder or business partner · low:** A co-owner appears in one shop account, but the evidence does not establish how often a partner approves purchases (bj-07 Q03). [inference] — bj-07 Q03
+- **exec team or board · low:** The verified buyer and prospect quotes do not establish an executive-team or board role in this purchase. [unproven]
+- **finance controller · low:** The verified buyer and prospect quotes do not establish a finance-controller role in this purchase. [unproven]
+
+#### Likely objections
+- **Time · high:** Time pressure appears in accounts about scheduling and covering shop responsibilities (bj-02 Q07) (bj-03 Q07) (bj-01 Q05). [inference] — bj-02 Q07, bj-03 Q07, bj-01 Q05
+- **Finance · high:** Owners describe difficulty covering shop costs, household bills, and owner pay (bj-01 Q02) (bj-05 Q02) (bj-05 Q08). [inference] — bj-01 Q02, bj-05 Q02, bj-05 Q08
+- **Decision power · low:** A spouse or partner may be involved in some decisions, but the evidence does not establish who approves a service purchase (bj-01 Q06) (bj-06 Q07). [inference] — bj-01 Q06, bj-06 Q07
+- **Trust · high:** Buyer reports include unresolved support requests and payroll-tax failures, making reliability and response credible concerns (bj-11 Q01) (bj-11 Q03) (bj-11 Q04). [inference] — bj-11 Q01, bj-11 Q03, bj-11 Q04
+
+#### Likely trust walls
+- **seller · medium:** A buyer says they could not reach a real person when an account was flagged; seller access may matter (bj-11 Q01). [inference] — bj-11 Q01
+- **company · medium:** A buyer describes a company failing to resolve a payroll-tax problem; confidence in the provider may be a wall (bj-11 Q03). [inference] — bj-11 Q03
+- **product works · high:** Buyer reports describe tax handling and operating-system compatibility failures (bj-11 Q03) (bj-11 Q14). [inference] — bj-11 Q03, bj-11 Q14
+- **works for me · low:** A buyer says shop software works well for their team, but fit for another owner is not established (bj-01 Q04). [inference] — bj-01 Q04
+- **price or value · medium:** One buyer weighs higher processing fees against dependable service; price and value may be weighed together (bj-10 Q10). [inference] — bj-10 Q10
+- **past burn · medium:** Owners describe depleted savings and poor prior accounting experiences (bj-05 Q04) (bj-11 Q13). [inference] — bj-05 Q04, bj-11 Q13
+- **support · high:** Buyers report difficulty reaching a person or getting a promised call back (bj-11 Q01) (bj-11 Q04). [inference] — bj-11 Q01, bj-11 Q04
+- **risk · medium:** A buyer describes unpaid payroll taxes and resulting late fees, so a service that touches money or records may face a high proof bar (bj-11 Q03). [inference] — bj-11 Q03
+- **self · low:** The verified buyer and prospect quotes do not establish self-doubt about adopting financial help. [unproven]
+
+#### A to B
+- **A: where they are now:** Some owner accounts describe low sales, rising costs, and difficulty keeping a shop open (bj-05 Q02) (bj-05 Q05). — bj-05 Q02, bj-05 Q05
+- **B: where they want to be:** Buyer evidence points to enough cash for staff and rent and being able to pay themselves (bj-02 Q04) (bj-05 Q08). — bj-02 Q04, bj-05 Q08
+- **The gap as they say it:** One owner says “I need money”; another describes using live sales information to make staffing decisions (bj-07 Q02) (bj-02 Q01). — bj-07 Q02, bj-02 Q01
+- **The gap as it really is:** The evidence suggests a gap in timely interpretation of sales, labor, bills, and owner pay, not only recordkeeping; that is a reading of a small sample (bj-02 Q01) (bj-05 Q07). [inference] — bj-02 Q01, bj-05 Q07
+
+#### Buying behaviour
+- **How they research:** The verified buyer and prospect quotes do not establish a typical research path before buying financial help. [unproven]
+- **Buying cycle:** The verified buyer and prospect quotes do not establish a representative buying cycle or decision timeline. [unproven]
+- **What triggers a purchase:** A downturn or cash squeeze may prompt owners to look for help; one owner describes stopping their own payroll after sales failed to recover (bj-05 Q05) (bj-05 Q07). [inference] — bj-05 Q05, bj-05 Q07
+- **What makes them walk away:** Buyer accounts describe leaving tools after tax handling failures, unresolved problems, or difficulty reaching support (bj-11 Q01) (bj-11 Q03) (bj-11 Q04). — bj-11 Q01, bj-11 Q03, bj-11 Q04
+
+#### Current alternatives they trust
+- Existing POS or sales apps for live sales and staffing decisions (bj-02 Q01). — bj-02 Q01
+- Scheduling apps used by cafe teams, alongside calendar entry that one buyer finds time-consuming (bj-10 Q03) (bj-02 Q07). [inference] — bj-10 Q03, bj-02 Q07
+- Owner and family labor for shop operations, schedules, and bills; the evidence describes use, not universal trust (bj-01 Q05) (bj-03 Q07). [inference] — bj-01 Q05, bj-03 Q07
+
+#### Media and channels
+- **Where they talk:** The evidence includes public forum discussions and product reviews, but it does not establish the channels most owners use (bj-02 Q04) (bj-10 Q03). [inference] — bj-02 Q04, bj-10 Q03
+- **What they read, watch or listen to:** The verified buyer and prospect quotes do not establish preferred publications, videos, or podcasts. [unproven]
+- **Who they trust for advice:** The verified buyer and prospect quotes do not establish a generally trusted adviser for this purchase. [unproven]
+
+#### Day in the life
+- **Run the shop:** One owner describes shifting among service, marketing, bookkeeping, and other hands-on responsibilities (bj-01 Q01). [inference] — bj-01 Q01
+- **Make staffing and schedule decisions:** Buyer accounts describe checking sales information for staffing decisions and entering changing shifts into calendars (bj-02 Q01) (bj-02 Q07). [inference] — bj-02 Q01, bj-02 Q07
+- **Handle the money work:** One owner describes keeping the schedule, dealing with emergencies, and paying bills; this sequence is an illustrative composite, not a universal day (bj-03 Q07). [inference] — bj-03 Q07
+
+#### Industry avatar
+- **Industry size:** The verified buyer and prospect quotes do not establish the number of independent coffee shops in the market. [unproven]
+- **Typical revenue:** One former owner gives a specific figure of “9.5k gross per month”; the available sample does not establish typical revenue (bj-01 Q02). [inference] — bj-01 Q02
+- **Typical margins:** A former cafe owner gives a rule-of-thumb split that includes “25 percent of your revenue”; the sources do not establish an industry-wide margin (bj-01 Q03). [inference] — bj-01 Q03
+- **Seasonality:** One former owner says winter was slower than expected, while another describes low sales and rising costs; the sample does not establish a typical seasonal pattern (bj-05 Q02) (bj-05 Q06). [inference] — bj-05 Q02, bj-05 Q06
+- **Regulation and licensing:** The verified buyer and prospect quotes do not establish a licensing or regulatory profile. [unproven]
+- **Tech adoption:** Buyers mention sales, scheduling, and payroll tools; these are examples, not a category-wide adoption rate (bj-10 Q01) (bj-10 Q03). [inference] — bj-10 Q01, bj-10 Q03
+- **Trends and threats:** Owner accounts describe rising costs, low sales, seasonal dips, and concern about raising prices too far (bj-05 Q02) (bj-05 Q06) (bj-07 Q04). — bj-05 Q02, bj-05 Q06, bj-07 Q04
+- **Typical team size:** One buyer reports a shop with “seven employees”; a single example does not establish a typical team size (bj-01 Q04). [inference] — bj-01 Q04
+- **Buying cycle:** The verified buyer and prospect quotes do not establish a typical industry purchase cycle. [unproven]
+
+### What you said
+
+You described independent coffee shop owners who do their own books, mostly in the US; in your view they spend the day behind the counter and do paperwork at night, and you currently reach newer shops through local coffee groups and roaster partners.
+
+### What your competitors say
+
+One competitor explicitly includes coffee shops, cafés, and bakeries; the other excerpts speak to restaurant operations, food costs, or bookkeeping (ca-01 Q01) (ca-01 Q02) (ca-01 Q03) (ca-01 Q04) (ca-01 Q05).
+
+### Confirmation read
+
+- **Competitors vs audience:** Mixed · The competitor sample explicitly names coffee shops, cafés, and bakeries, but its framing also centers on restaurant operations, food costs, and bookkeeping; the match is partial rather than a full owner-profile match.
+- **Your view vs audience:** Your view partly matches · You named one-shop owners who do the books and newer shops as the target. Buyer accounts also show different work, household, and financial situations; the evidence does not establish a typical profile or a single buying cycle.
+
+### Worth exploring *(Exploratory: not proven yet)*
+
+- It is worth testing whether a concise sales-and-labor view is more useful than a general report, since a buyer describes using live data for staffing while another says schedule entry is a burden (bj-02 Q01) (bj-02 Q07).
+- It may matter whether a spouse joins a financial decision, because the buyer evidence includes shared work and a spouse making the final call; the prevalence is unknown (bj-01 Q05) (bj-01 Q06).
+
+### Notes
+
+- 0 own quotes; 34 cross-page quote references, all reused from existing Buyer's Journey research.
+- Individual examples do not establish the typical profile, market shares, or prevalence.
+
 ## bj-01 · Audience profile
 *Who are they: demographic, geographic, psychographic and financial?*
 
