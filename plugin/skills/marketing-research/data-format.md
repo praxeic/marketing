@@ -10,7 +10,7 @@ Shell files and page IDs are listed in `template/pages.md`. Each content page lo
 
 `sm-audit.js`: `{id,built,source,basis:{screenshots,answers,on,next},gap,blind,steps:[{id,state,you,unit,aim,fix,saw,src}],reply:{you,ok},fixes:[{title,steps,quote|seen,shot:{n,label,box},why,do,pages}],posts:[{verdict,platform,on,shot,before,bad,after,words,ref,where}],platforms:[{name,saw,change,shots}],order,answers:[[question,answer]],history:[{on,steps:{S1..S7}}]}` (the page ignores `business`); each non-empty `posts[].words` phrase is verbatim in its buyer/prospect quote `ref`.
 
-Build ownership: `/marketing-research` writes `av-01`, `bj-*`, `ca-*`; `/marketing` writes `implementation-plan`, `daily`, `practice-customer`, Marketing messaging `mc-*`, `sm-*`, and Website build-out `wb-*` (including `wb-sales`). Both commands write owner interview, overview, `implementation-report`, and Business data. Social shapes are in `../marketing/social.md`; `sm-strategy` steps may add optional `key` and `unit`.
+Build ownership: `/marketing-research` writes `av-01`, `bj-*`, `ca-*`; `/marketing` writes `implementation-plan`, `practice-customer`, Marketing messaging `mc-*`, `sm-*`, and Website build-out `wb-*` (including `wb-sales`). Both commands write owner interview, overview, `implementation-report`, and Business data. Social shapes are in `../marketing/social.md`; `sm-strategy` steps may add optional `key` and `unit`.
 
 No separate All quotes page. Each shell loads only `assets/site.js`, which adds `map.js`, `marketing.js`, `owner.js`, `business.js`, optional `requests.js`, then registered page data before rendering. No registry means no special areas. Older shells that list files still work; `site.js` adds only missing scripts.
 
@@ -479,7 +479,7 @@ The current Marketing messaging mirror is `MARKETING-COPY.md`; it covers these `
 - `overview(d)`, `marketing(d)`, `page(d)`, and `business(d)` store `overviewData`, `marketingData` (`{}` if absent), `pages[d.id]`, and `businessData`; `businessInfo()` returns its `BusinessInfo`.
 
 ### `EmpathySiteKit`
-- `AREAS`: seven top-menu areas/order; each shell assigned once. `DATA_AREAS`: `bj`, `ca`, `copy`, `social`, `website`, separate from navigation. `TOP_AREAS`: `[{ id: 'av', title: 'Customer avatar' }]` for overview.
+- `AREAS`: seven top-menu areas/order; each shell assigned once. `DATA_AREAS`: `bj`, `ca`, `copy`, `social`, separate from navigation. `TOP_AREAS`: `[{ id: 'av', title: 'Customer avatar' }]` for overview.
 - `PAGES`: shells as `{ id, area, file, dataFile?, title, question?, placeholder?, placeholderText?, summary? }`; old content `area` remains independent of nav.
 - `AVATAR_SECTIONS`: 18 ordered sections `{ heading, type, labels | tags | minItems, household? }`; `LIKELIHOODS`: `['high','medium','low']`; `STAGES`: five ordered awareness stages; `POST_FORMATS`: six formats `{ id, title, parts }` (7-Question also has seven `outline` questions).
 - `CREDIT`: `{ href, text }`, shown once per local site page.
@@ -487,4 +487,4 @@ The current Marketing messaging mirror is `MARKETING-COPY.md`; it covers these `
 - `BUSINESS_FIELDS`: 21 ordered `{ key, label, type? }` fields. `BusinessInfo`: safe lookups/links and `fill(text)`, which fills short placeholders (e.g. `[Company]`, `[Your name]`, `[Your title]`, `[Your city]`, `[Your price]`, `[Your guarantee]`, `[Your phone]`, `[Your email]`) and drops others.
 - `SalesWireframe`: renders the Website sales page from the canonical `wb-sales` data. `VOICES`: `['buyer','prospect','competitor','data']`.
 - Internal `NavDrawer` (not exported) wires Menu, Close, overlay, and Escape to toggle sidebar at widths ≤800px.
-- `Html`: static `esc`, `text`, `confirmMarkers`, `voiceLabel`, `likelihood`, `safeUrl`, `safeInputType`, `safeComment`, `slug`, `plural`, `hostOf`, `badge`; `text` escapes then renders `[Confirm before publishing: ...]` as `<span class="confirm-before-publishing">`.
+- `Html`: static `esc`, `text`, `confirmMarkers`, `likelihood`, `safeUrl`, `safeInputType`, `safeComment`, `slug`, `plural`, `hostOf`, `badge`; `text` escapes then renders `[Confirm before publishing: ...]` as `<span class="confirm-before-publishing">`.
