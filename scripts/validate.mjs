@@ -120,7 +120,7 @@ class Spec {
       ['S4', 'Post on your personal profile', 'sm-profile-posts'],
       ['S5', 'Start Messenger conversations', 'sm-scripts', 'dm-opener'],
       ['S6', 'Book the call yourself', 'sm-scripts', 'booking'],
-      ['S7', 'Send your landing page video', 'sm-scripts', 'pre-call']
+      ['S7', 'Send your sales page video', 'sm-scripts', 'pre-call']
     ]
   };
 
