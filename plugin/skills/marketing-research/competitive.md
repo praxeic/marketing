@@ -47,7 +47,7 @@ Follow `SKILL.md`'s Cost rules for page reads, ad/quote extraction, and URL rech
 
 ### Page map and data rules
 
-Use `data-format.md` for pinned IDs/files/titles and envelope, block, field, flag, ref, and stage contracts. Competitor marketing is `competitor` voice; audience comments are `buyer` or `prospect`. Never quote journalist narration or third-party advice, or use competitor quotes as `/marketing` Offer/Copy evidence. Record dates, sources, browser use/limits, blocks, zero-ad findings, and sample limits in notes.
+Use `data-format.md` for pinned IDs/files/titles and envelope, block, field, flag, ref, and stage contracts. Competitor marketing is `competitor` voice; audience comments are `buyer` or `prospect`. Never quote journalist narration or third-party advice, or use competitor quotes as `/marketing` messaging or Website copy evidence. Record dates, sources, browser use/limits, blocks, zero-ad findings, and sample limits in notes.
 
 ## Step 3: How to answer each of the 8 pages
 
@@ -123,7 +123,7 @@ Save `COMPETITIVE-ANALYSIS.md` beside `README.md`/`BUYERS-JOURNEY.md`. Start wit
 
 ## Step 5: Write the data files, update map.js, and verify
 
-1. Write `ca-01.js`–`ca-08.js` with `JSON.stringify`/`json.dumps`; syntax-check them and `map.js` (or validate each single call as JSON). The research unpacker writes missing shells; leave all `bj-*`, `of-*`, `mc-*`, `marketing.js`, and `landing.html` untouched.
+1. Write `ca-01.js`–`ca-08.js` with `JSON.stringify`/`json.dumps`; syntax-check them and `map.js` (or validate each single call as JSON). The research unpacker writes missing shells. Leave all `bj-*` and `marketing.js` data untouched; existing user legacy `of-*.js`, `mc-landing.js`, `OFFER.md`, and `landing.html` files are never deleted, moved, or overwritten.
 2. Set concise `areas.ca`; preserve `areas.bj` and existing Journey gaps. Add checked sources, browser reads, blocks, zero-ad findings, `Competitive URL re-check: N of N URLs verified on YYYY-MM-DD`, and (after re-check) `N own quotes`/`N cross-page references` to `gaps`.
 3. Re-open at least 5 URLs across competitors/source types (all if fewer, including a browser-sourced URL when used). Count user-pasted quotes separately; verify all other kept quotes' exact text/voice, fix or drop failures, and fingerprint live and pasted quotes. Re-check/re-stamp corrections; sync the mirror per Step 4.
 4. Check each page's statement, evidence or honest `unproven`, 1–3 explore items, notes, required blocks, quote integrity, and closed tabs. Report competitors, takeaways, reached/blocked sources, zero-ad findings, URL re-check, and `site/index.html`; note `/marketing` can use both research areas.

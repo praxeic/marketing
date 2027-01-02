@@ -1,7 +1,7 @@
 {
   "name": "praxeic-marketing",
-  "version": "0.12.0",
-  "description": "Know exactly what to say to win customers. Start with /marketing for your offer, copy, website plan, social plan and sales page, all built from real customer research. /website-audit shows what to fix on your site.",
+  "version": "0.13.0",
+  "description": "Start with /marketing for the complete first run: customer research, Marketing messaging, Website build-out with a full sales-page wireframe, Social media plan, Plan/Report, and evidence-only audits. Use the standalone skills for focused reruns.",
   "license": "SEE LICENSE IN LICENSE",
   "repository": "https://github.com/praxeic/marketing",
   "keywords": [
@@ -23,28 +23,27 @@
   "interface": {
     "displayName": "Read Your Customers' Minds",
     "shortDescription": "Know exactly what to say",
-    "longDescription": "Build one local site from saved research: Buyer's Journey, Competitive Analysis, Offer, Marketing Copy, Website area, and Social Media. `/marketing` builds Offer, General messaging, Website pages, and social content. `/website-audit` checks only owner-provided text, screenshots, and answers; it never visits a site and writes ranked fixes plus an implementation plan. `/marketing-research` interviews and researches; `/marketing-copy` writes or checks copy; `/practice` routes customer, cold-call, and sales-call practice. Call modes save scorecards; customer practice saves notes and transcript. Practice sessions also appear in the site. Everything stays local, with no account, server, or tracking.",
+    "longDescription": "Run one complete first pass from `/marketing`: build the Empathy Map (14 Buyer's Journey pages, Customer Avatar, and eight Competitor pages) when no saved map exists, then continue into Marketing messaging, the Website plan and full `wb-sales` wireframe, Social media plan, Plan/Report, and evidence-only Website and Social audits. The audits use only owner-provided page text, screenshots, and answers; they never visit sites or social profiles. `/marketing-research`, `/website-audit`, `/social-audit`, `/marketing-copy`, and `/practice*` remain available for focused reruns. All work stays local.",
     "developerName": "Praxeic",
     "category": "Productivity",
     "capabilities": [
-      "Research Buyer's Journey from public quotes",
-      "Analyze competitors, ads and funnels",
-      "Build a core offer, headlines and offer drop",
-      "Write a 3-stage story ads funnel",
-      "Generate full marketing copy",
-      "Plan Website pages and audit owner-provided evidence",
-      "Export a standalone sales landing page",
-      "Write or check copy against your map",
-      "Practice sales calls with a customer persona"
+      "Build an Empathy Map and Competitive Analysis from verified public quotes",
+      "Create research-grounded Marketing messaging",
+      "Build Website pages and a full SalesWireframe in `wb-sales`",
+      "Audit a website only from owner-provided text, screenshots, and answers",
+      "Audit the owner's social activity only from screenshots and answers",
+      "Create a Social media plan and Plan/Report",
+      "Write or check copy against saved research",
+      "Practice calls with a research-grounded customer persona"
     ],
     "websiteURL": "https://praxeic.com/",
     "supportURL": "https://github.com/praxeic/marketing/issues",
     "privacyPolicyURL": "https://praxeic.com/privacy/",
     "termsOfServiceURL": "https://praxeic.com/terms/",
     "defaultPrompt": [
-      "Build an empathy map and competitive analysis for my business.",
-      "Write my offer and marketing copy from my empathy map.",
-      "Check this page against my empathy map."
+      "Start my full /marketing first run, including customer research, website and social audits.",
+      "Write research-grounded Marketing messaging from my saved Empathy Map.",
+      "Check this page text against my saved Empathy Map."
     ],
     "composerIcon": "./assets/icon.png",
     "logo": "./assets/logo.png",

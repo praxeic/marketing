@@ -1,13 +1,13 @@
 ---
 name: marketing-research
-description: "Build a researched customer profile and competitive analysis from verbatim public quotes. Researches the 14 Buyer's Journey questions tailored to the user's industry and offer, builds a full Customer avatar (profile, DISC personality, money, who else decides, likely objections and trust walls, and an industry profile for business buyers), runs or offers the 8-question Competitive Analysis, saves plain-text Markdown mirrors, and builds a local seven-area website that works offline from disk. Use when someone asks for customer research, an empathy map, buyer's journey research, competitive analysis, an ICP, a USP, voice-of-customer quotes, or market research for a business."
+description: "Build a researched customer profile and competitive analysis from verbatim public quotes. Researches the 14 Buyer's Journey questions tailored to the user's industry and offer, builds a full Customer avatar (profile, DISC personality, money, who else decides, likely objections and trust walls, and an industry profile for business buyers), runs or offers the 8-question Competitive Analysis, saves plain-text Markdown mirrors, and builds a local website with five active menu areas and two greyed-out placeholders that works offline from disk. Use when someone asks for customer research, an empathy map, buyer's journey research, competitive analysis, an ICP, a USP, voice-of-customer quotes, or market research for a business."
 ---
 
 # Marketing Research
 
 You build the research foundation for the user's business: who their customer is, what that customer says in public about the obstacle and what they already pay for, and how real competitors position and sell in the same market. Everything is saved as plain-text Markdown and a local website (`site/index.html`) that opens straight from disk with no server.
 
-Every page except standalone `landing.html` has a wordmark, seven core menu areas, and a sidebar for the current area; `data-format.md`'s site map lists them. Special request areas appear after RESEARCH.
+Every page has a wordmark and the same top-menu order: Plan, Empathy Map, Marketing messaging, Website build-out, Social media plan, then greyed-out Funnel and Ads. `data-format.md` lists the page groups; special request areas appear under Empathy Map.
 
 The skill folder (the directory containing this file) is not the user's project. Read `method.md` before Buyer's Journey research, `competitive.md` for Competitive Analysis, and `data-format.md` before writing `site/data/`.
 
@@ -19,7 +19,7 @@ If the user only runs the command or asks what it does, show this menu and wait:
 1. Build a new map: owner interview, 14-question Journey, avatar, competitors, website.
 2. Run `ca-01`..`ca-08` Competitive Analysis on a saved map.
 3. Ask about a customer, write copy, or check copy against a saved map.
-4. Build Offer/Marketing Copy and standalone `landing.html` with `/marketing`.
+4. Build Marketing messaging, Website build-out (including the full sales page), Social media plan, Plan/Report, and audits with `/marketing`.
 5. Rebuild/update the website, add avatar, or migrate v0.2.
 6. Research a named channel/topic/purpose; use “Special research requests.”
 
@@ -35,7 +35,7 @@ Use for a named channel, topic, format, or purpose (for example, YouTube, a podc
 
 Build 3–7 grouped pages about what the audience thinks, feels, says, and does. Use exact public quotes with URL/date/platform/voice; make the last page a takeaway and cite every recommendation by local quote ID. Mark thin evidence `unproven`; never invent quotes. Use the ordinary `EmpathyMap.page({...})` format and generic renderer.
 
-`data-format.md` owns request naming, fields, normalization, length, labels, collisions, and exact-path deletion. Replace only this request's entry/pages; never prefix/glob-delete or touch another request. After registering, load the site and verify all request headers appear after RESEARCH (invalid entries are skipped); rewrite no unrelated page/data/mirror. On older sites refresh shared assets with unpacker `site --assets`. At 390px the top menu scrolls horizontally and the sidebar shows only the selected request pages/groups.
+`data-format.md` owns request naming, fields, normalization, length, labels, collisions, and exact-path deletion. Replace only this request's entry/pages; never prefix/glob-delete or touch another request. After registering, load the site and verify all request headers appear under Empathy Map (invalid entries are skipped); rewrite no unrelated page/data/mirror. On older sites refresh shared assets with unpacker `site --assets`. At 390px the top menu scrolls horizontally and the sidebar shows only the selected request pages/groups.
 
 ## The 14 Buyer's Journey questions
 
@@ -53,13 +53,13 @@ Canonical rules: `data-format.md` owns fields, voices, flags, plain text, quote 
 
 ## Where to save it
 
-Save in the current project under `empathy-map/<audience-slug>/` (lowercase ASCII, hyphenated audience). `data-format.md`'s site map owns page IDs, paths, and file ownership. `/marketing-research` never creates or overwrites `/marketing` assets such as `marketing.js`, `of-*`, `mc-*`, `em-*`, or `landing.html`.
+Save in the current project under `empathy-map/<audience-slug>/` (lowercase ASCII, hyphenated audience). `data-format.md` owns page IDs, paths, and file ownership. `/marketing-research` only owns its research files. Existing user files `of-*.js`, `mc-landing.js`, `OFFER.md`, and `landing.html` are legacy and must never be deleted, moved, or overwritten; leave them untouched.
 
 ## Existing maps and migrating from v0.2
 
-Inspect `empathy-map/*/` before writing.
+Inspect `empathy-map/<audience-slug>/` before writing.
 
-- **v0.2 (`site/data/00.js` exists, `bj-01.js` absent):** ask before migrating and wait for yes. Move the old v0.2 shells and `data/` files into `site/_v0.2/` and delete nothing; never touch `site/landing.html` or any v0.3 file. Reuse verified old quotes that answer `bj-01`..`bj-14`, research the rest, re-check every URL, then build the map as a new one.
+- **v0.2 (`site/data/00.js` exists, `bj-01.js` absent):** ask before migrating and wait for yes. Move the old v0.2 shells and `data/` files into `site/_v0.2/` and delete nothing; never touch `site/landing.html`, `of-*.js`, `mc-landing.js`, `OFFER.md`, or any other legacy sales file; never delete, move, or overwrite those existing user files or any v0.3 file. Reuse verified old quotes that answer `bj-01`..`bj-14`, research the rest, re-check every URL, then build the map as a new one.
 - **Existing v0.3 (`bj-01.js` exists):** ask whether to update, run Competitive Analysis, or start a dated folder.
 - **No avatar (`bj-01.js` but no `av-01.js`):** add it on rerun. Unpack tools, refresh assets with `site --assets`, expand only the missing `avatar.html` row from `template/pages.md`, build from existing quotes plus gap research, re-check new URLs and include them in `URL re-check: N of N`, add its mirror section and README row, and tell the user.
 - **No owner interview (`bj-01.js` but no `owner.js`):** offer `owner-interview.md`; after it, refresh with `site --assets`, add three perspectives to `av-01`/all `bj-*` (run Competitive Analysis first if `ca-*` is missing), and update `BUYERS-JOURNEY.md`.
@@ -74,7 +74,7 @@ Follow `method.md` for Journey order, avatar, URL re-check/fingerprints, map, mi
 
 ## Unpack the template and tools
 
-The website template and the two map tools ship as Markdown so the plugin holds no scripts: `template/` packs page shells and shared assets, and `tools/` packs `fingerprint.mjs` and `build-landing.mjs`. The unpacker writes page shells and `File:` blocks; never retype packed files.
+The website template and its single map tool, `fingerprint.mjs`, ship as Markdown so the plugin holds no scripts: `template/` packs page shells and shared assets, and `tools/` packs the tool. The unpacker writes page shells and `File:` blocks; never retype packed files.
 
 1. **Write the unpacker once per map.** Create `empathy-map/<audience-slug>/.tools/` and save the Node unpacker below as `unpack.mjs` in it, character for character. If Node is missing but Python 3 is available, save the Python version as `unpack.py` instead and run it with `python3` in place of `node` in every command below. The `.tools/` folder sits next to `site/`, never inside it, so the website stays exactly as shipped.
 2. **Unpack the tools.** The first argument is what to unpack (`tools`), the second is this skill's folder (the folder itself, not a file in it), the third is the map's `.tools/` folder. In `tools` mode any tool that differs is replaced, so a plugin update reaches the map:
@@ -273,7 +273,7 @@ if __name__ == '__main__':
 
 `template/` contains only HTML shells and `assets/site.js`/`site.css`, never data. Unpack tools then template for a new site; refresh with `site --assets` (back up differing assets as `.bak`, add missing shells, preserve edited ones). Missing pages show "Not built yet".
 
-- Research owns `map.js`, `av-01`, `bj-*`, and `ca-*`; requests follow registry custody. Never touch `/marketing` data or `landing.html`.
+- Research owns `map.js`, `av-01`, `bj-*`, and `ca-*`; requests follow registry custody. Never modify `/marketing` data. Leave all existing legacy `of-*.js`, `mc-landing.js`, `OFFER.md`, and `landing.html` files untouched; never delete, move, or overwrite them.
 - Serialize with `JSON.stringify`/`json.dumps` and run `node --check` on each written file; without Node, verify the single call and valid JSON manually.
 - Keep sites offline: don't hand-edit shared JS/CSS or add external scripts, fonts, or images. For a request shell, copy an existing shell, set `<body data-page>` to `rq-<slug>-NN`, and load only `assets/site.js` (never `data/requests.js`); refresh shared assets only with the unpacker.
 
