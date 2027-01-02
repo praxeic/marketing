@@ -551,9 +551,9 @@ class SkillChecks {
     this.marketingFirstRun();
   }
 
-  // Story: Jonathon can start the full marketing workflow once and get owner-evidence audits or a clean skip without empty stubs.
-  // Asked: 2027-01-01 · Source: remove-general-copy/ACCEPTANCE.md A11
-  // Catches: /marketing stops being the first-run entry point or writes/requests stubs for unavailable audits.
+  // Story: Jonathon can start the full marketing workflow once and get the complete avatar, social plan, and owner-evidence audit.
+  // Asked: 2027-01-01 · Source: Memory/sulla/marketing-first-run-0-13-1/BRIEF.md & ACCEPTANCE.md B1, B3, B4
+  // Catches: first-run or existing-map workflows omit the avatar, social deliverables, or truthful owner-only audit behavior.
   marketingFirstRun() {
     const file = `${SkillChecks.SKILLS}/marketing/SKILL.md`, r = this.report;
     if (!r.check(this.repo.exists(file), `${file} must exist`)) return;
@@ -562,6 +562,30 @@ class SkillChecks {
     r.check(/continue directly[\s\S]{0,100}same run/i.test(text) && /Marketing messaging[\s\S]{0,250}wb-sales[\s\S]{0,150}Social media plan[\s\S]{0,150}Plan\/Report/i.test(text), `${file} must continue through messaging, wb-sales, social and Plan/Report`);
     r.check(/both evidence-only audits/i.test(text) && /do not write empty or stub wb-audit\.js or wb-implement\.js/i.test(text) && /do not write an empty or stub sm-audit\.js/i.test(text), `${file} must run owner-evidence audits and leave built-in fallback when skipped`);
     r.check(/Standalone[\s\S]{0,100}remain available for targeted reruns/i.test(text), `${file} must preserve standalone targeted reruns`);
+
+    // Story: Jonathon gets a usable Customer Avatar on both fresh and existing research maps.
+    // Asked: 2027-01-01 · Source: Memory/sulla/marketing-first-run-0-13-1/BRIEF.md & ACCEPTANCE.md B1
+    // Catches: /marketing omits av-01 on first run, fails to backfill it, or leaves it out of research inputs.
+    r.check(/no saved research map[\s\S]{0,300}Customer Avatar\s*\(av-01\)/i.test(text), `${file} must build av-01 on a fresh research map`);
+    r.check(/every existing research map[\s\S]{0,180}data\/av-01\.js[\s\S]{0,220}backfill[\s\S]{0,180}marketing-research\/SKILL\.md[\s\S]{0,80}No avatar/i.test(text), `${file} must backfill missing av-01 on existing maps via the research skill's No avatar path`);
+    r.check(/use[\s\S]{0,180}map\.js[\s\S]{0,100}owner\.js[\s\S]{0,100}business\.js[\s\S]{0,100}av-01\.js/i.test(text), `${file} must include av-01.js among research inputs`);
+
+    // Story: Jonathon gets the full Social media plan during the first /marketing run.
+    // Asked: 2027-01-01 · Source: Memory/sulla/marketing-first-run-0-13-1/BRIEF.md & ACCEPTANCE.md B3
+    // Catches: a first run leaves a social deliverable missing or asks the owner to run a later command to get it.
+    const socialDeliverables = ['sm-strategy', 'sm-places', 'sm-group-posts', 'sm-profile-posts', 'sm-scripts', 'sm-calendar', 'sm-tracker', 'mc-posts', 'SOCIAL-MEDIA.md'];
+    r.check(/Every first run must build all Social media plan deliverables/i.test(text) && socialDeliverables.every((name) => text.includes(name)), `${file} must require every Social media plan deliverable on first run`);
+    r.check(/backfill any missing social pages on existing maps/i.test(text), `${file} must backfill missing social pages on existing maps`);
+    r.check(/never defer any part of the Social media plan to a later command/i.test(text), `${file} must not defer social deliverables to a later command`);
+
+    // Story: Jonathon can run a truthful answers-only social assessment without scraping or auditing another person's account.
+    // Asked: 2027-01-01 · Source: Memory/sulla/marketing-first-run-0-13-1/BRIEF.md & ACCEPTANCE.md B4
+    // Catches: answers-only audits invent screenshot/post evidence, create a stub for a skipped owner, or access a third-party account.
+    r.check(/answers without screenshots[\s\S]{0,500}basis\.screenshots[\s\S]{0,100}basis\.answers[\s\S]{0,100}posts[\s\S]{0,100}blind/i.test(text), `${file} must specify truthful answers-only audit fields`);
+    r.check(/answer-supported steps checked with src: "Your answer"/i.test(text), `${file} must cite owner answers for answer-supported checked steps`);
+    r.check(/mark unchecked steps not-checked with blank counts, units, aim, and evidence/i.test(text) && /Update sm-strategy\.js ticks for doing steps/i.test(text), `${file} must leave unchecked answers-only fields blank and update doing ticks`);
+    r.check(/If the owner truly has no social accounts and skips all answers, do not write an empty or stub sm-audit\.js[\s\S]{0,100}This is the only case to skip writing it/i.test(text), `${file} must only skip sm-audit.js when the owner has no accounts and skips all answers`);
+    r.check(/Never fetch, scrape, crawl, log into, or audit another person's account/i.test(text), `${file} must forbid accessing or auditing another person's social account`);
   }
 
   websiteAuditSkill() {
@@ -5090,17 +5114,27 @@ class SocialAuditChecks {
 
   run() {
     this.checkSkill();
+    this.checkAnswerOnlyFixture();
   }
 
   checkSkill() {
     const r = this.report, file = SocialAuditChecks.SKILL;
     r.check(SkillChecks.EXPECTED.includes('social-audit'), 'SkillChecks.EXPECTED must register /social-audit');
     if (!r.check(this.repo.exists(file), `${file} must exist`)) return;
-    const text = this.repo.read(file), front = /^---\n([\s\S]*?)\n---\n/.exec(text);
+    const text = this.repo.read(file), plain = text.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/`/g, ''), front = /^---\n([\s\S]*?)\n---\n/.exec(text);
     r.check(Buffer.byteLength(text, 'utf8') <= 5500, `${file} must be at most 5,500 bytes`);
     r.check(Boolean(front) && /^name:\s*social-audit\s*$/m.test(front ? front[1] : ''), `${file} must have valid social-audit frontmatter`);
     r.check(Boolean(front && /description:\s*"[^"]*audit my social media[^"]*check my social accounts[^"]*"/i.test(front[1])), `${file} description must trigger on auditing social media and checking social accounts`);
     text.split('\n').forEach((line, i) => r.check(!SkillChecks.URL.test(line), `${file}:${i + 1} contains a URL or domain`));
+
+    // Story: Jonathon can get a truthful answers-only audit while keeping social access limited to the owner's evidence.
+    // Asked: 2027-01-01 · Source: Memory/sulla/marketing-first-run-0-13-1/BRIEF.md & ACCEPTANCE.md B4
+    // Catches: the audit invents evidence, writes an empty stub, or accesses another person's social account.
+    r.check(/answers without screenshots[\s\S]{0,300}basis\.screenshots: 0[\s\S]{0,100}basis\.answers: true[\s\S]{0,100}posts: \[\][\s\S]{0,120}blind/i.test(plain), `${file} must support the defined answers-only sm-audit.js fields`);
+    r.check(/Mark answer-supported steps checked with src: "Your answer"/i.test(plain), `${file} must cite owner answers for answer-supported checked steps`);
+    r.check(/mark unchecked steps[\s\S]{0,150}not-checked[\s\S]{0,100}counts, units, aim, fix, saw, and src blank/i.test(plain) && /Update sm-strategy\.js ticks for doing steps/i.test(plain), `${file} must leave unchecked answers-only fields blank and update doing ticks`);
+    r.check(/If the owner has no social accounts and skips all answers, write nothing: no empty\/stub sm-audit\.js[\s\S]{0,160}If there are accounts but neither screenshots nor answers[\s\S]{0,120}write nothing/i.test(plain), `${file} must write no audit only for no-account/all-answers-skipped, and no stub otherwise`);
+    r.check(/Never fetch, scrape, (?:crawl, )?log into, or otherwise access a social profile/i.test(plain) && /A screenshot of someone else's account is not permission to audit it/i.test(plain), `${file} must forbid fetching, scraping, crawling, logging into, or auditing another person's account`);
   }
 
   loadPage(file) {
@@ -5177,8 +5211,10 @@ class SocialAuditChecks {
     }
 
     const posts = data.posts;
-    const noPostEvidence = Array.isArray(posts) && posts.length === 0 && this.nonEmpty(data.blind) && /\bprofile[- ]only\b|\bblurry screenshots?\b/i.test(data.blind);
-    if (r.check(Array.isArray(posts) && (noPostEvidence || (posts.length >= 2 && posts.length <= 3)), `${label}: posts must contain two or three owner posts, or zero only when blind explains profile-only or blurry screenshots`)) {
+    const blindExplainsMissingEvidence = this.nonEmpty(data.blind) && /\bprofile[- ]only\b|\bblurry screenshots?\b/i.test(data.blind);
+    const answersOnly = basis.screenshots === 0 && basis.answers === true && this.nonEmpty(data.blind) && /\bno screenshots?\b|\bwithout screenshots?\b/i.test(data.blind);
+    const noPostEvidence = Array.isArray(posts) && posts.length === 0 && (blindExplainsMissingEvidence || answersOnly);
+    if (r.check(Array.isArray(posts) && (noPostEvidence || (posts.length >= 2 && posts.length <= 3)), `${label}: posts must contain two or three owner posts, or zero only when blind explains profile-only, blurry screenshots, or answers-only with no screenshots`)) {
       posts.forEach((post, i) => {
         const at = `${label}: posts[${i}]`;
         if (!r.check(Boolean(post && typeof post === 'object'), `${at} must be an object`)) return;
@@ -5213,6 +5249,50 @@ class SocialAuditChecks {
 
     this.checkEvidenceBookingLinks(label, data);
     this.checkHistory(label, data);
+  }
+
+  // Story: Jonathon can complete a truthful answers-only social assessment and see only the evidence the owner supplied.
+  // Asked: 2027-01-01 · Source: Memory/sulla/marketing-first-run-0-13-1/BRIEF.md & ACCEPTANCE.md B4, B5
+  // Catches: empty posts are rejected or the rendered audit claims screenshots/posts that were not provided.
+  checkAnswerOnlyFixture() {
+    const sample = 'examples/sample-map/independent-coffee-shop-owners/site/data/sm-audit.js';
+    if (!this.repo.exists(sample)) return;
+    const base = this.loadPage(sample);
+    if (!base) return;
+    const fixture = JSON.parse(JSON.stringify(base));
+    fixture.basis = { screenshots: 0, answers: true, on: '2027-01-01', next: '2027-01-15' };
+    fixture.posts = [];
+    fixture.blind = 'No screenshots were provided; this is an answers-only assessment.';
+    fixture.steps = SocialAuditChecks.STEPS.map((id) => id === 'S1'
+      ? { id, state: 'doing', you: '4', unit: 'groups', aim: '3–5', saw: 'You are in four groups.', src: 'Your answer', fix: '' }
+      : { id, state: 'not-checked', you: '', unit: '', aim: '', saw: '', src: '', fix: '' });
+    fixture.order = [...SocialAuditChecks.STEPS];
+    fixture.fixes = [];
+    fixture.platforms = [];
+    const temp = mkdtempSync(join(tmpdir(), 'marketing-social-audit-'));
+    try {
+      const site = join(temp, 'site');
+      cpSync(this.repo.path('template-src/site-template'), site, { recursive: true });
+      mkdirSync(join(site, 'data'), { recursive: true });
+      const fixtureFile = join(site, 'data/sm-audit.js');
+      writeFileSync(fixtureFile, `EmpathyMap.page(${JSON.stringify(fixture)});`);
+      const fixtureRepo = { exists: (f) => f === fixtureFile, read: () => readFileSync(fixtureFile, 'utf8') };
+      const checks = new Report();
+      new SocialAuditChecks(fixtureRepo, checks).checkFile(fixtureFile, new Map());
+      this.report.check(checks.errors.length === 0, `answers-only audit fixture must pass SocialAuditChecks.checkFile (${checks.errors.join(' | ')})`);
+      const ctx = new SiteRenderer(site).load();
+      const html = new SiteRenderer(site).pages(ctx).find((x) => x.page.id === 'sm-audit')?.html || '';
+      this.report.check(html.includes('Based on your answers,') && !html.includes('0 screenshots') && !html.includes('your screenshots'), 'answers-only audit must render a truthful answers subtitle without screenshot wording');
+      this.report.check(!html.includes('Your posts, rewritten'), 'answers-only audit with no owner posts must omit the rewritten-posts section');
+      const negative = JSON.parse(JSON.stringify(fixture));
+      negative.blind = 'No profile details were available.';
+      const negativeFile = join(temp, 'negative.js');
+      writeFileSync(negativeFile, `EmpathyMap.page(${JSON.stringify(negative)});`);
+      const negativeRepo = { exists: (f) => f === negativeFile, read: () => readFileSync(negativeFile, 'utf8') };
+      const negativeChecks = new Report();
+      new SocialAuditChecks(negativeRepo, negativeChecks).checkFile(negativeFile, new Map());
+      this.report.check(negativeChecks.errors.some((e) => e.includes('posts must contain')), 'empty posts without an allowed evidence explanation must fail');
+    } finally { rmSync(temp, { recursive: true, force: true }); }
   }
 
   checkEvidenceBookingLinks(label, data) {
@@ -5264,6 +5344,16 @@ class SocialAuditChecks {
   }
 
   checkRendered(label, data, html) {
+    if (html && data && data.basis) {
+      const count = Number(data.basis.screenshots);
+      if (count === 0 && data.basis.answers === true) {
+        this.report.check(html.includes('Based on your answers,') && !html.includes('0 screenshots') && !html.includes('your screenshots'), `${label}: answers-only subtitle must reflect answers without screenshot wording`);
+        if (Array.isArray(data.posts) && data.posts.length === 0) this.report.check(!html.includes('Your posts, rewritten'), `${label}: no rewritten-posts section when owner posts were not supplied`);
+      } else if (Number.isInteger(count) && count > 0 && data.basis.answers === true) {
+        this.report.check(html.includes(`Based on ${count} screenshot${count === 1 ? '' : 's'} and your answers,`), `${label}: screenshot-plus-answers subtitle must state both evidence sources`);
+        if (Array.isArray(data.posts) && data.posts.length) this.report.check(html.includes('Your posts, rewritten'), `${label}: owner rewrites must render when posts are supplied`);
+      }
+    }
     const history = Array.isArray(data && data.history) ? data.history : [];
     const last = history[history.length - 1];
     if (!last || !html) return;
