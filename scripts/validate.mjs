@@ -2980,7 +2980,8 @@ class SocialTemplateStoryChecks {
   }
 
   text(html) {
-    return HtmlUtils.decodeEntities(html.replace(/<br\s*\/?>|<\/(?:p|div|li|pre)>/gi, '\n').replace(/<[^>]+>/g, '')).trim();
+    return HtmlUtils.decodeEntities(html.replace(/<\/p\s*>/gi, '\n\n')
+      .replace(/<br\s*\/?>|<\/(?:div|li|pre)>/gi, '\n').replace(/<[^>]+>/g, '')).trim();
   }
 
   // Story: Jonathon can copy each post/script template without losing the ready-made posts.
@@ -3036,14 +3037,20 @@ class SocialTemplateStoryChecks {
       : /never pain/i.test(text) && /no booking links/i.test(text), `${label}: explains the page's method guardrails`);
   }
 
-  // Story: Jonathon can learn SPIN and copy a practice flow that books a call by hand.
-  // Asked: 2027-01-01 · Source: marketing-post-templates-0-13-2/BRIEF.md, ACCEPTANCE.md T7
-  // Catches: missing teaching stages/rules or a copied skeleton that cannot satisfy the SPIN method.
+  // Story: Jonathon can learn SPIN and copy a clean practice flow without extra blank lines.
+  // Asked: 2027-01-01 · Source: marketing-post-templates-0-13-2/BRIEF.md, ACCEPTANCE.md T3 & T7
+  // Catches: inflated clipboard blank lines, missing teaching stages/rules or a skeleton that cannot satisfy SPIN.
   spin(html, label) {
     const text = HtmlUtils.stripTags(html), guide = text.slice(text.indexOf('Learn the SPIN method'));
     this.report.check(text.includes('Learn the SPIN method') && /Situation[\s\S]*Pain\s*\/\s*Problem[\s\S]*Implication[\s\S]*Need.payoff[\s\S]*Close/i.test(guide), `${label}: teaches SPIN stages and hand-booked close in order`);
     this.report.check(/one (?:short )?question/i.test(guide) && /wait for (?:their |a )?reply/i.test(guide) && /mirror/i.test(guide) && /words/i.test(guide) && /(?:no|never)[^.]*booking link/i.test(guide), `${label}: teaches practical DM rules`);
-    const skeleton = this.text(this.element(html, 'tpl-spin'));
+    const rawSpinHtml = this.element(html, 'tpl-spin'), skeleton = this.text(rawSpinHtml);
+    this.report.check(!/<p>\s*<br\s*\/?>\s*<\/p>/i.test(rawSpinHtml), `${label}: SPIN has no empty spacer paragraphs`);
+    this.report.check(!/\n{3,}/.test(skeleton), `${label}: copied SPIN has no inflated blank lines`);
+    const blocks = skeleton.split('\n\n'), stages = ['Situation', 'Pain', 'Implication', 'Need', 'Close'];
+    this.report.check(blocks.length === stages.length && stages.every((stage, i) =>
+      blocks[i].startsWith(stage + ':') && !/^\s|\s$/.test(blocks[i])),
+      `${label}: five SPIN blocks have exact single blank-line separators`);
     this.report.check(/\[[^\]]+\]/.test(skeleton) && html.includes('data-copy="#tpl-spin"'), `${label}: copyable fill-in SPIN skeleton`);
     // Only substitute the owner's day/time slots, never repair missing stage labels/questions/alternatives.
     const filled = skeleton.replace(/\[[^\]]*(?:day|date)[^\]]*(?:time|clock)[^\]]*\]/gi, 'Thursday at 2pm')
