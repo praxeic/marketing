@@ -3446,7 +3446,7 @@ class PageDataChecks {
     const id = pageMeta.id;
     const prefix = `${label}: ${id}`;
     const isAudit = id === 'sm-audit';
-    const isMarketingArea = pageMeta.arepageMeta.area === 'copy' || pageMeta.area === 'social' || pageMeta.area === 'email';
+    const isMarketingArea = pageMeta.area === 'copy' || pageMeta.area === 'social' || pageMeta.area === 'email';
 
     if (!r.check(Boolean(d && d.id === id), `${prefix}: data/${id}.js did not register id "${id}"`)) return;
     r.check(this.nonEmpty(d.built) && /^\d{4}-\d{2}-\d{2}$/.test(d.built), `${prefix}: built must be YYYY-MM-DD (found "${d.built}")`);
