@@ -195,7 +195,7 @@ export class TemplatePackSet {
   static TEMPLATE_DIR = 'template-src/site-template';
   static TOOLS_DIR = 'template-src';
   static SKILL_DIR = 'plugin/skills/marketing-research';
-  static TOOL_FILES = ['build-landing.mjs', 'fingerprint.mjs'];
+  static TOOL_FILES = ['fingerprint.mjs'];
 
   static UNPACK_NOTE = 'Each `File:` line names a path relative to the unpack folder; the fenced block under it is that file\'s exact content. Write every block verbatim with the unpacker in `../SKILL.md` ("Unpack the template and tools"); never edit, reformat, summarize or retype it. Without Node or Python, write each file with your file-write tool using the block content exactly, ending with one newline. Generated from the repo\'s template sources; do not edit by hand.';
 
@@ -235,7 +235,7 @@ export class TemplatePackSet {
       new TemplatePack({
         output: `${TemplatePackSet.SKILL_DIR}/tools/tools.md`,
         title: 'Map tools',
-        intro: `This file holds the two small zero-dependency Node tools the skills run on the user's machine, packed as text: the quote fingerprint stamper and the standalone landing page builder. The unpacker writes them into the map's \`.tools/\` folder (next to \`site/\`, never inside it). Neither makes a network request.\n\nNever install software or packages on the user's computer (pip, npm, brew, apt, cargo, gem, curl|sh or similar) without asking first and getting a yes; if a tool is missing, say what it is and why, then continue without it if they decline.\n\n${TemplatePackSet.UNPACK_NOTE}`,
+        intro: `This file holds the single zero-dependency Node tool the skills run on the user's machine, packed as text: the quote fingerprint stamper. The unpacker writes it into the map's \`.tools/\` folder (next to \`site/\`, never inside it). It makes no network request.\n\nNever install software or packages on the user's computer (pip, npm, brew, apt, cargo, gem, curl|sh or similar) without asking first and getting a yes; if a tool is missing, say what it is and why, then continue without it if they decline.\n\n${TemplatePackSet.UNPACK_NOTE}`,
         sourceDir: TemplatePackSet.TOOLS_DIR,
         files: TemplatePackSet.TOOL_FILES
       })
