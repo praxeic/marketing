@@ -5090,6 +5090,7 @@ class SocialAuditChecks {
 
   run() {
     this.checkSkill();
+    this.checkAnswerOnlyFixture();
   }
 
   checkSkill() {
@@ -5177,8 +5178,10 @@ class SocialAuditChecks {
     }
 
     const posts = data.posts;
-    const noPostEvidence = Array.isArray(posts) && posts.length === 0 && this.nonEmpty(data.blind) && /\bprofile[- ]only\b|\bblurry screenshots?\b/i.test(data.blind);
-    if (r.check(Array.isArray(posts) && (noPostEvidence || (posts.length >= 2 && posts.length <= 3)), `${label}: posts must contain two or three owner posts, or zero only when blind explains profile-only or blurry screenshots`)) {
+    const blindExplainsMissingEvidence = this.nonEmpty(data.blind) && /\bprofile[- ]only\b|\bblurry screenshots?\b/i.test(data.blind);
+    const answersOnly = basis.screenshots === 0 && basis.answers === true && this.nonEmpty(data.blind) && /\bno screenshots?\b/i.test(data.blind) && /answers?[- ]only|only answers|answers provided/i.test(data.blind);
+    const noPostEvidence = Array.isArray(posts) && posts.length === 0 && (blindExplainsMissingEvidence || answersOnly);
+    if (r.check(Array.isArray(posts) && (noPostEvidence || (posts.length >= 2 && posts.length <= 3)), `${label}: posts must contain two or three owner posts, or zero only when blind explains profile-only, blurry screenshots, or answers-only with no screenshots`)) {
       posts.forEach((post, i) => {
         const at = `${label}: posts[${i}]`;
         if (!r.check(Boolean(post && typeof post === 'object'), `${at} must be an object`)) return;
@@ -5213,6 +5216,48 @@ class SocialAuditChecks {
 
     this.checkEvidenceBookingLinks(label, data);
     this.checkHistory(label, data);
+  }
+
+  // Story: Jonathon can complete a truthful answers-only social assessment and see only the evidence the owner supplied.
+  // Asked: 2027-01-01 · Source: Memory/sulla/marketing-first-run-0-13-1/BRIEF.md & ACCEPTANCE.md B4, B5
+  // Catches: empty posts are rejected or the rendered audit claims screenshots/posts that were not provided.
+  checkAnswerOnlyFixture() {
+    const sample = 'examples/sample-map/independent-coffee-shop-owners/site/data/sm-audit.js';
+    if (!this.repo.exists(sample)) return;
+    const base = this.loadPage(sample);
+    if (!base) return;
+    const fixture = JSON.parse(JSON.stringify(base));
+    fixture.basis = { screenshots: 0, answers: true, on: '2027-01-01', next: '2027-01-15' };
+    fixture.posts = [];
+    fixture.blind = 'No screenshots were provided; this is an answers-only assessment.';
+    fixture.steps = SocialAuditChecks.STEPS.map((id) => ({ id, state: 'not-checked', you: '', unit: '', aim: '', saw: '', src: '', fix: '' }));
+    fixture.order = [...SocialAuditChecks.STEPS];
+    fixture.fixes = [];
+    fixture.platforms = [];
+    const temp = mkdtempSync(join(tmpdir(), 'marketing-social-audit-'));
+    try {
+      const site = join(temp, 'site');
+      cpSync(this.repo.path('template-src/site-template'), site, { recursive: true });
+      mkdirSync(join(site, 'data'), { recursive: true });
+      const fixtureFile = join(site, 'data/sm-audit.js');
+      writeFileSync(fixtureFile, `EmpathyMap.page(${JSON.stringify(fixture)});`);
+      const fixtureRepo = { exists: (f) => f === fixtureFile, read: () => readFileSync(fixtureFile, 'utf8') };
+      const checks = new Report();
+      new SocialAuditChecks(fixtureRepo, checks).checkFile(fixtureFile, new Map());
+      this.report.check(checks.errors.length === 0, `answers-only audit fixture must pass SocialAuditChecks.checkFile (${checks.errors.join(' | ')})`);
+      const ctx = new SiteRenderer(site).load();
+      const html = new SiteRenderer(site).pages(ctx).find((x) => x.page.id === 'sm-audit')?.html || '';
+      this.report.check(html.includes('Based on your answers,') && !html.includes('0 screenshots') && !html.includes('your screenshots'), 'answers-only audit must render a truthful answers subtitle without screenshot wording');
+      this.report.check(!html.includes('Your posts, rewritten'), 'answers-only audit with no owner posts must omit the rewritten-posts section');
+      const negative = JSON.parse(JSON.stringify(fixture));
+      negative.blind = 'No profile details were available.';
+      const negativeFile = join(temp, 'negative.js');
+      writeFileSync(negativeFile, `EmpathyMap.page(${JSON.stringify(negative)});`);
+      const negativeRepo = { exists: (f) => f === negativeFile, read: () => readFileSync(negativeFile, 'utf8') };
+      const negativeChecks = new Report();
+      new SocialAuditChecks(negativeRepo, negativeChecks).checkFile(negativeFile, new Map());
+      this.report.check(negativeChecks.errors.some((e) => e.includes('posts must contain')), 'empty posts without an allowed evidence explanation must fail');
+    } finally { rmSync(temp, { recursive: true, force: true }); }
   }
 
   checkEvidenceBookingLinks(label, data) {
@@ -5264,6 +5309,16 @@ class SocialAuditChecks {
   }
 
   checkRendered(label, data, html) {
+    if (html && data && data.basis) {
+      const count = Number(data.basis.screenshots);
+      if (count === 0 && data.basis.answers === true) {
+        this.report.check(html.includes('Based on your answers,') && !html.includes('0 screenshots') && !html.includes('your screenshots'), `${label}: answers-only subtitle must reflect answers without screenshot wording`);
+        if (Array.isArray(data.posts) && data.posts.length === 0) this.report.check(!html.includes('Your posts, rewritten'), `${label}: no rewritten-posts section when owner posts were not supplied`);
+      } else if (Number.isInteger(count) && count > 0 && data.basis.answers === true) {
+        this.report.check(html.includes(`Based on ${count} screenshot${count === 1 ? '' : 's'} and your answers,`), `${label}: screenshot-plus-answers subtitle must state both evidence sources`);
+        if (Array.isArray(data.posts) && data.posts.length) this.report.check(html.includes('Your posts, rewritten'), `${label}: owner rewrites must render when posts are supplied`);
+      }
+    }
     const history = Array.isArray(data && data.history) ? data.history : [];
     const last = history[history.length - 1];
     if (!last || !html) return;
