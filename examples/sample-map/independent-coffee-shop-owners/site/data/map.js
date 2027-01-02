@@ -6,6 +6,7 @@ EmpathyMap.overview({
   "created": "2026-12-27",
   "intro": "Independent coffee shop owners in the US run tight single-location shops where they wear every hat—barista, scheduler, janitor, and unpaid bookkeeper. They already pay for POS systems, card processing, scheduling apps, and year-end accountants, love tools that work reliably during a rush and show numbers from anywhere, and hate updates that hide clear dollar figures, frozen funds with no human to call, and botched payroll taxes. Rising bean and supply costs make the cash-flow gap urgent right now, while real hospitality accounting competitors (MarginEdge, Restaurant365, RASI, and The Fork CPAs) focus mainly on multi-unit restaurants, quote-gated demos, or $950+/month retainers—leaving room for a plain-words weekly shop check built for one-shop cafe owners.",
   "areas": {
+    "av": "The evidence-backed avatar describes hands-on coffee shop owners while marking typical age, budget, household, buying cycle, and prevalence as unknown where the research does not establish them.",
     "bj": "Owners become the unpaid cushion because margins are thin and warnings arrive months too late; they want weekly clarity that the shop is healthy and can pay them, without giving up their evenings or love of the craft.",
     "ca": "Four real US hospitality competitors (MarginEdge, Restaurant365, RASI, The Fork CPAs) target growing restaurant groups via demo-gated funnels and food-cost ads, leaving single-unit coffee shop owners and the owner-paycheck angle open."
   },

@@ -7,6 +7,7 @@ Independent coffee shop owners in the US run tight single-location shops where t
 
 ## Areas
 
+- **Customer avatar** (`BUYERS-JOURNEY.md`): Independent coffee shop owners need usable clarity on staffing and cash, including whether the shop can pay them (bj-02 Q01) (bj-05 Q08); the available evidence does not establish one typical owner profile or buying cycle.
 - **Buyer's Journey** (`BUYERS-JOURNEY.md`): Owners become the unpaid cushion because margins are thin and warnings arrive months too late; they want weekly clarity that the shop is healthy and can pay them, without giving up their evenings or love of the craft.
 - **Competitive Analysis** (`COMPETITIVE-ANALYSIS.md`): Four real US hospitality competitors (MarginEdge, Restaurant365, RASI, The Fork CPAs) target growing restaurant groups via demo-gated funnels and food-cost ads, leaving single-unit coffee shop owners and the owner-paycheck angle open.
 - **Website build-out — Sales page** (`site/website-sales-page.html`, data in `site/data/wb-sales.js`): the full sales copy lives in the wireframe, top to bottom.
@@ -14,10 +15,11 @@ Independent coffee shop owners in the US run tight single-location shops where t
 
 No customer results are claimed here, so the website plan marks every testimonial and case study as something the owner provides. Run `/marketing` again and it skips every existing file and writes nothing.
 
-## Buyer's Journey at a glance
+## Research at a glance
 
 | id | Page | Statement | Own quotes |
 |---|---|---|---|
+| av-01 | Customer avatar | Independent coffee shop owners need usable clarity on staffing and cash, including whether the shop can pay them (bj-02 Q01) (bj-05 Q08); the available evidence does not establish one typical owner profile or buying cycle. | 0 |
 | bj-01 | Audience profile | Independent US coffee shop owners are hands-on owner-operators—often couples running a single neighborhood shop with a small staff on razor-thin margins—who wear the bookkeeper hat themselves because they cannot afford a back-office team. | 6 |
 | bj-02 | Surface desire | Out loud, independent coffee shop owners say they want real-time sales and labor numbers they can act on today, enough cash reserve to cover rent and payroll, and practical help deciding what to staff and spend. | 9 |
 | bj-03 | Who they want to become | They want to become proud, creative cafe owners who host a beloved neighborhood gathering place and steer the shop in 10 to 20 focused hours a week while still making it to family dinners and kids games. | 7 |
