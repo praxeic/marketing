@@ -161,4 +161,4 @@ Each section includes exact data `**Statement:**`, readable blocks, `**Quotes**`
 
 ### README.md
 
-Include `# <Audience> Empathy Map`; business/industry/offer/built/website (`site/index.html`) lines; intro; `## Areas` with links/summaries for avatar, Journey, Competitive Analysis, and Offer/Copy; `## Buyer's Journey at a glance` table (ID, page, statement, own quotes; avatar then bj-01–bj-14); `## Method`; and `## Gaps and honesty notes` with URL re-check count/date, sources reached/skipped, geography, and sample skews.
+Include `# <Audience> Empathy Map`; business/industry/offer/built/website (`site/index.html`) lines; intro; `## Areas` with links/summaries for avatar, Journey, Competitive Analysis, Marketing messaging, Website build-out, and Social media plan; `## Buyer's Journey at a glance` table (ID, page, statement, own quotes; avatar then bj-01–bj-14); `## Method`; and `## Gaps and honesty notes` with URL re-check count/date, sources reached/skipped, geography, and sample skews.

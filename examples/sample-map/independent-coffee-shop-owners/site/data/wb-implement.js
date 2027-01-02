@@ -15,7 +15,7 @@ EmpathyMap.page({
     {
       "id": "sales",
       "t": "Publish your sales page",
-      "do": "Put the sales page copy from General copy on its own page called The Monday note, and link it from the hero button."
+      "do": "Put the sales page copy from your Sales page wireframe on its own page called The Monday note, and link it from the hero button."
     },
     {
       "id": "plain",

@@ -660,7 +660,7 @@ That way our call is all about your shop.
 
 **Notes:**
 
-- Fill {first name} and {what they said} for each person. D03 asks the SPIN questions one message at a time, waiting for each reply, then suggests a time; when they say yes, put the call in your calendar yourself. No booking page or scheduling link. No sales page link was given, so D04 says you'll send it; add landingUrl on the Business page once landing.html is published.
+- Fill {first name} and {what they said} for each person. D03 asks the SPIN questions one message at a time, waiting for each reply, then suggests a time; when they say yes, put the call in your calendar yourself. No booking page or scheduling link. No sales page link was given, so D04 says you'll send it; add landingUrl on the Business page once your sales page is published.
 
 ## Posting calendar
 

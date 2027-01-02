@@ -75,7 +75,8 @@ EmpathyMap.page({
       "why": "It explains why your offer looks the way it does.",
       "says": "Read-only, weekly, plain words.",
       "from": [
-        "of-01"
+        "bj-14",
+        "wb-sales"
       ],
       "owner": "What do you do differently, and why?"
     },

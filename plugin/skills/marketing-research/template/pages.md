@@ -38,7 +38,6 @@ ca-07-media.html | ca-07 | Scroll-stopping media | site.css | - | compact
 ca-08-channels.html | ca-08 | Distribution channels | site.css | - | compact
 copy-cta.html | mc-cta | Call to action | site.css | - | compact
 copy-journey.html | mc-journey | Buyer's journey messaging | site.css | - | compact
-copy-landing.html | mc-landing | Sales page | site.css | - | pretty
 copy-mission.html | mc-mission | Mission statement | site.css | - | compact
 copy-pitch.html | mc-pitch | Elevator pitch | site.css | - | compact
 copy-posts.html | mc-posts | A week of posts | site.css | - | compact
@@ -50,9 +49,6 @@ homepage.html | wb-home | Homepage | site.css | - | compact
 implementation-plan.html | implementation-plan | Implementation plan | site.css+plan.css | plan.js | compact
 implementation-report.html | implementation-report | Your focus report | site.css+plan.css | plan.js | compact
 index.html | overview | Your marketing plan | site.css+plan.css | plan.js | compact
-offer-01-statement.html | of-01 | Core offer | site.css | - | compact
-offer-02-building-blocks.html | of-02 | Headlines and benefits | site.css | - | compact
-offer-03-offer-drop.html | of-03 | Offer drop | site.css | - | compact
 practice-cold-call.html | pr-cold | Cold call practice | site.css+plan.css+review.css | review.js | compact
 practice-customer.html | pr-customer | Customer conversations | site.css+plan.css+review.css | review.js | compact
 practice-sales-call.html | pr-sales | Sales call practice | site.css+plan.css+review.css | review.js | compact

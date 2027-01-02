@@ -1,6 +1,6 @@
 # Marketing Copy · Independent coffee shop owners
 
-Written by /marketing from this map. No customer results are claimed here; anything it does is flagged inference. Quotes are verbatim from the Buyer's Journey and Competitive Analysis pages. The publishable sales page is site/landing.html.
+Written by /marketing from this map. No customer results are claimed here; anything it does is flagged inference. Quotes are verbatim from the Buyer's Journey and Competitive Analysis pages. The full sales page copy lives on Website build-out → Sales page.
 
 ## Mission statement
 
@@ -417,90 +417,6 @@ Cites: bj-03 Q06, bj-05 Q06
 
 - No customer results or guarantees are provided here. Everything it does, offers or promises is a proposal built from the map and is flagged inference; nothing here is a real result. Trial, setup, contract and feedback terms the sample owner never stated are written as Confirm before publishing suggestions.
 - Scripts retell public quotes in second person or as one owner's words; no quote is attributed to this business's customers.
-
-## Sales page
-
-_How does the page turn a visitor into a lead?_
-
-**Main statement:** The sales page opens in an owner’s real scene, names the cost of late financial visibility at six months and six years, then explains the Monday note with an honest value stack, three setup steps, real objections, and a closing letter while leaving unstated terms as placeholders. [inference]
-
-**The evidence:**
-
-- **bj-10 Q01** · A coffee shop owner
-
-  > I can access time cards, review punches, and generate a payroll report all for free, anywhere in the world. I was reviewing daily numbers just now while at a hockey rink waiting for a game to start, when I started this review!
-
-- **bj-05 Q08** · A coffee shop owner
-
-  > Some months I’d be swarmed, others I’d be struggling to pay myself.
-
-- **bj-05 Q07** · A coffee shop owner
-
-  > By the fall I could see the numbers weren’t picking up where they needed to. So, my wife and I got off our payroll.
-
-- **bj-11 Q05** · A coffee shop owner
-
-  > They just updated it and now the chart no longer has the dollar amounts in $100s along the y axis. It just labels the biggest hour of the day and you are supposed to infer or intuit what the smaller lines are.
-
-- **bj-04 Q03** · A coffee shop owner
-
-  > Wife works in the evening. Husband in the morning. When is family time?
-
-**Offer used:** One plain-words note every Monday, built read-only from the POS and payroll the shop already uses. It answers whether the shop is OK, whether last week covered the owner’s pay, and the one thing to watch. Price, guarantee, sign-off and contact details come from the owner's Business page (`BUSINESS.md`); scope and timing stay as the offer states them.
-
-### Before you publish
-
-- Check that every paragraph marked No buyer quote below is true for your business, or remove it.
-
-The business details (name, price, guarantee, sign-off, phone, email and booking page) come from `BUSINESS.md` (`site/data/business.js`), so `landing.html` has no placeholders left.
-
-### Paragraph-to-quote traceability (landing.html)
-
-- **Headline and subhead:** Now you can know every Monday whether your coffee shop is OK and can pay you, even if the books only get done after close. So that you can see a plain weekly answer from the POS and payroll you already use, without piecing the numbers together after close. (No buyer quote: offer framing)
-- **Opening (Paragraph 1):** “I was reviewing daily numbers just now while at a hockey rink waiting for a game to start, when I started this review!” (bj-10 Q01)
-- **Opening (Paragraph 2):** Even away from the counter, the numbers can be on your mind. A report may show sales or payroll without answering the question you care about: did the shop cover your own pay? (bj-05 Q08)
-- **Opening (Paragraph 3):** The problem is not you. You are already looking for the answer. The problem is having to piece together reports that do not put the weekly picture in plain words. You opened the shop for the coffee, the regulars, and the work you love, not another shift with the books. (bj-03 Q06, bj-04 Q03)
-- **Pull-quote 1 intro:** One shop owner put the monthly swing plainly: (No buyer quote: copy lead-in)
-- **Pull-quote 1:** “Some months I’d be swarmed, others I’d be struggling to pay myself.” — A coffee shop owner (bj-05 Q08)
-- **Pull-quote 2 intro:** Another owner described what the late numbers meant: (No buyer quote: copy lead-in)
-- **Pull-quote 2:** “By the fall I could see the numbers weren’t picking up where they needed to. So, my wife and I got off our payroll.” — A coffee shop owner (bj-05 Q07)
-- **Cost of inaction (Paragraph 1):** Six months from now, if the same blind spots are still there, you may still be sorting through late numbers after close to work out whether the shop covered your pay. (bj-05 Q07, bj-05 Q08)
-- **Cost of inaction (Paragraph 2):** At the six-year mark, the same question could still be waiting for an answer unless the way you see the numbers changes. (bj-05 Q06, bj-08 Q01)
-- **Belief (Paragraph 1):** At [Company], we believe a shop owner should be able to see a plain weekly picture without taking on a second shift of bookkeeping. (bj-01 Q01, bj-05 Q08)
-- **Usual advice (Paragraph 2):** A POS report can still leave you guessing. One owner reviewing a dashboard wrote: “They just updated it and now the chart no longer has the dollar amounts in $100s along the y axis. It just labels the biggest hour of the day and you are supposed to infer or intuit what the smaller lines are.” (bj-11 Q05)
-- **Reframe (Paragraph 3):** It is not your fault. If a chart leaves you trying to infer what the smaller lines mean, the missing explanation is not a personal failure. (bj-11 Q05)
-- **Better way:** Unlike reports you have to decode or a year-end summary that arrives after a slow stretch, the Monday note is built read-only from the POS and payroll you already use. It gives one plain-words note each Monday with three answers: is the shop OK, did last week cover your pay, and what is the one thing to watch? (bj-05 Q07, bj-11 Q05)
-- **Imagine 1:** Imagine opening a Monday note that puts the shop’s numbers into plain words. (bj-11 Q05)
-- **Imagine 2:** Imagine seeing whether last week covered your own pay in the same note as the shop’s weekly picture. (bj-05 Q08)
-- **Imagine 3:** Imagine checking the numbers from wherever you are, then getting back to the people and work you opened the shop for. (bj-10 Q01, bj-03 Q06)
-- **Clarity (Paragraph 1):** The Monday note is a weekly money check for independent coffee shop owners who want to know whether the shop is OK and can pay them. (bj-01 Q01, bj-05 Q08)
-- **Benefit 1:** See one plain-words note every Monday (so you can start with the weekly picture) (No buyer quote: offer feature)
-- **Benefit 2:** Use a read-only view of the POS and payroll you already use (so the weekly note draws from tools already in use) (No buyer quote: offer feature)
-- **Benefit 3:** See whether last week covered your pay and what to watch (so the key questions are in one note) (bj-05 Q08, bj-11 Q05)
-- **Value stack items:** One plain-words note every Monday; a read-only view of the POS and payroll you already use; three answers: shop status, whether last week covered your pay, and one thing to watch. Your price comes from the Business page; no outside prices were given, so the table lists what is included only.
-- **Feature 1 (A read-only source):** The note is built from the POS and payroll you already use. (No buyer quote: offer feature)
-- **Feature 2 (A weekly rhythm):** One plain-words note every Monday. (No buyer quote: offer feature)
-- **Feature 3 (Three clear answers):** Whether the shop is OK, whether last week covered your pay, and one thing to watch. (No buyer quote: offer feature)
-- **Step 1:** Tell us which POS and payroll your shop uses. (No buyer quote: intake detail)
-- **Step 2:** One short setup call connects those tools read-only for the Monday note. (No buyer quote: from your answers)
-- **Step 3:** Read the Monday note and use its three answers to see where the shop stands. (No buyer quote: offer feature)
-- **Guarantee:** `[Your guarantee]`, filled from the Business page (No buyer quote: the owner's statement)
-- **FAQ 1:** Does the Monday note replace my accountant? No. Your accountant still does your books and taxes. The note tells you every Monday where the shop stands, so you're not waiting on them to find out. (bj-11 Q03)
-- **FAQ 2:** What does the note tell me? Three things: whether the shop is OK, whether last week covered your pay, and the one thing to watch. (bj-05 Q08, bj-11 Q05)
-- **FAQ 3:** How are my POS and payroll used? We only read them. Nothing at the counter or in payroll changes. (No buyer quote: inference)
-- **FAQ 4:** What does it cost, and when can it start? It is `[Your price]`. It starts once one short setup call connects your POS and payroll read-only. (No buyer quote: from your answers)
-- **Closing letter (Paragraph 1):** You opened a coffee shop for the coffee, the people, and the work you care about, not to spend every evening translating reports. (bj-03 Q06, bj-04 Q03)
-- **Closing letter (Paragraph 2):** Owners have described wondering whether the shop could pay them and seeing the numbers too late. (bj-05 Q07, bj-05 Q08)
-- **Closing letter (Paragraph 3):** If a plain weekly note would help, book the setup call below and tell us which POS and payroll your shop uses. (No buyer quote: CTA)
-
-### Worth exploring (Exploratory: not proven yet)
-
-- Test whether a short screen recording of the Monday note helps explain the offer.
-
-### Notes
-
-- No customer results or guarantees are provided here. The sales page uses only the described Monday-note offer and map quotes; unstated commercial terms remain placeholders.
-- All quoted phrases and pull-quotes on `landing.html` are verbatim buyer or prospect words from the empathy map, traced here and in `copy-landing.html` without source tags or quote IDs on `landing.html`.
 
 ## A week of posts
 

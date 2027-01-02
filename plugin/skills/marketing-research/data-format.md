@@ -1,16 +1,16 @@
 # Website data format
 
-The offline site reads plain JavaScript from `site/data/`; the template ships only HTML shells and `assets/` (`site.js`, `site.css`). Missing data renders `"Not built yet"` with its build command. `data/requests.js` is optional; older sites keep the seven core areas.
+The offline site reads plain JavaScript from `site/data/`; the template ships only HTML shells and `assets/` (`site.js`, `site.css`). Missing data renders `"Not built yet"` with its build command. `data/requests.js` is optional; the menu has five active areas plus the greyed-out Funnel and Ads placeholders.
 
 ## Site map and files
 
-Top menu, in funnel order: PLAN (the home `index.html`, then the optional `implementation-report` and `implementation-plan`, and `daily`); RESEARCH (`overview`, `av-01`, `bj-*`, `ca-*`, `pr-customer`, requests); GENERAL COPY (`of-01`..`of-03`, `mc-landing`); MARKETING MESSAGING (`mc-mission`, `mc-story`, `mc-pitch`, `mc-journey`, `mc-cta`); WEBSITE BUILD-OUT (`website-overview`, `wb-*`, `business`); SOCIAL MEDIA PLAN (`sm-*`, `mc-posts`, `pr-cold`, `pr-sales`); registered special research areas follow RESEARCH; then FUNNEL (`funnel-placeholder`) and ADS (`mc-story-ads`), shown greyed and not clickable ("Coming later").
+Top-menu order: Plan (`index.html`, optional `implementation-report` and `implementation-plan`, `daily`); Empathy Map (`overview`, `av-01`, `bj-*`, `ca-*`, `pr-customer`, requests); Marketing messaging (`mc-mission`, `mc-story`, `mc-pitch`, `mc-journey`, `mc-cta`); Website build-out (`website-overview`, `wb-*`, `business`); Social media plan (`sm-*`, `mc-posts`, `pr-cold`, `pr-sales`); then Funnel (`funnel-placeholder`) and Ads (`mc-story-ads`), both greyed out and not clickable ("Coming later"). Registered special research areas appear under Empathy Map.
 
 Shell files and page IDs are listed in `template/pages.md`. Each content page loads `data/<id>.js`, except: `overview` (`index.html`) uses `data/map.js` and `data/marketing.js`; the owner interview is `data/owner.js`; `business` is `data/business.js`; `daily` derives from `sm-calendar`, `sm-strategy` and plan counters; `practice-customer` is the `index.html` card's `data/practice-customer.js`; `website-overview` and `funnel-placeholder` have no data.
 
 `sm-audit.js`: `{id,built,source,basis:{screenshots,answers,on,next},gap,blind,steps:[{id,state,you,unit,aim,fix,saw,src}],reply:{you,ok},fixes:[{title,steps,quote|seen,shot:{n,label,box},why,do,pages}],posts:[{verdict,platform,on,shot,before,bad,after,words,ref,where}],platforms:[{name,saw,change,shots}],order,answers:[[question,answer]],history:[{on,steps:{S1..S7}}]}` (the page ignores `business`); each non-empty `posts[].words` phrase is verbatim in its buyer/prospect quote `ref`.
 
-Build ownership: `/marketing-research` writes `av-01`, `bj-*`, `ca-*`; `/marketing` writes `implementation-plan`, `daily`, `practice-customer`, `mc-*`, `sm-*`, `of-*`, `wb-*`. Both commands write owner interview, overview, `implementation-report`, and Business data. Social shapes are in `../marketing/social.md`; `sm-strategy` steps may add optional `key` and `unit`.
+Build ownership: `/marketing-research` writes `av-01`, `bj-*`, `ca-*`; `/marketing` writes `implementation-plan`, `practice-customer`, Marketing messaging `mc-*`, `sm-*`, and Website build-out `wb-*` (including `wb-sales`). Both commands write owner interview, overview, `implementation-report`, and Business data. Social shapes are in `../marketing/social.md`; `sm-strategy` steps may add optional `key` and `unit`.
 
 No separate All quotes page. Each shell loads only `assets/site.js`, which adds `map.js`, `marketing.js`, `owner.js`, `business.js`, optional `requests.js`, then registered page data before rendering. No registry means no special areas. Older shells that list files still work; `site.js` adds only missing scripts.
 
@@ -37,7 +37,7 @@ EmpathyMap.requests([
 ```
 
 - Normalize `slug` to lowercase ASCII words joined by single hyphens (drop punctuation/emoji), max 24 characters; empty becomes `request`. `name` keeps the full request name. `label` is readable, truncated at a word boundary to about 16 characters with an ellipsis; the full `name` is its title.
-- Each entry needs `slug` and positive-integer `order`; sort by order (ties keep array order), directly after RESEARCH, assigning the next unused integer. The renderer uses area ID `rq-<slug>` and accepts only 3–7 pages with IDs `rq-<slug>-NN`, shell paths `rq-<slug>-*.html`, and matching `data/rq-<slug>-NN.js`; malformed entries and collisions with core or earlier request IDs/paths are skipped.
+- Each entry needs `slug` and positive-integer `order`; sort by order (ties keep array order), directly under Empathy Map, assigning the next unused integer. The renderer uses area ID `rq-<slug>` and accepts only 3–7 pages with IDs `rq-<slug>-NN`, shell paths `rq-<slug>-*.html`, and matching `data/rq-<slug>-NN.js`; malformed entries and collisions with core or earlier request IDs/paths are skipped.
 - `groups` is ordered `[groupTitle, "pageId pageId"]` pairs whose IDs belong to that request. The area sidebar shows only its grouped pages; pages also appear in the pager and overview. `pages` is ordered `{ "id", "file", "dataFile", "title", "question" }` objects. The final page is the takeaway and links each recommendation to quote IDs.
 - Update by matching the full normalized name and replacing that entry/page list in place. Slug collisions use stable `-2`, `-3`, … suffixes with a shortened base; never add `-v2` pages. Delete only exact old `file`/`dataFile` paths absent from the new entry and a replaced `rq-<slug>.md`; never prefix/glob-delete (`pricing` can match `rq-pricing-2026-*`).
 - On older sites without `data/requests.js`, the core registry still works. Before adding a request, refresh `assets/site.js` and `assets/site.css` with unpacker `site --assets` mode.
@@ -49,14 +49,15 @@ EmpathyMap.requests([
 ```js
 EmpathyMap.page({ "id": "wb-home", "built": "YYYY-MM-DD", "source": "derived", "path": "/", "blurb": "...",
   "sections": [{ "id": "hero", "name": "Hero: what is it?", "what": "...", "why": "...", "says": "...",
-    "frame": { "h": "...", "p": "...", "items": ["...", { "t": "...", "p": "..." }], "button": "...", "tel": true, "photo": ["You at the counter"], "form": ["Your name"], "reuse": "mc-landing faq" },
+    "frame": { "h": "...", "p": "...", "items": ["...", { "t": "...", "p": "..." }], "button": "...", "tel": true, "photo": ["You at the counter"], "form": ["Your name"], "reuse": "wb-sales faq" },
     "from": ["bj-05", "bj-05 Q01"], "owner": "...", "rule": "...", "choices": [{ "t": "...", "p": "..." }], "checklist": [{ "t": "Privacy policy", "have": null, "p": "..." }] }],
   "laws": [{ "t": "...", "p": "..." }] });
 ```
 
 - Required: unique lowercase-hyphen section `id`, `name`, `what` (what it is), `why`, `says` (what their copy says). `frame` keys are optional; `tel` shows the tappable `business.js` phone; `photo` names the real photo for each slot.
-- `reuse` shows saved copy instead of repeating it: `"<pageId>"` is that page's statement (e.g. `mc-mission`); `"mc-landing <part>"` is `headline`, `opener`, `cost`, `marketGap`, `betterWay`, `clarity`, `benefits`, `features`, `plan`, `guarantee`, `faq`, `letter` or `form`. `wb-sales` uses only `mc-landing` parts.
+- `reuse` shows saved copy instead of repeating it: `"<pageId>"` is that page's statement (e.g. `mc-mission`); `"wb-sales <part>"` references a sales-page beat from `wb-sales.js`, such as `faq` or `features`.
 - `from`: page IDs or quote refs. `owner`: what only the owner supplies (photos, testimonials, credentials, address); never invent it. `rule`: the site-wide rule that applies. `choices`: options to pick one. `checklist.have`: `true`, `false` or `null` (unknown). `laws` (`wb-policies` only): laws where the business is based, never where visitors are.
+- `wb-home` and `wb-services` reuse the primary offer's `wb-sales` `faq`, `features`, and `clarity` content as needed; cite `wb-sales` parts in `frame.reuse` or `from`. `sm-strategy` S7 points to `wb-sales`.
 
 ## General text, quote, and flag rules
 
@@ -65,8 +66,8 @@ EmpathyMap.page({ "id": "wb-home", "built": "YYYY-MM-DD", "source": "derived", "
 - Evidence: `quotes.length + quoteRefs.length >= 1`, except `source: "answers"` needs `answerKeys.length >= 1`, or `statement.flag: "unproven"`.
 - Allowed `flag`: `""`, `"inference"`, `"from your answers"`, `"estimate"`, `"unproven"`. Statements, fields and items are non-empty. A skipped interview answer is `"[Not answered yet: <thing in plain words>]"` with `flag: "unproven"`.
 - Text between straight, curly, German, guillemet, or Japanese double-quote delimiters must be a verbatim substring of a quote cited by the page/item (own quote, page `quoteRefs`, or item `quoteRefs`), after NFC, whitespace collapse, and curly-apostrophe normalization to `'`. Odd straight-double-quote counts are invalid.
-- Every quote has `voice`: `buyer` (paid in this category and talks about it), `prospect` (audience member discussing own life/problem/wants), `competitor` (competitor's own marketing), or `data` (verbatim public source such as official stats, trade association, or licensing body). `bj-*`/`rq-*` permit buyer/prospect; `ca-*` also permits competitor; only `av-01` permits data. A data quote's `context` names publication/table/edition and renders “Public data.” Journalist/editorial/vendor/consultant/blog advice is never a quote. Offer/copy evidence (`of-*`, `mc-*`, sales-page paragraph/pull-quote/benefit/FAQ, posts) resolves only to buyer/prospect; competitor quotes can appear only in an item's own refs or `explore` as competitor context.
-- In `of-*`, `mc-*` (except `mc-landing` `landing`), and `data/marketing.js` `areas`, any guarantee, risk reversal, trial, price, timeframe, contract/cancellation term, feature, or policy not stated in `data/marketing.js` `business`, `offer`, `contact`, or `answers` must be `[Confirm before publishing: <suggestion>]`, never fact. Marker text cannot contain `]`; pages render it as `<span class="confirm-before-publishing">` with visible label; mirrors preserve it verbatim. On `mc-landing`/`landing.html`, use short inline placeholders (`[Your guarantee]`, `[Your price]`, `[What others charge]`, `[Owner result]`, `[Your name]`, `[Your city]`, `[Your title]`) instead of long confirm text; list every placeholder/claim in `landing.beforePublish` for the single checklist on `copy-landing.html`. Validator rejects unmarked commitments unless the user's words supply them.
+- Every quote has `voice`: `buyer` (paid in this category and talks about it), `prospect` (audience member discussing own life/problem/wants), `competitor` (competitor's own marketing), or `data` (verbatim public source such as official stats, trade association, or licensing body). `bj-*`/`rq-*` permit buyer/prospect; `ca-*` also permits competitor; only `av-01` permits data. A data quote's `context` names publication/table/edition and renders “Public data.” Journalist/editorial/vendor/consultant/blog advice is never a quote. Marketing messaging, Website sales-page, and post evidence (`mc-*`, `wb-sales`, posts) resolves only to buyer/prospect; competitor quotes can appear only in an item's own refs or `explore` as competitor context.
+- In Marketing messaging `mc-*`, Website `wb-sales` `landing`, and `data/marketing.js` `areas`, any guarantee, risk reversal, trial, price, timeframe, contract/cancellation term, feature, or policy not stated in `data/marketing.js` `business`, `offer`, `contact`, or `answers` must be `[Confirm before publishing: <suggestion>]`, never fact. Marker text cannot contain `]`; pages render it as `<span class="confirm-before-publishing">` with visible label; mirrors preserve it verbatim. On `wb-sales`, use short inline placeholders (`[Your guarantee]`, `[Your price]`, `[What others charge]`, `[Owner result]`, `[Your name]`, `[Your city]`, `[Your title]`) for unknown owner facts, and keep the confirmation checklist in `landing.beforePublish`. Validator rejects unmarked commitments unless the user's words supply them.
 - Write quote counts in `notes`, `gaps`, mirrors only after live re-check: `N own quotes` (or `N own verbatim quotes`), `N cross-page references`; validator compares array lengths and `URL re-check: N of N` with all research quotes.
 - No percentages, dollar figures, multipliers (`3x`/`3×`) or customer/user counts outside a verbatim quote; never invent testimonials, branding, or personal contact details from sources.
 
@@ -98,7 +99,7 @@ EmpathyMap.overview({
 
 ### `data/marketing.js`
 
-Written by `/marketing`. Registers business details, mode (`"map"` or `"answers"`), one-line summaries for the offer and copy areas, and interview answers when run in interview mode.
+Written by `/marketing`. Registers business details, mode (`"map"` or `"answers"`), a one-line Marketing messaging summary, and interview answers when run in interview mode. `areas.copy` remains the current summary; legacy `areas.offer` is optional metadata and is not required.
 
 ```js
 EmpathyMap.marketing({
@@ -110,8 +111,7 @@ EmpathyMap.marketing({
   "source": "map",
   "created": "YYYY-MM-DD",
   "areas": {
-    "offer": "One-line summary of the Offer area.",
-    "copy": "One-line summary of the Marketing Copy area."
+    "copy": "One-line summary of the Marketing messaging area."
   },
   "answers": [
     { "key": "business", "question": "What is your business name?", "answer": "...", "skipped": false }
@@ -121,7 +121,7 @@ EmpathyMap.marketing({
 
 ### `data/business.js`
 
-The owner's business facts: `EmpathyMap.business({ ... })` with the 21 fields `name`, `website`, `phone`, `email`, `contact`, `address`, `city`, `serviceArea`, `hours`, `license`, `ownerName`, `ownerTitle`, `offerName`, `offerPrice`, `guarantee`, `cta`, `landingUrl`, `bookingUrl`, `social` (`[{ "label", "url" }]`), `logo`, `photo`, plus `skipped`, `asked`, `updated` and optional `note`. Every field is a string except `social`, a `{ "label", "url" }` array. `owner-interview.md` owns the one-batch questions and `BUSINESS.md` mirror. Values are the owner's plain-text statements, never evidence or `[placeholder]`; links are `http(s)` and `logo`/`photo` paths are local to the site. With `name` saved, `landing.html` has no bracket placeholders, and Marketing Copy pages show the used details linked to `business.html`.
+The owner's business facts: `EmpathyMap.business({ ... })` with the 21 fields `name`, `website`, `phone`, `email`, `contact`, `address`, `city`, `serviceArea`, `hours`, `license`, `ownerName`, `ownerTitle`, `offerName`, `offerPrice`, `guarantee`, `cta`, `landingUrl`, `bookingUrl`, `social` (`[{ "label", "url" }]`), `logo`, `photo`, plus `skipped`, `asked`, `updated` and optional `note`. Every field is a string except `social`, a `{ "label", "url" }` array. `owner-interview.md` owns the one-batch questions and `BUSINESS.md` mirror. Values are the owner's plain-text statements, never evidence or `[placeholder]`; links are `http(s)` and `logo`/`photo` paths are local to the site. Website pages use saved owner details from `business.js`; links and contact facts are shown on Website pages, including `wb-sales`.
 
 ### `data/owner.js`
 
@@ -131,7 +131,7 @@ On the Overview page (`index.html`), the site renders one block per area showing
 
 ## Page data envelope (`data/<id>.js`)
 
-The 42 research, offer, copy and social pages call `EmpathyMap.page({...})` with this envelope:
+Research, Marketing messaging, Website, and Social pages call `EmpathyMap.page({...})` with this envelope:
 
 ```js
 EmpathyMap.page({
@@ -144,10 +144,10 @@ EmpathyMap.page({
 });
 ```
 
-- `source`: `research` (`av-01`, `bj-*`, `ca-*`), `derived` (`of-*`, `mc-*` from map), or `answers` (`of-*`, `mc-*` in interview mode).
+- `source`: `research` (`av-01`, `bj-*`, `ca-*`), `derived` (Marketing messaging and `wb-sales` from the map), or `answers` (Marketing messaging in interview mode).
 - Research quotes require fingerprints. Stamp only after reopening the URL and seeing exact text (or adding exact user-pasted text): `node "empathy-map/<audience-slug>/.tools/fingerprint.mjs" --stamp <site-dir> <page-id> <Qnn>`; print with `node "empathy-map/<audience-slug>/.tools/fingerprint.mjs" "<text>" "<url>"`. A fingerprint is `sha256:` + SHA-256 of normalized quote text, newline, trimmed URL (curly quotes straightened, whitespace collapsed, outer quote marks dropped). Validator recomputes it; never copy one or stamp unverified text. Without Node, use Python `hashlib.sha256((text + '\n' + url.strip()).encode('utf-8')).hexdigest()` after the same normalization.
-- `voice` is required: `buyer`/`prospect` on `bj-*` (and own `of-*`/`mc-*` quotes); `buyer`/`prospect`/`competitor` on `ca-*`. Reopened quotes must be verbatim and page-allowed; drop failures, never relabel.
-- `quotes` are verbatim and render text, platform, date, optional author/context, and clickable source. `quoteRefs` are `"<pageId> Q01"` refs to other pages, used by `of-*`/`mc-*` and rendered under “The evidence.” `answerKeys` are `data/marketing.js` answer keys shown under “From your answers.”
+- `voice` is required: `buyer`/`prospect` on `bj-*` and own Marketing messaging/`wb-sales` quotes; `buyer`/`prospect`/`competitor` on `ca-*`. Reopened quotes must be verbatim and page-allowed; drop failures, never relabel.
+- `quotes` are verbatim and render text, platform, date, optional author/context, and clickable source. `quoteRefs` are `"<pageId> Q01"` refs to other pages, used by Marketing messaging and `wb-sales` and rendered under “The evidence.” `answerKeys` are `data/marketing.js` answer keys shown under “From your answers.”
 - `explore`: 1–3 items under “Worth exploring,” labelled “Exploratory: not proven yet.” `notes` are optional honesty/blocked-source/gap notes; regenerate counts after verification.
 
 ## Optional Plan and practice data
@@ -254,13 +254,13 @@ After the statement, render: “1 · What you said” (owner answers, “Your vi
 1. Page question (small)
 2. Main statement (large) + flag badge
 3. `"The evidence"` quotes (own quotes and resolved `quoteRefs`) and/or `"From your answers"`
-4. `blocks` (on `mc-landing`, preceded by the link to `landing.html`)
+4. `blocks` (including the `wb-sales` sales-page content)
 5. `"Worth exploring"` (labelled `"Exploratory: not proven yet"`)
 6. `notes`
 
 On `av-01` the order is question, main statement, a "Most likely, at a glance" summary (the `high` likelihood tags of every tagged list), an "On this page" jump list, the `blocks` (each section with its own anchor), then the evidence, Worth exploring and notes: the avatar is read section by section, so its sections come before the quotes they cite.
 
-An unbuilt page renders the exact text `"Not built yet"` along with the command that builds it (`/marketing-research` for `av-01`, `bj-*` and `ca-*`, `/marketing` for `of-*` and `mc-*`).
+An unbuilt page renders the exact text `"Not built yet"` with its owner command (`/marketing-research` for `av-01`, `bj-*` and `ca-*`; `/marketing` for `mc-*` and `wb-*`).
 
 ## The six block types
 
@@ -412,17 +412,50 @@ Every `ca-*` own quote and external link must record both a public `url` and a `
 - **`ca-06`**: one `steps` block per competitor (`heading` = competitor name) with item labels exactly `Ad`, `Page`, `Opt-in`, `Follow-up`, `Offer`. Any step not found uses text `"Not found: <why>"` with `"flag": "unproven"`.
 - **`ca-07`**: `cards` block where each card has at least 1 link and a plain-text description of the media (never downloaded or re-hosted).
 
-### Offer (`of-01` to `of-03`)
+### Website sales page (`wb-sales`)
 
-- **`of-01`**: `fields` block with labels exactly `Offer`, `Mechanism`, `How it works`; plus a `text` block with heading `"Big Domino"` holding the belief statement (`"If I can make <audience> believe the only way to get <result> is through <new method>, and the only way to do that is through <product>..."`).
-- **`of-02`**:
-  - `fields` block with heading `"Headline variables"` and labels exactly: `Audience`, `#1 keyword`, `#2 keyword`, `What you sell`, `What it is`, `Curiosity word`, `#1 result`, `#2 result`, `Magic-wand payoff`, `Pain to avoid`, `Roadblock (even if...)`, `Timeframe`.
-  - `list` block with heading `"Headlines"`: 8 to 10 items, each with `tag` set to `"hot"`, `"warm"`, or `"cold"`, with all three tags represented.
-  - `list` block with heading `"Benefits"`: at least 3 items.
-  - `list` block with heading `"Calls to action"`: at least 3 items written to sound like a text to a friend.
-- **`of-03`**: `cards` block with exactly 3 items titled `"1. Offer drop"`, `"2. Value drop"`, and `"3. Qualification question"`. The offer drop covers intro, rapport, headline, benefits, offer, and CTA; the value drop gives something useful in under 5 minutes; the qualification question is one easy yes/no where "no" leaves them in control.
+`data/wb-sales.js` is the single source for the complete primary sales page in Website build-out. Its page envelope contains a complete top-level `landing` object plus an ordered `sections` array. Keep the full sales copy, citations, and layout sections together in this one page; do not create a separate sales-copy data file.
 
-### Marketing Copy (`mc-mission` to `mc-posts`)
+The `landing` object carries the full sales letter: `headline`, `subhead`, `opener` (`paragraphs`, `pullQuotes`), `cost`, `marketGap`, `betterWay` (`paragraphs`, `imagine`), `clarity` (`name`, `tagline`, `paragraphs`, `perfectFor`), `benefits`, `valueStack`, `features`, `plan`, `guarantee`, `urgency`, `faq`, `letter`, `cta`, `form`, `connectNote`, and `beforePublish`. Paragraphs, benefits, steps, FAQ answers, and pull-quotes carry the appropriate quote references. Owner-stated price, guarantees, names, service details, and policies come from `business.js`; otherwise keep an honest confirmation placeholder, never a claim.
+
+```js
+"landing": {
+  "headline": "...", "subhead": "...",
+  "opener": { "paragraphs": [{ "text": "...", "quoteRefs": ["bj-05 Q08"] }], "pullQuotes": [{ "intro": "...", "text": "...", "who": "...", "quoteRef": "bj-05 Q07" }] },
+  "cost": { "subhead": "...", "paragraphs": [{ "text": "...", "quoteRefs": ["bj-08 Q01"] }] },
+  "marketGap": { "subhead": "...", "paragraphs": [{ "text": "...", "quoteRefs": ["bj-11 Q05"] }] },
+  "betterWay": { "subhead": "...", "paragraphs": [{ "text": "...", "quoteRefs": ["bj-05 Q07"] }], "imagine": [{ "text": "...", "quoteRefs": ["bj-04 Q03"] }] },
+  "clarity": { "name": "...", "tagline": "...", "paragraphs": [{ "text": "...", "quoteRefs": [] }], "perfectFor": ["..."] },
+  "benefits": [{ "text": "...", "aside": "...", "quoteRefs": [], "flag": "" }],
+  "valueStack": { "title": "...", "recapLead": "...", "finalLead": "...", "items": [{ "item": "...", "elsewhere": "..." }], "elsewhereTotal": "...", "yourPrice": "..." },
+  "features": { "subhead": "...", "mediaPlaceholder": "DEMONSTRATION VIDEO", "items": [{ "name": "...", "description": "...", "quoteRefs": [] }], "result": "..." },
+  "plan": { "subhead": "...", "steps": [{ "text": "...", "quoteRefs": [] }, { "text": "...", "quoteRefs": [] }, { "text": "...", "quoteRefs": [] }] },
+  "guarantee": { "subhead": "...", "paragraphs": [{ "text": "...", "quoteRefs": [] }] }, "urgency": null,
+  "faq": [{ "stage": "Problem Aware", "question": "...", "answer": "...", "quoteRefs": [], "flag": "" }],
+  "letter": { "from": "...", "paragraphs": [{ "text": "...", "quoteRefs": [] }], "signoff": "..." },
+  "cta": { "button": "..." }, "form": { "fields": [{ "name": "name", "label": "...", "type": "text" }], "button": "..." },
+  "connectNote": "...", "beforePublish": ["..."]
+}
+```
+
+`sections[]` is the frozen SalesWireframe outline. Each section object's `id` must be one of the canonical beats below, in exactly this order; `offer-2` and `urgency` are optional and may be omitted, but no other ID or order is valid:
+
+```js
+"sections": [
+  { "id": "headline" }, { "id": "opener" }, { "id": "cost" },
+  { "id": "market-gap" }, { "id": "better-way" }, { "id": "clarity" },
+  { "id": "benefits" }, { "id": "offer-1" }, { "id": "features" },
+  { "id": "plan" }, { "id": "offer-2" }, { "id": "guarantee" },
+  { "id": "urgency" }, { "id": "faq" }, { "id": "letter" },
+  { "id": "offer-final" }
+]
+```
+
+The beats make one continuous, responsive sales page. Keep the opening grounded in a buyer scene and exact buyer/prospect quotes; explain the cost of inaction and the market gap; give the mechanism, clear offer, concrete benefits and deliverables; make the plan three simple steps; repeat the same confirmed offer terms in the optional second stack and final CTA; use a guarantee or urgency only when the owner confirms it; answer real buyer objections; close in the owner's voice. Never invent proof, urgency, price, terms, results, or owner credentials. Keep quote references with the copy they support.
+
+### Marketing messaging (`mc-mission`, `mc-pitch`, `mc-story`, `mc-cta`, `mc-journey`, `mc-story-ads`, `mc-posts`)
+
+The current Marketing messaging mirror is `MARKETING-COPY.md`; it covers these `mc-*` pages only. The Website sales-page copy is held in `wb-sales.js`.
 
 - **`mc-mission`**, **`mc-pitch`**, **`mc-story`**, **`mc-cta`**: `statement.text` holds the filled workbook template, plus a `fields` block with heading `"Slots"` containing one item per slot:
   - `mc-mission` slots: `PROBLEM`, `AUDIENCE`, `DESIRE`, `EMPATHY`
@@ -433,30 +466,6 @@ Every `ca-*` own quote and external link must record both a public `url` and a `
 - **`mc-story-ads`**:
   - `fields` block with heading `"The slice"` and labels `Focused slice`, `Low-risk ask`, `Honest exchange`.
   - 3 `cards` blocks with headings exactly `"Stage 1 · Cold: value"`, `"Stage 2 · Warm: lead magnet"`, and `"Stage 3 · Hot: offer"`. Each block has 1 to 2 cards tagged `"Script"` plus 1 card tagged `"Short copy"`. In map mode every card carries `quoteRefs` and opens on a vivid moment from those quotes. Stage 1 has zero pitch; Stage 2 scripts include the suggestion bridge to the lead magnet.
-- **`mc-landing`**: optional `blocks` PLUS a top-level `landing` object used to build standalone `landing.html` as ONE continuous, single-column flowing sales letter (with off-page traceability and the `"Before you publish"` checklist rendered automatically on `copy-landing.html`):
-  ```js
-  "landing": {
-    "headline": "...", "subhead": "...",
-    "opener": { "paragraphs": [{ "text": "...", "quoteRefs": [] }, { "text": "...", "quoteRefs": ["bj-05 Q08"] }], "pullQuotes": [{ "intro": "...", "text": "...", "who": "...", "quoteRef": "bj-05 Q07" }] },
-    "cost": { "subhead": "...", "paragraphs": [{ "text": "...", "quoteRefs": ["bj-08 Q01"] }] },
-    "marketGap": { "subhead": "...", "paragraphs": [{ "text": "...", "quoteRefs": ["bj-11 Q05"] }] },
-    "betterWay": { "subhead": "...", "paragraphs": [{ "text": "...", "quoteRefs": ["bj-05 Q07"] }], "imagine": [{ "text": "...", "quoteRefs": ["bj-04 Q03"] }] },
-    "clarity": { "name": "...", "tagline": "...", "paragraphs": [{ "text": "...", "quoteRefs": [] }], "perfectFor": ["A", "B", "C"] },
-    "benefits": [{ "text": "...", "aside": "...", "quoteRefs": [], "flag": "" }],
-    "valueStack": { "title": "...", "recapLead": "...", "finalLead": "...", "items": [{ "item": "...", "elsewhere": "..." }], "elsewhereTotal": "...", "yourPrice": "..." },
-    "features": { "subhead": "...", "mediaPlaceholder": "DEMONSTRATION VIDEO", "items": [{ "name": "...", "description": "...", "quoteRefs": [] }], "result": "..." },
-    "plan": { "subhead": "...", "steps": [{ "text": "...", "quoteRefs": [] }, { "text": "...", "quoteRefs": [] }, { "text": "...", "quoteRefs": [] }] },
-    "guarantee": { "subhead": "...", "paragraphs": [{ "text": "...", "quoteRefs": [] }] },
-    "urgency": null,
-    "faq": [{ "stage": "Problem Aware", "question": "...", "answer": "...", "quoteRefs": [], "flag": "" }],
-    "letter": { "from": "...", "paragraphs": [{ "text": "...", "quoteRefs": [] }], "signoff": "..." },
-    "cta": { "button": "..." }, "form": { "fields": [{ "name": "name", "label": "...", "type": "text" }], "button": "..." },
-    "connectNote": "...", "beforePublish": ["..."]
-  }
-  ```
-  `landing.html` renders these beats in order: `headline`, `opener`, `cost`, `market-gap`, `better-way`, `clarity`, `benefits`, `offer-1`, `features`, `plan`, `offer-2`, `guarantee`, optional `urgency`, `faq`, `letter`, `offer-final`. Each has invisible `data-beat="<id>"`. Require ≥3 `"YES! I want my ..."` buttons; `[TESTIMONIAL]`, `[IMAGE]`, `[DEMONSTRATION VIDEO]`/`[IMAGE]`, and `[TESTIMONIAL SECTION]` placeholders; and `<form method="post">` without `action`, with `connectNote` only in an HTML comment. It has no framework-label headings, platform/source tags, quote IDs, "Confirm before publishing" text, visible "Before you publish" box, or em/en dashes used as dashes. Outside testimonial placeholders never say `testimonial(s)`, `our customers`, or `reviews`. Each quoted paragraph phrase is verbatim in its buyer/prospect `quoteRefs`; unstated price, guarantee, result, or name uses a short bracket placeholder listed in `beforePublish`.
-
-  `copy-landing.html` links directly to `landing.html` and shows one short "Before you publish" checklist plus "Paragraph-to-quote traceability" for every paragraph (clickable quote pills when backed; "No buyer quote: your claim, confirm it" when not). Sidebar has one "Sales page" link under Marketing Copy, no outline links. `landing.html` is standalone, inline CSS, zero scripts/external requests/footer credit. With `data/business.js`, it has no bracket placeholders or placeholder blocks; buttons use owner's booking page (else landing page), form becomes owner contact details, and outgoing links go only to owner's pages, `tel:`, or `mailto:`.
 - **`mc-posts`**: a top-level `"posts"` array of exactly 7 posts: one per `POST_FORMATS` entry plus a second `seven-question` post on a different myth. Each post is `{ "format": "<id>", "title": "...", "outline": [7 strings] (seven-question only; the 4th is a two-line objection and `Yea but` reply), "parts": [{ "part": "<id>", "text": "..." }], "quoteRefs": [...], "flag": "..." }`, with `parts` in the format's exact order. Posts follow the voice checklist in `../marketing/method.md` (no em-dashes, no AI tells, at most 1 emoji and 3 end-of-post hashtags, no paragraph over 2 sentences, Unicode bold only on the hook and one other line), and the owner's own qualifications and stories carry `[Confirm before publishing: ...]` unless stated. `quoteRefs` is non-empty in map mode.
 
 
@@ -464,18 +473,18 @@ Every `ca-*` own quote and external link must record both a public `url` and a `
 
 ## Pinned site kit API (`assets/site.js`)
 
-`assets/site.js` registers globals used by browsers, validator, and the `.tools/` landing builder:
+`assets/site.js` registers globals used by browsers, validator, and the local site renderer:
 
 ### `EmpathyMap` (default `MapStore` instance)
 - `overview(d)`, `marketing(d)`, `page(d)`, and `business(d)` store `overviewData`, `marketingData` (`{}` if absent), `pages[d.id]`, and `businessData`; `businessInfo()` returns its `BusinessInfo`.
 
 ### `EmpathySiteKit`
-- `AREAS`: seven top-menu areas/order; each shell assigned once. `DATA_AREAS`: `bj`, `ca`, `offer`, `copy`, `social`, separate from navigation. `TOP_AREAS`: `[{ id: 'av', title: 'Customer avatar' }]` for overview.
+- `AREAS`: seven top-menu areas/order; each shell assigned once. `DATA_AREAS`: `bj`, `ca`, `copy`, `social`, separate from navigation. `TOP_AREAS`: `[{ id: 'av', title: 'Customer avatar' }]` for overview.
 - `PAGES`: shells as `{ id, area, file, dataFile?, title, question?, placeholder?, placeholderText?, summary? }`; old content `area` remains independent of nav.
 - `AVATAR_SECTIONS`: 18 ordered sections `{ heading, type, labels | tags | minItems, household? }`; `LIKELIHOODS`: `['high','medium','low']`; `STAGES`: five ordered awareness stages; `POST_FORMATS`: six formats `{ id, title, parts }` (7-Question also has seven `outline` questions).
-- `CREDIT`: `{ href, text }`, shown once per site page, not `landing.html`.
-- `MapStore`: stores `overviewData`, `marketingData`, `pages`, and cross-page quote lookup. `EmpathySite`: `new EmpathySite(store, {}).render(id)` returns full body with wordmark/header, seven-area menu, current-area sidebar/current marker, narrow-screen Menu drawer (all areas then current pages), and unchanged footer credit.
+- `CREDIT`: `{ href, text }`, shown once per local site page.
+- `MapStore`: stores `overviewData`, `marketingData`, `pages`, and cross-page quote lookup. `EmpathySite`: `new EmpathySite(store, {}).render(id)` returns full body with wordmark/header, five active menu areas plus greyed-out Funnel and Ads, current-area sidebar/current marker, narrow-screen Menu drawer (all areas then current pages), and unchanged footer credit.
 - `BUSINESS_FIELDS`: 21 ordered `{ key, label, type? }` fields. `BusinessInfo`: safe lookups/links and `fill(text)`, which fills short placeholders (e.g. `[Company]`, `[Your name]`, `[Your title]`, `[Your city]`, `[Your price]`, `[Your guarantee]`, `[Your phone]`, `[Your email]`) and drops others.
-- `LandingPage`: `new LandingPage(store).render()` returns standalone `landing.html`. `VOICES`: `['buyer','prospect','competitor','data']`.
+- `SalesWireframe`: renders the Website sales page from the canonical `wb-sales` data. `VOICES`: `['buyer','prospect','competitor','data']`.
 - Internal `NavDrawer` (not exported) wires Menu, Close, overlay, and Escape to toggle sidebar at widths ≤800px.
-- `Html`: static `esc`, `text`, `confirmMarkers`, `voiceLabel`, `likelihood`, `safeUrl`, `safeInputType`, `safeComment`, `slug`, `plural`, `hostOf`, `badge`; `text` escapes then renders `[Confirm before publishing: ...]` as `<span class="confirm-before-publishing">`.
+- `Html`: static `esc`, `text`, `confirmMarkers`, `likelihood`, `safeUrl`, `safeInputType`, `safeComment`, `slug`, `plural`, `hostOf`, `badge`; `text` escapes then renders `[Confirm before publishing: ...]` as `<span class="confirm-before-publishing">`.
