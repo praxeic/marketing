@@ -5131,7 +5131,7 @@ class SocialAuditChecks {
     // Asked: 2027-01-01 · Source: Memory/sulla/marketing-first-run-0-13-1/BRIEF.md & ACCEPTANCE.md B4
     // Catches: the audit invents evidence, writes an empty stub, or accesses another person's social account.
     r.check(/answers without screenshots[\s\S]{0,300}basis\.screenshots: 0[\s\S]{0,100}basis\.answers: true[\s\S]{0,100}posts: \[\][\s\S]{0,120}blind/i.test(text), `${file} must support the defined answers-only sm-audit.js fields`);
-    r.check(/Mark answer-supported steps checked with src: "Your answer"/i.test(text), `${file} must cite owner answers for answer-supported checked steps`);
+    r.check(/Mark answer-supported steps checked with `?src: "Your answer"`?/i.test(text), `${file} must cite owner answers for answer-supported checked steps`);
     r.check(/mark unchecked steps[\s\S]{0,150}not-checked[\s\S]{0,100}counts, units, aim, fix, saw, and src blank/i.test(text) && /Update `sm-strategy\.js` ticks for `doing` steps/i.test(text), `${file} must leave unchecked answers-only fields blank and update doing ticks`);
     r.check(/If the owner has no social accounts and skips all answers, write nothing: no empty\/stub `sm-audit\.js`[\s\S]{0,160}If there are accounts but neither screenshots nor answers[\s\S]{0,120}write nothing/i.test(text), `${file} must write no audit only for no-account/all-answers-skipped, and no stub otherwise`);
     r.check(/Never fetch, scrape, (?:crawl, )?log into, or otherwise access a social profile/i.test(text) && /A screenshot of someone else's account is not permission to audit it/i.test(text), `${file} must forbid fetching, scraping, crawling, logging into, or auditing another person's account`);
