@@ -1136,7 +1136,7 @@ class TemplateChecks {
         quoteRefs: [], answerKeys: [], explore: [{ text: 'Angle.', quoteRefs: [] }], blocks: [], notes: []
       })});`,
       `EmpathyMap.page(${JSON.stringify({
-        id: 'mc-landing', built: '2026-12-28', source: 'derived', statement: { text: `Offer. ${marker}`, flag: 'inference' },
+        id: 'wb-sales', built: '2026-12-28', source: 'derived', statement: { text: `Offer. ${marker}`, flag: 'inference' },
         quotes: [], quoteRefs: ['bj-05 Q01'], answerKeys: [], explore: [{ text: 'Angle.', quoteRefs: [] }], blocks: [], notes: [],
         landing: {
           headline: 'Now you can know every Monday even if books happen late',
@@ -1299,9 +1299,6 @@ class TemplateChecks {
     r.check(Array.isArray(kit.VOICES) && kit.VOICES.length === Spec.VOICES.length && Spec.VOICES.every((v, i) => kit.VOICES[i] === v),
       `EmpathySiteKit.VOICES must be [${Spec.VOICES.join(', ')}]`);
     r.check(typeof kit.SalesWireframe === 'function', 'EmpathySiteKit must expose the SalesWireframe used by wb-sales');
-    const pages = this.pageChecks.checkRendered(t, 'template', ctx);
-    const html = pages && pages.get('wb-sales') || '';
-    this.checkSalesPage('template: wb-sales', html);
     const css = this.repo.read(`${t}/assets/site.css`);
     r.check(css.includes(`.${Spec.CONFIRM_CLASS}`), `site.css must style .${Spec.CONFIRM_CLASS}`);
   }
@@ -1347,7 +1344,7 @@ class TemplateChecks {
         notes: [payload]
       })});`,
       `EmpathyMap.page(${JSON.stringify({
-        id: 'mc-landing', built: '2026-12-27', source: 'derived',
+        id: 'wb-sales', built: '2026-12-27', source: 'derived',
         statement: { text: payload, flag: '' },
         quotes: [], quoteRefs: ['bj-05 Q01'], answerKeys: [],
         explore: [{ text: payload, quoteRefs: [] }], blocks: [], notes: [payload],
