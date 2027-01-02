@@ -139,7 +139,7 @@
   const SITE_LINKS = {
     offer: { href: 'https://praxeic.com/services/', text: 'About Praxeic AI Employees' },
     footer: [['Support', 'https://praxeic.com/support/'], ['Contact', 'https://praxeic.com/contact/'], ['Privacy Policy', 'https://praxeic.com/privacy/']],
-    header: ['Get support', 'https://praxeic.com/services/?utm_source=marketing_site'],
+    header: ['Star The Git Repo', 'https://github.com/praxeic/marketing'],
     credit: { href: 'https://praxeic.com/', text: "Made with Read Your Customers' Minds by Praxeic" },
     youtube: '',
     sheet: { href: 'https://docs.google.com/spreadsheets/d/1nRQ_4IPkNxO33dSKGJqeDk9XjnJXIv_OgopoSzWfsc0/copy', label: 'Get the Google Sheets tracker:', text: 'Make your own copy' },
@@ -297,7 +297,7 @@
     // A small Copy button for the element the selector names; SiteUi copies its text and shows a toast.
     static copy(target) { return `<button class="px-btn sm" data-copy="${target}">${Html.icon('copy')}Copy</button>`; }
     static obj(v) { return Boolean(v) && typeof v === 'object'; }
-    static EXT = ' target="_blank" rel="noopener"';
+    static EXT = ' target="_blank" rel="noopener noreferrer"';
     // A section heading: title, optional line under it, optional right-hand side, optional id for aria-labelledby.
     static hd(title, sub, side, id) { return `<div class="px-sec-hd"><div><h2 class="px-h2"${id ? ` id="${id}"` : ''}>${title}</h2>${sub ? `<p>${sub}</p>` : ''}</div>${side || ''}</div>`; }
     static arr(v) { return Array.isArray(v) ? v : []; }
@@ -815,7 +815,7 @@
       const top = AREAS.map((a) => this.areaLink(a, cur, `${a.id === 'plan' ? `<i class="${p === 100 ? 'd' : 'p'}" data-plan-pip style="--p:${p}%"></i>` : ''}${Html.esc(a.title)}`)).join('');
       return `<header class="px-hd"><div class="px-hd-in"><a class="px-wm" href="index.html" aria-label="Home">praxe<span class="px-i">ı</span>c</a>
 <button class="px-mb" aria-expanded="false" aria-controls="px-sb">${Html.icon('menu')}<b>${Html.esc(cur.title)}</b><span>${page && id !== 'overview' ? Html.esc(page.title) : 'Home'}</span></button>
-<nav class="px-top" aria-label="Areas">${top}</nav><span class="px-sp"></span><a class="px-sup" href="${href}"${Html.EXT}>${text}</a></div></header>`;
+<nav class="px-top" aria-label="Areas">${top}</nav><span class="px-sp"></span><a class="px-sup" href="${Html.esc(href)}"${Html.EXT}>${Html.esc(text)}</a></div></header>`;
     }
 
     state(p, plan) { return p.placeholder ? 'soon' : (plan ? 'plan' : (this.read.has(p.id) ? 'done' : 'todo')); }
@@ -1258,7 +1258,7 @@ ${choices.length ? `<p class="px-eyebrow">Pick one you can honor</p>${this.cards
 
     render(pageId, data) {
       if (pageId === 'sm-places') return this.places(data.places, pageId);
-      if (SOCIAL.kinds[pageId]) return this.posts(data.posts, pageId);
+      if (SOCIAL.kinds[pageId]) return `${this.posts(data.posts, pageId)}${this.authorSections(pageId)}`;
       if (pageId === 'sm-calendar') return new CalendarView(this, data, Day.at(data)).render();
       if (pageId === 'sm-tracker') return new TrackerView(this, data, Day.at(data)).render();
       return '';
@@ -1290,6 +1290,80 @@ ${url ? `<p class="px-links"><a href="${Html.esc(url)}"${Html.EXT}>${Html.esc(Ht
 ${meta ? `<p class="sp-meta">${meta}</p>` : ''}<div class="sp-txt" id="t-${id}">${String(p.text || '').split('\n').map((l) => (l.trim() ? `<p>${this.text.inline(l)}</p>` : '')).join('')}</div>${this.r.quotes.sources(p.quoteRefs, pageId)}</article>`;
       }).join('');
       return cards ? `<section class="px-sec"><div class="px-sec-hd"><h2 class="px-h2">${pageId === 'sm-scripts' ? 'The scripts' : 'The posts'}</h2></div>${cards}</section>` : '';
+    }
+
+    // Copy-ready formats belong only to the matching built social page; scripts teach the method used in the DM skeleton.
+    authorSections(pageId) {
+      if (pageId === 'sm-group-posts' || pageId === 'sm-profile-posts') return this.postTemplateSection(pageId);
+      return pageId === 'sm-scripts' ? this.spinGuide() : '';
+    }
+
+    postTemplateSection(pageId) {
+      const group = pageId === 'sm-group-posts';
+      const templates = group ? [
+        {
+          id: 'tpl-booster', format: 'Booster',
+          reminder: 'No pitch or links inside groups; no offers. Booster today → Value tomorrow.',
+          text: 'True or false: [common belief about getting the result] is the best way to [goal]?\nPhoto cue: [a relevant, non-promotional detail or scene].'
+        },
+        {
+          id: 'tpl-value', format: 'Value',
+          reminder: 'Use the customer’s words, share one useful step, and keep it link- and offer-free. Booster today → Value tomorrow.',
+          text: 'You said, “[customer’s words about the myth or pain].”\nTry this one useful step: [specific action or short checklist].\nWhat have you tried so far?'
+        }
+      ] : [
+        {
+          id: 'tpl-solution', format: 'Solution',
+          reminder: 'Open with work, result, or offer — never pain; no booking links.',
+          text: 'I’m working on [specific work or mechanism] by [how you do it].\nUnlike [common approach], I [what makes this approach different].\nPhoto cue: [show the work, tool, or useful detail].'
+        },
+        {
+          id: 'tpl-results', format: 'Results',
+          reminder: 'Open with work, result, or offer — never pain; no booking links.',
+          text: '[Permission-safe customer description] reached [real outcome or milestone].\nWhat changed: [specific action or mechanism] led to [verifiable result].\nIt’s a good reminder that [soft, reflective takeaway].'
+        },
+        {
+          id: 'tpl-offer', format: 'Offer',
+          reminder: 'Open with work, result, or offer — never pain; no booking links. Lead with the offer or open spots; end with Comment [WORD] or message me.',
+          text: '[Offer name] has [number] spots open for [time period].\nIt’s for [who it is for] and helps you [key promise]. [State only a real guarantee, if offered.]\nComment [WORD] or message me and I’ll send the details.'
+        }
+      ];
+      const cards = templates.map((template) => `<article class="px-panel sp-post"><div class="sp-hd"><h3>${template.format} template</h3><span class="px-tag plain">${template.format}</span>${Html.copy(`#${template.id}`)}</div>
+<p class="sp-meta"><span><b>Rule</b> ${Html.esc(template.reminder)}</span></p><div class="sp-txt" id="${template.id}">${template.text.split('\n').map((line) => `<p>${Html.esc(line)}</p>`).join('')}</div></article>`).join('');
+      return `<section class="px-sec">${Html.hd('Write your own', 'Post format templates')}${cards}</section>`;
+    }
+
+    spinGuide() {
+      const stages = [
+        ['Situation', 'Understand what they do now before suggesting a change.', 'Listen for their current process, goals, and constraints.', 'What are you using today for [task]?'],
+        ['Pain / Problem', 'Let them name a difficulty in their own words; don’t insert one for them.', 'Listen for friction, gaps, or something they wish worked better.', 'What part of [current approach] is hardest?'],
+        ['Implication', 'Explore why the difficulty matters, one gentle question at a time.', 'Listen for effects on time, cost, confidence, or the result they want.', 'When [problem] happens, what does it make harder?'],
+        ['Need-payoff', 'Help them describe what a useful improvement would mean to them.', 'Listen for the change they value and how they would notice it.', 'If [change] worked, what would that make possible?'],
+        ['Close (hand-booked call)', 'Invite a specific phone call after they have described a useful change; book it yourself, never with a link.', 'Listen for whether they are ready and which day and time they agree to; accept a no or not-now.', 'Would [day] at [clock time] work for a [duration]-minute phone call about [their goal]?']
+      ];
+      const stageCards = stages.map((stage, index) => `<article class="px-panel sp-post"><div class="sp-hd"><h3>${stage[0]}</h3><span class="px-tag plain">${index === stages.length - 1 ? 'Hand-booked close' : 'SPIN stage'}</span></div><div class="sp-txt"><p><b>What it does:</b> ${stage[1]}</p><p><b>Listen for:</b> ${stage[2]}</p><p><b>Example question:</b> ${stage[3]}</p></div></article>`).join('');
+      const script = [
+        'Situation: What are you doing now to [goal]?',
+        'Or: What does [current approach] look like today?',
+        '(wait for their reply)',
+        '',
+        'Pain: What part of [current approach] is hardest?',
+        'Or: Where does it get stuck?',
+        '(wait for their reply)',
+        '',
+        'Implication: When [problem] happens, what does it make harder?',
+        'Or: If it stays this way, what becomes harder?',
+        '(wait for their reply)',
+        '',
+        'Need: If [change] worked, what would that make possible?',
+        'Or: What would improve first?',
+        '(wait for their reply)',
+        '',
+        'Close: Would [day] at [clock time] work for a [duration]-minute phone call about [their goal]? I’ll add it to my calendar.'
+      ].join('\n');
+      return `<section class="px-sec" aria-labelledby="spin-method">${Html.hd('Learn the SPIN method', 'SPIN leads to calls by helping the other person describe a problem, why it matters, and the change they want—not by pitching. When a call makes sense, invite them to one concrete day and time and book it yourself; no booking link.', '', 'spin-method')}
+<div class="px-panel sp-post"><div class="sp-hd"><h3>Keep the conversation human</h3><span class="px-tag plain">DM rules</span></div><div class="sp-txt"><p>Send one short question per message, then wait for their reply. If you offer an “Or” line, use it instead of the first question—never ask both.</p><p>Mirror their exact words before moving to the next letter.</p><p>Stay curious; this is a conversation, not an interrogation.</p><p>Never drop a booking link. If it fits, agree a day and clock time and add the call to your own calendar.</p></div></div>
+${stageCards}<article class="px-panel sp-post"><div class="sp-hd"><h3>SPIN DM skeleton</h3><span class="px-tag plain">Copyable template</span>${Html.copy('#tpl-spin')}</div><p class="sp-meta"><span><b>Use</b> Ask one question, wait, then mirror their words before the next stage. The close is hand-booked; never send a booking link.</span></p><div class="sp-txt" id="tpl-spin">${script.split('\n\n').map((block) => '<p>' + block.split('\n').map((line) => Html.esc(line)).join('<br>') + '</p>').join('')}</div></article></section>`;
     }
 
     // "sm-group-posts G01" -> the post, its page file and whether it is a group or profile post.

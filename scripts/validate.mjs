@@ -129,7 +129,7 @@ class Spec {
   static SITE_LINKS = {
     offer: { href: 'https://praxeic.com/services/', text: 'About Praxeic AI Employees' },
     footer: [['Support', 'https://praxeic.com/support/'], ['Contact', 'https://praxeic.com/contact/'], ['Privacy Policy', 'https://praxeic.com/privacy/']],
-    header: ['Get support', 'https://praxeic.com/services/?utm_source=marketing_site'],
+    header: ['Star The Git Repo', 'https://github.com/praxeic/marketing'],
     credit: { href: 'https://praxeic.com/', text: "Made with Read Your Customers' Minds by Praxeic" },
     youtube: '',
     sheet: { href: 'https://docs.google.com/spreadsheets/d/1nRQ_4IPkNxO33dSKGJqeDk9XjnJXIv_OgopoSzWfsc0/copy', label: 'Get the Google Sheets tracker:', text: 'Make your own copy' },
@@ -1029,13 +1029,17 @@ class SidebarChecks {
     r.check(current.length === 1 && current[0] === page.file, `${where}: exactly one current-area page link, to ${page.file}, must have aria-current="page"`);
   }
 
+  // Story: Jonathon can star the repository from every page header instead of the retired support action.
+  // Asked: 2027-01-01 · Source: marketing-post-templates-0-13-2/BRIEF.md, ACCEPTANCE.md T8
+  // Catches: wrong header destination/label, unsafe external tab attributes, or retained Get support action.
   checkTopMenu(label, page, html) {
     const r = this.report;
     const where = `${label}: ${page.file} header`;
     const header = (/<header class="px-hd">[\s\S]*?<\/header>/i.exec(html) || [''])[0];
     const [ctaText, ctaUrl] = Spec.SITE_LINKS.header;
-    r.check(header.includes(`<a class="px-sup" href="${HtmlUtils.escape(ctaUrl)}" target="_blank" rel="noopener">${ctaText}</a>`) && html.split(HtmlUtils.escape(ctaUrl)).length === 2,
+    r.check(header.includes(`<a class="px-sup" href="${HtmlUtils.escape(ctaUrl)}" target="_blank" rel="noopener noreferrer">${ctaText}</a>`) && html.split(HtmlUtils.escape(ctaUrl)).length === 2,
       `${where}: header must end with one "${ctaText}" button to ${ctaUrl} opening in a new tab`);
+    r.check(!/Get support/i.test(HtmlUtils.stripTags(header)), `${where}: retired Get support action must be absent`);
     r.check(!/brand-sub|site-identity/.test(header), `${where}: header stays one slim row (no business blurb)`);
     r.check(/<a class="px-wm"[^>]*>praxe<span class="px-i">ı<\/span>c<\/a>/.test(header), `${where}: must render the Praxeic wordmark in the generated-site header`);
     const menu = /<nav class="px-top" aria-label="Areas">([\s\S]*?)<\/nav>/i.exec(header);
@@ -1195,6 +1199,7 @@ class TemplateChecks {
     if (!r.check(this.repo.exists(`${t}/assets/site.js`), 'site template assets/site.js missing')) return;
     r.check(this.repo.exists(`${t}/assets/site.css`), 'site template assets/site.css missing');
 
+    new SocialTemplateStoryChecks(this.repo, r).run(t);
     this.checkOfflineAssets(t);
     this.checkShellInventory(t);
 
@@ -2956,6 +2961,136 @@ class SocialRules {
  * The Social Media area (sm-*): verified places, ready-to-post group, profile and message posts with anchors,
  * a posting calendar whose entries link to real posts (booster before its value post), and a tracker of user-reported counts.
  */
+/** Render actual pages with synthetic posts; no browser, network, or live customer data. */
+class SocialTemplateStoryChecks {
+  constructor(repo, report) { this.repo = repo; this.report = report; }
+
+  element(html, id) {
+    const tokens = [...html.matchAll(/<\/?([a-z][\w-]*)\b[^>]*>/gi)];
+    const start = tokens.findIndex((m) => new RegExp(`\\bid="${id}"`).test(m[0]));
+    if (start < 0) return '';
+    const first = tokens[start];
+    let depth = 1;
+    for (const token of tokens.slice(start + 1)) {
+      if (token[1].toLowerCase() !== first[1].toLowerCase()) continue;
+      depth += token[0].startsWith('</') ? -1 : 1;
+      if (!depth) return html.slice(first.index + first[0].length, token.index);
+    }
+    return '';
+  }
+
+  text(html) {
+    return HtmlUtils.decodeEntities(html.replace(/<\/p\s*>/gi, '\n\n')
+      .replace(/<br\s*\/?>|<\/(?:div|li|pre)>/gi, '\n').replace(/<[^>]+>/g, '')).trim();
+  }
+
+  // Story: Jonathon can copy each post/script template without losing the ready-made posts.
+  // Asked: 2027-01-01 · Source: marketing-post-templates-0-13-2/BRIEF.md, ACCEPTANCE.md T3
+  // Catches: missing/ambiguous copy targets, wrong clipboard text, and broken delegated copy handling.
+  copyTargets(ctx, html, label) {
+    const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
+    this.report.check(new Set(ids).size === ids.length, `${label}: zero duplicate DOM IDs`);
+    const copied = [], handlers = new Map(), timers = [];
+    const doc = {
+      body: { append() {} }, createElement: () => ({ setAttribute() {} }),
+      getElementById: () => null, querySelectorAll: () => [],
+      querySelector: (selector) => selector.startsWith('#') && ids.includes(selector.slice(1))
+        ? { innerText: this.text(this.element(html, selector.slice(1))) } : null,
+      addEventListener: (event, handler) => handlers.set(event, handler)
+    };
+    ctx.navigator = { clipboard: { writeText: (text) => { copied.push(text); return { then: (done) => done() }; } } };
+    ctx.setTimeout = (fn) => { timers.push(fn); return timers.length; };
+    ctx.clearTimeout = () => {};
+    const site = new ctx.EmpathySiteKit.EmpathySite(ctx.EmpathyMap, doc);
+    site.ui.bind();
+    for (const match of html.matchAll(/<button\b[^>]*data-copy="([^"]+)"[^>]*>/gi)) {
+      const selector = HtmlUtils.decodeEntities(match[1]), id = selector.slice(1);
+      const expected = this.text(this.element(html, id));
+      const button = { dataset: { copy: selector }, innerHTML: 'Copy' };
+      const before = copied.length;
+      handlers.get('click')({ target: { closest: () => button } });
+      this.report.check(selector.startsWith('#') && ids.filter((x) => x === id).length === 1 && expected.length > 0 &&
+        copied.length === before + 1 && copied[before] === expected && button.innerHTML === '✓ Copied',
+        `${label}: Copy ${selector} copies its exact nonempty text with feedback`);
+      while (timers.length) timers.shift()();
+      this.report.check(button.innerHTML === 'Copy', `${label}: Copy ${selector} feedback resets`);
+    }
+  }
+
+  // Story: Jonathon can write Group and Profile formats from copyable fill-in templates.
+  // Asked: 2027-01-01 · Source: marketing-post-templates-0-13-2/BRIEF.md, ACCEPTANCE.md T1–T2
+  // Catches: missing formats, empty templates, missing method guardrails or copy controls.
+  posts(html, formats, group, label) {
+    const text = HtmlUtils.stripTags(html);
+    this.report.check(/Write your own/i.test(text), `${label}: offers Write your own templates`);
+    for (const format of formats) {
+      const id = `tpl-${format}`, content = this.text(this.element(html, id));
+      const card = [...html.matchAll(/<article\b[^>]*>([\s\S]*?)<\/article>/gi)].find((m) => m[1].includes(`id="${id}"`));
+      this.report.check(Boolean(card && new RegExp(`<span\\b[^>]*>\\s*${format}\\s*</span>`, 'i').test(card[1])) &&
+        /\[[^\]\n]+\]/.test(content) && html.includes(`data-copy="#${id}"`), `${label}: ${format} has a format badge, fill-in slots and Copy`);
+      this.report.check(!/https?:\/\/|www\./i.test(content) && SocialRules.bookingLinks({ text: content }).length === 0, `${label}: ${format} contains no links`);
+      if (group) this.report.check(!/\b(?:buy|discount|price|offer|book a call)\b/i.test(SocialRules.affirmative(content)), `${label}: ${format} contains no pitch`);
+      if (!group) this.report.check(!SocialRules.painLead(content), `${label}: ${format} never opens with pain`);
+      if (format === 'offer') this.report.check(SocialRules.OFFER_CTA.test(content.split('\n').filter(Boolean).at(-1) || ''), `${label}: offer closes with comment/message`);
+    }
+    this.report.check(group ? /no pitch/i.test(text) && /no (?:pitch or )?links/i.test(text) && /tomorrow/i.test(text)
+      : /never pain/i.test(text) && /no booking links/i.test(text), `${label}: explains the page's method guardrails`);
+  }
+
+  // Story: Jonathon can learn SPIN and copy a clean practice flow without extra blank lines.
+  // Asked: 2027-01-01 · Source: marketing-post-templates-0-13-2/BRIEF.md, ACCEPTANCE.md T3 & T7
+  // Catches: inflated clipboard blank lines, missing teaching stages/rules or a skeleton that cannot satisfy SPIN.
+  spin(html, label) {
+    const text = HtmlUtils.stripTags(html), guide = text.slice(text.indexOf('Learn the SPIN method'));
+    this.report.check(text.includes('Learn the SPIN method') && /Situation[\s\S]*Pain\s*\/\s*Problem[\s\S]*Implication[\s\S]*Need.payoff[\s\S]*Close/i.test(guide), `${label}: teaches SPIN stages and hand-booked close in order`);
+    this.report.check(/one (?:short )?question/i.test(guide) && /wait for (?:their |a )?reply/i.test(guide) && /mirror/i.test(guide) && /words/i.test(guide) && /(?:no|never)[^.]*booking link/i.test(guide), `${label}: teaches practical DM rules`);
+    const rawSpinHtml = this.element(html, 'tpl-spin'), skeleton = this.text(rawSpinHtml);
+    this.report.check(!/<p>\s*<br\s*\/?>\s*<\/p>/i.test(rawSpinHtml), `${label}: SPIN has no empty spacer paragraphs`);
+    this.report.check(!/\n{3,}/.test(skeleton), `${label}: copied SPIN has no inflated blank lines`);
+    const blocks = skeleton.split('\n\n'), stages = ['Situation', 'Pain', 'Implication', 'Need', 'Close'];
+    this.report.check(blocks.length === stages.length && stages.every((stage, i) =>
+      blocks[i].startsWith(stage + ':') && !/^\s|\s$/.test(blocks[i])),
+      `${label}: five SPIN blocks have exact single blank-line separators`);
+    this.report.check(/\[[^\]]+\]/.test(skeleton) && html.includes('data-copy="#tpl-spin"'), `${label}: copyable fill-in SPIN skeleton`);
+    // Only substitute the owner's day/time slots, never repair missing stage labels/questions/alternatives.
+    const filled = skeleton.replace(/\[[^\]]*(?:day|date)[^\]]*(?:time|clock)[^\]]*\]/gi, 'Thursday at 2pm')
+      .replace(/\[[^\]]*(?:day|date)[^\]]*\]/gi, 'Thursday')
+      .replace(/\[[^\]]*(?:time|clock)[^\]]*\]/gi, '2pm');
+    const problems = SocialRules.spinProblems(filled);
+    this.report.check(problems.length === 0, `${label}: copied SPIN skeleton with Thursday/2pm satisfies method: ${problems.join('; ')}`);
+  }
+
+  // Story: Jonathon sees writing/learning guides only on their intended built pages.
+  // Asked: 2027-01-01 · Source: marketing-post-templates-0-13-2/BRIEF.md, ACCEPTANCE.md T4
+  // Catches: templates leaking to unrelated pages or replacing an unbuilt page's fallback.
+  scope(html, allowed, label) {
+    const actual = [...html.matchAll(/\bid="(tpl-[^"]+)"/g)].map((m) => m[1]);
+    this.report.check(actual.every((id) => allowed.includes(id)), `${label}: no cross-page tpl-* leakage`);
+    if (!allowed.some((id) => id !== 'tpl-spin')) this.report.check(!/Write your own/i.test(HtmlUtils.stripTags(html)), `${label}: no post-template heading leakage`);
+    if (!allowed.includes('tpl-spin')) this.report.check(!/Learn the SPIN method/i.test(HtmlUtils.stripTags(html)), `${label}: no SPIN heading leakage`);
+  }
+
+  run(siteRel) {
+    const renderer = new SiteRenderer(this.repo.path(siteRel));
+    const ids = ['sm-group-posts', 'sm-profile-posts', 'sm-scripts', 'sm-places', 'sm-strategy', 'sm-audit', 'sm-calendar', 'sm-tracker', 'mc-posts'];
+    const formats = { 'sm-group-posts': ['booster', 'value'], 'sm-profile-posts': ['solution', 'results', 'offer'], 'sm-scripts': ['booking'] };
+    try {
+      const ctx = renderer.load(ids.map((id) => `EmpathyMap.page(${JSON.stringify({ id, built: '2027-01-01', source: 'derived', posts: (formats[id] || []).map((kind, i) => ({ id: `Z0${i + 1}`, kind, title: 'Synthetic post', text: 'Synthetic copy text.' })) })});`).join('\n'));
+      const site = new ctx.EmpathySiteKit.EmpathySite(ctx.EmpathyMap, {});
+      for (const id of ids) {
+        const html = site.render(id), label = `template stories: ${id}`;
+        const allowed = id === 'sm-scripts' ? ['tpl-spin'] : (formats[id] || []).map((f) => `tpl-${f}`);
+        this.scope(html, allowed, label);
+        if (id === 'sm-scripts') this.spin(html, label);
+        else if (formats[id]) this.posts(html, formats[id], id === 'sm-group-posts', label);
+        if (formats[id]) this.copyTargets(ctx, html, label);
+      }
+      const unbuilt = renderer.load();
+      for (const { page, html } of renderer.pages(unbuilt)) this.scope(html, [], `unbuilt: ${page.id}`);
+    } catch (error) { this.report.error(`template stories: harness/render failed: ${error.stack || error.message}`); }
+  }
+}
+
 class SocialChecks {
   static ID = /^[A-Z]\d{2}$/;
   static DATE = /^\d{4}-\d{2}-\d{2}$/;

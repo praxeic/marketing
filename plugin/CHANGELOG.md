@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.13.2 — 2027-01-02
+
+- Added copyable Booster and Value templates to built Group posts and Solution, Results and Offer templates to built Profile posts.
+- Added a practical SPIN teaching guide and copyable hand-booked DM skeleton to the DM and pre-call scripts page.
+- Replaced the header support button with a GitHub repository star link.
+
 ## 0.13.1 — 2027-01-02
 
 - Customer Avatar (`av-01`) is guaranteed on fresh runs, backfilled on existing maps, and included in the coffee-shop sample.
