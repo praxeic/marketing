@@ -1276,7 +1276,7 @@ const SOCIAL = {kinds: { 'sm-group-posts': ['booster', 'value'], 'sm-profile-pos
 ]
 };const SITE_LINKS = {offer: { href: 'https://praxeic.com/services/', text: 'About Praxeic AI Employees' },
 footer: [['Support', 'https://praxeic.com/support/'], ['Contact', 'https://praxeic.com/contact/'], ['Privacy Policy', 'https://praxeic.com/privacy/']],
-header: ['Get support', 'https://praxeic.com/services/?utm_source=marketing_site'],
+header: ['Star The Git Repo', 'https://github.com/praxeic/marketing'],
 credit: { href: 'https://praxeic.com/', text: "Made with Read Your Customers' Minds by Praxeic" },
 youtube: '',sheet: { href: 'https://docs.google.com/spreadsheets/d/1nRQ_4IPkNxO33dSKGJqeDk9XjnJXIv_OgopoSzWfsc0/copy', label: 'Get the Google Sheets tracker:', text: 'Make your own copy' },
 notice: 'Fill in a row after each post to see which places and posts lead to booked calls.'
@@ -1310,7 +1310,7 @@ static MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
 }
 static ICONS = { menu: 'M4 7h16M4 12h16M4 17h10', x: 'M6 6l12 12M18 6 6 18', arrow: 'M5 12h14M13 6l6 6-6 6', copy: 'M8 8h12v12H8zM16 8V4H4v12h4',bulb: 'M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z', warn: 'M12 9v4M12 17h.01M10.3 3.9 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z',prev: 'm15 6-6 6 6 6', next: 'm9 6 6 6-6 6', print: 'M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z', check: 'M5 12l5 5 9-10', down: 'M12 5v14M6 13l6 6 6-6', eye: 'M3 3l18 18M10.6 6.1A9.9 9.9 0 0 1 12 6c5 0 8.5 4 9.5 6a13 13 0 0 1-2.7 3.4M6.5 7.6A13 13 0 0 0 2.5 12c1 2 4.5 6 9.5 6a9.7 9.7 0 0 0 4.5-1.1', lock: 'M7 10.5h10a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-5.5a2 2 0 0 1 2-2zM8 10.5V8a4 4 0 0 1 8 0v2.5', open: 'M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5' };static copy(target) { return `<button class="px-btn sm" data-copy="${target}">${Html.icon('copy')}Copy</button>`; }
 static obj(v) { return Boolean(v) && typeof v === 'object'; }
-static EXT = ' target="_blank" rel="noopener"';static hd(title, sub, side, id) { return `<div class="px-sec-hd"><div><h2 class="px-h2"${id ? ` id="${id}"` : ''}>${title}</h2>${sub ? `<p>${sub}</p>` : ''}</div>${side || ''}</div>`; }
+static EXT = ' target="_blank" rel="noopener noreferrer"';static hd(title, sub, side, id) { return `<div class="px-sec-hd"><div><h2 class="px-h2"${id ? ` id="${id}"` : ''}>${title}</h2>${sub ? `<p>${sub}</p>` : ''}</div>${side || ''}</div>`; }
 static arr(v) { return Array.isArray(v) ? v : []; }
 static icon(name) {return `<svg class="px-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${Html.ICONS[name]}"/></svg>`;
 }
@@ -1481,7 +1481,7 @@ planLine() { return this.plan.has() ? `${this.plan.count()} of ${this.plan.steps
 header(id) {const cur = this.navArea(id), page = this.meta(id), [text, href] = SITE_LINKS.header, p = this.plan.pct();const top = AREAS.map((a) => this.areaLink(a, cur, `${a.id === 'plan' ? `<i class="${p === 100 ? 'd' : 'p'}" data-plan-pip style="--p:${p}%"></i>` : ''}${Html.esc(a.title)}`)).join('');
 return `<header class="px-hd"><div class="px-hd-in"><a class="px-wm" href="index.html" aria-label="Home">praxe<span class="px-i">ı</span>c</a>
 <button class="px-mb" aria-expanded="false" aria-controls="px-sb">${Html.icon('menu')}<b>${Html.esc(cur.title)}</b><span>${page && id !== 'overview' ? Html.esc(page.title) : 'Home'}</span></button>
-<nav class="px-top" aria-label="Areas">${top}</nav><span class="px-sp"></span><a class="px-sup" href="${href}"${Html.EXT}>${text}</a></div></header>`;
+<nav class="px-top" aria-label="Areas">${top}</nav><span class="px-sp"></span><a class="px-sup" href="${Html.esc(href)}"${Html.EXT}>${Html.esc(text)}</a></div></header>`;
 }
 state(p, plan) { return p.placeholder ? 'soon' : (plan ? 'plan' : (this.read.has(p.id) ? 'done' : 'todo')); }
 sidebar(id) {const area = this.areaOf(id);const chips = `<div class="px-areas"><div class="px-areas-hd"><span class="px-eyebrow">Areas</span><button class="px-x" data-nav-close aria-label="Close menu">${Html.icon('x')}</button></div>
@@ -1660,7 +1660,8 @@ static month(m) { return `${Html.MONTHS[+m.slice(5, 7) - 1] || ''} ${m.slice(0, 
 class SocialRenderer {static TOOLS = {'sm-calendar': `<div class="px-seg" data-cal-view role="group" aria-label="View"><button data-v="month" aria-pressed="true">Month</button><button data-v="week">Week</button></div><button class="px-btn sm" data-print>${Html.icon('print')}Print</button>`,
 'sm-tracker': `<a class="px-btn sm" href="social-calendar.html">Calendar</a><button class="px-btn sm" data-print>${Html.icon('print')}Print worksheet</button>`
 };constructor(r) { this.r = r; this.store = r.store; this.text = r.text; }
-render(pageId, data) {if (pageId === 'sm-places') return this.places(data.places, pageId);if (SOCIAL.kinds[pageId]) return this.posts(data.posts, pageId);if (pageId === 'sm-calendar') return new CalendarView(this, data, Day.at(data)).render();if (pageId === 'sm-tracker') return new TrackerView(this, data, Day.at(data)).render();return '';}
+render(pageId, data) {if (pageId === 'sm-places') return this.places(data.places, pageId);if (SOCIAL.kinds[pageId]) return `${this.posts(data.posts, pageId)}${this.authorSections(pageId)}`;
+if (pageId === 'sm-calendar') return new CalendarView(this, data, Day.at(data)).render();if (pageId === 'sm-tracker') return new TrackerView(this, data, Day.at(data)).render();return '';}
 list(v) { return Array.isArray(v) ? v.filter((x) => Html.obj(x)) : []; }
 notice() {return `<aside class="sc-note tracker-notice"><span>${Html.esc(SITE_LINKS.notice)} <a href="${SITE_LINKS.offer.href}"${Html.EXT}>${Html.esc(SITE_LINKS.offer.text)} →</a></span><span class="tracker-sheet">${Html.esc(SITE_LINKS.sheet.label)} <a href="${SITE_LINKS.sheet.href}"${Html.EXT}>${Html.esc(SITE_LINKS.sheet.text)}</a></span></aside>`;
 }
@@ -1675,6 +1676,29 @@ posts(posts, pageId) {const cards = this.list(posts).map((p) => {const id = Html
 return `<article class="px-panel sp-post" id="${id}"><div class="sp-hd"><h3><code>${id}</code>${Html.esc(p.title || '')}</h3><span class="px-tag plain">${Html.esc(SOCIAL.labels[p.kind] || p.kind || '')}</span>${Html.badge(p.flag)}${Html.copy(`#t-${id}`)}</div>
 ${meta ? `<p class="sp-meta">${meta}</p>` : ''}<div class="sp-txt" id="t-${id}">${String(p.text || '').split('\n').map((l) => (l.trim() ? `<p>${this.text.inline(l)}</p>` : '')).join('')}</div>${this.r.quotes.sources(p.quoteRefs, pageId)}</article>`;
 }).join('');return cards ? `<section class="px-sec"><div class="px-sec-hd"><h2 class="px-h2">${pageId === 'sm-scripts' ? 'The scripts' : 'The posts'}</h2></div>${cards}</section>` : '';
+}
+authorSections(pageId) {if (pageId === 'sm-group-posts' || pageId === 'sm-profile-posts') return this.postTemplateSection(pageId);return pageId === 'sm-scripts' ? this.spinGuide() : '';}
+postTemplateSection(pageId) {const group = pageId === 'sm-group-posts';const templates = group ? [
+{id: 'tpl-booster', format: 'Booster',reminder: 'No pitch or links inside groups; no offers. Booster today → Value tomorrow.',text: 'True or false: [common belief about getting the result] is the best way to [goal]?\nPhoto cue: [a relevant, non-promotional detail or scene].'
+},{id: 'tpl-value', format: 'Value',reminder: 'Use the customer’s words, share one useful step, and keep it link- and offer-free. Booster today → Value tomorrow.',text: 'You said, “[customer’s words about the myth or pain].”\nTry this one useful step: [specific action or short checklist].\nWhat have you tried so far?'
+}
+] : [
+{id: 'tpl-solution', format: 'Solution',reminder: 'Open with work, result, or offer — never pain; no booking links.',text: 'I’m working on [specific work or mechanism] by [how you do it].\nUnlike [common approach], I [what makes this approach different].\nPhoto cue: [show the work, tool, or useful detail].'
+},{id: 'tpl-results', format: 'Results',reminder: 'Open with work, result, or offer — never pain; no booking links.',text: '[Permission-safe customer description] reached [real outcome or milestone].\nWhat changed: [specific action or mechanism] led to [verifiable result].\nIt’s a good reminder that [soft, reflective takeaway].'
+},{id: 'tpl-offer', format: 'Offer',reminder: 'Open with work, result, or offer — never pain; no booking links. Lead with the offer or open spots; end with Comment [WORD] or message me.',text: '[Offer name] has [number] spots open for [time period].\nIt’s for [who it is for] and helps you [key promise]. [State only a real guarantee, if offered.]\nComment [WORD] or message me and I’ll send the details.'
+}
+];const cards = templates.map((template) => `<article class="px-panel sp-post"><div class="sp-hd"><h3>${template.format}</h3><span class="px-tag plain">${template.format}</span>${Html.copy(`#${template.id}`)}</div>
+<p class="sp-meta"><span><b>Rule</b> ${Html.esc(template.reminder)}</span></p><div class="sp-txt" id="${template.id}">${template.text.split('\n').map((line) => `<p>${Html.esc(line)}</p>`).join('')}</div></article>`).join('');
+return `<section class="px-sec">${Html.hd('Write your own', 'Post format templates')}${cards}</section>`;
+}
+spinGuide() {const stages = [
+['Situation', 'Understand what they do now before suggesting a change.', 'Listen for their current process, goals, and constraints.', 'What are you using today for [task]?'],['Pain / Problem', 'Let them name a difficulty in their own words; don’t insert one for them.', 'Listen for friction, gaps, or something they wish worked better.', 'What part of [current approach] is hardest?'],['Implication', 'Explore why the difficulty matters, one gentle question at a time.', 'Listen for effects on time, cost, confidence, or the result they want.', 'When [problem] happens, what does it make harder?'],['Need-payoff', 'Help them describe what a useful improvement would mean to them.', 'Listen for the change they value and how they would notice it.', 'If [change] worked, what would that make possible?'],['Close (hand-booked call)', 'Invite a specific phone call after they have described a useful change; book it yourself, never with a link.', 'Listen for whether they are ready and which day and time they agree to; accept a no or not-now.', 'Would [day] at [clock time] work for a [duration]-minute phone call about [their goal]?']
+];const stageCards = stages.map((stage, index) => `<article class="px-panel sp-post"><div class="sp-hd"><h3>${stage[0]}</h3><span class="px-tag plain">${index === stages.length - 1 ? 'Hand-booked close' : 'SPIN stage'}</span></div><div class="sp-txt"><p><b>What it does:</b> ${stage[1]}</p><p><b>Listen for:</b> ${stage[2]}</p><p><b>Example question:</b> ${stage[3]}</p></div></article>`).join('');
+const script = [
+'Situation: What are you doing now to [goal]?','Or: What does [current approach] look like today?','(wait for their reply)','','Pain: What part of [current approach] is hardest?','Or: Where does it get stuck?','(wait for their reply)','','Implication: When [problem] happens, what does it make harder?','Or: If it stays this way, what becomes harder?','(wait for their reply)','','Need: If [change] worked, what would that make possible?','Or: What would improve first?','(wait for their reply)','','Close: Would [day] at [clock time] work for a [duration]-minute phone call about [their goal]? I’ll add it to my calendar.'
+].join('\n');return `<section class="px-sec" aria-labelledby="spin-method"><div class="px-sec-hd"><div><h2 class="px-h2" id="spin-method">Learn the SPIN method</h2><p>SPIN leads to calls by helping the other person describe a problem, why it matters, and the change they want—not by pitching. When a call makes sense, invite them to one concrete day and time and book it yourself; no booking link.</p></div></div>
+<div class="px-panel sp-post"><div class="sp-hd"><h3>Keep the conversation human</h3><span class="px-tag plain">DM rules</span></div><div class="sp-txt"><p>Send one short question per message, then wait for their reply. If you offer an “Or” line, use it instead of the first question—never ask both.</p><p>Mirror their exact words before moving to the next letter.</p><p>Stay curious; this is a conversation, not an interrogation.</p><p>Never drop a booking link. If it fits, agree a day and clock time and add the call to your own calendar.</p></div></div>
+${stageCards}<article class="px-panel sp-post"><div class="sp-hd"><h3>SPIN DM skeleton</h3><span class="px-tag plain">Copyable template</span>${Html.copy('#tpl-spin')}</div><p class="sp-meta"><span><b>Use</b> Ask one question, wait, then mirror their words before the next stage. The close is hand-booked; never send a booking link.</span></p><div class="sp-txt" id="tpl-spin">${script.split('\n').map((line) => line ? `<p>${Html.esc(line)}</p>` : '<p><br></p>').join('')}</div></article></section>`;
 }
 entry(ref) {const [pageId, id] = String(ref || '').trim().split(/\s+/), meta = this.store.pageMeta(pageId);const post = this.list((this.store.getPage(pageId) || {}).posts).find((p) => p.id === id) || {};return { id: id || String(ref || ''), file: meta ? `${meta.file}#${id}` : '', grp: pageId === 'sm-group-posts', title: post.title || '', kind: SOCIAL.labels[post.kind] || post.kind || '' };
 }
