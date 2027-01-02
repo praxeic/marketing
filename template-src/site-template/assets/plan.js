@@ -165,8 +165,9 @@ ${pr.length ? `<ol>${pr.slice(0, 3).map((p, i) => `<li><i>0${i + 1}</i>${T.esc(p
     phases() { return [...new Set(this.plan.steps.map((s) => s.ph))]; }
     library() {
       return T.a(this.c.kit.AREAS).filter((a) => a.id !== 'plan').map((a) => {
-        const real = T.a(a.pages).map((id) => this.meta(id)).filter((m) => m && !m.placeholder), soon = !real.length;
-        return `<a class="${soon ? 'soon' : ''}" href="${soon ? this.href(T.a(a.pages)[0]) : real[0].file}"><b>${T.esc(a.title)}<small class="px-n">${soon ? 'Later' : real.length + (real.length > 1 ? ' pages' : ' page')}</small></b><p>${T.esc(HomeView.LIB[a.id] || 'The special research you asked for.')}</p></a>`;
+        const real = a.soon ? [] : T.a(a.pages).map((id) => this.meta(id)).filter((m) => m && !m.placeholder && m.id !== 'overview'), soon = !!a.soon || !real.length;
+        const link = soon ? '<a class="soon" aria-disabled="true" title="Coming later">' : `<a href="${real[0].file}">`;
+        return `${link}<b>${T.esc(a.title)}<small class="px-n">${soon ? 'Later' : real.length + (real.length > 1 ? ' pages' : ' page')}</small></b><p>${T.esc(HomeView.LIB[a.id] || 'The special research you asked for.')}</p></a>`;
       }).join('');
     }
     footer() {
