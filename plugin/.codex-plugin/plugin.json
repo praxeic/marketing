@@ -23,13 +23,13 @@
   "interface": {
     "displayName": "Read Your Customers' Minds",
     "shortDescription": "Know exactly what to say",
-    "longDescription": "Run one complete first pass from `/marketing`: build the Empathy Map (14 Buyer's Journey pages, Customer Avatar, and eight Competitor pages) when no saved map exists, then continue into Marketing messaging, the Website plan and full `wb-sales` wireframe, Social media plan, Plan/Report, and evidence-only Website and Social audits. The audits use only owner-provided page text, screenshots, and answers; they never visit sites or social profiles. `/marketing-research`, `/website-audit`, `/social-audit`, `/marketing-copy`, and `/practice*` remain available for focused reruns. All work stays local.",
+    "longDescription": "Run one complete first pass from `/marketing`: build the Empathy Map (14 Buyer's Journey pages, Customer Avatar, and eight Competitor pages) when no saved map exists, then continue into Marketing messaging, the Website plan and full sales page wireframe, Social media plan, Plan/Report, and evidence-only Website and Social audits. The audits use only owner-provided page text, screenshots, and answers; they never visit sites or social profiles. `/marketing-research`, `/website-audit`, `/social-audit`, `/marketing-copy`, and `/practice*` remain available for focused reruns. All work stays local.",
     "developerName": "Praxeic",
     "category": "Productivity",
     "capabilities": [
       "Build an Empathy Map and Competitive Analysis from verified public quotes",
       "Create research-grounded Marketing messaging",
-      "Build Website pages and a full SalesWireframe in `wb-sales`",
+      "Build Website pages and a full sales page wireframe in Website build-out",
       "Audit a website only from owner-provided text, screenshots, and answers",
       "Audit the owner's social activity only from screenshots and answers",
       "Create a Social media plan and Plan/Report",

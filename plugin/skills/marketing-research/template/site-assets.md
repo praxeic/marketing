@@ -79,11 +79,12 @@ File: assets/plan.css
 .hp-px dt{font-size:14.5px;font-weight:650}
 .hp-px dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
 .hp-lib{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:6px}
-.hp-lib a{display:block;padding:14px 16px;border-radius:var(--r);text-decoration:none}
+.px-wrap .hp-lib a{display:block;padding:14px 16px;border-radius:var(--r);text-decoration:none}
 .hp-lib b{display:flex;justify-content:space-between;align-items:baseline;font:800 15.5px/1.2 var(--display);letter-spacing:-.02em}
 .hp-lib b small{font:600 12px var(--font);color:var(--faint);letter-spacing:0}
 .hp-lib p{margin:4px 0 0;font-size:13.5px;color:var(--muted)}
 .hp-lib a.soon b,.hp-lib a.soon p{color:var(--faint)}
+.hp-lib a.soon{cursor:default}
 .hp-foot{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:44px;padding-top:22px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
 .hp-foot b{display:block;margin-bottom:4px;color:var(--ink);font-weight:650}
 .hp-foot a{color:var(--ink);font-weight:600}
@@ -534,7 +535,8 @@ ${pr.length ? `<ol>${pr.slice(0, 3).map((p, i) => `<li><i>0${i + 1}</i>${T.esc(p
 planCard() {const p = this.plan, ph = this.phases();return `<article class="px-panel hp-st"><span class="hp-num">3</span><h3>Work your implementation plan</h3><p>${p.has() ? `${p.steps.length} steps in ${T.num(ph.length)} ${ph.length > 1 ? 'phases' : 'phase'}, each linked to the post, script or page you need. Tick them off as you go.` : 'Phased steps you tick off, each linked to the page it uses. Run <code>/marketing</code> to build it.'}</p>${p.has() ? `<ol data-h="ph2"></ol><a class="px-btn sm" href="${this.href('implementation-plan')}">Open the plan</a>` : ''}</article>`;
 }
 phases() { return [...new Set(this.plan.steps.map((s) => s.ph))]; }
-library() {return T.a(this.c.kit.AREAS).filter((a) => a.id !== 'plan').map((a) => {const real = T.a(a.pages).map((id) => this.meta(id)).filter((m) => m && !m.placeholder), soon = !real.length;return `<a class="${soon ? 'soon' : ''}" href="${soon ? this.href(T.a(a.pages)[0]) : real[0].file}"><b>${T.esc(a.title)}<small class="px-n">${soon ? 'Later' : real.length + (real.length > 1 ? ' pages' : ' page')}</small></b><p>${T.esc(HomeView.LIB[a.id] || 'The special research you asked for.')}</p></a>`;
+library() {return T.a(this.c.kit.AREAS).filter((a) => a.id !== 'plan').map((a) => {const real = a.soon ? [] : T.a(a.pages).map((id) => this.meta(id)).filter((m) => m && !m.placeholder && m.id !== 'overview'), soon = !!a.soon || !real.length;const link = soon ? '<a class="soon" aria-disabled="true" title="Coming later">' : `<a href="${T.esc(real[0].file)}">`;
+return `${link}<b>${T.esc(a.title)}<small class="px-n">${soon ? 'Later' : real.length + (real.length > 1 ? ' pages' : ' page')}</small></b><p>${T.esc(HomeView.LIB[a.id] || 'The special research you asked for.')}</p></a>`;
 }).join('');}
 footer() {const o = this.store.overviewData || {}, n = this.stats().all, facts = [this.biz('name'), this.biz('ownerName'), [this.biz('offerName'), this.biz('offerPrice')].filter(Boolean).join(', ')].filter(Boolean).map(T.esc).join(' · ');return `<footer class="hp-foot"><div><b>How this was made</b>Researched${o.created ? ' on ' + T.f(o.created, { month: 'short', day: 'numeric', year: 'numeric' }) : ''} from public pages only.${n ? ` Every one of the ${n} quotes links to the page it came from.` : ''}</div><div><b>Check your details</b>${facts}. Check them before you publish anything. <a href="${this.href('business')}">Check business details</a></div></footer>`;
 }
@@ -950,9 +952,9 @@ a.px-card{text-decoration:none}
 .wb-bar{display:flex;gap:6px;padding:10px 14px;background:var(--sunk)}
 .wb-bar i{width:10px;height:10px;border-radius:9px;background:var(--line)}
 .wb-bar span{flex:1;margin-left:10px;padding:2px 12px;border-radius:999px;background:var(--paper);font:12px var(--mono);color:var(--muted)}
-.wb-nav{display:flex;flex-wrap:wrap;gap:8px 16px;padding:14px 24px;border-bottom:1px solid var(--line)}
-.wb-nav span{display:flex;flex-wrap:wrap;gap:14px;flex:1;font-size:13px;color:var(--muted)}
-.wb-nav i{font-style:normal}
+.wb-nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:14px 24px;border-bottom:1px solid var(--line)}
+.wb-nav span{display:flex;flex-wrap:wrap;gap:6px 14px;flex:1 1 260px;min-width:0;font-size:13px;color:var(--muted)}
+.wb-nav i{font-style:normal;white-space:nowrap;overflow-wrap:normal}
 .wb-nav .on{color:var(--ink);text-decoration:underline}
 .wb-nav a{font-weight:700}
 .wb-s{padding:26px 28px;border-bottom:1px dashed var(--line)}
@@ -965,7 +967,7 @@ a.px-card{text-decoration:none}
 .wb-in i{min-height:36px;margin:4px 0 10px}
 .wb-sf-page{max-width:760px;min-width:0;margin:auto;overflow-wrap:anywhere}
 .wb-sf-page > .wb-ph{margin:12px 26px}
-.wb-nav>*,.wb-bar span{min-width:0;overflow-wrap:anywhere}
+.wb-nav b,.wb-nav a,.wb-bar span{min-width:0;overflow-wrap:anywhere}
 .wb-sf-beat{min-width:0;padding:26px;color:var(--ink);font:16px/1.6 var(--font);border-bottom:1px dashed var(--line)}
 .wb-sf-beat h1{margin:0 0 14px;font:700 clamp(26px,4vw,38px)/1.15 var(--display);letter-spacing:-.03em}
 .wb-sf-beat h2{margin:0 0 12px;font:700 clamp(20px,3vw,26px)/1.25 var(--display)}
@@ -991,7 +993,8 @@ a.px-card{text-decoration:none}
 .wb-sf-field input,.wb-sf-field textarea{width:100%;max-width:100%;min-width:0;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font:400 15px/1.4 var(--font)}
 .wb-sf-contact a{overflow-wrap:anywhere}
 .wb-sf-faq-item{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
-@media(max-width:640px){.wb-nav{gap:8px 10px;padding:12px 15px}
+@media(max-width:640px){.wb-nav{justify-content:space-between;gap:8px 12px;padding:12px 15px}
+.wb-nav span{flex:1 0 100%;order:3;gap:6px 12px}
 .wb-sf-beat{padding:20px 15px;font-size:15px}
 .wb-sf-page > .wb-ph{margin:12px 15px}
 .wb-sf-stack th,.wb-sf-stack td{padding:8px 5px;font-size:12px}

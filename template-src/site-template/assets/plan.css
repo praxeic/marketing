@@ -70,11 +70,11 @@
 .hp-px dt{font-size:14.5px;font-weight:650}
 .hp-px dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
 .hp-lib{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:6px}
-.hp-lib a{display:block;padding:14px 16px;border-radius:var(--r);text-decoration:none}
+.px-wrap .hp-lib a{display:block;padding:14px 16px;border-radius:var(--r);text-decoration:none}
 .hp-lib b{display:flex;justify-content:space-between;align-items:baseline;font:800 15.5px/1.2 var(--display);letter-spacing:-.02em}
 .hp-lib b small{font:600 12px var(--font);color:var(--faint);letter-spacing:0}
 .hp-lib p{margin:4px 0 0;font-size:13.5px;color:var(--muted)}
-.hp-lib a.soon b,.hp-lib a.soon p{color:var(--faint)}
+.hp-lib a.soon b,.hp-lib a.soon p{color:var(--faint)}.hp-lib a.soon{cursor:default}
 .hp-foot{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:44px;padding-top:22px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
 .hp-foot b{display:block;margin-bottom:4px;color:var(--ink);font-weight:650}
 .hp-foot a{color:var(--ink);font-weight:600}
