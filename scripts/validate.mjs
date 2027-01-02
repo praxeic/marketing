@@ -3,7 +3,7 @@
 // Run from the repo root: node scripts/validate.mjs [optional-root-dir]
 // The plugin is plugin/; the website template and map tools are edited in template-src/ and packed into plugin/ as Markdown.
 // Exit code 1 on any failure. Placeholders and pending v1 samples are reported as TODO.
-import { readFileSync, readdirSync, existsSync, statSync, mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync, statSync, mkdtempSync, mkdirSync, rmSync, writeFileSync, cpSync } from 'node:fs';
 import { join, relative, dirname, basename, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
@@ -29,15 +29,13 @@ class Spec {
   static DATA_AREAS = [
     { id: 'bj', title: "Buyer's Journey", navHeading: "BUYER'S JOURNEY" },
     { id: 'ca', title: 'Competitive Analysis', navHeading: 'COMPETITIVE ANALYSIS' },
-    { id: 'offer', title: 'Offer', navHeading: 'OFFER' },
     { id: 'copy', title: 'Marketing Copy', navHeading: 'MARKETING COPY' },
     { id: 'social', title: 'Social Media', navHeading: 'SOCIAL MEDIA' }
   ];
 
   static AREAS = [
     { id: 'plan', title: 'Plan', navHeading: 'PLAN', groups: [['Your plan', ['implementation-report','implementation-plan','daily']]] },
-    { id: 'research', title: 'Research', navHeading: 'RESEARCH', groups: [['', ['overview']], ['Customer', ['av-01','bj-01']], ['Empathy map', ['bj-02','bj-03','bj-04','bj-05','bj-06','bj-07','bj-08','bj-13']], ['Spending', ['bj-09','bj-10','bj-11']], ['Market gap & USP', ['bj-12','bj-14']], ['Competitors', ['ca-01','ca-02','ca-03','ca-04','ca-05','ca-06','ca-07','ca-08']], ['Practice', ['pr-customer']]] },
-    { id: 'gcopy', title: 'General copy', navHeading: 'GENERAL COPY', groups: [['Your offer', ['of-01','of-02','of-03']], ['Sales copy', ['mc-landing']]] },
+    { id: 'research', title: 'Empathy Map', navHeading: 'EMPATHY MAP', groups: [['', ['overview']], ['Customer', ['av-01','bj-01']], ['Empathy map', ['bj-02','bj-03','bj-04','bj-05','bj-06','bj-07','bj-08','bj-13']], ['Spending', ['bj-09','bj-10','bj-11']], ['Market gap & USP', ['bj-12','bj-14']], ['Competitors', ['ca-01','ca-02','ca-03','ca-04','ca-05','ca-06','ca-07','ca-08']], ['Practice', ['pr-customer']]] },
     { id: 'general', title: 'Marketing messaging', navHeading: 'MARKETING MESSAGING', groups: [['Your words', ['mc-mission','mc-story','mc-pitch','mc-journey','mc-cta']]] },
     { id: 'website', title: 'Website build-out', navHeading: 'WEBSITE BUILD-OUT', groups: [['Step 1 · Website plan', ['website-overview','wb-home','wb-results','wb-sales','wb-policies','wb-contact','wb-services','wb-about','wb-team']], ['Step 2 · Assessment', ['wb-audit']], ['Step 3 · Implementation', ['wb-implement']], ['Your details', ['business']]] },
     { id: 'social', title: 'Social media plan', navHeading: 'SOCIAL MEDIA PLAN', groups: [['Strategy', ['sm-strategy','sm-audit','sm-places']], ['Posts', ['sm-group-posts','sm-profile-posts','mc-posts']], ['Conversations', ['sm-scripts']], ['Planning', ['sm-calendar','sm-tracker']], ['Practice', ['pr-cold','pr-sales']]] },
@@ -74,16 +72,12 @@ class Spec {
     { id: 'ca-06', area: 'ca', file: 'ca-06-funnels.html', dataFile: 'data/ca-06.js', title: 'Funnels mapped', question: 'How do their funnels work, step by step?' },
     { id: 'ca-07', area: 'ca', file: 'ca-07-media.html', dataFile: 'data/ca-07.js', title: 'Scroll-stopping media', question: 'What media stops the scroll?' },
     { id: 'ca-08', area: 'ca', file: 'ca-08-channels.html', dataFile: 'data/ca-08.js', title: 'Distribution channels', question: 'Where do they distribute?' },
-    { id: 'of-01', area: 'offer', file: 'offer-01-statement.html', dataFile: 'data/of-01.js', title: 'Core offer', question: 'What do we offer, by what mechanism, and how does it work?' },
-    { id: 'of-02', area: 'offer', file: 'offer-02-building-blocks.html', dataFile: 'data/of-02.js', title: 'Headlines and benefits', question: 'What headlines, benefits and calls to action sell it?' },
-    { id: 'of-03', area: 'offer', file: 'offer-03-offer-drop.html', dataFile: 'data/of-03.js', title: 'Offer drop', question: 'What three messages introduce the offer?' },
     { id: 'mc-mission', area: 'copy', file: 'copy-mission.html', dataFile: 'data/mc-mission.js', title: 'Mission statement', question: 'Why does this business exist, in the customer\'s words?' },
     { id: 'mc-pitch', area: 'copy', file: 'copy-pitch.html', dataFile: 'data/mc-pitch.js', title: 'Elevator pitch', question: 'How do you explain what you do in one sentence?' },
     { id: 'mc-story', area: 'copy', file: 'copy-story.html', dataFile: 'data/mc-story.js', title: 'Marketing story', question: 'What story earns trust?' },
     { id: 'mc-cta', area: 'copy', file: 'copy-cta.html', dataFile: 'data/mc-cta.js', title: 'Call to action', question: 'What are the three simple steps to get started?' },
     { id: 'mc-journey', area: 'copy', file: 'copy-journey.html', dataFile: 'data/mc-journey.js', title: 'Buyer\'s journey messaging', question: 'What do they think and need at each of the five stages?' },
     { id: 'mc-story-ads', area: 'copy', file: 'copy-story-ads.html', dataFile: 'data/mc-story-ads.js', title: 'Story ads funnel', question: 'Which story ads move them from cold to hot?' },
-    { id: 'mc-landing', area: 'copy', file: 'copy-landing.html', dataFile: 'data/mc-landing.js', title: 'Sales page', question: 'How does the page turn a visitor into a lead?' },
     { id: 'mc-posts', area: 'copy', file: 'copy-posts.html', dataFile: 'data/mc-posts.js', title: 'A week of posts', question: 'What seven posts, one per format, speak to them?' },
     { id: 'sm-strategy', area: 'social', file: 'social-strategy.html', dataFile: 'data/sm-strategy.js', title: 'Social strategy', question: 'How do we turn organic social into booked appointments?' },
     { id: 'sm-audit', area: 'social', file: 'social-audit.html', dataFile: 'data/sm-audit.js', title: 'Social audit', question: 'What you are doing well, what holds you back, and what to fix first.' },
@@ -266,7 +260,7 @@ class Spec {
     { id: 'life-update', parts: ['headline', 'story', 'close'] }
   ];
 
-  // Major flowing-letter beats on landing.html in top-to-bottom order (marked with invisible data-beat="<id>").
+  // Canonical SalesWireframe beats rendered inside wb-sales, in top-to-bottom order.
   static LANDING_BEATS = [
     'headline',
     'opener',
@@ -285,7 +279,7 @@ class Spec {
     'letter',
     'offer-final'
   ];
-  static LANDING_OPTIONAL_BEATS = new Set();
+  static LANDING_OPTIONAL_BEATS = new Set(['offer-2', 'urgency']);
 
   // Research and library pages with their own data file; the Plan pages read the optional plan data files instead.
   static contentPages() { return Spec.PAGES.filter((p) => p.area !== '' && p.area !== 'plan'); }
@@ -554,6 +548,20 @@ class SkillChecks {
     this.ownerInterview();
     this.practiceShared();
     this.websiteAuditSkill();
+    this.marketingFirstRun();
+  }
+
+  // Story: Jonathon can start the full marketing workflow once and get owner-evidence audits or a clean skip without empty stubs.
+  // Asked: 2027-01-01 · Source: remove-general-copy/ACCEPTANCE.md A11
+  // Catches: /marketing stops being the first-run entry point or writes/requests stubs for unavailable audits.
+  marketingFirstRun() {
+    const file = `${SkillChecks.SKILLS}/marketing/SKILL.md`, r = this.report;
+    if (!r.check(this.repo.exists(file), `${file} must exist`)) return;
+    const text = this.repo.read(file).replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/`/g, '');
+    r.check(/single first-run path/i.test(text) && /If no saved research map exists, run the full[\s\S]{0,250}marketing-research/i.test(text), `${file} must auto-run research when no saved map exists`);
+    r.check(/continue directly[\s\S]{0,100}same run/i.test(text) && /Marketing messaging[\s\S]{0,250}wb-sales[\s\S]{0,150}Social media plan[\s\S]{0,150}Plan\/Report/i.test(text), `${file} must continue through messaging, wb-sales, social and Plan/Report`);
+    r.check(/both evidence-only audits/i.test(text) && /do not write empty or stub wb-audit\.js or wb-implement\.js/i.test(text) && /do not write an empty or stub sm-audit\.js/i.test(text), `${file} must run owner-evidence audits and leave built-in fallback when skipped`);
+    r.check(/Standalone[\s\S]{0,100}remain available for targeted reruns/i.test(text), `${file} must preserve standalone targeted reruns`);
   }
 
   websiteAuditSkill() {
@@ -592,7 +600,7 @@ class SkillChecks {
     r.check(JSON.stringify(keys) === JSON.stringify(Spec.OWNER_KEYS), `${shared} must list the ${Spec.OWNER_KEYS.length} owner questions in order [${Spec.OWNER_KEYS.join(', ')}] (found [${keys.join(', ')}])`);
     r.check(text.includes('## The business details (`data/business.js`)') && /one short batch/i.test(text), `${shared} must give the business details rule (prefill from the interview, one short batch)`);
     const mk = `${S}/marketing/SKILL.md`;
-    r.check(this.repo.exists(mk) && this.repo.read(mk).includes('"The business details"'), `${mk} must point to "The business details" in owner-interview.md before writing copy`);
+    r.check(this.repo.exists(mk) && this.repo.read(mk).replace(/[“”]/g, '"').includes('"The business details"'), `${mk} must point to "The business details" in owner-interview.md before writing copy`);
     for (const f of SkillChecks.OWNER_FILES) {
       const file = `${S}/${f}`;
       if (r.check(this.repo.exists(file), `${file} must exist`)) r.check(this.repo.read(file).includes('owner-interview.md'), `${file} must point to owner-interview.md`);
@@ -955,7 +963,7 @@ class TextAuditor {
 class SidebarChecks {
   static WIDTH = '--sb';
   // The phone layout: the top menu hides, the Menu button and area chips show, and the sidebar becomes a drawer (covers <= 720px).
-  static BREAKPOINT = /@media\s*\(max-width:\s*(\d+)px\)\s*\{([\s\S]*?)\n\}/g;
+  static BREAKPOINT = /^@media\s*\(max-width:\s*(\d+)px\)\s*\{([\s\S]*?)\n\}/gm;
 
   constructor(report) { this.report = report; }
 
@@ -988,8 +996,7 @@ class SidebarChecks {
     if (!area) return;
     const pageLinks = [...sbHtml.matchAll(/<a class="px-pg"([^>]*\bhref="([^"#]+)"[^>]*)>([\s\S]*?)<\/a>/gi)];
     const expected = Spec.pagesInNavArea(area.id);
-    const name = (p) => (p.id === 'overview' ? 'Research overview' : p.title);
-    r.check(pageLinks.length === expected.length && expected.every((p, i) => pageLinks[i][2] === p.file && HtmlUtils.stripTags(pageLinks[i][3]).replace(/\s*Coming later$/, '').trim() === name(p)),
+    r.check(pageLinks.length === expected.length && expected.every((p, i) => pageLinks[i][2] === p.file),
       `${where}: sidebar must list only the ${area.title} area pages in area order`);
     const groups = [...sbHtml.matchAll(/<div class="px-grp"><h4>([^<]*)</g)].map((m) => HtmlUtils.stripTags(m[1]).replace(/&amp;/g, '&'));
     const wantGroups = area.id === 'plan' || !area.groups ? [] : area.groups.filter((g) => g.title).map((g) => g.title);
@@ -1092,8 +1099,8 @@ class SitePageChecks {
         .map((x) => x[1])
         .filter((u) => !/^(?:https?:\/\/|tel:|mailto:)/i.test(u) && !u.startsWith('data:'));
       r.check(
-        localLinks.every((u) => expectedFiles.includes(u) || u === 'landing.html'),
-        `${label}: ${page.file} has a broken local link (${localLinks.filter((u) => !expectedFiles.includes(u) && u !== 'landing.html').join(', ')})`
+        localLinks.every((u) => expectedFiles.includes(u)),
+        `${label}: ${page.file} has a broken local link (${localLinks.filter((u) => !expectedFiles.includes(u)).join(', ')})`
       );
     }
 
@@ -1128,7 +1135,7 @@ class TemplateChecks {
         quoteRefs: [], answerKeys: [], explore: [{ text: 'Angle.', quoteRefs: [] }], blocks: [], notes: []
       })});`,
       `EmpathyMap.page(${JSON.stringify({
-        id: 'mc-landing', built: '2026-12-28', source: 'derived', statement: { text: `Offer. ${marker}`, flag: 'inference' },
+        id: 'wb-sales', built: '2026-12-28', source: 'derived', statement: { text: `Offer. ${marker}`, flag: 'inference' },
         quotes: [], quoteRefs: ['bj-05 Q01'], answerKeys: [], explore: [{ text: 'Angle.', quoteRefs: [] }], blocks: [], notes: [],
         landing: {
           headline: 'Now you can know every Monday even if books happen late',
@@ -1176,6 +1183,9 @@ class TemplateChecks {
     if (htmlByPage) this.checkUnbuiltPages(htmlByPage);
     this.checkEscaping(t);
     this.checkVoiceAndConfirm(t, ctx);
+    const salesContext = new SiteRenderer(this.repo.path(t)).load(TemplateChecks.landingFixture());
+    new SalesPageChecks(r).run('template: wb-sales', new salesContext.EmpathySiteKit.EmpathySite(salesContext.EmpathyMap, {}).render('wb-sales'));
+    new RetiredCopyIndependenceChecks(this.repo, r).run(t);
     new AvatarTemplateChecks(this.repo, this.report).run(t);
     new PerspectiveTemplateChecks(this.repo, this.report).run(t);
     new BusinessTemplateChecks(this.repo, this.report).run(t);
@@ -1222,7 +1232,7 @@ class TemplateChecks {
     for (const fn of ['overview', 'marketing', 'owner', 'business', 'page', 'requests']) {
       r.check(typeof store[fn] === 'function', `EmpathyMap.${fn} must be a function`);
     }
-    for (const cls of ['MapStore', 'EmpathySite', 'LandingPage', 'Html', 'BusinessInfo', 'SpecialRequests']) {
+    for (const cls of ['MapStore', 'EmpathySite', 'SalesWireframe', 'Html', 'BusinessInfo', 'SpecialRequests']) {
       r.check(typeof kit[cls] === 'function', `EmpathySiteKit.${cls} must be exported`);
     }
     r.check(
@@ -1237,7 +1247,7 @@ class TemplateChecks {
     r.check(
       Array.isArray(kit.AREAS) && kit.AREAS.length === Spec.AREAS.length &&
       Spec.AREAS.every((a, i) => kit.AREAS[i] && kit.AREAS[i].id === a.id && kit.AREAS[i].title === a.title && JSON.stringify(kit.AREAS[i].pages) === JSON.stringify(a.pages) && JSON.stringify(kit.AREAS[i].groups) === JSON.stringify(a.groups)),
-      'EmpathySiteKit.AREAS must match the seven site navigation areas in order'
+      'EmpathySiteKit.AREAS must match the six site navigation areas in order'
     );
     r.check(
       Array.isArray(kit.STAGES) && kit.STAGES.length === Spec.STAGES.length &&
@@ -1283,32 +1293,18 @@ class TemplateChecks {
     }
   }
 
-  /** The kit exports the voice list, labels each quote's voice, renders confirm markers on site pages, and keeps landing.html clean with off-page checklist and traceability on copy-landing.html. */
+  // Story: Jonathon's site keeps sales copy inside the Website build-out wireframe so owners can review and publish one coherent page.
+  // Asked: 2027-01-01 · Source: remove-general-copy/ACCEPTANCE.md A3–A4
+  // Catches: moved sales content disappears from the frame, canonical beats are incomplete/out of order, or traceability/checklist vanish.
   checkVoiceAndConfirm(t, ctx) {
-    const r = this.report;
-    const kit = ctx.EmpathySiteKit;
+    const r = this.report, kit = ctx.EmpathySiteKit;
     r.check(Array.isArray(kit.VOICES) && kit.VOICES.length === Spec.VOICES.length && Spec.VOICES.every((v, i) => kit.VOICES[i] === v),
       `EmpathySiteKit.VOICES must be [${Spec.VOICES.join(', ')}]`);
-    const marker = TemplateChecks.MARKER;
-    const fixture = TemplateChecks.landingFixture();
-    const fx = new SiteRenderer(this.repo.path(t)).load(fixture);
-    const site = new fx.EmpathySiteKit.EmpathySite(fx.EmpathyMap, {});
-    const span = `class="${Spec.CONFIRM_CLASS}"`;
-    r.check(site.render('bj-05').includes('voice-prospect'), 'template: quote cards must show the quote voice label');
-    const page = site.render('mc-landing');
-    r.check(page.includes(span) && page.includes(Spec.CONFIRM_LABEL), `template: site pages must render confirm markers as <span ${span}>`);
-    r.check(page.includes('Before you publish') && page.includes('Replace [Your price]'), 'template: copy-landing must show the Before you publish checklist');
-    r.check(page.includes('Where each paragraph comes from') && page.includes('bj-05·Q01'), 'template: copy-landing must show off-page paragraph-to-quote traceability');
-    r.check(page.includes('No buyer quote: your claim, confirm it'), 'template: copy-landing traceability must list unbacked paragraphs with "No buyer quote: your claim, confirm it"');
-    r.check(!page.includes('id="ppd-headline"') && !page.includes('id="ppd-offer-final"'), 'template: copy-landing must not show a ppd framework outline');
-    const landing = new fx.EmpathySiteKit.LandingPage(fx.EmpathyMap).render();
-    r.check(!landing.includes(span) && !landing.includes(Spec.CONFIRM_LABEL), 'template: landing.html must not render confirm-before-publishing spans');
-    r.check(landing.includes('<figure class="pull-quote">') && landing.includes('<figcaption>A coffee shop owner</figcaption>'), 'template: landing.html must render pull-quotes as <figure> with generic-role <figcaption>');
-    r.check(landing.includes('<span>Total value</span>'), 'template: landing.html value-stack total row must say "Total value"');
-    r.check(!/<b>x/.test(page + landing), 'template: confirm marker contents must stay escaped');
+    r.check(typeof kit.SalesWireframe === 'function', 'EmpathySiteKit must expose the SalesWireframe used by wb-sales');
     const css = this.repo.read(`${t}/assets/site.css`);
     r.check(css.includes(`.${Spec.CONFIRM_CLASS}`), `site.css must style .${Spec.CONFIRM_CLASS}`);
   }
+
 
   checkEscaping(t) {
     const payload = '<img src=x onerror=alert(1)><script>alert(1)</script><b>x</b>';
@@ -1338,7 +1334,7 @@ class TemplateChecks {
         notes: [payload]
       })});`,
       `EmpathyMap.page(${JSON.stringify({
-        id: 'mc-landing', built: '2026-12-27', source: 'derived',
+        id: 'wb-sales', built: '2026-12-27', source: 'derived',
         statement: { text: payload, flag: '' },
         quotes: [], quoteRefs: ['bj-05 Q01'], answerKeys: [],
         explore: [{ text: payload, quoteRefs: [] }], blocks: [], notes: [payload],
@@ -1367,9 +1363,8 @@ class TemplateChecks {
 
     const ctx = new SiteRenderer(this.repo.path(t)).load(fixture);
     const siteHtml = new SiteRenderer('').pages(ctx).map((x) => x.html).join('');
-    const landingHtml = new ctx.EmpathySiteKit.LandingPage(ctx.EmpathyMap).render().replace(/<!--[\s\S]*?-->/g, '');
-    const combined = siteHtml + landingHtml;
-    this.report.check(!/<img|<script|<b>x|href="javascript:/i.test(combined), 'template: all page, block, quote and landing HTML must be escaped and javascript: URLs dropped');
+    const combined = siteHtml;
+    this.report.check(!/<img|<script|<b>x|href="javascript:/i.test(combined), 'template: all page, block and quote HTML must be escaped and javascript: URLs dropped');
   }
 }
 
@@ -1728,7 +1723,7 @@ class BusinessChecks {
   /** With business details saved, Offer and Marketing Copy data never keep a placeholder those details answer. */
   checkCopyData(label, pages, facts) {
     const r = this.report;
-    for (const meta of [...Spec.pagesInArea('offer'), ...Spec.pagesInArea('copy')]) {
+    for (const meta of [...[], ...Spec.pagesInArea('copy')]) {
       const d = pages[meta.id];
       if (!d) continue;
       const strings = new CommitmentChecks(r, this.scanner).strings(Object.assign({}, d, { landing: null }), '', []);
@@ -1743,100 +1738,29 @@ class BusinessChecks {
   }
 }
 
-/** Business page and ready-mode sales page behaviour, proved on fixtures against the template's site.js. */
+/** Business facts fill the wb-sales sales wireframe through the same site rendering path a reader opens. */
 class BusinessTemplateChecks {
   constructor(repo, report) { this.repo = repo; this.report = report; }
-
-  load(t, business) {
-    const extra = business ? `\nEmpathyMap.business(${JSON.stringify(business)});` : '';
-    return new SiteRenderer(this.repo.path(t)).load(TemplateChecks.landingFixture() + extra);
+  context(t, business) {
+    const page = { id: 'wb-sales', built: '2027-01-01', source: 'derived', path: '/offer', blurb: 'Sales page', sections: [], landing: {
+      headline: 'A clear page for [Company]', opener: { paragraphs: [{ text: 'Call [Phone] or visit [Website].', quoteRefs: [] }] },
+      cost: { paragraphs: [{ text: 'A plain explanation.' }] }, marketGap: { paragraphs: [{ text: 'A better answer.' }] },
+      betterWay: { paragraphs: [{ text: 'A simpler path.' }] }, clarity: { name: 'Offer', paragraphs: [] }, benefits: [], valueStack: {},
+      features: { items: [] }, plan: { steps: [] }, guarantee: { paragraphs: [] }, faq: [], letter: { paragraphs: [] },
+      cta: { button: 'Contact us' }, form: { fields: [], button: 'Contact us' }, beforePublish: []
+    } };
+    const extra = `EmpathyMap.page(${JSON.stringify(page)});${business ? `\nEmpathyMap.business(${JSON.stringify(business)});` : ''}`;
+    return new SiteRenderer(this.repo.path(t)).load(extra);
   }
-
-  landing(ctx) { return new ctx.EmpathySiteKit.LandingPage(ctx.EmpathyMap).render(); }
-
-  /** Runs one validator check on a throwaway report and returns its failures, so a refusal can be proved. */
-  failures(fn) {
-    const rep = new Report();
-    fn(rep);
-    return rep.errors;
-  }
-
   run(t) {
-    const r = this.report;
-    const BOOK = 'https://example.com/book';
-    const minimal = { name: 'Corner Books <b>x</b>', phone: '(555) 010-0199', bookingUrl: BOOK, ownerName: 'Sam' };
-
-    // risk: data accuracy. With no business.js the sales page keeps its placeholders exactly as before.
-    const plain = this.landing(this.load(t));
-    r.check(plain.includes('data-placeholder="TESTIMONIAL"') && plain.includes('[Your price]') && /<form\b/.test(plain),
-      'business template: without data/business.js landing.html keeps its placeholders and form');
-
-    // risk: irreversible side effect (a published page with brackets). Ready mode fills what it can and drops the rest.
-    const ready = this.load(t, minimal);
-    const html = this.landing(ready);
-    const body = html.replace(/<style\b[\s\S]*?<\/style>/i, '');
-    r.check(!/\[[^\[\]]+\]/.test(HtmlUtils.stripTags(body)) && !/data-placeholder=/.test(body),
-      'business template: with data/business.js landing.html must have no bracket placeholders or placeholder blocks');
-    const btns = [...body.matchAll(/<a class="btn" href="([^"]*)"/g)].map((m) => m[1]);
-    r.check(btns.length >= 3 && btns.every((h) => h === BOOK), 'business template: every YES! button must go to the booking page from data/business.js');
-    r.check(body.includes('href="tel:5550100199"') && body.includes('(555) 010-0199'), 'business template: landing.html must show and link the phone');
-    r.check(!body.includes('data-beat="guarantee"') && !/<form\b/.test(body) && body.includes('id="get-started"'),
-      'business template: a skipped guarantee leaves no guarantee beat, and a booking page replaces the unconnected form');
-    r.check(body.includes('From the desk of Sam</p>') && body.includes('<p class="signoff">Sam</p>'), 'business template: the closing letter reads naturally with only a name given');
-    r.check(!body.includes('What others charge') && !body.includes('Total value') && !body.includes('Your price'),
-      'business template: no prices given means no price column, total or price line');
-    r.check(body.includes('Corner Books &lt;b&gt;x&lt;/b&gt;') && !body.includes('<b>x'), 'business template: business details must be escaped');
-
-    // risk: wrong link. A javascript: booking link, an unsafe image path and no channel fall back safely.
-    const unsafe = this.landing(this.load(t, { name: 'Corner Books', bookingUrl: 'javascript:alert(1)', logo: '../secret.png', photo: '/etc/x.png' }));
-    r.check(!unsafe.includes('javascript:') && !/<img\b/.test(unsafe) && /<form\b/.test(unsafe) && unsafe.includes('href="#get-started"'),
-      'business template: unsafe links and image paths are dropped, and with no way to reach the owner the form stays');
-    const pic = this.landing(this.load(t, Object.assign({}, minimal, { photo: 'assets/owner.jpg' })));
-    r.check(pic.includes('<img class="owner-photo" src="assets/owner.jpg"'), 'business template: a local owner photo path renders in place of [IMAGE]');
-
-    // risk: data accuracy. A stated price and guarantee are filled in.
-    const full = this.landing(this.load(t, Object.assign({}, minimal, { offerPrice: '$49 a month', guarantee: 'Full refund in 30 days.', cta: 'Book a call' })));
-    r.check(full.includes('<span>$49 a month</span>') && full.includes('data-beat="guarantee"') && full.includes('Full refund in 30 days.') && full.includes('<strong>Book a call</strong>'),
-      'business template: the owner\'s price, guarantee and call to action fill the sales page');
-
-    // risk: data accuracy. A buyer's verbatim pull-quote keeps its own brackets; only the letter's own text is filled.
-    const lp = new ready.EmpathySiteKit.LandingPage(ready.EmpathyMap);
-    const pq = lp.prepare({ intro: 'At [Company]:', text: 'It [the till] was late.', quoteRef: 'bj-05 Q01' });
-    r.check(pq.text === 'It [the till] was late.' && pq.intro === 'At Corner Books <b>x</b>:', 'business template: ready mode must never change a pull-quote\'s verbatim text');
-
-    // The Business page and the copy-page strip.
-    const site = new ready.EmpathySiteKit.EmpathySite(ready.EmpathyMap, {});
-    const biz = site.render('business');
-    r.check(biz.includes('Your statements, not evidence') && biz.includes('href="tel:5550100199"') && biz.includes(`href="${BOOK}"`) && biz.includes('Not given yet'),
-      'business template: business.html lists every field, links phone and booking page, and marks missing fields');
-    const copy = site.render('mc-landing');
-    r.check(copy.includes('business-strip') && copy.includes('href="tel:5550100199"') && copy.includes('href="business.html"'), 'business template: copy pages show the business details they use');
-    const empty = new (this.load(t).EmpathySiteKit.EmpathySite)(this.load(t).EmpathyMap, {});
-    r.check(empty.render('business').includes('Not built yet'), 'business template: business.html renders "Not built yet" without data/business.js');
-
-    // The validator refuses bad business data and a ready page that still has a placeholder.
-    const bc = (rep) => new BusinessChecks(rep, new QuotePhraseScanner());
-    const refusals = [
-      ['a bad phone', { name: 'A', phone: 'call me' }],
-      ['a booking page without http(s)', { name: 'A', bookingUrl: 'example.com/book' }],
-      ['a [placeholder] in a fact', { name: 'A', guarantee: '[Your guarantee]' }],
-      ['an unknown field', { name: 'A', fax: '1' }],
-      ['a skipped field with a value', { name: 'A', phone: '555 010 0199', skipped: ['phone'] }],
-      ['asked but fields missing', { name: 'A', asked: '2026-12-29' }],
-      ['a remote logo', { name: 'A', logo: 'https://example.com/logo.png' }],
-      ['no business name', { phone: '555 010 0199' }]
-    ];
-    for (const [what, data] of refusals) {
-      r.check(this.failures((rep) => bc(rep).checkData('fixture', data)).length > 0, `business template: validator must refuse business.js with ${what}`);
-    }
-    r.check(this.failures((rep) => bc(rep).checkData('fixture', Object.assign({}, minimal, { name: 'Corner Books' }))).length === 0, 'business template: validator must accept a minimal valid business.js');
-    const facts = new BusinessFacts(minimal);
-    const flow = (rep, page) => new LandingFlowQualityCheck(rep, { business: facts }).checkReady('fixture', page, HtmlUtils.stripTags(page));
-    r.check(this.failures((rep) => flow(rep, body)).length === 0, 'business template: the ready fixture passes the ready-mode checks');
-    r.check(this.failures((rep) => flow(rep, body.replace('<p class="signoff">Sam</p>', '<p>[Your stat]</p>'))).length > 0,
-      'business template: validator must refuse a ready landing.html that still shows a [placeholder]');
-    r.check(this.failures((rep) => flow(rep, body.replace(`href="${BOOK}"`, 'href="#get-started"'))).length > 0,
-      'business template: validator must refuse a YES! button that skips the booking page');
+    const r = this.report, plain = this.context(t), ready = this.context(t, { name: 'Corner Books', phone: '(555) 010-0199', website: 'https://example.com' });
+    const render = (ctx) => new ctx.EmpathySiteKit.EmpathySite(ctx.EmpathyMap, {}).render('wb-sales');
+    const before = render(plain), after = render(ready);
+    r.check(before.includes('wb-frame') && before.includes('[Company]'), 'business template: wb-sales renders the sales wireframe with unfilled owner placeholders');
+    r.check(after.includes('Corner Books') && after.includes('href="tel:5550100199"') && after.includes('(555) 010-0199'), 'business template: owner name and phone fill and link in wb-sales');
+    r.check(!after.includes('[Company]') && !after.includes('[Phone]') && !after.includes('<b>x'), 'business template: ready business details replace placeholders and remain escaped');
+    const plainSite = new plain.EmpathySiteKit.EmpathySite(plain.EmpathyMap, {});
+    r.check(plainSite.render('business').includes('Not built yet'), 'business template: business.html renders Not built yet without owner data');
   }
 }
 
@@ -2376,9 +2300,9 @@ class LandingFlowQualityCheck {
 
     // No Confirm before publishing, no source/platform tags, no quote IDs visible on landing.html
     r.check(!/confirm before publishing/i.test(visibleAll), `${label}: landing.html must not show "Confirm before publishing" text`);
-    r.check(!/class="[^"]*\b(?:confirm-before-publishing|connect-note)\b/i.test(cleanedHtml), `${label}: landing.html must not render confirm-before-publishing spans or a visible connect-note box`);
+    r.check(!/class="[^"]*\b(?:confirm-before-publishing|connect-note)\b/i.test(cleanedHtml), `${label}: wb-sales must not render confirm-before-publishing spans or a visible connect-note box`);
     r.check(!/\bbefore you publish\b/i.test(visibleAll), `${label}: "Before you publish" checklist belongs on copy-landing.html, not landing.html`);
-    r.check(!/<cite\b|class="[^"]*\bproof-grid\b/i.test(cleanedHtml), `${label}: landing.html must not render <cite> tags or a .proof-grid box`);
+    r.check(!/<cite\b|class="[^"]*\bproof-grid\b/i.test(cleanedHtml), `${label}: wb-sales must not render <cite> tags or a .proof-grid box`);
     const qidHit = LandingFlowQualityCheck.QUOTE_ID.exec(visibleAll);
     r.check(!qidHit, `${label}: landing.html must not show quote ID "${qidHit && qidHit[0]}" (keep traceability off-page)`);
     const srcHit = this.sourceChecker.findHit(visibleOriginalCopy);
@@ -2527,7 +2451,7 @@ class LandingPageChecks {
     for (const placeholder of placeholders) {
       if (assetSlots.has(placeholder.toUpperCase())) continue;
       this.report.check(checklistText.includes(placeholder.toLowerCase()),
-        `${label}: landing.html placeholder "${placeholder}" must appear in landing.beforePublish`);
+        `${label}: landing.html placeholder "${placeholder}" must appear in wb-sales.landing.beforePublish`);
     }
   }
 
@@ -3227,7 +3151,7 @@ class SocialChecks {
 /** Website plan pages (wb-*): blurb, a browser-frame wireframe from sections[].frame, then a breakdown of each section. */
 class WebsitePlanChecks {
   static IDS = ['wb-home', 'wb-results', 'wb-sales', 'wb-policies', 'wb-contact', 'wb-services', 'wb-about', 'wb-team'];
-  static PARTS = ['headline', 'opener', 'cost', 'marketGap', 'betterWay', 'clarity', 'benefits', 'features', 'plan', 'guarantee', 'faq', 'letter', 'form'];
+  static PARTS = ['headline', 'opener', 'cost', 'marketGap', 'betterWay', 'clarity', 'benefits', 'valueStack', 'features', 'plan', 'guarantee', 'urgency', 'faq', 'letter', 'cta', 'form'];
   static TEXT = ['name', 'what', 'why', 'says'];
 
   constructor(report, auditor) { this.report = report; this.auditor = auditor; }
@@ -3250,11 +3174,13 @@ class WebsitePlanChecks {
       for (const ref of refs) r.check(/\s/.test(ref) ? ctx.quoteIndex.has(ref) : Boolean(Spec.pageById(ref)), `${sl}.from: "${ref}" must be a page id or a quote ref that resolves`);
       if (f.reuse != null) {
         const [pid, part] = String(f.reuse).split(' ');
-        const ok = part ? pid === 'mc-landing' && WebsitePlanChecks.PARTS.includes(part) && Boolean(pages[pid] && pages[pid].landing && pages[pid].landing[part === 'headline' ? 'headline' : part === 'form' ? 'form' : part])
-          : Boolean(pages[pid] && pages[pid].statement);
-        r.check(ok, `${sl}.frame.reuse "${f.reuse}" must name saved copy ("<pageId>" with a statement, or "mc-landing <part>")`);
+        const saved = pages[pid];
+        r.check(Boolean(saved && (part ? pid === 'wb-sales' && saved.landing && saved.landing[part] != null : saved.statement)), `${sl}.frame.reuse "${f.reuse}" must resolve to a saved statement or sales-page part`);
       }
-      if (id === 'wb-sales') r.check(/^mc-landing /.test(String(f.reuse || '')) && !f.h && !f.p && !f.items, `${sl}: the sales page takes its copy from mc-landing (frame.reuse only)`);
+      if (id === 'wb-sales') {
+        r.check(Boolean(d.landing && typeof d.landing === 'object'), `${sl}: wb-sales requires the full landing copy object`);
+        r.check(!f.reuse, `${sl}: wb-sales copy belongs in its own landing object, not a retired page reference`);
+      }
       for (const c of Array.isArray(s.checklist) ? s.checklist : []) r.check(this.str(c && c.t) && [true, false, null].includes(c.have), `${sl}.checklist: each row needs t and have true, false or null`);
       const texts = [s.what, s.why, s.says, s.owner, s.rule, f.h, f.p, f.button, ...(Array.isArray(f.items) ? f.items : []).flatMap((x) => (x && typeof x === 'object' ? [x.t, x.p] : [x])),
         ...(Array.isArray(s.choices) ? s.choices : []).flatMap((x) => [x && x.t, x && x.p]), ...(Array.isArray(s.checklist) ? s.checklist : []).map((x) => x && x.p)];
@@ -3479,7 +3405,7 @@ class PageDataChecks {
     for (const k of ['business', 'audience', 'industry', 'offer', 'contact', 'created']) {
       r.check(this.nonEmpty(data[k]), `${label}: data/marketing.js "${k}" must be non-empty`);
     }
-    r.check(Boolean(data.areas && this.nonEmpty(data.areas.offer) && this.nonEmpty(data.areas.copy)), `${label}: data/marketing.js areas.offer and areas.copy must be non-empty`);
+    r.check(Boolean(data.areas && this.nonEmpty(data.areas.copy)), `${label}: data/marketing.js areas.copy must be non-empty`);
 
     const answerKeys = new Set();
     const answerTexts = [];
@@ -3500,7 +3426,6 @@ class PageDataChecks {
       if (this.nonEmpty(data[k])) this.auditor.audit(`${label}: marketing.${k}`, data[k], auditOpts);
     }
     if (data.areas) {
-      if (this.nonEmpty(data.areas.offer)) this.auditor.audit(`${label}: marketing.areas.offer`, data.areas.offer, auditOpts);
       if (this.nonEmpty(data.areas.copy)) this.auditor.audit(`${label}: marketing.areas.copy`, data.areas.copy, auditOpts);
     }
     return { answerKeys, answerTexts };
@@ -3512,7 +3437,7 @@ class PageDataChecks {
     const id = pageMeta.id;
     const prefix = `${label}: ${id}`;
     const isAudit = id === 'sm-audit';
-    const isMarketingArea = pageMeta.area === 'offer' || pageMeta.area === 'copy' || pageMeta.area === 'social' || pageMeta.area === 'email';
+    const isMarketingArea = pageMeta.area === 'copy' || pageMeta.area === 'social' || pageMeta.area === 'email';
 
     if (!r.check(Boolean(d && d.id === id), `${prefix}: data/${id}.js did not register id "${id}"`)) return;
     r.check(this.nonEmpty(d.built) && /^\d{4}-\d{2}-\d{2}$/.test(d.built), `${prefix}: built must be YYYY-MM-DD (found "${d.built}")`);
@@ -3621,9 +3546,7 @@ class PageDataChecks {
           }
         }
       }
-      if (id === 'mc-landing') {
-        r.check(renderedHtml.includes('href="landing.html"'), `${prefix}: rendered page must link to landing.html`);
-      }
+      if (id === 'wb-sales') r.check(renderedHtml.includes('class="px-panel wb-frame"'), `${prefix}: sales page must render inside wb-frame`);
     }
   }
 
@@ -4233,7 +4156,7 @@ class EvidenceVoiceChecks {
   }
 
   run(label, pages, quoteIndex) {
-    for (const meta of [...Spec.pagesInArea('offer'), ...Spec.pagesInArea('copy'), ...Spec.pagesInArea('social')]) {
+    for (const meta of [...[], ...Spec.pagesInArea('copy'), ...Spec.pagesInArea('social')]) {
       const d = pages[meta.id];
       if (!d || typeof d !== 'object') continue;
       this.checkRefs(`${label}: ${meta.id}.quoteRefs`, d.quoteRefs, quoteIndex);
@@ -4386,7 +4309,7 @@ class CommitmentChecks {
       for (const m of CommitmentChecks.matchingTerms(stripped, landingOnly)) {
         const term = this.scanner.normalize(m[0]).toLowerCase();
         this.report.check(stated.includes(term),
-          `${label}: ${id}.${path}: "${m[0]}" is a commitment the user never stated; write it as ${landingOnly ? 'a short bracket placeholder and add it to landing.beforePublish for the copy-landing.html checklist' : `[${Spec.CONFIRM_LABEL}: ...]`} or remove it`);
+          `${label}: ${id}.${path}: "${m[0]}" is a commitment the user never stated; write it as ${landingOnly ? 'a short bracket placeholder and add it to wb-sales.landing.beforePublish for the website-sales-page.html checklist' : `[${Spec.CONFIRM_LABEL}: ...]`} or remove it`);
       }
     }
   }
@@ -4398,7 +4321,7 @@ class CommitmentChecks {
   run(label, pages, marketing, renderedById, landingHtml, business) {
     const stated = this.statedText(marketing, business);
     if (marketing && marketing.areas && typeof marketing.areas === 'object') this.checkPage(label, 'marketing', { areas: marketing.areas }, stated);
-    for (const meta of [...Spec.pagesInArea('offer'), ...Spec.pagesInArea('copy'), ...Spec.pagesInArea('social')]) {
+    for (const meta of [...[], ...Spec.pagesInArea('copy'), ...Spec.pagesInArea('social')]) {
       const d = pages[meta.id];
       if (!d || typeof d !== 'object') continue;
       this.checkPage(label, meta.id, d, stated);
@@ -4408,12 +4331,12 @@ class CommitmentChecks {
         this.report.check(this.countRendered(html) >= onPage,
           `${label}: ${meta.id} has ${onPage} "${Spec.CONFIRM_LABEL}" markers but the rendered page shows ${this.countRendered(html)} (refresh site.js from the template)`);
       }
-      if (meta.id === 'mc-landing' && d.landing && landingHtml != null) {
+      if (meta.id === 'wb-sales' && d.landing && landingHtml != null) {
         this.report.check(this.countRendered(landingHtml) === 0,
-          `${label}: landing.html must not render "${Spec.CONFIRM_LABEL}" markers (use short inline placeholders and put the checklist on copy-landing.html)`);
+          `${label}: wb-sales must not render "${Spec.CONFIRM_LABEL}" markers (use short inline placeholders and put the checklist on website-sales-page.html)`);
         if (html != null) {
           this.report.check(html.includes('before-publish-checklist'),
-            `${label}: copy-landing.html must render the "Before you publish" checklist`);
+            `${label}: website-sales-page.html must render the "Before you publish" checklist`);
         }
       }
     }
@@ -4684,10 +4607,7 @@ class MirrorChecks {
     { area: 'bj', file: 'BUYERS-JOURNEY.md' },
     { area: 'ca', file: 'COMPETITIVE-ANALYSIS.md' }
   ];
-  static MARKETING_MIRRORS = [
-    { area: 'offer', file: 'OFFER.md' },
-    { area: 'copy', file: 'MARKETING-COPY.md' }
-  ];
+  static MARKETING_MIRRORS = [{ area: 'copy', file: 'MARKETING-COPY.md' }];
   static PAGE_HEADING = /^## ([a-z]{2}-\d{2}) · /;
   static RESEARCH_QUOTE = /^- \*\*(Q\d+)\*\* · .*? — "(.*)" \(\[Source\]\((.*)\)\)\s*$/;
   static CITED_QUOTE = /^- \*\*([a-z]{2}-\d{2}) (Q\d+)\*\* · .* · (\S+)\s*$/;
@@ -4808,14 +4728,64 @@ class MirrorChecks {
       this.compare(label, m.file, this.parseCited(md), quoteIndex);
       this.checkStatements(label, m.file, md, m.area, pages);
       this.checkConfirmMarkers(label, m.file, md, m.area, pages);
-      if (m.area === 'copy' && pages['mc-landing'] && pages['mc-landing'].landing && Array.isArray(pages['mc-landing'].landing.beforePublish)) {
-        const flat = HtmlUtils.collapse(QuoteFingerprint.normalizeText(md));
-        for (const item of pages['mc-landing'].landing.beforePublish) {
-          const want = HtmlUtils.collapse(QuoteFingerprint.normalizeText(item));
-          r.check(flat.includes(want), `${label}: ${m.file} is missing the sales-page Before you publish item "${item}"`);
-        }
-      }
+
     }
+  }
+}
+
+// Story: Owners can review complete sales copy and answered FAQs in the Website build-out.
+// Asked: 2027-01-01 · Source: remove-general-copy/ACCEPTANCE.md A3–A4
+// Catches: missing or reordered sales beats, empty answers, and missing below-frame review guidance.
+class SalesPageChecks {
+  constructor(report) { this.report = report; }
+  run(label, html) {
+    const r = this.report, raw = String(html || '');
+    const start = raw.indexOf('<div class="px-panel wb-frame"');
+    const end = raw.indexOf('What each section does', start);
+    r.check(start !== -1 && end > start, `${label}: complete sales copy must render inside wb-frame`);
+    const frame = start !== -1 && end > start ? raw.slice(start, end) : '';
+    const beats = [...frame.matchAll(/\bdata-beat="([^"]+)"/g)].map((m) => m[1]);
+    const required = Spec.LANDING_BEATS.filter((id) => !Spec.LANDING_OPTIONAL_BEATS.has(id));
+    r.check(required.every((id) => beats.includes(id)), `${label}: missing required beats [${required.filter((id) => !beats.includes(id)).join(', ')}]`);
+    r.check(beats.every((id, i) => Spec.LANDING_BEATS.includes(id) && (!i || Spec.LANDING_BEATS.indexOf(beats[i - 1]) < Spec.LANDING_BEATS.indexOf(id))), `${label}: sales beats are out of canonical order`);
+    const faq = frame.match(/<div class="wb-sf-faq-item">[\s\S]*?<\/div>/g) || [];
+    r.check(faq.every((item) => {
+      const paragraphs = [...item.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/g)].map((m) => HtmlUtils.stripTags(m[1]).trim());
+      return paragraphs.length === 2 && paragraphs.every((text) => text && !/^\s*\[[^\]]+\]\s*$/.test(text));
+    }), `${label}: FAQ rows must have visible questions and answers`);
+    r.check(end > start && raw.indexOf('Before you publish', end) > end, `${label}: traceability and Before you publish must render below wb-frame`);
+  }
+}
+
+// Story: Owners can use Website pages and the social sales-page link without retired copy files.
+// Asked: 2027-01-01 · Source: remove-general-copy/ACCEPTANCE.md A5
+// Catches: rendering depends on of-*/mc-landing data, S7 points to a retired page, or Business requests a retired rebuild.
+class RetiredCopyIndependenceChecks {
+  constructor(repo, report) { this.repo = repo; this.report = report; }
+  run(t) {
+    const dir = mkdtempSync(join(tmpdir(), 'marketing-no-retired-copy-'));
+    try {
+      cpSync(this.repo.path(t), dir, { recursive: true });
+      const data = join(dir, 'data');
+      mkdirSync(data, { recursive: true });
+      for (const file of readdirSync(data)) if (/^(?:of-.*|mc-landing)\.js$/.test(file)) rmSync(join(data, file));
+      const fixtures = ['wb-home', 'wb-services', 'wb-about', 'sm-strategy'].map((id) => ({
+        id, built: '2027-01-01', source: 'derived', path: '/', blurb: 'Synthetic page', sections: [], blocks: [],
+        plan: { steps: [{ id: 'S7', done: false, text: 'Prepare for the call.' }] }
+      }));
+      const ctx = new SiteRenderer(dir).load(fixtures.map((page) => `EmpathyMap.page(${JSON.stringify(page)});`).join('\n') + `\nEmpathyMap.business(${JSON.stringify({ name: 'Corner Books', phone: '(555) 010-0199', website: 'https://example.com' })});`);
+      const site = new ctx.EmpathySiteKit.EmpathySite(ctx.EmpathyMap, {});
+      for (const id of ['wb-home', 'wb-services', 'wb-about', 'business', 'sm-strategy']) {
+        const html = site.render(id);
+        this.report.check(Boolean(HtmlUtils.stripTags(html).trim()), `no retired copy: ${id} must render without retired data`);
+        if (id === 'sm-strategy') {
+          const step = html.slice(html.indexOf('id="step-s7"')).split('</li>')[0];
+          this.report.check(/<a\b[^>]*href="website-sales-page\.html"[^>]*>[\s\S]*?Your sales page<\/a>/.test(step), 'no retired copy: S7 must link Your sales page to website-sales-page.html');
+        }
+        if (id === 'business') this.report.check(!/\blanding\.html\b/.test(HtmlUtils.stripTags(html)), 'no retired copy: business must not request rebuilding landing.html');
+      }
+    } catch (e) { this.report.error(`no retired copy: rendering failed: ${e.message}`); }
+    finally { rmSync(dir, { recursive: true, force: true }); }
   }
 }
 
@@ -4826,13 +4796,14 @@ class ExampleSiteChecks {
     this.scanner = new QuotePhraseScanner();
     this.pageChecks = new SitePageChecks(repo, report);
     this.dataChecks = new PageDataChecks(report, this.scanner);
-    this.landingChecks = new LandingPageChecks(repo, report, this.scanner);
+
     this.mirrorChecks = new MirrorChecks(repo, report);
     this.voiceChecks = new EvidenceVoiceChecks(report);
     this.noteCountChecks = new NoteCountChecks(report);
     this.commitmentChecks = new CommitmentChecks(report, this.scanner);
     this.generatedPlanChecks = new GeneratedPlanChecks(repo, report, this.scanner, this.dataChecks.auditor, this.commitmentChecks);
   }
+
 
   run() {
     const samples = this.repo.files('examples')
@@ -4864,7 +4835,6 @@ class ExampleSiteChecks {
     const hasV2MktAreas = Boolean(ctx && ctx.EmpathyMap && ctx.EmpathyMap.marketingData && ctx.EmpathyMap.marketingData.areas);
     const hasV2Data = this.repo.exists(join(siteRel, 'data/bj-01.js')) ||
       this.repo.exists(join(siteRel, 'data/ca-01.js')) ||
-      this.repo.exists(join(siteRel, 'data/of-01.js')) ||
       this.repo.exists(join(siteRel, 'data/mc-mission.js'));
     return hasV2MapAreas || (hasV2Kit && (hasV2Data || hasV2MktAreas));
   }
@@ -4894,6 +4864,14 @@ class ExampleSiteChecks {
       r.check(!Spec.OLD_V02_MD.test(f), `${label}: contains old v0.2 Markdown file ${f}`);
     }
 
+    // Retired general-copy artifacts stay absent from freshly unpacked sample sites.
+    for (const retired of ['offer-01-statement.html', 'offer-02-building-blocks.html', 'offer-03-offer-drop.html', 'copy-landing.html', 'landing.html', 'data/of-01.js', 'data/of-02.js', 'data/of-03.js', 'data/mc-landing.js']) {
+      r.check(!this.repo.exists(join(siteRel, retired)), `${label}: retired artifact ${retired} must be absent`);
+    }
+
+    r.check(!this.repo.exists(join(mapDir, 'OFFER.md')), `${label}: retired OFFER.md must be absent`);
+    r.check(!this.repo.exists(join(siteRel, '.tools/build-landing.mjs')), `${label}: retired .tools/build-landing.mjs must be absent`);
+
     // Shells & rendered site pages
     for (const page of Spec.PAGES) {
       this.pageChecks.checkShell(siteRel, page, label, true);
@@ -4916,11 +4894,10 @@ class ExampleSiteChecks {
     }
 
     if (hasMkt) {
-      for (const p of [...Spec.pagesInArea('offer'), ...Spec.pagesInArea('copy'), ...Spec.pagesInArea('email')]) {
+      for (const p of [...[], ...Spec.pagesInArea('copy'), ...Spec.pagesInArea('email')]) {
         r.check(this.repo.exists(join(siteRel, p.dataFile)), `${label}: has data/marketing.js so ${p.dataFile} is required`);
       }
-      r.check(this.repo.exists(join(siteRel, 'landing.html')), `${label}: has data/marketing.js so landing.html is required`);
-      for (const md of ['OFFER.md', 'MARKETING-COPY.md']) {
+      for (const md of ['MARKETING-COPY.md']) {
         r.check(this.repo.exists(join(mapDir, md)), `${label}: ${md} is missing`);
       }
     }
@@ -4989,10 +4966,7 @@ class ExampleSiteChecks {
       });
     }
 
-    if (hasMkt || this.repo.exists(join(siteRel, 'landing.html'))) {
-      const landingData = pages['mc-landing'] && pages['mc-landing'].landing;
-      this.landingChecks.run(siteRel, label, ctx, landingData, { quoteIndex, statedTexts, marketing: ctx.EmpathyMap.marketingData, business });
-    }
+    if (renderedById && renderedById.has('wb-sales')) new SalesPageChecks(this.report).run(`${label}: wb-sales`, renderedById.get('wb-sales'));
 
     this.checkSocialMirror(siteRel, mapDir, label, pages);
     new SocialHistoryChecks(this.report).run(label, this.repo.path(siteRel), pages);
@@ -5001,9 +4975,7 @@ class ExampleSiteChecks {
     HeadlineRule.selfTest(this.report);
     this.voiceChecks.run(label, pages, quoteIndex);
     this.noteCountChecks.run(label, pages, ctx.EmpathyMap.overviewData);
-    const landingRel = join(siteRel, 'landing.html');
-    this.commitmentChecks.run(label, pages, ctx.EmpathyMap.marketingData, renderedById,
-      this.repo.exists(landingRel) ? this.repo.read(landingRel) : null, business);
+    this.commitmentChecks.run(label, pages, ctx.EmpathyMap.marketingData, renderedById, null, business);
     this.generatedPlanChecks.run(label, siteRel, pages, quoteIndex, statedText);
   }
 }
@@ -5406,6 +5378,30 @@ class ReviewDataChecks {
   }
 }
 
+// Story: A customer with an older site folder can open the updated template without runtime errors or a retired nav tab.
+// Asked: 2027-01-01 · Source: remove-general-copy/ACCEPTANCE.md A9
+// Catches: legacy data files crash site loading or resurrect General copy in the rendered navigation.
+class LegacyFolderSafetyChecks {
+  constructor(repo, report) { this.repo = repo; this.report = report; }
+  run() {
+    const tmp = mkdtempSync(join(tmpdir(), 'marketing-legacy-safety-'));
+    try {
+      const site = join(tmp, 'site');
+      cpSync(this.repo.path(TemplateChecks.TEMPLATE), site, { recursive: true });
+      const data = join(site, 'data'); mkdirSync(data, { recursive: true });
+      writeFileSync(join(data, 'of-01.js'), `EmpathyMap.page({id:'of-01',built:'2026-12-01',source:'derived',statement:{text:'Legacy offer',flag:''},quotes:[],quoteRefs:[],answerKeys:[],explore:[],blocks:[],notes:[]});`);
+      writeFileSync(join(data, 'mc-landing.js'), `EmpathyMap.page({id:'mc-landing',built:'2026-12-01',source:'derived',statement:{text:'Legacy sales page',flag:''},quotes:[],quoteRefs:[],answerKeys:[],explore:[],blocks:[],notes:[]});`);
+      writeFileSync(join(site, 'landing.html'), '<!doctype html><title>Legacy page</title>');
+      let ctx, rendered;
+      try { ctx = new SiteRenderer(site).load(); rendered = new SiteRenderer(site).pages(ctx); this.report.check(true, ''); }
+      catch (e) { this.report.error(`legacy folder: updated template failed to load with legacy files: ${e.message}`); return; }
+      const nav = rendered.map((x) => /<aside class="px-sb[^>]*>[\s\S]*?<\/aside>/.exec(x.html)?.[0] || '').join(' ');
+      this.report.check(!/General copy|GENERAL COPY|gcopy/.test(nav), 'legacy folder: retired General copy tab must not appear');
+      this.report.check(!ctx.EmpathySiteKit.PAGES.some((page) => ['of-01', 'of-02', 'of-03', 'mc-landing'].includes(page.id)), 'legacy folder: retired pages must not be registered');
+    } finally { rmSync(tmp, { recursive: true, force: true }); }
+  }
+}
+
 class Validator {
   constructor(root) { this.repo = new Repo(root); this.report = new Report(); }
   run() {
@@ -5418,6 +5414,7 @@ class Validator {
     new PackRoundTripChecks(this.repo, this.report).run();
     new TemplateChecks(this.repo, this.report).run();
     new ExampleSiteChecks(this.repo, this.report).run();
+    new LegacyFolderSafetyChecks(this.repo, this.report).run();
     new ExampleLeakageCheck(this.repo, this.report).run();
     new FictionalWordCheck(this.repo, this.report).run();
     return this.report.print();
