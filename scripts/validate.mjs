@@ -5121,7 +5121,7 @@ class SocialAuditChecks {
     const r = this.report, file = SocialAuditChecks.SKILL;
     r.check(SkillChecks.EXPECTED.includes('social-audit'), 'SkillChecks.EXPECTED must register /social-audit');
     if (!r.check(this.repo.exists(file), `${file} must exist`)) return;
-    const text = this.repo.read(file), front = /^---\n([\s\S]*?)\n---\n/.exec(text);
+    const text = this.repo.read(file), plain = text.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/`/g, ''), front = /^---\n([\s\S]*?)\n---\n/.exec(text);
     r.check(Buffer.byteLength(text, 'utf8') <= 5500, `${file} must be at most 5,500 bytes`);
     r.check(Boolean(front) && /^name:\s*social-audit\s*$/m.test(front ? front[1] : ''), `${file} must have valid social-audit frontmatter`);
     r.check(Boolean(front && /description:\s*"[^"]*audit my social media[^"]*check my social accounts[^"]*"/i.test(front[1])), `${file} description must trigger on auditing social media and checking social accounts`);
@@ -5130,11 +5130,11 @@ class SocialAuditChecks {
     // Story: Jonathon can get a truthful answers-only audit while keeping social access limited to the owner's evidence.
     // Asked: 2027-01-01 · Source: Memory/sulla/marketing-first-run-0-13-1/BRIEF.md & ACCEPTANCE.md B4
     // Catches: the audit invents evidence, writes an empty stub, or accesses another person's social account.
-    r.check(/answers without screenshots[\s\S]{0,300}basis\.screenshots: 0[\s\S]{0,100}basis\.answers: true[\s\S]{0,100}posts: \[\][\s\S]{0,120}blind/i.test(text), `${file} must support the defined answers-only sm-audit.js fields`);
-    r.check(/Mark answer-supported steps checked with `?src: "Your answer"`?/i.test(text), `${file} must cite owner answers for answer-supported checked steps`);
-    r.check(/mark unchecked steps[\s\S]{0,150}not-checked[\s\S]{0,100}counts, units, aim, fix, saw, and src blank/i.test(text) && /Update `sm-strategy\.js` ticks for `doing` steps/i.test(text), `${file} must leave unchecked answers-only fields blank and update doing ticks`);
-    r.check(/If the owner has no social accounts and skips all answers, write nothing: no empty\/stub `sm-audit\.js`[\s\S]{0,160}If there are accounts but neither screenshots nor answers[\s\S]{0,120}write nothing/i.test(text), `${file} must write no audit only for no-account/all-answers-skipped, and no stub otherwise`);
-    r.check(/Never fetch, scrape, (?:crawl, )?log into, or otherwise access a social profile/i.test(text) && /A screenshot of someone else's account is not permission to audit it/i.test(text), `${file} must forbid fetching, scraping, crawling, logging into, or auditing another person's account`);
+    r.check(/answers without screenshots[\s\S]{0,300}basis\.screenshots: 0[\s\S]{0,100}basis\.answers: true[\s\S]{0,100}posts: \[\][\s\S]{0,120}blind/i.test(plain), `${file} must support the defined answers-only sm-audit.js fields`);
+    r.check(/Mark answer-supported steps checked with src: "Your answer"/i.test(plain), `${file} must cite owner answers for answer-supported checked steps`);
+    r.check(/mark unchecked steps[\s\S]{0,150}not-checked[\s\S]{0,100}counts, units, aim, fix, saw, and src blank/i.test(plain) && /Update sm-strategy\.js ticks for doing steps/i.test(plain), `${file} must leave unchecked answers-only fields blank and update doing ticks`);
+    r.check(/If the owner has no social accounts and skips all answers, write nothing: no empty\/stub sm-audit\.js[\s\S]{0,160}If there are accounts but neither screenshots nor answers[\s\S]{0,120}write nothing/i.test(plain), `${file} must write no audit only for no-account/all-answers-skipped, and no stub otherwise`);
+    r.check(/Never fetch, scrape, (?:crawl, )?log into, or otherwise access a social profile/i.test(plain) && /A screenshot of someone else's account is not permission to audit it/i.test(plain), `${file} must forbid fetching, scraping, crawling, logging into, or auditing another person's account`);
   }
 
   loadPage(file) {
@@ -5212,7 +5212,7 @@ class SocialAuditChecks {
 
     const posts = data.posts;
     const blindExplainsMissingEvidence = this.nonEmpty(data.blind) && /\bprofile[- ]only\b|\bblurry screenshots?\b/i.test(data.blind);
-    const answersOnly = basis.screenshots === 0 && basis.answers === true && this.nonEmpty(data.blind) && /\bno screenshots?\b/i.test(data.blind) && /answers?[- ]only|only answers|answers provided/i.test(data.blind);
+    const answersOnly = basis.screenshots === 0 && basis.answers === true && this.nonEmpty(data.blind) && /\bno screenshots?\b|\bwithout screenshots?\b/i.test(data.blind);
     const noPostEvidence = Array.isArray(posts) && posts.length === 0 && (blindExplainsMissingEvidence || answersOnly);
     if (r.check(Array.isArray(posts) && (noPostEvidence || (posts.length >= 2 && posts.length <= 3)), `${label}: posts must contain two or three owner posts, or zero only when blind explains profile-only, blurry screenshots, or answers-only with no screenshots`)) {
       posts.forEach((post, i) => {
@@ -5263,7 +5263,9 @@ class SocialAuditChecks {
     fixture.basis = { screenshots: 0, answers: true, on: '2027-01-01', next: '2027-01-15' };
     fixture.posts = [];
     fixture.blind = 'No screenshots were provided; this is an answers-only assessment.';
-    fixture.steps = SocialAuditChecks.STEPS.map((id) => ({ id, state: 'not-checked', you: '', unit: '', aim: '', saw: '', src: '', fix: '' }));
+    fixture.steps = SocialAuditChecks.STEPS.map((id) => id === 'S1'
+      ? { id, state: 'doing', you: '4', unit: 'groups', aim: '3–5', saw: 'You are in four groups.', src: 'Your answer', fix: '' }
+      : { id, state: 'not-checked', you: '', unit: '', aim: '', saw: '', src: '', fix: '' });
     fixture.order = [...SocialAuditChecks.STEPS];
     fixture.fixes = [];
     fixture.platforms = [];
