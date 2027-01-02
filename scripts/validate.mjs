@@ -551,9 +551,9 @@ class SkillChecks {
     this.marketingFirstRun();
   }
 
-  // Story: Jonathon can start the full marketing workflow once and get owner-evidence audits or a clean skip without empty stubs.
-  // Asked: 2027-01-01 · Source: remove-general-copy/ACCEPTANCE.md A11
-  // Catches: /marketing stops being the first-run entry point or writes/requests stubs for unavailable audits.
+  // Story: Jonathon can start the full marketing workflow once and get the complete avatar, social plan, and owner-evidence audit.
+  // Asked: 2027-01-01 · Source: Memory/sulla/marketing-first-run-0-13-1/BRIEF.md & ACCEPTANCE.md B1, B3, B4
+  // Catches: first-run or existing-map workflows omit the avatar, social deliverables, or truthful owner-only audit behavior.
   marketingFirstRun() {
     const file = `${SkillChecks.SKILLS}/marketing/SKILL.md`, r = this.report;
     if (!r.check(this.repo.exists(file), `${file} must exist`)) return;
@@ -562,6 +562,30 @@ class SkillChecks {
     r.check(/continue directly[\s\S]{0,100}same run/i.test(text) && /Marketing messaging[\s\S]{0,250}wb-sales[\s\S]{0,150}Social media plan[\s\S]{0,150}Plan\/Report/i.test(text), `${file} must continue through messaging, wb-sales, social and Plan/Report`);
     r.check(/both evidence-only audits/i.test(text) && /do not write empty or stub wb-audit\.js or wb-implement\.js/i.test(text) && /do not write an empty or stub sm-audit\.js/i.test(text), `${file} must run owner-evidence audits and leave built-in fallback when skipped`);
     r.check(/Standalone[\s\S]{0,100}remain available for targeted reruns/i.test(text), `${file} must preserve standalone targeted reruns`);
+
+    // Story: Jonathon gets a usable Customer Avatar on both fresh and existing research maps.
+    // Asked: 2027-01-01 · Source: Memory/sulla/marketing-first-run-0-13-1/BRIEF.md & ACCEPTANCE.md B1
+    // Catches: /marketing omits av-01 on first run, fails to backfill it, or leaves it out of research inputs.
+    r.check(/no saved research map[\s\S]{0,300}Customer Avatar\s*\(av-01\)/i.test(text), `${file} must build av-01 on a fresh research map`);
+    r.check(/every existing research map[\s\S]{0,180}data\/av-01\.js[\s\S]{0,220}backfill[\s\S]{0,180}marketing-research\/SKILL\.md[\s\S]{0,80}No avatar/i.test(text), `${file} must backfill missing av-01 on existing maps via the research skill's No avatar path`);
+    r.check(/use[\s\S]{0,180}map\.js[\s\S]{0,100}owner\.js[\s\S]{0,100}business\.js[\s\S]{0,100}av-01\.js/i.test(text), `${file} must include av-01.js among research inputs`);
+
+    // Story: Jonathon gets the full Social media plan during the first /marketing run.
+    // Asked: 2027-01-01 · Source: Memory/sulla/marketing-first-run-0-13-1/BRIEF.md & ACCEPTANCE.md B3
+    // Catches: a first run leaves a social deliverable missing or asks the owner to run a later command to get it.
+    const socialDeliverables = ['sm-strategy', 'sm-places', 'sm-group-posts', 'sm-profile-posts', 'sm-scripts', 'sm-calendar', 'sm-tracker', 'mc-posts', 'SOCIAL-MEDIA.md'];
+    r.check(/Every first run must build all Social media plan deliverables/i.test(text) && socialDeliverables.every((name) => text.includes(name)), `${file} must require every Social media plan deliverable on first run`);
+    r.check(/backfill any missing social pages on existing maps/i.test(text), `${file} must backfill missing social pages on existing maps`);
+    r.check(/never defer any part of the Social media plan to a later command/i.test(text), `${file} must not defer social deliverables to a later command`);
+
+    // Story: Jonathon can run a truthful answers-only social assessment without scraping or auditing another person's account.
+    // Asked: 2027-01-01 · Source: Memory/sulla/marketing-first-run-0-13-1/BRIEF.md & ACCEPTANCE.md B4
+    // Catches: answers-only audits invent screenshot/post evidence, create a stub for a skipped owner, or access a third-party account.
+    r.check(/answers without screenshots[\s\S]{0,500}basis\.screenshots[\s\S]{0,100}basis\.answers[\s\S]{0,100}posts[\s\S]{0,100}blind/i.test(text), `${file} must specify truthful answers-only audit fields`);
+    r.check(/answer-supported steps checked with src: "Your answer"/i.test(text), `${file} must cite owner answers for answer-supported checked steps`);
+    r.check(/mark unchecked steps not-checked with blank counts, units, aim, and evidence/i.test(text) && /Update sm-strategy\.js ticks for doing steps/i.test(text), `${file} must leave unchecked answers-only fields blank and update doing ticks`);
+    r.check(/If the owner truly has no social accounts and skips all answers, do not write an empty or stub sm-audit\.js[\s\S]{0,100}This is the only case to skip writing it/i.test(text), `${file} must only skip sm-audit.js when the owner has no accounts and skips all answers`);
+    r.check(/Never fetch, scrape, crawl, log into, or audit another person's account/i.test(text), `${file} must forbid accessing or auditing another person's social account`);
   }
 
   websiteAuditSkill() {
@@ -5102,6 +5126,15 @@ class SocialAuditChecks {
     r.check(Boolean(front) && /^name:\s*social-audit\s*$/m.test(front ? front[1] : ''), `${file} must have valid social-audit frontmatter`);
     r.check(Boolean(front && /description:\s*"[^"]*audit my social media[^"]*check my social accounts[^"]*"/i.test(front[1])), `${file} description must trigger on auditing social media and checking social accounts`);
     text.split('\n').forEach((line, i) => r.check(!SkillChecks.URL.test(line), `${file}:${i + 1} contains a URL or domain`));
+
+    // Story: Jonathon can get a truthful answers-only audit while keeping social access limited to the owner's evidence.
+    // Asked: 2027-01-01 · Source: Memory/sulla/marketing-first-run-0-13-1/BRIEF.md & ACCEPTANCE.md B4
+    // Catches: the audit invents evidence, writes an empty stub, or accesses another person's social account.
+    r.check(/answers without screenshots[\s\S]{0,300}basis\.screenshots: 0[\s\S]{0,100}basis\.answers: true[\s\S]{0,100}posts: \[\][\s\S]{0,120}blind/i.test(text), `${file} must support the defined answers-only sm-audit.js fields`);
+    r.check(/Mark answer-supported steps checked with src: "Your answer"/i.test(text), `${file} must cite owner answers for answer-supported checked steps`);
+    r.check(/mark unchecked steps[\s\S]{0,150}not-checked[\s\S]{0,100}counts, units, aim, fix, saw, and src blank/i.test(text) && /Update `sm-strategy\.js` ticks for `doing` steps/i.test(text), `${file} must leave unchecked answers-only fields blank and update doing ticks`);
+    r.check(/If the owner has no social accounts and skips all answers, write nothing: no empty\/stub `sm-audit\.js`[\s\S]{0,160}If there are accounts but neither screenshots nor answers[\s\S]{0,120}write nothing/i.test(text), `${file} must write no audit only for no-account/all-answers-skipped, and no stub otherwise`);
+    r.check(/Never fetch, scrape, (?:crawl, )?log into, or otherwise access a social profile/i.test(text) && /A screenshot of someone else's account is not permission to audit it/i.test(text), `${file} must forbid fetching, scraping, crawling, logging into, or auditing another person's account`);
   }
 
   loadPage(file) {
